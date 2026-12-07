@@ -1,0 +1,208 @@
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: () => ({}),
+    auth: { getUser: async () => ({ data: { user: { id: "gestor" } } }) },
+  },
+}));
+vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
+vi.mock("@/services/profilesService", () => ({ PROFILE_SAFE_COLUMNS: "id, display_name, avatar_url, level, xp" }));
+
+const { oneOnOnePreparationService } = await import("@/services/oneOnOnePreparationService");
+
+type Ctx = Parameters<typeof oneOnOnePreparationService.generatePreparation>[0];
+
+const diasAtras = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
+
+const base: Ctx = {
+  employee: { id: "e1", name: "Ana" },
+  lastCheckin: null,
+  recentPulses: [],
+  goals: [],
+  pdiProgress: null,
+  recentKudos: [],
+  competencyGaps: [],
+};
+
+const contexto = (over: Partial<Ctx> = {}): Ctx => ({ ...base, ...over }) as Ctx;
+
+const topicos = (ctx: Ctx) => oneOnOnePreparationService.generatePreparation(ctx).suggestedAgenda.map((a) => a.topic);
+
+describe("oneOnOnePreparationService.generatePreparation", () => {
+  it("sempre oferece a conversa periódica de carreira", () => {
+    const p = oneOnOnePreparationService.generatePreparation(contexto());
+    expect(p.suggestedAgenda.some((a) => a.topic === "Crescimento e Carreira")).toBe(true);
+  });
+
+  it("humor baixo entra na agenda com prioridade alta e gera alerta", () => {
+    const ctx = contexto({
+      recentPulses: [
+        { date: diasAtras(1), mood: 1 },
+        { date: diasAtras(5), mood: 2 },
+        { date: diasAtras(9), mood: 2 },
+      ],
+    });
+
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    const bemEstar = p.suggestedAgenda.find((a) => a.topic === "Bem-estar e Sentimentos");
+
+    expect(bemEstar?.priority).toBe("high");
+    expect(p.warningFlags.some((f) => f.includes("Humor baixo"))).toBe(true);
+  });
+
+  it("humor bom não abre pauta de bem-estar e vira ponto positivo", () => {
+    const ctx = contexto({ recentPulses: [{ date: diasAtras(1), mood: 5 }, { date: diasAtras(3), mood: 4 }] });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+
+    expect(p.suggestedAgenda.some((a) => a.topic === "Bem-estar e Sentimentos")).toBe(false);
+    expect(p.talkingPoints.some((t) => t.includes("bom humor"))).toBe(true);
+  });
+
+  it("tendência de queda abre bem-estar mesmo com média razoável", () => {
+    const ctx = contexto({
+      recentPulses: [{ date: diasAtras(1), mood: 2 }, { date: diasAtras(9), mood: 5 }],
+    });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    expect(p.suggestedAgenda.some((a) => a.topic === "Bem-estar e Sentimentos")).toBe(true);
+  });
+
+  it("comentário negativo com humor baixo aparece no alerta", () => {
+    const ctx = contexto({
+      recentPulses: [{ date: diasAtras(1), mood: 1, comment: "exausto com o volume" }],
+    });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    expect(p.warningFlags.some((f) => f.includes("exausto com o volume"))).toBe(true);
+  });
+
+  it("ações pendentes do último 1:1 entram na pauta e no follow-up", () => {
+    const ctx = contexto({
+      lastCheckin: {
+        date: diasAtras(3),
+        mood: 4,
+        actionItems: [
+          { text: "Enviar proposta", completed: false },
+          { text: "Revisar contrato", completed: true },
+        ],
+      },
+    });
+
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    const acompanhamento = p.suggestedAgenda.find((a) => a.topic === "Acompanhamento de Ações");
+
+    expect(acompanhamento?.reason).toContain("1 ação");
+    expect(p.followUpFromLast).toEqual(["Enviar proposta"]);
+  });
+
+  it("último 1:1 há mais de 14 dias gera alerta", () => {
+    const ctx = contexto({ lastCheckin: { date: diasAtras(20), mood: 4, actionItems: [] } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    expect(p.warningFlags.some((f) => f.includes("dias desde o último 1:1"))).toBe(true);
+  });
+
+  it("1:1 recente não gera alerta de tempo", () => {
+    const ctx = contexto({ lastCheckin: { date: diasAtras(2), mood: 4, actionItems: [] } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    expect(p.warningFlags.some((f) => f.includes("desde o último 1:1"))).toBe(false);
+  });
+
+  it("meta muito atrasada vira OKR em risco", () => {
+    const ctx = contexto({ goals: [{ title: "Vendas Q4", progress: 5, status: "active" }] });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+
+    expect(p.suggestedAgenda.some((a) => a.topic === "OKRs em Risco")).toBe(true);
+    expect(p.warningFlags.some((f) => f.includes("Vendas Q4"))).toBe(true);
+  });
+
+  it("meta em 100% vira comemoração, nunca risco", () => {
+    const ctx = contexto({ goals: [{ title: "Vendas Q4", progress: 100, status: "completed" }] });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+
+    expect(p.suggestedAgenda.some((a) => a.topic === "OKRs em Risco")).toBe(false);
+    expect(p.talkingPoints).toContain("Celebrar metas atingidas!");
+  });
+
+  it("PDI atrasado entra na pauta; PDI quase concluído vira destaque", () => {
+    const atrasado = contexto({
+      pdiProgress: { planTitle: "Liderança", completedActions: 1, totalActions: 4, overdueActions: 2 },
+    });
+    const pAtrasado = oneOnOnePreparationService.generatePreparation(atrasado);
+    expect(pAtrasado.suggestedAgenda.some((a) => a.topic === "Plano de Desenvolvimento")).toBe(true);
+    expect(pAtrasado.warningFlags.some((f) => f.includes("atrasada"))).toBe(true);
+
+    const quase = contexto({
+      pdiProgress: { planTitle: "Liderança", completedActions: 4, totalActions: 5, overdueActions: 0 },
+    });
+    const pQuase = oneOnOnePreparationService.generatePreparation(quase);
+    expect(pQuase.positiveHighlights.some((h) => h.includes("PDI"))).toBe(true);
+  });
+
+  it("PDI sem ações não divide por zero nem entra na pauta", () => {
+    const ctx = contexto({ pdiProgress: { planTitle: "x", completedActions: 0, totalActions: 0, overdueActions: 0 } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    expect(p.suggestedAgenda.some((a) => a.topic === "Plano de Desenvolvimento")).toBe(false);
+    expect(p.positiveHighlights.every((h) => !h.includes("NaN"))).toBe(true);
+  });
+
+  it("lacunas de competência entram como pauta de baixa prioridade", () => {
+    const ctx = contexto({ competencyGaps: ["Negociação", "Inglês", "Excel", "Liderança"] });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+
+    const comp = p.suggestedAgenda.find((a) => a.topic === "Desenvolvimento de Competências");
+    expect(comp?.priority).toBe("low");
+    expect(comp?.reason).toContain("Negociação, Inglês, Excel");
+    expect(comp?.reason).not.toContain("Liderança");
+  });
+
+  it("elogios recentes viram destaque, no máximo dois trechos", () => {
+    const ctx = contexto({
+      recentKudos: [
+        { message: "Ótima apresentação", from: "Bruno", date: diasAtras(1) },
+        { message: "Ajudou a equipe", from: "Carla", date: diasAtras(2) },
+        { message: "Sempre disponível", from: "Davi", date: diasAtras(3) },
+      ],
+    });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    const destaques = p.positiveHighlights.filter((h) => h.includes('"'));
+
+    expect(destaques).toHaveLength(2);
+    expect(p.positiveHighlights.some((h) => h.includes("3 reconhecimento"))).toBe(true);
+  });
+
+  it("9-box Top Talent vira destaque e pauta de crescimento acelerado", () => {
+    const ctx = contexto({ nineBoxPosition: { performance: 5, potential: 5, quadrant: "Top Talent" } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+
+    expect(p.positiveHighlights.some((h) => h.includes("Top Talent"))).toBe(true);
+    expect(p.talkingPoints).toContain("Discutir oportunidades de crescimento acelerado");
+  });
+
+  it("9-box Risk gera alerta com sugestão de suporte", () => {
+    const ctx = contexto({ nineBoxPosition: { performance: 1, potential: 1, quadrant: "Risk" } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    expect(p.warningFlags.some((f) => f.includes("PIP"))).toBe(true);
+  });
+
+  it("agenda sai ordenada: alta, média e baixa prioridade", () => {
+    const ctx = contexto({
+      recentPulses: [{ date: diasAtras(1), mood: 1 }],
+      goals: [{ title: "Meta X", progress: 0, status: "active" }],
+      competencyGaps: ["Negociação"],
+    });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    const ordem = p.suggestedAgenda.map((a) => a.priority);
+
+    expect(ordem).toEqual([...ordem].sort((a, b) => ({ high: 0, medium: 1, low: 2 } as any)[a] - ({ high: 0, medium: 1, low: 2 } as any)[b]));
+    expect(ordem[0]).toBe("high");
+  });
+
+  it("sempre termina com uma pauta de carreira, mesmo com todo o resto preenchido", () => {
+    const ctx = contexto({
+      recentPulses: [{ date: diasAtras(1), mood: 1 }],
+      goals: [{ title: "Meta", progress: 0, status: "active" }],
+      competencyGaps: ["X"],
+    });
+    const carreira = topicos(ctx).filter((t) => t === "Crescimento e Carreira");
+    expect(carreira).toHaveLength(1);
+  });
+});
