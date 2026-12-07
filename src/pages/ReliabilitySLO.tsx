@@ -239,7 +239,7 @@ export default function ReliabilitySLO() {
                   <CardContent>
                     <div className="h-64">
                       <ResponsiveContainer width="100%" height="100%">
-                        <LineChart data={chart}>
+                        <LineChart accessibilityLayer data={chart}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                           <XAxis dataKey="time" tick={{ fontSize: 12 }} />
                           <YAxis yAxisId="left" domain={[0, 100]} tick={{ fontSize: 12 }} />
@@ -261,7 +261,7 @@ export default function ReliabilitySLO() {
                   <CardContent>
                     <div className="h-64">
                       <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={chart}>
+                        <AreaChart accessibilityLayer data={chart}>
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                           <XAxis dataKey="time" tick={{ fontSize: 12 }} />
                           <YAxis tick={{ fontSize: 12 }} />

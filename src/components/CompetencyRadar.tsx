@@ -266,7 +266,7 @@ export function CompetencyRadar({
         ) : (
           <div className={compact ? "h-48" : "h-72"}>
             <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={chartData} cx="50%" cy="50%" outerRadius="75%">
+              <RadarChart accessibilityLayer data={chartData} cx="50%" cy="50%" outerRadius="75%">
                 <PolarGrid
                   stroke="hsl(var(--border))"
                   strokeOpacity={0.3}

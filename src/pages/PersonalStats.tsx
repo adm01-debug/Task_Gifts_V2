@@ -184,7 +184,7 @@ export default function PersonalStats() {
               {xpLoading ? <Skeleton className="h-64 w-full" /> : (
                 <ChartContainer config={{ xp: { label: "XP", color: "hsl(var(--primary))" } }} className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={xpHistory}>
+                    <AreaChart accessibilityLayer data={xpHistory}>
                       <defs><linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.4} /><stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} /></linearGradient></defs>
                       <XAxis dataKey="displayDate" tick={{ fontSize: 12 }} interval="preserveStartEnd" /><YAxis tick={{ fontSize: 12 }} />
                       <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => `Data: ${value}`} />} />

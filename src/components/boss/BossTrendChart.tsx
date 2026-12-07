@@ -55,7 +55,7 @@ export function BossTrendChart({
 
       <div className="h-[160px] w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={trend.points} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
+          <BarChart accessibilityLayer data={trend.points} margin={{ top: 4, right: 4, bottom: 0, left: -22 }}>
             <CartesianGrid strokeDasharray="3 3" className="stroke-border/50" vertical={false} />
             <XAxis
               dataKey="label"

@@ -255,7 +255,7 @@ export const AnalyticsWidget = () => {
           <p className="text-sm font-medium mb-3">Top usuários por XP</p>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={engagementData}>
+              <AreaChart accessibilityLayer data={engagementData}>
                 <defs>
                   <linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop
@@ -298,7 +298,7 @@ export const AnalyticsWidget = () => {
           <p className="text-sm font-medium mb-3">XP por nível</p>
           <div className="h-24">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={levelGroups} layout="vertical">
+              <BarChart accessibilityLayer data={levelGroups} layout="vertical">
                 <XAxis type="number" hide />
                 <YAxis
                   type="category"

@@ -25,7 +25,7 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
         <CardContent>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={weeklyTrendData}>
+              <LineChart accessibilityLayer data={weeklyTrendData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[0, 100]} tickFormatter={(v) => `${v}%`} />
@@ -42,7 +42,7 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
         <CardContent>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={checkInTimesData}>
+              <BarChart accessibilityLayer data={checkInTimesData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[420, 600]}

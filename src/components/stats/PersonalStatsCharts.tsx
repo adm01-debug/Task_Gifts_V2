@@ -52,7 +52,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
               {rarityData.length > 0 ? (
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
+                    <PieChart accessibilityLayer>
                       <Pie data={rarityData} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={5} dataKey="value">
                         {rarityData.map((entry, index) => <Cell key={`cell-${index}`} fill={entry.color} />)}
                       </Pie>
@@ -82,7 +82,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
               {difficultyData.some((d) => d.value > 0) ? (
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={difficultyData} layout="vertical">
+                    <BarChart accessibilityLayer data={difficultyData} layout="vertical">
                       <XAxis type="number" />
                       <YAxis dataKey="name" type="category" width={60} />
                       <ChartTooltip />
@@ -106,7 +106,7 @@ export function PersonalStatsCharts({ rarityData, difficultyData, achievementHis
               {achievementHistory && achievementHistory.length > 0 ? (
                 <ChartContainer config={{ count: { label: "Conquistas", color: "hsl(var(--primary))" } }} className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={achievementHistory}>
+                    <LineChart accessibilityLayer data={achievementHistory}>
                       <XAxis dataKey="displayMonth" />
                       <YAxis allowDecimals={false} />
                       <ChartTooltip content={<ChartTooltipContent labelFormatter={(value) => `Mês: ${value}`} />} />

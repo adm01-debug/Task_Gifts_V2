@@ -45,7 +45,7 @@ export function MetricsCharts({
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={userGrowthData}>
+                  <AreaChart accessibilityLayer data={userGrowthData}>
                     <defs>
                       <linearGradient id="colorTotal" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} />
@@ -76,7 +76,7 @@ export function MetricsCharts({
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={dailyActivityData}>
+                  <BarChart accessibilityLayer data={dailyActivityData}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                     <XAxis dataKey="day" className="text-xs" tick={{ fill: tickFill }} />
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />
@@ -104,7 +104,7 @@ export function MetricsCharts({
               <div className="h-[250px]">
                 {departmentDistribution.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
+                    <PieChart accessibilityLayer>
                       <Pie data={departmentDistribution} cx="50%" cy="50%" innerRadius={50} outerRadius={80} paddingAngle={2} dataKey="value">
                         {departmentDistribution.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={entry.color} />
@@ -132,7 +132,7 @@ export function MetricsCharts({
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={levelDistribution} layout="vertical">
+                  <BarChart accessibilityLayer data={levelDistribution} layout="vertical">
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                     <XAxis type="number" className="text-xs" tick={{ fill: tickFill }} />
                     <YAxis type="category" dataKey="name" className="text-xs" tick={{ fill: tickFill }} width={50} />
@@ -159,7 +159,7 @@ export function MetricsCharts({
             <CardContent>
               <div className="h-[250px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={quizActivityData}>
+                  <LineChart accessibilityLayer data={quizActivityData}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                     <XAxis dataKey="day" className="text-xs" tick={{ fill: tickFill }} />
                     <YAxis className="text-xs" tick={{ fill: tickFill }} />

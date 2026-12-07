@@ -174,7 +174,7 @@ export default function EngagementReports() {
               <ChartCard title="Tendência de conclusões" subtitle="Trilhas completadas vs iniciadas" delay={0.1} loading={loadingTrend}>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={completionTrend || []}>
+                    <AreaChart accessibilityLayer data={completionTrend || []}>
                       <defs>
                         <linearGradient id="colorCompleted" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#10b981" stopOpacity={0.3} /><stop offset="95%" stopColor="#10b981" stopOpacity={0} /></linearGradient>
                         <linearGradient id="colorStarted" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.3} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient>
@@ -191,7 +191,7 @@ export default function EngagementReports() {
               <ChartCard title="Engajamento semanal" subtitle="Distribuição por dia da semana" delay={0.2} loading={loadingWeekly}>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={weeklyEngagement || []}>
+                    <BarChart accessibilityLayer data={weeklyEngagement || []}>
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis dataKey="day" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
                       <Tooltip content={<EngagementCustomTooltip />} /><Legend />
                       <Bar dataKey="hours" name="Horas" fill={CHART_COLORS[3]} radius={[4, 4, 0, 0]} /><Bar dataKey="quests" name="Quests" fill={CHART_COLORS[4]} radius={[4, 4, 0, 0]} />
@@ -231,7 +231,7 @@ export default function EngagementReports() {
                       />
                     ) : (
                       <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={departmentPerformance || []} layout="vertical">
+                        <BarChart accessibilityLayer data={departmentPerformance || []} layout="vertical">
                           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" /><XAxis type="number" stroke="hsl(var(--muted-foreground))" fontSize={12} /><YAxis dataKey="name" type="category" stroke="hsl(var(--muted-foreground))" fontSize={12} width={80} />
                           <Tooltip content={<EngagementCustomTooltip />} /><Legend />
                           <Bar dataKey="completion" name="Conclusão %" fill={CHART_COLORS[2]} radius={[0, 4, 4, 0]} /><Bar dataKey="engagement" name="Engajamento" fill={CHART_COLORS[0]} radius={[0, 4, 4, 0]} />
