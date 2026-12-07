@@ -11,6 +11,33 @@ const features = [
   { icon: Bell, text: "Notificações", color: "text-primary" },
 ];
 
+// localStorage pode lancar (cookies bloqueados, modo restrito de iframe). Como
+// este componente vive no layout global, uma excecao aqui derrubaria a arvore
+// toda por causa de um convite que pode simplesmente aparecer de novo.
+function lerDoStorage(chave: string): string | null {
+  try {
+    return localStorage.getItem(chave);
+  } catch {
+    return null;
+  }
+}
+
+function gravarNoStorage(chave: string, valor: string): void {
+  try {
+    localStorage.setItem(chave, valor);
+  } catch {
+    /* sem storage o convite apenas volta na proxima visita */
+  }
+}
+
+function removerDoStorage(chave: string): void {
+  try {
+    localStorage.removeItem(chave);
+  } catch {
+    /* idem */
+  }
+}
+
 export function PWAInstallPrompt() {
   const { isInstallable, isInstalled, isIOS, promptInstall } = usePWAInstall();
   const [showPrompt, setShowPrompt] = useState(false);
@@ -20,8 +47,8 @@ export function PWAInstallPrompt() {
 
   useEffect(() => {
     // Check if user has dismissed before
-    const hasDismissed = localStorage.getItem("pwa-install-dismissed");
-    const dismissedAt = localStorage.getItem("pwa-install-dismissed-at");
+    const hasDismissed = lerDoStorage("pwa-install-dismissed");
+    const dismissedAt = lerDoStorage("pwa-install-dismissed-at");
     
     // Reset dismissal after 7 days
     if (hasDismissed && dismissedAt) {
@@ -30,8 +57,8 @@ export function PWAInstallPrompt() {
       const daysSinceDismissed = (now.getTime() - dismissedDate.getTime()) / (1000 * 60 * 60 * 24);
       
       if (daysSinceDismissed > 7) {
-        localStorage.removeItem("pwa-install-dismissed");
-        localStorage.removeItem("pwa-install-dismissed-at");
+        removerDoStorage("pwa-install-dismissed");
+        removerDoStorage("pwa-install-dismissed-at");
       } else {
         setDismissed(true);
         return;
@@ -62,8 +89,8 @@ export function PWAInstallPrompt() {
   const handleDismiss = () => {
     setShowPrompt(false);
     setDismissed(true);
-    localStorage.setItem("pwa-install-dismissed", "true");
-    localStorage.setItem("pwa-install-dismissed-at", Date.now().toString());
+    gravarNoStorage("pwa-install-dismissed", "true");
+    gravarNoStorage("pwa-install-dismissed-at", Date.now().toString());
   };
 
   const handleShowIOSInstructions = () => {
