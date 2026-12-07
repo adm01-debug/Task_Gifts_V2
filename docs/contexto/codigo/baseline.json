@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b1785c52aea4869f45b6807aee4318fe962c157",
+  "commit": "e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5",
   "branch": "main",
-  "data_commit": "2026-12-07T09:01:32-03:00",
+  "data_commit": "2026-12-07T09:10:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1c69a6",
+    "data": "2026-12-07",
+    "assunto": "test(types): typecheck passa a cobrir o E2E e o playwright.config (etapa 175) (#550)"
+   },
    {
     "sha": "1b1785c",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "4de9851",
     "data": "2026-12-06",
     "assunto": "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)"
-   },
-   {
-    "sha": "fe235c6",
-    "data": "2026-12-06",
-    "assunto": "fix: lote J do anexo A (A65, A74, A32) (#524)"
    }
   ],
-  "arquivos_mudados_7d": 1205,
+  "arquivos_mudados_7d": 1206,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2046,
+  "arquivos_total": 2047,
   "arquivos_codigo": 1588,
-  "linhas_codigo": 289683,
+  "linhas_codigo": 289687,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "tests/e2e": {
    "arquivos": 2,
-   "linhas": 229
+   "linhas": 233
   },
   "vite.config.ts": {
    "arquivos": 1,

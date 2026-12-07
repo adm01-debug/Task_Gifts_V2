@@ -7,7 +7,7 @@
    "SQL (342)",
    "Markdown (64)",
    "JavaScript (29)",
-   "JSON (15)",
+   "JSON (16)",
    "YAML (10)",
    "Shell (6)",
    "Python (5)"
@@ -78,7 +78,7 @@
    "test:edge": "bunx --bun deno@2 test --allow-env --allow-read --allow-net=deno.land,esm.sh,registry.npmjs.org supabase/functions/_shared",
    "test:guard-env": "node --test scripts/ci/check-supabase-env.unit.mjs",
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
-   "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
+   "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json"
   },
   "dependencias": 63,
   "dev_dependencias": 35,
@@ -126,6 +126,7 @@
   "tsconfig.app.json",
   "tsconfig.json",
   "tsconfig.node.json",
+  "tsconfig.tests.json",
   "vercel.json",
   "vite.config.ts",
   "vitest.config.ts"

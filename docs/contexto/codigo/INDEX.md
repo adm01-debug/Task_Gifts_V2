@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b1785c52aea4869f45b6807aee4318fe962c157` (2026-12-07T09:01:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5` (2026-12-07T09:10:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1555), SQL (342), Markdown (64), JavaScript (29), JSON (15), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1555), SQL (342), Markdown (64), JavaScript (29), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2046 |
+| arquivos_total | 2047 |
 | arquivos_codigo | 1588 |
-| linhas_codigo | 289683 |
+| linhas_codigo | 289687 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13486 nós · 35797 arestas · 955 comunidades · grafo do commit `1b1785c5`
-- comunidades maiores: lucide-react (375), react (273), badge.tsx (237), vitest (224), react-router-dom (197), cn (165), Mentoria.tsx (136), profilesService.ts (127), App.tsx (111), ref_node_fs (105), loggingService.ts (86), contracts/index.ts (85)
+- 13493 nós · 35803 arestas · 942 comunidades · grafo do commit `e1c69a63`
+- comunidades maiores: lucide-react (397), react (272), vitest (224), Badge (200), client.ts (162), badge.tsx (160), cn (141), Mentoria.tsx (138), AdminPanel.tsx (137), App.tsx (118), MobileDrawer.tsx (115), ref_node_fs (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -340,7 +340,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `lint`: `eslint .`
 - `lint:a11y`: `node scripts/ci/check-botoes-icone.mjs`
 - `lint:copy`: `node scripts/ci/check-copy.mjs`
-- `typecheck`: `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json`
+- `typecheck`: `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json`
 - `test:guard-env`: `node --test scripts/ci/check-supabase-env.unit.mjs`
 - `test`: `vitest run`
 - `test:ci`: `vitest run --coverage --reporter=verbose`
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `e1c69a6` test(types): typecheck passa a cobrir o E2E e o playwright.config (etapa 175) (#550)
 - 2026-12-07 `1b1785c` fix(auth): botao do Google some onde o broker nao existe (etapa 190) (#549)
 - 2026-12-07 `f1a8e20` feat(lms): registra @tailwindcss/typography para o prose do ModuleViewer (etapa 187) (#548)
 - 2026-12-07 `03bdd34` feat(i18n): menu lateral, gaveta e barra Mais passam a traduzir (etapa 165) (#547)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `fb011e5` fix: conquista notificada não aparecia no Index (A10) (#537)
 - 2026-12-07 `5daa234` test: cobre trilhas e campanhas de vendas (A23) (#536)
 - 2026-12-06 `de1edbd` test: cobre planos de ação e canal de opiniões (A23) (#535)
-- 2026-12-06 `2c9a2f6` fix: conquista sazonal conclui na primeira ocorrência (A23) (#534)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

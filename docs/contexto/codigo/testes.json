@@ -4503,14 +4503,14 @@
   {
    "arquivo": "tests/e2e/happy-paths.spec.ts",
    "tipo": "e2e",
-   "linhas": 124,
+   "linhas": 125,
    "testa": [],
    "casos": 8
   },
   {
    "arquivo": "tests/e2e/smoke.spec.ts",
    "tipo": "e2e",
-   "linhas": 105,
+   "linhas": 108,
    "testa": [],
    "casos": 10
   }

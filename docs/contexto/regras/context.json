@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1b1785c52aea4869f45b6807aee4318fe962c157",
+  "sha": "e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 12:06 UTC",
-  "files_total": 2057,
+  "generated_at": "2026-12-07 12:19 UTC",
+  "files_total": 2058,
   "code_files": 1936,
-  "code_lines": 336905
+  "code_lines": 336909
  },
  "version": "1.3.2",
- "facts_hash": "b816b3bde3991729",
+ "facts_hash": "a4080e48e9993fc7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -103,7 +103,7 @@
    "lint": "eslint .",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
-   "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
+   "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json",
    "test:guard-env": "node --test scripts/ci/check-supabase-env.unit.mjs",
    "test": "vitest run",
    "test:ci": "vitest run --coverage --reporter=verbose",
@@ -57121,7 +57121,7 @@
   {
    "module": "tests",
    "files": 3,
-   "lines": 263,
+   "lines": 267,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -187983,7 +187983,7 @@
   },
   "tests/e2e/happy-paths.spec.ts": {
    "path": "tests/e2e/happy-paths.spec.ts",
-   "lines": 124,
+   "lines": 125,
    "is_test": true,
    "env": [
     "E2E_EMAIL",
@@ -188015,7 +188015,7 @@
   },
   "tests/e2e/smoke.spec.ts": {
    "path": "tests/e2e/smoke.spec.ts",
-   "lines": 105,
+   "lines": 108,
    "is_test": true,
    "rule_comments": [
     "SPA: status nao deve ser 5xx; rota protegida redireciona para /auth deslogado",
@@ -188041,10 +188041,22 @@
   }
  },
  "git": {
-  "sha": "1b1785c52aea4869f45b6807aee4318fe962c157",
+  "sha": "e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e1c69a6",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(types): typecheck passa a cobrir o E2E e o playwright.config (etapa 175) (#550)",
+    "files": [
+     "package.json",
+     "tests/e2e/happy-paths.spec.ts",
+     "tests/e2e/smoke.spec.ts",
+     "tsconfig.tests.json"
+    ]
+   },
    {
     "sha": "1b1785c",
     "date": "2026-12-07",
@@ -188649,15 +188661,6 @@
      ".nvmrc",
      "package.json"
     ]
-   },
-   {
-    "sha": "48f9e41",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore(ci): remove BOM do dependabot.yml (A58) (#509)",
-    "files": [
-     ".github/dependabot.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -188668,6 +188671,10 @@
    [
     "src/services/profilesService.ts",
     4
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     "src/pages/Auth.tsx",
@@ -188684,6 +188691,14 @@
    [
     "src/services/certificationsService.ts",
     3
+   ],
+   [
+    "tests/e2e/happy-paths.spec.ts",
+    2
+   ],
+   [
+    "tests/e2e/smoke.spec.ts",
+    2
    ],
    [
     "src/components/AppSidebar.tsx",
@@ -188727,18 +188742,6 @@
    ],
    [
     "src/pages/ForgotPassword.tsx",
-    2
-   ],
-   [
-    "src/lib/routes.ts",
-    2
-   ],
-   [
-    "src/services/weeklyChallengesService.ts",
-    2
-   ],
-   [
-    "src/test/actionPlansService.test.ts",
     2
    ]
   ]
