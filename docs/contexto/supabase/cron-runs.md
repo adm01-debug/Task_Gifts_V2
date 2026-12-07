@@ -7,18 +7,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 02:00:00 | succeeded | 0.02 | 1 row |
 | 2026-12-07 01:00:00 | succeeded | 0.02 | 1 row |
 | 2026-12-07 00:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-06 23:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 2 · cleanup-idempotency-keys
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 02:00:00 | succeeded | 0.03 | 1 row |
 | 2026-12-07 00:00:00 | succeeded | 0.04 | 1 row |
 | 2026-12-06 22:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-06 20:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 3 · cleanup-old-security-logs
@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-07 01:30:00 | succeeded | 0.08 | 0 rows |
 | 2026-12-07 00:30:00 | succeeded | 0.04 | 0 rows |
 | 2026-12-06 23:30:00 | succeeded | 0.08 | 0 rows |
-| 2026-12-06 22:30:00 | succeeded | 0.06 | 0 rows |
 
 
 ## 6 · check-overdue-postmortems
@@ -86,45 +86,45 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:10:00 | succeeded | 0.20 | REFRESH MATERIALIZED VIEW |
-| 2026-12-07 01:05:00 | succeeded | 0.14 | REFRESH MATERIALIZED VIEW |
-| 2026-12-07 01:00:00 | succeeded | 0.19 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 02:00:00 | succeeded | 0.19 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 01:55:00 | succeeded | 0.13 | REFRESH MATERIALIZED VIEW |
+| 2026-12-07 01:50:00 | succeeded | 0.08 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 01:05:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 01:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 01:55:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 01:50:00 | succeeded | 0.01 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:10:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 01:05:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 01:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 01:55:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 01:50:00 | succeeded | 0.01 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:00:00 | succeeded | 0.08 | 1 row |
-| 2026-12-07 00:45:00 | succeeded | 0.09 | 1 row |
-| 2026-12-07 00:30:00 | succeeded | 0.07 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.07 | 1 row |
+| 2026-12-07 01:45:00 | succeeded | 0.10 | 1 row |
+| 2026-12-07 01:30:00 | succeeded | 0.10 | 1 row |
 
 
 ## 16 · check-prediction-markets-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-07 00:45:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 00:30:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 01:45:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 01:30:00 | succeeded | 0.07 | 1 row |
 
 
 ## 17 · lucky-wheel-payout-snapshot
@@ -233,18 +233,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:14:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 01:13:00 | succeeded | 0.09 | 1 row |
-| 2026-12-07 01:12:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 01:59:00 | succeeded | 0.00 | 1 row |
+| 2026-12-07 01:58:00 | succeeded | 0.03 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 01:05:00 | succeeded | 0.01 | 1 row |
-| 2026-12-07 01:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 01:55:00 | succeeded | 0.01 | 1 row |
+| 2026-12-07 01:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
@@ -267,18 +267,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 00:45:00 | succeeded | 0.03 | 1 row |
-| 2026-12-07 00:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-07 01:45:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 01:30:00 | succeeded | 0.05 | 1 row |
 
 
 ## 35 · expire-climate-surveys
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-07 01:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-07 00:45:00 | succeeded | 0.06 | 1 row |
-| 2026-12-07 00:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-07 02:00:00 | succeeded | 0.06 | 1 row |
+| 2026-12-07 01:45:00 | succeeded | 0.05 | 1 row |
+| 2026-12-07 01:30:00 | succeeded | 0.08 | 1 row |
 
 
 ## 36 · climate-survey-reminders

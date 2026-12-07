@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b1c641c79c3b29019dd424ecce53b84ed26d75e4",
+  "commit": "2c9a2f6dcf7ebb41c3ebb13eb2c3d24bc7da8873",
   "branch": "main",
-  "data_commit": "2026-12-06T22:09:16-03:00",
+  "data_commit": "2026-12-06T22:41:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c9a2f6",
+    "data": "2026-12-06",
+    "assunto": "fix: conquista sazonal conclui na primeira ocorrência (A23) (#534)"
+   },
    {
     "sha": "b1c641c",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "375c630",
     "data": "2026-12-06",
     "assunto": "Piso de fonte de 12px com check de CI (etapa 109) (#415)"
-   },
-   {
-    "sha": "b03cce9",
-    "data": "2026-12-06",
-    "assunto": "fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)"
    }
   ],
-  "arquivos_mudados_7d": 1107,
+  "arquivos_mudados_7d": 1115,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1953,
-  "arquivos_codigo": 1496,
-  "linhas_codigo": 270264,
+  "arquivos_total": 1961,
+  "arquivos_codigo": 1504,
+  "linhas_codigo": 271281,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 395,
+  "testes": 403,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -432,15 +432,15 @@
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23370
+   "linhas": 23378
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 373,
-   "linhas": 43458
+   "arquivos": 381,
+   "linhas": 44467
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 68,
+  "any": 105,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

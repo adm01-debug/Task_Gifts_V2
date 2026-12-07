@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b1c641c79c` · branch `main` · 2026-12-07 01:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2c9a2f6dcf` · branch `main` · 2026-12-07 01:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3833,7 +3833,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (3289 testes em 379 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (3388 testes em 387 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3887,6 +3887,7 @@ _nenhum item encontrado_
 | `src/test/notificationTypePrefs.simulation.test.ts` | 17 | normalizeTypePrefs · trata entradas invalidas como objeto vazio · descarta canais nao booleanos e prioridade vazia · preserva prioridade valida … |
 | `src/test/sentryTokenReset.test.ts` | 17 | urlSemSegredo · corta query e hash de URL absoluta · corta query e hash de caminho relativo · nunca devolve nada depois de ? ou # … |
 | `src/test/sequenceGame.simulation.test.ts` | 17 | shuffleSteps · preserva o conjunto de etapas e é determinístico · nunca entrega a ordem correta de saída · tolera listas triviais e posições fora de ordem na origem … |
+| `src/test/sequenceGameService.test.ts` | 17 | sequenceGameService.submit · envia a ordem escolhida e devolve o resultado do servidor · nunca envia duração negativa · arredonda a duração fracionária … |
 | `src/test/unifiedDevices.simulation.test.ts` | 17 | fingerprint — estabilidade e unicidade · é determinística para os mesmos sinais · muda quando qualquer sinal muda · nunca estoura com unicode nem com sinais ausentes … |
 | `src/test/warAutoHooks.simulation.test.ts` | 17 | warAutoHooks — invariantes gerais (900 cenarios) · nunca lanca e sempre devolve intents validos · e deterministico: mesmo evento, mesmo resultado · dedupe keys sao unicas dentro de um mesmo evento … |
 | `src/test/webauthnService.test.ts` | 17 | webauthnService.authenticate — login por passkey verificado no servidor · emite sessão só depois de options → get → verify e confirma o token · restrição de credenciais é repassada ao autenticador · não chama a rede quando a função não está na allowlist de deploy … |
@@ -3899,11 +3900,13 @@ _nenhum item encontrado_
 | `src/test/auctionAdmin.simulation.test.ts` | 15 | auctionAdmin — validação de rascunho · aceita um rascunho bem formado · rejeita título curto ou longo demais · rejeita valores econômicos inválidos … |
 | `src/test/bossAutoHooks.simulation.test.ts` | 15 | bossAutoHooks — elegibilidade e seleção de alvo · rejeita batalhas fora da janela, sem HP ou não iniciadas · prioriza batalha do departamento sobre a global · ignora batalha de outro departamento … |
 | `src/test/bossBattle.simulation.test.ts` | 15 | bossBattle — dano · nunca aplica overkill: HP jamais fica negativo (400 cenários) · respeita o cap por usuário e contabiliza o desperdício · bloqueia dano em boss já derrotado … |
+| `src/test/bossBattleService.test.ts` | 15 | bossBattleService.dealDamage · envia dedupe, origem e multiplicador padrão · repetição do mesmo evento não soma dano de novo · dano excedente é contabilizado como desperdiçado … |
 | `src/test/campaignTeamHealth.simulation.test.ts` | 15 | campaignTeamHealth — casos base · retorna relatório vazio sem equipes · bloqueia equipe sem membros · bloqueia meta inválida (zero, negativa e NaN) … |
 | `src/test/climateBenchmarkSegments.simulation.test.ts` | 15 | normalização de segmento · aceita todos os valores do catálogo · é tolerante a caixa e espaços · cai no padrão para lixo de entrada … |
 | `src/test/luckyWheelPayoutComparison.simulation.test.ts` | 15 | funções estatísticas · erf é ímpar e limitada · normalCdf bate com valores tabelados · tTestPValue é monotônica e sempre em [0,1] … |
 | `src/test/sequenceProcedureAuthoring.test.ts` | 15 | validateProcedureDraft · aceita um rascunho mínimo válido · exige título · exige o mínimo de etapas … |
 | `src/test/auctionService.test.ts` | 14 | auctionService · lista apenas leilões públicos, do que acaba antes para o que acaba depois · devolve lista vazia quando a consulta não traz nada · lança o erro do banco em vez de mostrar leilão vazio … |
+| `src/test/departmentWarService.test.ts` | 14 | departmentWarService.settle · encerra a guerra e devolve o resultado do banco · recusa do banco vira falha com motivo legível · resposta sem corpo não é tratada como sucesso … |
 | `src/test/gestoEAtalhosDesligaveis.test.tsx` | 14 | gesto de voltar (etapa 138) · volta no deslize limpo a partir da borda · não volta quando o toque nasce dentro de um campo · não volta quando o toque nasce em área com rolagem horizontal … |
 | `src/test/luckyWheelPayoutCsv.simulation.test.ts` | 14 | buildPayoutCsv — estrutura · emite as quatro seções na ordem esperada · é determinístico para o mesmo relatório e metadados · suporta relatório totalmente vazio sem quebrar as seções … |
 | `src/test/predictionAdmin.simulation.test.ts` | 14 | predictionAdmin — validação de rascunho · aceita um rascunho saudável · rejeita pergunta curta, longa e descrição excessiva · rejeita opções insuficientes, duplicadas, excessivas ou longas … |
@@ -3926,6 +3929,8 @@ _nenhum item encontrado_
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
 | `src/test/luckyWheelService.test.ts` | 12 | luckyWheelService · getPrizes · devolve a lista vinda da RPC · trata lista nula como vazia … |
+| `src/test/passwordResetService.test.ts` | 12 | passwordResetService · pede a redefinição em nome do usuário logado · sem sessão não chama o banco · recusa do banco propaga … |
+| `src/test/seasonalEventsService.test.ts` | 12 | seasonalEventsService.incrementProgress · não faz nada quando o desafio não existe · soma ao progresso existente · fecha a conquista ao atingir a meta … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
 | `src/test/socialFeedService.test.ts` | 12 | socialFeedService · getRecentActivities · devolve vazio sem consultar perfis quando não há evento · junta o nome do autor ao evento de auditoria … |
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
@@ -3933,6 +3938,7 @@ _nenhum item encontrado_
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
+| `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
 | `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
@@ -3941,6 +3947,7 @@ _nenhum item encontrado_
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
+| `src/test/competencyService.test.ts` | 10 | competencyService.getUserCompetencies · usuário sem histórico recebe as 6 áreas zeradas · conhecimento técnico soma aulas concluídas e nota média · nunca passa de 100 mesmo com muito histórico … |
 | `src/test/diaLocal.test.ts` | 10 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
@@ -3973,6 +3980,7 @@ _nenhum item encontrado_
 | `src/test/loggingRedacao.test.ts` | 8 | logger: redação de PII e envio ao Sentry · não guarda e-mail, senha nem token no buffer em memória · reporta o erro ao Sentry com o contexto como tag · envolve mensagem sem Error num Error, para o Sentry ter stack … |
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
+| `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/questBuilderEdicao.test.tsx` | 8 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
@@ -4129,15 +4137,7 @@ _nenhum item encontrado_
 | `src/test/notificationCenterKeyboard.test.tsx` | 4 | NotificationCenter com aviso sem data.url · navega para o leilao ao acionar o aviso · Enter no botao Excluir exclui, nao navega · Enter no proprio aviso navega |
 | `src/test/nr1Export.simulation.test.ts` | 4 | Exportação NR-1 (simulação combinatória) · nunca emite célula vazia ou  · marca plano obrigatório exatamente para riscos alto e crítico · gera nome de arquivo seguro para recortes com acentos e símbolos |
 | `src/test/origemVoltarRegistrada.test.tsx` | 4 | origem registrada ao navegar · aceita caminho interno com busca · recusa URL externa e protocolo-relativa · sem o registro (navegacao normal) devolve null |
-| `src/test/passkeysPanel.test.tsx` | 4 | PasskeysPanel — cadastro so quando o login por passkey funciona · libera o cadastro quando a funcao esta publicada e a conta nao exige segundo fator · bloqueia o cadastro e explica quando a conta exige verificacao em duas etapas · bloqueia o cadastro quando a funcao nao esta liberada no ambiente |
-| `src/test/politicaHistorico.test.ts` | 4 | politica de historico da navegacao (etapa 35) · trocar de area usa replace, sem empilhar historico · tocar na area ja ativa nao navega e volta ao topo · cinco toques na area ativa nao criam nenhuma entrada nova |
-| `src/test/profilesServiceEconomyKind.test.ts` | 4 | profilesService — kind das RPCs de economia · addXp sem evento usa kind aceito pela RPC · addCoins sem evento usa kind aceito pela RPC · addXp com evento respeita o kind informado |
-| `src/test/progressoImportacao.test.tsx` | 4 | progresso da importacao de campanhas (etapa 69) · informa a contagem crescente e termina no total de linhas · para assim que o usuario cancela · mantem deduplicacao e numeracao das linhas em lotes |
-| `src/test/pulseSus187.test.ts` | 4 | etapa 187 - SUS no motor de Pulse · reconhece a pesquisa SUS e calcula o score de cada resposta · pesquisa comum nao ganha score SUS · resposta incompleta e descartada, nao vira zero |
-| `src/test/questCriaAtomica164.test.tsx` | 4 | criar quest com etapas (etapa 164) · nova tentativa depois de falha nas etapas nao cria outra quest · quando a quest nao pode ser desfeita, a nova tentativa reaproveita o id criado · sucesso grava as etapas na ordem certa |
-| `src/test/reducedMotion.test.ts` | 4 | preferência de menos movimento · o app inteiro está sob MotionConfig que respeita sistema e toggle do app · o CSS continua cobrindo animação declarativa · a barra inferior mobile é montada num lugar só |
-| `src/test/resgateComprovante.test.tsx` | 4 | comprovante do resgate · mostra resgate enviado com protocolo e saldo novo · continuar na loja fecha o comprovante · ver meus resgates leva para a aba de historico |
-| … +79 linhas — lista completa em `context.json` | | |
+| … +87 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

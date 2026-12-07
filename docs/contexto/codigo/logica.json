@@ -5568,7 +5568,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5902,7 +5902,7 @@
     "components/manager",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6114,7 +6114,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6478,7 +6478,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7099,7 +7099,7 @@
    "usado_por_modulos": [
     "components/admin"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7125,7 +7125,7 @@
    "usado_por_modulos": [
     "components/admin"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7811,7 +7811,7 @@
     "seasonalEventsService"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 202,
    "tabelas": [
     "seasonal_challenges",
     "seasonal_events",
@@ -7828,7 +7828,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7894,7 +7894,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 395,
+ "total": 403,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 386
+  "unit": 394
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 374
+   "arquivos": 382
   },
   {
    "padrao": "outro",
@@ -495,6 +495,15 @@
    "casos": 14
   },
   {
+   "arquivo": "src/test/bossBattleService.test.ts",
+   "tipo": "unit",
+   "linhas": 134,
+   "testa": [
+    "src/services/bossBattleService.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "src/test/bossDepartmentComparison.simulation.test.ts",
    "tipo": "unit",
    "linhas": 125,
@@ -888,6 +897,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/test/competencyService.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/services/competencyService.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/test/confirmacaoNomeadaAcoes.test.tsx",
    "tipo": "unit",
    "linhas": 46,
@@ -984,6 +1002,15 @@
     "src/lib/departmentWarConfig.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "src/test/departmentWarService.test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/services/departmentWarService.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "src/test/destaqueNotificacao174.test.tsx",
@@ -1447,6 +1474,15 @@
     "src/lib/requestId.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/test/ipWhitelistService.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/services/ipWhitelistService.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/test/kudosDestinatarioEEnvio.test.tsx",
@@ -2101,6 +2137,24 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/passwordResetService.test.ts",
+   "tipo": "unit",
+   "linhas": 112,
+   "testa": [
+    "src/services/passwordResetService.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "src/test/pdiGeneratorService.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/services/pdiGeneratorService.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/test/pendingTwoFactor.test.ts",
    "tipo": "unit",
    "linhas": 56,
@@ -2628,6 +2682,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/seasonalEventsService.test.ts",
+   "tipo": "unit",
+   "linhas": 143,
+   "testa": [
+    "src/services/seasonalEventsService.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/test/semanaLiga.test.ts",
    "tipo": "unit",
    "linhas": 55,
@@ -2681,6 +2744,15 @@
     "src/lib/sequenceGame.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/test/sequenceGameService.test.ts",
+   "tipo": "unit",
+   "linhas": 181,
+   "testa": [
+    "src/services/sequenceGameService.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/test/sequenceProcedureAuthoring.test.ts",
@@ -3960,19 +4032,23 @@
   "src/services/behavioralBadges/badges.ts": 1,
   "src/services/behavioralBadges/types.ts": 1,
   "src/services/bingoService.ts": 1,
+  "src/services/bossBattleService.ts": 1,
   "src/services/celebrationsService.ts": 1,
   "src/services/certificationsService.ts": 1,
   "src/services/checkinsService.ts": 1,
   "src/services/climateSurveyService.ts": 3,
   "src/services/comboService.ts": 1,
+  "src/services/competencyService.ts": 1,
   "src/services/continuousEngagementService.ts": 1,
   "src/services/demographicsService.ts": 1,
+  "src/services/departmentWarService.ts": 1,
   "src/services/developmentPlanService.ts": 1,
   "src/services/duelsService.ts": 1,
   "src/services/engagementDiagnosticsService.ts": 1,
   "src/services/enpsService.ts": 1,
   "src/services/feedbackService.ts": 2,
   "src/services/goalsService.ts": 1,
+  "src/services/ipWhitelistService.ts": 1,
   "src/services/kudosService.ts": 1,
   "src/services/leaguesService.ts": 2,
   "src/services/loggingService.ts": 2,
@@ -3984,6 +4060,8 @@
   "src/services/notificationsService.ts": 3,
   "src/services/nr1RiskService.ts": 3,
   "src/services/onboardingService.ts": 2,
+  "src/services/passwordResetService.ts": 1,
+  "src/services/pdiGeneratorService.ts": 1,
   "src/services/positionsService.ts": 1,
   "src/services/predictionMarketService.ts": 10,
   "src/services/predictiveFeedbackService.ts": 2,
@@ -3994,6 +4072,8 @@
   "src/services/quizStatsService.ts": 1,
   "src/services/rbacService.ts": 1,
   "src/services/savedFiltersService.ts": 1,
+  "src/services/seasonalEventsService.ts": 1,
+  "src/services/sequenceGameService.ts": 1,
   "src/services/shopService.ts": 7,
   "src/services/socialFeedService.ts": 1,
   "src/services/tradingCardsService.ts": 1,
@@ -4256,27 +4336,21 @@
    "src/services/behavioralBadges/index.ts",
    "src/services/behavioralBadgesService.ts",
    "src/services/boardTrailService.ts",
-   "src/services/bossBattleService.ts",
    "src/services/bossWinRateGoalService.ts",
    "src/services/campaignImportService.ts",
    "src/services/campaignTeamsService.ts",
    "src/services/churnPredictionService.ts",
-   "src/services/competencyService.ts",
    "src/services/dailyWagerService.ts",
    "src/services/departmentsService.ts",
    "src/services/departmentWarAdminService.ts",
-   "src/services/departmentWarService.ts",
    "src/services/engagementReportsService.ts",
    "src/services/executiveService.ts",
    "src/services/highPotentialService.ts",
-   "src/services/ipWhitelistService.ts",
    "src/services/lightningQuizService.ts",
    "src/services/moodTrackerService.ts",
    "src/services/oneOnOnePreparationService.ts",
    "src/services/opinionsService.ts",
    "src/services/organizationService.ts",
-   "src/services/passwordResetService.ts",
-   "src/services/pdiGeneratorService.ts",
    "src/services/pdiService.ts",
    "src/services/permissionsService.ts",
    "src/services/postmortemActionsService.ts",
@@ -4286,9 +4360,7 @@
    "src/services/quizService.ts",
    "src/services/salesCampaignsService.ts",
    "src/services/scratchCardService.ts",
-   "src/services/seasonalEventsService.ts",
    "src/services/securityService.ts",
-   "src/services/sequenceGameService.ts",
    "src/services/slaTargetsService.ts",
    "src/services/successionService.ts",
    "src/services/tournamentService.ts",

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (374)",
+   "co-localizado (*.test) (382)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: conquista sazonal conclui na primeira ocorrência (A23) (#534)",
    "fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)",
    "fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)",
    "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)",
-   "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)",
-   "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)"
+   "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

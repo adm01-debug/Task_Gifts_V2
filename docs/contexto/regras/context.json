@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b1c641c79c3b29019dd424ecce53b84ed26d75e4",
+  "sha": "2c9a2f6dcf7ebb41c3ebb13eb2c3d24bc7da8873",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 01:20 UTC",
-  "files_total": 1964,
-  "code_files": 1844,
-  "code_lines": 317486
+  "generated_at": "2026-12-07 01:57 UTC",
+  "files_total": 1972,
+  "code_files": 1852,
+  "code_lines": 318503
  },
  "version": "1.3.2",
- "facts_hash": "b7e6b208fc23be14",
+ "facts_hash": "dfea640898c9d562",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 720,
+   ".ts": 728,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56263,7 +56263,7 @@
   {
    "module": "src/services",
    "files": 104,
-   "lines": 23370,
+   "lines": 23378,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 373,
-   "lines": 43458,
+   "files": 381,
+   "lines": 44467,
    "tables": [
     "kudos",
     "profiles"
@@ -56740,6 +56740,7 @@
     "src/test/bossAutoHooks.simulation.test.ts",
     "src/test/bossBattle.simulation.test.ts",
     "src/test/bossBattlePlanner.simulation.test.ts",
+    "src/test/bossBattleService.test.ts",
     "src/test/bossDepartmentComparison.simulation.test.ts",
     "src/test/bossDepartmentComparisonExport.simulation.test.ts",
     "src/test/bossHistory.simulation.test.ts",
@@ -56781,8 +56782,7 @@
     "src/test/climateSurveyService.test.ts",
     "src/test/climateSurveysFlow.test.tsx",
     "src/test/codigoSuporte192.test.tsx",
-    "src/test/confirmacaoNomeadaAcoes.test.tsx",
-    "src/test/continuousEngagement.simulation.test.ts"
+    "src/test/competencyService.test.ts"
    ]
   },
   {
@@ -91178,6 +91178,66 @@
     "name": "suggestTotalHp sempre gera um plano publicável quando há capacidade"
    },
    {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "bossBattleService.dealDamage"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "envia dedupe, origem e multiplicador padrão"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "repetição do mesmo evento não soma dano de novo"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "dano excedente é contabilizado como desperdiçado"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "recusa do banco devolve o motivo"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "resposta vazia vira dano zero, não estoura"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "erro de transporte propaga"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "bossBattleService.settle"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "devolve a premiação apurada no banco"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "apuração repetida não paga de novo"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "resposta vazia vira zeros sem estourar"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "bossBattleService.leaderboard"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "converte as linhas do banco para o formato da tela"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "ranking vazio devolve lista vazia"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "erro propaga para a tela poder avisar"
+   },
+   {
     "file": "src/test/bossDepartmentComparison.simulation.test.ts",
     "name": "compareDepartments — simulação massiva"
    },
@@ -92886,6 +92946,46 @@
     "name": "codigo curto tem 8 caracteres sem hifens"
    },
    {
+    "file": "src/test/competencyService.test.ts",
+    "name": "competencyService.getUserCompetencies"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "usuário sem histórico recebe as 6 áreas zeradas"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "conhecimento técnico soma aulas concluídas e nota média"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "nunca passa de 100 mesmo com muito histórico"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "tarefas de dificuldade maior pesam mais"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "tarefa com dificuldade desconhecida não quebra a conta"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "elogios recebidos movem colaboração e liderança"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "conquistas de liderança e sociais contam para liderança"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "sequência de presença alimenta disciplina"
+   },
+   {
+    "file": "src/test/competencyService.test.ts",
+    "name": "todas as áreas têm teto 100"
+   },
+   {
     "file": "src/test/confirmacaoNomeadaAcoes.test.tsx",
     "name": "ações destrutivas usam o diálogo nomeado, não o popup do navegador"
    },
@@ -93388,6 +93488,62 @@
    {
     "file": "src/test/departmentWarConfig.simulation.test.ts",
     "name": "e deterministico: mesma entrada, mesmo parecer"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "departmentWarService.settle"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "encerra a guerra e devolve o resultado do banco"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "recusa do banco vira falha com motivo legível"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "resposta sem corpo não é tratada como sucesso"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "erro de transporte propaga em vez de virar "
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "sucesso só quando o banco devolve success === true"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "departmentWarService.syncHeadcount"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "sincroniza o efetivo pela RPC"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "guerra encerrada devolve o motivo"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "erro de transporte propaga"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "departmentWarService leituras"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "lista vazia quando não há guerras"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "feed vazio quando não há itens"
+   },
+   {
+    "file": "src/test/departmentWarService.test.ts",
+    "name": "métricas vazias"
    },
    {
     "file": "src/test/destaqueNotificacao174.test.tsx",
@@ -95068,6 +95224,50 @@
    {
     "file": "src/test/invokeEdgeSafe.simulation.test.ts",
     "name": "tempo total de espera com 3 tentativas fica abaixo de 3s"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "ipWhitelistService"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "lista vazia quando nenhum IP foi liberado"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "registra quem liberou o IP"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "erro ao liberar propaga"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "resposta vazia ao liberar vira erro legível"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "atualização de IP inexistente vira erro legível"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "alternar status desliga o IP"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "logs vazios não estouram"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "consulta se o IP está liberado"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "aceita IPv4, IPv6 e faixa CIDR"
+   },
+   {
+    "file": "src/test/ipWhitelistService.test.ts",
+    "name": "recusa endereço fora da faixa e texto livre"
    },
    {
     "file": "src/test/kudosDestinatarioEEnvio.test.tsx",
@@ -97354,6 +97554,86 @@
     "name": "bloqueia o cadastro quando a funcao nao esta liberada no ambiente"
    },
    {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "passwordResetService"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "pede a redefinição em nome do usuário logado"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "sem sessão não chama o banco"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "recusa do banco propaga"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "aprova e devolve o token de redefinição"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "envia observação vazia como ausente ao aprovar"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "rejeita e devolve o motivo do banco"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "sem sessão não tem pedido pendente"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "detecta pedido pendente"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "sem pedidos pendentes devolve false"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "contagem do selo usa a contagem exata do banco"
+   },
+   {
+    "file": "src/test/passwordResetService.test.ts",
+    "name": "contagem nula vira 0"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "pdiGeneratorService.generatePDIFromNineBox"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "gera plano com as ações do quadrante"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "cita o quadrante e as áreas de desenvolvimento no texto do plano"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "não cita áreas quando nenhuma é informada"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "recusa posição fora do 9-Box sem gravar nada"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "propaga falha ao criar o plano e não cria ações soltas"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "propaga falha ao criar as ações"
+   },
+   {
+    "file": "src/test/pdiGeneratorService.test.ts",
+    "name": "prévia do quadrante existe para todos os 9 e não para fora da faixa"
+   },
+   {
     "file": "src/test/pendingTwoFactor.test.ts",
     "name": "login aguardando segundo fator"
    },
@@ -99090,6 +99370,54 @@
     "name": "nunca retorna índice fora do intervalo, mesmo com pesos zerados"
    },
    {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "seasonalEventsService.incrementProgress"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "não faz nada quando o desafio não existe"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "soma ao progresso existente"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "fecha a conquista ao atingir a meta"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "não reabre nem reescreve a data de conclusão já registrada"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "cria o progresso na primeira ocorrência"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "já conclui quando o primeiro incremento atinge a meta"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "seasonalEventsService.incrementByMetricKey"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "não consulta desafios quando não há evento ativo"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "incrementa cada desafio do evento ativo"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "seasonalEventsService.claimReward"
+   },
+   {
+    "file": "src/test/seasonalEventsService.test.ts",
+    "name": "devolve o crédito calculado no banco"
+   },
+   {
     "file": "src/test/semanaLiga.test.ts",
     "name": "semanaLiga"
    },
@@ -99308,6 +99636,74 @@
    {
     "file": "src/test/sequenceGame.simulation.test.ts",
     "name": "renumera posições sequencialmente a partir de 1"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "sequenceGameService.submit"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "envia a ordem escolhida e devolve o resultado do servidor"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "nunca envia duração negativa"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "arredonda a duração fracionária"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "resposta vazia do servidor vira falha controlada"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "propaga o erro do servidor"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "sequenceGameService.history"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "devolve lista vazia quando não há tentativas"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "limita no máximo 50 tentativas"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "nunca pede menos de uma tentativa"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "propaga erro de leitura"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "sequenceGameService (autoria)"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "salva procedimento com etapas em uma única chamada"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "resposta vazia ao salvar vira falha controlada"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "recusa do servidor ao salvar propaga"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "exclui o procedimento pelo id"
+   },
+   {
+    "file": "src/test/sequenceGameService.test.ts",
+    "name": "limita a janela do relatório entre 1 e 365 dias"
    },
    {
     "file": "src/test/sequenceProcedureAuthoring.test.ts",
@@ -162699,7 +163095,7 @@
   },
   "src/services/seasonalEventsService.ts": {
    "path": "src/services/seasonalEventsService.ts",
-   "lines": 194,
+   "lines": 202,
    "exports": [
     "interface SeasonalEvent",
     "interface SeasonalChallenge",
@@ -165516,6 +165912,28 @@
     "suggestTotalHp sempre gera um plano publicável quando há capacidade"
    ]
   },
+  "src/test/bossBattleService.test.ts": {
+   "path": "src/test/bossBattleService.test.ts",
+   "lines": 134,
+   "is_test": true,
+   "tests": [
+    "bossBattleService.dealDamage",
+    "envia dedupe, origem e multiplicador padrão",
+    "repetição do mesmo evento não soma dano de novo",
+    "dano excedente é contabilizado como desperdiçado",
+    "recusa do banco devolve o motivo",
+    "resposta vazia vira dano zero, não estoura",
+    "erro de transporte propaga",
+    "bossBattleService.settle",
+    "devolve a premiação apurada no banco",
+    "apuração repetida não paga de novo",
+    "resposta vazia vira zeros sem estourar",
+    "bossBattleService.leaderboard",
+    "converte as linhas do banco para o formato da tela",
+    "ranking vazio devolve lista vazia",
+    "erro propaga para a tela poder avisar"
+   ]
+  },
   "src/test/bossDepartmentComparison.simulation.test.ts": {
    "path": "src/test/bossDepartmentComparison.simulation.test.ts",
    "lines": 125,
@@ -166301,6 +166719,23 @@
     "codigo curto tem 8 caracteres sem hifens"
    ]
   },
+  "src/test/competencyService.test.ts": {
+   "path": "src/test/competencyService.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "tests": [
+    "competencyService.getUserCompetencies",
+    "usuário sem histórico recebe as 6 áreas zeradas",
+    "conhecimento técnico soma aulas concluídas e nota média",
+    "nunca passa de 100 mesmo com muito histórico",
+    "tarefas de dificuldade maior pesam mais",
+    "tarefa com dificuldade desconhecida não quebra a conta",
+    "elogios recebidos movem colaboração e liderança",
+    "conquistas de liderança e sociais contam para liderança",
+    "sequência de presença alimenta disciplina",
+    "todas as áreas têm teto 100"
+   ]
+  },
   "src/test/confirmacaoNomeadaAcoes.test.tsx": {
    "path": "src/test/confirmacaoNomeadaAcoes.test.tsx",
    "lines": 46,
@@ -166532,6 +166967,27 @@
     "bloqueia chave de metrica invalida",
     "alerta (sem bloquear) sobre custo elevado",
     "e deterministico: mesma entrada, mesmo parecer"
+   ]
+  },
+  "src/test/departmentWarService.test.ts": {
+   "path": "src/test/departmentWarService.test.ts",
+   "lines": 123,
+   "is_test": true,
+   "tests": [
+    "departmentWarService.settle",
+    "encerra a guerra e devolve o resultado do banco",
+    "recusa do banco vira falha com motivo legível",
+    "resposta sem corpo não é tratada como sucesso",
+    "erro de transporte propaga em vez de virar ",
+    "sucesso só quando o banco devolve success === true",
+    "departmentWarService.syncHeadcount",
+    "sincroniza o efetivo pela RPC",
+    "guerra encerrada devolve o motivo",
+    "erro de transporte propaga",
+    "departmentWarService leituras",
+    "lista vazia quando não há guerras",
+    "feed vazio quando não há itens",
+    "métricas vazias"
    ]
   },
   "src/test/destaqueNotificacao174.test.tsx": {
@@ -167410,6 +167866,24 @@
     "política de retry",
     "só repete falhas transitórias — nunca 429 nem 4xx de cliente",
     "tempo total de espera com 3 tentativas fica abaixo de 3s"
+   ]
+  },
+  "src/test/ipWhitelistService.test.ts": {
+   "path": "src/test/ipWhitelistService.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "ipWhitelistService",
+    "lista vazia quando nenhum IP foi liberado",
+    "registra quem liberou o IP",
+    "erro ao liberar propaga",
+    "resposta vazia ao liberar vira erro legível",
+    "atualização de IP inexistente vira erro legível",
+    "alternar status desliga o IP",
+    "logs vazios não estouram",
+    "consulta se o IP está liberado",
+    "aceita IPv4, IPv6 e faixa CIDR",
+    "recusa endereço fora da faixa e texto livre"
    ]
   },
   "src/test/kudosDestinatarioEEnvio.test.tsx": {
@@ -168690,6 +169164,40 @@
     "bloqueia o cadastro quando a funcao nao esta liberada no ambiente"
    ]
   },
+  "src/test/passwordResetService.test.ts": {
+   "path": "src/test/passwordResetService.test.ts",
+   "lines": 112,
+   "is_test": true,
+   "tests": [
+    "passwordResetService",
+    "pede a redefinição em nome do usuário logado",
+    "sem sessão não chama o banco",
+    "recusa do banco propaga",
+    "aprova e devolve o token de redefinição",
+    "envia observação vazia como ausente ao aprovar",
+    "rejeita e devolve o motivo do banco",
+    "sem sessão não tem pedido pendente",
+    "detecta pedido pendente",
+    "sem pedidos pendentes devolve false",
+    "contagem do selo usa a contagem exata do banco",
+    "contagem nula vira 0"
+   ]
+  },
+  "src/test/pdiGeneratorService.test.ts": {
+   "path": "src/test/pdiGeneratorService.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "pdiGeneratorService.generatePDIFromNineBox",
+    "gera plano com as ações do quadrante",
+    "cita o quadrante e as áreas de desenvolvimento no texto do plano",
+    "não cita áreas quando nenhuma é informada",
+    "recusa posição fora do 9-Box sem gravar nada",
+    "propaga falha ao criar o plano e não cria ações soltas",
+    "propaga falha ao criar as ações",
+    "prévia do quadrante existe para todos os 9 e não para fora da faixa"
+   ]
+  },
   "src/test/pendingTwoFactor.test.ts": {
    "path": "src/test/pendingTwoFactor.test.ts",
    "lines": 56,
@@ -169784,6 +170292,25 @@
     "nunca retorna índice fora do intervalo, mesmo com pesos zerados"
    ]
   },
+  "src/test/seasonalEventsService.test.ts": {
+   "path": "src/test/seasonalEventsService.test.ts",
+   "lines": 143,
+   "is_test": true,
+   "tests": [
+    "seasonalEventsService.incrementProgress",
+    "não faz nada quando o desafio não existe",
+    "soma ao progresso existente",
+    "fecha a conquista ao atingir a meta",
+    "não reabre nem reescreve a data de conclusão já registrada",
+    "cria o progresso na primeira ocorrência",
+    "já conclui quando o primeiro incremento atinge a meta",
+    "seasonalEventsService.incrementByMetricKey",
+    "não consulta desafios quando não há evento ativo",
+    "incrementa cada desafio do evento ativo",
+    "seasonalEventsService.claimReward",
+    "devolve o crédito calculado no banco"
+   ]
+  },
   "src/test/semanaLiga.test.ts": {
    "path": "src/test/semanaLiga.test.ts",
    "lines": 55,
@@ -169896,6 +170423,30 @@
     "reordena corretamente para frente e para trás",
     "é uma cópia inerte para índices inválidos",
     "renumera posições sequencialmente a partir de 1"
+   ]
+  },
+  "src/test/sequenceGameService.test.ts": {
+   "path": "src/test/sequenceGameService.test.ts",
+   "lines": 181,
+   "is_test": true,
+   "tests": [
+    "sequenceGameService.submit",
+    "envia a ordem escolhida e devolve o resultado do servidor",
+    "nunca envia duração negativa",
+    "arredonda a duração fracionária",
+    "resposta vazia do servidor vira falha controlada",
+    "propaga o erro do servidor",
+    "sequenceGameService.history",
+    "devolve lista vazia quando não há tentativas",
+    "limita no máximo 50 tentativas",
+    "nunca pede menos de uma tentativa",
+    "propaga erro de leitura",
+    "sequenceGameService (autoria)",
+    "salva procedimento com etapas em uma única chamada",
+    "resposta vazia ao salvar vira falha controlada",
+    "recusa do servidor ao salvar propaga",
+    "exclui o procedimento pelo id",
+    "limita a janela do relatório entre 1 e 365 dias"
    ]
   },
   "src/test/sequenceProcedureAuthoring.test.ts": {
@@ -176896,10 +177447,27 @@
   }
  },
  "git": {
-  "sha": "b1c641c79c3b29019dd424ecce53b84ed26d75e4",
+  "sha": "2c9a2f6dcf7ebb41c3ebb13eb2c3d24bc7da8873",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2c9a2f6",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: conquista sazonal conclui na primeira ocorrência (A23) (#534)",
+    "files": [
+     "src/services/seasonalEventsService.ts",
+     "src/test/bossBattleService.test.ts",
+     "src/test/competencyService.test.ts",
+     "src/test/departmentWarService.test.ts",
+     "src/test/ipWhitelistService.test.ts",
+     "src/test/passwordResetService.test.ts",
+     "src/test/pdiGeneratorService.test.ts",
+     "src/test/seasonalEventsService.test.ts",
+     "src/test/sequenceGameService.test.ts"
+    ]
+   },
    {
     "sha": "b1c641c",
     "date": "2026-12-06",
@@ -177423,26 +177991,11 @@
     "files": [
      "src/components/admin/PositionsManager.tsx"
     ]
-   },
-   {
-    "sha": "96912de",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: hover no toque, dimensoes de imagem e eNPS mobile (anexo A lote 4) (#492)",
-    "files": [
-     "index.html",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/shop/RewardCard.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/services/certificationsService.ts",
-    3
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
     3
    ],
    [
@@ -177452,6 +178005,10 @@
    [
     "src/pages/PersonalStats.tsx",
     3
+   ],
+   [
+    "src/services/seasonalEventsService.ts",
+    2
    ],
    [
     "src/pages/LearningTrails.tsx",
@@ -177482,15 +178039,15 @@
     2
    ],
    [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    2
+   ],
+   [
     "src/components/admin/telemetry/TelemetryCharts.tsx",
     2
    ],
    [
     "src/components/manager/TeamCompetencyDashboard.tsx",
-    2
-   ],
-   [
-    "src/components/shop/RewardCard.tsx",
     2
    ],
    [
