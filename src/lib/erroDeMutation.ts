@@ -120,6 +120,39 @@ export function descreverErroDeMutation(
   };
 }
 
+/** Texto curto para o usuario. Categorias de sessao/permissao explicam o porque. */
+const TEXTO_POR_CATEGORIA: Record<CategoriaDeErro, string> = {
+  auth_expired: "Sua sessão expirou. Entre novamente para concluir a ação.",
+  forbidden: "Você não tem permissão para essa ação.",
+  not_found: "O item não existe mais. Atualize a página.",
+  rate_limited: "Muitas tentativas em pouco tempo. Aguarde um instante.",
+  payment_required: "Esta ação precisa de um plano ativo.",
+  bad_request: "Os dados enviados não foram aceitos. Revise e tente de novo.",
+  server_error: "O servidor falhou ao concluir a ação. Tente novamente.",
+  network: "Sem conexão com o servidor. Verifique a rede e tente de novo.",
+  bug: "Não foi possível concluir a ação. Tente novamente.",
+};
+
+/**
+ * Etapa 86: mensagem do aviso global de falha de mutation.
+ *
+ * Devolve `null` quando a mutation declara o proprio `onError` — nesse caso o
+ * toast local ja explica o erro e um segundo aviso seria ruido. E o mesmo
+ * `MutationCache` da etapa 194 que chama isto, entao nenhum hook precisou mudar.
+ */
+export function mensagemDeErroDeMutation(
+  erro: unknown,
+  mutation: Pick<Mutation<unknown, unknown, unknown, unknown>, "options">,
+): string | null {
+  try {
+    if (mutation.options.onError) return null;
+    const { categoria } = descreverErroDeMutation(erro, mutation, "/");
+    return TEXTO_POR_CATEGORIA[categoria] ?? TEXTO_POR_CATEGORIA.bug;
+  } catch {
+    return TEXTO_POR_CATEGORIA.bug;
+  }
+}
+
 /** Chamado pelo `MutationCache` global. Nunca lanca. */
 export function registrarErroDeMutation(
   erro: unknown,
