@@ -4145,6 +4145,7 @@
    "src/services/permissionsService.ts"
   ],
   "src/hooks/usePositions.ts": [
+   "src/lib/errorMessages.ts",
    "src/services/positionsService.ts"
   ],
   "src/hooks/usePredictionMarkets.ts": [

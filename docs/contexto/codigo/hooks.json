@@ -3399,7 +3399,7 @@
     "useUserPositions",
     "useUserTaskStats"
    ],
-   "linhas": 274,
+   "linhas": 275,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

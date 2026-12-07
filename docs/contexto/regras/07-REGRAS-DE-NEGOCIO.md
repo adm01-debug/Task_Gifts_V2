@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `aa5ce509d2` · branch `main` · 2026-12-07 17:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e9c7cfcb8` · branch `main` · 2026-12-07 17:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2578,7 +2578,7 @@ _nenhum item encontrado_
   ```
 - **applyTemplate(planId: string, templateId: string)** — `src/services/pdiService.ts`
   ```
-  const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template not found'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'PDIServ …
+  const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template não encontrado.'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'P …
   ```
 - **applyPenalty(userId: string, taskScoreId: string, penaltyType: string, xpDeducted: number, coinsDeducted: number = 0, reason?: string)** — `src/services/positionsService.ts`
   ```
@@ -3784,17 +3784,6 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
 | Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
-| Erro ao aplicar penalidade: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao atribuir cargo: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao atualizar cargo: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao atualizar regra: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao atualizar tarefa: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao concluir tarefa: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao criar cargo: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao criar regra: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao criar tarefa: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao remover cargo: ${error.message} | `src/hooks/usePositions.ts` |
-| Erro ao remover tarefa: ${error.message} | `src/hooks/usePositions.ts` |
 | Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
 | Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao enviar resposta | `src/hooks/usePulseSurveys.ts` |
@@ -3802,7 +3791,18 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +245 linhas — lista completa em `context.json` | |
+| Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
+| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
+| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
+| ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
+| useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
+| Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
+| Erro ao completar módulo | `src/hooks/useTrails.ts` |
+| Erro ao criar trilha | `src/hooks/useTrails.ts` |
+| Código inválido | `src/hooks/useTwoFactor.ts` |
+| Erro ao configurar 2FA | `src/hooks/useTwoFactor.ts` |
+| … +234 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

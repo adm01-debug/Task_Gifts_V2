@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `aa5ce509d2b072c077dcdea2a37759454125d0d6` (2026-12-07T14:25:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c` (2026-12-07T14:39:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2069 |
 | arquivos_codigo | 1609 |
-| linhas_codigo | 291453 |
+| linhas_codigo | 291483 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,9 +298,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13613 nós · 36031 arestas · 979 comunidades · grafo do commit `aa5ce509`
-- comunidades maiores: lucide-react (295), react (256), vitest (252), Badge (222), skeleton.tsx (211), client.ts (158), empty-state.tsx (132), ref_node_fs (130), badge.tsx (128), useRBAC (112), cn (112), MobileDrawer.tsx (110)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
+- 13615 nós · 36049 arestas · 936 comunidades · grafo do commit `8e9c7cfc`
+- comunidades maiores: card.tsx (302), react (255), vitest (193), @tanstack/react-query (178), @testing-library/react (172), select.tsx (163), CardDescription (161), skeleton.tsx (155), cn (135), Shop.tsx (111), useAuth (104), react-router-dom (102)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -314,8 +314,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/index.css (17)
 - src/pages/QuestBuilder.tsx (16)
 - src/components/GlobalSearch.tsx (15)
+- src/pages/Auth.tsx (15)
 - src/pages/IncidentMetrics.tsx (15)
-- src/pages/Auth.tsx (14)
 - src/pages/TrailDetail.tsx (14)
 - src/components/shop/RewardCard.tsx (13)
 - src/pages/Index.tsx (13)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `8e9c7cf` fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)
 - 2026-12-07 `aa5ce50` perf(feed): selecionar so as colunas usadas em audit_logs (etapa 118) (#586)
 - 2026-12-07 `3280c00` fix(a11y): associar rotulos aos controles nos formularios (etapa 111) (#585)
 - 2026-12-07 `7cb7e4b` fix(push): notificacao leva a aba ja aberta para a rota do destino (etapa 62) (#583)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `6c0b265` perf(realtime): canais de liga, placar e evento sazonal com filtro (etapa 30) (#574)
 - 2026-12-07 `496993d` fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)
 - 2026-12-07 `9d4bfd1` fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)
-- 2026-12-07 `8618ca9` perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

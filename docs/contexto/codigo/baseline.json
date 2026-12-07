@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "aa5ce509d2b072c077dcdea2a37759454125d0d6",
+  "commit": "8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c",
   "branch": "main",
-  "data_commit": "2026-12-07T14:25:38-03:00",
+  "data_commit": "2026-12-07T14:39:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8e9c7cf",
+    "data": "2026-12-07",
+    "assunto": "fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)"
+   },
    {
     "sha": "aa5ce50",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "9719538",
     "data": "2026-12-07",
     "assunto": "perf(hooks): tira o polling de 30-60 s onde o realtime ja invalida (etapa 122) (#562)"
-   },
-   {
-    "sha": "13c1761",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): roleta escala no celular e sitemap das rotas publicas (etapas 139 e 155) (#560)"
    }
   ],
   "arquivos_mudados_7d": 2123,
@@ -238,12 +238,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 14
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
@@ -301,18 +301,14 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 1
+    "commits": 300
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2069,
   "arquivos_codigo": 1609,
-  "linhas_codigo": 291453,
+  "linhas_codigo": 291483,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -400,7 +396,7 @@
   },
   "src/hooks": {
    "arquivos": 146,
-   "linhas": 16858
+   "linhas": 16859
   },
   "src/i18n": {
    "arquivos": 2,
@@ -412,7 +408,7 @@
   },
   "src/lib": {
    "arquivos": 137,
-   "linhas": 24683
+   "linhas": 24712
   },
   "src/main.tsx": {
    "arquivos": 1,

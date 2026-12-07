@@ -2000,11 +2000,12 @@
    "exports": [
     "errorHandlers",
     "getErrorMessage",
+    "mapAuthError",
     "showErrorToast",
     "showSuccessToast"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 137,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2015,7 +2016,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/board",
     "hooks",

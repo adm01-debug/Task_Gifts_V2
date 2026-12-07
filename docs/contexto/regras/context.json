@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "aa5ce509d2b072c077dcdea2a37759454125d0d6",
+  "sha": "8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 17:26 UTC",
+  "generated_at": "2026-12-07 17:41 UTC",
   "files_total": 2080,
   "code_files": 1957,
-  "code_lines": 338675
+  "code_lines": 338705
  },
  "version": "1.3.2",
- "facts_hash": "06f83941f9d852c2",
+ "facts_hash": "20b6a07b858d8ff6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55696,7 +55696,7 @@
   {
    "module": "src/hooks",
    "files": 146,
-   "lines": 16858,
+   "lines": 16859,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55909,7 +55909,7 @@
   {
    "module": "src/lib",
    "files": 137,
-   "lines": 24683,
+   "lines": 24712,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -65098,50 +65098,6 @@
    },
    {
     "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao aplicar penalidade: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao atribuir cargo: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao atualizar cargo: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao atualizar regra: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao atualizar tarefa: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao concluir tarefa: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao criar cargo: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao criar regra: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao criar tarefa: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao remover cargo: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
-    "msg": "Erro ao remover tarefa: ${error.message}"
-   },
-   {
-    "file": "src/hooks/usePositions.ts",
     "msg": "Tarefa processada com penalidade de -${result.xp_penalty} XP"
    },
    {
@@ -65734,19 +65690,19 @@
    },
    {
     "file": "src/services/certificationsService.ts",
-    "msg": "Certification details not found"
+    "msg": "Certificado do usuário não encontrado."
    },
    {
     "file": "src/services/certificationsService.ts",
-    "msg": "Certification not found"
+    "msg": "Certificado não encontrado."
    },
    {
     "file": "src/services/certificationsService.ts",
-    "msg": "User certification not found"
+    "msg": "Detalhes do certificado não encontrados."
    },
    {
     "file": "src/services/checkinsService.ts",
-    "msg": "Checkin not found"
+    "msg": "Check-in não encontrado."
    },
    {
     "file": "src/services/checkinsService.ts",
@@ -65766,7 +65722,7 @@
    },
    {
     "file": "src/services/duelsService.ts",
-    "msg": "Duel not found"
+    "msg": "Duelo não encontrado."
    },
    {
     "file": "src/services/duelsService.ts",
@@ -65778,7 +65734,7 @@
    },
    {
     "file": "src/services/enpsService.ts",
-    "msg": "Survey not found"
+    "msg": "Pesquisa não encontrada."
    },
    {
     "file": "src/services/feedbackService.ts",
@@ -65786,11 +65742,7 @@
    },
    {
     "file": "src/services/goalsService.ts",
-    "msg": "Goal not found"
-   },
-   {
-    "file": "src/services/goalsService.ts",
-    "msg": "Key result not found"
+    "msg": "Meta não encontrada."
    },
    {
     "file": "src/services/goalsService.ts",
@@ -65802,11 +65754,15 @@
    },
    {
     "file": "src/services/goalsService.ts",
+    "msg": "Resultado-chave não encontrado."
+   },
+   {
+    "file": "src/services/goalsService.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
     "file": "src/services/ipWhitelistService.ts",
-    "msg": "IP not found"
+    "msg": "IP não encontrado."
    },
    {
     "file": "src/services/ipWhitelistService.ts",
@@ -65814,7 +65770,7 @@
    },
    {
     "file": "src/services/leaguesService.ts",
-    "msg": "Bronze league not found"
+    "msg": "Liga Bronze não encontrada."
    },
    {
     "file": "src/services/mentorshipService.ts",
@@ -65866,7 +65822,7 @@
    },
    {
     "file": "src/services/missionsService.ts",
-    "msg": "Mission not found"
+    "msg": "Missão não encontrada."
    },
    {
     "file": "src/services/missionsService.ts",
@@ -65918,19 +65874,19 @@
    },
    {
     "file": "src/services/pdiService.ts",
-    "msg": "Template not found"
+    "msg": "Template não encontrado."
    },
    {
     "file": "src/services/profilesService.ts",
-    "msg": "Assignment not found"
+    "msg": "Atribuição não encontrada."
    },
    {
     "file": "src/services/profilesService.ts",
-    "msg": "Challenge not found"
+    "msg": "Desafio não encontrado."
    },
    {
     "file": "src/services/profilesService.ts",
-    "msg": "Profile not found"
+    "msg": "Perfil não encontrado."
    },
    {
     "file": "src/services/pulseSurveysService.ts",
@@ -65942,7 +65898,7 @@
    },
    {
     "file": "src/services/questsService.ts",
-    "msg": "Assignment not found"
+    "msg": "Atribuição não encontrada."
    },
    {
     "file": "src/services/questsService.ts",
@@ -65958,11 +65914,11 @@
    },
    {
     "file": "src/services/questsService.ts",
-    "msg": "Quest not found"
+    "msg": "Quest não encontrada."
    },
    {
     "file": "src/services/quizQuestionsService.ts",
-    "msg": "Question not found"
+    "msg": "Questão não encontrada."
    },
    {
     "file": "src/services/quizQuestionsService.ts",
@@ -65998,15 +65954,15 @@
    },
    {
     "file": "src/services/shopService.ts",
-    "msg": "Promotion not found"
+    "msg": "Promoção não encontrada."
    },
    {
     "file": "src/services/shopService.ts",
-    "msg": "Reward not found"
+    "msg": "Recompensa não encontrada."
    },
    {
     "file": "src/services/successionService.ts",
-    "msg": "Position not found"
+    "msg": "Cargo não encontrado."
    },
    {
     "file": "src/services/trailsService.ts",
@@ -88057,7 +88013,7 @@
     "file": "src/services/pdiService.ts",
     "name": "applyTemplate",
     "params": "planId: string, templateId: string",
-    "body": "const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template not found'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'PDIServ …"
+    "body": "const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template não encontrado.'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'P …"
    },
    {
     "file": "src/services/positionsService.ts",
@@ -156177,7 +156133,7 @@
   },
   "src/hooks/usePositions.ts": {
    "path": "src/hooks/usePositions.ts",
-   "lines": 274,
+   "lines": 275,
    "exports": [
     "function usePositions",
     "function useActivePositions",
@@ -156202,17 +156158,6 @@
     "function useUserTaskStats"
    ],
    "errors": [
-    "Erro ao aplicar penalidade: ${error.message}",
-    "Erro ao atribuir cargo: ${error.message}",
-    "Erro ao atualizar cargo: ${error.message}",
-    "Erro ao atualizar regra: ${error.message}",
-    "Erro ao atualizar tarefa: ${error.message}",
-    "Erro ao concluir tarefa: ${error.message}",
-    "Erro ao criar cargo: ${error.message}",
-    "Erro ao criar regra: ${error.message}",
-    "Erro ao criar tarefa: ${error.message}",
-    "Erro ao remover cargo: ${error.message}",
-    "Erro ao remover tarefa: ${error.message}",
     "Tarefa processada com penalidade de -${result.xp_penalty} XP"
    ],
    "status_values": [
@@ -159514,10 +159459,11 @@
   },
   "src/lib/errorMessages.ts": {
    "path": "src/lib/errorMessages.ts",
-   "lines": 108,
+   "lines": 137,
    "exports": [
     "function getErrorMessage",
     "function showErrorToast",
+    "function mapAuthError",
     "function showSuccessToast",
     "const errorHandlers"
    ],
@@ -167079,9 +167025,9 @@
     "verify_certificate"
    ],
    "errors": [
-    "Certification details not found",
-    "Certification not found",
-    "User certification not found"
+    "Certificado do usuário não encontrado.",
+    "Certificado não encontrado.",
+    "Detalhes do certificado não encontrados."
    ],
    "status_values": [
     {
@@ -167222,7 +167168,7 @@
     ]
    },
    "errors": [
-    "Checkin not found",
+    "Check-in não encontrado.",
     "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
@@ -168013,7 +167959,7 @@
     ]
    },
    "errors": [
-    "Duel not found",
+    "Duelo não encontrado.",
     "O duelo mudou e não pode ser restaurado.",
     "Passou do tempo de desfazer. O duelo não foi restaurado."
    ],
@@ -168395,7 +168341,7 @@
     "generate_engagement_snapshot"
    ],
    "errors": [
-    "Survey not found"
+    "Pesquisa não encontrada."
    ],
    "status_values": [
     {
@@ -168691,10 +168637,10 @@
     ]
    },
    "errors": [
-    "Goal not found",
-    "Key result not found",
+    "Meta não encontrada.",
     "Não foi possível criar a meta.",
     "Não foi possível criar o resultado-chave.",
+    "Resultado-chave não encontrado.",
     "Sessão expirada. Entre novamente para continuar."
    ],
    "status_values": [
@@ -168944,7 +168890,7 @@
     "log_ip_access"
    ],
    "errors": [
-    "IP not found",
+    "IP não encontrado.",
     "Não foi possível liberar o IP."
    ],
    "calc_fns": [
@@ -169140,7 +169086,7 @@
     ]
    },
    "errors": [
-    "Bronze league not found"
+    "Liga Bronze não encontrada."
    ],
    "rule_comments": [
     "Log initial placement only if this is the first time (no history row yet)."
@@ -169805,7 +169751,7 @@
    "errors": [
     "A missão ainda não foi concluída.",
     "Esta recompensa já foi resgatada.",
-    "Mission not found",
+    "Missão não encontrada.",
     "Não foi possível atualizar o progresso da missão.",
     "Não foi possível registrar o progresso da missão.",
     "Progresso da missão não encontrado."
@@ -170548,7 +170494,7 @@
     "Não foi possível adicionar o mentor.",
     "Não foi possível criar o check-in.",
     "Não foi possível criar o modelo.",
-    "Template not found"
+    "Template não encontrado."
    ],
    "status_values": [
     {
@@ -170571,7 +170517,7 @@
     {
      "name": "applyTemplate",
      "params": "planId: string, templateId: string",
-     "body": "const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template not found'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'PDIServ …"
+     "body": "const template = await this.getTemplateById(templateId); if (!template) throw new Error('Template não encontrado.'); const actions = template.actions_template.map((action, index) => ({ plan_id: planId, title: action.title, description: action.description, action_type: action.action_type, priority: action.priority, status: 'pending', progress_percent: 0, })); const { error } = await supabase.from('development_plan_actions').insert(actions); if (error) { logger.error('Failed to apply template', 'P …"
     }
    ],
    "pagination": [
@@ -171035,9 +170981,9 @@
     "increment_streak"
    ],
    "errors": [
-    "Assignment not found",
-    "Challenge not found",
-    "Profile not found"
+    "Atribuição não encontrada.",
+    "Desafio não encontrado.",
+    "Perfil não encontrado."
    ],
    "params": [
     {
@@ -171433,11 +171379,11 @@
     ]
    },
    "errors": [
-    "Assignment not found",
+    "Atribuição não encontrada.",
     "Não foi possível atribuir a quest.",
     "Não foi possível criar a etapa da quest.",
     "Não foi possível criar a quest.",
-    "Quest not found"
+    "Quest não encontrada."
    ],
    "status_values": [
     {
@@ -171542,7 +171488,7 @@
     "quiz_fifty_fifty"
    ],
    "errors": [
-    "Question not found",
+    "Questão não encontrada.",
     "Sessão expirada. Entre novamente para continuar."
    ],
    "rule_comments": [
@@ -172377,8 +172323,8 @@
     "Não foi possível criar a promoção.",
     "Não foi possível criar a recompensa.",
     "Não foi possível registrar o resgate.",
-    "Promotion not found",
-    "Reward not found"
+    "Promoção não encontrada.",
+    "Recompensa não encontrada."
    ],
    "enums": [
     {
@@ -172535,7 +172481,7 @@
     ]
    },
    "errors": [
-    "Position not found"
+    "Cargo não encontrado."
    ],
    "calc_fns": [
     {
@@ -189282,10 +189228,46 @@
   }
  },
  "git": {
-  "sha": "aa5ce509d2b072c077dcdea2a37759454125d0d6",
+  "sha": "8e9c7cfcb80f0c615bdb00a275f1b9cb399aaf1c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8e9c7cf",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(erros): traduzir erros do Auth por codigo e tirar mensagem bruta dos toasts (etapas 78, 79, 87) (#584)",
+    "files": [
+     "src/hooks/usePositions.ts",
+     "src/lib/errorMessages.ts",
+     "src/pages/Auth.tsx",
+     "src/services/certificationsService.ts",
+     "src/services/checkinsService.ts",
+     "src/services/duelsService.ts",
+     "src/services/enpsService.ts",
+     "src/services/goalsService.ts",
+     "src/services/ipWhitelistService.ts",
+     "src/services/leaguesService.ts",
+     "src/services/missionsService.ts",
+     "src/services/pdiService.ts",
+     "src/services/profilesService.ts",
+     "src/services/questsService.ts",
+     "src/services/quizQuestionsService.ts",
+     "src/services/shopService.ts",
+     "src/services/successionService.ts",
+     "src/test/checkinsService.test.ts",
+     "src/test/duelsService.test.ts",
+     "src/test/enpsService.test.ts",
+     "src/test/ipWhitelistService.test.ts",
+     "src/test/leaguesService.test.ts",
+     "src/test/missionsService.test.ts",
+     "src/test/pdiService.test.ts",
+     "src/test/profilesService.test.ts",
+     "src/test/questsService.test.ts",
+     "src/test/quizQuestionsService.test.ts",
+     "src/test/shopService.test.ts"
+    ]
+   },
    {
     "sha": "aa5ce50",
     "date": "2026-12-07",
@@ -189703,22 +189685,40 @@
      "src/test/trailModuleRascunho150.test.tsx",
      "src/test/unit-legado/access.test.tsx"
     ]
-   },
-   {
-    "sha": "12470e2",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)",
-    "files": [
-     "src/hooks/__tests__/useAuth.test.tsx",
-     "src/hooks/__tests__/useShop.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/IncidentMetrics.tsx",
     3
+   ],
+   [
+    "src/pages/Auth.tsx",
+    2
+   ],
+   [
+    "src/services/enpsService.ts",
+    2
+   ],
+   [
+    "src/services/leaguesService.ts",
+    2
+   ],
+   [
+    "src/services/missionsService.ts",
+    2
+   ],
+   [
+    "src/services/shopService.ts",
+    2
+   ],
+   [
+    "src/test/enpsService.test.ts",
+    2
+   ],
+   [
+    "src/test/shopService.test.ts",
+    2
    ],
    [
     "src/components/admin/OrganizationSettings.tsx",
@@ -189757,43 +189757,15 @@
     2
    ],
    [
-    "src/services/socialFeedService.ts",
+    "src/hooks/usePositions.ts",
     1
    ],
    [
-    "src/components/CampaignNotificationPreferences.tsx",
+    "src/lib/errorMessages.ts",
     1
    ],
    [
-    "src/components/GameNotificationPreferences.tsx",
-    1
-   ],
-   [
-    "src/components/SurveyNotificationPreferences.tsx",
-    1
-   ],
-   [
-    "src/components/admin/DemographicAttributesManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/GoalsManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/PenaltyRulesManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/PositionsManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/departments/DepartmentDialogs.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+    "src/services/certificationsService.ts",
     1
    ]
   ]
