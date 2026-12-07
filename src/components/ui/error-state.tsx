@@ -26,6 +26,12 @@ interface ErrorStateProps {
   children?: ReactNode;
   className?: string;
   compact?: boolean;
+  /**
+   * Anexo A11: nivel do titulo. So a tela de 404 usa "h1" — ela e a unica
+   * pagina inteira sem outro titulo; nos demais estados o "h2" mantem a
+   * hierarquia dentro da tela que ja tem o seu h1.
+   */
+  tituloComo?: "h1" | "h2";
 }
 
 const ICONE: Record<ErrorStateVariant, LucideIcon> = {
@@ -49,6 +55,7 @@ export const ErrorState = forwardRef<HTMLDivElement, ErrorStateProps>(function E
     children,
     className,
     compact = false,
+    tituloComo: Titulo = "h2",
   },
   ref,
 ) {
@@ -76,7 +83,7 @@ export const ErrorState = forwardRef<HTMLDivElement, ErrorStateProps>(function E
         <Icon className={cn("text-destructive", compact ? "h-6 w-6" : "h-9 w-9")} />
       </div>
 
-      <h2 className={cn("font-semibold text-foreground", compact ? "text-lg" : "text-2xl")}>{title}</h2>
+      <Titulo className={cn("font-semibold text-foreground", compact ? "text-lg" : "text-2xl")}>{title}</Titulo>
 
       {description && (
         <p className="mt-2 max-w-md text-sm text-muted-foreground">{description}</p>
