@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5` (2026-12-07T09:10:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `81bac70927c3b1f81aafb0921798f06ac9974db2` (2026-12-07T09:46:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2047 |
 | arquivos_codigo | 1588 |
-| linhas_codigo | 289687 |
+| linhas_codigo | 289694 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13493 nós · 35803 arestas · 942 comunidades · grafo do commit `e1c69a63`
+- 13493 nós · 35803 arestas · 942 comunidades · grafo do commit `81bac709`
 - comunidades maiores: lucide-react (397), react (272), vitest (224), Badge (200), client.ts (162), badge.tsx (160), cn (141), Mentoria.tsx (138), AdminPanel.tsx (137), App.tsx (118), MobileDrawer.tsx (115), ref_node_fs (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -337,7 +337,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dev`: `vite`
 - `build`: `node scripts/ci/check-supabase-env.mjs && vite build`
 - `build:dev`: `node scripts/ci/check-supabase-env.mjs && vite build --mode development`
-- `lint`: `eslint .`
+- `lint`: `eslint . --max-warnings 1820`
 - `lint:a11y`: `node scripts/ci/check-botoes-icone.mjs`
 - `lint:copy`: `node scripts/ci/check-copy.mjs`
 - `typecheck`: `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json`
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `81bac70` chore(lint): congelar o teto de warnings em 1820 (etapa 174) (#552)
 - 2026-12-07 `e1c69a6` test(types): typecheck passa a cobrir o E2E e o playwright.config (etapa 175) (#550)
 - 2026-12-07 `1b1785c` fix(auth): botao do Google some onde o broker nao existe (etapa 190) (#549)
 - 2026-12-07 `f1a8e20` feat(lms): registra @tailwindcss/typography para o prose do ModuleViewer (etapa 187) (#548)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `d9747f5` fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)
 - 2026-12-07 `fb011e5` fix: conquista notificada não aparecia no Index (A10) (#537)
 - 2026-12-07 `5daa234` test: cobre trilhas e campanhas de vendas (A23) (#536)
-- 2026-12-06 `de1edbd` test: cobre planos de ação e canal de opiniões (A23) (#535)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5",
+  "sha": "81bac70927c3b1f81aafb0921798f06ac9974db2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 12:19 UTC",
+  "generated_at": "2026-12-07 12:51 UTC",
   "files_total": 2058,
   "code_files": 1936,
-  "code_lines": 336909
+  "code_lines": 336916
  },
  "version": "1.3.2",
- "facts_hash": "a4080e48e9993fc7",
+ "facts_hash": "c855ba903a1bbed2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -100,7 +100,7 @@
    "dev": "vite",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
    "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
-   "lint": "eslint .",
+   "lint": "eslint . --max-warnings 1820",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json",
@@ -55259,7 +55259,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 668,
+   "lines": 675,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -142669,7 +142669,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 58,
+   "lines": 65,
    "exports": [
     "default tseslint"
    ]
@@ -188041,10 +188041,20 @@
   }
  },
  "git": {
-  "sha": "e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5",
+  "sha": "81bac70927c3b1f81aafb0921798f06ac9974db2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "81bac70",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(lint): congelar o teto de warnings em 1820 (etapa 174) (#552)",
+    "files": [
+     "eslint.config.js",
+     "package.json"
+    ]
+   },
    {
     "sha": "e1c69a6",
     "date": "2026-12-07",
@@ -188650,16 +188660,6 @@
      "src/components/navigation/TopLoadingBar.tsx",
      "src/hooks/useActivityComments.ts",
      "src/services/activityCommentsService.ts"
-    ]
-   },
-   {
-    "sha": "15e1f70",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)",
-    "files": [
-     ".nvmrc",
-     "package.json"
     ]
    }
   ],

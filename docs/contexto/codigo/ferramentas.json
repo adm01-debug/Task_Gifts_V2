@@ -63,7 +63,7 @@
    "db:guard:test": "node --test scripts/ci/check-migration-drift.unit.mjs",
    "dev": "vite",
    "graph:setup": "bash scripts/graphify/setup.sh",
-   "lint": "eslint .",
+   "lint": "eslint . --max-warnings 1820",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",

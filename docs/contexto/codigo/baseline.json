@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1c69a63f9ebd2e88f6b909e34d7015a84d3b7d5",
+  "commit": "81bac70927c3b1f81aafb0921798f06ac9974db2",
   "branch": "main",
-  "data_commit": "2026-12-07T09:10:50-03:00",
+  "data_commit": "2026-12-07T09:46:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "81bac70",
+    "data": "2026-12-07",
+    "assunto": "chore(lint): congelar o teto de warnings em 1820 (etapa 174) (#552)"
+   },
    {
     "sha": "e1c69a6",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "b698718",
     "data": "2026-12-06",
     "assunto": "test: locator de email visivel no E2E (anexo A55) (#528)"
-   },
-   {
-    "sha": "4de9851",
-    "data": "2026-12-06",
-    "assunto": "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)"
    }
   ],
-  "arquivos_mudados_7d": 1206,
+  "arquivos_mudados_7d": 1207,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -290,11 +290,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/PeerRecognition.tsx",
+    "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 10
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2047,
   "arquivos_codigo": 1588,
-  "linhas_codigo": 289687,
+  "linhas_codigo": 289694,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
  "por_pasta": {
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 58
+   "linhas": 65
   },
   "playwright.config.ts": {
    "arquivos": 1,
