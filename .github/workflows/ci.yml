@@ -184,6 +184,24 @@ jobs:
           bun playwright test --project=chromium tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
           bun playwright test --project=smoke-mobile tests/e2e/smoke.spec.ts
 
+      - name: E2E Autenticado (bloqueante quando ha conta de teste)
+        # Etapa 179: o gate acima so cobre rota anonima; uma tela branca depois do
+        # login passava com CI verde. Aqui e bloqueante de verdade — mas `secrets`
+        # nao existe em expressao `if`, entao o guard fica no shell: PR de fork e
+        # do Dependabot (sem secrets) sai 0 com aviso; PR do proprio repo roda.
+        shell: bash
+        env:
+          E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          E2E_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          E2E_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "${E2E_EMAIL:-}" ] || [ -z "${E2E_PASSWORD:-}" ]; then
+            echo "::notice::sem E2E_EMAIL/E2E_PASSWORD neste repositorio: gate autenticado pulado."
+            exit 0
+          fi
+          bun playwright test --project=chromium tests/e2e/autenticado.spec.ts
+
       - name: E2E Nao-Bloqueante (happy paths exigem conta de teste dedicada)
         run: bun playwright test tests/e2e/happy-paths.spec.ts
         continue-on-error: true
