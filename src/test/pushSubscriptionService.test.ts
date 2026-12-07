@@ -227,7 +227,7 @@ describe("pushSubscriptionService — subscribe", () => {
   });
 
   it("cria inscrição nova quando o navegador ainda não tem", async () => {
-    const { } = instalarServiceWorker({ sub: null });
+    instalarServiceWorker({ sub: null });
     edge.invokeEdgeSafe.mockResolvedValue({ data: { publicKey: "BChave" }, error: null });
     db.ler("push_subscriptions", { data: null, error: null }, { data: null, error: null });
     db.ler("push_sync_events", { data: null, error: null });
