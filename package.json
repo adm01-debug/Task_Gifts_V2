@@ -15,7 +15,7 @@
     "dev": "vite",
     "build": "node scripts/ci/check-supabase-env.mjs && vite build",
     "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 1820",
     "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
     "lint:copy": "node scripts/ci/check-copy.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json",
