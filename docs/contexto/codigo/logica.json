@@ -6775,7 +6775,7 @@
     "missionsService"
    ],
    "export_default": null,
-   "linhas": 319,
+   "linhas": 330,
    "tabelas": [
     "department_missions",
     "department_rankings",

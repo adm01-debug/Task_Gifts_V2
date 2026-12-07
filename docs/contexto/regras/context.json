@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b74598679a1d0e7d490e3d41ea99b1bc58b5669",
+  "sha": "2fb18635fe192af8a5b2974654b0c2f96f06d85e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 09:16 UTC",
-  "files_total": 2050,
-  "code_files": 1930,
-  "code_lines": 336626
+  "generated_at": "2026-12-07 09:30 UTC",
+  "files_total": 2051,
+  "code_files": 1931,
+  "code_lines": 336802
  },
  "version": "1.3.2",
- "facts_hash": "00ea54e66e7596a4",
+ "facts_hash": "29072d4b3b4960cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 805,
-   ".tsx": 746,
+   ".tsx": 747,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -55730,7 +55730,7 @@
   {
    "module": "src/hooks",
    "files": 142,
-   "lines": 16415,
+   "lines": 16430,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56263,7 +56263,7 @@
   {
    "module": "src/services",
    "files": 104,
-   "lines": 23388,
+   "lines": 23399,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 459,
-   "lines": 62577,
+   "files": 460,
+   "lines": 62727,
    "tables": [
     "kudos",
     "profiles"
@@ -60083,6 +60083,7 @@
     "weekly_xp"
    ],
    "user_mission_progress": [
+    "claimed",
     "id",
     "mission_id",
     "period_end",
@@ -100698,6 +100699,14 @@
    },
    {
     "file": "src/test/missionsService.test.ts",
+    "name": "claimReward legado não credita quando o UPDATE não atinge a linha"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "claimReward legado propaga erro do UPDATE sem creditar"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
     "name": "claimReward recusa recompensa já resgatada no caminho legado"
    },
    {
@@ -105367,6 +105376,42 @@
    {
     "file": "src/test/quizStatsService.test.ts",
     "name": "devolve zeros quando a consulta da questão falha"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "hierarquia de papéis no RBAC"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "admin satisfaz manager e employee"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "manager NÃO satisfaz admin"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "employee só satisfaz employee"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "hr_manager (nível 60) satisfaz manager"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "super_admin satisfaz todos os papéis"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "canAccess com requiredRole manager libera o admin"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "hasAllRoles usa a hierarquia"
+   },
+   {
+    "file": "src/test/rbacHierarquiaPapeis.test.tsx",
+    "name": "sem papel nenhum nada é liberado"
    },
    {
     "file": "src/test/rbacService.test.ts",
@@ -155503,7 +155548,7 @@
   },
   "src/hooks/useRBAC.ts": {
    "path": "src/hooks/useRBAC.ts",
-   "lines": 286,
+   "lines": 301,
    "exports": [
     "type AppRole",
     "interface RoleInfo",
@@ -168555,7 +168600,7 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 319,
+   "lines": 330,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
@@ -168598,7 +168643,7 @@
     },
     {
      "table": "user_mission_progress",
-     "op": "update"
+     "op": "select,update"
     },
     {
      "table": "department_rankings",
@@ -168620,6 +168665,7 @@
      "metric_key"
     ],
     "user_mission_progress": [
+     "claimed",
      "id",
      "mission_id",
      "period_end",
@@ -177626,7 +177672,7 @@
   },
   "src/test/missionsService.test.ts": {
    "path": "src/test/missionsService.test.ts",
-   "lines": 293,
+   "lines": 317,
    "is_test": true,
    "tests": [
     "missionsService",
@@ -177648,6 +177694,8 @@
     "claimReward usa a RPC e credita XP e moedas",
     "claimReward não credita recompensa zero",
     "claimReward usa o caminho legado quando a RPC não existe",
+    "claimReward legado não credita quando o UPDATE não atinge a linha",
+    "claimReward legado propaga erro do UPDATE sem creditar",
     "claimReward recusa recompensa já resgatada no caminho legado",
     "claimReward recusa missão não concluída no caminho legado",
     "claimReward traduz erro de regra da RPC",
@@ -179778,6 +179826,27 @@
     "calcula a taxa de acerto da questão arredondada",
     "não divide por zero quando a questão nunca foi respondida",
     "devolve zeros quando a consulta da questão falha"
+   ]
+  },
+  "src/test/rbacHierarquiaPapeis.test.tsx": {
+   "path": "src/test/rbacHierarquiaPapeis.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "role_checks": [
+    "admin",
+    "employee",
+    "manager"
+   ],
+   "tests": [
+    "hierarquia de papéis no RBAC",
+    "admin satisfaz manager e employee",
+    "manager NÃO satisfaz admin",
+    "employee só satisfaz employee",
+    "hr_manager (nível 60) satisfaz manager",
+    "super_admin satisfaz todos os papéis",
+    "canAccess com requiredRole manager libera o admin",
+    "hasAllRoles usa a hierarquia",
+    "sem papel nenhum nada é liberado"
    ]
   },
   "src/test/rbacService.test.ts": {
@@ -187775,10 +187844,30 @@
   }
  },
  "git": {
-  "sha": "6b74598679a1d0e7d490e3d41ea99b1bc58b5669",
+  "sha": "2fb18635fe192af8a5b2974654b0c2f96f06d85e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2fb1863",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)",
+    "files": [
+     "src/hooks/useRBAC.ts",
+     "src/test/rbacHierarquiaPapeis.test.tsx"
+    ]
+   },
+   {
+    "sha": "5df214b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)",
+    "files": [
+     "src/services/missionsService.ts",
+     "src/test/missionsService.test.ts"
+    ]
+   },
    {
     "sha": "6b74598",
     "date": "2026-12-07",
@@ -188353,34 +188442,13 @@
     "files": [
      "src/test/external-db-bridge.test.ts"
     ]
-   },
-   {
-    "sha": "d080e18",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): CSP completa, precache enxuto e caches limpos no logout (anexo A19/A24/A25/A63) (#499)",
-    "files": [
-     "src/hooks/useAuth.tsx",
-     "src/lib/logoutCleanup.ts",
-     "src/pages/ResetPassword.tsx",
-     "src/test/logoutCleanup.test.ts",
-     "vercel.json",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "b22325f",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): release e environment corretos no Sentry (etapa 191) (#482)",
-    "files": [
-     ".env.example",
-     "src/main.tsx",
-     "src/test/sentryRelease191.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/services/missionsService.ts",
+    3
+   ],
    [
     "src/pages/Profile.tsx",
     3
@@ -188394,6 +188462,10 @@
     3
    ],
    [
+    "src/test/missionsService.test.ts",
+    2
+   ],
+   [
     "src/pages/Auth.tsx",
     2
    ],
@@ -188402,15 +188474,7 @@
     2
    ],
    [
-    "src/pages/ResetPassword.tsx",
-    2
-   ],
-   [
     "src/lib/routes.ts",
-    2
-   ],
-   [
-    "src/services/missionsService.ts",
     2
    ],
    [

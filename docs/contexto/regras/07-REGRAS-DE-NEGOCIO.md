@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b74598679` · branch `main` · 2026-12-07 09:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fb18635fe` · branch `main` · 2026-12-07 09:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3829,7 +3829,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5339 testes em 465 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5350 testes em 466 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3876,11 +3876,11 @@ _nenhum item encontrado_
 | `src/test/pdiService.test.ts` | 29 | pdiService — modelos · lista apenas modelos ativos, em ordem alfabética · filtra por categoria quando informada · lista vazia vira [] … |
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
+| `src/test/missionsService.test.ts` | 28 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/auditService.test.ts` | 27 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/actionPlansService.test.ts` | 26 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/autoChallengesService.test.ts` | 26 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
-| `src/test/missionsService.test.ts` | 26 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/predictiveFeedbackService.test.ts` | 26 | computeEngagementScore · sinal máximo vale 100 · sinal zerado vale 0 · pondera cada sinal conforme os pesos documentados … |
 | `src/test/bossReport.edgecases.test.ts` | 25 | buildBossReport — fronteiras da janela · inclui os extremos exatos e exclui 1 ms fora · janela 0 traz todo o histórico, inclusive o futuro registrado · normaliza dias inválidos (NaN, negativo, fracionário) … |
 | `src/test/bossWinRateGoalService.test.ts` | 25 | bossWinRateGoalService — leitura · converte a meta de porcentagem para fração · aceita meta em texto vindo do banco · prende valores fora da faixa … |
@@ -4031,6 +4031,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
+| `src/test/rbacHierarquiaPapeis.test.tsx` | 9 | hierarquia de papéis no RBAC · admin satisfaz manager e employee · manager NÃO satisfaz admin · employee só satisfaz employee … |
 | `src/test/rbacService.test.ts` | 9 | rbacService.getUsersWithRoles · junta papéis e e-mail do diretório em cada perfil · deixa o e-mail nulo para quem não está no diretório de gestão · devolve lista vazia em vez de estourar quando o banco falha … |
 | `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
@@ -4132,8 +4133,7 @@ _nenhum item encontrado_
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
 | `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
-| `src/test/estadoDesabilitadoExplicado.test.tsx` | 5 | estado desabilitado com motivo · descreve o bloqueio pelo leitor de tela e continua focavel · não executa a ação bloqueada · sem motivo, mantém o atributo disabled nativo … |
-| … +165 linhas — lista completa em `context.json` | | |
+| … +166 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

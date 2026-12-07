@@ -85,11 +85,11 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 42
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 43
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 42
   },
   {

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 481,
+ "total": 482,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 472
+  "unit": 473
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 460
+   "arquivos": 461
   },
   {
    "padrao": "outro",
@@ -2225,13 +2225,13 @@
   {
    "arquivo": "src/test/missionsService.test.ts",
    "tipo": "unit",
-   "linhas": 293,
+   "linhas": 317,
    "testa": [
     "src/services/loggingService.ts",
     "src/services/missionsService.ts",
     "src/services/profilesService.ts"
    ],
-   "casos": 25
+   "casos": 27
   },
   {
    "arquivo": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
@@ -3068,6 +3068,15 @@
     "src/services/quizStatsService.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/test/rbacHierarquiaPapeis.test.tsx",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "src/hooks/useRBAC.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/test/rbacService.test.ts",
@@ -4587,7 +4596,7 @@
   "src/hooks/useOverlayHistory.ts": 1,
   "src/hooks/useProfiles.ts": 3,
   "src/hooks/useQuests.ts": 1,
-  "src/hooks/useRBAC.ts": 2,
+  "src/hooks/useRBAC.ts": 3,
   "src/hooks/useRouteTitle.ts": 2,
   "src/hooks/useShop.ts": 3,
   "src/hooks/useSwipeNavigation.ts": 3,

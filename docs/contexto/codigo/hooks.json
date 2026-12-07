@@ -3780,7 +3780,7 @@
     "useHasPermission",
     "useRBAC"
    ],
-   "linhas": 286,
+   "linhas": 301,
    "dominio": "hooks",
    "tabelas": [
     "role_permissions",
@@ -3829,7 +3829,7 @@
     "src/pages/LuckyWheelPage.tsx",
     "src/pages/MemoryGamePage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useReducedMotion.ts",
