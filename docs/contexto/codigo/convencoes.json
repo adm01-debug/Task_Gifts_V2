@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (461)",
+   "co-localizado (*.test) (463)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)",
    "fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)",
    "fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)",
    "fix(seguranca): 2FA deixa de ser fail-open no login (#541)",
-   "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)",
-   "fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)"
+   "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

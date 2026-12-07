@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fb18635fe` · branch `main` · 2026-12-07 09:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ae90a64f1` · branch `main` · 2026-12-07 11:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2939,6 +2939,7 @@ _nenhum item encontrado_
 | `TEMPO_DESFAZER_MS` | `8000` | `src/hooks/useNotifications.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
+| `INTERVALO_MS` | `60` | `src/hooks/useSocialFeed.ts` |
 | `SELETOR_OVERLAY` | `'[role="` | `src/hooks/useSwipeNavigation.ts` |
 | `VELOCIDADE_MINIMA` | `0.08` | `src/hooks/useSwipeNavigation.ts` |
 | `ID_DA_REGIAO` | `"route-announcer"` | `src/lib/anuncioDeRota.ts` |
@@ -3142,6 +3143,7 @@ _nenhum item encontrado_
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
+| `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
 | `MAX_BUDGET` | `10` | `src/services/wagerBudgetService.ts` |
 | `MAX_PLAYERS` | `100` | `src/services/wagerBudgetService.ts` |
 | `MAX_CAMPAIGN_DEDUPE_BASE` | `150` | `supabase/functions/_shared/campaignPush.ts` |
@@ -3758,7 +3760,7 @@ _nenhum item encontrado_
 | Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| … +246 linhas — lista completa em `context.json` | |
+| … +245 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3829,7 +3831,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5350 testes em 466 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5360 testes em 468 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4133,7 +4135,7 @@ _nenhum item encontrado_
 | `src/test/cargaUnica.test.ts` | 5 | carga unica do primeiro acesso (etapa 59) · auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio · o Suspense de rota cai no esqueleto, nao no splash de tela cheia · as paginas com spinner proprio passam pelo esqueleto … |
 | `src/test/contrasteTokens.test.ts` | 5 | contraste dos tokens de cor · :root: branco sobre primary, primary sobre background/muted e branco sobre success passam 4,5:1 · hover bg-primary/90 continua legivel no claro · primary-vivid existe nos dois temas e o gradiente de marca usa ele … |
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
-| … +166 linhas — lista completa em `context.json` | | |
+| … +168 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4492,4 +4494,4 @@ _nenhum item encontrado_
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
-| … +107 linhas — lista completa em `context.json` | |
+| … +108 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2fb18635fe192af8a5b2974654b0c2f96f06d85e",
+  "commit": "2ae90a64f14d297ce2a126a2f6bfe262adf36ede",
   "branch": "main",
-  "data_commit": "2026-12-07T06:14:01-03:00",
+  "data_commit": "2026-12-07T07:48:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2ae90a6",
+    "data": "2026-12-07",
+    "assunto": "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)"
+   },
    {
     "sha": "2fb1863",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "15e1f70",
     "data": "2026-12-06",
     "assunto": "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)"
-   },
-   {
-    "sha": "48f9e41",
-    "data": "2026-12-06",
-    "assunto": "chore(ci): remove BOM do dependabot.yml (A58) (#509)"
    }
   ],
-  "arquivos_mudados_7d": 1196,
+  "arquivos_mudados_7d": 1200,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 221
+    "mudancas": 223
    },
    {
     "pasta": "src/components/ui",
@@ -184,22 +184,22 @@
     "mudancas": 35
    },
    {
+    "pasta": "src/App.tsx",
+    "mudancas": 31
+   },
+   {
     "pasta": "src/components/rbac",
     "mudancas": 31
    },
    {
     "pasta": "src/components/sidebar",
     "mudancas": 31
-   },
-   {
-    "pasta": "src/App.tsx",
-    "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -214,11 +214,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 17
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 17
    },
    {
@@ -286,8 +286,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 10
+    "arquivo": "src/pages/SocialFeed.tsx",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2040,
-  "arquivos_codigo": 1583,
-  "linhas_codigo": 289580,
+  "arquivos_total": 2043,
+  "arquivos_codigo": 1585,
+  "linhas_codigo": 289390,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 482,
+  "testes": 484,
   "workflows": 7,
   "scripts": 34,
-  "docs_md": 63
+  "docs_md": 64
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -392,11 +392,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 448
+   "linhas": 450
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 86768
+   "linhas": 86663
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/hooks": {
    "arquivos": 142,
-   "linhas": 16430
+   "linhas": 16446
   },
   "src/i18n": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 137,
-   "linhas": 24627
+   "linhas": 24640
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,19 +428,19 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26328
+   "linhas": 26091
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23399
+   "linhas": 23407
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 460,
-   "linhas": 62727
+   "arquivos": 462,
+   "linhas": 62833
   },
   "src/types": {
    "arquivos": 2,
@@ -468,7 +468,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 209
+   "linhas": 216
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -583,7 +583,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 33
+  "arquivos_acima_500_linhas": 32
  },
  "todos": [
   {
@@ -649,15 +649,11 @@
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
    "src/components/admin/metrics/AdminMetricsCharts.tsx",
-   "src/components/admin/permissions/PermissionModuleAccordion.tsx",
-   "src/components/admin/telemetry/TelemetryTable.tsx",
    "src/components/analytics/AnalyticsBottomSection.tsx",
    "src/components/copilot/CopilotAlertCard.tsx",
    "src/components/dashboard/DashboardTabs.tsx",
    "src/components/MobilePullToRefresh.tsx",
    "src/components/social/ActivityItem.tsx",
-   "src/components/social/FeedFilters.tsx",
-   "src/components/social/FeedStatsBar.tsx",
    "src/components/ui/carousel.tsx",
    "src/components/ui/context-menu.tsx",
    "src/components/ui/hover-card.tsx",

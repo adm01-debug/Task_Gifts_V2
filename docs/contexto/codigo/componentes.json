@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 554,
- "orfaos": 20,
+ "orfaos": 16,
  "nomes_duplicados": {
   "CopilotAlert": [
    "src/components/copilot/CopilotAlertCard.tsx",
@@ -36,7 +36,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 448,
+   "linhas": 450,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -809,13 +809,13 @@
     "PermissionModuleAccordion"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 117,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/admin/PermissionsManager.tsx",
@@ -882,7 +882,7 @@
     "RolePermissionsManager"
    ],
    "export_default": null,
-   "linhas": 538,
+   "linhas": 441,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"
@@ -950,8 +950,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/admin/telemetry/TopOffendersCard.tsx",
@@ -5881,8 +5881,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/social/FeedStatsBar.tsx",
@@ -5895,8 +5895,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/SocialFeed.tsx",
@@ -6255,7 +6255,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -7076,7 +7076,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -7326,7 +7326,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 49,
    "orfao": false
   },
   {
@@ -7903,7 +7903,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 395,
+   "linhas": 324,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -9011,14 +9011,16 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 320,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useAvatarConfig",
     "useBreadcrumbLabel",
+    "useCurrentProfile",
     "useSEO",
     "useScrollHeader",
+    "useUpdateProfile",
     "useUserRank"
    ],
    "tabelas": [],
@@ -9347,7 +9349,7 @@
     "SocialFeedPage"
    ],
    "export_default": "SocialFeedPage",
-   "linhas": 461,
+   "linhas": 308,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

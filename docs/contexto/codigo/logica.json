@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 170,
+   "usado_por": 169,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -2002,7 +2002,7 @@
     "showSuccessToast"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 108,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2013,13 +2013,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_modulos": [
     "components/board",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3691,10 +3691,11 @@
     "caminhoInternoSeguro",
     "destinoAposRedefinirSenha",
     "destinoPosLogin",
-    "destinoSeguro"
+    "destinoSeguro",
+    "deveRedirecionarDaRedefinicao"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 93,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7189,8 +7190,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/admin",
     "hooks"
    ],
    "coberto_por_testes": 1,
@@ -7360,7 +7362,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 300,
    "tabelas": [
     "profiles",
     "profiles_public"

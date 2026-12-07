@@ -3427,7 +3427,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3665,7 +3665,7 @@
     "useUpdateQuest",
     "useUpdateQuestProgress"
    ],
-   "linhas": 258,
+   "linhas": 260,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4197,25 +4197,22 @@
     "useSocialFeed",
     "useUserFeed"
    ],
-   "linhas": 60,
+   "linhas": 74,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useEffect",
-    "useQuery",
-    "useQueryClient"
+    "useQuery"
    ],
-   "canais_realtime": [
-    "social-feed-realtime"
-   ],
+   "canais_realtime": [],
    "usado_por": 2,
    "usado_por_arquivos": [
     "src/components/SocialFeed.tsx",
     "src/pages/SocialFeed.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSoundEffects.tsx",

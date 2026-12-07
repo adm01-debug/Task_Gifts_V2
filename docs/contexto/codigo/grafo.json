@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1103,
- "arestas": 5051,
+ "arestas": 5054,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 183
+   "importado_por": 182
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 50
+   "importado_por": 49
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
@@ -85,12 +85,12 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 43
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 42
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -110,7 +110,7 @@
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 32
+   "importado_por": 31
   },
   {
    "arquivo": "src/hooks/useHaptics.ts",
@@ -169,20 +169,20 @@
   "total": 4,
   "maiores": [
    {
-    "tamanho": 73,
+    "tamanho": 74,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",
      "src/components/MobileHeader.tsx",
      "src/components/admin/telemetry/TelemetryStatsCards.tsx",
+     "src/components/admin/telemetry/TelemetryTable.tsx",
      "src/components/admin/telemetry/TopOffendersCard.tsx",
      "src/components/mobile/MobileBottomNav.tsx",
      "src/components/mobile/index.ts",
      "src/components/navigation/PageShell.tsx",
      "src/components/navigation/ScrollToTopFABDaRota.tsx",
      "src/components/navigation/index.ts",
-     "src/components/sidebar/SidebarNavGroup.tsx",
-     "src/components/sidebar/index.ts"
+     "src/components/sidebar/SidebarNavGroup.tsx"
     ]
    },
    {
@@ -214,16 +214,12 @@
   "public/push-handlers.js",
   "src/components/MobilePullToRefresh.tsx",
   "src/components/admin/metrics/AdminMetricsCharts.tsx",
-  "src/components/admin/permissions/PermissionModuleAccordion.tsx",
-  "src/components/admin/telemetry/TelemetryTable.tsx",
   "src/components/analytics/AnalyticsBottomSection.tsx",
   "src/components/copilot/CopilotAlertCard.tsx",
   "src/components/dashboard/DashboardTabs.tsx",
   "src/components/security/index.ts",
   "src/components/shop-admin/index.ts",
   "src/components/social/ActivityItem.tsx",
-  "src/components/social/FeedFilters.tsx",
-  "src/components/social/FeedStatsBar.tsx",
   "src/components/ui/aspect-ratio.tsx",
   "src/components/ui/carousel.tsx",
   "src/components/ui/context-menu.tsx",
@@ -258,7 +254,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 56,
+   "depende_de": 57,
    "importado_por": 2
   },
   {

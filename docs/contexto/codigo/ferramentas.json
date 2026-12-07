@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1550)",
+   "TypeScript (1552)",
    "SQL (342)",
-   "Markdown (63)",
+   "Markdown (64)",
    "JavaScript (29)",
    "JSON (15)",
    "YAML (10)",
@@ -472,11 +472,11 @@
    "arquivos_md": 11
   },
   {
-   "pasta": "docs/agentes",
-   "arquivos_md": 8
+   "pasta": "docs/pendencias",
+   "arquivos_md": 9
   },
   {
-   "pasta": "docs/pendencias",
+   "pasta": "docs/agentes",
    "arquivos_md": 8
   },
   {
@@ -835,7 +835,6 @@
    "seasonal-progress-${eventId}",
    "security-alerts-push",
    "security-alerts-realtime",
-   "social-feed-realtime",
    "war-feed-${warId}",
    "weekly-challenges-updates"
   ]

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 482,
+ "total": 484,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 473
+  "unit": 475
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 461
+   "arquivos": 463
   },
   {
    "padrao": "outro",
@@ -1273,12 +1273,12 @@
   {
    "arquivo": "src/test/destinoRedefinirSenha.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 74,
    "testa": [
     "src/lib/redirecionamentoSeguro.ts",
     "src/pages/ResetPassword.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/developmentPlanService.test.ts",
@@ -1511,6 +1511,15 @@
     "src/services/feedbackService.ts"
    ],
    "casos": 33
+  },
+  {
+   "arquivo": "src/test/feedSocialAtualiza.test.tsx",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/hooks/useSocialFeed.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/test/filtrosNaUrl.test.tsx",
@@ -2138,6 +2147,15 @@
     "src/lib/routes.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/mapeadorDeErros.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/lib/errorMessages.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/memoryDeckAuthoring.simulation.test.ts",
@@ -4599,6 +4617,7 @@
   "src/hooks/useRBAC.ts": 3,
   "src/hooks/useRouteTitle.ts": 2,
   "src/hooks/useShop.ts": 3,
+  "src/hooks/useSocialFeed.ts": 1,
   "src/hooks/useSwipeNavigation.ts": 3,
   "src/hooks/useTempoEsgotado.ts": 1,
   "src/hooks/useTypePreferences.ts": 1,
@@ -4652,6 +4671,7 @@
   "src/lib/edgeErrors.ts": 2,
   "src/lib/engagementInsights.ts": 1,
   "src/lib/erroDeMutation.ts": 1,
+  "src/lib/errorMessages.ts": 1,
   "src/lib/exportReports.ts": 1,
   "src/lib/format.ts": 1,
   "src/lib/gestosDoApp.ts": 1,
@@ -5052,7 +5072,6 @@
    "src/hooks/useSecurityPushNotifications.ts",
    "src/hooks/useSEO.ts",
    "src/hooks/useSequenceGame.ts",
-   "src/hooks/useSocialFeed.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useSuccession.ts",
    "src/hooks/useSwipeBack.ts",

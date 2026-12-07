@@ -1112,16 +1112,14 @@
    "src/services/positionsService.ts"
   ],
   "src/components/admin/RolePermissionsManager.tsx": [
-   "src/components/ui/accordion.tsx",
+   "src/components/admin/permissions/PermissionModuleAccordion.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
-   "src/components/ui/scroll-area.tsx",
    "src/components/ui/separator.tsx",
    "src/components/ui/skeleton.tsx",
-   "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/usePermissions.ts"
   ],
@@ -1262,7 +1260,8 @@
    "src/components/ui/accordion.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/scroll-area.tsx",
-   "src/components/ui/switch.tsx"
+   "src/components/ui/switch.tsx",
+   "src/services/permissionsService.ts"
   ],
   "src/components/admin/positions/AssignmentsTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -4162,6 +4161,7 @@
   ],
   "src/hooks/useQuests.ts": [
    "src/hooks/useAuth.tsx",
+   "src/lib/errorMessages.ts",
    "src/services/loggingService.ts",
    "src/services/questsService.ts"
   ],
@@ -4221,7 +4221,6 @@
    "src/services/shopService.ts"
   ],
   "src/hooks/useSocialFeed.ts": [
-   "src/integrations/supabase/client.ts",
    "src/services/socialFeedService.ts"
   ],
   "src/hooks/useSuccession.ts": [
@@ -4688,6 +4687,7 @@
    "src/components/PageWrapper.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
    "src/components/admin/telemetry/TelemetryStatsCards.tsx",
+   "src/components/admin/telemetry/TelemetryTable.tsx",
    "src/components/admin/telemetry/TopOffendersCard.tsx",
    "src/components/navigation/index.ts",
    "src/components/rbac/ProtectedRoute.tsx",
@@ -5644,6 +5644,7 @@
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useAvatar.ts",
+   "src/hooks/useProfiles.ts",
    "src/hooks/useSEO.ts",
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUserRank.ts",
@@ -5923,6 +5924,8 @@
    "src/components/SectionErrorBoundary.tsx",
    "src/components/mobile/MobilePageLayout.tsx",
    "src/components/navigation/index.ts",
+   "src/components/social/FeedFilters.tsx",
+   "src/components/social/FeedStatsBar.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

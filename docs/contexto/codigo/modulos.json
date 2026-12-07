@@ -938,7 +938,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}",
     "weekly-challenges-updates"
    ],
@@ -1162,7 +1161,7 @@
    "modulo": "components/admin",
    "arquivos": 49,
    "testes": 0,
-   "linhas": 11492,
+   "linhas": 11387,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2057,7 +2056,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "env": [
@@ -3495,7 +3493,6 @@
     "kudos:${userId}",
     "league-realtime",
     "notifications-realtime",
-    "social-feed-realtime",
     "weekly-challenges-updates"
    ],
    "env": [
@@ -5291,7 +5288,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "env": [
@@ -6275,7 +6271,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "env": [
@@ -8543,7 +8538,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "env": [
@@ -8643,7 +8637,9 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [],
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
    "depende_de_modulos": [
     "components/ui",
     "lib"
@@ -9587,7 +9583,7 @@
    "modulo": "hooks",
    "arquivos": 142,
    "testes": 0,
-   "linhas": 16430,
+   "linhas": 16446,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10977,7 +10973,6 @@
     "seasonal-events-realtime",
     "seasonal-progress-${eventId}",
     "security-alerts-push",
-    "social-feed-realtime",
     "war-feed-${warId}",
     "weekly-challenges-updates"
    ],
@@ -11221,7 +11216,7 @@
    "modulo": "lib",
    "arquivos": 137,
    "testes": 0,
-   "linhas": 24627,
+   "linhas": 24640,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12116,7 +12111,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "env": [
@@ -12250,7 +12244,7 @@
    "modulo": "pages",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 26328,
+   "linhas": 26091,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13276,7 +13270,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}",
     "weekly-challenges-updates"
    ],
@@ -13411,6 +13404,7 @@
     "components/sequence",
     "components/shop",
     "components/shop-admin",
+    "components/social",
     "components/stats",
     "components/tournament",
     "components/trails",
@@ -13446,7 +13440,7 @@
    "modulo": "services",
    "arquivos": 101,
    "testes": 0,
-   "linhas": 22829,
+   "linhas": 22837,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15136,7 +15130,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "env": [
@@ -15207,7 +15200,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 460,
+   "testes": 462,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1523,7 +1523,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}",
     "weekly-challenges-updates"
    ],
@@ -1567,7 +1566,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 879
   },
   {
    "protegida": false,
@@ -3085,7 +3084,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -3123,7 +3121,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -4582,7 +4580,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -4620,7 +4617,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -6079,7 +6076,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -6117,7 +6113,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -7849,7 +7845,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -7887,7 +7882,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -9975,7 +9970,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -10013,7 +10007,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -11472,7 +11466,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -11510,7 +11503,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -12969,7 +12962,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -13007,7 +12999,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -14466,7 +14458,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -14504,7 +14495,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -16002,7 +15993,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -16040,7 +16030,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -17499,7 +17489,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -17537,7 +17526,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -19584,7 +19573,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -19622,7 +19610,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -21081,7 +21069,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -21119,7 +21106,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -22578,7 +22565,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -22616,7 +22602,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -24075,7 +24061,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -24113,7 +24098,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -25572,7 +25557,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -25610,7 +25594,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -27069,7 +27053,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -27107,7 +27090,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -28566,7 +28549,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -28604,7 +28586,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -30063,7 +30045,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -30101,7 +30082,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -31560,7 +31541,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -31598,7 +31578,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -33057,7 +33037,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -33095,7 +33074,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -34554,7 +34533,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -34592,7 +34570,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -36150,7 +36128,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -36188,7 +36165,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -36264,8 +36241,7 @@
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
-    "activity-reactions-realtime",
-    "social-feed-realtime"
+    "activity-reactions-realtime"
    ],
    "flags": [],
    "papeis": [],
@@ -37728,7 +37704,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -37766,7 +37741,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -39264,7 +39239,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -39302,7 +39276,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -40761,7 +40735,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -40799,7 +40772,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -42258,7 +42231,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -42296,7 +42268,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -43755,7 +43727,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -43793,7 +43764,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -45252,7 +45223,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -45290,7 +45260,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -46749,7 +46719,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -46787,7 +46756,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -48246,7 +48215,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -48284,7 +48252,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -49743,7 +49711,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -49781,7 +49748,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -51240,7 +51207,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -51278,7 +51244,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -52737,7 +52703,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -52775,7 +52740,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -54234,7 +54199,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -54272,7 +54236,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -55731,7 +55695,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -55769,7 +55732,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -57228,7 +57191,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -57266,7 +57228,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -58725,7 +58687,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -58763,7 +58724,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -60222,7 +60183,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -60260,7 +60220,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -61719,7 +61679,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -61757,7 +61716,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -63216,7 +63175,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -63254,7 +63212,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -64713,7 +64671,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -64751,7 +64708,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -66210,7 +66167,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -66248,7 +66204,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -67707,7 +67663,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -67745,7 +67700,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -69204,7 +69159,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -69242,7 +69196,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -70701,7 +70655,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -70739,7 +70692,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -72198,7 +72151,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -72236,7 +72188,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -73695,7 +73647,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -73733,7 +73684,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -75192,7 +75143,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -75230,7 +75180,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -76689,7 +76639,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -76727,7 +76676,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -78225,7 +78174,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -78263,7 +78211,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -79722,7 +79670,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -79760,7 +79707,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -81358,7 +81305,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -81396,7 +81342,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -82855,7 +82801,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -82893,7 +82838,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -84352,7 +84297,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -84390,7 +84334,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -85849,7 +85793,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -85887,7 +85830,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": true,
@@ -87346,7 +87289,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -87384,7 +87326,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -88843,7 +88785,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -88881,7 +88822,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -90340,7 +90281,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -90378,7 +90318,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 801
+   "arquivos_puxados": 805
   },
   {
    "protegida": false,
@@ -91838,7 +91778,6 @@
     "seasonal-progress-${eventId}",
     "security-alerts-push",
     "security-alerts-realtime",
-    "social-feed-realtime",
     "war-feed-${warId}"
    ],
    "flags": [
@@ -91876,7 +91815,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 807
+   "arquivos_puxados": 811
   },
   {
    "protegida": false,
