@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1106,
+ "nos": 1108,
  "arestas": 5069,
  "hubs": [
   {
@@ -18,11 +18,11 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 223
+   "importado_por": 224
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 182
+   "importado_por": 183
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -85,12 +85,12 @@
    "importado_por": 44
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
+   "arquivo": "src/hooks/useRBAC.ts",
    "importado_por": 43
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
-   "importado_por": 43
+   "arquivo": "src/hooks/useProfiles.ts",
+   "importado_por": 42
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -121,7 +121,7 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/hooks/useDepartments.ts",
+   "arquivo": "src/hooks/use-mobile.tsx",
    "importado_por": 28
   },
   {
@@ -129,7 +129,7 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/hooks/use-mobile.tsx",
+   "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 27
   },
   {

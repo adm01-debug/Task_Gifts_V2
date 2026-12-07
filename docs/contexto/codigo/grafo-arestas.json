@@ -3936,6 +3936,9 @@
    "src/lib/requestId.ts",
    "src/services/loggingService.ts"
   ],
+  "src/hooks/useContadoresAdmin.ts": [
+   "src/services/adminContadoresService.ts"
+  ],
   "src/hooks/useContinuousEngagement.ts": [
    "src/services/continuousEngagementService.ts"
   ],
@@ -4690,13 +4693,9 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/useDepartments.ts",
+   "src/hooks/useContadoresAdmin.ts",
    "src/hooks/useFuseSearch.ts",
-   "src/hooks/useProfiles.ts",
-   "src/hooks/useQuizQuestions.ts",
    "src/hooks/useSEO.ts",
-   "src/hooks/useShop.ts",
-   "src/hooks/useTrails.ts",
    "src/hooks/useUrlState.ts"
   ],
   "src/pages/AdminTelemetria.tsx": [
@@ -5262,8 +5261,10 @@
    "src/components/ui/select.tsx",
    "src/components/ui/sheet.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/use-mobile.tsx",
    "src/hooks/useChartColors.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
    "src/services/slaTargetsService.ts"
   ],
   "src/pages/Index.tsx": [
@@ -6103,6 +6104,9 @@
   "src/services/activityReactionsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/services/adminContadoresService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/adminService.ts": [
    "src/integrations/supabase/client.ts",

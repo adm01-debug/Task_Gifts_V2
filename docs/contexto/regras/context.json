@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4026c8f95366dd3258964f38bfadf9c7f64a8f0a",
+  "sha": "496993d27e64913abb43b727fa22014ebf8e0f27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 16:24 UTC",
-  "files_total": 2073,
-  "code_files": 1950,
-  "code_lines": 338093
+  "generated_at": "2026-12-07 16:36 UTC",
+  "files_total": 2078,
+  "code_files": 1955,
+  "code_lines": 338412
  },
  "version": "1.3.2",
- "facts_hash": "ae8bce561aa28046",
+ "facts_hash": "61d3d8d296846d68",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 816,
+   ".ts": 821,
    ".tsx": 755,
    ".sql": 342,
    ".mjs": 28,
@@ -48749,106 +48749,20 @@
     "file": "src/pages/AdminPanel.tsx",
     "component": "AdminPanel",
     "tables_transitive": [
-     "achievements",
-     "announcement_reactions",
-     "announcement_reads",
-     "announcements",
-     "attendance_records",
-     "audit_logs",
-     "celebrations",
-     "certifications",
-     "competencies",
-     "department_missions",
-     "department_rankings",
      "departments",
-     "development_plan_actions",
-     "development_plans",
-     "engagement_snapshots",
-     "enps_responses",
-     "enps_surveys",
-     "feedback_cycles",
-     "feedback_requests",
-     "feedback_responses",
-     "goal_templates",
-     "ip_access_logs",
-     "ip_whitelist",
-     "kudos",
-     "league_history",
-     "leagues",
      "learning_trails",
-     "module_progress",
-     "mood_entries",
      "new_device_alerts",
-     "nine_box_evaluations",
-     "notifications",
-     "org_members",
-     "org_theme_history",
-     "organizations",
-     "password_reset_requests",
-     "pdi_checkins",
-     "pdi_mentors",
-     "pdi_templates",
-     "penalty_rules",
-     "permissions",
-     "position_task_templates",
-     "positions",
      "profiles",
-     "profiles_public",
-     "pulse_responses",
-     "pulse_surveys",
-     "quiz_options",
      "quiz_questions",
-     "quiz_scores",
      "role_permissions",
      "roles",
-     "shop_promotions",
-     "shop_purchases",
      "shop_rewards",
-     "task_penalties",
-     "task_scores",
-     "team_members",
-     "trail_enrollments",
-     "trail_modules",
-     "trail_prerequisites",
-     "user_achievements",
-     "user_certifications",
      "user_devices",
-     "user_leagues",
-     "user_mission_progress",
-     "user_positions",
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [
-     "add_coins",
-     "add_xp",
-     "admin_profile_directory",
-     "apply_task_penalty",
-     "approve_password_reset",
-     "calculate_enps_score",
-     "claim_mission_reward",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
-     "complete_task_score",
-     "generate_engagement_snapshot",
-     "get_my_profile_private",
-     "get_nine_box_distribution",
-     "get_pending_password_reset_requests",
-     "get_quiz_lifeline",
-     "get_quiz_play_set",
-     "grade_quiz_answer",
-     "increment_announcement_views",
-     "increment_quests_completed",
-     "increment_streak",
-     "is_ip_whitelisted",
-     "log_ip_access",
-     "purchase_shop_reward",
-     "quiz_fifty_fifty",
-     "reject_password_reset",
-     "request_password_reset",
-     "verify_certificate"
-    ],
-    "deps_count": 222
+    "rpc_transitive": [],
+    "deps_count": 87
    },
    {
     "path": "",
@@ -49715,7 +49629,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -53597,6 +53511,10 @@
     "file": "src/hooks/useCompetencyAlerts.ts"
    },
    {
+    "name": "useContadoresAdmin",
+    "file": "src/hooks/useContadoresAdmin.ts"
+   },
+   {
     "name": "useActiveEngagementCycle",
     "file": "src/hooks/useContinuousEngagement.ts"
    },
@@ -55541,7 +55459,7 @@
   {
    "module": "src/components",
    "files": 496,
-   "lines": 86840,
+   "lines": 86850,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55780,8 +55698,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 145,
-   "lines": 16820,
+   "files": 146,
+   "lines": 16842,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55829,10 +55747,10 @@
     "useCombo.ts: comboKeys, setTierUpCallback, useTodayCombo, useComboHistory",
     "useCompetencies.ts: competencyKeys, useCompetencies",
     "useCompetencyAlerts.ts: useCompetencyAlerts",
+    "useContadoresAdmin.ts: contadoresAdminKeys, useContadoresAdmin",
     "useContinuousEngagement.ts: useActiveEngagementCycle, useMyEngagementQuestions, useEngagementProgress, useSubmitEngagementAnswer",
     "useDailyWager.ts: dailyWagerKeys, useDailyWager, useWagerHistory, useSubmitWager, useWagerLeaderboard",
-    "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback",
-    "useDemographics.ts: demographicKeys, useDemographicAttributes, useMyDemographicValues, useAllDemographicValues, useCreateDemographicAttribute, useUpdateDemographicAttribute"
+    "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback"
    ],
    "docs": [
     "useAdminUsers.utils.ts: Etapa 152/153: resumo das ações em lote, mantido fora do hook para ser testável.",
@@ -55900,6 +55818,7 @@
     "src/hooks/useCombo.ts",
     "src/hooks/useCompetencies.ts",
     "src/hooks/useCompetencyAlerts.ts",
+    "src/hooks/useContadoresAdmin.ts",
     "src/hooks/useContinuousEngagement.ts",
     "src/hooks/useDailyWager.ts",
     "src/hooks/useDebounce.ts",
@@ -55942,8 +55861,7 @@
     "src/hooks/useMissions.ts",
     "src/hooks/useMoodTracker.ts",
     "src/hooks/useNavigationHelpers.ts",
-    "src/hooks/useNetworkStatus.ts",
-    "src/hooks/useNineBox.ts"
+    "src/hooks/useNetworkStatus.ts"
    ]
   },
   {
@@ -56152,7 +56070,7 @@
   {
    "module": "src/pages",
    "files": 88,
-   "lines": 26314,
+   "lines": 26420,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56323,8 +56241,8 @@
   },
   {
    "module": "src/services",
-   "files": 104,
-   "lines": 23432,
+   "files": 105,
+   "lines": 23489,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56500,6 +56418,7 @@
     "actionPlansService.ts: ActionPlanStatus, ActionItemStatus, ActionItemPriority, ActionPlan, ActionPlanItem, PLAN_STATUS_LABEL",
     "activityCommentsService.ts: ActivityComment, activityCommentsService",
     "activityReactionsService.ts: ActivityReaction, ReactionCount, AVAILABLE_REACTIONS, activityReactionsService",
+    "adminContadoresService.ts: ContadoresAdmin, contarItensAdmin",
     "adminService.ts: adminService",
     "aiCoachService.ts: AICoachMessage, aiCoachService",
     "aiCourseBuilderService.ts: AICourseJobStatus, AICourseJob, aiCourseBuilderService",
@@ -56533,8 +56452,7 @@
     "duelsService.ts: DirectDuel, JANELA_DESFAZER_DUELO_MS, FaseDoDuelo, DuelWithProfiles, duelsService",
     "engagementDiagnosticsService.ts: MIN_RESPONDENTS, PillarScore, FactorScore, NpsMetric, PillarCorrelation, EngagementOverview",
     "engagementReportsService.ts: CompletionTrendData, DepartmentPerformanceData, QuestDifficultyData, WeeklyEngagementData, TopQuestData, StrugglingAreaData",
-    "enpsService.ts: ENPSSurvey, ENPSResponse, ENPSStats, EngagementSnapshot, enpsService",
-    "executiveService.ts: ExecutiveMetrics, MonthlyTrend, DepartmentMetric, executiveService"
+    "enpsService.ts: ENPSSurvey, ENPSResponse, ENPSStats, EngagementSnapshot, enpsService"
    ],
    "docs": [
     "loggingService.ts: Centralized Logging Service Provides consistent error handling and logging across the application"
@@ -56556,6 +56474,7 @@
     "src/services/actionPlansService.ts",
     "src/services/activityCommentsService.ts",
     "src/services/activityReactionsService.ts",
+    "src/services/adminContadoresService.ts",
     "src/services/adminService.ts",
     "src/services/aiCoachService.ts",
     "src/services/aiCourseBuilderService.ts",
@@ -56629,8 +56548,7 @@
     "src/services/quizQuestionsService.ts",
     "src/services/quizService.ts",
     "src/services/quizStatsService.ts",
-    "src/services/rbacService.ts",
-    "src/services/salesCampaignsService.ts"
+    "src/services/rbacService.ts"
    ]
   },
   {
@@ -56718,9 +56636,10 @@
   },
   {
    "module": "src/test",
-   "files": 472,
-   "lines": 63381,
+   "files": 475,
+   "lines": 63505,
    "tables": [
+    "enps_responses",
     "kudos",
     "profiles"
    ],
@@ -56775,6 +56694,7 @@
     "src/test/actionPlansService.test.ts",
     "src/test/activityCommentsService.test.ts",
     "src/test/activityReactionsService.test.ts",
+    "src/test/adminLazyPorAba129.test.ts",
     "src/test/adminService.test.ts",
     "src/test/aiCoachService.test.ts",
     "src/test/aiCourseBuilderService.test.ts",
@@ -56844,8 +56764,7 @@
     "src/test/cabecalhoStickyFoco.test.ts",
     "src/test/campaignImport.simulation.test.ts",
     "src/test/campaignImportService.test.ts",
-    "src/test/campaignTeamHealth.simulation.test.ts",
-    "src/test/campaignTeamMetrics.test.ts"
+    "src/test/campaignTeamHealth.simulation.test.ts"
    ]
   },
   {
@@ -57685,6 +57604,7 @@
    },
    "departments": {
     "select": [
+     "src/services/adminContadoresService.ts",
      "src/services/departmentWarAdminService.ts",
      "src/services/departmentsService.ts",
      "src/services/engagementReportsService.ts",
@@ -57767,6 +57687,9 @@
     ],
     "insert": [
      "src/services/enpsService.ts"
+    ],
+    "ref": [
+     "src/test/enpsAtivoSemN1.test.ts"
     ]
    },
    "enps_surveys": {
@@ -57958,6 +57881,7 @@
    },
    "learning_trails": {
     "select": [
+     "src/services/adminContadoresService.ts",
      "src/services/trailsService.ts",
      "supabase/functions/ai-course-builder/index.ts",
      "supabase/functions/generate-quiz-questions/index.ts",
@@ -58392,6 +58316,7 @@
      "src/hooks/useWeeklyChallenge.ts",
      "src/services/achievementsService.ts",
      "src/services/activityCommentsService.ts",
+     "src/services/adminContadoresService.ts",
      "src/services/adminService.ts",
      "src/services/attendanceService.ts",
      "src/services/celebrationsService.ts",
@@ -58563,6 +58488,7 @@
    },
    "quiz_questions": {
     "select": [
+     "src/services/adminContadoresService.ts",
      "src/services/boardTrailService.ts",
      "src/services/quizQuestionsService.ts",
      "src/services/quizStatsService.ts",
@@ -58754,6 +58680,7 @@
    },
    "shop_rewards": {
     "select": [
+     "src/services/adminContadoresService.ts",
      "src/services/shopService.ts"
     ],
     "insert": [
@@ -67492,6 +67419,10 @@
    {
     "file": "src/services/actionPlanGeneratorService.ts",
     "text": "* A autorização é feita no banco: apenas admin/manager conseguem executar a RPC."
+   },
+   {
+    "file": "src/services/adminContadoresService.ts",
+    "text": "chamar `.length`; com `head: true` o PostgREST devolve apenas o `count`."
    },
    {
     "file": "src/services/aiCourseBuilderService.ts",
@@ -84905,6 +84836,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/services/adminContadoresService.ts",
+    "field": "status",
+    "value": "published",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/aiCoachService.ts",
     "field": "role",
     "value": "user",
@@ -90439,6 +90376,26 @@
     "name": "as reações disponíveis não têm duplicatas"
    },
    {
+    "file": "src/test/adminLazyPorAba129.test.ts",
+    "name": "etapa 129 — painel admin sob demanda"
+   },
+   {
+    "file": "src/test/adminLazyPorAba129.test.ts",
+    "name": "carrega cada gerenciador de aba por lazy, sem import estatico"
+   },
+   {
+    "file": "src/test/adminLazyPorAba129.test.ts",
+    "name": "envolve cada aba em Suspense com fallback acessivel"
+   },
+   {
+    "file": "src/test/adminLazyPorAba129.test.ts",
+    "name": "conta os itens com head/count em vez de baixar as cinco listas"
+   },
+   {
+    "file": "src/test/adminLazyPorAba129.test.ts",
+    "name": "a aba economia e aceita na URL do painel"
+   },
+   {
     "file": "src/test/adminService.test.ts",
     "name": "adminService — presença"
    },
@@ -93245,6 +93202,14 @@
    {
     "file": "src/test/buscaGlobalDestino.test.tsx",
     "name": "quest abre o painel com a quest escolhida"
+   },
+   {
+    "file": "src/test/buscaGlobalDestino.test.tsx",
+    "name": "atalho %s leva para %s"
+   },
+   {
+    "file": "src/test/buscaGlobalDestino.test.tsx",
+    "name": "historico com id %s volta para /loja"
    },
    {
     "file": "src/test/buscaGlobalQuestDestacada.test.tsx",
@@ -97347,6 +97312,22 @@
     "name": "sem usuários a taxa de atividade é zero"
    },
    {
+    "file": "src/test/enpsAtivoSemN1.test.ts",
+    "name": "etapa 128: questionario ativo sem N+1"
+   },
+   {
+    "file": "src/test/enpsAtivoSemN1.test.ts",
+    "name": "resolve os questionarios ja respondidos em uma unica consulta"
+   },
+   {
+    "file": "src/test/enpsAtivoSemN1.test.ts",
+    "name": "nao chama hasResponded dentro do laco"
+   },
+   {
+    "file": "src/test/enpsAtivoSemN1.test.ts",
+    "name": "sem questionario ativo nao faz consulta extra"
+   },
+   {
     "file": "src/test/enpsService.test.ts",
     "name": "enpsService.getSurveys"
    },
@@ -97557,6 +97538,10 @@
    {
     "file": "src/test/enpsService.test.ts",
     "name": "devolve a primeira pesquisa que o usuário ainda não respondeu"
+   },
+   {
+    "file": "src/test/enpsService.test.ts",
+    "name": "consulta as respostas em uma única ida ao banco"
    },
    {
     "file": "src/test/enpsService.test.ts",
@@ -107621,6 +107606,22 @@
    {
     "file": "src/test/syncEntreAbas167.test.tsx",
     "name": "cancelar para de escutar"
+   },
+   {
+    "file": "src/test/tabelaIncidentMetrics136.test.ts",
+    "name": "etapa 136: detalhamento por semana x tipo no celular"
+   },
+   {
+    "file": "src/test/tabelaIncidentMetrics136.test.ts",
+    "name": "troca a tabela por lista de cards abaixo do breakpoint mobile"
+   },
+   {
+    "file": "src/test/tabelaIncidentMetrics136.test.ts",
+    "name": "o card mostra todos os numeros da linha, inclusive o alvo de SLA"
+   },
+   {
+    "file": "src/test/tabelaIncidentMetrics136.test.ts",
+    "name": "o selo de SLA e o mesmo nos dois layouts"
    },
    {
     "file": "src/test/telemetria404_184.test.tsx",
@@ -126856,6 +126857,7 @@
      ],
      "published": [
       "compara:src/pages/Postmortems.tsx",
+      "filtra:src/services/adminContadoresService.ts",
       "filtra:src/services/trailsService.ts",
       "filtra:supabase/functions/trail-recommendations/index.ts"
      ],
@@ -145783,7 +145785,7 @@
   },
   "src/components/GlobalSearch.tsx": {
    "path": "src/components/GlobalSearch.tsx",
-   "lines": 349,
+   "lines": 359,
    "exports": [
     "function GlobalSearch"
    ],
@@ -154364,6 +154366,17 @@
     "if (!lastAnalysis || now - parseInt(lastAnalysis) > 4 * 60 * 60 * 1000) {"
    ]
   },
+  "src/hooks/useContadoresAdmin.ts": {
+   "path": "src/hooks/useContadoresAdmin.ts",
+   "lines": 22,
+   "exports": [
+    "const contadoresAdminKeys",
+    "function useContadoresAdmin"
+   ],
+   "hooks": [
+    "useContadoresAdmin"
+   ]
+  },
   "src/hooks/useContinuousEngagement.ts": {
    "path": "src/hooks/useContinuousEngagement.ts",
    "lines": 47,
@@ -162698,7 +162711,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 225,
+   "lines": 283,
    "exports": [
     "function AdminPanel"
    ],
@@ -163627,7 +163640,7 @@
   },
   "src/pages/IncidentMetrics.tsx": {
    "path": "src/pages/IncidentMetrics.tsx",
-   "lines": 521,
+   "lines": 569,
    "exports": [
     "function IncidentMetrics"
    ],
@@ -165176,6 +165189,64 @@
      "user_id"
     ]
    }
+  },
+  "src/services/adminContadoresService.ts": {
+   "path": "src/services/adminContadoresService.ts",
+   "lines": 44,
+   "exports": [
+    "interface ContadoresAdmin",
+    "function contarItensAdmin"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "departments",
+     "op": "select"
+    },
+    {
+     "table": "shop_rewards",
+     "op": "select"
+    },
+    {
+     "table": "quiz_questions",
+     "op": "select"
+    },
+    {
+     "table": "learning_trails",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "id"
+    ],
+    "departments": [
+     "id"
+    ],
+    "shop_rewards": [
+     "id"
+    ],
+    "quiz_questions": [
+     "id"
+    ],
+    "learning_trails": [
+     "id",
+     "status"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "status",
+     "value": "published",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "chamar `.length`; com `head: true` o PostgREST devolve apenas o `count`."
+   ]
   },
   "src/services/adminService.ts": {
    "path": "src/services/adminService.ts",
@@ -167796,7 +167867,7 @@
   },
   "src/services/enpsService.ts": {
    "path": "src/services/enpsService.ts",
-   "lines": 283,
+   "lines": 296,
    "exports": [
     "interface ENPSSurvey",
     "interface ENPSResponse",
@@ -167851,6 +167922,10 @@
     },
     {
      "table": "enps_surveys",
+     "op": "select"
+    },
+    {
+     "table": "enps_responses",
      "op": "select"
     }
    ],
@@ -173782,6 +173857,18 @@
     "as reações disponíveis não têm duplicatas"
    ]
   },
+  "src/test/adminLazyPorAba129.test.ts": {
+   "path": "src/test/adminLazyPorAba129.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "tests": [
+    "etapa 129 — painel admin sob demanda",
+    "carrega cada gerenciador de aba por lazy, sem import estatico",
+    "envolve cada aba em Suspense com fallback acessivel",
+    "conta os itens com head/count em vez de baixar as cinco listas",
+    "a aba economia e aceita na URL do painel"
+   ]
+  },
   "src/test/adminService.test.ts": {
    "path": "src/test/adminService.test.ts",
    "lines": 133,
@@ -175091,16 +175178,20 @@
   },
   "src/test/buscaGlobalDestino.test.tsx": {
    "path": "src/test/buscaGlobalDestino.test.tsx",
-   "lines": 77,
+   "lines": 100,
    "is_test": true,
    "temporal": [
+    "await user.click((await screen.findAllByText(rotulo, {}, { timeout: 2000 }))[0]);",
+    "await user.click(await screen.findByText(\"Historico loja\", {}, { timeout: 2000 }));",
     "await user.click(await screen.findByText(\"Marina\", {}, { timeout: 2000 }));",
     "await user.click(await screen.findByText(\"Seguranca no trabalho\", {}, { timeout: 2000 }));"
    ],
    "tests": [
     "busca global leva ao resultado certo",
     "usuario encontrado abre o perfil DELE, nao o de quem busca",
-    "quest abre o painel com a quest escolhida"
+    "quest abre o painel com a quest escolhida",
+    "atalho %s leva para %s",
+    "historico com id %s volta para /loja"
    ]
   },
   "src/test/buscaGlobalQuestDestacada.test.tsx": {
@@ -176709,10 +176800,30 @@
     "sem usuários a taxa de atividade é zero"
    ]
   },
+  "src/test/enpsAtivoSemN1.test.ts": {
+   "path": "src/test/enpsAtivoSemN1.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "enps_responses",
+     "op": "ref"
+    }
+   ],
+   "tests": [
+    "etapa 128: questionario ativo sem N+1",
+    "resolve os questionarios ja respondidos em uma unica consulta",
+    "nao chama hasResponded dentro do laco",
+    "sem questionario ativo nao faz consulta extra"
+   ]
+  },
   "src/test/enpsService.test.ts": {
    "path": "src/test/enpsService.test.ts",
-   "lines": 459,
+   "lines": 469,
    "is_test": true,
+   "rule_comments": [
+    "Uma resposta já dada não pode voltar para a tela: o filtro sai da URL."
+   ],
    "tests": [
     "enpsService.getSurveys",
     "anexa contagem de respostas e nota de cada pesquisa",
@@ -176767,6 +176878,7 @@
     "enpsService.getActiveSurveyForUser",
     "filtra por vigência usando o instante atual",
     "devolve a primeira pesquisa que o usuário ainda não respondeu",
+    "consulta as respostas em uma única ida ao banco",
     "devolve nulo quando o usuário já respondeu tudo",
     "devolve nulo quando não há pesquisa ativa",
     "relança erro do banco"
@@ -181616,6 +181728,20 @@
     "nao invalida notificacoes nem kudos (ja sao cross-aba por Realtime)",
     "usa o mesmo nome de canal nos dois lados",
     "cancelar para de escutar"
+   ]
+  },
+  "src/test/tabelaIncidentMetrics136.test.ts": {
+   "path": "src/test/tabelaIncidentMetrics136.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "rule_comments": [
+    "Etapa 136: em celular a tabela de 9 colunas nao pode ser lida rolando na horizontal."
+   ],
+   "tests": [
+    "etapa 136: detalhamento por semana x tipo no celular",
+    "troca a tabela por lista de cards abaixo do breakpoint mobile",
+    "o card mostra todos os numeros da linha, inclusive o alvo de SLA",
+    "o selo de SLA e o mesmo nos dois layouts"
    ]
   },
   "src/test/telemetria404_184.test.tsx": {
@@ -188663,10 +188789,53 @@
   }
  },
  "git": {
-  "sha": "4026c8f95366dd3258964f38bfadf9c7f64a8f0a",
+  "sha": "496993d27e64913abb43b727fa22014ebf8e0f27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "496993d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)",
+    "files": [
+     "src/components/GlobalSearch.tsx",
+     "src/test/buscaGlobalDestino.test.tsx"
+    ]
+   },
+   {
+    "sha": "9d4bfd1",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)",
+    "files": [
+     "src/pages/IncidentMetrics.tsx",
+     "src/test/tabelaIncidentMetrics136.test.ts"
+    ]
+   },
+   {
+    "sha": "8618ca9",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)",
+    "files": [
+     "src/hooks/useContadoresAdmin.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/services/adminContadoresService.ts",
+     "src/test/adminLazyPorAba129.test.ts"
+    ]
+   },
+   {
+    "sha": "e007b9c",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)",
+    "files": [
+     "src/services/enpsService.ts",
+     "src/test/enpsAtivoSemN1.test.ts",
+     "src/test/enpsService.test.ts"
+    ]
+   },
    {
     "sha": "4026c8f",
     "date": "2026-12-07",
@@ -188987,122 +189156,6 @@
      "src/test/schemasSenhaCentral.test.ts",
      "src/test/tourSpotlightAcessivel.test.tsx"
     ]
-   },
-   {
-    "sha": "d96abe4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)",
-    "files": [
-     "src/pages/Profile.tsx",
-     "src/test/deepLinkHash.test.ts"
-    ]
-   },
-   {
-    "sha": "d9747f5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)",
-    "files": [
-     "src/lib/routes.ts"
-    ]
-   },
-   {
-    "sha": "fb011e5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: conquista notificada não aparecia no Index (A10) (#537)",
-    "files": [
-     "src/index.css",
-     "src/pages/Index.tsx"
-    ]
-   },
-   {
-    "sha": "5daa234",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test: cobre trilhas e campanhas de vendas (A23) (#536)",
-    "files": [
-     "src/services/celebrationsService.ts",
-     "src/services/missionsService.ts",
-     "src/services/weeklyChallengesService.ts",
-     "src/test/achievementsService.test.ts",
-     "src/test/actionPlanGeneratorService.test.ts",
-     "src/test/actionPlansService.test.ts",
-     "src/test/activityCommentsService.test.ts",
-     "src/test/activityReactionsService.test.ts",
-     "src/test/adminService.test.ts",
-     "src/test/aiCoachService.test.ts",
-     "src/test/apiKeysService.test.ts",
-     "src/test/auditService.test.ts",
-     "src/test/autoChallengesService.test.ts",
-     "src/test/avatarService.test.ts",
-     "src/test/behavioralBadgesService.test.ts",
-     "src/test/bingoService.test.ts",
-     "src/test/boardTrailService.test.ts",
-     "src/test/bossWinRateGoalService.test.ts",
-     "src/test/campaignImportService.test.ts",
-     "src/test/campaignTeamsService.test.ts",
-     "src/test/celebrationsService.test.ts",
-     "src/test/checkinsService.test.ts",
-     "src/test/churnPredictionService.test.ts",
-     "src/test/comboService.test.ts",
-     "src/test/continuousEngagementService.test.ts",
-     "src/test/dailyWagerService.test.ts",
-     "src/test/departmentWarAdminService.test.ts",
-     "src/test/departmentsService.test.ts",
-     "src/test/developmentPlanService.test.ts",
-     "src/test/duelsService.test.ts",
-     "src/test/engagementDiagnosticsService.test.ts",
-     "src/test/engagementReportsService.test.ts",
-     "src/test/enpsService.test.ts",
-     "src/test/executiveService.test.ts",
-     "src/test/feedbackService.test.ts",
-     "src/test/highPotentialService.test.ts",
-     "src/test/kudosService.test.ts",
-     "src/test/leaguesService.test.ts",
-     "src/test/lightningQuizService.test.ts",
-     "src/test/loggingService.test.ts",
-     "src/test/menuMaisAcessivel.test.tsx",
-     "src/test/missionsService.test.ts",
-     "src/test/moodTrackerService.test.ts",
-     "src/test/nineBoxService.test.ts",
-     "src/test/notificationsService.test.ts",
-     "src/test/nr1RiskService.test.ts",
-     "src/test/onboardingService.test.ts",
-     "src/test/oneOnOnePreparationService.test.ts",
-     "src/test/opinionsService.test.ts",
-     "src/test/organizationService.test.ts",
-     "src/test/pdiService.test.ts",
-     "src/test/permissionsService.test.ts",
-     "src/test/positionsService.test.ts",
-     "src/test/postmortemActionsService.test.ts",
-     "src/test/predictionMarketService.test.ts",
-     "src/test/predictiveFeedbackService.test.ts",
-     "src/test/profilesService.test.ts",
-     "src/test/pulseSurveysService.test.ts",
-     "src/test/purchaseGovernanceService.test.ts",
-     "src/test/pushHistoryService.test.ts",
-     "src/test/pushSubscriptionService.test.ts",
-     "src/test/quizQuestionsService.test.ts",
-     "src/test/quizService.test.ts",
-     "src/test/salesCampaignsService.test.ts",
-     "src/test/scratchCardService.test.ts",
-     "src/test/securityService.test.ts",
-     "src/test/shopService.test.ts",
-     "src/test/slaTargetsService.test.ts",
-     "src/test/successionService.test.ts",
-     "src/test/tournamentService.test.ts",
-     "src/test/trailsService.test.ts",
-     "src/test/twoFactorService.test.ts",
-     "src/test/userDevicesService.test.ts",
-     "src/test/wagerAdminService.test.ts",
-     "src/test/wagerBudgetService.test.ts",
-     "src/test/wagerIntegrityReviewEventService.test.ts",
-     "src/test/wagerIntegrityReviewService.test.ts",
-     "src/test/weeklyChallengesService.test.ts",
-     "src/test/xpBalancingService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -189111,23 +189164,15 @@
     4
    ],
    [
-    "src/pages/Profile.tsx",
-    3
-   ],
-   [
     "src/pages/Auth.tsx",
     3
    ],
    [
+    "src/pages/Profile.tsx",
+    2
+   ],
+   [
     "src/pages/SocialFeed.tsx",
-    2
-   ],
-   [
-    "src/test/shopService.test.ts",
-    2
-   ],
-   [
-    "src/test/organizationService.test.ts",
     2
    ],
    [
@@ -189136,10 +189181,6 @@
    ],
    [
     "src/pages/ForgotPassword.tsx",
-    2
-   ],
-   [
-    "src/pages/Index.tsx",
     2
    ],
    [
@@ -189159,31 +189200,43 @@
     2
    ],
    [
-    "src/services/missionsService.ts",
-    2
-   ],
-   [
-    "src/test/missionsService.test.ts",
-    2
-   ],
-   [
-    "src/test/estadoErroPerfil85.test.ts",
+    "src/components/GlobalSearch.tsx",
     1
    ],
    [
-    "src/test/textoApoioSemOpacidade.test.ts",
+    "src/test/buscaGlobalDestino.test.tsx",
     1
    ],
    [
-    "src/components/NotificationCenter.tsx",
+    "src/pages/IncidentMetrics.tsx",
     1
    ],
    [
-    "src/test/contrasteRotulosInformativos99.test.ts",
+    "src/test/tabelaIncidentMetrics136.test.ts",
     1
    ],
    [
-    "src/components/ActivityHeatmap.tsx",
+    "src/hooks/useContadoresAdmin.ts",
+    1
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
+    1
+   ],
+   [
+    "src/services/adminContadoresService.ts",
+    1
+   ],
+   [
+    "src/test/adminLazyPorAba129.test.ts",
+    1
+   ],
+   [
+    "src/services/enpsService.ts",
+    1
+   ],
+   [
+    "src/test/enpsAtivoSemN1.test.ts",
     1
    ]
   ]

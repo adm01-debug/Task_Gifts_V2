@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 498,
+ "total": 501,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 489
+  "unit": 492
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 473
+   "arquivos": 476
   },
   {
    "padrao": "outro",
@@ -269,6 +269,13 @@
     "src/services/activityReactionsService.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/test/adminLazyPorAba129.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/test/adminService.test.ts",
@@ -831,11 +838,11 @@
   {
    "arquivo": "src/test/buscaGlobalDestino.test.tsx",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 100,
    "testa": [
     "src/components/GlobalSearch.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/test/buscaGlobalQuestDestacada.test.tsx",
@@ -1460,13 +1467,20 @@
    "casos": 33
   },
   {
+   "arquivo": "src/test/enpsAtivoSemN1.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/enpsService.test.ts",
    "tipo": "unit",
-   "linhas": 459,
+   "linhas": 469,
    "testa": [
     "src/services/enpsService.ts"
    ],
-   "casos": 44
+   "casos": 45
   },
   {
    "arquivo": "src/test/erroDeMutation194.test.ts",
@@ -3716,6 +3730,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/tabelaIncidentMetrics136.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/telemetria404_184.test.tsx",
    "tipo": "unit",
    "linhas": 73,
@@ -5127,6 +5148,7 @@
    "src/hooks/useCombo.ts",
    "src/hooks/useCompetencies.ts",
    "src/hooks/useCompetencyAlerts.ts",
+   "src/hooks/useContadoresAdmin.ts",
    "src/hooks/useContinuousEngagement.ts",
    "src/hooks/useDailyWager.ts",
    "src/hooks/useDebounce.ts",
@@ -5234,6 +5256,7 @@
    "webhook-ping"
   ],
   "servicos": [
+   "src/services/adminContadoresService.ts",
    "src/services/behavioralBadgesService.ts"
   ]
  }

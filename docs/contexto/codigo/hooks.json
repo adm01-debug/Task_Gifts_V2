@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 172,
+ "total": 173,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -758,7 +758,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
@@ -780,6 +780,7 @@
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/Goals.tsx",
+    "src/pages/IncidentMetrics.tsx",
     "src/pages/Index.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/OpinionChannel.tsx",
@@ -1742,6 +1743,26 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useContadoresAdmin.ts",
+   "hooks_exportados": [
+    "useContadoresAdmin"
+   ],
+   "linhas": 22,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdminPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useContinuousEngagement.ts",
    "hooks_exportados": [
     "useActiveEngagementCycle",
@@ -1881,7 +1902,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 27,
    "usado_por_arquivos": [
     "src/components/DepartmentMissions.tsx",
     "src/components/DepartmentRankings.tsx",
@@ -1902,7 +1923,6 @@
     "src/components/campaigns/CreateCampaignDialog.tsx",
     "src/components/manager/HighPotentialsPanel.tsx",
     "src/components/trails/TrailFormDialog.tsx",
-    "src/pages/AdminPanel.tsx",
     "src/pages/BoardTrailAdminPage.tsx",
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/LearningTrails.tsx",
@@ -3457,7 +3477,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 40,
+   "usado_por": 39,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3737,10 +3757,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/quiz/AIQuestionGenerator.tsx",
-    "src/pages/AdminPanel.tsx",
     "src/pages/BoardTrailAdminPage.tsx",
     "src/pages/DailyQuiz.tsx",
     "src/pages/QuizAdmin.tsx"
@@ -4205,7 +4224,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 11,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/FlashSalesBanner.tsx",
     "src/components/GlobalSearch.tsx",
@@ -4216,7 +4235,6 @@
     "src/components/shop-admin/RewardsManager.tsx",
     "src/components/shop/PurchaseHistory.tsx",
     "src/hooks/usePurchaseGovernance.ts",
-    "src/pages/AdminPanel.tsx",
     "src/pages/Shop.tsx"
    ],
    "coberto_por_testes": 4
@@ -4515,7 +4533,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/GlobalSearch.tsx",
@@ -4524,7 +4542,6 @@
     "src/components/trails/TrailFormDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/hooks/useAICoach.ts",
-    "src/pages/AdminPanel.tsx",
     "src/pages/LearningTrails.tsx",
     "src/pages/TrailDetail.tsx"
    ],

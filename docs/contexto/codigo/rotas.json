@@ -6,7 +6,7 @@
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "lazy": 0
+  "lazy": 23
  },
  "urls": [
   {
@@ -157,6 +157,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -735,6 +736,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -1574,7 +1576,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 882
+   "arquivos_puxados": 884
   },
   {
    "protegida": false,
@@ -1775,6 +1777,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -2333,6 +2336,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -3151,7 +3155,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -3293,6 +3297,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -3851,6 +3856,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -4669,7 +4675,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -4811,6 +4817,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -5369,6 +5376,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -6187,7 +6195,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -6417,6 +6425,8 @@
     "useEffect",
     "useHapticFeedback",
     "useId",
+    "useIsMobile",
+    "useIsMobileWithHydration",
     "useLarguraEstavel",
     "useLayoutEffect",
     "useLocation",
@@ -6441,6 +6451,8 @@
     "useChartColors",
     "useConfirm",
     "useHapticFeedback",
+    "useIsMobile",
+    "useIsMobileWithHydration",
     "useNavigationGuardContext",
     "useOverlayHistory",
     "useSoundFeedback",
@@ -6460,7 +6472,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,
@@ -6602,6 +6614,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -7160,6 +7173,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -7978,7 +7992,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -8749,6 +8763,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -9307,6 +9322,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -10125,7 +10141,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -10267,6 +10283,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -10825,6 +10842,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -11643,7 +11661,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -11785,6 +11803,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -12343,6 +12362,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -13161,7 +13181,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -13303,6 +13323,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -13861,6 +13882,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -14679,7 +14701,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -14860,6 +14882,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -15418,6 +15441,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -16236,7 +16260,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -16378,6 +16402,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -16936,6 +16961,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -17754,7 +17780,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -18484,6 +18510,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -19042,6 +19069,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -19860,7 +19888,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -20002,6 +20030,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -20560,6 +20589,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -21378,7 +21408,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -21520,6 +21550,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -22078,6 +22109,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -22896,7 +22928,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -23038,6 +23070,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -23596,6 +23629,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -24414,7 +24448,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -24556,6 +24590,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -25114,6 +25149,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -25932,7 +25968,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -26074,6 +26110,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -26632,6 +26669,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -27450,7 +27488,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -27592,6 +27630,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -28150,6 +28189,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -28968,7 +29008,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -29110,6 +29150,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -29668,6 +29709,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -30486,7 +30528,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -30628,6 +30670,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -31186,6 +31229,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -32004,7 +32048,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -32146,6 +32190,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -32704,6 +32749,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -33522,7 +33568,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -33664,6 +33710,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -34222,6 +34269,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -35040,7 +35088,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -35281,6 +35329,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -35839,6 +35888,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -36657,7 +36707,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -36879,6 +36929,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -37437,6 +37488,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -38255,7 +38307,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -38436,6 +38488,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -38994,6 +39047,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -39812,7 +39866,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -39954,6 +40008,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -40512,6 +40567,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -41330,7 +41386,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -41472,6 +41528,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -42030,6 +42087,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -42848,7 +42906,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -42990,6 +43048,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -43548,6 +43607,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -44366,7 +44426,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -44508,6 +44568,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -45066,6 +45127,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -45884,7 +45946,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -46026,6 +46088,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -46584,6 +46647,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -47402,7 +47466,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -47544,6 +47608,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -48102,6 +48167,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -48920,7 +48986,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -49062,6 +49128,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -49620,6 +49687,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -50438,7 +50506,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -50580,6 +50648,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -51138,6 +51207,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -51956,7 +52026,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -52098,6 +52168,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -52656,6 +52727,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -53474,7 +53546,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -53616,6 +53688,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -54174,6 +54247,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -54992,7 +55066,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -55134,6 +55208,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -55692,6 +55767,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -56510,7 +56586,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -56652,6 +56728,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -57210,6 +57287,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -58028,7 +58106,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -58170,6 +58248,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -58728,6 +58807,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -59546,7 +59626,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -59688,6 +59768,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -60246,6 +60327,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -61064,7 +61146,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -61206,6 +61288,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -61764,6 +61847,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -62582,7 +62666,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -62724,6 +62808,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -63282,6 +63367,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -64100,7 +64186,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -64242,6 +64328,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -64800,6 +64887,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -65618,7 +65706,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -65760,6 +65848,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -66318,6 +66407,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -67136,7 +67226,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -67278,6 +67368,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -67836,6 +67927,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -68654,7 +68746,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -68796,6 +68888,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -69354,6 +69447,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -70172,7 +70266,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -70314,6 +70408,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -70872,6 +70967,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -71690,7 +71786,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -71832,6 +71928,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -72390,6 +72487,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -73208,7 +73306,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -73350,6 +73448,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -73908,6 +74007,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -74726,7 +74826,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -74868,6 +74968,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -75426,6 +75527,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -76244,7 +76346,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -76386,6 +76488,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -76944,6 +77047,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -77762,7 +77866,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -77943,6 +78047,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -78501,6 +78606,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -79319,7 +79425,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -79461,6 +79567,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -80019,6 +80126,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -80837,7 +80945,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -81118,6 +81226,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -81676,6 +81785,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -82494,7 +82604,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -82636,6 +82746,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -83194,6 +83305,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -84012,7 +84124,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -84154,6 +84266,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -84712,6 +84825,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -85530,7 +85644,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -85672,6 +85786,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -86230,6 +86345,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -87048,7 +87164,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": true,
@@ -87190,6 +87306,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -87748,6 +87865,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -88566,7 +88684,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -88708,6 +88826,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -89266,6 +89385,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -90084,7 +90204,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -90226,6 +90346,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContext",
     "useCreateAuction",
     "useCreateBossBattle",
@@ -90784,6 +90905,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -91602,7 +91724,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 813
+   "arquivos_puxados": 815
   },
   {
    "protegida": false,
@@ -91744,6 +91866,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useContentShortcuts",
     "useContext",
     "useCreateAuction",
@@ -92303,6 +92426,7 @@
     "useCompleteTaskScore",
     "useCompletionTrend",
     "useConfirm",
+    "useContadoresAdmin",
     "useCreateAuction",
     "useCreateBossBattle",
     "useCreateClimateSurvey",
@@ -93121,7 +93245,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 819
+   "arquivos_puxados": 821
   },
   {
    "protegida": false,
@@ -93474,5 +93598,29 @@
    "resolve_para": null
   }
  ],
- "lazy": {}
+ "lazy": {
+  "AdminAlertsPanel": "src/components/admin/AdminAlertsPanel.tsx",
+  "AdminChangeHistory": "src/components/admin/AdminChangeHistory.tsx",
+  "AdminMetricsDashboard": "src/components/admin/AdminMetricsDashboard.tsx",
+  "AnnouncementPublisher": "src/components/admin/AnnouncementPublisher.tsx",
+  "CelebrationManager": "src/components/admin/CelebrationManager.tsx",
+  "DepartmentsManager": "src/components/admin/DepartmentsManager.tsx",
+  "DevelopmentPlanManager": "src/components/admin/DevelopmentPlanManager.tsx",
+  "ENPSDashboard": "src/components/admin/ENPSDashboard.tsx",
+  "FeedbackCycleManager": "src/components/admin/FeedbackCycleManager.tsx",
+  "GoalsManager": "src/components/admin/GoalsManager.tsx",
+  "IpWhitelistManager": "src/components/admin/IpWhitelistManager.tsx",
+  "LeaguesManager": "src/components/admin/LeaguesManager.tsx",
+  "MoodAnalytics": "src/components/admin/MoodAnalytics.tsx",
+  "NineBoxMatrix": "src/components/admin/NineBoxMatrix.tsx",
+  "OrganizationSettings": "src/components/admin/OrganizationSettings.tsx",
+  "PDIAlertsPanel": "src/components/admin/PDIAlertsPanel.tsx",
+  "PasswordResetApprovalPanel": "src/components/admin/PasswordResetApprovalPanel.tsx",
+  "PenaltyRulesManager": "src/components/admin/PenaltyRulesManager.tsx",
+  "PositionsManager": "src/components/admin/PositionsManager.tsx",
+  "RBACDashboard": "src/components/rbac/index.ts",
+  "SaudeDaEconomia": "src/components/admin/economia/SaudeDaEconomia.tsx",
+  "SurveyCreator": "src/components/admin/SurveyCreator.tsx",
+  "UsersManager": "src/components/admin/UsersManager.tsx"
+ }
 }

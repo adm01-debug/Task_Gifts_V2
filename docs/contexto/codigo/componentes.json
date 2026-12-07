@@ -3262,7 +3262,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 359,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -7896,15 +7896,11 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 225,
+   "linhas": 283,
    "dominio": "pages",
    "hooks_locais": [
-    "useAdminRewards",
-    "useDepartments",
+    "useContadoresAdmin",
     "useFuseSearch",
-    "useProfiles",
-    "usePublishedTrails",
-    "useQuizQuestions",
     "useSEO",
     "useUrlState"
    ],
@@ -8607,9 +8603,11 @@
     "IncidentMetrics"
    ],
    "export_default": "IncidentMetrics",
-   "linhas": 521,
+   "linhas": 569,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useIsMobile"
+   ],
    "tabelas": [
     "sla_targets"
    ],

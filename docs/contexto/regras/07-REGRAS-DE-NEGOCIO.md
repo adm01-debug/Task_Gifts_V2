@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4026c8f953` · branch `main` · 2026-12-07 16:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `496993d27e` · branch `main` · 2026-12-07 16:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1254,7 +1254,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/navigation/TopLoadingBar.tsx`<br>… +26 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
-| `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
+| `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
 | `status` | `ready` | compara | `src/components/tournament/TournamentBracketView.tsx` |
 | `status` | `refunded` | compara | `src/components/auction/AuctionCard.tsx` |
@@ -3832,12 +3832,12 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5446 testes em 482 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5462 testes em 485 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `src/test/telemetry.test.tsx` | 69 | Telemetry Data Computation · Time threshold calculations · 1h threshold should be ~60 minutes ago · 6h threshold should be ~6 hours ago … |
-| `src/test/enpsService.test.ts` | 56 | enpsService.getSurveys · anexa contagem de respostas e nota de cada pesquisa · contagem ausente vira zero · a contagem é feita com head e sem trazer linhas … |
+| `src/test/enpsService.test.ts` | 57 | enpsService.getSurveys · anexa contagem de respostas e nota de cada pesquisa · contagem ausente vira zero · a contagem é feita com head e sem trazer linhas … |
 | `src/test/campaignTeamsService.test.ts` | 54 | campaignTeamsService.list · ordena pelo ranking e nunca lança · erro vira lista vazia com log · resposta nula vira lista vazia … |
 | `src/test/pushSubscriptionService.test.ts` | 53 | pushSubscriptionService — suporte · isSupported falso sem service worker · isSupported falso quando a página roda dentro de iframe · isSupported verdadeiro no domínio normal … |
 | `src/test/campaignImportService.test.ts` | 47 | campaignImportService.loadDirectory · usa a RPC administrativa (dados pessoais não são lidos direto em profiles) · lista vazia vira array vazio · erro da RPC é propagado … |
@@ -4133,10 +4133,10 @@ _nenhum item encontrado_
 | `src/test/unit-legado/gestor.test.ts` | 6 | risco da equipe no dashboard do gestor · acesso hoje nao vira risco alto, mesmo com streak zerado e updated_at antigo · sem data de acesso cai em risco medio, nao alto · mais de 7 dias sem acessar e risco alto … |
 | `src/components/auth/__tests__/AuthFormContent.test.tsx` | 5 | AuthFormContent · submit fica desabilitado enquanto loading · submit fica desabilitado com a conta travada no login · submit habilitado no caminho normal e dispara onSubmit … |
 | `src/test/a11yHumorETabs.test.ts` | 5 | etapa 100 — humor do check-in e selo de kudos · o grupo de humor é um radiogroup com nome e estado por item · o selo de kudos selecionado expõe aria-pressed · etapa 138 — abas navegáveis no celular … |
+| `src/test/adminLazyPorAba129.test.ts` | 5 | etapa 129 — painel admin sob demanda · carrega cada gerenciador de aba por lazy, sem import estatico · envolve cada aba em Suspense com fallback acessivel · conta os itens com head/count em vez de baixar as cinco listas … |
 | `src/test/aiCourseBuilderService.test.ts` | 5 | aiCourseBuilderService.uploadAndCreateJob · grava o arquivo em caminho seguro e devolve o job · apaga o arquivo do bucket quando a criação do job falha · propaga o erro do job mesmo se a limpeza do bucket falhar … |
 | `src/test/appAriaPwa.test.ts` | 5 | avisos que o leitor de tela precisa ouvir · a tela de carregamento de rota tem role e aria-live · o banner de offline se anuncia sozinho · instalação do PWA e aviso de rede no desktop … |
-| `src/test/auctionNotifications.simulation.test.ts` | 5 | notificações de apuração de leilão · não notifica ninguém quando não há lances · avisa o vencedor de item esgotado em vez de vitória · respeita a preferência desligada sem suprimir o estorno … |
-| … +182 linhas — lista completa em `context.json` | | |
+| … +185 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4495,4 +4495,4 @@ _nenhum item encontrado_
 | tambem fecha; aqui o botao Fechar apenas remove o parametro. */ | `src/pages/TrailDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhookSubscriptionDetail.tsx` |
-| … +111 linhas — lista completa em `context.json` | |
+| … +112 linhas — lista completa em `context.json` | |

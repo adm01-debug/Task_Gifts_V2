@@ -12,17 +12,17 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (143)",
+   "src/hooks (144)",
    "src/components (23)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (137)",
-   "src/services (104)",
+   "src/services (105)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (473)",
+   "co-localizado (*.test) (476)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)",
-   "fix(a11y): horario da notificacao sem opacidade que derrubava o contraste (etapa 99) (#568)",
-   "perf(dashboard): home carregada sob demanda e heatmap fora da carga inicial (etapas 124/126) (#567)",
-   "feat(feed): reacoes e comentarios reais no lugar de botoes sem acao (etapa 93) (#566)",
-   "perf(loja): historico e lista admin de resgates com limite e colunas usadas (etapa 132) (#565)"
+   "fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)",
+   "fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)",
+   "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)",
+   "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)",
+   "fix: varredura de contraste ignora testes e perfil mostra erro com retry (etapa 85) (#569)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

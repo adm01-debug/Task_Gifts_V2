@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4026c8f95366dd3258964f38bfadf9c7f64a8f0a",
+  "commit": "496993d27e64913abb43b727fa22014ebf8e0f27",
   "branch": "main",
-  "data_commit": "2026-12-07T12:48:43-03:00",
+  "data_commit": "2026-12-07T13:29:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "496993d",
+    "data": "2026-12-07",
+    "assunto": "fix(busca): historico antigo volta para a rota em portugues (etapa 57) (#576)"
+   },
+   {
+    "sha": "9d4bfd1",
+    "data": "2026-12-07",
+    "assunto": "fix(incidentes): detalhamento por semana vira cards no celular (etapa 136) (#570)"
+   },
+   {
+    "sha": "8618ca9",
+    "data": "2026-12-07",
+    "assunto": "perf(admin): abas do painel sob demanda e contadores com count (etapa 129) (#573)"
+   },
+   {
+    "sha": "e007b9c",
+    "data": "2026-12-07",
+    "assunto": "perf(enps): questionario ativo resolvido em uma consulta (etapa 128) (#571)"
+   },
    {
     "sha": "4026c8f",
     "data": "2026-12-07",
@@ -111,29 +131,9 @@
     "sha": "9d76dd0",
     "data": "2026-12-07",
     "assunto": "fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)"
-   },
-   {
-    "sha": "2ae90a6",
-    "data": "2026-12-07",
-    "assunto": "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)"
-   },
-   {
-    "sha": "2fb1863",
-    "data": "2026-12-07",
-    "assunto": "fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)"
-   },
-   {
-    "sha": "5df214b",
-    "data": "2026-12-07",
-    "assunto": "fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)"
-   },
-   {
-    "sha": "6b74598",
-    "data": "2026-12-07",
-    "assunto": "fix(seguranca): 2FA deixa de ser fail-open no login (#541)"
    }
   ],
-  "arquivos_mudados_7d": 1224,
+  "arquivos_mudados_7d": 1229,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -180,10 +180,6 @@
     "mudancas": 35
    },
    {
-    "pasta": "src/tests/unit",
-    "mudancas": 35
-   },
-   {
     "pasta": "src/App.tsx",
     "mudancas": 34
    },
@@ -194,6 +190,10 @@
    {
     "pasta": "src/components/sidebar",
     "mudancas": 33
+   },
+   {
+    "pasta": "src/tests/unit",
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -234,6 +234,10 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 14
    },
@@ -242,20 +246,16 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/components/shop/RewardCard.tsx",
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 13
    },
    {
     "arquivo": "src/pages/Index.tsx",
     "mudancas": 13
-   },
-   {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 12
    },
    {
     "arquivo": "src/pages/NotFound.tsx",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2062,
-  "arquivos_codigo": 1602,
-  "linhas_codigo": 290871,
+  "arquivos_total": 2067,
+  "arquivos_codigo": 1607,
+  "linhas_codigo": 291190,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
   "componentes": 555,
-  "hooks": 172,
+  "hooks": 173,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 498,
+  "testes": 501,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 64
@@ -392,7 +392,7 @@
   },
   "src/components": {
    "arquivos": 496,
-   "linhas": 86840
+   "linhas": 86850
   },
   "src/constants": {
    "arquivos": 1,
@@ -403,8 +403,8 @@
    "linhas": 815
   },
   "src/hooks": {
-   "arquivos": 145,
-   "linhas": 16820
+   "arquivos": 146,
+   "linhas": 16842
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,19 +424,19 @@
   },
   "src/pages": {
    "arquivos": 88,
-   "linhas": 26314
+   "linhas": 26420
   },
   "src/services": {
-   "arquivos": 104,
-   "linhas": 23432
+   "arquivos": 105,
+   "linhas": 23489
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 472,
-   "linhas": 63381
+   "arquivos": 475,
+   "linhas": 63505
   },
   "src/types": {
    "arquivos": 2,
