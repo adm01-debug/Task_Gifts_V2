@@ -79,3 +79,29 @@ export function aoMudarPreferenciaDeApoio(
   window.addEventListener(EVENTO_PREFERENCIAS, escuta);
   return () => window.removeEventListener(EVENTO_PREFERENCIAS, escuta);
 }
+
+/** Estado vivo do arrasto de voltar, para o indicador nao exigir 3o listener. */
+export interface ProgressoDoSwipe {
+  ativo: boolean;
+  progresso: number;
+}
+
+let progressoAtual: ProgressoDoSwipe = { ativo: false, progresso: 0 };
+const ouvintes = new Set<(estado: ProgressoDoSwipe) => void>();
+
+export function publicarProgressoDoSwipe(estado: ProgressoDoSwipe) {
+  if (progressoAtual.ativo === estado.ativo && progressoAtual.progresso === estado.progresso) return;
+  progressoAtual = estado;
+  ouvintes.forEach((ouvinte) => ouvinte(estado));
+}
+
+export function lerProgressoDoSwipe(): ProgressoDoSwipe {
+  return progressoAtual;
+}
+
+export function aoMudarProgressoDoSwipe(ouvinte: (estado: ProgressoDoSwipe) => void): () => void {
+  ouvintes.add(ouvinte);
+  return () => {
+    ouvintes.delete(ouvinte);
+  };
+}
