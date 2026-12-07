@@ -1,6 +1,8 @@
 import { useEffect, useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
+import { routeManifest } from "@/lib/routes";
+import { rotaLiberadaPara, type PapeisDoUsuario } from "@/components/sidebar/menus";
 import {
   aoMudarPreferenciaDeApoio,
   lerPreferenciaDeApoio,
@@ -12,7 +14,12 @@ interface KeyboardShortcut {
   description: string;
   action: () => void;
   requiresModifier?: boolean;
+  /** Rota do manifesto: define o papel minimo (Anexo A18). */
+  rota?: string;
 }
+
+/** Sem papeis informados, so' atalhos que qualquer pessoa pode usar. */
+const SEM_PAPEIS: PapeisDoUsuario = { isAdmin: false, isManager: false };
 
 interface ShortcutGroup {
   label: string;
@@ -56,7 +63,7 @@ const OVERLAYS_NAO_ARIA = [
  * por voz dispara letras soltas sem querer. O estado vive em localStorage via
  * `gestosDoApp` e o painel de Acessibilidade alterna.
  */
-export function useKeyboardShortcuts() {
+export function useKeyboardShortcuts(papeis: PapeisDoUsuario = SEM_PAPEIS) {
   const navigate = useNavigate();
   const { goBack } = useSmartBack();
   const [isEnabled, setIsEnabledState] = useState(() => lerPreferenciaDeApoio("atalhosDeTeclado"));
@@ -73,21 +80,25 @@ export function useKeyboardShortcuts() {
   }, []);
 
   // Navigation shortcuts (G + key)
-  const navigationShortcuts: KeyboardShortcut[] = [
-    { key: "h", description: "Ir para home", action: () => navigate("/") },
-    { key: "q", description: "Ir para quests", action: () => navigate("/quest-builder") },
-    { key: "t", description: "Ir para trilhas", action: () => navigate("/trails") },
-    { key: "p", description: "Ir para perfil", action: () => navigate("/profile") },
-    { key: "l", description: "Ir para loja", action: () => navigate("/loja") },
-    { key: "d", description: "Ir para duelos", action: () => navigate("/duelos") },
-    { key: "f", description: "Ir para feed", action: () => navigate("/feed") },
-    { key: "c", description: "Ir para conquistas", action: () => navigate("/conquistas") },
-    { key: "m", description: "Ir para mentoria", action: () => navigate("/mentoria") },
-    { key: "z", description: "Ir para quiz", action: () => navigate("/quiz") },
-    { key: "e", description: "Ir para estatísticas", action: () => navigate("/estatisticas") },
-    { key: "a", description: "Ir para ponto", action: () => navigate("/ponto") },
+  // Anexo A18: o atalho so' existe para quem pode abrir a rota. Antes o G + Q
+  // oferecia "Ir para quests" a quem nao e gestor e o destino era Acesso Negado.
+  const navegacaoPermitida = [
+    { key: "h", description: "Ir para home", action: () => navigate("/"), rota: "/" },
+    { key: "q", description: "Ir para quests", action: () => navigate("/quest-builder"), rota: "/quest-builder" },
+    { key: "t", description: "Ir para trilhas", action: () => navigate("/trails"), rota: "/trails" },
+    { key: "p", description: "Ir para perfil", action: () => navigate("/profile"), rota: "/profile" },
+    { key: "l", description: "Ir para loja", action: () => navigate("/loja"), rota: "/loja" },
+    { key: "d", description: "Ir para duelos", action: () => navigate("/duelos"), rota: "/duelos" },
+    { key: "f", description: "Ir para feed", action: () => navigate("/feed"), rota: "/feed" },
+    { key: "c", description: "Ir para conquistas", action: () => navigate("/conquistas"), rota: "/conquistas" },
+    { key: "m", description: "Ir para mentoria", action: () => navigate("/mentoria"), rota: "/mentoria" },
+    { key: "z", description: "Ir para quiz", action: () => navigate("/quiz"), rota: "/quiz" },
+    { key: "e", description: "Ir para estatísticas", action: () => navigate("/estatisticas"), rota: "/estatisticas" },
+    { key: "a", description: "Ir para ponto", action: () => navigate("/ponto"), rota: "/ponto" },
     { key: "b", description: "Voltar", action: goBack },
-  ];
+  ].filter((atalho) => rotaLiberadaPara(routeManifest[atalho.rota]?.minRole, papeis));
+
+  const navigationShortcuts: KeyboardShortcut[] = navegacaoPermitida;
 
   // Action shortcuts (single key or with modifier)
   const actionShortcuts: KeyboardShortcut[] = [
@@ -122,6 +133,25 @@ export function useKeyboardShortcuts() {
     // Don't trigger shortcuts when typing in inputs
     const target = event.target as HTMLElement | null;
     if (!target || !isEnabled) return;
+
+    // Anexo A18: Esc cancela o modo "G" antes de qualquer guarda de campo ou
+    // overlay. Esc nunca digita texto; com a guarda na frente, o modo ficava
+    // armado 4 s e a proxima letra digitada pulava de tela sem querer.
+    if (event.key === "Escape") {
+      if (gPressed) {
+        setGPressed(false);
+        if (gPressedTimeout) {
+          clearTimeout(gPressedTimeout);
+          setGPressedTimeout(null);
+        }
+      }
+      if (showHelp) {
+        event.preventDefault();
+        setShowHelp(false);
+      }
+      return;
+    }
+
     if (target.closest(SELETOR_DE_DIGITACAO)) return;
     // Dialogo aberto (ajuda, resgate, sheet): as letras pertencem a ele.
     if (target.closest("[role='dialog'], [role='alertdialog']")) return;
@@ -136,16 +166,6 @@ export function useKeyboardShortcuts() {
     if (event.key === "?") {
       event.preventDefault();
       setShowHelp(prev => !prev);
-      return;
-    }
-
-    // Handle Escape: so fecha o que estiver aberto (navegar fica no G + B)
-    if (event.key === "Escape") {
-      if (showHelp) {
-        event.preventDefault();
-        setShowHelp(false);
-      }
-      setGPressed(false);
       return;
     }
 
