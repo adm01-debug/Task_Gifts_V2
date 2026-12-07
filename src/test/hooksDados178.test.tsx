@@ -113,18 +113,16 @@ describe("Hooks de dados do dia a dia (etapa 178)", () => {
       { id: "m2", title: "B" },
     ]);
     getUserProgress.mockResolvedValue([
-      { mission_id: "m2", progress_atual: 3 },
+      { mission_id: "m2", current_value: 3 },
     ]);
     const { useDepartmentMissions } = await import("@/hooks/useMissions");
     const { result } = montar(() => useDepartmentMissions("d1"));
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     const progressoPorId = new Map(
-      (result.current.data ?? []).map(
-        (m: { id: string; progress?: { progress_atual: number } }) => [
-          m.id,
-          m.progress?.progress_atual ?? null,
-        ],
-      ),
+      (result.current.data ?? []).map((m) => [
+        m.id,
+        m.progress?.current_value ?? null,
+      ]),
     );
     expect(progressoPorId.get("m1")).toBeNull();
     expect(progressoPorId.get("m2")).toBe(3);
@@ -164,6 +162,7 @@ describe("Hooks de dados do dia a dia (etapa 178)", () => {
     const invalidar = vi.spyOn(client, "invalidateQueries");
     await act(async () => {
       await result.current.mutateAsync({
+        from_user_id: "u1",
         to_user_id: "u2",
         badge_id: "b1",
         message: "valeu",
