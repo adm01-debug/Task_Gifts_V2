@@ -76,7 +76,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
   return (
     <div 
       ref={containerRef}
-      className="min-h-screen bg-background pb-[calc(5rem+env(safe-area-inset-bottom))]"
+      className="min-h-dvh bg-background pb-[calc(5rem+env(safe-area-inset-bottom))]"
     >
       {/* Swipe back indicator */}
       <AnimatePresence>

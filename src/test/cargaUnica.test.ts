@@ -14,7 +14,7 @@ describe("carga unica do primeiro acesso (etapa 59)", () => {
     const rota = ler("src/components/rbac/ProtectedRoute.tsx");
     expect(rota.match(/<AppShellSkeleton \/>/g)?.length).toBe(2);
     expect(rota).not.toMatch(/Loader2/);
-    expect(rota).not.toMatch(/min-h-screen flex items-center justify-center bg-background/);
+    expect(rota).not.toMatch(/min-h-(?:screen|dvh) flex items-center justify-center bg-background/);
   });
 
   it("o Suspense de rota cai no esqueleto, nao no splash de tela cheia", () => {

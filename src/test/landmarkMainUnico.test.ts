@@ -44,7 +44,9 @@ describe("landmark principal único (etapa 80)", () => {
   it("páginas dentro do shell não repetem min-h-screen bg-background", () => {
     const ofensores = arquivos("src/pages").filter((rel) => {
       const txt = fs.readFileSync(path.join(RAIZ, rel), "utf-8");
-      return txt.includes('"min-h-screen bg-background');
+      // Páginas públicas montam o próprio <main id="main-content"> e podem
+      // ocupar a viewport; a regra vale para quem renderiza dentro do shell.
+      return /"min-h-(?:screen|dvh) bg-background/.test(txt) && !txt.includes('id="main-content"');
     });
     expect(ofensores).toEqual([]);
   });

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  */
 export function AppShellSkeleton({ className, linhas = 3 }: { className?: string; linhas?: number }) {
   return (
-    <div className={cn("min-h-screen bg-background", className)}>
+    <div className={cn("min-h-dvh bg-background", className)}>
       <p className="sr-only" role="status" aria-live="polite" aria-label="Carregando a página">
         Carregando…
       </p>

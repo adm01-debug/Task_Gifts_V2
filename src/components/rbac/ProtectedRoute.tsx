@@ -154,7 +154,7 @@ function AcessoNegado({ motivo, exigencia }: { motivo?: string; exigencia: strin
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background p-4">
+    <div className="min-h-dvh flex flex-col items-center justify-center bg-background p-4">
       <ErrorState
         variant="forbidden"
         title="Acesso negado"

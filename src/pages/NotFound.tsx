@@ -53,7 +53,7 @@ const NotFound = () => {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen flex items-center justify-center bg-background p-4 focus:outline-none">
+    <main id="main-content" tabIndex={-1} className="min-h-dvh flex items-center justify-center bg-background p-4 focus:outline-none">
       <SEOHead
         title="Pagina nao encontrada (404)"
         description="Erro 404: o endereco nao existe ou foi movido."
