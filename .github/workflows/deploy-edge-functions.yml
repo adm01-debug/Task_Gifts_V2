@@ -7,31 +7,95 @@ on:
         description: "Functions a deployar (vazio = todas; separar por virgula, ex.: verify-ip,ai-coach)"
         required: false
         default: ""
-  push:
-    branches: [main]
-    paths:
-      - "supabase/functions/**"
-      - ".github/workflows/deploy-edge-functions.yml"
+  # Etapa 176: dispara DEPOIS do deno.yml, nao em paralelo com ele. Com `push`
+  # direto, uma funcao com erro de tipo ia para producao enquanto o check
+  # vermelho ainda nem aparecia. Agora so roda se o deno.yml concluiu verde.
+  workflow_run:
+    workflows: ["Edge Functions (Deno)"]
+    types: [completed]
 
 permissions:
   contents: read
+  # Etapa 176: le os check-runs do commit antes de publicar.
+  checks: read
 
 concurrency:
-  group: deploy-edge-functions-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancelar um deploy no meio deixa um conjunto de funcoes metade antigo,
+  # metade novo: o proximo entra na fila, nao derruba o anterior.
+  group: deploy-edge-functions-${{ github.event.workflow_run.head_sha || github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Etapa 176: o deno.yml so olha os tipos das funcoes. Se o `quality` do ci.yml
+  # (lint, typecheck, testes) estiver vermelho no mesmo commit, a main esta
+  # quebrada e publicar funcoes so espalha o problema para producao. Espera o
+  # check-run `quality` fechar verde no commit que o deno.yml checou.
+  aguardar-quality:
     runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_run'
+    timeout-minutes: 25
+    steps:
+      - name: Esperar o job quality do CI fechar verde
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -uo pipefail
+          prazo=$((SECONDS + 1200))
+          while [ $SECONDS -lt $prazo ]; do
+            estado=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name=="quality")][0] | if .==null then "" else "\(.status)/\(.conclusion)" end' 2>/dev/null || true)
+            echo "quality=${estado:-ausente}"
+            case "$estado" in
+              completed/success) echo "quality verde neste commit."; exit 0 ;;
+              completed/*) echo "::error::quality nao passou neste commit: $estado"; exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Timeout de 20 min esperando o quality; deploy cancelado."
+          exit 1
+
+  deploy:
+    needs: aguardar-quality
+    runs-on: ubuntu-latest
+    # Do deno.yml interessa apenas o run de push na main que passou: PR checada
+    # nao vai para producao. workflow_dispatch continua livre. `always()` para o
+    # deploy nao ser pulado pelo job de espera (que e skipped no dispatch).
+    if: >
+      always() &&
+      (needs.aguardar-quality.result == 'success' || needs.aguardar-quality.result == 'skipped') &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.conclusion == 'success'))
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_PROJECT_ID: eidsaqymojyuhprobfpn
     steps:
-      - uses: actions/checkout@v7.0.1
-
-      - uses: supabase/setup-cli@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: latest
+          persist-credentials: false
+          # No workflow_run o HEAD do evento e o da main, que pode ter avancado;
+          # deployar o commit que o deno.yml realmente checou.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
+        with:
+          # Etapa 176: `latest` mudava a CLI sem PR. Fixado na versao em uso.
+          version: 3.5.0
+
+      - name: Checar se supabase/functions mudou
+        id: mudanca
+        run: |
+          # O deno.yml tambem roda quando so package.json muda; nesse caso nao ha
+          # funcao nova para publicar e o deploy completo so gastaria tempo.
+          if git diff --quiet HEAD~1 HEAD -- supabase/functions; then
+            echo "mudou=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::nenhuma mudanca em supabase/functions; deploy dispensado."
+          else
+            echo "mudou=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Validar secret SUPABASE_ACCESS_TOKEN
         run: |
@@ -41,6 +105,7 @@ jobs:
           fi
 
       - name: Deploy edge functions
+        if: github.event_name == 'workflow_dispatch' || steps.mudanca.outputs.mudou == 'true'
         env:
           # Nunca interpolar `inputs.functions` direto no shell: o texto do
           # disparo viraria comando no runner, que tem o PAT do Supabase no
