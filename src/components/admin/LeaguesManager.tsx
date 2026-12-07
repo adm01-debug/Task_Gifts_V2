@@ -305,6 +305,7 @@ export function LeaguesManager() {
           confirmText="Excluir liga"
           cancelText="Manter"
           loading={isDeleting}
+          loadingText="Excluindo…"
           onConfirm={() => {
             if (!excluirLiga) return;
             deleteLeague(excluirLiga.id);

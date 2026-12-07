@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useOrganization } from "@/hooks/useOrganization";
 import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 import { useAuth } from "@/hooks/useAuth";
@@ -137,7 +138,27 @@ export function OrganizationSettings() {
     }
   };
 
-  if (isLoading) return <div className="p-6 text-muted-foreground">Carregando organização...</div>;
+  if (isLoading) {
+    // Anexo A1: skeleton com a forma do formulario (e nao um "Carregando..."),
+    // para a tela nao pular quando os campos chegam.
+    return (
+      <Card aria-busy="true" aria-live="polite">
+        <CardHeader>
+          <Skeleton className="h-5 w-40" />
+          <Skeleton className="h-3 w-64" />
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="sr-only">Carregando organização…</p>
+          {[0, 1, 2, 3].map((linha) => (
+            <div key={linha} className="space-y-2">
+              <Skeleton className="h-3 w-24" />
+              <Skeleton className="h-10 w-full" />
+            </div>
+          ))}
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (!org) {
     return (

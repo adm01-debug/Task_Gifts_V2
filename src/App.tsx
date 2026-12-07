@@ -13,6 +13,7 @@ import { NavigationGuardProvider } from "@/contexts/NavigationGuardContext";
 import { BreadcrumbLabelProvider } from "@/contexts/BreadcrumbLabelContext";
 import { KeyboardShortcutsHelp } from "@/components/KeyboardShortcutsHelp";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
+import { BadgeDeNotificacoes } from "@/components/BadgeDeNotificacoes";
 import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import { AtualizacaoDoApp } from "@/components/AtualizacaoDoApp";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
@@ -383,6 +384,7 @@ function Rotas() {
           <NavigationGuardProvider>
           <BreadcrumbLabelProvider>
           <TituloDaAba />
+          <BadgeDeNotificacoes />
           <TopLoadingBar />
           <OfflineIndicator />
           <AtalhosDePulo />
