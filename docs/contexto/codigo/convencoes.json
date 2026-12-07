@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (458)",
+   "co-localizado (*.test) (459)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)",
    "fix(a11y): link /profile#hash tambem move o foco para a secao (A13) (#539)",
    "fix(rotas): rota /security-dashboard declara o redirecionamento real (A65) (#538)",
    "fix: conquista notificada não aparecia no Index (A10) (#537)",
-   "test: cobre trilhas e campanhas de vendas (A23) (#536)",
-   "test: cobre planos de ação e canal de opiniões (A23) (#535)"
+   "test: cobre trilhas e campanhas de vendas (A23) (#536)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

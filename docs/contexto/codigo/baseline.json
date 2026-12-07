@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d96abe4e6a5fda8dba2e0b1140655baaddc4e785",
+  "commit": "37bf46ae26877e94e962a3029e24d9a841ab8ae1",
   "branch": "main",
-  "data_commit": "2026-12-07T04:49:59-03:00",
+  "data_commit": "2026-12-07T05:35:27-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "37bf46a",
+    "data": "2026-12-07",
+    "assunto": "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)"
+   },
    {
     "sha": "d96abe4",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "2c7836c",
     "data": "2026-12-06",
     "assunto": "feat(economia): ligar sinal de engajamento e saude da economia do XP (A13) (#506)"
-   },
-   {
-    "sha": "c0525ed",
-    "data": "2026-12-06",
-    "assunto": "test(loja): builder do supabase por tabela no shop.test (A16) (#505)"
    }
   ],
-  "arquivos_mudados_7d": 1191,
+  "arquivos_mudados_7d": 1193,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -246,10 +246,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 12
    },
@@ -260,6 +256,10 @@
    {
     "arquivo": "src/pages/WebhookSubscriptionDetail.tsx",
     "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/admin/SurveyCreator.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2037,
-  "arquivos_codigo": 1580,
-  "linhas_codigo": 289230,
+  "arquivos_total": 2038,
+  "arquivos_codigo": 1581,
+  "linhas_codigo": 289262,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 479,
+  "testes": 480,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 137,
-   "linhas": 24612
+   "linhas": 24627
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/pages": {
    "arquivos": 87,
-   "linhas": 26324
+   "linhas": 26306
   },
   "src/services": {
    "arquivos": 104,
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 457,
-   "linhas": 62422
+   "arquivos": 458,
+   "linhas": 62457
   },
   "src/types": {
    "arquivos": 2,

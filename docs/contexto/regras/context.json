@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d96abe4e6a5fda8dba2e0b1140655baaddc4e785",
+  "sha": "37bf46ae26877e94e962a3029e24d9a841ab8ae1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 07:50 UTC",
-  "files_total": 2048,
-  "code_files": 1928,
-  "code_lines": 336452
+  "generated_at": "2026-12-07 08:49 UTC",
+  "files_total": 2049,
+  "code_files": 1929,
+  "code_lines": 336484
  },
  "version": "1.3.2",
- "facts_hash": "bc7d4de045b05dcc",
+ "facts_hash": "e2ad5db3fb3070c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 804,
+   ".ts": 805,
    ".tsx": 745,
    ".sql": 342,
    ".mjs": 28,
@@ -49690,7 +49690,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -51041,7 +51041,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 31
    }
   ],
   "edge_functions": [
@@ -55937,7 +55937,7 @@
   {
    "module": "src/lib",
    "files": 137,
-   "lines": 24612,
+   "lines": 24627,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56095,7 +56095,7 @@
   {
    "module": "src/pages",
    "files": 87,
-   "lines": 26324,
+   "lines": 26306,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 457,
-   "lines": 62422,
+   "files": 458,
+   "lines": 62457,
    "tables": [
     "kudos",
     "profiles"
@@ -61755,9 +61755,7 @@
     "kind": "string",
     "body": "{ error: (issue) => issue.input === undefined ? \"Email é obrigatório\" : undefined}",
     "refines": [],
-    "chain": [
-     "transform"
-    ]
+    "chain": []
    },
    {
     "file": "src/lib/validations.ts",
@@ -61809,6 +61807,18 @@
     "body": "{ email: emailSchema, }",
     "refines": [],
     "chain": []
+   },
+   {
+    "file": "src/lib/validations.ts",
+    "name": "resetPasswordSchema",
+    "kind": "object",
+    "body": "{ password: strongPasswordSchema, confirmPassword: z.string(), }",
+    "refines": [
+     "Senhas não conferem"
+    ],
+    "chain": [
+     "refine"
+    ]
    },
    {
     "file": "src/lib/validations.ts",
@@ -61928,26 +61938,6 @@
     "refines": [],
     "chain": [
      "transform"
-    ]
-   },
-   {
-    "file": "src/pages/ForgotPassword.tsx",
-    "name": "forgotPasswordSchema",
-    "kind": "object",
-    "body": "{ email: z.string().trim().email(\"Email inválido\").max(255, \"Email muito longo\"), }",
-    "refines": [],
-    "chain": []
-   },
-   {
-    "file": "src/pages/ResetPassword.tsx",
-    "name": "resetPasswordSchema",
-    "kind": "object",
-    "body": "{ password: z .string() .min(8, \"Mínimo 8 caracteres\") .max(72, \"Máximo 72 caracteres\") .regex(/[A-Z]/, \"Pelo menos 1 letra maiúscula\") .regex(/[a-z]/, \"Pelo menos 1 letra minúscula\") .regex(/[0-9]/, \"Pelo menos 1 número\") .regex(/[^A-Za-z0-9]/, \"Pelo menos 1 caractere especial\"), confirmPassword: z.string(), }",
-    "refines": [
-     "Senhas não conferem"
-    ],
-    "chain": [
-     "refine"
     ]
    },
    {
@@ -67287,6 +67277,10 @@
    {
     "file": "src/lib/validations.ts",
     "text": "All forms should use these schemas for consistent validation"
+   },
+   {
+    "file": "src/lib/validations.ts",
+    "text": "nao pode ser recusado como \"Email inválido\"."
    },
    {
     "file": "src/lib/validations.ts",
@@ -105801,6 +105795,26 @@
    {
     "file": "src/test/savedFiltersService.test.ts",
     "name": "propaga o erro do banco em vez de engolir"
+   },
+   {
+    "file": "src/test/schemasSenhaCentral.test.ts",
+    "name": "schemas centrais de senha (A21)"
+   },
+   {
+    "file": "src/test/schemasSenhaCentral.test.ts",
+    "name": "forgotPasswordSchema normaliza o email"
+   },
+   {
+    "file": "src/test/schemasSenhaCentral.test.ts",
+    "name": "forgotPasswordSchema recusa email invalido"
+   },
+   {
+    "file": "src/test/schemasSenhaCentral.test.ts",
+    "name": "resetPasswordSchema exige senha forte"
+   },
+   {
+    "file": "src/test/schemasSenhaCentral.test.ts",
+    "name": "resetPasswordSchema recusa confirmacao diferente"
    },
    {
     "file": "src/test/scratchCardOdds.simulation.test.ts",
@@ -161326,7 +161340,7 @@
   },
   "src/lib/validations.ts": {
    "path": "src/lib/validations.ts",
-   "lines": 354,
+   "lines": 369,
    "exports": [
     "const emailSchema",
     "const passwordSchema",
@@ -161335,6 +161349,8 @@
     "const loginFormSchema",
     "const signupFormSchema",
     "const forgotPasswordSchema",
+    "const resetPasswordSchema",
+    "type ResetPasswordData",
     "const profileUpdateSchema",
     "const questTitleSchema",
     "const questDescriptionSchema",
@@ -161371,9 +161387,7 @@
      "kind": "string",
      "body": "{ error: (issue) => issue.input === undefined ? \"Email é obrigatório\" : undefined}",
      "refines": [],
-     "chain": [
-      "transform"
-     ]
+     "chain": []
     },
     {
      "name": "passwordSchema",
@@ -161419,6 +161433,17 @@
      "body": "{ email: emailSchema, }",
      "refines": [],
      "chain": []
+    },
+    {
+     "name": "resetPasswordSchema",
+     "kind": "object",
+     "body": "{ password: strongPasswordSchema, confirmPassword: z.string(), }",
+     "refines": [
+      "Senhas não conferem"
+     ],
+     "chain": [
+      "refine"
+     ]
     },
     {
      "name": "profileUpdateSchema",
@@ -161530,6 +161555,7 @@
    "rule_comments": [
     "* Centralized Zod validation schemas for the entire application",
     "All forms should use these schemas for consistent validation",
+    "nao pode ser recusado como \"Email inválido\".",
     "* Get first validation error message"
    ],
    "doc": "Centralized Zod validation schemas for the entire application All forms should use these schemas for consistent validation"
@@ -162902,7 +162928,7 @@
   },
   "src/pages/ForgotPassword.tsx": {
    "path": "src/pages/ForgotPassword.tsx",
-   "lines": 167,
+   "lines": 164,
    "exports": [
     "function ForgotPassword"
    ],
@@ -162916,15 +162942,6 @@
     ";\nimport { Mail, CheckCircle2, Shield } from ",
     "Erro ao processar solicitação",
     "Muitas tentativas. aguarde alguns minutos."
-   ],
-   "zod": [
-    {
-     "name": "forgotPasswordSchema",
-     "kind": "object",
-     "body": "{ email: z.string().trim().email(\"Email inválido\").max(255, \"Email muito longo\"), }",
-     "refines": [],
-     "chain": []
-    }
    ]
   },
   "src/pages/Goals.tsx": {
@@ -163630,7 +163647,7 @@
   },
   "src/pages/ResetPassword.tsx": {
    "path": "src/pages/ResetPassword.tsx",
-   "lines": 384,
+   "lines": 369,
    "exports": [
     "function ResetPassword"
    ],
@@ -163646,19 +163663,6 @@
     "Erro ao redefinir senha",
     "Erro ao redefinir senha: ",
     "Senha muito fraca. Use uma combinação mais forte."
-   ],
-   "zod": [
-    {
-     "name": "resetPasswordSchema",
-     "kind": "object",
-     "body": "{ password: z .string() .min(8, \"Mínimo 8 caracteres\") .max(72, \"Máximo 72 caracteres\") .regex(/[A-Z]/, \"Pelo menos 1 letra maiúscula\") .regex(/[a-z]/, \"Pelo menos 1 letra minúscula\") .regex(/[0-9]/, \"Pelo menos 1 número\") .regex(/[^A-Za-z0-9]/, \"Pelo menos 1 caractere especial\"), confirmPassword: z.string(), }",
-     "refines": [
-      "Senhas não conferem"
-     ],
-     "chain": [
-      "refine"
-     ]
-    }
    ],
    "status_values": [
     {
@@ -180113,6 +180117,22 @@
     "enqueue("
    ]
   },
+  "src/test/schemasSenhaCentral.test.ts": {
+   "path": "src/test/schemasSenhaCentral.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "rule_comments": [
+    "regra mudar, precisa mudar num lugar so' — este contrato quebra se alguem",
+    "voltar a soltar a regra dentro da tela."
+   ],
+   "tests": [
+    "schemas centrais de senha (A21)",
+    "forgotPasswordSchema normaliza o email",
+    "forgotPasswordSchema recusa email invalido",
+    "resetPasswordSchema exige senha forte",
+    "resetPasswordSchema recusa confirmacao diferente"
+   ]
+  },
   "src/test/scratchCardOdds.simulation.test.ts": {
    "path": "src/test/scratchCardOdds.simulation.test.ts",
    "lines": 87,
@@ -180975,7 +180995,7 @@
   },
   "src/test/tourSpotlightAcessivel.test.tsx": {
    "path": "src/test/tourSpotlightAcessivel.test.tsx",
-   "lines": 105,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "tour de onboarding por teclado",
@@ -187716,10 +187736,23 @@
   }
  },
  "git": {
-  "sha": "d96abe4e6a5fda8dba2e0b1140655baaddc4e785",
+  "sha": "37bf46ae26877e94e962a3029e24d9a841ab8ae1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "37bf46a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)",
+    "files": [
+     "src/lib/validations.ts",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/test/schemasSenhaCentral.test.ts",
+     "src/test/tourSpotlightAcessivel.test.tsx"
+    ]
+   },
    {
     "sha": "d96abe4",
     "date": "2026-12-07",
@@ -188309,20 +188342,6 @@
      "src/test/tourOnboarding177.test.tsx",
      "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql"
     ]
-   },
-   {
-    "sha": "375c630",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "Piso de fonte de 12px com check de CI (etapa 109) (#415)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/automation.config.json",
-     "scripts/ci/check-font-scale.mjs",
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "src/test/pisoFonteLegivel.test.ts",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -188337,6 +188356,14 @@
    [
     "src/services/profilesService.ts",
     3
+   ],
+   [
+    "src/pages/ForgotPassword.tsx",
+    2
+   ],
+   [
+    "src/pages/ResetPassword.tsx",
+    2
    ],
    [
     "src/lib/routes.ts",
@@ -188396,14 +188423,6 @@
    ],
    [
     "src/hooks/useActivityComments.ts",
-    2
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/Checkins.tsx",
     2
    ]
   ]

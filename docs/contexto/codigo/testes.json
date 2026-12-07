@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 479,
+ "total": 480,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 470
+  "unit": 471
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 458
+   "arquivos": 459
   },
   {
    "padrao": "outro",
@@ -3234,6 +3234,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/schemasSenhaCentral.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/lib/validations.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/scratchCardOdds.simulation.test.ts",
    "tipo": "unit",
    "linhas": 87,
@@ -3697,7 +3706,7 @@
   {
    "arquivo": "src/test/tourSpotlightAcessivel.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 107,
    "testa": [
     "src/components/onboarding/TourSpotlight.tsx"
    ],
@@ -4693,7 +4702,7 @@
   "src/lib/tournamentBracket.ts": 1,
   "src/lib/trackEventos.ts": 4,
   "src/lib/tradingCards.ts": 2,
-  "src/lib/validations.ts": 2,
+  "src/lib/validations.ts": 3,
   "src/lib/voltarPara.ts": 1,
   "src/lib/wagerAuthoring.ts": 2,
   "src/lib/wagerBulkImport.ts": 3,

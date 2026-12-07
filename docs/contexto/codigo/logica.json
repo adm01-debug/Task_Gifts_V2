@@ -4432,6 +4432,7 @@
     "ProfileUpdateData",
     "QuestFormData",
     "QuizQuestionData",
+    "ResetPasswordData",
     "ShopRewardData",
     "SignupFormData",
     "TrailModuleData",
@@ -4455,6 +4456,7 @@
     "quizOptionSchema",
     "quizQuestionSchema",
     "quizQuestionWithOptionsSchema",
+    "resetPasswordSchema",
     "searchQuerySchema",
     "shopRewardSchema",
     "signupFormSchema",
@@ -4463,7 +4465,7 @@
     "validateData"
    ],
    "export_default": null,
-   "linhas": 354,
+   "linhas": 369,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4474,14 +4476,14 @@
    "zod_schemas": 13,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
     "components/admin",
     "components/trails",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

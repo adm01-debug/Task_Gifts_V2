@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d96abe4e6a` · branch `main` · 2026-12-07 07:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `37bf46ae26` · branch `main` · 2026-12-07 08:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1569,7 +1569,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { title: nonEmpty(150, "O título"), description: z.string().trim().max(500).nullable().optional(), content_type: z.enum(MODULE_CONTENT_TYPES), xp_reward: z.number().int().min(0).max(10000), duration_minutes: z.number().int().min(0).max(1440), video_url: z.string().trim().max(2048).nullable().optional(), transcript: z.string().trim().max(20000).nullable().optional(), body: z.string().trim().max(50000).nullable().optional(), questions: z.array(quizQuestionSchema).optional(), cards: z.array(flashcardSchema).optional(), items: z.array(checklistItemSchema).optional(), }
   ```
   - Regras cruzadas (refine): “Informe a URL do vídeo”
-- **emailSchema** (`src/lib/validations.ts`, z.string, encadeia transform):
+- **emailSchema** (`src/lib/validations.ts`, z.string):
   ```ts
   { error: (issue) => issue.input === undefined ? "Email é obrigatório" : undefined}
   ```
@@ -1597,6 +1597,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { email: emailSchema, }
   ```
+- **resetPasswordSchema** (`src/lib/validations.ts`, z.object, encadeia refine):
+  ```ts
+  { password: strongPasswordSchema, confirmPassword: z.string(), }
+  ```
+  - Regras cruzadas (refine): “Senhas não conferem”
 - **profileUpdateSchema** (`src/lib/validations.ts`, z.object):
   ```ts
   { display_name: z .string() .min(2, "Nome deve ter pelo menos 2 caracteres") .max(50, "Nome deve ter no máximo 50 caracteres") .transform(sanitizeString) .optional(), avatar_url: z .string() .url("URL do avatar inválida") .max(500, "URL muito longa") .optional() .nullable(), }
@@ -1653,15 +1658,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   
   ```
-- **forgotPasswordSchema** (`src/pages/ForgotPassword.tsx`, z.object):
-  ```ts
-  { email: z.string().trim().email("Email inválido").max(255, "Email muito longo"), }
-  ```
-- **resetPasswordSchema** (`src/pages/ResetPassword.tsx`, z.object, encadeia refine):
-  ```ts
-  { password: z .string() .min(8, "Mínimo 8 caracteres") .max(72, "Máximo 72 caracteres") .regex(/[A-Z]/, "Pelo menos 1 letra maiúscula") .regex(/[a-z]/, "Pelo menos 1 letra minúscula") .regex(/[0-9]/, "Pelo menos 1 número") .regex(/[^A-Za-z0-9]/, "Pelo menos 1 caractere especial"), confirmPassword: z.string(), }
-  ```
-  - Regras cruzadas (refine): “Senhas não conferem”
 - **ValidationErrorFieldSchema** (`supabase/functions/_shared/validation.ts`, z.object):
   ```ts
   { field: z.string(), message: z.string(), code: z.string(), }
@@ -3833,7 +3829,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5329 testes em 463 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5334 testes em 464 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4137,7 +4133,7 @@ _nenhum item encontrado_
 | `src/test/copiarLinkTela.test.tsx` | 5 | copiar link da tela · copia a URL atual, com a query, e confirma com toast · no celular abre a share sheet em vez de copiar · cancelar a share sheet nao tenta copiar nem avisa … |
 | `src/test/estadoDesabilitadoExplicado.test.tsx` | 5 | estado desabilitado com motivo · descreve o bloqueio pelo leitor de tela e continua focavel · não executa a ação bloqueada · sem motivo, mantém o atributo disabled nativo … |
 | `src/test/focoForcedColors.test.ts` | 5 | Foco visível em cores forçadas (etapa 96) · nunca usa outline none no :focus-visible global · declara contorno de sistema dentro de forced-colors · mantém o anel interno em containers que cortam o anel externo … |
-| … +163 linhas — lista completa em `context.json` | | |
+| … +164 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4461,6 +4457,7 @@ _nenhum item encontrado_
 | uma operacao longa (validacao de planilha, envio em lotes). Usa | `src/lib/utils.ts` |
 | * Centralized Zod validation schemas for the entire application | `src/lib/validations.ts` |
 | All forms should use these schemas for consistent validation | `src/lib/validations.ts` |
+| nao pode ser recusado como "Email inválido". | `src/lib/validations.ts` |
 | * Get first validation error message | `src/lib/validations.ts` |
 | * Validação pura da autoria da "Pergunta do dia com Aposta". | `src/lib/wagerAuthoring.ts` |
 | * Erros estruturais (arquivo vazio, cabeçalho ausente, limite excedido). */ | `src/lib/wagerBulkImport.ts` |
@@ -4495,5 +4492,4 @@ _nenhum item encontrado_
 | replace: o formulario de criacao nao deve voltar com o Voltar. | `src/pages/WebhookSubscriptionNew.tsx` |
 | o dispatcher ja controla o limite de tentativas da assinatura | `src/pages/WebhooksAdmin.tsx` |
 | * A autorização é feita no banco: apenas admin/manager conseguem executar a RPC. | `src/services/actionPlanGeneratorService.ts` |
-| do job, e um remove rejeitado nao pode virar unhandled rejection. | `src/services/aiCourseBuilderService.ts` |
-| … +105 linhas — lista completa em `context.json` | |
+| … +106 linhas — lista completa em `context.json` | |

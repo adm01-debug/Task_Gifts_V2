@@ -8554,7 +8554,7 @@
     "ForgotPassword"
    ],
    "export_default": "ForgotPassword",
-   "linhas": 167,
+   "linhas": 164,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"
@@ -9110,7 +9110,7 @@
     "ResetPassword"
    ],
    "export_default": "ResetPassword",
-   "linhas": 384,
+   "linhas": 369,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"

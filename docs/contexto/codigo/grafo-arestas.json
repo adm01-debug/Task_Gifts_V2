@@ -5211,7 +5211,8 @@
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/validations.ts"
   ],
   "src/pages/Goals.tsx": [
    "src/components/PageWrapper.tsx",
@@ -5731,6 +5732,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logoutCleanup.ts",
    "src/lib/redirecionamentoSeguro.ts",
+   "src/lib/validations.ts",
    "src/services/loggingService.ts"
   ],
   "src/pages/Runbook.tsx": [
