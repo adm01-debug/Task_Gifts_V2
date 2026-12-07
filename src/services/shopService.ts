@@ -338,7 +338,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Reward not found");
+    if (!data) throw new Error("Recompensa não encontrada.");
     return data as ShopReward;
   },
 
@@ -439,7 +439,7 @@ export const shopService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Promotion not found");
+    if (!data) throw new Error("Promoção não encontrada.");
     return data as ShopPromotion;
   },
 
