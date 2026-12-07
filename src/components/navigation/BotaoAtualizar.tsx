@@ -58,7 +58,7 @@ export function BotaoAtualizar({
       className={cn("gap-2 rounded-2xl", className)}
     >
       <RefreshCw className={cn("h-4 w-4 shrink-0", atualizando && "animate-spin")} aria-hidden />
-      <span className="hidden sm:inline">{atualizando ? "Atualizando..." : "Atualizar"}</span>
+      <span className="hidden sm:inline">{atualizando ? "Atualizando…" : "Atualizar"}</span>
     </Button>
   );
 }
