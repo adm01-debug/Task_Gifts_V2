@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be104ec946b2ec38e4cf1d8ba972967b5fbbd8da",
+  "commit": "b1c641c79c3b29019dd424ecce53b84ed26d75e4",
   "branch": "main",
-  "data_commit": "2026-12-06T21:50:58-03:00",
+  "data_commit": "2026-12-06T22:09:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b1c641c",
+    "data": "2026-12-06",
+    "assunto": "fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)"
+   },
    {
     "sha": "be104ec",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "b03cce9",
     "data": "2026-12-06",
     "assunto": "fix(conquistas): aviso unico de badge, sem toast duplicado (anexo A10) (#501)"
-   },
-   {
-    "sha": "2d6e809",
-    "data": "2026-12-06",
-    "assunto": "refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)"
    }
   ],
-  "arquivos_mudados_7d": 1102,
+  "arquivos_mudados_7d": 1107,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -214,10 +214,6 @@
     "mudancas": 20
    },
    {
-    "arquivo": "scripts/db-audit/consultas.sql",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
@@ -236,6 +232,10 @@
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1951,
-  "arquivos_codigo": 1494,
-  "linhas_codigo": 270036,
+  "arquivos_total": 1953,
+  "arquivos_codigo": 1496,
+  "linhas_codigo": 270264,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 393,
+  "testes": 395,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -439,8 +439,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 371,
-   "linhas": 43230
+   "arquivos": 373,
+   "linhas": 43458
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 66,
+  "any": 68,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

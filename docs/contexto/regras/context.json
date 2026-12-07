@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be104ec946b2ec38e4cf1d8ba972967b5fbbd8da",
+  "sha": "b1c641c79c3b29019dd424ecce53b84ed26d75e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 00:53 UTC",
-  "files_total": 1962,
-  "code_files": 1842,
-  "code_lines": 317258
+  "generated_at": "2026-12-07 01:20 UTC",
+  "files_total": 1964,
+  "code_files": 1844,
+  "code_lines": 317486
  },
  "version": "1.3.2",
- "facts_hash": "cd4bb6a76293ad84",
+ "facts_hash": "b7e6b208fc23be14",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 718,
+   ".ts": 720,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 371,
-   "lines": 43230,
+   "files": 373,
+   "lines": 43458,
    "tables": [
     "kudos",
     "profiles"
@@ -56708,6 +56708,7 @@
     "src/test/acoesRapidas.test.tsx",
     "src/test/aiCourseBuilderService.test.ts",
     "src/test/altoContrastePorTokens.test.ts",
+    "src/test/announcementsService.test.ts",
     "src/test/anuncioDeRotaEFoco.test.tsx",
     "src/test/appAriaPwa.test.ts",
     "src/test/atalhoCtrlKUnico.test.tsx",
@@ -56781,8 +56782,7 @@
     "src/test/climateSurveysFlow.test.tsx",
     "src/test/codigoSuporte192.test.tsx",
     "src/test/confirmacaoNomeadaAcoes.test.tsx",
-    "src/test/continuousEngagement.simulation.test.ts",
-    "src/test/contrasteContornoCampo.test.ts"
+    "src/test/continuousEngagement.simulation.test.ts"
    ]
   },
   {
@@ -89894,6 +89894,50 @@
     "name": "texto principal, apoio e controles passam de 7:1 no tema %s"
    },
    {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "announcementsService"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "marca como lida a que o usuário já leu e junta as reações por aviso"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "sem sessão não consulta leituras e retorna tudo como não lido"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "propaga a falha ao listar avisos"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "registra a leitura de forma idempotente (ignora duplicata)"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "não registra leitura sem sessão"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "contabiliza os não lidos"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "devolve zero quando não há aviso"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "cria aviso com o autor da sessão"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "não cria aviso sem sessão"
+   },
+   {
+    "file": "src/test/announcementsService.test.ts",
+    "name": "apaga o aviso pelo id"
+   },
+   {
     "file": "src/test/anuncioDeRotaEFoco.test.tsx",
     "name": "anuncio da troca de rota e foco no conteudo"
    },
@@ -98640,6 +98684,42 @@
    {
     "file": "src/test/quizStatsService.test.ts",
     "name": "devolve zeros quando a consulta da questão falha"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "rbacService.getUsersWithRoles"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "junta papéis e e-mail do diretório em cada perfil"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "deixa o e-mail nulo para quem não está no diretório de gestão"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "devolve lista vazia em vez de estourar quando o banco falha"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "não vaza quem não está na lista de perfis quando só há papéis"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "rbacService permissões"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "lista permissões e devolve vazio quando não há nenhuma"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "filtra permissões por módulo"
+   },
+   {
+    "file": "src/test/rbacService.test.ts",
+    "name": "propaga a falha do filtro por módulo (diferente da listagem geral)"
    },
    {
     "file": "src/test/reauthAcoesSensiveis160.test.tsx",
@@ -164728,6 +164808,24 @@
     "texto principal, apoio e controles passam de 7:1 no tema %s"
    ]
   },
+  "src/test/announcementsService.test.ts": {
+   "path": "src/test/announcementsService.test.ts",
+   "lines": 132,
+   "is_test": true,
+   "tests": [
+    "announcementsService",
+    "marca como lida a que o usuário já leu e junta as reações por aviso",
+    "sem sessão não consulta leituras e retorna tudo como não lido",
+    "propaga a falha ao listar avisos",
+    "registra a leitura de forma idempotente (ignora duplicata)",
+    "não registra leitura sem sessão",
+    "contabiliza os não lidos",
+    "devolve zero quando não há aviso",
+    "cria aviso com o autor da sessão",
+    "não cria aviso sem sessão",
+    "apaga o aviso pelo id"
+   ]
+  },
   "src/test/anuncioDeRotaEFoco.test.tsx": {
    "path": "src/test/anuncioDeRotaEFoco.test.tsx",
    "lines": 113,
@@ -169320,6 +169418,22 @@
     "calcula a taxa de acerto da questão arredondada",
     "não divide por zero quando a questão nunca foi respondida",
     "devolve zeros quando a consulta da questão falha"
+   ]
+  },
+  "src/test/rbacService.test.ts": {
+   "path": "src/test/rbacService.test.ts",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "rbacService.getUsersWithRoles",
+    "junta papéis e e-mail do diretório em cada perfil",
+    "deixa o e-mail nulo para quem não está no diretório de gestão",
+    "devolve lista vazia em vez de estourar quando o banco falha",
+    "não vaza quem não está na lista de perfis quando só há papéis",
+    "rbacService permissões",
+    "lista permissões e devolve vazio quando não há nenhuma",
+    "filtra permissões por módulo",
+    "propaga a falha do filtro por módulo (diferente da listagem geral)"
    ]
   },
   "src/test/reauthAcoesSensiveis160.test.tsx": {
@@ -176782,10 +176896,26 @@
   }
  },
  "git": {
-  "sha": "be104ec946b2ec38e4cf1d8ba972967b5fbbd8da",
+  "sha": "b1c641c79c3b29019dd424ecce53b84ed26d75e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b1c641c",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)",
+    "files": [
+     "src/services/autoChallengesService.ts",
+     "src/services/certificationsService.ts",
+     "src/services/developmentPlanService.ts",
+     "src/services/enpsService.ts",
+     "src/services/rbacService.ts",
+     "src/services/webauthnService.ts",
+     "src/test/announcementsService.test.ts",
+     "src/test/rbacService.test.ts"
+    ]
+   },
    {
     "sha": "be104ec",
     "date": "2026-12-06",
@@ -177304,18 +177434,13 @@
      "src/components/admin/enps/ENPSSubComponents.tsx",
      "src/components/shop/RewardCard.tsx"
     ]
-   },
-   {
-    "sha": "728b552",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: guard de env do Supabase tambem no build:dev (anexo A) (#494)",
-    "files": [
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/services/certificationsService.ts",
+    3
+   ],
    [
     "src/components/admin/enps/ENPSSubComponents.tsx",
     3
@@ -177325,16 +177450,8 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     "src/pages/PersonalStats.tsx",
     3
-   ],
-   [
-    "src/services/certificationsService.ts",
-    2
    ],
    [
     "src/pages/LearningTrails.tsx",
@@ -177394,6 +177511,10 @@
    ],
    [
     "src/pages/Duels.tsx",
+    2
+   ],
+   [
+    "src/pages/IncidentMetrics.tsx",
     2
    ]
   ]

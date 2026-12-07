@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (372)",
+   "co-localizado (*.test) (374)",
    "outro (14)",
    "tests/ (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)",
    "fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)",
    "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)",
    "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)",
-   "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)",
-   "fix: lote K do anexo A (A64 tipagem das RPCs de gamificacao) (#525)"
+   "refactor: remove imports e variaveis sem uso em 133 arquivos (anexo A17) (#529)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

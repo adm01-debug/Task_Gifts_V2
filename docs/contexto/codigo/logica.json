@@ -5130,7 +5130,7 @@
     "components/admin",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7691,7 +7691,7 @@
    "usado_por_modulos": [
     "components/rbac"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
