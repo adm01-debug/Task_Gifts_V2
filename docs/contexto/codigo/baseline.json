@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f",
+  "commit": "be01ddb14bd01b80726c99bcc6b54247d81844fd",
   "branch": "main",
-  "data_commit": "2026-12-07T10:52:09-03:00",
+  "data_commit": "2026-12-07T11:02:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "be01ddb",
+    "data": "2026-12-07",
+    "assunto": "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)"
+   },
    {
     "sha": "e6ac7a5",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "be104ec",
     "data": "2026-12-06",
     "assunto": "fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)"
-   },
-   {
-    "sha": "781d974",
-    "data": "2026-12-06",
-    "assunto": "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)"
    }
   ],
-  "arquivos_mudados_7d": 1211,
+  "arquivos_mudados_7d": 1213,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 223
+    "mudancas": 224
    },
    {
     "pasta": "src/components/ui",
@@ -188,11 +188,11 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 32
+    "pasta": "src/components/sidebar",
+    "mudancas": 33
    },
    {
-    "pasta": "src/components/sidebar",
+    "pasta": "src/components/rbac",
     "mudancas": 32
    }
   ],
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2051,
-  "arquivos_codigo": 1592,
-  "linhas_codigo": 290386,
+  "arquivos_total": 2052,
+  "arquivos_codigo": 1593,
+  "linhas_codigo": 290445,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
   "componentes": 554,
-  "hooks": 171,
+  "hooks": 172,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
@@ -396,7 +396,7 @@
   },
   "src/components": {
    "arquivos": 495,
-   "linhas": 86793
+   "linhas": 86798
   },
   "src/constants": {
    "arquivos": 1,
@@ -407,8 +407,8 @@
    "linhas": 815
   },
   "src/hooks": {
-   "arquivos": 144,
-   "linhas": 16793
+   "arquivos": 145,
+   "linhas": 16824
   },
   "src/i18n": {
    "arquivos": 2,
@@ -432,7 +432,7 @@
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23407
+   "linhas": 23428
   },
   "src/stories": {
    "arquivos": 30,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 464,
-   "linhas": 63026
+   "linhas": 63028
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 1455,
+  "any": 1456,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

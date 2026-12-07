@@ -2593,7 +2593,7 @@
   {
    "arquivo": "src/test/organizationService.test.ts",
    "tipo": "unit",
-   "linhas": 176,
+   "linhas": 178,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/organizationService.ts"
@@ -5046,6 +5046,7 @@
    "src/hooks/useAdminUsers.ts",
    "src/hooks/useAICoach.ts",
    "src/hooks/useAnnouncements.ts",
+   "src/hooks/useArquivoDaOrganizacao.ts",
    "src/hooks/useAuctions.ts",
    "src/hooks/useAudit.ts",
    "src/hooks/useAutoChallenges.ts",

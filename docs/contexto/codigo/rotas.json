@@ -74,6 +74,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -583,6 +584,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -655,6 +657,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -1127,6 +1130,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -1570,7 +1574,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 880
+   "arquivos_puxados": 881
   },
   {
    "protegida": false,
@@ -1690,6 +1694,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -2180,6 +2185,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -2245,6 +2251,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -2698,6 +2705,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -3129,7 +3137,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -3190,6 +3198,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -3680,6 +3689,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -3745,6 +3755,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -4198,6 +4209,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -4629,7 +4641,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -4690,6 +4702,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -5180,6 +5193,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -5245,6 +5259,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -5698,6 +5713,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -6129,7 +6145,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -6463,6 +6479,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -6953,6 +6970,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -7018,6 +7036,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -7471,6 +7490,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -7902,7 +7922,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -8592,6 +8612,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -9082,6 +9103,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -9147,6 +9169,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -9600,6 +9623,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -10031,7 +10055,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -10092,6 +10116,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -10582,6 +10607,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -10647,6 +10673,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -11100,6 +11127,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -11531,7 +11559,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -11592,6 +11620,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -12082,6 +12111,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -12147,6 +12177,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -12600,6 +12631,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -13031,7 +13063,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -13092,6 +13124,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -13582,6 +13615,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -13647,6 +13681,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -14100,6 +14135,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -14531,7 +14567,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -14631,6 +14667,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -15121,6 +15158,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -15186,6 +15224,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -15639,6 +15678,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -16070,7 +16110,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -16131,6 +16171,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -16621,6 +16662,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -16686,6 +16728,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -17139,6 +17182,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -17570,7 +17614,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -18219,6 +18263,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -18709,6 +18754,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -18774,6 +18820,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -19227,6 +19274,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -19658,7 +19706,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -19719,6 +19767,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -20209,6 +20258,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -20274,6 +20324,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -20727,6 +20778,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -21158,7 +21210,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -21219,6 +21271,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -21709,6 +21762,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -21774,6 +21828,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -22227,6 +22282,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -22658,7 +22714,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -22719,6 +22775,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -23209,6 +23266,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -23274,6 +23332,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -23727,6 +23786,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -24158,7 +24218,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -24219,6 +24279,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -24709,6 +24770,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -24774,6 +24836,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -25227,6 +25290,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -25658,7 +25722,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -25719,6 +25783,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -26209,6 +26274,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -26274,6 +26340,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -26727,6 +26794,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -27158,7 +27226,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -27219,6 +27287,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -27709,6 +27778,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -27774,6 +27844,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -28227,6 +28298,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -28658,7 +28730,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -28719,6 +28791,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -29209,6 +29282,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -29274,6 +29348,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -29727,6 +29802,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -30158,7 +30234,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -30219,6 +30295,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -30709,6 +30786,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -30774,6 +30852,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -31227,6 +31306,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -31658,7 +31738,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -31719,6 +31799,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -32209,6 +32290,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -32274,6 +32356,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -32727,6 +32810,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -33158,7 +33242,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -33219,6 +33303,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -33709,6 +33794,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -33774,6 +33860,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -34227,6 +34314,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -34658,7 +34746,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -34818,6 +34906,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -35308,6 +35397,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -35373,6 +35463,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -35826,6 +35917,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -36257,7 +36349,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -36398,6 +36490,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -36888,6 +36981,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -36953,6 +37047,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -37406,6 +37501,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -37837,7 +37933,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -37937,6 +38033,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -38427,6 +38524,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -38492,6 +38590,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -38945,6 +39044,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -39376,7 +39476,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -39437,6 +39537,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -39927,6 +40028,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -39992,6 +40094,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -40445,6 +40548,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -40876,7 +40980,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -40937,6 +41041,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -41427,6 +41532,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -41492,6 +41598,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -41945,6 +42052,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -42376,7 +42484,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -42437,6 +42545,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -42927,6 +43036,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -42992,6 +43102,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -43445,6 +43556,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -43876,7 +43988,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -43937,6 +44049,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -44427,6 +44540,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -44492,6 +44606,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -44945,6 +45060,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -45376,7 +45492,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -45437,6 +45553,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -45927,6 +46044,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -45992,6 +46110,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -46445,6 +46564,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -46876,7 +46996,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -46937,6 +47057,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -47427,6 +47548,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -47492,6 +47614,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -47945,6 +48068,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -48376,7 +48500,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -48437,6 +48561,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -48927,6 +49052,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -48992,6 +49118,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -49445,6 +49572,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -49876,7 +50004,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -49937,6 +50065,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -50427,6 +50556,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -50492,6 +50622,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -50945,6 +51076,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -51376,7 +51508,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -51437,6 +51569,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -51927,6 +52060,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -51992,6 +52126,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -52445,6 +52580,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -52876,7 +53012,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -52937,6 +53073,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -53427,6 +53564,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -53492,6 +53630,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -53945,6 +54084,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -54376,7 +54516,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -54437,6 +54577,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -54927,6 +55068,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -54992,6 +55134,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -55445,6 +55588,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -55876,7 +56020,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -55937,6 +56081,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -56427,6 +56572,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -56492,6 +56638,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -56945,6 +57092,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -57376,7 +57524,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -57437,6 +57585,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -57927,6 +58076,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -57992,6 +58142,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -58445,6 +58596,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -58876,7 +59028,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -58937,6 +59089,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -59427,6 +59580,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -59492,6 +59646,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -59945,6 +60100,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -60376,7 +60532,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -60437,6 +60593,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -60927,6 +61084,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -60992,6 +61150,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -61445,6 +61604,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -61876,7 +62036,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -61937,6 +62097,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -62427,6 +62588,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -62492,6 +62654,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -62945,6 +63108,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -63376,7 +63540,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -63437,6 +63601,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -63927,6 +64092,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -63992,6 +64158,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -64445,6 +64612,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -64876,7 +65044,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -64937,6 +65105,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -65427,6 +65596,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -65492,6 +65662,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -65945,6 +66116,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -66376,7 +66548,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -66437,6 +66609,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -66927,6 +67100,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -66992,6 +67166,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -67445,6 +67620,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -67876,7 +68052,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -67937,6 +68113,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -68427,6 +68604,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -68492,6 +68670,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -68945,6 +69124,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -69376,7 +69556,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -69437,6 +69617,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -69927,6 +70108,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -69992,6 +70174,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -70445,6 +70628,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -70876,7 +71060,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -70937,6 +71121,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -71427,6 +71612,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -71492,6 +71678,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -71945,6 +72132,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -72376,7 +72564,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -72437,6 +72625,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -72927,6 +73116,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -72992,6 +73182,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -73445,6 +73636,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -73876,7 +74068,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -73937,6 +74129,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -74427,6 +74620,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -74492,6 +74686,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -74945,6 +75140,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -75376,7 +75572,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -75437,6 +75633,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -75927,6 +76124,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -75992,6 +76190,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -76445,6 +76644,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -76876,7 +77076,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -76976,6 +77176,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -77466,6 +77667,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -77531,6 +77733,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -77984,6 +78187,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -78415,7 +78619,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -78476,6 +78680,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -78966,6 +79171,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -79031,6 +79237,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -79484,6 +79691,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -79915,7 +80123,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -80115,6 +80323,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -80605,6 +80814,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -80670,6 +80880,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -81123,6 +81334,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -81554,7 +81766,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -81615,6 +81827,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -82105,6 +82318,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -82170,6 +82384,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -82623,6 +82838,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -83054,7 +83270,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -83115,6 +83331,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -83605,6 +83822,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -83670,6 +83888,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -84123,6 +84342,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -84554,7 +84774,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -84615,6 +84835,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -85105,6 +85326,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -85170,6 +85392,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -85623,6 +85846,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -86054,7 +86278,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": true,
@@ -86115,6 +86339,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -86605,6 +86830,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -86670,6 +86896,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -87123,6 +87350,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -87554,7 +87782,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -87615,6 +87843,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -88105,6 +88334,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -88170,6 +88400,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -88623,6 +88854,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -89054,7 +89286,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -89115,6 +89347,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -89605,6 +89838,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -89670,6 +89904,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -90123,6 +90358,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -90554,7 +90790,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 806
+   "arquivos_puxados": 807
   },
   {
    "protegida": false,
@@ -90615,6 +90851,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -91106,6 +91343,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -91171,6 +91409,7 @@
     "useAnswerLightningQuestion",
     "useApplyPenalty",
     "useArchiveQuest",
+    "useArquivoDaOrganizacao",
     "useAssignDepartment",
     "useAssignQuest",
     "useAssignRole",
@@ -91624,6 +91863,7 @@
     "useUpdateReward",
     "useUpdateTaskTemplate",
     "useUpdateTrail",
+    "useUrlDoArquivo",
     "useUrlState",
     "useUserAchievements",
     "useUserCertifications",
@@ -92055,7 +92295,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 812
+   "arquivos_puxados": 813
   },
   {
    "protegida": false,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e6ac7a5a5b` · branch `main` · 2026-12-07 13:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be01ddb14b` · branch `main` · 2026-12-07 14:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3143,6 +3143,7 @@ _nenhum item encontrado_
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
+| `DURACAO_DA_ASSINATURA` | `60` | `src/services/organizationService.ts` |
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
 | `MAX_BUDGET` | `10` | `src/services/wagerBudgetService.ts` |
 | `MAX_PLAYERS` | `100` | `src/services/wagerBudgetService.ts` |

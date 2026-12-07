@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f",
+  "sha": "be01ddb14bd01b80726c99bcc6b54247d81844fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 13:53 UTC",
-  "files_total": 2062,
-  "code_files": 1940,
-  "code_lines": 337608
+  "generated_at": "2026-12-07 14:05 UTC",
+  "files_total": 2063,
+  "code_files": 1941,
+  "code_lines": 337667
  },
  "version": "1.3.2",
- "facts_hash": "8fdec116cefa6c24",
+ "facts_hash": "cb4c288026554333",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 808,
+   ".ts": 809,
    ".tsx": 753,
    ".sql": 342,
    ".mjs": 28,
@@ -48848,7 +48848,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 221
+    "deps_count": 222
    },
    {
     "path": "",
@@ -49777,7 +49777,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 251
+    "deps_count": 252
    },
    {
     "path": "",
@@ -50222,7 +50222,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -53223,6 +53223,14 @@
     "file": "src/hooks/useAnnouncements.ts"
    },
    {
+    "name": "useArquivoDaOrganizacao",
+    "file": "src/hooks/useArquivoDaOrganizacao.ts"
+   },
+   {
+    "name": "useUrlDoArquivo",
+    "file": "src/hooks/useArquivoDaOrganizacao.ts"
+   },
+   {
     "name": "useAttendanceSettings",
     "file": "src/hooks/useAttendance.ts"
    },
@@ -55531,7 +55539,7 @@
   {
    "module": "src/components",
    "files": 495,
-   "lines": 86793,
+   "lines": 86798,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55770,8 +55778,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 144,
-   "lines": 16793,
+   "files": 145,
+   "lines": 16824,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55794,6 +55802,7 @@
     "useAdminUsers.ts: adminUsersKeys, useAllUserRoles, useAllTeamMembers, useAssignRole, useRemoveRole, useAssignDepartment",
     "useAdminUsers.utils.ts: BulkActionResult, resumirLote",
     "useAnnouncements.ts: useAnnouncements",
+    "useArquivoDaOrganizacao.ts: useArquivoDaOrganizacao, useUrlDoArquivo",
     "useAttendance.ts: attendanceKeys, useAttendanceSettings, useUserStreak, useTodayAttendance, useRecentAttendance, useCheckIn",
     "useAuctions.ts: auctionKeys, useAuctions, useMyAuctionBids, useAuctionSummary, usePlaceBid, useAdminAuctions",
     "useAudit.ts: auditKeys, useAuditLogsByUser, useAuditLogsByAction, useAuditLogsByEntity, useRecentAuditLogs, useRecentAuditLogsComAtualizacao",
@@ -55821,8 +55830,7 @@
     "useContinuousEngagement.ts: useActiveEngagementCycle, useMyEngagementQuestions, useEngagementProgress, useSubmitEngagementAnswer",
     "useDailyWager.ts: dailyWagerKeys, useDailyWager, useWagerHistory, useSubmitWager, useWagerLeaderboard",
     "useDebounce.ts: useDebounce, useDebouncedCallback, useThrottledCallback",
-    "useDemographics.ts: demographicKeys, useDemographicAttributes, useMyDemographicValues, useAllDemographicValues, useCreateDemographicAttribute, useUpdateDemographicAttribute",
-    "useDepartmentWars.ts: departmentWarKeys, useDepartmentWars, useDepartmentWarBoard, useDepartmentWarMetrics, useMyWarContributions, useDepartmentWarFeed"
+    "useDemographics.ts: demographicKeys, useDemographicAttributes, useMyDemographicValues, useAllDemographicValues, useCreateDemographicAttribute, useUpdateDemographicAttribute"
    ],
    "docs": [
     "useAdminUsers.utils.ts: Etapa 152/153: resumo das ações em lote, mantido fora do hook para ser testável.",
@@ -55865,6 +55873,7 @@
     "src/hooks/useAdminUsers.ts",
     "src/hooks/useAdminUsers.utils.ts",
     "src/hooks/useAnnouncements.ts",
+    "src/hooks/useArquivoDaOrganizacao.ts",
     "src/hooks/useAttendance.ts",
     "src/hooks/useAuctions.ts",
     "src/hooks/useAudit.ts",
@@ -55932,8 +55941,7 @@
     "src/hooks/useMoodTracker.ts",
     "src/hooks/useNavigationHelpers.ts",
     "src/hooks/useNetworkStatus.ts",
-    "src/hooks/useNineBox.ts",
-    "src/hooks/useNotifications.ts"
+    "src/hooks/useNineBox.ts"
    ]
   },
   {
@@ -56314,7 +56322,7 @@
   {
    "module": "src/services",
    "files": 104,
-   "lines": 23407,
+   "lines": 23428,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56709,7 +56717,7 @@
   {
    "module": "src/test",
    "files": 464,
-   "lines": 63026,
+   "lines": 63028,
    "tables": [
     "kudos",
     "profiles"
@@ -79999,6 +80007,11 @@
     "value": "\"id, display_name, avatar_url, level, xp\""
    },
    {
+    "file": "src/services/organizationService.ts",
+    "name": "DURACAO_DA_ASSINATURA",
+    "value": "60"
+   },
+   {
     "file": "src/services/profilesService.ts",
     "name": "LIMITE_DE_LISTAGEM",
     "value": "1000"
@@ -102649,7 +102662,7 @@
    },
    {
     "file": "src/test/organizationService.test.ts",
-    "name": "envia com caminho por organização e devolve a URL assinada"
+    "name": "envia com caminho por organização e devolve o caminho (não a URL de 1 ano)"
    },
    {
     "file": "src/test/organizationService.test.ts",
@@ -102657,7 +102670,7 @@
    },
    {
     "file": "src/test/organizationService.test.ts",
-    "name": "devolve o caminho quando não há URL assinada"
+    "name": "assina o caminho sob demanda para exibir no <img>"
    },
    {
     "file": "src/test/organizationService.test.ts",
@@ -147097,7 +147110,7 @@
   },
   "src/components/admin/OrganizationSettings.tsx": {
    "path": "src/components/admin/OrganizationSettings.tsx",
-   "lines": 317,
+   "lines": 321,
    "exports": [
     "function OrganizationSettings"
    ],
@@ -151767,7 +151780,7 @@
   },
   "src/components/sidebar/SidebarLogo.tsx": {
    "path": "src/components/sidebar/SidebarLogo.tsx",
-   "lines": 57,
+   "lines": 58,
    "exports": [
     "const SidebarLogo"
    ]
@@ -153650,6 +153663,18 @@
    ],
    "hooks": [
     "useAnnouncements"
+   ]
+  },
+  "src/hooks/useArquivoDaOrganizacao.ts": {
+   "path": "src/hooks/useArquivoDaOrganizacao.ts",
+   "lines": 31,
+   "exports": [
+    "function useArquivoDaOrganizacao",
+    "function useUrlDoArquivo"
+   ],
+   "hooks": [
+    "useArquivoDaOrganizacao",
+    "useUrlDoArquivo"
    ]
   },
   "src/hooks/useAttendance.ts": {
@@ -169540,7 +169565,7 @@
   },
   "src/services/organizationService.ts": {
    "path": "src/services/organizationService.ts",
-   "lines": 96,
+   "lines": 117,
    "exports": [
     "interface Organization",
     "type OrganizationUpdate",
@@ -169584,6 +169609,12 @@
    },
    "storage": [
     "org-assets"
+   ],
+   "params": [
+    {
+     "name": "DURACAO_DA_ASSINATURA",
+     "value": "60"
+    }
    ]
   },
   "src/services/passwordResetService.ts": {
@@ -178945,7 +178976,7 @@
   },
   "src/test/organizationService.test.ts": {
    "path": "src/test/organizationService.test.ts",
-   "lines": 176,
+   "lines": 178,
    "is_test": true,
    "tests": [
     "organizationService — domínio",
@@ -178961,9 +178992,9 @@
     "sem organização atual não grava snapshot",
     "propaga o erro do update",
     "organizationService — upload",
-    "envia com caminho por organização e devolve a URL assinada",
+    "envia com caminho por organização e devolve o caminho (não a URL de 1 ano)",
     "preserva a extensão informada no nome",
-    "devolve o caminho quando não há URL assinada",
+    "assina o caminho sob demanda para exibir no <img>",
     "propaga erro de upload"
    ]
   },
@@ -188323,10 +188354,23 @@
   }
  },
  "git": {
-  "sha": "e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f",
+  "sha": "be01ddb14bd01b80726c99bcc6b54247d81844fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "be01ddb",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)",
+    "files": [
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/components/sidebar/SidebarLogo.tsx",
+     "src/hooks/useArquivoDaOrganizacao.ts",
+     "src/services/organizationService.ts",
+     "src/test/organizationService.test.ts"
+    ]
+   },
    {
     "sha": "e6ac7a5",
     "date": "2026-12-07",
@@ -188891,17 +188935,6 @@
     "files": [
      "bun.lock"
     ]
-   },
-   {
-    "sha": "b698718",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "test: locator de email visivel no E2E (anexo A55) (#528)",
-    "files": [
-     "tests/auth-flow.spec.ts",
-     "tests/e2e/happy-paths.spec.ts",
-     "tests/e2e/smoke.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -188926,6 +188959,10 @@
     3
    ],
    [
+    "src/test/organizationService.test.ts",
+    2
+   ],
+   [
     "src/components/mobile/MobilePageLayout.tsx",
     2
    ],
@@ -188943,14 +188980,6 @@
    ],
    [
     "package.json",
-    2
-   ],
-   [
-    "tests/e2e/happy-paths.spec.ts",
-    2
-   ],
-   [
-    "tests/e2e/smoke.spec.ts",
     2
    ],
    [
@@ -188983,6 +189012,10 @@
    ],
    [
     "src/services/profilesService.ts",
+    2
+   ],
+   [
+    "src/services/missionsService.ts",
     2
    ]
   ]

@@ -1038,6 +1038,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
+   "src/hooks/useArquivoDaOrganizacao.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useOrganization.ts",
    "src/services/organizationService.ts",
@@ -3263,6 +3264,7 @@
    "src/components/sidebar/sidebarNavigation.tsx"
   ],
   "src/components/sidebar/SidebarLogo.tsx": [
+   "src/hooks/useArquivoDaOrganizacao.ts",
    "src/hooks/useOrganization.ts"
   ],
   "src/components/sidebar/SidebarNavGroup.tsx": [
@@ -3830,6 +3832,9 @@
   "src/hooks/useAnnouncements.ts": [
    "src/components/ui/sonner.tsx",
    "src/services/announcementsService.ts"
+  ],
+  "src/hooks/useArquivoDaOrganizacao.ts": [
+   "src/services/organizationService.ts"
   ],
   "src/hooks/useAttendance.ts": [
    "src/hooks/useAuth.tsx",

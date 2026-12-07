@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (142)",
+   "src/hooks (143)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(admin): logo da organizacao deixa de sumir no aniversario da URL (etapa 34) (#559)",
    "fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)",
    "docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)",
    "test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)",
-   "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)",
-   "test(auth): cobrir login, cadastro e travas do botao (etapa 177) (#554)"
+   "test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

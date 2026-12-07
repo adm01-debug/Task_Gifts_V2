@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 171,
+ "total": 172,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -1047,6 +1047,28 @@
    "usado_por_arquivos": [
     "src/components/AnnouncementsBoard.tsx",
     "src/components/admin/AnnouncementPublisher.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useArquivoDaOrganizacao.ts",
+   "hooks_exportados": [
+    "useArquivoDaOrganizacao",
+    "useUrlDoArquivo"
+   ],
+   "linhas": 31,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/OrganizationSettings.tsx",
+    "src/components/sidebar/SidebarLogo.tsx"
    ],
    "coberto_por_testes": 0
   },

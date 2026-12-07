@@ -701,11 +701,12 @@
     "OrganizationSettings"
    ],
    "export_default": null,
-   "linhas": 317,
+   "linhas": 321,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth",
-    "useOrganization"
+    "useOrganization",
+    "useUrlDoArquivo"
    ],
    "tabelas": [],
    "edges": [],
@@ -5817,10 +5818,11 @@
     "SidebarLogo"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 58,
    "dominio": "components/sidebar",
    "hooks_locais": [
-    "useOrganization"
+    "useOrganization",
+    "useUrlDoArquivo"
    ],
    "tabelas": [],
    "edges": [],

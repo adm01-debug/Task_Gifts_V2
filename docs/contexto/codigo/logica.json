@@ -7053,7 +7053,7 @@
     "organizationService"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 117,
    "tabelas": [
     "org_members",
     "org_theme_history",
@@ -7066,7 +7066,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/admin",
     "hooks"
