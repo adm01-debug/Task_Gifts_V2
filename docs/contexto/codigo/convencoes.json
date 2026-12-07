@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)",
    "fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)",
    "fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)",
    "fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)",
-   "fix(seguranca): 2FA deixa de ser fail-open no login (#541)",
-   "fix(validacao): telas de senha usam os schemas centrais (A21) (#540)"
+   "fix(seguranca): 2FA deixa de ser fail-open no login (#541)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

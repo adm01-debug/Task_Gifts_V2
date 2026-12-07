@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2ae90a64f14d297ce2a126a2f6bfe262adf36ede",
+  "commit": "9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba",
   "branch": "main",
-  "data_commit": "2026-12-07T07:48:16-03:00",
+  "data_commit": "2026-12-07T08:18:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d76dd0",
+    "data": "2026-12-07",
+    "assunto": "fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)"
+   },
    {
     "sha": "2ae90a6",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "eb709b1",
     "data": "2026-12-06",
     "assunto": "fix(qualidade): barra de progresso real, eNPS responsivo e toast fora dos services (A38, A41, A49) (#514)"
-   },
-   {
-    "sha": "15e1f70",
-    "data": "2026-12-06",
-    "assunto": "chore(runtime): fixa Node 24 em engines e .nvmrc (A59) (#513)"
    }
   ],
   "arquivos_mudados_7d": 1200,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "src/components/rbac",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2043,
   "arquivos_codigo": 1585,
-  "linhas_codigo": 289390,
+  "linhas_codigo": 289410,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/lib": {
    "arquivos": 137,
-   "linhas": 24640
+   "linhas": 24650
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 462,
-   "linhas": 62833
+   "linhas": 62843
   },
   "src/types": {
    "arquivos": 2,

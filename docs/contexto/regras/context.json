@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2ae90a64f14d297ce2a126a2f6bfe262adf36ede",
+  "sha": "9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 11:13 UTC",
+  "generated_at": "2026-12-07 11:36 UTC",
   "files_total": 2054,
   "code_files": 1933,
-  "code_lines": 336612
+  "code_lines": 336632
  },
  "version": "1.3.2",
- "facts_hash": "e497824ac11c22c5",
+ "facts_hash": "bcdfb823346e0c3b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55937,7 +55937,7 @@
   {
    "module": "src/lib",
    "files": 137,
-   "lines": 24640,
+   "lines": 24650,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56658,7 +56658,7 @@
   {
    "module": "src/test",
    "files": 462,
-   "lines": 62833,
+   "lines": 62843,
    "tables": [
     "kudos",
     "profiles"
@@ -96035,6 +96035,10 @@
    {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
     "name": "quem está logado só é expulso de /reset-password quando não há token"
+   },
+   {
+    "file": "src/test/destinoRedefinirSenha.test.tsx",
+    "name": "link do e-mail de recuperação não expulsa para o dashboard (etapa 166)"
    },
    {
     "file": "src/test/destinoRedefinirSenha.test.tsx",
@@ -160750,7 +160754,7 @@
   },
   "src/lib/redirecionamentoSeguro.ts": {
    "path": "src/lib/redirecionamentoSeguro.ts",
-   "lines": 93,
+   "lines": 103,
    "exports": [
     "function caminhoInternoSeguro",
     "function destinoSeguro",
@@ -175709,7 +175713,7 @@
   },
   "src/test/destinoRedefinirSenha.test.tsx": {
    "path": "src/test/destinoRedefinirSenha.test.tsx",
-   "lines": 74,
+   "lines": 84,
    "is_test": true,
    "routes": [
     {
@@ -175726,11 +175730,13 @@
     }
    ],
    "temporal": [
+    "const hashRecuperacao = \"#access_token=eyJhbGciOi&refresh_token=abc&type=recovery&expires_in=3600\";",
     "const voltar = await screen.findByRole(\"link\", { name: /Voltar ao login/ }, { timeout: 5000 });"
    ],
    "tests": [
     "Destino depois da redefinição de senha (etapa 31)",
     "quem está logado só é expulso de /reset-password quando não há token",
+    "link do e-mail de recuperação não expulsa para o dashboard (etapa 166)",
     "helper aceita só destino interno e descarta URL externa",
     "o destino guardado pelo Google mantém a query do deep link",
     "link inválido oferece "
@@ -187925,10 +187931,21 @@
   }
  },
  "git": {
-  "sha": "2ae90a64f14d297ce2a126a2f6bfe262adf36ede",
+  "sha": "9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9d76dd0",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)",
+    "files": [
+     "src/App.tsx",
+     "src/lib/redirecionamentoSeguro.ts",
+     "src/test/destinoRedefinirSenha.test.tsx"
+    ]
+   },
    {
     "sha": "2ae90a6",
     "date": "2026-12-07",
@@ -188529,15 +188546,6 @@
      "src/pages/PersonalStats.tsx",
      "src/test/cardsEconomiaEEngajamento.test.tsx"
     ]
-   },
-   {
-    "sha": "c0525ed",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "test(loja): builder do supabase por tabela no shop.test (A16) (#505)",
-    "files": [
-     "src/tests/unit/shop.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -188550,6 +188558,10 @@
     4
    ],
    [
+    "src/App.tsx",
+    3
+   ],
+   [
     "src/services/missionsService.ts",
     3
    ],
@@ -188558,7 +188570,11 @@
     3
    ],
    [
-    "src/App.tsx",
+    "src/lib/redirecionamentoSeguro.ts",
+    2
+   ],
+   [
+    "src/test/destinoRedefinirSenha.test.tsx",
     2
    ],
    [
@@ -188611,14 +188627,6 @@
    ],
    [
     "src/test/enpsService.test.ts",
-    2
-   ],
-   [
-    "src/test/opinionsService.test.ts",
-    2
-   ],
-   [
-    "src/services/seasonalEventsService.ts",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2ae90a64f14d297ce2a126a2f6bfe262adf36ede` (2026-12-07T07:48:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9d76dd0cdd94e2c6bbcd4524a6e1fd09d7cce9ba` (2026-12-07T08:18:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2043 |
 | arquivos_codigo | 1585 |
-| linhas_codigo | 289390 |
+| linhas_codigo | 289410 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,13 +298,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13471 nós · 35737 arestas · 952 comunidades · grafo do commit `2ae90a64`
+- 13471 nós · 35737 arestas · 952 comunidades · grafo do commit `9d76dd0c`
 - comunidades maiores: lucide-react (379), react (261), skeleton.tsx (218), client.ts (195), date-fns (156), vitest (148), cn (132), Mentoria.tsx (124), loggingService.ts (119), useAuth (114), App.tsx (100), toast (99)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (31)
+- src/App.tsx (32)
 - src/pages/Shop.tsx (29)
 - src/components/mobile/MobileBottomNav.tsx (21)
 - src/components/navigation/PageShell.tsx (20)
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `9d76dd0` fix(auth): link de recuperacao de senha nao expulsa mais para o dashboard (etapa 166) (#546)
 - 2026-12-07 `2ae90a6` fix(erros): fecha os resíduos reais do Anexo B (B3, B4, B5) (#545)
 - 2026-12-07 `2fb1863` fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)
 - 2026-12-07 `5df214b` fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `b1c641c` fix: getPermissions devolve lista vazia em vez de null (A9/A23) (#533)
 - 2026-12-06 `be104ec` fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)
 - 2026-12-06 `781d974` fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)
-- 2026-12-06 `1ac08ff` feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

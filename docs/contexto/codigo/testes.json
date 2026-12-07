@@ -1273,12 +1273,12 @@
   {
    "arquivo": "src/test/destinoRedefinirSenha.test.tsx",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 84,
    "testa": [
     "src/lib/redirecionamentoSeguro.ts",
     "src/pages/ResetPassword.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/test/developmentPlanService.test.ts",
