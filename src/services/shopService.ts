@@ -183,12 +183,15 @@ export const shopService = {
   },
 
   // Get user's purchases
-  async getUserPurchases(userId: string): Promise<ShopPurchase[]> {
+  // Limite + colunas explicitas (etapa 132): o historico crescia sem teto e
+  // `reward:*` repetia todas as colunas da recompensa em cada linha.
+  async getUserPurchases(userId: string, limite = 50): Promise<ShopPurchase[]> {
     const { data, error } = await supabase
       .from("shop_purchases")
-      .select("*, reward:shop_rewards(*)")
+      .select("id, user_id, reward_id, status, quantity, total_coins, created_at, reward:shop_rewards(id, name, image_url, price_coins, category)")
       .eq("user_id", userId)
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(limite);
 
     if (error) throw error;
     return (data || []).map((row) => {
@@ -350,11 +353,12 @@ export const shopService = {
   },
 
   // Get all purchases (admin) with user profiles
-    async getAllPurchasesAdmin(): Promise<(ShopPurchase & { profile?: { display_name: string; email: string | null } })[]> {
+    async getAllPurchasesAdmin(limite = 50): Promise<(ShopPurchase & { profile?: { display_name: string; email: string | null } })[]> {
     const { data, error } = await supabase
       .from("shop_purchases")
-        .select("*, reward:shop_rewards(*), profile:profiles(display_name)")
-      .order("created_at", { ascending: false });
+        .select("id, user_id, reward_id, status, quantity, total_coins, notes, created_at, requires_dual_approval, first_approver_id, risk_level, risk_score, reward:shop_rewards(id, name, image_url, price_coins, category), profile:profiles(display_name)")
+      .order("created_at", { ascending: false })
+      .limit(limite);
 
     if (error) throw error;
 

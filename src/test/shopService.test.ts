@@ -81,6 +81,35 @@ describe("shopService — catálogo", () => {
     expect(db.state.calls.find((c: any) => c.op === "order").args).toEqual(["created_at", { ascending: false }]);
   });
 
+  it("getUserPurchases pagina e nao pede todas as colunas (etapa 132)", async () => {
+    db.ler("shop_purchases", { data: [compra], error: null });
+
+    await shopService.getUserPurchases("u1");
+
+    const limite = db.state.calls.find((c: any) => c.op === "limit");
+    expect(limite.args).toEqual([50]);
+    const select = db.state.calls.find((c: any) => c.op === "select");
+    // `*` + reward:* repetia todas as colunas da recompensa em cada linha.
+    expect(select.args[0]).not.toContain("*,");
+    expect(select.args[0]).toContain("reward:shop_rewards(");
+  });
+
+  it("getAllPurchasesAdmin pagina a listagem (etapa 132)", async () => {
+    db.ler("shop_purchases", { data: [compra], error: null });
+    db.state.rpcRes = { data: [{ id: "u1", email: "a@b.c" }], error: null };
+
+    await shopService.getAllPurchasesAdmin();
+
+    expect(db.state.calls.find((c: any) => c.op === "limit").args).toEqual([50]);
+    const select = db.state.calls.find((c: any) => c.op === "select" && c.tabela === "shop_purchases");
+    expect(select.args[0]).not.toContain('"*"');
+    expect(select.args[0]).not.toMatch(/select\(\*\*/);
+    // Campos que a tela de pedidos realmente usa continuam no SELECT.
+    for (const campo of ["requires_dual_approval", "first_approver_id", "risk_level", "notes"]) {
+      expect(select.args[0]).toContain(campo);
+    }
+  });
+
   it("getUserPurchases propaga erro", async () => {
     db.ler("shop_purchases", { data: null, error: new Error("negado") });
     await expect(shopService.getUserPurchases("u1")).rejects.toThrow("negado");
