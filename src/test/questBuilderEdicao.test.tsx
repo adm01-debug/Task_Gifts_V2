@@ -147,7 +147,7 @@ describe("QuestBuilder em modo edicao", () => {
     expect(mutateCreate.mock.calls[0][0].quest.created_by).toBe("gestor-1");
   });
 
-  it("publicar navega para /manager com replace e nao deixa publicar de novo", async () => {
+  it("publicar mostra o proximo passo e so navega quando a pessoa escolhe", async () => {
     mutateCreate.mockResolvedValue({ id: "nova-1" });
     montar("/quest-builder");
 
@@ -164,7 +164,29 @@ describe("QuestBuilder em modo edicao", () => {
     fireEvent.click(publicar);
     expect(mutateCreate).toHaveBeenCalledTimes(1);
 
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith("/manager", { replace: true }), { timeout: 4000 });
+    // Anexo A14: nada de redirecionamento cego; o painel oferece o proximo passo.
+    const painel = await screen.findByTestId("quest-publicada");
+    expect(painel.textContent).toContain("Quest publicada");
+    expect(navigate).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: /Ver quests/i }));
+    await waitFor(() => expect(navigate).toHaveBeenCalledWith("/manager", { replace: true }));
+  });
+
+  it("publicada permite criar outra sem recarregar a pagina", async () => {
+    mutateCreate.mockResolvedValue({ id: "nova-1" });
+    montar("/quest-builder");
+
+    expect(await screen.findByText("Monte uma trilha de aprendizado para sua equipe")).toBeInTheDocument();
+    fireEvent.change(campo(/T\u00edtulo da Quest/), { target: { value: "Nova" } });
+    fireEvent.change(screen.getByLabelText(/Descri\u00e7\u00e3o/) as HTMLTextAreaElement, { target: { value: "Descri\u00e7\u00e3o nova" } });
+    fireEvent.click(await abrirPublicacao());
+    await screen.findByTestId("quest-publicada");
+
+    fireEvent.click(screen.getByRole("button", { name: /^Criar outra$/i }));
+    await waitFor(() => expect(screen.queryByTestId("quest-publicada")).not.toBeInTheDocument());
+    expect((screen.getByLabelText(/T\u00edtulo da Quest/) as HTMLInputElement).value).toBe("");
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it("sair da tela durante o toast nao dispara a navegacao atrasada", async () => {
