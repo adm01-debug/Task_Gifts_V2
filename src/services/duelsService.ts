@@ -180,7 +180,7 @@ export const duelsService = {
       .eq("id", duelId)
       .maybeSingle();
 
-    if (!duel) throw new Error("Duel not found");
+    if (!duel) throw new Error("Duelo não encontrado.");
 
     // Get fresh XP values
     const { data: profiles } = await supabase
@@ -302,7 +302,7 @@ export const duelsService = {
       .eq("id", duelId)
       .maybeSingle();
 
-    if (!duel) throw new Error("Duel not found");
+    if (!duel) throw new Error("Duelo não encontrado.");
 
     // Get current XP for both participants
     const { data: profiles } = await supabase

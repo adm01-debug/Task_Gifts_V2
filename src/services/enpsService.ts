@@ -113,7 +113,7 @@ export const enpsService = {
       .maybeSingle();
 
     if (error) throw error;
-    if (!data) throw new Error("Survey not found");
+    if (!data) throw new Error("Pesquisa não encontrada.");
     return data as ENPSSurvey;
   },
 

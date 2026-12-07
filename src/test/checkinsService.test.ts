@@ -243,7 +243,7 @@ describe("checkinsService — itens de ação", () => {
   it("recusa adicionar a check-in inexistente", async () => {
     h.ler("checkins", { data: null, error: null });
 
-    await expect(checkinsService.addActionItem("c1", { text: "x", completed: false })).rejects.toThrow("Checkin not found");
+    await expect(checkinsService.addActionItem("c1", { text: "x", completed: false })).rejects.toThrow("Check-in não encontrado.");
   });
 
   it("erro na leitura do item propaga", async () => {
@@ -288,6 +288,6 @@ describe("checkinsService — itens de ação", () => {
   it("recusa alternar em check-in inexistente", async () => {
     h.ler("checkins", { data: null, error: null });
 
-    await expect(checkinsService.toggleActionItem("c1", "a1")).rejects.toThrow("Checkin not found");
+    await expect(checkinsService.toggleActionItem("c1", "a1")).rejects.toThrow("Check-in não encontrado.");
   });
 });

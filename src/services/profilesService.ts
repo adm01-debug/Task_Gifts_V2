@@ -191,7 +191,7 @@ export const profilesService = {
     });
     if (error) throw error;
     const row = (data ?? [])[0] as { id: string; xp: number; level: number; amount?: number; already?: boolean } | undefined;
-    if (!row) throw new Error("Profile not found");
+    if (!row) throw new Error("Perfil não encontrado.");
 
     const oldLevel = oldProfile?.level ?? row.level;
     const newLevel = row.level;
@@ -223,7 +223,7 @@ export const profilesService = {
     });
     if (error) throw error;
     const row = (data ?? [])[0] as { id: string; coins: number } | undefined;
-    if (!row) throw new Error("Profile not found");
+    if (!row) throw new Error("Perfil não encontrado.");
     return { id: row.id, coins: row.coins } as unknown as Profile;
   },
 
@@ -235,7 +235,7 @@ export const profilesService = {
     const { data, error } = await supabase.rpc("complete_quest_assignment", { p_assignment_id: assignmentId });
     if (error) throw error;
     const row = (data ?? [])[0] as { xp: number; level: number; coins: number; already: boolean } | undefined;
-    if (!row) throw new Error("Assignment not found");
+    if (!row) throw new Error("Atribuição não encontrada.");
     return { xp: row.xp, level: row.level, coins: row.coins, already: row.already };
   },
 
@@ -243,7 +243,7 @@ export const profilesService = {
     const { data, error } = await supabase.rpc("claim_seasonal_reward", { p_challenge_id: challengeId });
     if (error) throw error;
     const row = (data ?? [])[0] as { xp: number; level: number; coins: number; already: boolean } | undefined;
-    if (!row) throw new Error("Challenge not found");
+    if (!row) throw new Error("Desafio não encontrado.");
     return { xp: row.xp, level: row.level, coins: row.coins, already: row.already };
   },
 
@@ -283,7 +283,7 @@ export const profilesService = {
     const { data, error } = await supabase.rpc("increment_streak", { p_user_id: id });
     if (error) throw error;
     const row = (data ?? [])[0] as { id: string; streak: number; best_streak: number } | undefined;
-    if (!row) throw new Error("Profile not found");
+    if (!row) throw new Error("Perfil não encontrado.");
 
     auditService.logStreakUpdate(id, Math.max(row.streak - 1, 0), row.streak).catch(() => {});
     return { id: row.id, streak: row.streak, best_streak: row.best_streak } as unknown as Profile;
@@ -293,7 +293,7 @@ export const profilesService = {
     const { data, error } = await supabase.rpc("increment_quests_completed", { p_user_id: id });
     if (error) throw error;
     const row = (data ?? [])[0] as { id: string; quests_completed: number } | undefined;
-    if (!row) throw new Error("Profile not found");
+    if (!row) throw new Error("Perfil não encontrado.");
     return { id: row.id, quests_completed: row.quests_completed } as unknown as Profile;
   },
 };

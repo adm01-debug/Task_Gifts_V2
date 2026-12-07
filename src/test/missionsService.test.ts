@@ -159,7 +159,7 @@ describe("missionsService", () => {
 
   it("updateProgress lança quando a missão não existe", async () => {
     db.ler("department_missions", { data: null, error: null });
-    await expect(missionsService.updateProgress("u1", "m1")).rejects.toThrow("Mission not found");
+    await expect(missionsService.updateProgress("u1", "m1")).rejects.toThrow("Missão não encontrada.");
   });
 
   it("updateProgress soma e marca conclusão ao atingir a meta", async () => {

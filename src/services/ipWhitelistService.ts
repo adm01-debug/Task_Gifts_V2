@@ -73,7 +73,7 @@ class IpWhitelistService {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error('IP not found');
+    if (!data) throw new Error('IP não encontrado.');
     return data as IpWhitelistEntry;
   }
 

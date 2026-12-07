@@ -13,7 +13,7 @@ import { logger } from "@/services/loggingService";
 import { twoFactorService } from "@/services/twoFactorService";
 import { aguardandoSegundoFator, iniciarVerificacao, limparPendencia, loginPendente, marcarPendente } from "@/lib/pendingTwoFactor";
 import { CHAVE_DESTINO_POS_LOGIN, destinoPosLogin, destinoSeguro } from "@/lib/redirecionamentoSeguro";
-import { getErrorMessage } from "@/lib/errorMessages";
+import { getErrorMessage, mapAuthError } from "@/lib/errorMessages";
 import { lovable } from "@/integrations/lovable/index";
 import { loginSchema, signupSchema, checkPasswordLeaked, tentativasRestantes } from "@/lib/authValidations";
 import { IpCheckingScreen, IpBlockedScreen, AuthLoadingScreen } from "@/components/auth/AuthScreens";
@@ -188,7 +188,7 @@ const Auth = () => {
             setErrors({ password: aviso });
             window.setTimeout(() => document.getElementById("auth-senha")?.focus(), 0);
             toast.error("Não foi possível entrar.", { description: aviso, duration: Infinity, closeButton: true });
-          } else toast.error(getErrorMessage(error));
+          } else toast.error(mapAuthError(error));
           limparPendencia();
         } else if (data.user) {
           await resetAttempts();
@@ -221,7 +221,7 @@ const Auth = () => {
         }
         const { error } = await signUp(email, password, displayName || undefined);
         if (error) {
-          toast.error(getErrorMessage(error));
+          toast.error(mapAuthError(error));
         } else {
           toast.success("Conta criada! vamos jogar! 🚀");
           navigate(destinoPosLogin(window.location.search), { replace: true });

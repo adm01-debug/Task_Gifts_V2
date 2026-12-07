@@ -197,7 +197,7 @@ export const quizQuestionsService = {
       .maybeSingle();
 
     if (qError) throw qError;
-    if (!question) throw new Error('Question not found');
+    if (!question) throw new Error('Questão não encontrada.');
 
     if (qError) throw qError;
 

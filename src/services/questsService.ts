@@ -93,7 +93,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Quest not found");
+    if (!data) throw new Error("Quest não encontrada.");
     return data as unknown as Quest;
   },
 
@@ -210,7 +210,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Assignment not found");
+    if (!data) throw new Error("Atribuição não encontrada.");
     return data;
   },
 
@@ -230,7 +230,7 @@ export const questsService = {
       .maybeSingle();
     
     if (error) throw error;
-    if (!data) throw new Error("Assignment not found");
+    if (!data) throw new Error("Atribuição não encontrada.");
 
     // Já estava creditada: a RPC devolve `already` e o efeito acontece uma vez
     // só. Sem este curto-circuito o segundo clique repetia notificação, combo,

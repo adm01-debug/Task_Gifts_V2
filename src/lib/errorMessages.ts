@@ -79,6 +79,35 @@ export function showErrorToast(error: unknown, context?: string): void {
 }
 
 /**
+ * Traduz erros do Supabase Auth pelo `code` (supabase-js v2), com queda para
+ * o mapa de mensagens quando o provedor nao manda codigo.
+ */
+const AUTH_ERROR_CODES: Record<string, string> = {
+  email_not_confirmed: "Confirme seu e-mail pelo link que enviamos antes de entrar.",
+  invalid_credentials: "Email ou senha incorretos.",
+  over_email_send_rate_limit: "Muitas tentativas de envio. Aguarde alguns minutos.",
+  over_request_rate_limit: "Muitas tentativas. Aguarde alguns minutos.",
+  weak_password: "Senha fraca: use ao menos 8 caracteres com letras e números.",
+  same_password: "Escolha uma senha diferente da atual.",
+  user_already_exists: "Este e-mail já está cadastrado.",
+  email_exists: "Este e-mail já está cadastrado.",
+  signup_disabled: "Novos cadastros estão desativados no momento.",
+  session_expired: "Sua sessão expirou. Entre novamente.",
+  flow_state_expired: "O link expirou. Peça um novo.",
+  flow_state_not_found: "O link já foi usado ou expirou. Peça um novo.",
+};
+
+export function mapAuthError(error: unknown): string {
+  if (error && typeof error === "object") {
+    const codigo = (error as { code?: unknown }).code;
+    if (typeof codigo === "string" && AUTH_ERROR_CODES[codigo]) {
+      return AUTH_ERROR_CODES[codigo];
+    }
+  }
+  return getErrorMessage(error);
+}
+
+/**
  * Show a success toast with consistent styling
  */
 export function showSuccessToast(message: string, description?: string): void {

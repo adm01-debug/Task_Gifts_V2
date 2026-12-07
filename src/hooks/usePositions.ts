@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { positionsService, Position, PositionTaskTemplate, PenaltyRule } from "@/services/positionsService";
 import { toast } from "sonner";
+import { showErrorToast } from "@/lib/errorMessages";
 
 // === POSITIONS ===
 export function usePositions() {
@@ -27,7 +28,7 @@ export function useCreatePosition() {
       toast.success("Cargo criado com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar cargo: ${error.message}`);
+      showErrorToast(error, "criar cargo");
     },
   });
 }
@@ -43,7 +44,7 @@ export function useUpdatePosition() {
       toast.success("Cargo atualizado com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar cargo: ${error.message}`);
+      showErrorToast(error, "atualizar cargo");
     },
   });
 }
@@ -58,7 +59,7 @@ export function useDeletePosition() {
       toast.success("Cargo removido com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover cargo: ${error.message}`);
+      showErrorToast(error, "remover cargo");
     },
   });
 }
@@ -81,7 +82,7 @@ export function useCreateTaskTemplate() {
       toast.success("Tarefa criada com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar tarefa: ${error.message}`);
+      showErrorToast(error, "criar tarefa");
     },
   });
 }
@@ -97,7 +98,7 @@ export function useUpdateTaskTemplate() {
       toast.success("Tarefa atualizada com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar tarefa: ${error.message}`);
+      showErrorToast(error, "atualizar tarefa");
     },
   });
 }
@@ -112,7 +113,7 @@ export function useDeleteTaskTemplate() {
       toast.success("Tarefa removida com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover tarefa: ${error.message}`);
+      showErrorToast(error, "remover tarefa");
     },
   });
 }
@@ -136,7 +137,7 @@ export function useAssignUserPosition() {
       toast.success("Cargo atribuído com sucesso!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atribuir cargo: ${error.message}`);
+      showErrorToast(error, "atribuir cargo");
     },
   });
 }
@@ -151,7 +152,7 @@ export function useRemoveUserPosition() {
       toast.success("Cargo removido do usuário!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao remover cargo: ${error.message}`);
+      showErrorToast(error, "remover cargo");
     },
   });
 }
@@ -187,7 +188,7 @@ export function useCompleteTaskScore() {
       }
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao concluir tarefa: ${error.message}`);
+      showErrorToast(error, "concluir tarefa");
     },
   });
 }
@@ -219,7 +220,7 @@ export function useApplyPenalty() {
       toast.success("Penalidade aplicada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao aplicar penalidade: ${error.message}`);
+      showErrorToast(error, "aplicar penalidade");
     },
   });
 }
@@ -243,7 +244,7 @@ export function useUpdatePenaltyRule() {
       toast.success("Regra atualizada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao atualizar regra: ${error.message}`);
+      showErrorToast(error, "atualizar regra");
     },
   });
 }
@@ -258,7 +259,7 @@ export function useCreatePenaltyRule() {
       toast.success("Regra criada!");
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao criar regra: ${error.message}`);
+      showErrorToast(error, "criar regra");
     },
   });
 }

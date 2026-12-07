@@ -172,7 +172,7 @@ export const missionsService = {
       .eq("id", missionId)
       .maybeSingle();
 
-    if (!mission) throw new Error("Mission not found");
+    if (!mission) throw new Error("Missão não encontrada.");
 
     const progress = await this.getOrCreateProgress(userId, mission as DepartmentMission);
 

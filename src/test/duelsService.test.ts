@@ -172,7 +172,7 @@ describe("duelsService — ciclo de vida", () => {
 
   it("acceptDuel recusa duelo inexistente", async () => {
     db.ler("direct_duels", { data: null, error: null });
-    await expect(duelsService.acceptDuel("d1")).rejects.toThrow("Duel not found");
+    await expect(duelsService.acceptDuel("d1")).rejects.toThrow("Duelo não encontrado.");
   });
 
   it("declineDuel e cancelDuel mudam o status", async () => {
@@ -353,7 +353,7 @@ describe("duelsService — progresso e conclusão", () => {
 
   it("completeDuel recusa duelo inexistente", async () => {
     db.ler("direct_duels", { data: null, error: null });
-    await expect(duelsService.completeDuel("d1")).rejects.toThrow("Duel not found");
+    await expect(duelsService.completeDuel("d1")).rejects.toThrow("Duelo não encontrado.");
   });
 
   it("getPotentialOpponents exclui o próprio usuário e limita a 20", async () => {
