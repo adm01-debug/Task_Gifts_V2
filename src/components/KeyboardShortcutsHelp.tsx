@@ -8,9 +8,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { useRBAC } from "@/hooks/useRBAC";
 
 export function KeyboardShortcutsHelp() {
-  const { showHelp, setShowHelp, shortcutGroups, gPressed } = useKeyboardShortcuts();
+  // Anexo A18: a ajuda lista so' os atalhos que o papel da pessoa pode usar.
+  const { isAdmin, isManager } = useRBAC();
+  const { showHelp, setShowHelp, shortcutGroups, gPressed } = useKeyboardShortcuts({ isAdmin, isManager });
 
   return (
     <>
