@@ -12,6 +12,7 @@ function traduzErroDeCompra(mensagem: string): string {
     "recompensa indisponivel": "Esta recompensa não está mais disponível.",
     "recompensa nao encontrada": "Recompensa não encontrada.",
     "quantidade invalida": "Quantidade inválida.",
+    "promocao esgotada": "A promoção terminou. O desconto não está mais disponível.",
     "nao autenticado": "Sessão expirada. Entre novamente para continuar.",
   };
   for (const [chave, texto] of Object.entries(mapa)) {
