@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b89c39404493b841eca8667feda18cf3022f8a8` (2026-12-07T10:22:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f` (2026-12-07T10:52:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2051 |
 | arquivos_codigo | 1592 |
-| linhas_codigo | 290384 |
+| linhas_codigo | 290386 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,27 +298,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13533 nós · 35869 arestas · 943 comunidades · grafo do commit `5b89c394`
+- 13533 nós · 35869 arestas · 943 comunidades · grafo do commit `e6ac7a5a`
 - comunidades maiores: lucide-react (419), react (282), button.tsx (231), vitest (206), AdminPanel.tsx (176), @testing-library/react (169), cn (135), profilesService.ts (133), MobileBottomNav.tsx (114), Mentoria.tsx (109), App.tsx (108), useAuth (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), useSoundEffects() (src/hooks/useSoundEffects.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (32)
+- src/App.tsx (33)
 - src/pages/Shop.tsx (29)
 - src/components/mobile/MobileBottomNav.tsx (22)
-- src/components/navigation/PageShell.tsx (20)
+- src/components/navigation/PageShell.tsx (21)
 - src/pages/Profile.tsx (18)
 - src/components/MobileDrawer.tsx (17)
 - src/index.css (17)
 - src/pages/Checkins.tsx (16)
 - src/pages/QuestBuilder.tsx (16)
+- src/pages/Auth.tsx (14)
 - src/pages/TrailDetail.tsx (14)
 - src/components/GlobalSearch.tsx (13)
 - src/components/shop/RewardCard.tsx (13)
-- src/pages/Auth.tsx (13)
+- src/pages/Index.tsx (13)
 - src/pages/IncidentMetrics.tsx (12)
-- src/pages/Index.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `e6ac7a5` fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)
 - 2026-12-07 `5b89c39` docs(env): corrigir o .env.example para o que o build exige (etapa 188) (#557)
 - 2026-12-07 `80bb492` test: provar o redirecionamento do ProtectedRoute para /auth (etapa 172) (#551)
 - 2026-12-07 `12470e2` test(hooks): cobrir useAuth e useShop com os providers reais (etapa 178) (#555)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `2fb1863` fix(rbac): hasRole respeita a hierarquia de niveis dos papeis (#543)
 - 2026-12-07 `5df214b` fix(missoes): resgate legado so credita se o UPDATE atingir a linha (#542)
 - 2026-12-07 `6b74598` fix(seguranca): 2FA deixa de ser fail-open no login (#541)
-- 2026-12-07 `37bf46a` fix(validacao): telas de senha usam os schemas centrais (A21) (#540)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

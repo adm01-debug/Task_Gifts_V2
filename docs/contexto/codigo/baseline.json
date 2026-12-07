@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b89c39404493b841eca8667feda18cf3022f8a8",
+  "commit": "e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f",
   "branch": "main",
-  "data_commit": "2026-12-07T10:22:12-03:00",
+  "data_commit": "2026-12-07T10:52:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e6ac7a5",
+    "data": "2026-12-07",
+    "assunto": "fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)"
+   },
    {
     "sha": "5b89c39",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "781d974",
     "data": "2026-12-06",
     "assunto": "fix: credita xp e moedas da trilha ao concluir (docs/estado, linha 750) (#531)"
-   },
-   {
-    "sha": "1ac08ff",
-    "data": "2026-12-06",
-    "assunto": "feat: criacao manual de trilha e validacao central nos formularios (A21) (#530)"
    }
   ],
   "arquivos_mudados_7d": 1211,
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 60
+    "mudancas": 62
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 56
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 56
-   },
-   {
-    "pasta": "src/components/mobile",
-    "mudancas": 54
    },
    {
     "pasta": "src/components/manager",
@@ -185,21 +185,21 @@
    },
    {
     "pasta": "src/App.tsx",
+    "mudancas": 33
+   },
+   {
+    "pasta": "src/components/rbac",
     "mudancas": 32
    },
    {
     "pasta": "src/components/sidebar",
     "mudancas": 32
-   },
-   {
-    "pasta": "src/components/rbac",
-    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -234,6 +234,10 @@
     "mudancas": 16
    },
    {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 14
    },
@@ -246,7 +250,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 13
    },
    {
@@ -254,7 +258,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Index.tsx",
+    "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 12
    },
    {
@@ -263,6 +267,10 @@
    },
    {
     "arquivo": "src/components/admin/SurveyCreator.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/rbac/ProtectedRoute.tsx",
     "mudancas": 11
    },
    {
@@ -278,10 +286,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/NotFound.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 11
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 10
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2051,
   "arquivos_codigo": 1592,
-  "linhas_codigo": 290384,
+  "linhas_codigo": 290386,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/test": {
    "arquivos": 464,
-   "linhas": 63024
+   "linhas": 63026
   },
   "src/types": {
    "arquivos": 2,

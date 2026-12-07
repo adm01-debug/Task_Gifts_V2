@@ -1897,9 +1897,9 @@
   {
    "arquivo": "src/test/landmarkMainUnico.test.ts",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 54,
    "testa": [],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/landmarkPrincipalUnico.test.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5b89c39404493b841eca8667feda18cf3022f8a8",
+  "sha": "e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 13:29 UTC",
+  "generated_at": "2026-12-07 13:53 UTC",
   "files_total": 2062,
   "code_files": 1940,
-  "code_lines": 337606
+  "code_lines": 337608
  },
  "version": "1.3.2",
- "facts_hash": "8819d58d30efba90",
+ "facts_hash": "8fdec116cefa6c24",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56709,7 +56709,7 @@
   {
    "module": "src/test",
    "files": 464,
-   "lines": 63024,
+   "lines": 63026,
    "tables": [
     "kudos",
     "profiles"
@@ -177329,10 +177329,11 @@
   },
   "src/test/landmarkMainUnico.test.ts": {
    "path": "src/test/landmarkMainUnico.test.ts",
-   "lines": 52,
+   "lines": 54,
    "is_test": true,
    "rule_comments": [
-    "404 fica fora do PageShell (roteamento no servidor nao pode depender do shell)."
+    "404 fica fora do PageShell (roteamento no servidor nao pode depender do shell).",
+    "ocupar a viewport; a regra vale para quem renderiza dentro do shell."
    ],
    "tests": [
     "landmark principal único (etapa 80)",
@@ -188322,10 +188323,37 @@
   }
  },
  "git": {
-  "sha": "5b89c39404493b841eca8667feda18cf3022f8a8",
+  "sha": "e6ac7a5a5b9eb6980886d24925d6f7ce82956d0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e6ac7a5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ux): usar dvh em vez de vh nas telas (etapa 137) (#558)",
+    "files": [
+     "src/App.tsx",
+     "src/components/AppSidebar.tsx",
+     "src/components/ErrorBoundary.tsx",
+     "src/components/GlobalErrorBoundary.tsx",
+     "src/components/IpAccessGuard.tsx",
+     "src/components/auth/AuthScreens.tsx",
+     "src/components/mobile/MobilePageLayout.tsx",
+     "src/components/mobile/SwipeablePage.tsx",
+     "src/components/navigation/AppShellSkeleton.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/pages/Auth.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/NotFound.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/test/cargaUnica.test.ts",
+     "src/test/landmarkMainUnico.test.ts",
+     "src/test/skeletonNasTelas.test.ts"
+    ]
+   },
    {
     "sha": "5b89c39",
     "date": "2026-12-07",
@@ -188874,72 +188902,48 @@
      "tests/e2e/happy-paths.spec.ts",
      "tests/e2e/smoke.spec.ts"
     ]
-   },
-   {
-    "sha": "4de9851",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "refactor: tira consultas diretas ao supabase das paginas (anexo A75) (#527)",
-    "files": [
-     ".gitignore",
-     "package.json",
-     "src/hooks/usePDIAlerts.ts",
-     "src/hooks/useUserRank.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/BurnRate.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/ExecutiveMonthlyReport.tsx",
-     "src/pages/IncidentMetrics.tsx",
-     "src/pages/PersonalStats.tsx",
-     "src/pages/Postmortems.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/pages/SecurityDigests.tsx",
-     "src/services/achievementsService.ts",
-     "src/services/attendanceService.ts",
-     "src/services/auditService.ts",
-     "src/services/avatarService.ts",
-     "src/services/certificationsService.ts",
-     "src/services/kudosService.ts",
-     "src/services/missionsService.ts",
-     "src/services/nineBoxService.ts",
-     "src/services/onboardingService.ts",
-     "src/services/pdiService.ts",
-     "src/services/postmortemActionsService.ts",
-     "src/services/profilesService.ts",
-     "src/services/questsService.ts",
-     "src/services/shopService.ts",
-     "src/services/slaTargetsService.ts",
-     "src/services/userDevicesService.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/Auth.tsx",
+    4
+   ],
    [
     "src/pages/Profile.tsx",
     4
    ],
    [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/components/AppSidebar.tsx",
+    3
+   ],
+   [
+    "src/pages/ForgotPassword.tsx",
+    3
+   ],
+   [
+    "src/components/mobile/MobilePageLayout.tsx",
+    2
+   ],
+   [
+    "src/pages/Index.tsx",
+    2
+   ],
+   [
+    "src/pages/NotFound.tsx",
+    2
+   ],
+   [
+    "src/pages/ResetPassword.tsx",
+    2
+   ],
+   [
     "package.json",
-    3
-   ],
-   [
-    "src/pages/Auth.tsx",
-    3
-   ],
-   [
-    "src/services/profilesService.ts",
-    3
-   ],
-   [
-    "src/services/missionsService.ts",
-    3
-   ],
-   [
-    "src/services/certificationsService.ts",
-    3
+    2
    ],
    [
     "tests/e2e/happy-paths.spec.ts",
@@ -188950,19 +188954,11 @@
     2
    ],
    [
-    "src/components/AppSidebar.tsx",
-    2
-   ],
-   [
     "src/components/MobileDrawer.tsx",
     2
    ],
    [
     "src/components/mobile/MobileBottomNav.tsx",
-    2
-   ],
-   [
-    "src/App.tsx",
     2
    ],
    [
@@ -188986,15 +188982,7 @@
     2
    ],
    [
-    "src/test/missionsService.test.ts",
-    2
-   ],
-   [
-    "src/pages/ForgotPassword.tsx",
-    2
-   ],
-   [
-    "src/lib/routes.ts",
+    "src/services/profilesService.ts",
     2
    ]
   ]
