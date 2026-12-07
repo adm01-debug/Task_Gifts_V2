@@ -96,7 +96,7 @@ export function useKeyboardShortcuts(papeis: PapeisDoUsuario = SEM_PAPEIS) {
     { key: "e", description: "Ir para estatísticas", action: () => navigate("/estatisticas"), rota: "/estatisticas" },
     { key: "a", description: "Ir para ponto", action: () => navigate("/ponto"), rota: "/ponto" },
     { key: "b", description: "Voltar", action: goBack },
-  ].filter((atalho) => rotaLiberadaPara(routeManifest[atalho.rota]?.minRole, papeis));
+  ].filter((atalho) => !atalho.rota || rotaLiberadaPara(routeManifest[atalho.rota]?.minRole, papeis));
 
   const navigationShortcuts: KeyboardShortcut[] = navegacaoPermitida;
 
