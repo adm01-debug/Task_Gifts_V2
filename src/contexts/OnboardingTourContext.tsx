@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect, useRef, ReactNode } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef, ReactNode, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useTourConcluidoNoServidor } from "@/hooks/useTourNoServidor";
@@ -265,26 +265,47 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const valorDoContexto = useMemo(
+    () => ({
+      activeTour,
+      currentStep,
+      isActive: !!activeTour,
+      startTour,
+      endTour,
+      nextStep,
+      prevStep,
+      goToStep,
+      skipTour,
+      adiarTour,
+      registerTour,
+      unregisterTour,
+      completedTours,
+      markTourComplete,
+      resetTourProgress,
+      availableTours: Array.from(tours.values()),
+    }),
+    [
+      activeTour,
+      currentStep,
+      startTour,
+      endTour,
+      nextStep,
+      prevStep,
+      goToStep,
+      skipTour,
+      adiarTour,
+      registerTour,
+      unregisterTour,
+      completedTours,
+      markTourComplete,
+      resetTourProgress,
+      tours,
+    ]
+  );
+
   return (
     <OnboardingTourContext.Provider
-      value={{
-        activeTour,
-        currentStep,
-        isActive: !!activeTour,
-        startTour,
-        endTour,
-        nextStep,
-        prevStep,
-        goToStep,
-        skipTour,
-        adiarTour,
-        registerTour,
-        unregisterTour,
-        completedTours,
-        markTourComplete,
-        resetTourProgress,
-        availableTours: Array.from(tours.values()),
-      }}
+      value={valorDoContexto}
     >
       {children}
     </OnboardingTourContext.Provider>

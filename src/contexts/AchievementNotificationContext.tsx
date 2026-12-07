@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode, useCallback } from "react";
+import { createContext, useContext, useState, ReactNode, useCallback, useMemo } from "react";
 import { AchievementContainer } from "@/components/AchievementSystem";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 
@@ -74,8 +74,13 @@ export function AchievementNotificationProvider({ children }: { children: ReactN
     setLevelUp(null);
   }, []);
 
+  const valorDoContexto = useMemo(
+    () => ({ showAchievementNotification, triggerLevelUp }),
+    [showAchievementNotification, triggerLevelUp]
+  );
+
   return (
-    <AchievementNotificationContext.Provider value={{ showAchievementNotification, triggerLevelUp }}>
+    <AchievementNotificationContext.Provider value={valorDoContexto}>
       {children}
       <AchievementContainer
         achievements={achievements}

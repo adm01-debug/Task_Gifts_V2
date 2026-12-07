@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, createContext, useContext, ReactNode, useCallback } from "react";
+import { useState, useEffect, useRef, createContext, useContext, ReactNode, useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -163,8 +163,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
      }
    }, [user?.id]);
 
+  const valorDoContexto = useMemo(
+    () => ({ user, session, loading, signIn, signUp, signOut }),
+    [user, session, loading, signIn, signUp, signOut]
+  );
+
   return (
-    <AuthContext.Provider value={{ user, session, loading, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={valorDoContexto}>
       {children}
     </AuthContext.Provider>
   );

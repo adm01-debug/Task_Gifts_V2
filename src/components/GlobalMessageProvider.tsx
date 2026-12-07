@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, ReactNode, createContext, useContext } from "react";
+import { useState, useEffect, useCallback, ReactNode, createContext, useContext, useMemo } from "react";
 import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -44,8 +44,13 @@ export function GlobalMessageProvider({ children }: { children: ReactNode }) {
     };
   }, [showMessage]);
 
+  const valorDoContexto = useMemo(
+    () => ({ showMessage, hideMessage }),
+    [showMessage, hideMessage]
+  );
+
   return (
-    <GlobalMessageContext.Provider value={{ showMessage, hideMessage }}>
+    <GlobalMessageContext.Provider value={valorDoContexto}>
       {children}
       <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 w-full max-w-sm pointer-events-none">
         <AnimatePresence>
