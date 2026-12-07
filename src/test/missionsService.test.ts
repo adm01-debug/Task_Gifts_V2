@@ -1,0 +1,264 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { missionsService } from "@/services/missionsService";
+import { profilesService } from "@/services/profilesService";
+
+const db = vi.hoisted(() => {
+  const state: any = { filas: new Map<string, any[]>(), calls: [] as any[], rpcRes: { data: null, error: null } };
+  const responder = (chave: string) => {
+    const fila = state.filas.get(chave);
+    if (fila && fila.length > 0) return fila.shift();
+    return { data: null, error: null };
+  };
+  const builder = (tabela: string) => {
+    const b: any = {};
+    for (const op of ["select", "eq", "in", "or", "is", "gte", "order", "limit", "insert", "update"]) {
+      b[op] = (...a: any[]) => { state.calls.push({ op, args: a, tabela }); return b; };
+    }
+    b.maybeSingle = async () => responder(tabela);
+    b.single = async () => responder(tabela);
+    b.then = (ok: any, err: any) => Promise.resolve(responder(tabela)).then(ok, err);
+    return b;
+  };
+  return {
+    state,
+    from: (t: string) => builder(t),
+    rpc: (nome: string, args: any) => {
+      state.calls.push({ op: "rpc", args: [nome, args] });
+      return Promise.resolve(state.rpcRes);
+    },
+    ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
+  };
+});
+
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
+vi.mock("@/services/profilesService", () => ({
+  profilesService: { addXp: vi.fn(async () => {}), addCoins: vi.fn(async () => {}) },
+}));
+vi.mock("@/services/loggingService", () => ({
+  logger: { apiError: vi.fn(), warn: vi.fn(), info: vi.fn() },
+}));
+
+const missao = (over: any = {}) => ({
+  id: "m1", department_id: null, title: "Missão", frequency: "daily",
+  xp_reward: 10, coin_reward: 5, target_value: 3, metric_key: "kudos_given",
+  is_active: true, order_index: 1, ...over,
+});
+
+const progresso = (over: any = {}) => ({
+  id: "p1", user_id: "u1", mission_id: "m1", current_value: 1,
+  completed_at: null, period_start: "2026-01-01", period_end: "2026-01-31",
+  claimed: false, ...over,
+});
+
+beforeEach(() => {
+  db.state.filas.clear();
+  db.state.calls.length = 0;
+  db.state.rpcRes = { data: null, error: null };
+  vi.clearAllMocks();
+});
+
+describe("missionsService", () => {
+  it("getMissionsByDepartment busca missões do departamento e gerais", async () => {
+    db.ler("department_missions", { data: [missao()], error: null });
+
+    await missionsService.getMissionsByDepartment("d1");
+
+    const or = db.state.calls.find((c: any) => c.op === "or");
+    expect(or.args[0]).toBe("department_id.eq.d1,department_id.is.null");
+    expect(db.state.calls.some((c: any) => c.op === "is")).toBe(false);
+  });
+
+  it("getMissionsByDepartment sem departamento filtra só as gerais", async () => {
+    db.ler("department_missions", { data: null, error: null });
+
+    await expect(missionsService.getMissionsByDepartment(null)).resolves.toEqual([]);
+
+    const is = db.state.calls.find((c: any) => c.op === "is");
+    expect(is.args).toEqual(["department_id", null]);
+    expect(db.state.calls.some((c: any) => c.op === "or")).toBe(false);
+  });
+
+  it("getMissionsByDepartment propaga erro", async () => {
+    db.ler("department_missions", { data: null, error: new Error("sem acesso") });
+    await expect(missionsService.getMissionsByDepartment("d1")).rejects.toThrow("sem acesso");
+  });
+
+  it("getAllMissions devolve [] quando o banco traz null", async () => {
+    db.ler("department_missions", { data: null, error: null });
+    await expect(missionsService.getAllMissions()).resolves.toEqual([]);
+  });
+
+  it("getUserProgress não consulta o banco sem missões", async () => {
+    await expect(missionsService.getUserProgress("u1", [])).resolves.toEqual([]);
+    expect(db.state.calls).toHaveLength(0);
+  });
+
+  it("getUserProgress filtra período vigente e ordena", async () => {
+    db.ler("user_mission_progress", { data: [progresso()], error: null });
+
+    await missionsService.getUserProgress("u1", ["m1", "m2"]);
+
+    expect(db.state.calls.find((c: any) => c.op === "in").args).toEqual(["mission_id", ["m1", "m2"]]);
+    expect(db.state.calls.find((c: any) => c.op === "gte").args[0]).toBe("period_end");
+    expect(db.state.calls.find((c: any) => c.op === "order").args).toEqual(["period_start", { ascending: true }]);
+  });
+
+  it("getOrCreateProgress reaproveita o progresso existente", async () => {
+    db.ler("user_mission_progress", { data: progresso({ id: "existente" }), error: null });
+
+    const r = await missionsService.getOrCreateProgress("u1", missao() as any);
+
+    expect(r.id).toBe("existente");
+    expect(db.state.calls.some((c: any) => c.op === "insert")).toBe(false);
+  });
+
+  it("getOrCreateProgress cria o progresso quando não existe", async () => {
+    db.ler("user_mission_progress", { data: null, error: null }, { data: progresso({ current_value: 0 }), error: null });
+
+    const r = await missionsService.getOrCreateProgress("u1", missao({ frequency: "monthly" }) as any);
+
+    expect(r.current_value).toBe(0);
+    const ins = db.state.calls.find((c: any) => c.op === "insert");
+    expect(ins.args[0]).toMatchObject({ user_id: "u1", mission_id: "m1", current_value: 0 });
+    expect(ins.args[0].period_start).toMatch(/^\d{4}-\d{2}-01$/);
+  });
+
+  it("getOrCreateProgress lança quando o insert não devolve linha", async () => {
+    db.ler("user_mission_progress", { data: null, error: null }, { data: null, error: null });
+    await expect(missionsService.getOrCreateProgress("u1", missao() as any))
+      .rejects.toThrow("Não foi possível registrar");
+  });
+
+  it("updateProgress lança quando a missão não existe", async () => {
+    db.ler("department_missions", { data: null, error: null });
+    await expect(missionsService.updateProgress("u1", "m1")).rejects.toThrow("Mission not found");
+  });
+
+  it("updateProgress soma e marca conclusão ao atingir a meta", async () => {
+    db.ler("department_missions", { data: missao({ target_value: 3 }), error: null });
+    db.ler("user_mission_progress",
+      { data: progresso({ current_value: 2 }), error: null },
+      { data: progresso({ current_value: 3, completed_at: "2026-01-02" }), error: null });
+
+    const r = await missionsService.updateProgress("u1", "m1", 1);
+
+    expect(r.current_value).toBe(3);
+    const upd = db.state.calls.find((c: any) => c.op === "update");
+    expect(upd.args[0].current_value).toBe(3);
+    expect(typeof upd.args[0].completed_at).toBe("string");
+  });
+
+  it("updateProgress não passa da meta", async () => {
+    db.ler("department_missions", { data: missao({ target_value: 3 }), error: null });
+    db.ler("user_mission_progress",
+      { data: progresso({ current_value: 2 }), error: null },
+      { data: progresso({ current_value: 3 }), error: null });
+
+    await missionsService.updateProgress("u1", "m1", 10);
+
+    expect(db.state.calls.find((c: any) => c.op === "update").args[0].current_value).toBe(3);
+  });
+
+  it("updateProgress preserva completed_at já gravado", async () => {
+    db.ler("department_missions", { data: missao({ target_value: 3 }), error: null });
+    db.ler("user_mission_progress",
+      { data: progresso({ current_value: 3, completed_at: "2026-01-02" }), error: null },
+      { data: progresso({ current_value: 3 }), error: null });
+
+    await missionsService.updateProgress("u1", "m1", 1);
+
+    expect(db.state.calls.find((c: any) => c.op === "update").args[0].completed_at).toBe("2026-01-02");
+  });
+
+  it("claimReward usa a RPC e credita XP e moedas", async () => {
+    db.state.rpcRes = { data: [{ xp_reward: 10, coin_reward: 5 }], error: null };
+
+    const r = await missionsService.claimReward("u1", "p1");
+
+    expect(r).toEqual({ xp: 10, coins: 5 });
+    expect(db.state.calls.find((c: any) => c.op === "rpc").args[0]).toBe("claim_mission_reward");
+    expect(profilesService.addXp).toHaveBeenCalledWith("u1", 10, "mission_claim", { kind: "mission", sourceId: "p1" });
+    expect(profilesService.addCoins).toHaveBeenCalledWith("u1", 5, { kind: "mission", sourceId: "p1" });
+  });
+
+  it("claimReward não credita recompensa zero", async () => {
+    db.state.rpcRes = { data: { xp_reward: 0, coin_reward: 0 }, error: null };
+
+    const r = await missionsService.claimReward("u1", "p1");
+
+    expect(r).toEqual({ xp: 0, coins: 0 });
+    expect(profilesService.addXp).not.toHaveBeenCalled();
+    expect(profilesService.addCoins).not.toHaveBeenCalled();
+  });
+
+  it("claimReward usa o caminho legado quando a RPC não existe", async () => {
+    db.state.rpcRes = { data: null, error: { code: "42883", message: "function does not exist" } };
+    db.ler("user_mission_progress",
+      { data: { id: "p1", claimed: false, completed_at: "2026-01-02", mission: missao() }, error: null },
+      { data: null, error: null });
+
+    const r = await missionsService.claimReward("u1", "p1");
+
+    expect(r).toEqual({ xp: 10, coins: 5 });
+    const upd = db.state.calls.find((c: any) => c.op === "update" && c.tabela === "user_mission_progress");
+    expect(upd.args[0]).toEqual({ claimed: true });
+    expect(profilesService.addXp).toHaveBeenCalled();
+  });
+
+  it("claimReward recusa recompensa já resgatada no caminho legado", async () => {
+    db.state.rpcRes = { data: null, error: { code: "42883", message: "does not exist" } };
+    db.ler("user_mission_progress", { data: { id: "p1", claimed: true, completed_at: "2026-01-02", mission: missao() }, error: null });
+
+    await expect(missionsService.claimReward("u1", "p1")).rejects.toThrow("já foi resgatada");
+  });
+
+  it("claimReward recusa missão não concluída no caminho legado", async () => {
+    db.state.rpcRes = { data: null, error: { code: "42883", message: "does not exist" } };
+    db.ler("user_mission_progress", { data: { id: "p1", claimed: false, completed_at: null, mission: missao() }, error: null });
+
+    await expect(missionsService.claimReward("u1", "p1")).rejects.toThrow("não foi concluída");
+  });
+
+  it("claimReward traduz erro de regra da RPC", async () => {
+    db.state.rpcRes = { data: null, error: { code: "P0001", message: "ja resgatada" } };
+
+    await expect(missionsService.claimReward("u1", "p1")).rejects.toThrow("já foi resgatada ou a missão não está concluída");
+  });
+
+  it("getDepartmentRankings filtra departamento, tipo e período", async () => {
+    db.ler("department_rankings", { data: null, error: null });
+
+    await expect(missionsService.getDepartmentRankings("d1", "monthly")).resolves.toEqual([]);
+
+    const eqs = db.state.calls.filter((c: any) => c.op === "eq").map((c: any) => c.args);
+    expect(eqs).toContainEqual(["department_id", "d1"]);
+    expect(eqs).toContainEqual(["period_type", "monthly"]);
+    expect(db.state.calls.find((c: any) => c.op === "order").args).toEqual(["rank_position"]);
+  });
+
+  it("getAllRankings não filtra departamento", async () => {
+    db.ler("department_rankings", { data: [{}], error: null });
+
+    await missionsService.getAllRankings();
+
+    expect(db.state.calls.some((c: any) => c.op === "eq" && c.args[0] === "department_id")).toBe(false);
+    expect(db.state.calls.some((c: any) => c.op === "eq" && c.args[1] === "weekly")).toBe(true);
+  });
+
+  it("incrementByMetricKey ignora quando não há missão com a métrica", async () => {
+    db.ler("department_missions", { data: [], error: null });
+
+    await missionsService.incrementByMetricKey("u1", "kudos_given");
+
+    expect(db.state.calls.some((c: any) => c.tabela === "user_mission_progress")).toBe(false);
+  });
+
+  it("incrementByMetricKey não propaga erro (só registra)", async () => {
+    db.ler("department_missions", { data: null, error: new Error("boom") });
+
+    await expect(missionsService.incrementByMetricKey("u1", "x")).resolves.toBeUndefined();
+
+    const { logger } = await import("@/services/loggingService");
+    expect(logger.apiError).toHaveBeenCalled();
+  });
+});
