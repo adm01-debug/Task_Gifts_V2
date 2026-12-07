@@ -7,7 +7,7 @@ const db = vi.hoisted(() => {
 
   const make = (tabela: string) => {
     const b: any = {};
-    for (const op of ["select", "eq", "lte", "gte", "is", "order", "limit", "update", "delete", "insert", "single"]) {
+    for (const op of ["select", "eq", "lte", "gte", "in", "is", "order", "limit", "update", "delete", "insert", "single"]) {
       b[op] = (...a: any[]) => {
         state.calls.push({ op, args: a, tabela });
         if (op === "single") return Promise.resolve(resposta(tabela));
@@ -419,24 +419,38 @@ describe("enpsService.getActiveSurveyForUser", () => {
       data: [{ id: "s1" }, { id: "s2" }],
       error: null,
     });
-    let n = 0;
     db.state.porTabela.set("enps_responses", {
-      get data() {
-        n += 1;
-        return n === 1 ? { id: "r1" } : null;
-      },
+      data: [{ survey_id: "s1" }],
       error: null,
     });
 
     const r = await enpsService.getActiveSurveyForUser("u1");
 
     expect(r).toEqual({ id: "s2" });
+    // Uma resposta já dada não pode voltar para a tela: o filtro sai da URL.
+    expect(chamadas("enps_responses", "in")).toEqual([["survey_id", ["s1", "s2"]]]);
+    vi.useRealTimers();
+  });
+
+  it("consulta as respostas em uma única ida ao banco", async () => {
+    db.definir("enps_surveys", { data: [{ id: "s1" }, { id: "s2" }, { id: "s3" }], error: null });
+    db.definir("enps_responses", { data: [], error: null });
+
+    await enpsService.getActiveSurveyForUser("u1");
+
+    const consultas = db.state.calls.filter(
+      (c: any) => c.tabela === "enps_responses" && ["select", "then"].includes(c.op),
+    );
+    expect(db.state.calls.filter((c: any) => c.tabela === "enps_responses" && c.op === "select"))
+      .toHaveLength(1);
+    expect(consultas.length).toBeGreaterThan(0);
+    expect(chamadas("enps_responses", "eq")).toEqual([["user_id", "u1"]]);
     vi.useRealTimers();
   });
 
   it("devolve nulo quando o usuário já respondeu tudo", async () => {
     db.definir("enps_surveys", { data: [{ id: "s1" }], error: null });
-    db.definir("enps_responses", { data: { id: "r1" }, error: null });
+    db.definir("enps_responses", { data: [{ survey_id: "s1" }], error: null });
 
     await expect(enpsService.getActiveSurveyForUser("u1")).resolves.toBeNull();
     vi.useRealTimers();
