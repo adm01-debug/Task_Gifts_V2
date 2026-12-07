@@ -95,7 +95,9 @@ describe("tour de onboarding por teclado", () => {
 
     const { unmount } = render(<TourSpotlight />);
     await screen.findByRole("dialog", { name: /bem-vindo/i });
-    expect(document.activeElement).not.toBe(abridor);
+    // O foco sai do abridor num effect posterior ao render do dialogo; sob carga
+    // da suite completa ele ainda nao tinha rodado quando findByRole retornou.
+    await waitFor(() => expect(document.activeElement).not.toBe(abridor));
 
     unmount();
     await waitFor(() => expect(document.activeElement).toBe(abridor));
