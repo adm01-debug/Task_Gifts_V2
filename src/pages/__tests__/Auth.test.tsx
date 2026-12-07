@@ -115,7 +115,7 @@ describe("Auth — login", () => {
     renderAuth();
     await esperarFormulario();
 
-    await user.type(screen.getByLabelText("Email"), "pessoa@promo.com.br");
+    await user.type(screen.getByLabelText(/e-?mail/i), "pessoa@promo.com.br");
     await user.type(screen.getByLabelText("Senha"), "senha-segura-123");
     await user.click(screen.getByRole("button", { name: "Entrar" }));
 
@@ -138,7 +138,7 @@ describe("Auth — login", () => {
     renderAuth();
     await esperarFormulario();
 
-    await user.type(screen.getByLabelText("Email"), "pessoa@promo.com.br");
+    await user.type(screen.getByLabelText(/e-?mail/i), "pessoa@promo.com.br");
     await user.type(screen.getByLabelText("Senha"), "senha-errada-123");
     await user.click(screen.getByRole("button", { name: "Entrar" }));
 
@@ -155,7 +155,7 @@ describe("Auth — login", () => {
     renderAuth();
     await esperarFormulario();
 
-    await user.type(screen.getByLabelText("Email"), "pessoa@promo.com.br");
+    await user.type(screen.getByLabelText(/e-?mail/i), "pessoa@promo.com.br");
     await user.type(screen.getByLabelText("Senha"), "123");
     await user.click(screen.getByRole("button", { name: "Entrar" }));
 
@@ -174,7 +174,7 @@ describe("Auth — cadastro", () => {
 
     await user.click(screen.getByRole("button", { name: "Cadastro" }));
     await user.type(screen.getByLabelText("Nome de exibição"), "Ana");
-    await user.type(screen.getByLabelText("Email"), "ana@promo.com.br");
+    await user.type(screen.getByLabelText(/e-?mail/i), "ana@promo.com.br");
     await user.type(screen.getByLabelText("Senha"), "SenhaForte#2026");
     await user.click(screen.getByRole("button", { name: "Criar conta" }));
 
