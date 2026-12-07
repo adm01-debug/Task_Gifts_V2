@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "781d974c4a3f392e126b83e91ed655ffe5f3ffb5",
+  "sha": "be104ec946b2ec38e4cf1d8ba972967b5fbbd8da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 00:24 UTC",
-  "files_total": 1955,
-  "code_files": 1835,
-  "code_lines": 316554
+  "generated_at": "2026-12-07 00:53 UTC",
+  "files_total": 1962,
+  "code_files": 1842,
+  "code_lines": 317258
  },
  "version": "1.3.2",
- "facts_hash": "339cc46203d88dd8",
+ "facts_hash": "cd4bb6a76293ad84",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".tsx": 745,
-   ".ts": 711,
+   ".ts": 718,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -56263,7 +56263,7 @@
   {
    "module": "src/services",
    "files": 104,
-   "lines": 23353,
+   "lines": 23370,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56657,8 +56657,8 @@
   },
   {
    "module": "src/test",
-   "files": 364,
-   "lines": 42543,
+   "files": 371,
+   "lines": 43230,
    "tables": [
     "kudos",
     "profiles"
@@ -56706,6 +56706,7 @@
     "src/test/acaoDestrutivaConfirma.test.tsx",
     "src/test/acessoNegadoRecuperacao.test.tsx",
     "src/test/acoesRapidas.test.tsx",
+    "src/test/aiCourseBuilderService.test.ts",
     "src/test/altoContrastePorTokens.test.ts",
     "src/test/anuncioDeRotaEFoco.test.tsx",
     "src/test/appAriaPwa.test.ts",
@@ -56717,6 +56718,7 @@
     "src/test/auctionAdmin.simulation.test.ts",
     "src/test/auctionDelivery.simulation.test.ts",
     "src/test/auctionNotifications.simulation.test.ts",
+    "src/test/auctionService.test.ts",
     "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/auditoriaAtualizando.test.tsx",
     "src/test/authFormAcessivel.test.tsx",
@@ -56769,6 +56771,7 @@
     "src/test/cargaUnica.test.ts",
     "src/test/carregamentoPadronizado.test.tsx",
     "src/test/certificates.simulation.test.ts",
+    "src/test/certificationsService.test.ts",
     "src/test/chaveApiPedeConfirmacao.test.tsx",
     "src/test/chunkComRetry.test.tsx",
     "src/test/clientUpdatePayloads.test.ts",
@@ -56779,10 +56782,7 @@
     "src/test/codigoSuporte192.test.tsx",
     "src/test/confirmacaoNomeadaAcoes.test.tsx",
     "src/test/continuousEngagement.simulation.test.ts",
-    "src/test/contrasteContornoCampo.test.ts",
-    "src/test/contrasteTokens.test.ts",
-    "src/test/copiarLinkTela.test.tsx",
-    "src/test/copyBotoes.test.ts"
+    "src/test/contrasteContornoCampo.test.ts"
    ]
   },
   {
@@ -67422,6 +67422,10 @@
    {
     "file": "src/services/actionPlanGeneratorService.ts",
     "text": "* A autorização é feita no banco: apenas admin/manager conseguem executar a RPC."
+   },
+   {
+    "file": "src/services/aiCourseBuilderService.ts",
+    "text": "do job, e um remove rejeitado nao pode virar unhandled rejection."
    },
    {
     "file": "src/services/apiKeysService.ts",
@@ -79903,6 +79907,11 @@
     "value": "90"
    },
    {
+    "file": "src/services/auctionService.ts",
+    "name": "ADMIN_REASON_LABELS_GENERIC",
+    "value": "\"Não foi possível concluir a operação do leilão.\""
+   },
+   {
     "file": "src/services/campaignImportService.ts",
     "name": "RESULT_PAGE_SIZE",
     "value": "1000"
@@ -89853,6 +89862,26 @@
     "name": "contêiner quebra linha no celular e ação tem alvo de 44px"
    },
    {
+    "file": "src/test/aiCourseBuilderService.test.ts",
+    "name": "aiCourseBuilderService.uploadAndCreateJob"
+   },
+   {
+    "file": "src/test/aiCourseBuilderService.test.ts",
+    "name": "grava o arquivo em caminho seguro e devolve o job"
+   },
+   {
+    "file": "src/test/aiCourseBuilderService.test.ts",
+    "name": "apaga o arquivo do bucket quando a criação do job falha"
+   },
+   {
+    "file": "src/test/aiCourseBuilderService.test.ts",
+    "name": "propaga o erro do job mesmo se a limpeza do bucket falhar"
+   },
+   {
+    "file": "src/test/aiCourseBuilderService.test.ts",
+    "name": "não faz upload sem sessão"
+   },
+   {
     "file": "src/test/altoContrastePorTokens.test.ts",
     "name": "alto contraste por tokens (etapa 105)"
    },
@@ -90203,6 +90232,62 @@
    {
     "file": "src/test/auctionNotifications.simulation.test.ts",
     "name": "mantém invariantes em 600 cenários aleatórios"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "auctionService"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "lista apenas leilões públicos, do que acaba antes para o que acaba depois"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "devolve lista vazia quando a consulta não traz nada"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "lança o erro do banco em vez de mostrar leilão vazio"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "envia a chave de deduplicação junto do lance"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "omite a chave de deduplicação quando não foi informada"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "devolve falha controlada quando a RPC responde vazio"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "propaga a falha da RPC de lance"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "auctionAdminService"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "cria o rascunho com o título aparado e devolve o id"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "converte o motivo recusado pela RPC numa mensagem legível"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "usa mensagem genérica quando o motivo é desconhecido"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "não devolve id quando a criação não teve sucesso"
+   },
+   {
+    "file": "src/test/auctionService.test.ts",
+    "name": "encerra e cancela pelo id do leilão"
    },
    {
     "file": "src/test/auditLogsPaginacaoUrl.test.tsx",
@@ -92287,6 +92372,38 @@
    {
     "file": "src/test/certificates.simulation.test.ts",
     "name": "produz nomes de arquivo seguros para títulos arbitrários (300 cenários)"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "certificationsService — certificações a vencer"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "junta o dado da certificação em cada registro do usuário"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "devolve lista vazia quando o usuário não tem nenhuma a vencer"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "devolve lista vazia (e não estoura) quando a consulta volta nula"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "devolve lista vazia de vencidas quando a consulta volta nula"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "devolve lista vazia de certificações do usuário quando a consulta volta nula"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "junta a certificação na lista geral do usuário"
+   },
+   {
+    "file": "src/test/certificationsService.test.ts",
+    "name": "propaga a falha do banco"
    },
    {
     "file": "src/test/chaveApiPedeConfirmacao.test.tsx",
@@ -94697,6 +94814,38 @@
     "name": "probabilidades implícitas somam 1 ou 0 (B4)"
    },
    {
+    "file": "src/test/goalsService.test.ts",
+    "name": "goalsService.recalculateGoalProgress"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "média ponderada dos resultados-chave vira o percentual da meta"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "marca a meta como concluída ao chegar a 100%"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "não passa de 100% quando o resultado-chave estoura a meta"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "ignora a meta sem resultado-chave em vez de zerá-la"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "não divide por zero quando todos os pesos são 0"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "não gera NaN quando o alvo é 0"
+   },
+   {
+    "file": "src/test/goalsService.test.ts",
+    "name": "lê os valores como número mesmo vindo como texto do banco"
+   },
+   {
     "file": "src/test/governancaResgateConfirmacao.test.tsx",
     "name": "governança do resgate pede confirmação"
    },
@@ -96123,6 +96272,46 @@
    {
     "file": "src/test/memoryGame.simulation.test.ts",
     "name": "sanea entradas inválidas sem lançar"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "memoryGameService"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "lista baralhos ativos e devolve vazio quando não há nenhum"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "propaga a falha ao listar baralhos"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "inicia a partida pela RPC do baralho"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "arredonda e nunca manda jogadas negativas ao finalizar"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "devolve falha controlada quando a finalização não traz corpo"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "limita o intervalo do ranking entre 1 e 90 dias e o tamanho entre 1 e 100"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "pede o ranking de todos os baralhos quando não recebe um específico"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "devolve vazio quando o ranking não traz linhas"
+   },
+   {
+    "file": "src/test/memoryGameService.test.ts",
+    "name": "propaga a falha do ranking em vez de mostrar pódio vazio"
    },
    {
     "file": "src/test/mensagensPtBr.test.ts",
@@ -98413,6 +98602,46 @@
     "name": "resolve sem conteúdo quando exclui"
    },
    {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "quizStatsService"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "não grava resposta sem sessão"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "grava o tempo como zero quando não informado e a opção como nula"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "devolve null em vez de estourar quando a gravação falha"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "converte os números do banco em número mesmo vindo como texto"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "usa zero no lugar de nulo/indefinido nas estatísticas por categoria"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "devolve lista vazia quando a RPC de categoria falha"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "calcula a taxa de acerto da questão arredondada"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "não divide por zero quando a questão nunca foi respondida"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "devolve zeros quando a consulta da questão falha"
+   },
+   {
     "file": "src/test/reauthAcoesSensiveis160.test.tsx",
     "name": "reauth das ações sensíveis (etapa 160)"
    },
@@ -100179,6 +100408,46 @@
    {
     "file": "src/test/tradingCards.simulation.test.ts",
     "name": "é simétrico: inverter as pontas nunca muda o veredito de equilíbrio"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "tradingCardsService"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "abre o pacote pelo id informado"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "não inventa sucesso quando a abertura volta sem corpo"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "propõe a troca com a mensagem opcional"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "omite a mensagem quando ela vem vazia"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "responde a troca com a ação %s"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "devolve lista vazia de recompensas quando a RPC não retorna array"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "devolve as recompensas de coleção quando vêm em array"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "resgata a recompensa de coleção com código e marco"
+   },
+   {
+    "file": "src/test/tradingCardsService.test.ts",
+    "name": "propaga a falha da RPC de troca"
    },
    {
     "file": "src/test/trailModuleRascunho150.test.tsx",
@@ -156081,7 +156350,7 @@
   },
   "src/services/aiCourseBuilderService.ts": {
    "path": "src/services/aiCourseBuilderService.ts",
-   "lines": 91,
+   "lines": 98,
    "exports": [
     "type AICourseJobStatus",
     "interface AICourseJob",
@@ -156121,6 +156390,9 @@
      "name": "BUCKET",
      "value": "\"course-uploads\""
     }
+   ],
+   "rule_comments": [
+    "do job, e um remove rejeitado nao pode virar unhandled rejection."
    ]
   },
   "src/services/announcementsService.ts": {
@@ -156416,6 +156688,12 @@
     {
      "name": "AuctionAdminReason",
      "values": "invalid_title | invalid_economics | invalid_window | reward_unavailable | not_found | not_draft | window_expired"
+    }
+   ],
+   "params": [
+    {
+     "name": "ADMIN_REASON_LABELS_GENERIC",
+     "value": "\"Não foi possível concluir a operação do leilão.\""
     }
    ],
    "status_values": [
@@ -157251,7 +157529,7 @@
   },
   "src/services/certificationsService.ts": {
    "path": "src/services/certificationsService.ts",
-   "lines": 397,
+   "lines": 407,
    "exports": [
     "interface Certification",
     "interface UserCertification",
@@ -164428,6 +164706,18 @@
     "contêiner quebra linha no celular e ação tem alvo de 44px"
    ]
   },
+  "src/test/aiCourseBuilderService.test.ts": {
+   "path": "src/test/aiCourseBuilderService.test.ts",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "aiCourseBuilderService.uploadAndCreateJob",
+    "grava o arquivo em caminho seguro e devolve o job",
+    "apaga o arquivo do bucket quando a criação do job falha",
+    "propaga o erro do job mesmo se a limpeza do bucket falhar",
+    "não faz upload sem sessão"
+   ]
+  },
   "src/test/altoContrastePorTokens.test.ts": {
    "path": "src/test/altoContrastePorTokens.test.ts",
    "lines": 73,
@@ -164649,6 +164939,30 @@
     "avisa o vencedor de item esgotado em vez de vitória",
     "respeita a preferência desligada sem suprimir o estorno",
     "mantém invariantes em 600 cenários aleatórios"
+   ]
+  },
+  "src/test/auctionService.test.ts": {
+   "path": "src/test/auctionService.test.ts",
+   "lines": 131,
+   "is_test": true,
+   "tests": [
+    "auctionService",
+    "lista apenas leilões públicos, do que acaba antes para o que acaba depois",
+    "devolve lista vazia quando a consulta não traz nada",
+    "lança o erro do banco em vez de mostrar leilão vazio",
+    "envia a chave de deduplicação junto do lance",
+    "omite a chave de deduplicação quando não foi informada",
+    "devolve falha controlada quando a RPC responde vazio",
+    "propaga a falha da RPC de lance",
+    "auctionAdminService",
+    "cria o rascunho com o título aparado e devolve o id",
+    "converte o motivo recusado pela RPC numa mensagem legível",
+    "usa mensagem genérica quando o motivo é desconhecido",
+    "não devolve id quando a criação não teve sucesso",
+    "encerra e cancela pelo id do leilão"
+   ],
+   "side_effects": [
+    "publish("
    ]
   },
   "src/test/auditLogsPaginacaoUrl.test.tsx": {
@@ -165698,6 +166012,21 @@
     "monta URL de verificação absoluta e sem barras duplicadas",
     "escapa códigos hostis na URL",
     "produz nomes de arquivo seguros para títulos arbitrários (300 cenários)"
+   ]
+  },
+  "src/test/certificationsService.test.ts": {
+   "path": "src/test/certificationsService.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "certificationsService — certificações a vencer",
+    "junta o dado da certificação em cada registro do usuário",
+    "devolve lista vazia quando o usuário não tem nenhuma a vencer",
+    "devolve lista vazia (e não estoura) quando a consulta volta nula",
+    "devolve lista vazia de vencidas quando a consulta volta nula",
+    "devolve lista vazia de certificações do usuário quando a consulta volta nula",
+    "junta a certificação na lista geral do usuário",
+    "propaga a falha do banco"
    ]
   },
   "src/test/chaveApiPedeConfirmacao.test.tsx": {
@@ -166824,6 +167153,21 @@
     "probabilidades implícitas somam 1 ou 0 (B4)"
    ]
   },
+  "src/test/goalsService.test.ts": {
+   "path": "src/test/goalsService.test.ts",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "goalsService.recalculateGoalProgress",
+    "média ponderada dos resultados-chave vira o percentual da meta",
+    "marca a meta como concluída ao chegar a 100%",
+    "não passa de 100% quando o resultado-chave estoura a meta",
+    "ignora a meta sem resultado-chave em vez de zerá-la",
+    "não divide por zero quando todos os pesos são 0",
+    "não gera NaN quando o alvo é 0",
+    "lê os valores como número mesmo vindo como texto do banco"
+   ]
+  },
   "src/test/governancaResgateConfirmacao.test.tsx": {
    "path": "src/test/governancaResgateConfirmacao.test.tsx",
    "lines": 79,
@@ -167543,6 +167887,23 @@
     "perde o bônus de velocidade um milissegundo além do limite",
     "zera a recompensa após o limite diário",
     "sanea entradas inválidas sem lançar"
+   ]
+  },
+  "src/test/memoryGameService.test.ts": {
+   "path": "src/test/memoryGameService.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "memoryGameService",
+    "lista baralhos ativos e devolve vazio quando não há nenhum",
+    "propaga a falha ao listar baralhos",
+    "inicia a partida pela RPC do baralho",
+    "arredonda e nunca manda jogadas negativas ao finalizar",
+    "devolve falha controlada quando a finalização não traz corpo",
+    "limita o intervalo do ranking entre 1 e 90 dias e o tamanho entre 1 e 100",
+    "pede o ranking de todos os baralhos quando não recebe um específico",
+    "devolve vazio quando o ranking não traz linhas",
+    "propaga a falha do ranking em vez de mostrar pódio vazio"
    ]
   },
   "src/test/mensagensPtBr.test.ts": {
@@ -168944,6 +169305,23 @@
     "enqueue("
    ]
   },
+  "src/test/quizStatsService.test.ts": {
+   "path": "src/test/quizStatsService.test.ts",
+   "lines": 111,
+   "is_test": true,
+   "tests": [
+    "quizStatsService",
+    "não grava resposta sem sessão",
+    "grava o tempo como zero quando não informado e a opção como nula",
+    "devolve null em vez de estourar quando a gravação falha",
+    "converte os números do banco em número mesmo vindo como texto",
+    "usa zero no lugar de nulo/indefinido nas estatísticas por categoria",
+    "devolve lista vazia quando a RPC de categoria falha",
+    "calcula a taxa de acerto da questão arredondada",
+    "não divide por zero quando a questão nunca foi respondida",
+    "devolve zeros quando a consulta da questão falha"
+   ]
+  },
   "src/test/reauthAcoesSensiveis160.test.tsx": {
    "path": "src/test/reauthAcoesSensiveis160.test.tsx",
    "lines": 105,
@@ -170019,6 +170397,23 @@
     "bloqueia lavagem de lendária por comum",
     "bloqueia autotroca e carta idêntica",
     "é simétrico: inverter as pontas nunca muda o veredito de equilíbrio"
+   ]
+  },
+  "src/test/tradingCardsService.test.ts": {
+   "path": "src/test/tradingCardsService.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "tradingCardsService",
+    "abre o pacote pelo id informado",
+    "não inventa sucesso quando a abertura volta sem corpo",
+    "propõe a troca com a mensagem opcional",
+    "omite a mensagem quando ela vem vazia",
+    "responde a troca com a ação %s",
+    "devolve lista vazia de recompensas quando a RPC não retorna array",
+    "devolve as recompensas de coleção quando vêm em array",
+    "resgata a recompensa de coleção com código e marco",
+    "propaga a falha da RPC de troca"
    ]
   },
   "src/test/trailModuleRascunho150.test.tsx": {
@@ -176387,10 +176782,28 @@
   }
  },
  "git": {
-  "sha": "781d974c4a3f392e126b83e91ed655ffe5f3ffb5",
+  "sha": "be104ec946b2ec38e4cf1d8ba972967b5fbbd8da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "be104ec",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)",
+    "files": [
+     "src/services/aiCourseBuilderService.ts",
+     "src/services/auctionService.ts",
+     "src/services/certificationsService.ts",
+     "src/test/aiCourseBuilderService.test.ts",
+     "src/test/auctionService.test.ts",
+     "src/test/certificationsService.test.ts",
+     "src/test/goalsService.test.ts",
+     "src/test/memoryGameService.test.ts",
+     "src/test/quizStatsService.test.ts",
+     "src/test/tradingCardsService.test.ts"
+    ]
+   },
    {
     "sha": "781d974",
     "date": "2026-12-06",
@@ -176900,27 +177313,9 @@
     "files": [
      "package.json"
     ]
-   },
-   {
-    "sha": "99410df",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix: consolida /security e /security-dashboard numa unica tela (anexo A) (#493)",
-    "files": [
-     "src/App.tsx",
-     "src/lib/notificationUrl.ts",
-     "src/lib/routes.ts",
-     "src/lib/runbooks.ts",
-     "src/pages/Profile.tsx",
-     "src/pages/SecurityRunbook.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/Profile.tsx",
-    3
-   ],
    [
     "src/components/admin/enps/ENPSSubComponents.tsx",
     3
@@ -176938,11 +177333,15 @@
     3
    ],
    [
-    "src/App.tsx",
-    3
+    "src/services/certificationsService.ts",
+    2
    ],
    [
     "src/pages/LearningTrails.tsx",
+    2
+   ],
+   [
+    "src/pages/Profile.tsx",
     2
    ],
    [
@@ -176986,15 +177385,15 @@
     2
    ],
    [
-    "src/lib/routes.ts",
-    2
-   ],
-   [
     "src/pages/AdminPanel.tsx",
     2
    ],
    [
     "src/pages/Checkins.tsx",
+    2
+   ],
+   [
+    "src/pages/Duels.tsx",
     2
    ]
   ]

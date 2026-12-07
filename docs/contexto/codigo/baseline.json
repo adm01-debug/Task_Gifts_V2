@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "781d974c4a3f392e126b83e91ed655ffe5f3ffb5",
+  "commit": "be104ec946b2ec38e4cf1d8ba972967b5fbbd8da",
   "branch": "main",
-  "data_commit": "2026-12-06T21:22:39-03:00",
+  "data_commit": "2026-12-06T21:50:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "be104ec",
+    "data": "2026-12-06",
+    "assunto": "fix: limpeza do bucket do AI Course Builder não pode esconder o erro (A26) (#532)"
+   },
    {
     "sha": "781d974",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "2d6e809",
     "data": "2026-12-06",
     "assunto": "refactor(rotas): extrair RotaProtegida e eliminar boilerplate repetido (anexo A72) (#498)"
-   },
-   {
-    "sha": "df54bdf",
-    "data": "2026-12-06",
-    "assunto": "fix(a11y): subir piso de fonte dos graficos para 12px (anexo A69) (#497)"
    }
   ],
-  "arquivos_mudados_7d": 1094,
+  "arquivos_mudados_7d": 1102,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 1944,
-  "arquivos_codigo": 1487,
-  "linhas_codigo": 269332,
+  "arquivos_total": 1951,
+  "arquivos_codigo": 1494,
+  "linhas_codigo": 270036,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 386,
+  "testes": 393,
   "workflows": 7,
   "scripts": 34,
   "docs_md": 63
@@ -432,15 +432,15 @@
   },
   "src/services": {
    "arquivos": 104,
-   "linhas": 23353
+   "linhas": 23370
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 364,
-   "linhas": 42543
+   "arquivos": 371,
+   "linhas": 43230
   },
   "src/types": {
    "arquivos": 2,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 62,
+  "any": 66,
   "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,

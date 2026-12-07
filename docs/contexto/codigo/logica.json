@@ -5078,7 +5078,7 @@
     "aiCourseBuilderService"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 98,
    "tabelas": [
     "ai_course_jobs"
    ],
@@ -5095,7 +5095,7 @@
    "usado_por_modulos": [
     "components/trails"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5253,7 +5253,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5714,7 +5714,7 @@
     "certificationsService"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 407,
    "tabelas": [
     "certifications",
     "profiles",
@@ -5738,7 +5738,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6403,7 +6403,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -6706,7 +6706,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -7655,7 +7655,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -8113,7 +8113,7 @@
     "components/cards",
     "hooks"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
