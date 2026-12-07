@@ -19,6 +19,13 @@ const getAnonClient = () => {
   return createClient(supabaseUrl, supabaseAnonKey);
 };
 
+// Etapa 170: o pulo tem que aparecer no log do CI.
+if (!hasEnv) {
+  console.warn(
+    '[rpcAccess.test] pulado: VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY ausentes no ambiente',
+  );
+}
+
 const describeIf = hasEnv ? describe : describe.skip;
 
 describeIf('RPC Access Control — Admin-only functions', () => {
@@ -34,7 +41,8 @@ describeIf('RPC Access Control — Admin-only functions', () => {
     it(`anon deve receber 42501 ao chamar ${fn}`, async () => {
       const anon = getAnonClient();
       const { error } = await anon.rpc(fn as never);
-      expect(error).toBeDefined();
+      // `toBeDefined()` passa para null; `not.toBeNull()` não.
+      expect(error).not.toBeNull();
       // Pode ser 42501 (defense in depth) ou 42883/PGRST202 (execute revogado)
       expect(['42501', '42883', 'PGRST202', 'PGRST301']).toContain(error?.code ?? '');
     });
@@ -45,7 +53,7 @@ describeIf('RPC Access Control — Manager/Admin functions', () => {
   it('anon deve receber erro ao chamar get_leaderboard_api', async () => {
     const anon = getAnonClient();
     const { error } = await anon.rpc('get_leaderboard_api', { p_limit: 10 });
-    expect(error).toBeDefined();
+    expect(error).not.toBeNull();
     expect(['42501', '42883', 'PGRST202', 'PGRST301']).toContain(error?.code ?? '');
   });
 
@@ -54,7 +62,7 @@ describeIf('RPC Access Control — Manager/Admin functions', () => {
     const { error } = await anon.rpc('get_user_stats_api', {
       p_user_email: 'x@x.com',
     });
-    expect(error).toBeDefined();
+    expect(error).not.toBeNull();
     expect(['42501', '42883', 'PGRST202', 'PGRST301']).toContain(error?.code ?? '');
   });
 });
@@ -65,7 +73,7 @@ describeIf('RPC Access Control — Sensitive per-user functions', () => {
   it('anon deve receber erro ao chamar get_2fa_status de outro usuário', async () => {
     const anon = getAnonClient();
     const { error } = await anon.rpc('get_2fa_status', { p_user_id: otherUserId });
-    expect(error).toBeDefined();
+    expect(error).not.toBeNull();
     expect(['42501', '42883', 'PGRST202', 'PGRST301']).toContain(error?.code ?? '');
   });
 
@@ -74,7 +82,7 @@ describeIf('RPC Access Control — Sensitive per-user functions', () => {
     const { error } = await anon.rpc('validate_reset_token', {
       p_token: otherUserId,
     });
-    expect(error).toBeDefined();
+    expect(error).not.toBeNull();
     expect(['42501', '42883', 'PGRST202', 'PGRST301']).toContain(error?.code ?? '');
   });
 });
@@ -92,7 +100,7 @@ describeIf('RPC Access Control — Sensitive per-user functions', () => {
       it(`anon deve receber erro 42501/42883 ao chamar ${fn}`, async () => {
         const anon = getAnonClient();
         const { error } = await anon.rpc(fn as never, params as object);
-        expect(error).toBeDefined();
+        expect(error).not.toBeNull();
         expect(['42501', '42883', 'PGRST202', 'PGRST301']).toContain(error?.code ?? '');
       });
     }
