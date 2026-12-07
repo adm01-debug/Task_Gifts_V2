@@ -188,8 +188,8 @@ describe("onboardingService.claimReward", () => {
 
     expect(r).toBe(true);
     expect(h.ops("onboarding_progress", "update")[0].args[0]).toEqual({ rewards_claimed: ["welcome"] });
-    expect(h.state.rpc.map((c) => c.nome).sort()).toEqual(["add_coins", "add_xp"]);
-    h.state.rpc.forEach((c) => expect(c.args).toEqual({ p_user_id: "u1", p_kind: "onboard", p_source_id: "welcome" }));
+    expect(h.state.rpc.map((c: any) => c.nome).sort()).toEqual(["add_coins", "add_xp"]);
+    h.state.rpc.forEach((c: any) => expect(c.args).toEqual({ p_user_id: "u1", p_kind: "onboard", p_source_id: "welcome" }));
   });
 
   it("erro ao marcar o resgate impede o crédito", async () => {

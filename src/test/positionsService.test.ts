@@ -277,13 +277,13 @@ describe("positionsService — penalidades", () => {
   });
 
   it("cria e atualiza regra de penalidade", async () => {
-    h.ler("penalty_rules", { data: { id: "r1" }, error: null }, { data: { id: "r1", xp_penalty: 10 }, error: null });
+    h.ler("penalty_rules", { data: { id: "r1" }, error: null }, { data: { id: "r1", xp_penalty_fixed: 10 }, error: null });
 
     await positionsService.createPenaltyRule({ name: "Atraso" });
-    const r = await positionsService.updatePenaltyRule("r1", { xp_penalty: 10 });
+    const r = await positionsService.updatePenaltyRule("r1", { xp_penalty_fixed: 10 });
 
     expect(h.ops("penalty_rules", "insert")[0].args[0]).toMatchObject({ name: "Atraso", penalty_type: "" });
-    expect(r).toMatchObject({ xp_penalty: 10 });
+    expect(r).toMatchObject({ xp_penalty_fixed: 10 });
   });
 });
 
