@@ -136,8 +136,9 @@ Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https
 - **`bun run typecheck` verifica app e configuração Vite** com `-p tsconfig.app.json` e
   `-p tsconfig.node.json`, sem emitir arquivos. Preserve os projetos explícitos: `tsconfig.json` tem
   `"files": []` + `references`, e `tsc --noEmit` sozinho não segue essas referências.
-- `postinstall` roda `scripts/patch-recharts.cjs`, que **muta `node_modules`** (silencia um `console.warn`
-  do recharts); cache de CI que restaura `node_modules` sem rodar `postinstall` perde o patch.
+- **Não existe `postinstall`.** O antigo `scripts/patch-recharts.cjs` (mutava `node_modules` para calar um
+  `console.warn` do recharts) foi removido: o anchor não existe mais no recharts 3.11 e a mutação nunca
+  aplicava. Não reintroduza patch de `node_modules`.
 - Hooks do husky: `pre-commit` (`npx lint-staged` → `eslint --fix` + `vitest related` nos `.ts/.tsx`,
   `prettier --write` nos `.json`), `commit-msg` (`scripts/ci/commit-msg-lint.mjs`).
 - Guarda do CI que você pode rodar antes do PR: `node scripts/ci/check-claude-md-integrity.mjs` (GA02 — se
