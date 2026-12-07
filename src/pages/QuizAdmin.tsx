@@ -132,8 +132,8 @@ function QuizAdminContent() {
 
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="flex flex-wrap gap-4 mb-6">
           <div className="relative flex-1 min-w-[200px]"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input placeholder="Buscar perguntas..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" /></div>
-          <Select value={filterType} onValueChange={setFilterType}><SelectTrigger className="w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Tipo de quiz" /></SelectTrigger><SelectContent><AllSelectItem label="Todos os tipos" /><SelectItem value="magic_cards">Cartas mágicas</SelectItem><SelectItem value="millionaire">Show do milhão</SelectItem></SelectContent></Select>
-          {categories.length > 0 && <Select value={filterCategory} onValueChange={setFilterCategory}><SelectTrigger className="w-[180px]"><SelectValue placeholder="Categoria" /></SelectTrigger><SelectContent><AllSelectItem label="Todas categorias" />{categories.map((cat) => <SelectItem key={cat} value={cat as string}>{cat}</SelectItem>)}</SelectContent></Select>}
+          <Select value={filterType} onValueChange={setFilterType}><SelectTrigger className="w-full sm:w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Tipo de quiz" /></SelectTrigger><SelectContent><AllSelectItem label="Todos os tipos" /><SelectItem value="magic_cards">Cartas mágicas</SelectItem><SelectItem value="millionaire">Show do milhão</SelectItem></SelectContent></Select>
+          {categories.length > 0 && <Select value={filterCategory} onValueChange={setFilterCategory}><SelectTrigger className="w-full sm:w-[180px]"><SelectValue placeholder="Categoria" /></SelectTrigger><SelectContent><AllSelectItem label="Todas categorias" />{categories.map((cat) => <SelectItem key={cat} value={cat as string}>{cat}</SelectItem>)}</SelectContent></Select>}
         </motion.div>
 
         {isLoading ? <div className="space-y-4">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-24 w-full" />)}</div>

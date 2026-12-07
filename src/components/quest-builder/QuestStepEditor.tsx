@@ -145,7 +145,7 @@ export function QuestStepEditor({ steps, onStepsChange }: QuestStepEditorProps) 
                     variant="ghost"
                     size="icon"
                     onClick={() => removeStep(step.id)}
-                    className="shrink-0 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100"
+                    className="shrink-0 text-muted-foreground opacity-0 transition-opacity hover:text-destructive group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100"
                     aria-label="Remover etapa"
                   >
                     <Trash2 className="h-4 w-4" />

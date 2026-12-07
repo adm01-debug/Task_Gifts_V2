@@ -128,7 +128,7 @@ export function SequenceProcedureStatsCard({
         </CardTitle>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Select value={days} onValueChange={setDays}>
-            <SelectTrigger className="w-[170px]" aria-label="Período do relatório">
+            <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período do relatório">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

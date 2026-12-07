@@ -120,7 +120,7 @@ export const ActivityComments = forwardRef<
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="h-5 w-5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
                           onClick={() => handleDelete(comment.id)}
                           disabled={deletingId === comment.id}
                         >

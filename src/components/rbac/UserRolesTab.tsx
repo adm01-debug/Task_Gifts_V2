@@ -119,7 +119,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
                   </TableCell>
                   <TableCell className="text-right">
                     <Select onValueChange={(role) => assignMutation.mutate({ userId: user.id, role: role as AppRole })}>
-                      <SelectTrigger className="w-[140px]"><SelectValue placeholder="Adicionar..." /></SelectTrigger>
+                      <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Adicionar..." /></SelectTrigger>
                       <SelectContent>
                         {(["admin", "manager", "employee"] as AppRole[]).filter(role => !userRoles.includes(role)).map((role) => (
                           <SelectItem key={role} value={role}>{role}</SelectItem>

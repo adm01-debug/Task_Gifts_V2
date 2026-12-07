@@ -74,7 +74,7 @@ export default function SalesCampaigns() {
           </TabsList>
         </Tabs>
         <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
-          <SelectTrigger className="w-[220px]">
+          <SelectTrigger className="w-full sm:w-[220px]">
             <SelectValue placeholder="Filtrar por departamento" />
           </SelectTrigger>
           <SelectContent>

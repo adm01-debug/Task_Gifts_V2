@@ -161,7 +161,7 @@ export function LuckyWheelPayoutPanel() {
             </Badge>
           ) : null}
           <Select value={period} onValueChange={setPeriod}>
-            <SelectTrigger className="w-[170px]" aria-label="Período de análise">
+            <SelectTrigger className="w-full sm:w-[170px]" aria-label="Período de análise">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

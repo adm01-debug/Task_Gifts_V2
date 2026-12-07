@@ -136,7 +136,7 @@ export function PDIAlertsPanel() {
 
         <div className="flex items-center gap-3">
           <Select value={severityFilter} onValueChange={setSeverityFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <Filter className="w-4 h-4 mr-2" />
               <SelectValue placeholder="Severidade" />
             </SelectTrigger>
@@ -149,7 +149,7 @@ export function PDIAlertsPanel() {
           </Select>
 
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-full sm:w-[160px]">
               <SelectValue placeholder="Tipo" />
             </SelectTrigger>
             <SelectContent>

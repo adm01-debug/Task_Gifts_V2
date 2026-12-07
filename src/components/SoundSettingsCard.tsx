@@ -107,7 +107,7 @@ export const SoundSettingsCard = () => {
             </div>
             <div className="flex items-center gap-3">
               <Select value={selectedSound} onValueChange={setSelectedSound}>
-                <SelectTrigger className="w-[140px]">
+                <SelectTrigger className="w-full sm:w-[140px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

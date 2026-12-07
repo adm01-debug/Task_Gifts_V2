@@ -74,7 +74,7 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" aria-label="Opções da quest">
+                    <Button variant="ghost" size="icon" className="shrink-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity" aria-label="Opções da quest">
                       <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
