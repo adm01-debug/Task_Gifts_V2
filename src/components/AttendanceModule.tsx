@@ -178,7 +178,7 @@ export const AttendanceModule = () => {
                     "gap-2 min-w-[160px]",
                     isWithinTolerance 
                       ? "bg-success/10 hover:bg-success/10" 
-                      : "bg-warning/10 hover:bg-orange-700"
+                      : "bg-warning/10 hover:bg-medal-ouro-forte"
                   )}
                 >
                   <LogIn className="h-4 w-4" />

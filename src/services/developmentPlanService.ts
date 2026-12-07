@@ -68,9 +68,9 @@ export const ACTION_TYPES: Record<string, { label: string; icon: string }> = {
 };
 
 export const PRIORITY_COLORS: Record<string, string> = {
-  low: "bg-gray-100 text-gray-700",
-  medium: "bg-blue-100 text-blue-700",
-  high: "bg-orange-100 text-orange-700",
+  low: "bg-muted text-muted-foreground",
+  medium: "bg-secondary/10 text-secondary",
+  high: "bg-warning/10 text-warning-strong",
   critical: "bg-destructive/10 text-destructive",
 };
 

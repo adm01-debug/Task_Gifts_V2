@@ -41,9 +41,9 @@ export interface CampaignTeamsPanelProps {
 }
 
 const PODIUM = [
-  "bg-gradient-to-br from-yellow-300 to-warning/10 text-warning-strong ring-2 ring-yellow-300/50",
+  "bg-gradient-to-br from-medal-ouro to-warning/10 text-warning-strong ring-2 ring-medal-ouro/50",
   "bg-gradient-to-br from-slate-200 to-slate-400 text-slate-900 ring-2 ring-slate-300/50",
-  "bg-gradient-to-br from-orange-300 to-amber-700 text-orange-950 ring-2 ring-warning/40",
+  "bg-gradient-to-br from-medal-bronze to-medal-ouro-forte text-medal-bronze-texto ring-2 ring-warning/40",
 ];
 
 /** Ranking coletivo por equipe, com gestão de membros e rateio `team_split`. */

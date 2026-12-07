@@ -600,7 +600,7 @@ function ChecklistContent({
        <Button 
          onClick={() => onComplete()} 
          disabled={!allChecked}
-         className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
+         className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
        >
          <CheckCircle2 className="h-5 w-5" />
          Validar checklist
@@ -738,7 +738,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             <VideoContent videoUrl={module.video_url || ""} />
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
+               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Validar visualização
@@ -754,7 +754,7 @@ export default function ModuleViewer({ module, onComplete, onClose, nextModuleTi
             </div>
              <Button 
                onClick={() => handleComplete()} 
-               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-emerald-500/20 rounded-xl"
+               className="w-full h-14 font-black uppercase tracking-widest text-xs gap-3 shadow-lg shadow-success/20 rounded-xl"
              >
                <CheckCircle2 className="h-5 w-5" />
                Confirmar leitura

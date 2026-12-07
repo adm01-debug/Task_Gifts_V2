@@ -23,7 +23,7 @@ const rarityGlow = {
   common: "shadow-slate-400/30",
   rare: "shadow-blue-500/40",
   epic: "shadow-purple-500/50",
-  legendary: "shadow-amber-500/60",
+  legendary: "shadow-warning/60",
 };
 
 interface LuckyDropProps {

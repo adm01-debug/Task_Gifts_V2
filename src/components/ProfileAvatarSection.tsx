@@ -196,7 +196,7 @@ export function ProfileAvatarSection({
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/5 border border-white/5 rounded-2xl p-4 hover:bg-white/10 transition-colors group/card">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-warning/10 border border-warning/40 flex items-center justify-center shadow-lg shadow-amber-500/10">
+                  <div className="w-10 h-10 rounded-xl bg-warning/10 border border-warning/40 flex items-center justify-center shadow-lg shadow-warning/10">
                     <Crown className="w-5 h-5 text-warning-strong" />
                   </div>
                   <div>

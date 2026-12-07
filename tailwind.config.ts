@@ -79,6 +79,20 @@ export default {
           DEFAULT: "hsl(var(--streak))",
           foreground: "hsl(var(--streak-foreground))",
         },
+        medal: {
+          ouro: {
+            DEFAULT: "hsl(var(--medal-ouro))",
+            claro: "hsl(var(--medal-ouro-claro))",
+            forte: "hsl(var(--medal-ouro-forte))",
+            escuro: "hsl(var(--medal-ouro-escuro))",
+          },
+          brilho: "hsl(var(--medal-brilho))",
+          bronze: {
+            DEFAULT: "hsl(var(--medal-bronze))",
+            forte: "hsl(var(--medal-bronze-forte))",
+            texto: "hsl(var(--medal-bronze-texto))",
+          },
+        },
         gold: {
           DEFAULT: "hsl(var(--gold))",
           foreground: "hsl(var(--gold-foreground))",

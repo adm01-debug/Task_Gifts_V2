@@ -315,7 +315,7 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="p-4 border-t bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30"
+                  className="p-4 border-t bg-gradient-to-r from-success/10 to-success/5 dark:from-success/20 dark:to-success/15"
                 >
                   <div className="text-center">
                     <Trophy className="w-8 h-8 mx-auto text-warning-strong mb-2" />

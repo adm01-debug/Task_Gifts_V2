@@ -149,7 +149,7 @@ export const HeartLike = memo(function HeartLike({
     <motion.button
       onClick={handleClick}
       whileTap={{ scale: 0.8 }}
-      className="relative p-2 rounded-full hover:bg-red-50 transition-colors"
+      className="relative p-2 rounded-full hover:bg-destructive/10 transition-colors"
       aria-label={isLiked ? "Remover curtida" : "Curtir"}
     >
       <motion.svg

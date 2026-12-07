@@ -247,7 +247,7 @@ export function WeeklyPerformanceComparison() {
       current: currentWeek.kudosGiven,
       previous: previousWeek.kudosGiven,
       format: (v: number) => v.toString(),
-      color: "from-pink-500/20 to-rose-500/20",
+      color: "from-accent/20 to-destructive/20",
       iconColor: "text-pink-500"
     },
     {
