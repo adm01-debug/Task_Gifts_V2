@@ -12,6 +12,7 @@ import {
   useDeleteComment,
 } from "@/hooks/useActivityComments";
 import { useAuth } from "@/hooks/useAuth";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { cn } from "@/lib/utils";
 
 interface ActivityCommentsProps {
@@ -32,13 +33,27 @@ export const ActivityComments = forwardRef<
   const [newComment, setNewComment] = useState("");
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
+  const telemetria = useFormTelemetry("activity_comment", {
+    dirty: newComment.trim() !== "",
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newComment.trim() || !user) return;
+    if (!newComment.trim() || !user) {
+      telemetria.falhou("comentario");
+      return;
+    }
 
+    telemetria.iniciar("comentario");
     addComment.mutate(
       { activityId, userId: user.id, content: newComment },
-      { onSuccess: () => setNewComment("") },
+      {
+        onSuccess: () => {
+          telemetria.enviado();
+          setNewComment("");
+        },
+        onError: () => telemetria.falhou("comentario"),
+      },
     );
   };
 
@@ -154,7 +169,10 @@ export const ActivityComments = forwardRef<
                   </Avatar>
                   <Input
                     value={newComment}
-                    onChange={(e) => setNewComment(e.target.value)}
+                    onChange={(e) => {
+                      setNewComment(e.target.value);
+                      telemetria.marcarCampo("comentario");
+                    }}
                     placeholder="Escreva um comentário..."
                     className="h-7 text-xs flex-1"
                     maxLength={500}

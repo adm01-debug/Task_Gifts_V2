@@ -26,6 +26,7 @@ import { showUndoToast } from "@/components/UndoToast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -138,13 +139,24 @@ export function GoalsManager() {
     onError: (e) => toast.error(`Erro ao duplicar: ${(e as Error).message}`),
   });
 
+  const rascunhoSujo = Object.values(formData).some(
+    (valor) => valor !== undefined && valor !== null && valor !== "",
+  );
+  const telemetria = useFormTelemetry("goals_manager", {
+    dirty: rascunhoSujo,
+    ativo: isDialogOpen,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("title");
     const titulo = (formData.title ?? "").trim();
     if (!editingId && !titulo) {
+      telemetria.falhou("title");
       toast.error("Informe o título do template.");
       return;
     }
+    telemetria.enviado();
     upsertMutation.mutate({ ...formData, title: titulo || undefined, id: editingId ?? undefined });
     setIsDialogOpen(false);
     setFormData({});
@@ -251,7 +263,11 @@ export function GoalsManager() {
                 {editingId ? "Editar Template" : "Novo template de Meta"}
               </DialogTitle>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("title")}
+              className="space-y-4"
+            >
               <div className="space-y-2">
                 <Label htmlFor="title">Título</Label>
                 <Input

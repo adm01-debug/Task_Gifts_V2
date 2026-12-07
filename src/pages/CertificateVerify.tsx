@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { BadgeCheck, ShieldAlert, ShieldCheck, Search } from "lucide-react";
@@ -52,9 +53,19 @@ export default function CertificateVerify() {
     if (routeCode) void runVerification(routeCode);
   }, [routeCode, runVerification]);
 
+  const telemetria = useFormTelemetry("certificate_verify", {
+    dirty: code.trim() !== "",
+  });
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    telemetria.iniciar("codigo");
     const normalized = code.trim().toUpperCase();
+    if (!normalized) {
+      telemetria.falhou("codigo");
+      return;
+    }
+    telemetria.enviado();
     navigate(`/verificar/${encodeURIComponent(normalized)}`, { replace: true });
     void runVerification(normalized);
   };
@@ -77,7 +88,11 @@ export default function CertificateVerify() {
             <CardTitle className="text-base">Consultar código</CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+            <form
+              onSubmit={handleSubmit}
+              onFocus={() => telemetria.iniciar("codigo")}
+              className="flex flex-col gap-3 sm:flex-row"
+            >
               <label htmlFor="certificate-code" className="sr-only">
                 Código do certificado
               </label>

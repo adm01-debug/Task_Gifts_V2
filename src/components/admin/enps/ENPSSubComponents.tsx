@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { ThumbsUp, ThumbsDown, Minus, Eye, Trash2 } from "lucide-react";
@@ -72,9 +73,17 @@ export function CreateSurveyForm({
 
   const createSurvey = useCreateENPSSurvey();
 
+  const telemetria = useFormTelemetry("enps_survey_creator", {
+    dirty: Boolean(title || description || followUpQuestion),
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title) return;
+    telemetria.iniciar("title");
+    if (!title) {
+      telemetria.falhou("title");
+      return;
+    }
 
     await createSurvey.mutateAsync({
       title,
@@ -86,6 +95,7 @@ export function CreateSurveyForm({
       status: "active",
     });
 
+    telemetria.enviado();
     onClose();
   };
 
@@ -96,7 +106,11 @@ export function CreateSurveyForm({
         <DialogDescription>Crie uma pesquisa para medir a satisfação</DialogDescription>
       </DialogHeader>
 
-      <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => telemetria.iniciar("title")}
+        className="space-y-4 mt-4"
+      >
         <div className="space-y-2">
           <Label htmlFor="e-n-p-s-sub-components-1">Título</Label>
           <Input id="e-n-p-s-sub-components-1" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="ex: pesquisa de Satisfação Q1 2024" />

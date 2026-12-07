@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -79,8 +80,18 @@ export function RewardFormDialog({
     editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData
   );
 
+  const rascunhoSujo = Boolean(
+    formData.name?.trim() || formData.description?.trim(),
+  );
+  const telemetria = useFormTelemetry("shop_reward", {
+    dirty: rascunhoSujo,
+    ativo: open,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("name");
+    telemetria.enviado();
     onSave(formData);
   };
 
@@ -101,7 +112,11 @@ export function RewardFormDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => telemetria.iniciar("name")}
+          className="space-y-4"
+        >
           <div className="space-y-2">
             <Label htmlFor="name">Nome</Label>
             <Input

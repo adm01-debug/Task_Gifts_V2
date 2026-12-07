@@ -1,4 +1,5 @@
 import { useState, useEffect, forwardRef } from "react";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { Percent } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -77,13 +78,23 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
     }
   }, [editingPromotion, open]);
 
+  const rascunhoSujo = Boolean(
+    formData.reward_id || formData.title.trim() || (formData.description ?? "").trim(),
+  );
+  const telemetria = useFormTelemetry("shop_promotion", {
+    dirty: rascunhoSujo,
+    ativo: open,
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    telemetria.iniciar("reward_id");
     const submitData = {
       ...formData,
       discount_percent: discountType === "percent" ? formData.discount_percent : null,
       discount_coins: discountType === "coins" ? formData.discount_coins : null,
     };
+    telemetria.enviado();
     onSave(submitData);
   };
 
@@ -99,7 +110,11 @@ export const PromotionFormDialog = forwardRef<HTMLDivElement, PromotionFormDialo
           <DialogDescription>Configure os detalhes da oferta temporária</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form
+          onSubmit={handleSubmit}
+          onFocus={() => telemetria.iniciar("reward_id")}
+          className="space-y-4"
+        >
           <div className="space-y-2">
             <Label htmlFor="promotion-form-dialog-1">Recompensa</Label>
             <Select

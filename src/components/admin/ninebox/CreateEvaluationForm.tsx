@@ -13,6 +13,7 @@ import {
   DialogHeader, DialogTitle, DialogDescription,
 } from "@/components/ui/dialog";
 import { useCreateNineBoxEvaluation } from "@/hooks/useNineBox";
+import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { BOX_LABELS } from "@/services/nineBoxService";
 import { format } from "date-fns";
 
@@ -33,9 +34,17 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
 
   const createEvaluation = useCreateNineBoxEvaluation();
 
+  const telemetria = useFormTelemetry("ninebox_evaluation", {
+    dirty: Boolean(selectedUser || performanceNotes || potentialNotes || strengths),
+  });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedUser) return;
+    telemetria.iniciar("selectedUser");
+    if (!selectedUser) {
+      telemetria.falhou("selectedUser");
+      return;
+    }
 
     await createEvaluation.mutateAsync({
       user_id: selectedUser,
@@ -48,6 +57,7 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
       development_areas: developmentAreas ? developmentAreas.split(",").map((s) => s.trim()) : undefined,
     });
 
+    telemetria.enviado();
     onClose();
   };
 
@@ -63,7 +73,11 @@ export function CreateEvaluationForm({ profiles, onClose }: CreateEvaluationForm
         <DialogDescription>Avalie o desempenho e potencial do colaborador</DialogDescription>
       </DialogHeader>
 
-      <form onSubmit={handleSubmit} className="space-y-4 mt-4">
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => telemetria.iniciar("selectedUser")}
+        className="space-y-4 mt-4"
+      >
         <div className="space-y-2">
           <Label htmlFor="create-evaluation-form-1">Colaborador</Label>
           <Select value={selectedUser} onValueChange={setSelectedUser}>
