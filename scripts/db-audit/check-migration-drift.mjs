@@ -72,6 +72,15 @@ export const TIPOS = [
 
 const BOM = [0xef, 0xbb, 0xbf];
 
+/**
+ * Schemas que existem no banco mas nao vem da aplicacao: tabelas de ferramenta
+ * de agente/observabilidade, criadas fora das migrations. Hoje so' `copilot`
+ * (`copilot.plan_status`, ~390 linhas de status de plano de agente, zero
+ * referencia no codigo do app). Sem esta lista a fase 2 acusa drift permanente
+ * e o aviso real de qualquer outra tabela se perde no meio do ruido.
+ */
+const SCHEMAS_DE_FERRAMENTA = new Set(['copilot']);
+
 const GUARDAS = /if not exists|if exists|to_regclass|to_regtype|to_regproc|pg_class|pg_policies|pg_policy|pg_type|pg_trigger|pg_proc|pg_matviews|pg_indexes|information_schema|exception when duplicate/;
 
 /**
@@ -536,7 +545,10 @@ export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map
     .filter((t) => cobertos.has(t.split('.')[0]) && !existe.has(t) && !pendentes.has(t.toLowerCase())).sort();
   const foraDoSnapshot = [...declaradas]
     .filter((t) => !cobertos.has(t.split('.')[0])).sort();
-  const soNoBanco = [...reais].filter((t) => !declaradas.has(t)).sort();
+  const soNoBanco = [...reais]
+    .filter((t) => !declaradas.has(t) && !SCHEMAS_DE_FERRAMENTA.has(t.split('.')[0])).sort();
+  const deFerramenta = [...reais]
+    .filter((t) => !declaradas.has(t) && SCHEMAS_DE_FERRAMENTA.has(t.split('.')[0])).sort();
   // Prova de vida por direcao, para a pendencia nao virar fantasma:
   //  - tabela ja no banco => a pendencia morreu, remova a linha;
   //  - tabela que nenhuma migration declara => entrada orfa, idem.
@@ -544,7 +556,7 @@ export function compararComSnapshot(declaradas, snapshotDir, pendentes = new Map
   const pendentesJaAplicadas = [...pendentes.keys()].filter((k) => existe.has(k)).sort();
   const pendentesOrfas = [...pendentes.keys()].filter((k) => !declaradas.has(k) && !existe.has(k)).sort();
   return {
-    pulado: false, reais: existe.size, semNoBanco, soNoBanco, foraDoSnapshot,
+    pulado: false, reais: existe.size, semNoBanco, soNoBanco, deFerramenta, foraDoSnapshot,
     pendentesVivas, pendentesJaAplicadas, pendentesOrfas,
   };
 }
@@ -688,6 +700,7 @@ function main(argv) {
         console.log('fase 2: nenhuma tabela declarada falta no banco.');
       }
       if (drift.soNoBanco.length) console.log(`::warning::${lista(drift.soNoBanco, 'no banco sem CREATE TABLE em migration')}`);
+      if (drift.deFerramenta.length) console.log(`::notice::${lista(drift.deFerramenta, 'em schema de ferramenta (ignorada: nao vem da aplicacao)')}`);
       if (drift.foraDoSnapshot.length) console.log(`::warning::${lista(drift.foraDoSnapshot, 'declarada em schema que o snapshot nao cobre (nao conferida)')}`);
       if (drift.pendentesVivas.length) {
         console.log(`fase 2: ${drift.pendentesVivas.length} tabela(s) declarada(s) aguardando aplicacao (migration-pendentes.json)`);
