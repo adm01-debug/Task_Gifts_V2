@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 
 Element.prototype.scrollIntoView = vi.fn();
 import { MemoryRouter } from "react-router-dom";
@@ -75,7 +75,19 @@ describe("etapa 179 — busca respeita o papel", () => {
   it("gestor recebe resultado de quest e vai para o painel", async () => {
     papeis.isManager = true;
     const user = await abrir("missao");
-    const item = await screen.findByText("Missao onboarding", {}, { timeout: 3000 });
+    // O debounce da busca e' 300ms: antes dele a lista ainda e' a do termo vazio
+    // e o clique caia num no' que o filtro trocava no meio (falhou 1x na CI).
+    await new Promise((r) => setTimeout(r, 400));
+    // Por texto do item: com o termo assentado o destaque quebra o titulo em
+    // varios nos, entao nem findByText nem o nome acessivel casam o titulo.
+    const item = await waitFor(
+      () => {
+        const achado = screen.getAllByRole("option").find((o) => o.textContent?.includes("Missao onboarding"));
+        if (!achado) throw new Error("resultado de quest ainda nao apareceu");
+        return achado;
+      },
+      { timeout: 3000 },
+    );
     await user.click(item);
     expect(navegar).toHaveBeenCalledWith("/manager?quest=q-9");
   });
