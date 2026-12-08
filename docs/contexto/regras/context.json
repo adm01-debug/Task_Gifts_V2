@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "eb05463a8994d9d4248b07b26c4e1ebf374ec659",
+  "sha": "9e0b956cb2035c73b729cb56fdf3ed8ab092ad8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 22:11 UTC",
+  "generated_at": "2026-12-08 23:13 UTC",
   "files_total": 2148,
   "code_files": 2022,
   "code_lines": 344943
@@ -192458,10 +192458,20 @@
   }
  },
  "git": {
-  "sha": "eb05463a8994d9d4248b07b26c4e1ebf374ec659",
+  "sha": "9e0b956cb2035c73b729cb56fdf3ed8ab092ad8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9e0b956",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(manager): exibir travessao em vez de null% na conclusao media (#645)",
+    "files": [
+     "docs/estado/01-paginas-e-rotas.md",
+     "src/pages/ManagerDashboard.tsx"
+    ]
+   },
    {
     "sha": "eb05463",
     "date": "2026-12-08",
@@ -192872,13 +192882,6 @@
      "src/test/coresSemanticas91.test.ts",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "73c312b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)",
-    "files": []
    }
   ],
   "hot_files": [

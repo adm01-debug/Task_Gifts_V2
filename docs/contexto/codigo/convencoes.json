@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(manager): exibir travessao em vez de null% na conclusao media (#645)",
    "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)",
    "docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)",
    "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#641)",
-   "chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)",
-   "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)"
+   "chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
