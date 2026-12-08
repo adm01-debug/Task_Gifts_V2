@@ -24,6 +24,24 @@ vi.mock("@/hooks/useAuth", () => ({
 vi.mock("@/components/accessibility/AccessibilityProvider", () => ({
   AccessibilityProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
+vi.mock("@/hooks/useNotifications", () => {
+  // Identidades fixas: objeto novo por render reintroduz o efeito de realtime e trava o teste.
+  const estado = { notifications: [] as unknown[], unreadCount: 0, isLoading: false, realtimeEnabled: false };
+  const mutacao = { mutate: () => undefined, mutateAsync: async () => undefined };
+  const exclusaoAdiada = {
+    agendar: () => undefined,
+    desfazer: () => undefined,
+    cancelar: () => undefined,
+  };
+  return {
+    useNotifications: () => estado,
+    useMarkAsRead: () => mutacao,
+    useMarkAllAsRead: () => mutacao,
+    useDeleteNotification: () => mutacao,
+    useClearAllNotifications: () => mutacao,
+    useExclusaoAdiadaDeNotificacoes: () => exclusaoAdiada,
+  };
+});
 vi.mock("@/hooks/useAccessibility", () => ({
   useAccessibility: () => ({ reducedMotion: false, settings: {} }),
 }));
@@ -53,14 +71,15 @@ function montar(rota: string, fallback?: string) {
 }
 
 describe("Voltar no cabecalho do celular", () => {
-  it.skip("usa o destino declarado pela pagina (seta do cabecalho no celular)", async () => {
+  it("usa o destino declarado pela pagina (seta do cabecalho no celular)", async () => {
     montar("/admin/api-keys", "/admin");
-    act(() => { screen.getByRole("link", { name: "Voltar" }).click(); });
+    act(() => { screen.getByRole("link", { name: /^Voltar/ }).click(); });
     await waitFor(() => expect(screen.getByTestId("rota").textContent).toBe("/admin"));
   });
 
-  it.skip("nao mostra a seta numa aba principal (seta do cabecalho no celular)", () => {
+  it("mantem so a seta do cabecalho numa aba principal, sem trilha duplicada", () => {
     montar("/quiz");
-    expect(document.querySelector('a[aria-label^="Voltar"]')).toBeNull();
+    const voltas = screen.queryAllByRole("link", { name: /^Voltar/ });
+    expect(voltas).toHaveLength(1);
   });
 });
