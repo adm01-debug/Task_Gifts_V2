@@ -5,7 +5,7 @@ Ler quando for confirmar um deploy, mexer em env vars do Vercel, domínio ou hea
 | O que | Valor |
 |---|---|
 | Projeto | `task-gifts-v2` (`prj_1A90yGrM8KbAdPij1YkocIdQqinO`) |
-| Team | `juca` / slug `juca1` (`team_QyN41X0q8hrqhW80AwokbFLv`) |
+| Team | `juca` / slug `tipromos-projects` (`team_RYtxTa2SnebW6ylLtaurvM2K`) |
 | URL de produção | **https://task-gifts-v2.vercel.app** (também `task-gifts-v2-juca1.vercel.app` e `task-gifts-v2-git-main-juca1.vercel.app`) |
 | Domínio próprio | **não há** — só os aliases `*.vercel.app` |
 | Framework / build / output | Vite · `bun run build` · `dist/` · Node **24.x** |
