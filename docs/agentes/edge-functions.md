@@ -7,7 +7,7 @@ Ler quando mexer em qualquer coisa de `supabase/functions/`, ou quando uma chama
 |---|---|
 | Runtime | Deno, no projeto Supabase **`eidsaqymojyuhprobfpn`** (ver `banco.md`) |
 | Quantidade | **16** funções (cada uma com `index.ts`) + `_shared/` — 21 foram podadas no PR #54 (`e1b0f36`); o briefing `.claude/prompts/deploy-edge-functions.md` ainda fala em 36/37 |
-| Deploy | **automático em push na `main` que toque `supabase/functions/**`** via `.github/workflows/deploy-edge-functions.yml` (`supabase functions deploy --project-ref eidsaqymojyuhprobfpn --yes`, exige o secret `SUPABASE_ACCESS_TOKEN`; também por `workflow_dispatch` com lista de funções). Logo, **merge de PR que toca edge = deploy em produção** — confira o run do workflow e reporte. Manual: `supabase functions deploy <nome> --project-ref eidsaqymojyuhprobfpn` |
+| Deploy | **automático, mas só depois do check de tipos**: `.github/workflows/deploy-edge-functions.yml` dispara por `workflow_run` do `deno.yml` e exige `conclusion == success` de um run de **push na `main`** (PR não vai para produção); antes de publicar, um job espera o check-run `quality` do `ci.yml` fechar verde no mesmo commit. O job publica com `supabase functions deploy --project-ref eidsaqymojyuhprobfpn --yes`, exige o secret `SUPABASE_ACCESS_TOKEN`, usa a CLI fixada em 3.5.0 e pula o deploy quando o run não tocou `supabase/functions`. Também roda por `workflow_dispatch` com lista de funções. Logo, **merge de PR que toca edge = deploy em produção** — confira o run do workflow e reporte. Manual: `supabase functions deploy <nome> --project-ref eidsaqymojyuhprobfpn` |
 | Secrets | painel do Supabase ou `supabase secrets set` — **nunca** no Vercel, nunca em arquivo versionado |
 | Gate de JWT | `supabase/config.toml` — só `[functions.migrate-helper] verify_jwt = false` |
 | Gate no front | allowlist `VITE_DEPLOYED_EDGE_FUNCTIONS` (`src/lib/edgeAvailability.ts`) |
@@ -35,9 +35,12 @@ camadas, nesta ordem:
      sem header de JWT.
    Mexer nisso é mudança de perímetro: `verify_jwt = false` expõe a função à internet, e a autenticação
    passa a ser responsabilidade inteira do handler. **Chame o dono antes.**
-3. **Deploy de fato.** O workflow `deploy-edge-functions.yml` publica no push da `main`, mas só se o secret
-   `SUPABASE_ACCESS_TOKEN` existir e o run ficar verde — a prova é o run do workflow ou consulta ao projeto
-   (dashboard do Supabase ou `supabase functions list`). Arquivo no repo não é deploy.
+3. **Deploy de fato.** O workflow `deploy-edge-functions.yml` publica na `main` **após** o `deno.yml` concluir
+   verde (gatilho `workflow_run`) **e** o `quality` do `ci.yml` ficar verde no mesmo commit (job de espera que
+   consulta os check-runs), e só se o secret `SUPABASE_ACCESS_TOKEN` existir — a prova é o run do workflow ou
+   consulta ao projeto (dashboard do Supabase ou `supabase functions list`). Arquivo no repo não é deploy.
+   Função com erro de tipo não chega a produção: o `deno.yml` reprova antes. Se o app estiver quebrado no
+   commit (`quality` vermelho), o deploy também não sai.
 
 ## Inventário por área (16 funções em `main`)
 
