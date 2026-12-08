@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)",
    "fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)",
    "fix(drift): tabela de schema de ferramenta nao vira drift (#639)",
    "fix(drift): ledger aplica create/drop na ordem do texto da migration",
-   "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)",
-   "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)"
+   "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

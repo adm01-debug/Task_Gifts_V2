@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a2b2f2c83d3c78435f06f0bf11acbfb2247eb5a",
+  "sha": "57f711e6d981e3a72ac686d689ef45bf008646a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 16:56 UTC",
+  "generated_at": "2026-12-08 20:31 UTC",
   "files_total": 2148,
   "code_files": 2022,
   "code_lines": 344928
  },
  "version": "1.3.2",
- "facts_hash": "acc26da72a9aaddd",
+ "facts_hash": "b106c15d6e921823",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -161,7 +161,7 @@
    },
    {
     "file": ".github/workflows/contexto.yml",
-    "name": "Contexto para agentes de IA (10 min)",
+    "name": "Contexto para agentes de IA (de hora em hora)",
     "triggers": [
      "push",
      "schedule",
@@ -192453,10 +192453,19 @@
   }
  },
  "git": {
-  "sha": "0a2b2f2c83d3c78435f06f0bf11acbfb2247eb5a",
+  "sha": "57f711e6d981e3a72ac686d689ef45bf008646a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "57f711e",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)",
+    "files": [
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "0a2b2f2",
     "date": "2026-12-08",
@@ -192867,15 +192876,6 @@
      "src/lib/trackEventos.ts",
      "src/test/experimentoAB24.test.tsx"
     ]
-   },
-   {
-    "sha": "46b4ccd",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)",
-    "files": [
-     "docs/ux/roteiro-usabilidade.md"
-    ]
    }
   ],
   "hot_files": [
@@ -192952,11 +192952,11 @@
     2
    ],
    [
-    "src/test/rpcAccess.test.ts",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    ".github/workflows/deploy-edge-functions.yml",
+    "src/test/rpcAccess.test.ts",
     1
    ]
   ]

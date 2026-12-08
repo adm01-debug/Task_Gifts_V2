@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a2b2f2c83d3c78435f06f0bf11acbfb2247eb5a",
+  "commit": "57f711e6d981e3a72ac686d689ef45bf008646a6",
   "branch": "main",
-  "data_commit": "2026-12-08T13:39:31-03:00",
+  "data_commit": "2026-12-08T17:31:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "57f711e",
+    "data": "2026-12-08",
+    "assunto": "chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)"
+   },
    {
     "sha": "0a2b2f2",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "73c312b",
     "data": "2026-12-07",
     "assunto": "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)"
-   },
-   {
-    "sha": "e494e22",
-    "data": "2026-12-07",
-    "assunto": "fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)"
    }
   ],
   "arquivos_mudados_7d": 2193,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
