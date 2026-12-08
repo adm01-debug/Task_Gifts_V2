@@ -31,6 +31,8 @@ import { prefetchEmOciosidade } from "@/lib/routeChunks";
 import { Shield } from "lucide-react";
 import { useScrollRestoration, useTelemetriaDeVoltarDoNavegador } from "@/hooks/useNavigationHelpers";
 import { informarRotaAtualDeVitals } from "@/lib/webVitals";
+import { iniciarColetaDeEventos } from "@/lib/coletaDeEventos";
+import { useRouteTelemetry } from "@/hooks/useRouteTelemetry";
  import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { Providers } from "@/components/Providers";
 import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
@@ -116,6 +118,7 @@ const SecurityDashboard = lazyComCarregador("SecurityDashboard");
 const PermissionsAdmin = lazyComCarregador("PermissionsAdmin");
 const ApiKeysAdmin = lazyComCarregador("ApiKeysAdmin");
 const AdminTelemetria = lazyComCarregador("AdminTelemetria");
+const AdminSaudeNavegacao = lazyComCarregador("AdminSaudeNavegacao");
 const WebhooksAdmin = lazyComCarregador("WebhooksAdmin");
 const WebhookSubscriptionDetail = lazyComCarregador("WebhookSubscriptionDetail");
 const WebhookSubscriptionNew = lazyComCarregador("WebhookSubscriptionNew");
@@ -238,6 +241,10 @@ const RotasDoApp = () => {
   const { user } = useAuth();
   const location = useLocation();
 
+  // Etapa 193: um page_view por navegacao, com a rota em forma de padrao.
+  // Sem sessao o hook nao enfileira (anonimo fica fora de ux_events).
+  useRouteTelemetry({ papel: user ? "user" : null, release: import.meta.env.VITE_APP_VERSION ?? null });
+
   // Sem AnimatePresence/mode="wait": com ele a tela nova só montava depois da
   // saída (250 ms) e ainda animava a entrada. A rota nova monta na hora e
   // anima só a entrada, em <=150 ms (etapa 53).
@@ -339,6 +346,7 @@ const RotasDoApp = () => {
         <Route path="/campanhas/equipes" element={<RotaProtegida><CampaignTeamsDashboard /></RotaProtegida>} />
         <Route path="/campanhas/:id" element={<RotaProtegida><SalesCampaignDetail /></RotaProtegida>} />
         <Route path="/campanhas/:id/ranking-equipes" element={<RotaProtegida><CampaignTeamRanking /></RotaProtegida>} />
+        <Route path="/admin/saude-navegacao" element={<ProtectedRoute requiredRole="admin"><PageTransition><RotaCarregavel><AdminSaudeNavegacao /></RotaCarregavel></PageTransition></ProtectedRoute>} />
         <Route path="*" element={<PageTransition><RotaCarregavel><NotFound /></RotaCarregavel></PageTransition>} />
     </RotasBase>
   );

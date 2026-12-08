@@ -12,6 +12,7 @@ import { MobileHeader } from "../MobileHeader";
 import { cn } from "@/lib/utils";
 import { mainNavItems } from "../mobile/MobileBottomNav";
 import { PageContainer } from "@/components/navigation/PageContainer";
+import { ScreenFeedback } from "./ScreenFeedback";
  import { PullToRefresh } from "../mobile/PullToRefresh";
 import { BotaoAtualizar } from "./BotaoAtualizar";
  import { useQueryClient } from "@tanstack/react-query";
@@ -215,6 +216,8 @@ export const PageShell = memo(function PageShell({
        <main id="main-content" aria-label={title} className="focus:outline-none" tabIndex={-1}>
          {children}
        </main>
+       {/* Etapa 196: CES por rota, discreto e no rodape. */}
+       <ScreenFeedback key={location.pathname} />
      </div>
    );
  
