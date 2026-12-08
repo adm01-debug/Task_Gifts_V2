@@ -115,7 +115,7 @@ export default function ManagerDashboard() {
         ) / membrosComAtribuicao.length,
       )
     : null;
-  const __avgCompletionLabel = avgCompletion === null ? "—" : `${avgCompletion}%`;
+  const avgCompletionLabel = avgCompletion === null ? "—" : `${avgCompletion}%`;
   const avgStreak = teamMembers.length > 0 ? Math.round(teamMembers.reduce((acc, m) => acc + m.streak, 0) / totalMembers) : 0;
   const atRiskCount = teamMembers.filter(m => m.riskLevel === "high").length;
   const seo = useSEO();
@@ -135,7 +135,7 @@ export default function ManagerDashboard() {
     exportReport(
       {
         title: "Relatório da equipe",
-        subtitle: `${teamMembers.length} membros · ${atRiskCount} em risco alto · conclusão média ${avgCompletion}%`,
+        subtitle: `${teamMembers.length} membros · ${atRiskCount} em risco alto · conclusão média ${avgCompletionLabel}`,
         generatedAt: new Date(),
         generatedBy: user?.email ?? "Gestor",
         sections: [
@@ -144,7 +144,7 @@ export default function ManagerDashboard() {
             type: "summary",
             data: [
               { metrica: "Membros", valor: teamMembers.length },
-              { metrica: "Conclusão média de quests", valor: `${avgCompletion}%` },
+              { metrica: "Conclusão média de quests", valor: avgCompletionLabel },
               { metrica: "Streak médio", valor: `${avgStreak} dias` },
               { metrica: "Membros em risco alto", valor: atRiskCount },
             ],
@@ -216,7 +216,7 @@ export default function ManagerDashboard() {
           <AtRiskAlert members={teamMembers} />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <StatCard icon={Users} label="Membros da equipe" value={totalMembers.toString()} color="#6366f1" delay={0} />
-            <StatCard icon={Target} label="Taxa de conclusão" value={`${avgCompletion}%`} color="#10b981" delay={0.1} />
+            <StatCard icon={Target} label="Taxa de conclusão" value={avgCompletionLabel} color="#10b981" delay={0.1} />
             <StatCard icon={Flame} label="Streak médio" value={`${avgStreak} dias`} color="#f59e0b" delay={0.2} />
             <StatCard icon={AlertTriangle} label="Precisam atenção" value={atRiskCount.toString()} change={atRiskCount > 0 ? "Agir" : "OK"} changeType={atRiskCount > 0 ? "negative" : "neutral"} color="#ef4444" delay={0.3} />
           </div>
