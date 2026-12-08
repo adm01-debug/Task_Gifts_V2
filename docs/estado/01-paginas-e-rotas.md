@@ -10,6 +10,11 @@
 > contra o código da `main` (`eb05463a`): os componentes que esta auditoria dava como "importados e
 > não renderizados" estão ligados, e o que ela dava como hardcode saiu do arquivo. O restante da
 > tabela continua sendo o retrato de quando a auditoria rodou e pode estar defasado.
+>
+> **Segunda revalidação, 2026-12-08.** Nesta rodada foram ligados na UI os três botões que
+> ainda estavam sem handler (`BIDashboard` exportar, `Leagues` analisar divisões, `AtRiskAlert`
+> ver detalhes) e corrigidas as afirmações falsas sobre `Feedback`, `acknowledge_security_digest`
+> e `AchievementGrid`. Linhas com ~~riscado~~ foram verificadas como já resolvidas no código.
 
 ---
 
@@ -35,7 +40,7 @@ Rotas: **todas as 41 páginas estão registradas em `src/App.tsx`** (linhas 218�
 | AuctionsPage | `/leilao` (App.tsx:244) | ✅ IMPLEMENTADO_TOTAL | AuctionsPage.tsx:14-15 hooks; :73 `BidDialog` | `auctions`, `auction_bids`; RPC `place_auction_bid`, `get_auction_summary` | "Volte em breve" (:55) é empty-state legítimo, não stub |
 | AuditLogs | `/audit` (App.tsx:230) | ✅ IMPLEMENTADO_TOTAL | AuditLogs.tsx:19-20 hooks; :22 filtro real; :91 `AuditTable` | `audit_logs`, `profiles` | — |
 | Auth | `/auth` (App.tsx:219) | 🟨 IMPLEMENTADO_PARCIAL | Auth.tsx:51 `if (!isFunctionDeployed("verify-ip")) { setIsIpAllowed(true); return; }` + edgeAvailability.ts:48 `if (allowlist.size === 0) return false` + `.env`: `VITE_DEPLOYED_EDGE_FUNCTIONS=` (vazio) | `profiles`; supabase.auth; RPC de lockout; edge `verify-ip` (nunca chamada) | **Gate de IP whitelist está inerte por configuração** — sempre libera. Login/2FA/lockout em si funcionam (:173, :183, :214) |
-| BIDashboard | `/bi` (App.tsx:266) | 🟨 IMPLEMENTADO_PARCIAL | BIDashboard.tsx:128-139 `trend={12}`,`trend={18}`,`trend={25}`,`trend={8}` fixos; :66-73 `radarData` com fórmulas inventadas; :115 `<Button>Exportar</Button>` sem `onClick`; :27+:103 `selectedPeriod` nunca entra em query | RPC `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`; `attendance_records`, `trail_enrollments`, `custom_quests`, `module_progress`, `departments` | Deltas reais; radar com métrica real; handler de export; ligar filtro de período |
+| BIDashboard | `/bi` (App.tsx:266) | 🟨 IMPLEMENTADO_PARCIAL | BIDashboard.tsx:128-139 `trend={12}`,`trend={18}`,`trend={25}`,`trend={8}` fixos; :66-73 `radarData` com fórmulas inventadas; :162 `Exportar` ligado — monta seções de KPIs, departamentos, tendências e OKRs e baixa CSV via `exportReport`; :27 `__navigate` sem uso; `selectedPeriod` só entra no subtítulo do relatório, não na query | RPC `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`; `attendance_records`, `trail_enrollments`, `custom_quests`, `module_progress`, `departments` | Deltas reais; radar com métrica real; ligar filtro de período |
 | BingoPage | `/bingo` (App.tsx:251) | ✅ IMPLEMENTADO_TOTAL | BingoPage.tsx:58-67 hooks; :97 `syncMutation.mutateAsync`; :118 auto-sync | RPC `get_or_create_bingo_card`, `sync_bingo_card`; `bingo_marks` | — |
 | BoardTrailAdminPage | `/tabuleiro/admin` (App.tsx:258) | ✅ IMPLEMENTADO_TOTAL | BoardTrailAdminPage.tsx:151 `saveMutation.mutateAsync`; :177 delete; :89 validação; :90 simulação econômica | RPC `save_board_trail`, `delete_board_trail`, `list_stuck_board_players`, `unblock_board_players`; `board_trails`, `quiz_questions` | — |
 | BoardTrailPage | `/tabuleiro` (App.tsx:254) | ✅ IMPLEMENTADO_TOTAL | BoardTrailPage.tsx:61 `advance.mutateAsync(dedupeKey)`; :59 chave de idempotência | RPC `advance_board_trail`, `get_board_trail_leaderboard`, `resolve_board_challenge`; `board_player_states`, `board_trails` | — |
@@ -57,12 +62,12 @@ Rotas: **todas as 41 páginas estão registradas em `src/App.tsx`** (linhas 218�
 | ErrorBudget | `/admin/error-budget` (App.tsx:287) | ✅ IMPLEMENTADO_TOTAL | ErrorBudget.tsx:129 `rpc("get_error_budget_30d")`; :148 export CSV real | RPC `get_error_budget_30d` | — |
 | ExecutiveDashboard | `/executivo` (App.tsx:235) | 🟨 IMPLEMENTADO_PARCIAL | ExecutiveDashboard.tsx:34-44 ROI e "Custo Turnover Evitado (R$)" derivados de fórmula inventada (`totalXp/100 + quests*5 + kudos*2`, `trainingRate*500`, `punctualityRate*300`); :140 `description={\`Ano anterior: ${null}%\`}` renderiza "Ano anterior: null%"; :47-51 eNPS/turnover/absenteísmo/custo-por-contratação = `null` sem fonte; :164 "OKRs Q4 2025" fixo | RPC `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics` | Fonte real para eNPS/turnover/absenteísmo/custo; ROI e economia em R$ não devem ser apresentados como financeiro real; corrigir "null%" |
 | ExecutiveMonthlyReport | `/admin/executive-report` (App.tsx:292) | ✅ IMPLEMENTADO_TOTAL | EMR.tsx:82 `from("executive_monthly_reports")`; :113 salva comentário; :173 `rpc("generate_executive_monthly_report")`; :280 cria postmortem; :184 CSV real | `executive_monthly_reports`, `postmortems`; RPC `generate_executive_monthly_report` | — |
-| Feedback | `/feedback` (App.tsx:276) | 🟨 IMPLEMENTADO_PARCIAL | Feedback.tsx:82 `<Button size="sm">Responder</Button>` — **sem `onClick`**; :81 exibe `{req.to_user_id}` (UUID cru na tela); `navigate` (:15) nunca usado | `feedback_cycles`, `feedback_requests`, `feedback_responses` | Fluxo de responder feedback não existe na página; resolver nome do usuário |
+| Feedback | `/feedback` (App.tsx:276) | 🟨 IMPLEMENTADO_PARCIAL | Feedback.tsx:146-147 `Responder` com `onClick={() => openRespond(req)}` e `Dialog` de resposta (:162); :140 mostra `req.to_user?.display_name` em vez do UUID; `navigate` (:15) nunca usado | `feedback_cycles`, `feedback_requests`, `feedback_responses` | — (fluxo de resposta e nome do destinatário resolvidos fora desta auditoria) |
 | ForgotPassword | `/forgot-password` (App.tsx:220) | ✅ IMPLEMENTADO_TOTAL | ForgotPassword.tsx:39 `rpc("request_password_reset_by_email")` — fluxo único, provado ponta a ponta em 2026-11-25: pedido público → aprovação de gestor/admin (`PasswordResetApprovalPanel.tsx`) → link `?token=` → `ResetPassword.tsx` `rpc("reset_password_with_token")` grava a senha em `auth.users` | `password_reset_requests`; RPCs `request_password_reset_by_email`, `approve_password_reset`, `reject_password_reset`, `reset_password_with_token` | — |
 | Goals | `/goals` (App.tsx:267) | ✅ IMPLEMENTADO_TOTAL | Goals.tsx:28 `useGoals` (create/update/createKeyResult/delete); :37 create; :72 key result | `goals`, `key_results`, `goal_updates` | `navigate` e imports `Filter/List/Search/Sparkles/TrendingUp` não usados (:2,:26) |
 | IncidentMetrics | `/admin/incident-metrics` (App.tsx:290) | ✅ IMPLEMENTADO_TOTAL | IncidentMetrics.tsx:74 `rpc("get_incident_metrics")`; :306 `from("sla_targets")`; :325/:349/:362 update/delete/insert; :127 CSV real | RPC `get_incident_metrics`; `sla_targets` | — |
 | Index | `/` (App.tsx:218) | ✅ IMPLEMENTADO_TOTAL | Index.tsx:183 `StatsGrid`; :199/:207 colunas do dashboard; :65-69 side-effects | Indireto via widgets (fora do lote) | Página é orquestradora; conteúdo dos widgets NAO_VERIFICADO |
-| Leagues | `/leagues` (App.tsx:274) | 🟨 IMPLEMENTADO_PARCIAL | Leagues.tsx:181-187 `<motion.button>Analyze All Divisions</motion.button>` **sem `onClick`**; :160-189 card "Premium Status" 100% hardcoded ("Daily XP Yield +10%", "Tournament Fee GRÁTIS"); :78-81 "Divisional Perks" promete "até 20% mais XP" e "descontos na Loja" sem backing; :21 `leaderboard` buscado e nunca renderizado nesta página | `leagues`, `user_leagues`, `league_history`, `profiles` | Botão sem ação; benefícios não têm fonte de dados nem regra aplicada |
+| Leagues | `/leagues` (App.tsx:274) | 🟨 IMPLEMENTADO_PARCIAL | Leagues.tsx:180 `Analyze All Divisions` abre diálogo com sua posição, placar da divisão e todas as divisões; :160-189 card "Premium Status" 100% hardcoded ("Daily XP Yield +10%", "Tournament Fee GRÁTIS"); :78-81 "Divisional Perks" promete "até 20% mais XP" e "descontos na Loja" sem backing; `leaderboard` e `myLeague` renderizados no diálogo de análise | `leagues`, `user_leagues`, `league_history`, `profiles` | Benefícios não têm fonte de dados nem regra aplicada |
 | LearningTrails | `/trails` (App.tsx:232) | ✅ IMPLEMENTADO_TOTAL | LearningTrails.tsx:38-43 hooks; :77 `enrollMutation.mutateAsync`; :54 pré-requisitos reais | `learning_trails`, `trail_enrollments`, `trail_modules`, `trail_prerequisites`, `module_progress`, `certifications` | :260 `Progress value={(completedCount / trails.length) * 100}` → `NaN` quando `trails.length === 0` |
 | LightningQuizPage | `/relampago` (App.tsx:250) | ✅ IMPLEMENTADO_TOTAL | LightningQuizPage.tsx:121 start; :153 answer; :77 finish; :103-115 cronômetro server-authoritative | RPC `start_lightning_round`, `answer_lightning_question`, `finish_lightning_round`; `lightning_quiz_sessions` | — |
 
@@ -102,9 +107,9 @@ turnoverCostSaved = trainingSavings + retentionSavings     → "Custo Turnover E
 Valores em reais e percentual de ROI apresentados a diretoria sem qualquer input financeiro real (`ExecutiveDashboard.tsx:128,130`). Somado a isso, `ExecutiveDashboard.tsx:140` renderiza literalmente **"Ano anterior: null%"** porque `previousYear` é `null` (:48).
 
 ### 5. Botões sem handler (fio quebrado UI→lógica)
-- `src/pages/Feedback.tsx:82` — `<Button size="sm">Responder</Button>` sem `onClick`. Não existe caminho para responder um feedback pendente nesta página. A mesma linha (:81) mostra o UUID cru: `Feedback para {req.to_user_id}`.
-- `src/pages/Leagues.tsx:181-187` — `<motion.button ...>Analyze All Divisions</motion.button>` sem `onClick`.
-- `src/pages/BIDashboard.tsx:115` — `<Button variant="outline" size="sm"><Download/>Exportar</Button>` sem `onClick`.
+- `src/pages/Feedback.tsx:82` — ~~`<Button size="sm">Responder</Button>` sem `onClick`~~. **Resgatado em 2026-12-08**: `:146-147` abre o diálogo de resposta e `:140` resolve o nome do destinatário.
+- `src/pages/Leagues.tsx:181-187` — ~~`<motion.button ...>Analyze All Divisions</motion.button>` sem `onClick`~~. **Resgatado em 2026-12-08**: o botão abre um diálogo com `myLeague` (posição e XP da semana), `leaderboard` (top 10) e a tabela de todas as divisões.
+- `src/pages/BIDashboard.tsx:115` — ~~`<Button variant="outline" size="sm"><Download/>Exportar</Button>` sem `onClick`~~. **Resgatado em 2026-12-08**: exporta CSV com KPIs, evolução mensal, departamentos e OKRs via `exportReport`.
 
 ### 6. Card "Premium Status" e "Divisional Perks" totalmente hardcoded
 `src/pages/Leagues.tsx:78-81` e `:160-189` — promete "até 20% mais XP em todas as atividades", "descontos em itens raros na Loja", "Daily XP Yield +10%", "Tournament Fee GRÁTIS". Nenhum desses valores vem de `leagues`/`user_leagues` nem é aplicado em regra alguma no código lido. É copy fixa vendendo benefício que o sistema não implementa nesta camada.
@@ -304,7 +309,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | ScratchCardPage | `/raspadinha` (auth) | ✅ IMPLEMENTADO_TOTAL | `:40-41`; reveal real `:51`, trata `no_prizes` `:55` | `reveal_scratch_card`, `grant_scratch_card` (existem) | — |
 | SeasonalEventDetail | `/eventos/:eventId` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12` detalhe + claim de recompensa | hook→`useSeasonalEvents` (5 refs) | imports mortos `CardHeader`/`CardTitle` `:8` |
 | SecurityDashboard | `/security-dashboard` (**auth, sem role**) | 🟨 IMPLEMENTADO_PARCIAL | `:57` `get_security_stats` (RPC exige admin no servidor), aba "Avançado" `:151-153` sem gate cliente; 3 imports não usados `:18`, `:20`, `:21` — os painéis **são renderizados** dentro de `SecurityAdminTab.tsx:59-62` (revalidado em 2026-12-08) | `get_security_stats`, `cleanup_old_security_logs`, `user_devices`, `new_device_alerts` | Guard admin na rota ou gate por aba; remover/renderizar painéis órfãos; `securityScore` `:98-106` é fórmula heurística local (não é dado de servidor) |
-| SecurityDigests | `/admin/security-digests` (admin) | 🟨 IMPLEMENTADO_PARCIAL | leitura OK `:47`; **mutation `:57` chama `acknowledge_security_digest`, RPC que NÃO existe** — botão ativo em `:196` | `get_security_digest_history` ✅ existe / `acknowledge_security_digest` ❌ **ausente do banco e de todas as 262 migrations** | Criar a RPC (o `SELECT` já retorna `ack_count`/`acknowledged_by_me`/`acknowledgments`, `:24-25` — lado de escrita nunca foi feito) |
+| SecurityDigests | `/admin/security-digests` (admin) | ✅ IMPLEMENTADO_TOTAL | leitura `:47`; mutation `:57` chama `acknowledge_security_digest` (cast `as any` em `:56`), **RPC revalidada em 2026-12-08: existe** — `supabase/migrations/20261122140000_acknowledge_security_digest.sql:8` `CREATE OR REPLACE FUNCTION public.acknowledge_security_digest(p_week_key text)` + `REVOKE` `:41` / `GRANT` `:42`, e listada no snapshot do banco | `get_security_digest_history` ✅ existe / `acknowledge_security_digest` ✅ existe | Remover o cast `as any` e regenerar os tipos (`types.ts` ainda não lista a função) |
 | SecurityRunbook | `/admin/security-runbook` (admin) | ✅ IMPLEMENTADO_TOTAL | `:262` MTTR por tipo, `:285` `sla_targets`; heatmap `:9`; export CSV `:12` | `get_alert_mttr_by_type_7d` (existe), `sla_targets` | import morto `Input` `:8`; `SlaTargetEditor` **renderizado** `:473` — revalidado em 2026-12-08 |
 | SequenceGamePage | `/sequencia` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12-17` procedimentos/histórico/submit | `get_sequence_play_set`, `submit_sequence_attempt` (existem) | — |
 | SequenceProcedureAdminPage | `/sequencia/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | `:32-37` CRUD; stats `:30` | `save_sequence_procedure`, `get_sequence_procedure_stats` (existem) | — |
@@ -335,43 +340,39 @@ Varredura ativa de smells no lote inteiro (41 arquivos, 11 909 linhas):
 
 ## Achados graves
 
-**1. `acknowledge_security_digest` não existe — botão de "marcar digest como revisado" quebrado.**
+**1. ~~`acknowledge_security_digest` não existe~~ — RESOLVIDO. Revalidado em 2026-12-08: a RPC existe desde a migration `20261122140000_acknowledge_security_digest.sql`.**
 `src/pages/SecurityDigests.tsx:57` chama a RPC atrás de um cast `(supabase.rpc as any)` (com
-`eslint-disable` na linha `:56`), o que silenciou o erro de tipo. Verificação: 0 ocorrências em
-`supabase/migrations/` (262 arquivos), 0 em `src/integrations/supabase/types.ts`, e **ausente da lista
-de funções do banco de produção** (`supabase_db_list_functions`, schema `public`). O botão está
-renderizado e habilitado em `SecurityDigests.tsx:195-196`; todo clique cai no `onError` `:65-67`.
-O lado de leitura já espera o recurso (`get_security_digest_history` retorna `ack_count`,
-`acknowledged_by_me`, `acknowledgments` — tipados em `:24-25`), ou seja, a feature está metade
-construída. **O cast `as any` é o mecanismo que permitiu isso chegar a produção.**
+`eslint-disable` na linha `:56`), o que silenciou o erro de tipo. Ela foi criada depois da auditoria; a verificação da época (0 ocorrências em `supabase/migrations/`) descrevia o estado anterior. O botão está
+renderizado e habilitado em `SecurityDigests.tsx:195-196` e a chamada passa a resolver quando os tipos forem regenerados.
+O lado de leitura (`get_security_digest_history` retorna `ack_count`,
+`acknowledged_by_me`, `acknowledgments` — tipados em `:24-25`) e o de escrita estão completos.
+**O cast `as any` é o que esconde a falta da função em `types.ts`.**
 
-**2. `/security-dashboard` é rota admin sem guard admin.**
-`src/App.tsx:278` registra `SecurityDashboard` com `<ProtectedRoute>` sem `requiredRole`, enquanto o
-gêmeo `/security` → `RateLimitDashboard` exige admin (`App.tsx:225`). A página expõe uma aba
-"Avançado" (`SecurityDashboard.tsx:127`, `:151-153`) com `SecurityAdminTab` incluindo a mutation de
-`cleanup_old_security_logs` (`:84-96`) e estatísticas globais (`top_blocked_ips`, `:41`). **Não é
-vazamento** — confirmei que `get_security_stats` chama `PERFORM public._require_admin()`
-(`supabase/migrations/20260711194726_*.sql:69`) e a RLS de `audit_logs` é correta —, mas qualquer
-usuário autenticado alcança uma central de segurança que lhe devolve erro/vazio, e o gate depende
-100 % do servidor. Falta defesa em profundidade no cliente.
+**2. ~~`/security-dashboard` é rota admin sem guard admin~~ — RESOLVIDO. Revalidado em 2026-12-08: `App.tsx:325` redireciona `/security-dashboard` para `/security`, que exige `role="admin"` (`App.tsx:265`).**
+Descrição original da auditoria (histórica): `App.tsx` registrava `SecurityDashboard` com
+`<ProtectedRoute>` sem `requiredRole`, enquanto o gêmeo `/security` → `RateLimitDashboard` exigia admin.
+A página expõe uma aba "Avançado" (`SecurityDashboard.tsx:127`, `:151-153`) com `SecurityAdminTab`
+incluindo a mutation de `cleanup_old_security_logs` (`:84-96`) e estatísticas globais (`top_blocked_ips`,
+`:41`). Nunca foi vazamento: `get_security_stats` chama `PERFORM public._require_admin()`
+(`supabase/migrations/20260711194726_*.sql:69`) e a RLS de `audit_logs` é correta. O que faltava era
+defesa em profundidade no cliente — hoje `/security-dashboard` nem é servida: redireciona para
+`/security`, que exige admin.
 
-**3. Componentes de negócio importados e nunca renderizados (funcionalidade inacessível).**
-Não são imports de UI genérica; são features inteiras penduradas:
-`WebhooksAdmin.tsx:18` `EditWebhookDialog` e `:19` `BulkRotateDialog` (editar webhook e rotação em
-massa de segredos — a RPC `bulk_rotate_webhook_secrets` **existe no banco**);
-`SecurityRunbook.tsx:10` `SlaTargetEditor` (edição de metas de SLA, com a tabela `sla_targets` lida
-em `:285`); `SalesCampaignDetail.tsx:15-18` `CampaignProgressChart`, `CampaignImportDialog`,
-`CampaignTeamsPanel`; `SecurityDashboard.tsx:18/20/21` `BlockedIPsPanel`, `RateLimitRulesPanel`,
-`LoginAttemptsPanel`. Backend pronto, UI desconectada.
+**3. ~~Componentes de negócio importados e nunca renderizados~~ — RESOLVIDO. Revalidado em 2026-12-08.**
+A auditoria listava features inteiras penduradas em imports; hoje todas estão renderizadas:
+`WebhooksAdmin.tsx:415` `EditWebhookDialog` e `:420` `BulkRotateDialog`;
+`SecurityRunbook.tsx:473` `SlaTargetEditor`; `SalesCampaignDetail.tsx:231` `CampaignProgressChart` e
+`:268` `CampaignImportDialog`; `SecurityDashboard` renderiza `BlockedIPsPanel`, `RateLimitRulesPanel` e
+`LoginAttemptsPanel`. Era trabalho parcial de um agente anterior, concluído depois da auditoria.
 
-**4. `ManagerDashboard` calcula métricas de equipe sobre dados fabricados no cliente.**
-`src/pages/ManagerDashboard.tsx:47` fixa `questsTotal: 50` para todo mundo e `:50` fixa
-`department: "Geral"` para todo perfil. Consequência direta: o filtro de departamento (`:54`) compara
-contra `"Geral"` e **retorna zero membros para qualquer departamento selecionado** no Select que é
-populado com departamentos reais (`:78`). Além disso a "Taxa de Conclusão" (`:56`, `:88`) é
-`questsCompleted / 50` — um número inventado — e os deltas `"+5%"` (`:88`) e `"+2"` (`:89`) são
-constantes de layout exibidas como variação real. Dois botões de ação rápida não têm handler
-(`:119-120`).
+**4. ~~`ManagerDashboard` calcula métricas de equipe sobre dados fabricados no cliente~~ — RESOLVIDO.
+Revalidado em 2026-12-08.** O `questsTotal: 50` fixo saiu: `progressoPorUsuario` (`ManagerDashboard.tsx:66-77`)
+conta `quest_assignments` das quests ativas por `user_id`, e `questsAssigned`/`questsTotal` vêm desse
+mapa (`:89-91`). `department` vem de `departmentNameByUserId` (`:55-63`, join `team_members` ×
+`departments`), então o filtro de departamento traz membros reais. `avgCompletion` (`:108-118`) usa
+`questsCompleted / questsTotal` reais e mostra `—` quando ninguém tem quest atribuída. O botão de
+exportar tem handler (`handleExport`, `:129-176`) com CSV/Excel/PDF. Os deltas fixos `+5%` e `+2` também não existem mais no arquivo (grep vazio), e os
+botões de ação rápida que restaram têm handler.
 
 **5. `/analytics` promete visão de sistema e entrega escopo pessoal para não-admin.**
 `src/App.tsx:231` protege `RealTimeAnalytics` só por autenticação, embora a própria página se declare

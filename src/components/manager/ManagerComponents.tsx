@@ -1,9 +1,11 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { TrendingUp, TrendingDown, AlertTriangle, ChevronRight, Flame } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { XP_PER_LEVEL } from "@/lib/levels";
 import { formatNumber } from "@/lib/format";
 
@@ -102,6 +104,7 @@ export const DepartmentCard = ({ department, members, index }: { department: { i
 };
 
 export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
+  const [detalhesAbertos, setDetalhesAbertos] = useState(false);
   const atRiskMembers = members.filter(m => m.riskLevel === "high");
   if (atRiskMembers.length === 0) return null;
 
@@ -115,9 +118,48 @@ export const AtRiskAlert = ({ members }: { members: TeamMember[] }) => {
             <p className="text-sm text-muted-foreground mt-1">{atRiskMembers.length} membro{atRiskMembers.length > 1 ? "s" : ""} com baixo engajamento nos últimos 7 dias</p>
             <div className="flex flex-wrap gap-2 mt-2">{atRiskMembers.map(member => <Badge key={member.id} variant="outline" className="border-destructive/40 text-destructive">{member.name}</Badge>)}</div>
           </div>
-          <Button size="sm" variant="outline" className="border-destructive/40 text-destructive hover:bg-destructive/10">Ver detalhes</Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="border-destructive/40 text-destructive hover:bg-destructive/10"
+            onClick={() => setDetalhesAbertos(true)}
+            aria-label="Ver detalhes dos membros em risco"
+          >
+            Ver detalhes
+          </Button>
         </div>
       </Card>
+
+      <Dialog open={detalhesAbertos} onOpenChange={setDetalhesAbertos}>
+        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Membros em risco alto</DialogTitle>
+            <DialogDescription>
+              {atRiskMembers.length} colaborador{atRiskMembers.length > 1 ? "es" : ""} com baixo engajamento nos últimos 7 dias. Priorize 1:1 e redistribua quests.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            {atRiskMembers.map(member => (
+              <div key={member.id} className="p-4 rounded-lg border border-destructive/30 bg-destructive/5 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="w-8 h-8 rounded-full bg-destructive/20 text-destructive font-bold flex items-center justify-center shrink-0">{member.avatar}</span>
+                    <span className="font-medium truncate">{member.name}</span>
+                  </div>
+                  <Badge variant="outline" className="text-xs shrink-0">Lv.{member.level}</Badge>
+                </div>
+                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-caption">
+                  <div><dt className="text-muted-foreground">XP</dt><dd className="font-semibold">{formatNumber(member.xp)}</dd></div>
+                  <div><dt className="text-muted-foreground">Streak</dt><dd className="font-semibold">{member.streak} dia{member.streak === 1 ? "" : "s"}</dd></div>
+                  <div><dt className="text-muted-foreground">Quests</dt><dd className="font-semibold">{member.questsCompleted}/{member.questsAssigned === null ? "—" : member.questsTotal}</dd></div>
+                  <div><dt className="text-muted-foreground">Última atividade</dt><dd className="font-semibold">{member.lastActive}</dd></div>
+                </dl>
+                <div className="text-caption text-muted-foreground">Departamento: {member.department}</div>
+              </div>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
     </motion.div>
   );
 };

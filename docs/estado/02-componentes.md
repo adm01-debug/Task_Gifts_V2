@@ -4,6 +4,10 @@
 > Evidência em `arquivo:linha`. Correções da Fase D estão em `ESTADO_ATUAL.md` e em `04-dados-e-runtime.md`.
 > Runtime de build/teste = `NAO_VERIFICADO` (node_modules ausente no ambiente da auditoria).
 
+> **Revalidado em 2026-12-08.** As linhas marcadas como revalidadas foram conferidas contra o
+> código da `main`: botões que esta auditoria dava como "sem handler" têm `onClick`, e
+> `PDIAlertsPanel` não possui botão algum. Use ~~riscado~~ como sinal de achado já resolvido.
+
 ---
 
 ## Raiz A
@@ -181,7 +185,7 @@ não retornou nenhum dos órfãos listados).
 | search/searchUtils | ✅ | `src/components/GlobalSearch.tsx:21-23,53,68,78,129` | `localStorage` (`global-search-history`) | `src/components/search/searchUtils.ts:9,12-38` | — |
 | profile/ProfileAchievements | ✅ | `src/pages/Profile.tsx:30,220` | `useAllAchievements`, `useUserAchievements` | `src/components/profile/ProfileAchievements.tsx:38-39` | Exibe só as 18 primeiras conquistas (`:90`) enquanto o contador usa o total (`:61`) |
 | profile/ProfileActivityTimeline | 🟨 | `src/pages/Profile.tsx:29,226` | hook `useRecentAuditLogs(10)` | `src/components/profile/ProfileActivityTimeline.tsx:32-33` | Filtro quebrado: busca os **10 logs mais recentes globais** e só depois filtra por `log.user_id === userId` (`:33`). `src/hooks/useAudit.ts:35-39` não recebe filtro de usuário e o `queryKey` (`auditKeys.recent()`) ignora o `limit`. Resultado: a timeline fica vazia para quase todo usuário. Botão "Expandir Log Completo" **sem onClick** — `:168-174` |
-| social/ActivityItem | ⬛ | **0 importadores** (as ocorrências em `analytics/AnalyticsBottomSection.tsx:7` e `analytics/ActivityByTypeCard.tsx:5` são uma `interface` homônima, não este componente) | props | `src/components/social/ActivityItem.tsx:27` | Além de órfão, tem 2 botões sem handler: comentar (`:76`) e destaque (`:77`) |
+| social/ActivityItem | ⬛ | **0 importadores** (as ocorrências em `analytics/AnalyticsBottomSection.tsx:7` e `analytics/ActivityByTypeCard.tsx:5` são uma `interface` homônima, não este componente) | props | `src/components/social/ActivityItem.tsx:27` | Órfão, mas os botões comentar (`:85`) e destaque (`:95`) têm `onClick` (revalidado em 2026-12-08) |
 | social/FeedFilters | ⬛ | **0 importadores**; `grep -rn "components/social" src` → nenhum resultado | props | `src/components/social/FeedFilters.tsx:42` | `src/pages/SocialFeed.tsx` **reimplementa** `activityTypeConfig` (`:55`) e `periodConfig` (`:66`) inline em vez de importar daqui |
 | social/FeedStatsBar | ⬛ | **0 importadores** | props (`stats`) | `src/components/social/FeedStatsBar.tsx:22` | — |
 | notifications/BulkChannelActions | ✅ | `src/components/CampaignNotificationPreferences.tsx:6,83`; `src/components/GameNotificationPreferences.tsx:6,112` | props | `src/components/notifications/BulkChannelActions.tsx:23-27` | — |
@@ -480,7 +484,7 @@ No BI, o mesmo padrão: `pages/BIDashboard.tsx:66-73` (radar sintético) e `:128
 - **Allowlist de edge functions vazia derruba features inteiras.** `.env:25` vazio + `src/lib/requestId.ts:131` ⇒ toda `invokeEdgeSafe` retorna 404 sintético. No escopo isso mata: `AdminAlertsPanel` (sempre em estado de erro, `hooks/useAdminAlerts.ts:17`) e o botão "Analisar com IA" da governança de resgates (`services/purchaseGovernanceService.ts:83`).
 - **Recompensas de celebração descartadas.** `admin/CelebrationManager.tsx:38-39` coleta `xp_reward`/`coin_reward` no formulário, mas `handleSubmit` (`:46-52`) não os envia e `CelebrationInsert` (`services/celebrationsService.ts:22-28`) sequer possui esses campos. O card depois exibe `celebration.xp_reward` vindo do default do banco (`:277`) — parece que gravou.
 - **Editar recompensa abre formulário vazio.** `shop-admin/RewardFormDialog.tsx:57-70` inicializa o state uma vez e não tem `useEffect` de sincronização; o componente é montado permanentemente em `shop-admin/RewardsManager.tsx:182` sem `key`.
-- **6 botões de ação sem handler nenhum:** `admin/AnnouncementPublisher.tsx:228,231` (editar/excluir anúncio), `admin/SurveyCreator.tsx:243,263` (ver resultados/excluir pesquisa), `admin/FeedbackCycleManager.tsx:226,229` (editar/excluir ciclo 360°), `admin/PDIAlertsPanel.tsx:101` (abrir alerta).
+- ~~**6 botões de ação sem handler nenhum**~~. **Revalidado em 2026-12-08:** `AnnouncementPublisher` (`handleEdit`/`handleDelete`), `SurveyCreator` (`excluirPesquisa` + `ConfirmDialog`), `FeedbackCycleManager` (`handleEdit`/`handleDelete`) têm handler; `PDIAlertsPanel` **não tem nenhum botão** — o painel é só leitura com filtros.
 - **`<SelectItem value="">` (Radix lança em runtime):** `admin/ENPSTrendChart.tsx:111` e `admin/enps/ENPSSubComponents.tsx:114`.
 - **Cores da organização não fazem round-trip.** `admin/OrganizationSettings.tsx:84-86` grava HSL; `:62-64` relê para `<input type="color">` que só aceita hex.
 - **4 UIs concorrentes para a mesma coisa (permissões de role):** `admin/PermissionsManager.tsx`, `admin/RolePermissionsManager.tsx`, `rbac/RolesTab.tsx` (dialog) e a órfã `admin/permissions/PermissionModuleAccordion.tsx`.
@@ -572,7 +576,7 @@ No BI, o mesmo padrão: `pages/BIDashboard.tsx:66-73` (radar sintético) e `:128
 | **memory/MemoryLeaderboard** (85 l) | 🟨 | `MemoryGamePage.tsx` | `memory_sessions` | ⚠️ 1 | `memory/MemoryLeaderboard.tsx:27,42` | Ranking de 1 |
 | **scratchcard/ScratchSurface** (136 l) | ✅ | `pages/ScratchCardPage.tsx:11,115` | `scratch_cards`, `scratch_card_prizes` | ✅ 8/7 | `scratchcard/ScratchSurface.tsx:17` — prêmio já sorteado no servidor | — |
 | **weekly/WeeklyMetricCards** (98 l) | ⬛ | **NENHUM** — zero importadores em todo o `src/` | nenhuma (recebe props) | n/a | `weekly/WeeklyMetricCards.tsx:34`; grep em `src/**/*.{ts,tsx}` retorna só a própria definição | Código morto: deletar ou ligar a `weekly_challenges` (3 linhas) |
-| **achievements/AchievementGrid** (227 l) | 🟨 | `pages/Achievements.tsx` | `achievements`, `user_achievements` | ✅ 15/13 | `achievements/AchievementGrid.tsx:212` `<button>` **sem `onClick`**; `:135` `.replace()` gera cor CSS inválida; `:111` `bg-[#0A0C10]` | Botão Compartilhar morto; bug de cor; tema fixo escuro |
+| **achievements/AchievementGrid** (227 l) | 🟨 | `pages/Achievements.tsx` | `achievements`, `user_achievements` | ✅ 15/13 | `achievements/AchievementGrid.tsx:229-230` `<button onClick={compartilhar} aria-label=...>` (revalidado em 2026-12-08); `:135` `.replace()` gera cor CSS inválida; `:111` `bg-[#0A0C10]` | Bug de cor; tema fixo escuro |
 | **shop/RewardCard** (185 l) | 🟨 | `pages/Shop.tsx`, `stories/gamification/XPRewards.stories.tsx` | `shop_rewards` → `shop_purchases` | rewards ✅ 12 · **compras ❌ 0** | `shop/RewardCard.tsx:162` `onPurchase`; `:42` `bg-[#0d0e14]` | Nenhuma compra jamais concluída |
 | **shop/PurchaseHistory** (146 l) | 🟨 | `Shop.tsx` | `shop_purchases` | ❌ 0 | `shop/PurchaseHistory.tsx:22,37` — sempre cai no empty-state | Idem; `:39,:81` cor fixa |
 | **shop/__tests__/ProductGridLoading.test.tsx** (139 l) | 🟨 | vitest | mocks | n/a | `shop/__tests__/ProductGridLoading.test.tsx:78` `expect(gridSkeletons.length).toBe(64)` | Asserção com número mágico 8×8; quebra a qualquer ajuste de skeleton |
@@ -622,7 +626,7 @@ Existem 12 recompensas em `shop_rewards` e dezenas de mecanismos de emissão de 
 
 ### 5. `achievements/AchievementGrid.tsx` — botão morto e cor CSS inválida na feature mais usada
 Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real — e tem dois defeitos visíveis:
-- **`:212-214`** — `<button className="...">` envolvendo `<Share2 />` **sem `onClick`, sem `aria-label`**. É o único `onClick` vazio de todo o escopo: promete compartilhamento e não faz nada.
+- **`:212-214`** — ~~`<button>` envolvendo `<Share2 />` sem `onClick`, sem `aria-label`~~. **Resgatado em 2026-12-08**: `:229-230` tem `onClick={compartilhar}` e `aria-label` por conquista; o estado `compartilhada` troca o ícone por `CheckCircle2`.
 - **`:132-137`** — `config.color.replace('text-', 'rgba(').replace('-400', ',0.4)')` produz strings como `rgba(slate,0.4)` / `rgba(cyan,0.4)`, que não são cores CSS válidas; o `animate` de `borderColor` do Framer Motion simplesmente não anima.
 - **`:111`** `bg-[#0A0C10]` fixo (mesmo padrão em `shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81`) — quebra o tema claro nessas telas.
 
