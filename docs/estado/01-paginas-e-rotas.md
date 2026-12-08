@@ -348,33 +348,31 @@ O lado de leitura (`get_security_digest_history` retorna `ack_count`,
 `acknowledged_by_me`, `acknowledgments` — tipados em `:24-25`) e o de escrita estão completos.
 **O cast `as any` é o que esconde a falta da função em `types.ts`.**
 
-**2. `/security-dashboard` é rota admin sem guard admin.**
-`src/App.tsx:278` registra `SecurityDashboard` com `<ProtectedRoute>` sem `requiredRole`, enquanto o
-gêmeo `/security` → `RateLimitDashboard` exige admin (`App.tsx:225`). A página expõe uma aba
-"Avançado" (`SecurityDashboard.tsx:127`, `:151-153`) com `SecurityAdminTab` incluindo a mutation de
-`cleanup_old_security_logs` (`:84-96`) e estatísticas globais (`top_blocked_ips`, `:41`). **Não é
-vazamento** — confirmei que `get_security_stats` chama `PERFORM public._require_admin()`
-(`supabase/migrations/20260711194726_*.sql:69`) e a RLS de `audit_logs` é correta —, mas qualquer
-usuário autenticado alcança uma central de segurança que lhe devolve erro/vazio, e o gate depende
-100 % do servidor. Falta defesa em profundidade no cliente.
+**2. ~~`/security-dashboard` é rota admin sem guard admin~~ — RESOLVIDO. Revalidado em 2026-12-08: `App.tsx:325` redireciona `/security-dashboard` para `/security`, que exige `role="admin"` (`App.tsx:265`).**
+Descrição original da auditoria (histórica): `App.tsx` registrava `SecurityDashboard` com
+`<ProtectedRoute>` sem `requiredRole`, enquanto o gêmeo `/security` → `RateLimitDashboard` exigia admin.
+A página expõe uma aba "Avançado" (`SecurityDashboard.tsx:127`, `:151-153`) com `SecurityAdminTab`
+incluindo a mutation de `cleanup_old_security_logs` (`:84-96`) e estatísticas globais (`top_blocked_ips`,
+`:41`). Nunca foi vazamento: `get_security_stats` chama `PERFORM public._require_admin()`
+(`supabase/migrations/20260711194726_*.sql:69`) e a RLS de `audit_logs` é correta. O que faltava era
+defesa em profundidade no cliente — hoje `/security-dashboard` nem é servida: redireciona para
+`/security`, que exige admin.
 
-**3. Componentes de negócio importados e nunca renderizados (funcionalidade inacessível).**
-Não são imports de UI genérica; são features inteiras penduradas:
-`WebhooksAdmin.tsx:18` `EditWebhookDialog` e `:19` `BulkRotateDialog` (editar webhook e rotação em
-massa de segredos — a RPC `bulk_rotate_webhook_secrets` **existe no banco**);
-`SecurityRunbook.tsx:10` `SlaTargetEditor` (edição de metas de SLA, com a tabela `sla_targets` lida
-em `:285`); `SalesCampaignDetail.tsx:15-18` `CampaignProgressChart`, `CampaignImportDialog`,
-`CampaignTeamsPanel`; `SecurityDashboard.tsx:18/20/21` `BlockedIPsPanel`, `RateLimitRulesPanel`,
-`LoginAttemptsPanel`. Backend pronto, UI desconectada.
+**3. ~~Componentes de negócio importados e nunca renderizados~~ — RESOLVIDO. Revalidado em 2026-12-08.**
+A auditoria listava features inteiras penduradas em imports; hoje todas estão renderizadas:
+`WebhooksAdmin.tsx:415` `EditWebhookDialog` e `:420` `BulkRotateDialog`;
+`SecurityRunbook.tsx:473` `SlaTargetEditor`; `SalesCampaignDetail.tsx:231` `CampaignProgressChart` e
+`:268` `CampaignImportDialog`; `SecurityDashboard` renderiza `BlockedIPsPanel`, `RateLimitRulesPanel` e
+`LoginAttemptsPanel`. Era trabalho parcial de um agente anterior, concluído depois da auditoria.
 
-**4. `ManagerDashboard` calcula métricas de equipe sobre dados fabricados no cliente.**
-`src/pages/ManagerDashboard.tsx:47` fixa `questsTotal: 50` para todo mundo e `:50` fixa
-`department: "Geral"` para todo perfil. Consequência direta: o filtro de departamento (`:54`) compara
-contra `"Geral"` e **retorna zero membros para qualquer departamento selecionado** no Select que é
-populado com departamentos reais (`:78`). Além disso a "Taxa de Conclusão" (`:56`, `:88`) é
-`questsCompleted / 50` — um número inventado — e os deltas `"+5%"` (`:88`) e `"+2"` (`:89`) são
-constantes de layout exibidas como variação real. Dois botões de ação rápida não têm handler
-(`:119-120`).
+**4. ~~`ManagerDashboard` calcula métricas de equipe sobre dados fabricados no cliente~~ — RESOLVIDO.
+Revalidado em 2026-12-08.** O `questsTotal: 50` fixo saiu: `progressoPorUsuario` (`ManagerDashboard.tsx:66-77`)
+conta `quest_assignments` das quests ativas por `user_id`, e `questsAssigned`/`questsTotal` vêm desse
+mapa (`:89-91`). `department` vem de `departmentNameByUserId` (`:55-63`, join `team_members` ×
+`departments`), então o filtro de departamento traz membros reais. `avgCompletion` (`:108-118`) usa
+`questsCompleted / questsTotal` reais e mostra `—` quando ninguém tem quest atribuída. O botão de
+exportar tem handler (`handleExport`, `:129-176`) com CSV/Excel/PDF. Os deltas fixos `+5%` e `+2` também não existem mais no arquivo (grep vazio), e os
+botões de ação rápida que restaram têm handler.
 
 **5. `/analytics` promete visão de sistema e entrega escopo pessoal para não-admin.**
 `src/App.tsx:231` protege `RealTimeAnalytics` só por autenticação, embora a própria página se declare
