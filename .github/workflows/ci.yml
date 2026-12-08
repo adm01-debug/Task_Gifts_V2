@@ -26,10 +26,16 @@ jobs:
       # não faz chamadas reais ao Supabase.
       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://placeholder.supabase.co' }}
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.placeholder' }}
-      # Allowlist de edge functions: vazio em PR (sem rede no E2E), real em produção
-      # via secret. Manter vazio é seguro: o código block-all sem ela, e o smoke
-      # E2E não faz chamadas reais ao Supabase.
-      VITE_DEPLOYED_EDGE_FUNCTIONS: ${{ secrets.VITE_DEPLOYED_EDGE_FUNCTIONS || '' }}
+      # Allowlist de edge functions: vazio em PR (sem rede no E2E), real em
+      # produção via secret. O guard de build (scripts/ci/check-supabase-env.mjs)
+      # exige a env NÃO vazia, então o PR usa um nome fictício: nada é chamado
+      # no E2E e o build continua protegido contra allowlist vazia de verdade.
+      VITE_DEPLOYED_EDGE_FUNCTIONS: ${{ secrets.VITE_DEPLOYED_EDGE_FUNCTIONS || 'ci-sem-edge' }}
+      # Fallback placeholder só é aceito pelo guard de build quando esta flag
+      # está ligada. Aqui ela fica ligada porque PR de Dependabot não recebe
+      # secrets; a Vercel não define esta env, então o deploy continua
+      # fail-closed contra env vazia/placeholder (incidente de 2026-11-11).
+      CHECK_SUPABASE_ENV_ALLOW_PLACEHOLDER: '1'
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -173,8 +179,28 @@ jobs:
         # abaixo roda contra ESTE build, servido por vite preview.
         run: bun run build
 
-      - name: E2E Gate (rotas publicas e guardas de auth)
-        run: bun playwright test tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
+      - name: E2E Gate (rotas publicas e guardas de auth, desktop e mobile)
+        run: |
+          bun playwright test --project=chromium tests/e2e/smoke.spec.ts tests/auth-flow.spec.ts
+          bun playwright test --project=smoke-mobile tests/e2e/smoke.spec.ts
+
+      - name: E2E Autenticado (bloqueante quando ha conta de teste)
+        # Etapa 179: o gate acima so cobre rota anonima; uma tela branca depois do
+        # login passava com CI verde. Aqui e bloqueante de verdade — mas `secrets`
+        # nao existe em expressao `if`, entao o guard fica no shell: PR de fork e
+        # do Dependabot (sem secrets) sai 0 com aviso; PR do proprio repo roda.
+        shell: bash
+        env:
+          E2E_EMAIL: ${{ secrets.E2E_EMAIL }}
+          E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}
+          E2E_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          E2E_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "${E2E_EMAIL:-}" ] || [ -z "${E2E_PASSWORD:-}" ]; then
+            echo "::notice::sem E2E_EMAIL/E2E_PASSWORD neste repositorio: gate autenticado pulado."
+            exit 0
+          fi
+          bun playwright test --project=chromium tests/e2e/autenticado.spec.ts
 
       - name: E2E Nao-Bloqueante (happy paths exigem conta de teste dedicada)
         run: bun playwright test tests/e2e/happy-paths.spec.ts

@@ -6,4 +6,6 @@
 4. **04-navegacao** — CONCLUIDO (PR #72 mergeada em 2026-11-20).
 5. **05-lockfiles-triplos** — DESCARTADO (nao bloqueia; bun e o lock efetivo, CI green).
 
-Racional: seguranca/dados (1,2) antes de conveniencia (5). Os itens 3 e 4 ja tem PR pronta.
+6. **06-secret-edge-allowlist-ausente** — CI roda com allowlist de edge vazia porque o secret nunca foi criado; botoes de servidor ficam invisiveis sem erro. #544 aplica o guard; falta criar o secret e conferir o Vercel.
+
+Racional: seguranca/dados (1,2) antes de conveniencia (5). Os itens 3 e 4 estao fechados. O 6 nasceu da revisao de A62 (2026-12-07): o guard de build foi aplicado na #544, mas criar o secret e conferir o Vercel continua sendo decisao de infra.
