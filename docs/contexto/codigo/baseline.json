@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c9208ef5570f4e4e18334d79cbed14f97832e3c",
+  "commit": "b52d9b24ddd0c7e457625ec421296bd8dcdf72bd",
   "branch": "main",
-  "data_commit": "2026-12-08T12:38:37-03:00",
+  "data_commit": "2026-12-08T13:08:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b52d9b2",
+    "data": "2026-12-08",
+    "assunto": "fix(drift): tabela de schema de ferramenta nao vira drift (#639)"
+   },
    {
     "sha": "9c9208e",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "8539169",
     "data": "2026-12-07",
     "assunto": "fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)"
-   },
-   {
-    "sha": "b3fc739",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)"
    }
   ],
   "arquivos_mudados_7d": 2193,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 168
+    "mudancas": 167
    },
    {
     "pasta": "src/components/security",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 2137,
   "arquivos_codigo": 1669,
-  "linhas_codigo": 297293,
+  "linhas_codigo": 297324,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -352,11 +352,11 @@
   },
   "scripts/ci": {
    "arquivos": 14,
-   "linhas": 2142
+   "linhas": 2160
   },
   "scripts/db-audit": {
    "arquivos": 3,
-   "linhas": 1119
+   "linhas": 1132
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 722
+   "linhas": 735
   },
   {
    "arquivo": "src/hooks/useSoundEffects.tsx",
@@ -567,7 +567,7 @@
  ],
  "qualidade": {
   "any": 1462,
-  "console_log": 85,
+  "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,

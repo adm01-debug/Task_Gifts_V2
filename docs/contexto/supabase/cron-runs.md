@@ -86,27 +86,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-08 16:10:00 | succeeded | 0.20 | REFRESH MATERIALIZED VIEW |
+| 2026-12-08 16:05:00 | succeeded | 0.27 | REFRESH MATERIALIZED VIEW |
 | 2026-12-08 16:00:00 | succeeded | 0.12 | REFRESH MATERIALIZED VIEW |
-| 2026-12-08 15:55:01 | succeeded | 0.34 | REFRESH MATERIALIZED VIEW |
-| 2026-12-08 15:50:00 | succeeded | 0.08 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-08 16:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-08 16:05:00 | succeeded | 0.04 | 1 row |
 | 2026-12-08 16:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-08 15:55:01 | succeeded | 0.07 | 1 row |
-| 2026-12-08 15:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-08 16:10:00 | succeeded | 0.05 | 1 row |
+| 2026-12-08 16:05:00 | succeeded | 0.04 | 1 row |
 | 2026-12-08 16:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-08 15:55:01 | succeeded | 0.09 | 1 row |
-| 2026-12-08 15:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
@@ -231,18 +231,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-08 16:01:00 | succeeded | 0.02 | 1 row |
-| 2026-12-08 16:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-08 15:59:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 16:13:00 | succeeded | 0.02 | 1 row |
+| 2026-12-08 16:12:00 | succeeded | 0.01 | 1 row |
+| 2026-12-08 16:11:00 | succeeded | 0.03 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-08 16:10:00 | succeeded | 0.07 | 1 row |
+| 2026-12-08 16:05:00 | succeeded | 0.02 | 1 row |
 | 2026-12-08 16:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-08 15:55:01 | succeeded | 0.13 | 1 row |
-| 2026-12-08 15:50:00 | succeeded | 0.01 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily

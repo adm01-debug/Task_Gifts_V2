@@ -11,7 +11,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | churn-prediction | churn-prediction | ACTIVE | 12 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
 | competency-alerts | competency-alerts | ACTIVE | 14 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/competency-alerts/index.ts |
 | detect-new-device | detect-new-device | ACTIVE | 12 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/detect-new-device/index.ts |
-| dispatch-critical-alert | dispatch-critical-alert | ACTIVE | 62 | [REDACTED] | file:///app/supabase/functions/dispatch-critical-alert/index.ts |
+| dispatch-critical-alert | dispatch-critical-alert | ACTIVE | 63 | [REDACTED] | file:///app/supabase/functions/dispatch-critical-alert/index.ts |
 | error-budget-monitor | error-budget-monitor | ACTIVE | 40 | [REDACTED] | file:///app/supabase/functions/error-budget-monitor/index.ts |
 | generate-quiz-questions | generate-quiz-questions | ACTIVE | 13 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/generate-quiz-questions/index.ts |
 | migrate-helper | migrate-helper | ACTIVE | 16 | [REDACTED] | file:///app/supabase/functions/migrate-helper/index.ts |

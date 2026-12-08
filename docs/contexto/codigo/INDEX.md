@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c9208ef5570f4e4e18334d79cbed14f97832e3c` (2026-12-08T12:38:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b52d9b24ddd0c7e457625ec421296bd8dcdf72bd` (2026-12-08T13:08:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2137 |
 | arquivos_codigo | 1669 |
-| linhas_codigo | 297293 |
+| linhas_codigo | 297324 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13926 nós · 37004 arestas · 965 comunidades · grafo do commit `9c9208ef`
-- comunidades maiores: Card (353), CardHeader (253), react (238), vitest (177), card.tsx (153), ref_node_fs (140), cn (128), Shop.tsx (119), App.tsx (110), PersonalStats.tsx (108), lucide-react (106), supabase (105)
+- 13927 nós · 37005 arestas · 988 comunidades · grafo do commit `b52d9b24`
+- comunidades maiores: button.tsx (287), card.tsx (269), badge.tsx (227), vitest (169), react (142), lucide-react (133), client.ts (131), cn (125), Mentoria.tsx (119), profilesService.ts (116), empty-state.tsx (109), App.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Checkins.tsx (17)
 - src/pages/QuestBuilder.tsx (17)
 - src/components/GlobalSearch.tsx (15)
-- src/index.css (15)
+- src/index.css (14)
 - src/pages/IncidentMetrics.tsx (14)
 - src/pages/TrailDetail.tsx (14)
 - src/pages/Auth.tsx (13)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `b52d9b2` fix(drift): tabela de schema de ferramenta nao vira drift (#639)
 - 2026-12-08 `9c9208e` fix(drift): ledger aplica create/drop na ordem do texto da migration
 - 2026-12-08 `f7437fd` ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)
 - 2026-12-08 `15a579a` fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `2067fb4` feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)
 - 2026-12-07 `9570a9f` feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)
 - 2026-12-07 `31531fd` fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)
-- 2026-12-07 `6730fb3` feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

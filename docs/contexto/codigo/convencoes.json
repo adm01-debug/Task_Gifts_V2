@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(drift): tabela de schema de ferramenta nao vira drift (#639)",
    "fix(drift): ledger aplica create/drop na ordem do texto da migration",
    "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)",
    "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)",
-   "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)",
-   "fix(economia): migration do combo derruba add_xp antes de recriar (#636)"
+   "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

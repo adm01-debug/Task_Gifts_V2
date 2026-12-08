@@ -4,7 +4,7 @@
 |---|---|
 | nome | dispatch-critical-alert |
 | status | ACTIVE |
-| versão | 62 |
+| versão | 63 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/dispatch-critical-alert/index.ts |
 | import_map |  |

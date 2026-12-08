@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9c9208ef5570f4e4e18334d79cbed14f97832e3c",
+  "sha": "b52d9b24ddd0c7e457625ec421296bd8dcdf72bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 16:00 UTC",
+  "generated_at": "2026-12-08 16:13 UTC",
   "files_total": 2148,
   "code_files": 2022,
-  "code_lines": 344876
+  "code_lines": 344907
  },
  "version": "1.3.2",
- "facts_hash": "819117b87fbd6e1a",
+ "facts_hash": "f67d09da768dcb84",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55804,7 +55804,7 @@
   {
    "module": "scripts",
    "files": 43,
-   "lines": 17922,
+   "lines": 17953,
    "tables": [
     "a",
     "contacts",
@@ -146056,7 +146056,7 @@
   },
   "scripts/ci/check-migration-drift.unit.mjs": {
    "path": "scripts/ci/check-migration-drift.unit.mjs",
-   "lines": 496,
+   "lines": 514,
    "rule_comments": [
     "Consertar METADE do problema nao pode reprovar (era o bug: a chave tinha (Nx))."
    ],
@@ -146195,7 +146195,7 @@
   },
   "scripts/db-audit/check-migration-drift.mjs": {
    "path": "scripts/db-audit/check-migration-drift.mjs",
-   "lines": 722,
+   "lines": 735,
    "exports": [
     "const TIPOS",
     "function limparCorpo",
@@ -192451,10 +192451,20 @@
   }
  },
  "git": {
-  "sha": "9c9208ef5570f4e4e18334d79cbed14f97832e3c",
+  "sha": "b52d9b24ddd0c7e457625ec421296bd8dcdf72bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b52d9b2",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(drift): tabela de schema de ferramenta nao vira drift (#639)",
+    "files": [
+     "scripts/ci/check-migration-drift.unit.mjs",
+     "scripts/db-audit/check-migration-drift.mjs"
+    ]
+   },
    {
     "sha": "9c9208e",
     "date": "2026-12-08",
@@ -192876,17 +192886,6 @@
      "src/pages/SocialFeed.tsx",
      "src/test/containerUnicoA22.test.tsx"
     ]
-   },
-   {
-    "sha": "ba69b6c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)",
-    "files": [
-     "src/components/MobileDrawer.tsx",
-     "src/contexts/NavigationGuardContext.tsx",
-     "src/test/sairDaContaA8.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -192897,6 +192896,14 @@
    [
     "src/lib/trackEventos.ts",
     3
+   ],
+   [
+    "scripts/ci/check-migration-drift.unit.mjs",
+    2
+   ],
+   [
+    "scripts/db-audit/check-migration-drift.mjs",
+    2
    ],
    [
     "src/services/shopService.ts",
@@ -192961,14 +192968,6 @@
    [
     "src/pages/CampaignTeamRanking.tsx",
     2
-   ],
-   [
-    "src/pages/SalesCampaignDetail.tsx",
-    2
-   ],
-   [
-    "scripts/ci/check-migration-drift.unit.mjs",
-    1
    ]
   ]
  }
