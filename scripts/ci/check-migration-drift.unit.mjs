@@ -263,6 +263,24 @@ test('ledger resolve schema implicito e citado', () => {
   assert.deepEqual([...ledgerDeTabelas([t1])].sort(), ['app.c', 'public.sem_schema']);
 });
 
+test('REGRESSAO: drop antes de create no mesmo arquivo mantem a tabela no ledger', (t) => {
+  // Padrao idempotente antigo (public.geo_settings em 20251231131217): o drop
+  // preparatorio vinha antes do create. Ler o arquivo em duas passadas (todos
+  // os creates, depois todos os drops) apagava a tabela e a fase 2 acusava
+  // "no banco sem CREATE TABLE em migration" para tabela que a migration cria.
+  const dir = raiz(t, {
+    '20260101000000_reidempotente.sql': 'DROP TABLE IF EXISTS public.geo CASCADE;\nCREATE TABLE public.geo (id uuid PRIMARY KEY);',
+  });
+  assert.deepEqual([...auditar(dir).declaradas], ['public.geo']);
+});
+
+test('REGRESSAO: create antes de drop no mesmo arquivo remove a tabela do ledger', (t) => {
+  const dir = raiz(t, {
+    '20260101000000_efemera.sql': 'CREATE TABLE IF NOT EXISTS public.efemera (id int);\nDROP TABLE IF EXISTS public.efemera;',
+  });
+  assert.deepEqual([...auditar(dir).declaradas], []);
+});
+
 // ───────────────────────── ratchet ───────────────────────
 
 test('REGRESSAO: ratchet por contagem — subir reprova, cair nao', () => {

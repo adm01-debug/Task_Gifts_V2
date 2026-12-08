@@ -393,23 +393,34 @@ export function analisarArquivo(nome, texto) {
 /**
  * Ledger de tabelas: processa os arquivos em ORDEM e remove o que foi dropado
  * depois. `create temp table` nunca entra (nao vive no catalogo).
+ *
+ * Dentro do MESMO arquivo a ordem do texto tambem vale: o padrao idempotente
+ * `DROP TABLE IF EXISTS public.x; CREATE TABLE public.x (...)` deixava `x`
+ * fora do ledger, e a fase 2 acusava "no banco sem CREATE TABLE em migration"
+ * numa tabela que a migration cria (public.geo_settings, public.geo_allowed_countries).
  */
 export function ledgerDeTabelas(arquivosOrdenados) {
   const vivas = new Set();
   for (const { sql, faixas } of arquivosOrdenados) {
     const criar = CRIACOES.find((r) => r.kind === 'table');
+    const dropRe = new RegExp(`drop\\s+table\\s+(?:if\\s+exists\\s+)?(${ALVO})`, 'gi');
+    const eventos = [];
     criar.re.lastIndex = 0;
     for (const m of sql.matchAll(criar.re)) {
       if (!analisavel(faixas, m.index)) continue;
       if (ehTemp(sql, m.index)) continue;
       const nome = criar.nome(m);
-      vivas.add(nome.includes('.') ? nome : `public.${nome}`);
+      eventos.push({ pos: m.index, cria: true, nome: nome.includes('.') ? nome : `public.${nome}` });
     }
-    const dropRe = new RegExp(`drop\\s+table\\s+(?:if\\s+exists\\s+)?(${ALVO})`, 'gi');
     for (const m of sql.matchAll(dropRe)) {
       if (!analisavel(faixas, m.index)) continue;
       const nome = nomeObjeto(m[1]);
-      vivas.delete(nome.includes('.') ? nome : `public.${nome}`);
+      eventos.push({ pos: m.index, cria: false, nome: nome.includes('.') ? nome : `public.${nome}` });
+    }
+    eventos.sort((a, b) => a.pos - b.pos);
+    for (const e of eventos) {
+      if (e.cria) vivas.add(e.nome);
+      else vivas.delete(e.nome);
     }
   }
   return vivas;
