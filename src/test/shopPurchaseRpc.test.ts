@@ -88,6 +88,19 @@ describe("compra da loja", () => {
     await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123")).rejects.toThrow("Estoque insuficiente.");
   });
 
+  it("promocao esgotada e recusada, nunca cobrada pelo preco cheio", async () => {
+    // A RPC (20261232090000) recusa quando current_claims + quantidade passa de
+    // max_claims. Antes disso o SELECT da promocao nao achava nada e a compra
+    // seguia pelo preco cheio — o cliente pagava mais do que a tela mostrou.
+    estado.rpc = async () => ({
+      data: null,
+      error: { code: "22023", message: "promocao esgotada ou expirada" },
+    });
+    await expect(shopService.purchaseReward("u1", "r1", 1, "chave-123"))
+      .rejects.toThrow("A promoção terminou. O desconto não está mais disponível.");
+    expect(chamadas.some((c) => c.nome === "shop_purchases.insert")).toBe(false);
+  });
+
   it("reconhece a repeticao da chave e nao repete efeitos colaterais", async () => {
     estado.rpc = async () => ({
       data: [{ purchase_id: "p1", total_coins: 40, unit_price: 40, coins_restantes: 10, promotion_id: null, already_processed: true }],
