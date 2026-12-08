@@ -1,7 +1,9 @@
- import { Shield, History, Star, Zap, Crown, Award, ChevronRight } from "lucide-react";
+ import { Shield, History, Star, Zap, Crown, Award, ChevronRight, Trophy } from "lucide-react";
  import { motion } from "framer-motion";
+ import { useState } from "react";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Badge } from "@/components/ui/badge";
+ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useLeagues } from "@/hooks/useLeagues";
 import { useNavigate } from "react-router-dom";
 import { LeagueCard } from "@/components/LeagueCard";
@@ -16,7 +18,8 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
  
  export default function Leagues() {
    const __navigate = useNavigate();
-    const { leagues, history, isLoading, error } = useLeagues();
+    const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
+   const [analiseAberta, setAnaliseAberta] = useState(false);
  
    return (
      <PageShell 
@@ -177,13 +180,100 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                            <Badge className="bg-primary font-black">GRÁTIS</Badge>
                          </div>
                        </div>
-                        <motion.button 
-                          whileHover={{ scale: 1.02, boxShadow: "0 0 28px rgba(var(--primary-rgb), 0.7)" }}
-                          whileTap={{ scale: 0.98 }}
-                          className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-black uppercase text-caption tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
-                        >
-                          Analyze All Divisions <ChevronRight className="w-4 h-4" />
-                        </motion.button>
+                        <Dialog open={analiseAberta} onOpenChange={setAnaliseAberta}>
+                          <DialogTrigger asChild>
+                            <motion.button 
+                              whileHover={{ scale: 1.02, boxShadow: "0 0 28px rgba(var(--primary-rgb), 0.7)" }}
+                              whileTap={{ scale: 0.98 }}
+                              type="button"
+                              aria-label="Analisar todas as divisões"
+                              className="w-full py-4 rounded-2xl bg-primary text-primary-foreground font-black uppercase text-caption tracking-[0.3em] shadow-glow flex items-center justify-center gap-2 transition-all"
+                            >
+                              Analyze All Divisions <ChevronRight className="w-4 h-4" />
+                            </motion.button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                            <DialogHeader>
+                              <DialogTitle className="flex items-center gap-2">
+                                <Trophy className="h-5 w-5 text-primary" />
+                                Análise das divisões
+                              </DialogTitle>
+                              <DialogDescription>
+                                Sua posição atual, o placar da sua divisão e a progressão completa entre divisões.
+                              </DialogDescription>
+                            </DialogHeader>
+
+                            <section className="space-y-3">
+                              <h3 className="text-xs font-black uppercase tracking-[0.25em] text-primary">Sua posição</h3>
+                              {myLeague ? (
+                                <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 space-y-3">
+                                  <div className="flex items-center justify-between gap-3">
+                                    <span className="font-bold">{myLeague.league?.name ?? "Divisão atual"}</span>
+                                    <Badge variant="outline" className="border-primary/40 text-primary">
+                                      {myLeague.rank_in_league ? `#${myLeague.rank_in_league}` : "sem ranking"}
+                                    </Badge>
+                                  </div>
+                                  <p className="text-caption text-muted-foreground">
+                                    {myLeague.weekly_xp} XP nesta semana · ciclo iniciado em {new Date(myLeague.week_start).toLocaleDateString("pt-BR")}
+                                  </p>
+                                </div>
+                              ) : (
+                                <EmptyState icon={Trophy} title="Sem divisão" description="Você ainda não entrou em uma divisão." compact />
+                              )}
+                            </section>
+
+                            <section className="space-y-3">
+                              <h3 className="text-xs font-black uppercase tracking-[0.25em] text-primary">Placar da divisão</h3>
+                              {leaderboard.length === 0 ? (
+                                <EmptyState icon={Trophy} title="Sem placar" description="Sem placar disponível para a sua divisão." compact />
+                              ) : (
+                                <ol className="space-y-2">
+                                  {leaderboard.slice(0, 10).map((entrada, indice) => (
+                                    <li key={entrada.id} className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm">
+                                      <span className="flex items-center gap-3 min-w-0">
+                                        <span className="w-6 text-caption font-black text-muted-foreground">#{indice + 1}</span>
+                                        <span className="truncate">{entrada.profile?.display_name ?? "Participante"}</span>
+                                      </span>
+                                      <span className="text-caption font-black text-primary shrink-0">{entrada.weekly_xp} XP</span>
+                                    </li>
+                                  ))}
+                                </ol>
+                              )}
+                            </section>
+
+                            <section className="space-y-3">
+                              <h3 className="text-xs font-black uppercase tracking-[0.25em] text-primary">Todas as divisões</h3>
+                              {leagues.length === 0 ? (
+                                <EmptyState icon={Shield} title="Nenhuma divisão" description="Nenhuma divisão cadastrada." compact />
+                              ) : (
+                                <div className="overflow-x-auto">
+                                  <table className="w-full text-sm">
+                                    <thead>
+                                      <tr className="text-caption uppercase tracking-wider text-muted-foreground">
+                                        <th className="text-left py-2 pr-3">Divisão</th>
+                                        <th className="text-right py-2 px-3">XP mínimo</th>
+                                        <th className="text-right py-2 px-3">Bônus</th>
+                                        <th className="text-right py-2 pl-3">Vagas</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      {[...leagues].sort((a, b) => a.tier - b.tier).map(liga => (
+                                        <tr key={liga.id} className="border-t border-white/10">
+                                          <td className="py-2 pr-3 font-medium">{liga.name}</td>
+                                          <td className="py-2 px-3 text-right">{liga.min_xp_weekly}</td>
+                                          <td className="py-2 px-3 text-right">{liga.xp_bonus_percent}%</td>
+                                          <td className="py-2 pl-3 text-right text-caption text-muted-foreground">
+                                            {liga.promotion_slots}↑ / {liga.demotion_slots}↓
+                                          </td>
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              )}
+                            </section>
+                          </DialogContent>
+                        </Dialog>
                      </CardContent>
                    </Card>
                  </div>

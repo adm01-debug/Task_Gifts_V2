@@ -85,6 +85,8 @@ vi.mock("@/hooks/useOneOnOnePreparation", () => ({
 vi.mock("@/hooks/useLeagues", () => ({
   useLeagues: () => ({
     leagues: [],
+    myLeague: null,
+    leaderboard: [],
     history: [],
     isLoading: false,
     error: null,
