@@ -3371,12 +3371,11 @@
   {
    "arquivo": "src/test/questsService.test.ts",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 151,
    "testa": [
-    "src/services/auditService.ts",
     "src/services/questsService.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "src/test/quizQuestionsService.test.ts",
@@ -5242,7 +5241,7 @@
   "src/services/apiKeysService.ts": 1,
   "src/services/attendanceService.ts": 2,
   "src/services/auctionService.ts": 1,
-  "src/services/auditService.ts": 6,
+  "src/services/auditService.ts": 5,
   "src/services/autoChallengesService.ts": 1,
   "src/services/avatarService.ts": 2,
   "src/services/behavioralBadges/badges.ts": 2,

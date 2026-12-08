@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `31531fd7bf` · branch `main` · 2026-12-07 23:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9570a9fead` · branch `main` · 2026-12-08 00:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3879,7 +3879,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5611 testes em 515 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5608 testes em 515 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3974,7 +3974,6 @@ _nenhum item encontrado_
 | `src/test/nr1Risk.simulation.test.ts` | 18 | NR-1 :: matriz probabilidade x severidade · grau permanece dentro do domínio teórico 0..30 em todas as combinações · é monotonicamente decrescente em relação ao score · é monotonicamente crescente em relação à severidade … |
 | `src/test/predictionMarket.simulation.test.ts` | 18 | predictionMarket — validação de aportes · rejeita mercado fechado ou já travado · rejeita opção inexistente, valor inválido e abaixo do mínimo · impede hedge (apostar em duas opções do mesmo mercado) … |
 | `src/test/purchaseGovernanceService.test.ts` | 18 | purchaseGovernanceService — trilha · ordena do mais recente e resolve os nomes dos atores · mantém o retrato de risco quando é objeto · lista vazia de retrato vira objeto vazio … |
-| `src/test/questsService.test.ts` | 18 | questsService · getAll · devolve lista vazia quando a tabela está nula · propaga o erro do banco … |
 | `src/test/warFeed.simulation.test.ts` | 18 | warFeed — normalizacao defensiva · descarta qualquer entrada sem id utilizavel · nunca produz numeros invalidos ou negativos em 900 cenarios aleatorios · blinda campos hostis um a um sem quebrar … |
 | `src/test/warLeadership.simulation.test.ts` | 18 | buildLeadSnapshot — saneamento · descarta lixo e valores hostis · reindexa posicoes por score, com desempate estavel · nao quebra com entrada nao-array … |
 | `supabase/functions/_shared/contracts/validation.contract.spec.ts` | 18 | destino de notificação (destinoUrl) · aceita caminho relativo do app — é o que salesCampaignsService envia · recusa esquema perigoso e texto que não é rota nem URL · formato único de erro 422 (validation.ts) … |
@@ -4009,6 +4008,7 @@ _nenhum item encontrado_
 | `src/test/campaignTeamHealth.simulation.test.ts` | 15 | campaignTeamHealth — casos base · retorna relatório vazio sem equipes · bloqueia equipe sem membros · bloqueia meta inválida (zero, negativa e NaN) … |
 | `src/test/climateBenchmarkSegments.simulation.test.ts` | 15 | normalização de segmento · aceita todos os valores do catálogo · é tolerante a caixa e espaços · cai no padrão para lixo de entrada … |
 | `src/test/luckyWheelPayoutComparison.simulation.test.ts` | 15 | funções estatísticas · erf é ímpar e limitada · normalCdf bate com valores tabelados · tTestPValue é monotônica e sempre em [0,1] … |
+| `src/test/questsService.test.ts` | 15 | questsService · getAll sem filtro devolve a lista e ordena por criação · getAll com status filtra pelo status pedido · getAll devolve lista vazia quando o banco retorna null … |
 | `src/test/securityService.test.ts` | 15 | securityService — IPs bloqueados · getBlockedIPs ordena do mais recente · getBlockedIPs devolve [] sem dado e propaga erro · blockIP insere os campos informados … |
 | `src/test/sequenceProcedureAuthoring.test.ts` | 15 | validateProcedureDraft · aceita um rascunho mínimo válido · exige título · exige o mínimo de etapas … |
 | `src/test/activityReactionsService.test.ts` | 14 | activityReactionsService — agregação · toda atividade pedida aparece no resultado, mesmo sem reações · consulta só as atividades pedidas · conta por emoji e marca o que o usuário atual reagiu … |
@@ -4242,6 +4242,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria | `vite.config.ts` |
 | key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
 | - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
@@ -4541,5 +4542,4 @@ _nenhum item encontrado_
 | Cronômetro apenas informativo: a duração oficial é medida no servidor. | `src/pages/MemoryGamePage.tsx` |
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
 | Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
-| moedas, prazo, participantes, tags) v\u00eam do schema central em vez de | `src/pages/QuestBuilder.tsx` |
-| … +118 linhas — lista completa em `context.json` | |
+| … +119 linhas — lista completa em `context.json` | |

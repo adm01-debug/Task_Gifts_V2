@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `31531fd7bfabb21bc55e0b8c3525bac60c9ad06b` (2026-12-07T20:44:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9570a9feadf9bd3e0d0132bb7ff63363031d4b10` (2026-12-07T21:01:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2105 |
 | arquivos_codigo | 1643 |
-| linhas_codigo | 294358 |
+| linhas_codigo | 294383 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -297,13 +297,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13755 nós · 36571 arestas · 958 comunidades · grafo do commit `31531fd7`
-- comunidades maiores: react (279), vitest (239), lucide-react (204), badge.tsx (173), CardContent (161), client.ts (157), react-router-dom (146), ref_node_fs (144), CardHeader (142), select.tsx (139), Shop.tsx (137), PageShell.tsx (114)
+- 13757 nós · 36572 arestas · 946 comunidades · grafo do commit `9570a9fe`
+- comunidades maiores: lucide-react (395), react (294), vitest (226), ManagerDashboard.tsx (166), client.ts (164), @testing-library/react (149), routeChunks.ts (143), useProfiles.ts (137), cn (133), QuizAdmin.tsx (118), AdminPanel.tsx (109), App.tsx (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (34)
+- src/App.tsx (33)
 - src/pages/Shop.tsx (29)
 - src/components/mobile/MobileBottomNav.tsx (23)
 - src/components/navigation/PageShell.tsx (22)
@@ -388,6 +388,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-07 `9570a9f` feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)
 - 2026-12-07 `31531fd` fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)
 - 2026-12-07 `6730fb3` feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)
 - 2026-12-07 `03283f7` fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)
@@ -402,7 +403,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `b3fc739` fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)
 - 2026-12-07 `c531edb` fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)
 - 2026-12-07 `cd58928` feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)
-- 2026-12-07 `46b4ccd` docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

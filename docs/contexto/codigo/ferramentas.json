@@ -360,7 +360,7 @@
   {
    "arquivo": ".husky/pre-commit",
    "comandos": [
-    "npx lint-staged"
+    "bunx lint-staged && bun run typecheck"
    ]
   }
  ],

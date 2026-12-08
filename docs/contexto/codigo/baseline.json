@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "31531fd7bfabb21bc55e0b8c3525bac60c9ad06b",
+  "commit": "9570a9feadf9bd3e0d0132bb7ff63363031d4b10",
   "branch": "main",
-  "data_commit": "2026-12-07T20:44:56-03:00",
+  "data_commit": "2026-12-07T21:01:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9570a9f",
+    "data": "2026-12-07",
+    "assunto": "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)"
+   },
    {
     "sha": "31531fd",
     "data": "2026-12-07",
@@ -126,11 +131,6 @@
     "sha": "dfac4d2",
     "data": "2026-12-07",
     "assunto": "test: cobre cache e invalidacao dos hooks de missao, check-in e kudos (etapa 178) (#598)"
-   },
-   {
-    "sha": "42d2c55",
-    "data": "2026-12-07",
-    "assunto": "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)"
    }
   ],
   "arquivos_mudados_7d": 2161,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 167
+    "mudancas": 168
    },
    {
     "pasta": "src/components/security",
@@ -180,16 +180,16 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 34
-   },
-   {
     "pasta": "src/components/shop-admin",
     "mudancas": 34
    },
    {
     "pasta": "src/components/sidebar",
     "mudancas": 34
+   },
+   {
+    "pasta": "src/App.tsx",
+    "mudancas": 33
    },
    {
     "pasta": "src/components/rbac",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 2105,
   "arquivos_codigo": 1643,
-  "linhas_codigo": 294358,
+  "linhas_codigo": 294383,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 87022
+   "linhas": 87024
   },
   "src/constants": {
    "arquivos": 1,
@@ -428,7 +428,7 @@
   },
   "src/test": {
    "arquivos": 505,
-   "linhas": 65799
+   "linhas": 65817
   },
   "src/types": {
    "arquivos": 2,
@@ -456,7 +456,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 229
+   "linhas": 234
   },
   "vitest.config.ts": {
    "arquivos": 1,

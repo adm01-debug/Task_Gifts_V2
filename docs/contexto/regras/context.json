@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "31531fd7bfabb21bc55e0b8c3525bac60c9ad06b",
+  "sha": "9570a9feadf9bd3e0d0132bb7ff63363031d4b10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-07 23:47 UTC",
+  "generated_at": "2026-12-08 00:03 UTC",
   "files_total": 2116,
   "code_files": 1991,
-  "code_lines": 341580
+  "code_lines": 341605
  },
  "version": "1.3.2",
- "facts_hash": "e8b9a45f79d6d3f2",
+ "facts_hash": "830b72512915c369",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55229,7 +55229,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 702,
+   "lines": 707,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55468,7 +55468,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 87022,
+   "lines": 87024,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56647,7 +56647,7 @@
   {
    "module": "src/test",
    "files": 505,
-   "lines": 65799,
+   "lines": 65817,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66413,6 +66413,10 @@
    }
   ],
   "comments": [
+   {
+    "file": "vite.config.ts",
+    "text": "Anexo A19: o \"vendor\" catch-all juntava toda lib sem regra propria"
+   },
    {
     "file": "src/App.tsx",
     "text": "key do pathname no RotasBase, por isso o PageTransition não pode ter key própria."
@@ -106161,51 +106165,51 @@
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "getAll"
+    "name": "getAll sem filtro devolve a lista e ordena por criação"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "devolve lista vazia quando a tabela está nula"
+    "name": "getAll com status filtra pelo status pedido"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "propaga o erro do banco"
+    "name": "getAll devolve lista vazia quando o banco retorna null"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "create"
+    "name": "getById devolve null quando não existe"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "audita a criação da quest"
+    "name": "create insere, registra auditoria e devolve a quest criada"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "falha quando o insert não volta com a linha criada"
+    "name": "create falha alto quando o insert não devolve linha"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "não falha a criação quando a auditoria quebra"
+    "name": "create não derruba o cadastro quando a auditoria falha"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "update"
+    "name": "propaga o erro do banco no insert"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "falha quando a quest não existe"
+    "name": "update trata quest inexistente com mensagem clara"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "archive manda status archived"
+    "name": "archive e activate só trocam o status"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "activate manda status active"
+    "name": "delete filtra pelo id da quest"
    },
    {
     "file": "src/test/questsService.test.ts",
-    "name": "steps"
+    "name": "delete propaga o erro do banco"
    },
    {
     "file": "src/test/questsService.test.ts",
@@ -106214,18 +106218,6 @@
    {
     "file": "src/test/questsService.test.ts",
     "name": "createSteps devolve as etapas inseridas"
-   },
-   {
-    "file": "src/test/questsService.test.ts",
-    "name": "delete"
-   },
-   {
-    "file": "src/test/questsService.test.ts",
-    "name": "propaga erro ao excluir"
-   },
-   {
-    "file": "src/test/questsService.test.ts",
-    "name": "resolve sem conteúdo quando exclui"
    },
    {
     "file": "src/test/quizQuestionsService.test.ts",
@@ -143927,13 +143919,16 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 229,
+   "lines": 234,
    "exports": [
     "default defineConfig"
    ],
    "env": [
     "VERCEL_GIT_COMMIT_SHA",
     "VITE_APP_VERSION"
+   ],
+   "rule_comments": [
+    "Anexo A19: o \"vendor\" catch-all juntava toda lib sem regra propria"
    ]
   },
   "vitest.config.ts": {
@@ -153971,7 +153966,7 @@
   },
   "src/components/ui/sonner.tsx": {
    "path": "src/components/ui/sonner.tsx",
-   "lines": 91,
+   "lines": 93,
    "exports": [
     "type ToastTone",
     "type ToastOptions",
@@ -182000,27 +181995,24 @@
   },
   "src/test/questsService.test.ts": {
    "path": "src/test/questsService.test.ts",
-   "lines": 133,
+   "lines": 151,
    "is_test": true,
    "tests": [
     "questsService",
-    "getAll",
-    "devolve lista vazia quando a tabela está nula",
-    "propaga o erro do banco",
-    "create",
-    "audita a criação da quest",
-    "falha quando o insert não volta com a linha criada",
-    "não falha a criação quando a auditoria quebra",
-    "update",
-    "falha quando a quest não existe",
-    "archive manda status archived",
-    "activate manda status active",
-    "steps",
+    "getAll sem filtro devolve a lista e ordena por criação",
+    "getAll com status filtra pelo status pedido",
+    "getAll devolve lista vazia quando o banco retorna null",
+    "getById devolve null quando não existe",
+    "create insere, registra auditoria e devolve a quest criada",
+    "create falha alto quando o insert não devolve linha",
+    "create não derruba o cadastro quando a auditoria falha",
+    "propaga o erro do banco no insert",
+    "update trata quest inexistente com mensagem clara",
+    "archive e activate só trocam o status",
+    "delete filtra pelo id da quest",
+    "delete propaga o erro do banco",
     "getSteps devolve vazio quando não há etapa",
-    "createSteps devolve as etapas inseridas",
-    "delete",
-    "propaga erro ao excluir",
-    "resolve sem conteúdo quando exclui"
+    "createSteps devolve as etapas inseridas"
    ],
    "side_effects": [
     "enqueue("
@@ -190296,10 +190288,23 @@
   }
  },
  "git": {
-  "sha": "31531fd7bfabb21bc55e0b8c3525bac60c9ad06b",
+  "sha": "9570a9feadf9bd3e0d0132bb7ff63363031d4b10",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9570a9f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)",
+    "files": [
+     ".husky/pre-commit",
+     "index.html",
+     "src/components/ui/sonner.tsx",
+     "src/test/questsService.test.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "31531fd",
     "date": "2026-12-07",
@@ -190714,24 +190719,6 @@
      "src/test/rpcAccess.test.ts",
      "tsconfig.node.json"
     ]
-   },
-   {
-    "sha": "fe5c6cd",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(rede): verify-ip unico por sessao e realtime revalida ao reconectar (etapas 39, 37) (#590)",
-    "files": [
-     "src/components/IpAccessGuard.tsx",
-     "src/hooks/useActivityComments.ts",
-     "src/hooks/useDuels.ts",
-     "src/hooks/useKudos.ts",
-     "src/hooks/useLeagues.ts",
-     "src/lib/ipAccess.ts",
-     "src/lib/realtimeStatus.ts",
-     "src/pages/Auth.tsx",
-     "src/test/ipAcessoVerificadoUmaVez.test.ts",
-     "src/test/realtimeStatusReconexao.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -190780,6 +190767,26 @@
     2
    ],
    [
+    ".husky/pre-commit",
+    1
+   ],
+   [
+    "index.html",
+    1
+   ],
+   [
+    "src/components/ui/sonner.tsx",
+    1
+   ],
+   [
+    "src/test/questsService.test.ts",
+    1
+   ],
+   [
+    "vite.config.ts",
+    1
+   ],
+   [
     "bun.lock",
     1
    ],
@@ -190793,26 +190800,6 @@
    ],
    [
     "src/lib/conexaoOnline.ts",
-    1
-   ],
-   [
-    "src/test/reconexaoA19.test.ts",
-    1
-   ],
-   [
-    "src/test/tourSpotlightAcessivel.test.tsx",
-    1
-   ],
-   [
-    "src/components/FlashSalesBanner.tsx",
-    1
-   ],
-   [
-    "src/components/mobile/MobileBottomNav.tsx",
-    1
-   ],
-   [
-    "src/components/shop-admin/PromotionsManager.tsx",
     1
    ]
   ]
