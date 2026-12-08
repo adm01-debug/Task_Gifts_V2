@@ -35,7 +35,13 @@ type AvailabilityMap = Record<string, boolean>;
 // 405 (GET) e 422 de validação (POST) desde 2026-11-24, nunca 404. A env do Vercel
 // não a lista, e sem este piso o cadastro (`PasskeysPanel`) e o login por passkey
 // ficam invisíveis no site publicado. Lista vazia continua bloqueando tudo.
-const VERIFIED_DEPLOYED = ["passkey-auth"] as const;
+//
+// `ai-coach` entrou em 2026-12-08 pelo mesmo motivo: está ACTIVE no projeto desde
+// sempre, mas a env do Vercel lista 14 funções e esqueceu esta — o bundle publicado
+// (`requestId-*.js`, `new Set("verify-ip,admin-alerts,...")`) não a reconhece, e
+// `useAICoach` nunca chega a chamar. Se um dia ela sair do ar, o 404 já é tratado
+// por `markEdgeUnavailable` — o piso não cria botão morto permanente.
+const VERIFIED_DEPLOYED = ["passkey-auth", "ai-coach"] as const;
 
 function getDeployedAllowlist(): Set<string> {
   const raw = import.meta.env.VITE_DEPLOYED_EDGE_FUNCTIONS as string | undefined;
