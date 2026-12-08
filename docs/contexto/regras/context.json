@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "57f711e6d981e3a72ac686d689ef45bf008646a6",
+  "sha": "432bc7590263b736903b796297da4053bc4351b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 20:31 UTC",
+  "generated_at": "2026-12-08 20:49 UTC",
   "files_total": 2148,
   "code_files": 2022,
   "code_lines": 344928
@@ -192453,10 +192453,20 @@
   }
  },
  "git": {
-  "sha": "57f711e6d981e3a72ac686d689ef45bf008646a6",
+  "sha": "432bc7590263b736903b796297da4053bc4351b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "432bc75",
+    "date": "2026-12-08",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)",
+    "files": [
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/contexto.yml"
+    ]
+   },
    {
     "sha": "57f711e",
     "date": "2026-12-08",
@@ -192864,24 +192874,12 @@
      "src/components/ui/tabs.tsx",
      "src/test/barraAbasRolagemA23.test.tsx"
     ]
-   },
-   {
-    "sha": "cd58928",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)",
-    "files": [
-     "src/components/onboarding/OnboardingModal.tsx",
-     "src/hooks/useExperiment.ts",
-     "src/lib/trackEventos.ts",
-     "src/test/experimentoAB24.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/lib/trackEventos.ts",
-    3
+    ".github/workflows/contexto.yml",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -192920,6 +192918,10 @@
     2
    ],
    [
+    "src/lib/trackEventos.ts",
+    2
+   ],
+   [
     "index.html",
     2
    ],
@@ -192948,11 +192950,7 @@
     2
    ],
    [
-    "src/components/onboarding/OnboardingModal.tsx",
-    2
-   ],
-   [
-    ".github/workflows/contexto.yml",
+    ".github/workflows/automation-local.yml",
     1
    ],
    [
