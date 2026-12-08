@@ -6,6 +6,13 @@
 
 ---
 
+> **Revalidado em 2026-12-08.** As linhas marcadas "revalidado em 2026-12-08" foram conferidas
+> contra o código da `main` (`eb05463a`): os componentes que esta auditoria dava como "importados e
+> não renderizados" estão ligados, e o que ela dava como hardcode saiu do arquivo. O restante da
+> tabela continua sendo o retrato de quando a auditoria rodou e pode estar defasado.
+
+---
+
 ## Lote A — 41 páginas
 
 # Auditoria de Estado — Lote pages-A (41 páginas, 10.343 linhas)
@@ -258,7 +265,9 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 ## Páginas órfãs
 Nenhuma no sistema inteiro (verificado sobre as 82 páginas, não só o lote B).
 Contraponto: **`/security` e `/security-dashboard` são duas rotas para o mesmo domínio**, com guards
-diferentes, e há **imports mortos de painéis admin em `SecurityDashboard`** — ver "Achados graves".
+diferentes. Os painéis admin (`BlockedIPsPanel`, `LoginAttemptsPanel`, `RateLimitRulesPanel`) não são
+perdidos: são renderizados dentro de `SecurityAdminTab.tsx:59-62`; em `SecurityDashboard.tsx:17-19`
+sobraram imports não usados (revalidado em 2026-12-08).
 
 ---
 
@@ -271,7 +280,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 |---|---|---|---|---|---|
 | LuckyWheelAdmin | `/roleta/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | `LuckyWheelAdmin.tsx:24-29` (4 hooks CRUD), `:30-36` odds lib | hook→`useLuckyWheel` (11 refs, `src/hooks/useLuckyWheel.ts`) | — |
 | LuckyWheelPage | `/roleta` (auth) | ✅ IMPLEMENTADO_TOTAL | `LuckyWheelPage.tsx:27-29`, spin real `:45`, trata `already_spun` `:49` | `spin_lucky_wheel`, `get_lucky_wheel_status`, `get_lucky_wheel_prizes_display` (as 3 existem no banco) | — |
-| ManagerDashboard | `/manager` (manager) | 🟨 IMPLEMENTADO_PARCIAL | hardcode `questsTotal: 50` `:47`; `department: "Geral"` `:50`; deltas fixos `change="+5%"` `:88`, `change="+2"` `:89`; botões sem `onClick` `:119-120`; import morto `DesktopBackButton` `:29` | hook→`useProfiles`, `useDepartments` | Departamento real por perfil (filtro `:54` nunca casa); metas reais; ligar "Enviar Reconhecimento" e "Exportar Relatório" |
+| ManagerDashboard | `/manager` (manager) | 🟨 IMPLEMENTADO_PARCIAL | dados reais: `questsTotal` vem de `progressoPorUsuario` `:86-105`, filtro por departamento `:107` e `:202`, export com `handleExport` `:126` — revalidado em 2026-12-08; sobrou só `__avgCompletionLabel` `:118` (valor tratado e não usado) e `__isScrolled` `:55` | hook→`useProfiles`, `useDepartments` | Nada crítico após a revalidação de 2026-12-08; falta só usar `__avgCompletionLabel` para não exibir `null%` quando não há quest atribuída |
 | MemoryDeckAdminPage | `/memoria/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | `MemoryDeckAdminPage.tsx:15-20` (CRUD baralhos/pares) | hook→`useMemoryGame` (11 refs) | — |
 | MemoryGamePage | `/memoria` (auth) | ✅ IMPLEMENTADO_TOTAL | `MemoryGamePage.tsx:13-19` start/finish sessão; empty state honesto `:93` | `start_memory_session`, `finish_memory_session`, `get_memory_leaderboard` (existem) | — |
 | NotFound | `*` (pública) | ✅ IMPLEMENTADO_TOTAL | `NotFound.tsx:14-80`; log só em DEV `:10-12` | n/a (sem dados por design) | — |
@@ -290,13 +299,13 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | ReliabilitySLO | `/admin/reliability` (admin) | ✅ IMPLEMENTADO_TOTAL | `:49` `get_reliability_slo`, `:61` `get_reliability_timeline`; export CSV `:129` | ambas RPCs **existem no banco** | Casts `(supabase.rpc as any)` `:49`, `:61` — tipos não gerados |
 | ResetPassword | `/reset-password` (pública) | ✅ IMPLEMENTADO_TOTAL | sessão `:43`/`:72`, `setSession` `:91`, `updateUser` `:120`, `signOut` `:140`; zod+react-hook-form `:4-6` | `supabase.auth` | imports mortos `Input` `:9`, `FormField` `:11` |
 | Runbook | `/admin/runbook/:type` (admin) | ✅ IMPLEMENTADO_TOTAL | conteúdo estático `getRunbook` `:94` (`src/lib/runbooks.ts`, 261 linhas — documentação, por design); execução real: timeline `:102-106`, `log_runbook_step` `:120-122`, notas `:152` | `runbook_executions`, `log_runbook_step` (existe) | import morto `Textarea` `:10`; conteúdo do runbook não editável por UI |
-| SalesCampaignDetail | `/campanhas/:id` (auth) | ✅ IMPLEMENTADO_TOTAL | `useSalesCampaign` `:4`; enroll em massa `:279`; painéis reais `:15-19` | hook→`useSalesCampaigns` (11 refs); `apply_campaign_import`, `recalc_campaign_progress` (existem) | imports mortos `Input` `:9`, `CampaignProgressChart` `:15`, `CampaignImportDialog` `:16`, `CampaignTeamsPanel` `:18` — **componentes de negócio importados e não renderizados** |
+| SalesCampaignDetail | `/campanhas/:id` (auth) | ✅ IMPLEMENTADO_TOTAL | `useSalesCampaign` `:4`; enroll em massa `:279`; painéis reais `:15-19` | hook→`useSalesCampaigns` (11 refs); `apply_campaign_import`, `recalc_campaign_progress` (existem) | import morto `Input` `:9`; `CampaignProgressChart` `:231`, `CampaignTeamsPanel` `:244` e `CampaignImportDialog` `:268` **estão renderizados** — revalidado em 2026-12-08 |
 | SalesCampaigns | `/campanhas` (auth) | ✅ IMPLEMENTADO_TOTAL | `:25` lista real, filtro depto `:34-38`, gate criação `:28` | hook→`useSalesCampaigns` | — |
 | ScratchCardPage | `/raspadinha` (auth) | ✅ IMPLEMENTADO_TOTAL | `:40-41`; reveal real `:51`, trata `no_prizes` `:55` | `reveal_scratch_card`, `grant_scratch_card` (existem) | — |
 | SeasonalEventDetail | `/eventos/:eventId` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12` detalhe + claim de recompensa | hook→`useSeasonalEvents` (5 refs) | imports mortos `CardHeader`/`CardTitle` `:8` |
-| SecurityDashboard | `/security-dashboard` (**auth, sem role**) | 🟨 IMPLEMENTADO_PARCIAL | `:57` `get_security_stats` (RPC exige admin no servidor), aba "Avançado" `:151-153` sem gate cliente; **3 painéis admin importados e nunca renderizados** `:18`, `:20`, `:21` | `get_security_stats`, `cleanup_old_security_logs`, `user_devices`, `new_device_alerts` | Guard admin na rota ou gate por aba; remover/renderizar painéis órfãos; `securityScore` `:98-106` é fórmula heurística local (não é dado de servidor) |
+| SecurityDashboard | `/security-dashboard` (**auth, sem role**) | 🟨 IMPLEMENTADO_PARCIAL | `:57` `get_security_stats` (RPC exige admin no servidor), aba "Avançado" `:151-153` sem gate cliente; 3 imports não usados `:18`, `:20`, `:21` — os painéis **são renderizados** dentro de `SecurityAdminTab.tsx:59-62` (revalidado em 2026-12-08) | `get_security_stats`, `cleanup_old_security_logs`, `user_devices`, `new_device_alerts` | Guard admin na rota ou gate por aba; remover/renderizar painéis órfãos; `securityScore` `:98-106` é fórmula heurística local (não é dado de servidor) |
 | SecurityDigests | `/admin/security-digests` (admin) | 🟨 IMPLEMENTADO_PARCIAL | leitura OK `:47`; **mutation `:57` chama `acknowledge_security_digest`, RPC que NÃO existe** — botão ativo em `:196` | `get_security_digest_history` ✅ existe / `acknowledge_security_digest` ❌ **ausente do banco e de todas as 262 migrations** | Criar a RPC (o `SELECT` já retorna `ack_count`/`acknowledged_by_me`/`acknowledgments`, `:24-25` — lado de escrita nunca foi feito) |
-| SecurityRunbook | `/admin/security-runbook` (admin) | ✅ IMPLEMENTADO_TOTAL | `:262` MTTR por tipo, `:285` `sla_targets`; heatmap `:9`; export CSV `:12` | `get_alert_mttr_by_type_7d` (existe), `sla_targets` | imports mortos `Input` `:8`, `SlaTargetEditor` `:10` — **editor de SLA importado e não renderizado** |
+| SecurityRunbook | `/admin/security-runbook` (admin) | ✅ IMPLEMENTADO_TOTAL | `:262` MTTR por tipo, `:285` `sla_targets`; heatmap `:9`; export CSV `:12` | `get_alert_mttr_by_type_7d` (existe), `sla_targets` | import morto `Input` `:8`; `SlaTargetEditor` **renderizado** `:473` — revalidado em 2026-12-08 |
 | SequenceGamePage | `/sequencia` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12-17` procedimentos/histórico/submit | `get_sequence_play_set`, `submit_sequence_attempt` (existem) | — |
 | SequenceProcedureAdminPage | `/sequencia/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | `:32-37` CRUD; stats `:30` | `save_sequence_procedure`, `get_sequence_procedure_stats` (existem) | — |
 | Shop | `/loja` (auth) | ✅ IMPLEMENTADO_TOTAL | `:10` rewards+compra, `:11` saldo, `:15` service | hook→`useShop` (15 refs) | "TODOS" `:143` é rótulo de filtro, não TODO; import morto `Skeleton` `:22` |
@@ -308,7 +317,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | WagerQuestionAdminPage | `/pergunta-do-dia/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | `:25-31` CRUD + orçamento; import em massa `:20`, integridade `:22`, export `:42` | `save_wager_question`, `list_wager_questions` (existem) | "Simulação de exposição" `:464` é cálculo de orçamento, não mock; import morto `WagerMonthlyExposureCard` `:21` |
 | WebhookSubscriptionDetail | `/admin/webhooks/:id` (admin) | ✅ IMPLEMENTADO_TOTAL | `:70` assinatura, `:84` alertas, `:128` `get_webhook_delivery_logs`, reenvio via edge `:152`/`:207` | `webhook_subscriptions`, `security_alerts`, `get_webhook_delivery_logs` (existe), edge `webhook-dispatcher` (existe) | Cast manual de `supabase.rpc` `:128-132` |
 | WebhookSubscriptionNew | `/admin/webhooks/new` (admin) | ✅ IMPLEMENTADO_TOTAL | insert real `:93`; geração de segredo `:12` | `webhook_subscriptions` | import morto `Textarea` `:9` |
-| WebhooksAdmin | `/admin/webhooks` (admin) | ✅ IMPLEMENTADO_TOTAL | `:74`, `:85`, `:104` (3 RPCs), `:116` assinaturas, teste via edge `:153` | as 3 RPCs existem; edge `webhook-dispatcher` existe | imports mortos `Checkbox` `:14`, **`EditWebhookDialog` `:18` e `BulkRotateDialog` `:19` importados e não renderizados** — edição e rotação em massa inacessíveis por esta tela |
+| WebhooksAdmin | `/admin/webhooks` (admin) | ✅ IMPLEMENTADO_TOTAL | `:74`, `:85`, `:104` (3 RPCs), `:116` assinaturas, teste via edge `:153` | as 3 RPCs existem; edge `webhook-dispatcher` existe | `Checkbox` usado `:309`/`:352`; **`EditWebhookDialog` renderizado `:415` e `BulkRotateDialog` `:420`, com o botão que abre a rotação em massa em `:280`** — revalidado em 2026-12-08: a nota antiga ("importados e não renderizados") era falsa |
 | WebhooksExecutive | `/admin/webhooks/executive` (admin) | ✅ IMPLEMENTADO_TOTAL | `:52` métricas 7d + gráficos `:10` | `get_webhook_executive_metrics_7d` (existe) | — |
 
 **Contagem do lote B:** ✅ 36 · 🟨 5 · 🟦 0 · ⬛ 0.
