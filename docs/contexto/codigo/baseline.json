@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "21889a0499e6035755bfd04a2f05f1a15482326a",
+  "commit": "15a579af053043a1f680d0804512098f5eefebde",
   "branch": "main",
-  "data_commit": "2026-12-08T11:21:12-03:00",
+  "data_commit": "2026-12-08T12:15:23-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "15a579a",
+    "data": "2026-12-08",
+    "assunto": "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)"
+   },
+   {
+    "sha": "12f1168",
+    "data": "2026-12-08",
+    "assunto": "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)"
+   },
    {
     "sha": "21889a0",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "cd58928",
     "data": "2026-12-07",
     "assunto": "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)"
-   },
-   {
-    "sha": "46b4ccd",
-    "data": "2026-12-07",
-    "assunto": "docs(ux): roteiro de teste de usabilidade por perfil (etapa 182) (#612)"
-   },
-   {
-    "sha": "e50849e",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): container de pagina com largura unica (Anexo A22) (#611)"
    }
   ],
-  "arquivos_mudados_7d": 2192,
+  "arquivos_mudados_7d": 2193,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2136,
+  "arquivos_total": 2137,
   "arquivos_codigo": 1669,
-  "linhas_codigo": 297250,
+  "linhas_codigo": 297264,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -318,7 +318,7 @@
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
-  "migrations": 334,
+  "migrations": 335,
   "cron_jobs": 41,
   "testes": 543,
   "workflows": 7,
@@ -420,7 +420,7 @@
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 23923
+   "linhas": 23924
   },
   "src/stories": {
    "arquivos": 30,
@@ -428,7 +428,7 @@
   },
   "src/test": {
    "arquivos": 515,
-   "linhas": 66667
+   "linhas": 66680
   },
   "src/types": {
    "arquivos": 2,

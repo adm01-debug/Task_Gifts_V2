@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21889a0499` · branch `main` · 2026-12-08 14:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15a579af05` · branch `main` · 2026-12-08 15:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -972,12 +972,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `give_kudos` | mensagem muito longa | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | limite diario de kudos atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | limite semanal de kudos para esta pessoa atingido (%) | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | recompensa indisponivel | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | estoque insuficiente | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
-| `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql` |
+| `purchase_shop_reward` | nao autenticado | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `purchase_shop_reward` | quantidade invalida | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `purchase_shop_reward` | recompensa nao encontrada | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `purchase_shop_reward` | recompensa indisponivel | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `purchase_shop_reward` | estoque insuficiente | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `purchase_shop_reward` | promocao esgotada ou expirada | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3911,7 +3912,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5660 testes em 526 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5661 testes em 526 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4138,6 +4139,7 @@ _nenhum item encontrado_
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
+| `src/test/shopPurchaseRpc.test.ts` | 8 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
@@ -4167,7 +4169,6 @@ _nenhum item encontrado_
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
-| `src/test/shopPurchaseRpc.test.ts` | 7 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
 | `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |

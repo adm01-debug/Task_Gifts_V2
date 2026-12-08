@@ -335,6 +335,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261232060001 | [resgate_idempotente_da_loja](migrations/20261232060001_resgate_idempotente_da_loja.sql) | 8 |
 | 20261232070000 | [ux_events_navegacao](migrations/20261232070000_ux_events_navegacao.sql) | 0 |
 | 20261232080000 | [tour_concluido_no_perfil](migrations/20261232080000_tour_concluido_no_perfil.sql) | 4 |
+| 20261232090000 | [promocao_esgotada_nao_cobra_cheio](migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql) | 0 |
 | 20261233070000 | [ux_feedback_tela](migrations/20261233070000_ux_feedback_tela.sql) | 0 |
 | 20261234070000 | [ux_events_todos_os_eventos](migrations/20261234070000_ux_events_todos_os_eventos.sql) | 0 |
 | 20261235070000 | [ux_flow_events](migrations/20261235070000_ux_flow_events.sql) | 0 |

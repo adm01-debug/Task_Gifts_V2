@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-08 14:25 UTC · HEAD `21889a0499` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-08 15:48 UTC · HEAD `15a579af05` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 1 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | parcial · 1 min atrás · ⚠️ 14 erro(s) de coleta no manifest (erros); 14 seção(ões) com erro em errors.md |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 0 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 30 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 24 min atrás |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 18 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -34,6 +34,29 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/cron-runs.md`
 - `docs/contexto/supabase/cron.md`
 - `docs/contexto/supabase/edge-functions.md`
+- `docs/contexto/supabase/edge-functions/admin-alerts/README.md`
+- `docs/contexto/supabase/edge-functions/ai-coach/README.md`
+- `docs/contexto/supabase/edge-functions/ai-course-builder/README.md`
+- `docs/contexto/supabase/edge-functions/burn-rate-monitor/README.md`
+- `docs/contexto/supabase/edge-functions/churn-prediction/README.md`
+- `docs/contexto/supabase/edge-functions/competency-alerts/README.md`
+- `docs/contexto/supabase/edge-functions/detect-new-device/README.md`
+- `docs/contexto/supabase/edge-functions/dispatch-critical-alert/README.md`
+- `docs/contexto/supabase/edge-functions/error-budget-monitor/README.md`
+- `docs/contexto/supabase/edge-functions/generate-quiz-questions/README.md`
+- `docs/contexto/supabase/edge-functions/migrate-helper/README.md`
+- `docs/contexto/supabase/edge-functions/passkey-auth/README.md`
+- `docs/contexto/supabase/edge-functions/push-device-revoked/README.md`
+- `docs/contexto/supabase/edge-functions/push-outbox-dispatcher/README.md`
+- `docs/contexto/supabase/edge-functions/push-public-key/README.md`
+- `docs/contexto/supabase/edge-functions/reward-approval-review/README.md`
+- `docs/contexto/supabase/edge-functions/security-weekly-digest/README.md`
+- `docs/contexto/supabase/edge-functions/send-campaign-push/README.md`
+- `docs/contexto/supabase/edge-functions/trail-recommendations/README.md`
+- `docs/contexto/supabase/edge-functions/verify-ip/README.md`
+- `docs/contexto/supabase/edge-functions/webhook-dispatcher/README.md`
+- `docs/contexto/supabase/edge-functions/webhook-health-monitor/README.md`
+- `docs/contexto/supabase/edge-functions/webhook-ping/README.md`
 - `docs/contexto/supabase/errors.md`
 - `docs/contexto/supabase/extensions.md`
 - `docs/contexto/supabase/foreign-servers.md`
@@ -85,30 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/bingo_marks.md`
 - `docs/contexto/supabase/tables/public/bitrix24_sync_mappings.md`
 - `docs/contexto/supabase/tables/public/bitrix24_tokens.md`
-- `docs/contexto/supabase/tables/public/bitrix24_webhook_logs.md`
-- `docs/contexto/supabase/tables/public/blocked_ips.md`
-- `docs/contexto/supabase/tables/public/board_moves.md`
-- `docs/contexto/supabase/tables/public/board_player_states.md`
-- `docs/contexto/supabase/tables/public/board_tiles.md`
-- `docs/contexto/supabase/tables/public/board_trails.md`
-- `docs/contexto/supabase/tables/public/boss_battle_damage.md`
-- `docs/contexto/supabase/tables/public/boss_battle_rewards.md`
-- `docs/contexto/supabase/tables/public/boss_battles.md`
-- `docs/contexto/supabase/tables/public/boss_win_rate_goals.md`
-- `docs/contexto/supabase/tables/public/campaign_participants.md`
-- `docs/contexto/supabase/tables/public/campaign_progress_events.md`
-- `docs/contexto/supabase/tables/public/campaign_result_imports.md`
-- `docs/contexto/supabase/tables/public/campaign_result_rows.md`
-- `docs/contexto/supabase/tables/public/campaign_team_members.md`
-- `docs/contexto/supabase/tables/public/campaign_team_split_batches.md`
-- `docs/contexto/supabase/tables/public/campaign_team_split_entries.md`
-- `docs/contexto/supabase/tables/public/campaign_teams.md`
-- `docs/contexto/supabase/tables/public/card_definitions.md`
-- `docs/contexto/supabase/tables/public/card_packs.md`
-- `docs/contexto/supabase/tables/public/card_set_claims.md`
-- `docs/contexto/supabase/tables/public/card_trades.md`
-- `docs/contexto/supabase/tables/public/celebrations.md`
-- … +197
+- … +220
 
 </details>
 

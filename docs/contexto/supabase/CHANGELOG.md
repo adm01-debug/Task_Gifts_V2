@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-08 15:24 UTC
+
+- **config: auth_config** adicionado (1): `auth_config`
+- **config: network_restrictions** adicionado (1): `network_restrictions`
+- **config: pooler_config** adicionado (1): `pooler_config`
+- **config: postgres_config** adicionado (1): `postgres_config`
+- **config: postgrest_config** adicionado (1): `postgrest_config`
+- **config: storage_config** adicionado (1): `storage_config`
+- **edge functions** adicionado (23): `admin-alerts`, `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `migrate-helper`, `passkey-auth`, `push-device-revoked`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `send-campaign-push`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`
+- **functions** alterado (1): `public.purchase_shop_reward(p_reward_id uuid, p_quantity integer, p_request_id uuid)`
+- **migrations** adicionado (1): `20261232090000_promocao_esgotada_nao_cobra_cheio`
+
 ## 2026-12-08 14:24 UTC
 
 - **functions** alterado (3): `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`

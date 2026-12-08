@@ -63,18 +63,25 @@ BEGIN
 
   v_unit := v_reward.price_coins;
 
+  -- Promocao vigente, travada SEM o filtro de limite: o limite vira recusa
+  -- explicita abaixo, nunca queda silenciosa para o preco cheio.
   SELECT * INTO v_promo
     FROM public.shop_promotions
    WHERE reward_id = p_reward_id
      AND is_active
      AND now() >= starts_at
      AND now() < ends_at
-     AND (max_claims IS NULL OR current_claims + p_quantity <= max_claims)
    ORDER BY ends_at ASC
    LIMIT 1
    FOR UPDATE;
 
-  IF FOUND THEN
+  IF v_promo.id IS NOT NULL
+     AND v_promo.max_claims IS NOT NULL
+     AND v_promo.current_claims + p_quantity > v_promo.max_claims THEN
+    RAISE EXCEPTION 'promocao esgotada ou expirada' USING ERRCODE = '22023';
+  END IF;
+
+  IF v_promo.id IS NOT NULL THEN
     IF v_promo.discount_coins IS NOT NULL THEN
       v_unit := GREATEST(0, v_reward.price_coins - v_promo.discount_coins);
     ELSIF v_promo.discount_percent IS NOT NULL THEN

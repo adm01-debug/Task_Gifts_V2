@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)",
+   "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)",
    "fix(economia): migration do combo derruba add_xp antes de recriar (#636)",
    "test: estabiliza o teste do papel 179 (clique so' depois do debounce) (#635)",
-   "feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)",
-   "feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)",
-   "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)"
+   "feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

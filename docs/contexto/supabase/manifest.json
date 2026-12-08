@@ -1,65 +1,8 @@
 {
   "carried": [],
   "entrada": "README.md",
-  "erros": [
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn",
-      "section": "api.project"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/functions",
-      "section": "api.edge_functions"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/secrets",
-      "section": "api.secrets"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/auth",
-      "section": "api.auth_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/postgrest",
-      "section": "api.postgrest_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/database/postgres",
-      "section": "api.postgres_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/database/pooler",
-      "section": "api.pooler_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/config/storage",
-      "section": "api.storage_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/network-restrictions",
-      "section": "api.network_restrictions"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/ssl-enforcement",
-      "section": "api.ssl_enforcement"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/custom-hostname",
-      "section": "api.custom_hostname"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/branches",
-      "section": "api.branches"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/database/backups",
-      "section": "api.backups"
-    },
-    {
-      "error": "HTTP 401 em /projects/eidsaqymojyuhprobfpn/health?services=auth,db,pooler,realtime,rest,storage",
-      "section": "api.health"
-    }
-  ],
-  "gerado_em": "2026-12-08T14:24:18Z",
+  "erros": [],
+  "gerado_em": "2026-12-08T15:24:05Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }
