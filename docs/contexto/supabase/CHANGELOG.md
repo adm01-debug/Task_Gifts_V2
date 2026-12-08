@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-08 15:24 UTC
+## 2026-12-08 15:34 UTC
 
 - **config: auth_config** adicionado (1): `auth_config`
 - **config: network_restrictions** adicionado (1): `network_restrictions`
