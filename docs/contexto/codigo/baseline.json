@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15a579af053043a1f680d0804512098f5eefebde",
+  "commit": "9c9208ef5570f4e4e18334d79cbed14f97832e3c",
   "branch": "main",
-  "data_commit": "2026-12-08T12:15:23-03:00",
+  "data_commit": "2026-12-08T12:38:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9c9208e",
+    "data": "2026-12-08",
+    "assunto": "fix(drift): ledger aplica create/drop na ordem do texto da migration"
+   },
+   {
+    "sha": "f7437fd",
+    "data": "2026-12-08",
+    "assunto": "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)"
+   },
    {
     "sha": "15a579a",
     "data": "2026-12-08",
@@ -121,16 +131,6 @@
     "sha": "b3fc739",
     "data": "2026-12-07",
     "assunto": "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)"
-   },
-   {
-    "sha": "c531edb",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): barra de abas com rolagem horizontal no celular (A23) (#615)"
-   },
-   {
-    "sha": "cd58928",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): teste A/B deterministico no cliente com useExperiment (A24) (#614)"
    }
   ],
   "arquivos_mudados_7d": 2193,
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 2137,
   "arquivos_codigo": 1669,
-  "linhas_codigo": 297264,
+  "linhas_codigo": 297293,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -352,11 +352,11 @@
   },
   "scripts/ci": {
    "arquivos": 14,
-   "linhas": 2124
+   "linhas": 2142
   },
   "scripts/db-audit": {
    "arquivos": 3,
-   "linhas": 1108
+   "linhas": 1119
   },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
-   "linhas": 711
+   "linhas": 722
   },
   {
    "arquivo": "src/hooks/useSoundEffects.tsx",

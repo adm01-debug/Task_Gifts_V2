@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15a579af053043a1f680d0804512098f5eefebde` (2026-12-08T12:15:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c9208ef5570f4e4e18334d79cbed14f97832e3c` (2026-12-08T12:38:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2137 |
 | arquivos_codigo | 1669 |
-| linhas_codigo | 297264 |
+| linhas_codigo | 297293 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13926 nós · 37004 arestas · 965 comunidades · grafo do commit `15a579af`
+- 13926 nós · 37004 arestas · 965 comunidades · grafo do commit `9c9208ef`
 - comunidades maiores: Card (353), CardHeader (253), react (238), vitest (177), card.tsx (153), ref_node_fs (140), cn (128), Shop.tsx (119), App.tsx (110), PersonalStats.tsx (108), lucide-react (106), supabase (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -327,7 +327,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `db-migrate.yml` — Migrations do banco (workflow_dispatch)
 - `deno.yml` — Edge Functions (Deno) (pull_request, push, workflow_dispatch)
 - `dependency-review.yml` — Dependency Review (pull_request)
-- `deploy-edge-functions.yml` — Deploy Edge Functions (push, workflow_dispatch)
+- `deploy-edge-functions.yml` — Deploy Edge Functions (workflow_dispatch, workflow_run)
 
 ## Scripts npm
 - `maintenance:doctor`: `sh scripts/maintenance/run.sh doctor --root .`
@@ -366,7 +366,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `.github/PULL_REQUEST_TEMPLATE.md` (33 linhas)
-- `AGENTS.md` — AGENTS.md — Task Gifts V2 (161 linhas)
+- `AGENTS.md` — AGENTS.md — Task Gifts V2 (163 linhas)
 - `AUDIT_INVENTORY_CHECKLIST.md` — ✅ Checklist de Inventário Auditável (24 linhas)
 - `CLAUDE.md` (2 linhas)
 - `DESIGN_SYSTEM_REPORT.md` — 📊 Task Gifts - Relatório Completo do Design System (360 linhas)
@@ -389,6 +389,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `9c9208e` fix(drift): ledger aplica create/drop na ordem do texto da migration
+- 2026-12-08 `f7437fd` ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)
 - 2026-12-08 `15a579a` fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)
 - 2026-12-08 `12f1168` chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)
 - 2026-12-08 `21889a0` fix(economia): migration do combo derruba add_xp antes de recriar (#636)
@@ -402,8 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `9570a9f` feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)
 - 2026-12-07 `31531fd` fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)
 - 2026-12-07 `6730fb3` feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)
-- 2026-12-07 `03283f7` fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)
-- 2026-12-07 `23126c9` feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

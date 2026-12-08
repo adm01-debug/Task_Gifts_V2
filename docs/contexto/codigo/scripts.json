@@ -135,7 +135,7 @@
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",
    "descricao": "* Guarda das migrations de supabase/migrations/.",
-   "linhas": 711,
+   "linhas": 722,
    "env": [
     "MIGRATIONS_DIR",
     "MIGRATION_BASELINE",

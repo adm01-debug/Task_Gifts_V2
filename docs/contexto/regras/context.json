@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15a579af053043a1f680d0804512098f5eefebde",
+  "sha": "9c9208ef5570f4e4e18334d79cbed14f97832e3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 15:45 UTC",
+  "generated_at": "2026-12-08 16:00 UTC",
   "files_total": 2148,
   "code_files": 2022,
-  "code_lines": 344847
+  "code_lines": 344876
  },
  "version": "1.3.2",
- "facts_hash": "4806c113e1932a99",
+ "facts_hash": "819117b87fbd6e1a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -195,7 +195,6 @@
     "file": ".github/workflows/deploy-edge-functions.yml",
     "name": "Deploy Edge Functions",
     "triggers": [
-     "push",
      "workflow_dispatch"
     ]
    }
@@ -55805,7 +55804,7 @@
   {
    "module": "scripts",
    "files": 43,
-   "lines": 17893,
+   "lines": 17922,
    "tables": [
     "a",
     "contacts",
@@ -146057,7 +146056,7 @@
   },
   "scripts/ci/check-migration-drift.unit.mjs": {
    "path": "scripts/ci/check-migration-drift.unit.mjs",
-   "lines": 478,
+   "lines": 496,
    "rule_comments": [
     "Consertar METADE do problema nao pode reprovar (era o bug: a chave tinha (Nx))."
    ],
@@ -146196,7 +146195,7 @@
   },
   "scripts/db-audit/check-migration-drift.mjs": {
    "path": "scripts/db-audit/check-migration-drift.mjs",
-   "lines": 711,
+   "lines": 722,
    "exports": [
     "const TIPOS",
     "function limparCorpo",
@@ -192452,10 +192451,31 @@
   }
  },
  "git": {
-  "sha": "15a579af053043a1f680d0804512098f5eefebde",
+  "sha": "9c9208ef5570f4e4e18334d79cbed14f97832e3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9c9208e",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(drift): ledger aplica create/drop na ordem do texto da migration",
+    "files": [
+     "scripts/ci/check-migration-drift.unit.mjs",
+     "scripts/db-audit/check-migration-drift.mjs"
+    ]
+   },
+   {
+    "sha": "f7437fd",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml",
+     "AGENTS.md",
+     "docs/agentes/edge-functions.md"
+    ]
+   },
    {
     "sha": "15a579a",
     "date": "2026-12-08",
@@ -192867,30 +192887,6 @@
      "src/contexts/NavigationGuardContext.tsx",
      "src/test/sairDaContaA8.test.tsx"
     ]
-   },
-   {
-    "sha": "01f88ca",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(mobile): indicador de swipe e dono unico do gesto de voltar (Anexo B1) (#608)",
-    "files": [
-     "src/components/mobile/MobilePageLayout.tsx",
-     "src/hooks/useSwipeBack.ts",
-     "src/lib/gestosDoApp.ts",
-     "src/test/swipeVoltarUnicoDono.test.tsx"
-    ]
-   },
-   {
-    "sha": "4840c4b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): escala tipografica no card da loja e nas missoes diarias (etapa 110) (#607)",
-    "files": [
-     "docs/ux/escala-tipografica.md",
-     "src/components/DailyQuests.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/test/escalaTipografica.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -192928,10 +192924,6 @@
    ],
    [
     "index.html",
-    2
-   ],
-   [
-    "src/components/mobile/MobilePageLayout.tsx",
     2
    ],
    [
@@ -192973,6 +192965,10 @@
    [
     "src/pages/SalesCampaignDetail.tsx",
     2
+   ],
+   [
+    "scripts/ci/check-migration-drift.unit.mjs",
+    1
    ]
   ]
  }

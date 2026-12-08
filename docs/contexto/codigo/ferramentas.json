@@ -326,14 +326,13 @@
    "arquivo": ".github/workflows/deploy-edge-functions.yml",
    "nome": "Deploy Edge Functions",
    "gatilhos": [
-    "push",
-    "workflow_dispatch"
+    "workflow_dispatch",
+    "workflow_run"
    ],
    "crons": [],
-   "branches": [
-    "main"
-   ],
+   "branches": [],
    "jobs": [
+    "aguardar-quality",
     "deploy"
    ],
    "permissoes": [
@@ -373,7 +372,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Task Gifts V2",
-   "linhas": 161
+   "linhas": 163
   },
   {
    "arquivo": "AUDIT_INVENTORY_CHECKLIST.md",
