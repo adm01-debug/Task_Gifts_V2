@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2067fb4c55c7876eb57776aecf823f6d69f1b102",
+  "commit": "6b6f6569df7788843355bb779ab61358c6016746",
   "branch": "main",
-  "data_commit": "2026-12-07T21:01:46-03:00",
+  "data_commit": "2026-12-08T08:02:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b6f656",
+    "data": "2026-12-08",
+    "assunto": "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)"
+   },
    {
     "sha": "2067fb4",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "b8eb018",
     "data": "2026-12-07",
     "assunto": "fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)"
-   },
-   {
-    "sha": "e829cdf",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): quest publicada mostra o proximo passo em vez de redirecionar (A14) (#617)"
    }
   ],
-  "arquivos_mudados_7d": 2163,
+  "arquivos_mudados_7d": 2165,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 263
+    "mudancas": 264
    },
    {
     "pasta": "src/components/ui",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2107,
-  "arquivos_codigo": 1645,
-  "linhas_codigo": 294578,
+  "arquivos_total": 2109,
+  "arquivos_codigo": 1647,
+  "linhas_codigo": 294731,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 532,
+  "testes": 534,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 87027
+   "linhas": 87073
   },
   "src/constants": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 506,
-   "linhas": 65917
+   "arquivos": 508,
+   "linhas": 66024
   },
   "src/types": {
    "arquivos": 2,
@@ -571,7 +571,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 32
+  "arquivos_acima_500_linhas": 33
  },
  "todos": [
   {

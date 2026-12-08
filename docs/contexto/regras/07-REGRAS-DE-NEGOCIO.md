@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2067fb4c55` · branch `main` · 2026-12-08 00:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b6f6569df` · branch `main` · 2026-12-08 11:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3879,7 +3879,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5612 testes em 516 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5618 testes em 518 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4183,7 +4183,7 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| … +216 linhas — lista completa em `context.json` | | |
+| … +218 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

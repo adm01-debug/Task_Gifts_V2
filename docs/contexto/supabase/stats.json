@@ -6,57 +6,57 @@
   "db": {
     "cron_runs": [
       {
-        "end_time": "2026-12-08T03:00:00.399710+00:00",
+        "end_time": "2026-12-08T11:00:00.267573+00:00",
         "jobid": 1,
         "return_message": "1 row",
-        "runid": 300487,
-        "seconds": 0.03,
-        "start_time": "2026-12-08T03:00:00.374095+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T02:00:00.330235+00:00",
-        "jobid": 1,
-        "return_message": "1 row",
-        "runid": 300360,
-        "seconds": 0.03,
-        "start_time": "2026-12-08T02:00:00.300650+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T01:00:00.290696+00:00",
-        "jobid": 1,
-        "return_message": "1 row",
-        "runid": 300232,
-        "seconds": 0.03,
-        "start_time": "2026-12-08T01:00:00.261042+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T02:00:00.312345+00:00",
-        "jobid": 2,
-        "return_message": "1 row",
-        "runid": 300357,
+        "runid": 301511,
         "seconds": 0.04,
-        "start_time": "2026-12-08T02:00:00.268081+00:00",
+        "start_time": "2026-12-08T11:00:00.225072+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T00:00:00.493035+00:00",
-        "jobid": 2,
+        "end_time": "2026-12-08T10:00:00.257346+00:00",
+        "jobid": 1,
         "return_message": "1 row",
-        "runid": 300102,
-        "seconds": 0.02,
-        "start_time": "2026-12-08T00:00:00.471697+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-07T22:00:00.523086+00:00",
-        "jobid": 2,
-        "return_message": "1 row",
-        "runid": 299849,
+        "runid": 301385,
         "seconds": 0.03,
-        "start_time": "2026-12-07T22:00:00.493066+00:00",
+        "start_time": "2026-12-08T10:00:00.231758+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T09:00:00.307762+00:00",
+        "jobid": 1,
+        "return_message": "1 row",
+        "runid": 301258,
+        "seconds": 0.05,
+        "start_time": "2026-12-08T09:00:00.262051+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:00:00.253266+00:00",
+        "jobid": 2,
+        "return_message": "1 row",
+        "runid": 301382,
+        "seconds": 0.04,
+        "start_time": "2026-12-08T10:00:00.210896+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T08:00:00.228352+00:00",
+        "jobid": 2,
+        "return_message": "1 row",
+        "runid": 301128,
+        "seconds": 0.03,
+        "start_time": "2026-12-08T08:00:00.200550+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T06:00:00.264330+00:00",
+        "jobid": 2,
+        "return_message": "1 row",
+        "runid": 300871,
+        "seconds": 0.02,
+        "start_time": "2026-12-08T06:00:00.248694+00:00",
         "status": "succeeded"
       },
       {
@@ -87,6 +87,15 @@
         "status": "succeeded"
       },
       {
+        "end_time": "2026-12-08T06:00:00.311124+00:00",
+        "jobid": 4,
+        "return_message": "1 row",
+        "runid": 300872,
+        "seconds": 0.05,
+        "start_time": "2026-12-08T06:00:00.265872+00:00",
+        "status": "succeeded"
+      },
+      {
         "end_time": "2026-12-07T06:00:00.356319+00:00",
         "jobid": 4,
         "return_message": "1 row",
@@ -105,39 +114,39 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-05T06:00:00.350567+00:00",
-        "jobid": 4,
-        "return_message": "1 row",
-        "runid": 291699,
-        "seconds": 0.08,
-        "start_time": "2026-12-05T06:00:00.270365+00:00",
+        "end_time": "2026-12-08T10:30:00.283049+00:00",
+        "jobid": 5,
+        "return_message": "0 rows",
+        "runid": 301446,
+        "seconds": 0.07,
+        "start_time": "2026-12-08T10:30:00.209826+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T02:30:00.373067+00:00",
+        "end_time": "2026-12-08T09:30:00.273376+00:00",
         "jobid": 5,
         "return_message": "0 rows",
-        "runid": 300421,
-        "seconds": 0.1,
-        "start_time": "2026-12-08T02:30:00.269138+00:00",
+        "runid": 301319,
+        "seconds": 0.07,
+        "start_time": "2026-12-08T09:30:00.204484+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T01:30:00.327567+00:00",
+        "end_time": "2026-12-08T08:30:00.247030+00:00",
         "jobid": 5,
         "return_message": "0 rows",
-        "runid": 300294,
-        "seconds": 0.08,
-        "start_time": "2026-12-08T01:30:00.245169+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T00:30:00.381524+00:00",
-        "jobid": 5,
-        "return_message": "0 rows",
-        "runid": 300167,
+        "runid": 301192,
         "seconds": 0.05,
-        "start_time": "2026-12-08T00:30:00.332607+00:00",
+        "start_time": "2026-12-08T08:30:00.194122+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T09:00:00.302033+00:00",
+        "jobid": 6,
+        "return_message": "1 row",
+        "runid": 301254,
+        "seconds": 0.05,
+        "start_time": "2026-12-08T09:00:00.248246+00:00",
         "status": "succeeded"
       },
       {
@@ -159,21 +168,21 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-05T09:00:00.359077+00:00",
-        "jobid": 6,
-        "return_message": "1 row",
-        "runid": 292081,
-        "seconds": 0.1,
-        "start_time": "2026-12-05T09:00:00.263049+00:00",
-        "status": "succeeded"
-      },
-      {
         "end_time": "2026-12-06T02:00:03.367691+00:00",
         "jobid": 8,
         "return_message": "ANALYZE",
         "runid": 294238,
         "seconds": 2.89,
         "start_time": "2026-12-06T02:00:00.474636+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T04:00:00.333568+00:00",
+        "jobid": 9,
+        "return_message": "DELETE 0",
+        "runid": 300619,
+        "seconds": 0.04,
+        "start_time": "2026-12-08T04:00:00.294015+00:00",
         "status": "succeeded"
       },
       {
@@ -192,15 +201,6 @@
         "runid": 294503,
         "seconds": 0.01,
         "start_time": "2026-12-06T04:00:00.335289+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-05T04:00:00.622832+00:00",
-        "jobid": 9,
-        "return_message": "DELETE 0",
-        "runid": 291446,
-        "seconds": 0.02,
-        "start_time": "2026-12-05T04:00:00.604961+00:00",
         "status": "succeeded"
       },
       {
@@ -231,138 +231,147 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:25:01.211612+00:00",
+        "end_time": "2026-12-08T11:05:00.726254+00:00",
         "jobid": 11,
         "return_message": "REFRESH MATERIALIZED VIEW",
-        "runid": 300540,
-        "seconds": 0.24,
-        "start_time": "2026-12-08T03:25:00.969657+00:00",
+        "runid": 301521,
+        "seconds": 0.26,
+        "start_time": "2026-12-08T11:05:00.461722+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:20:00.293216+00:00",
+        "end_time": "2026-12-08T11:00:00.373362+00:00",
         "jobid": 11,
         "return_message": "REFRESH MATERIALIZED VIEW",
-        "runid": 300531,
-        "seconds": 0.11,
-        "start_time": "2026-12-08T03:20:00.178988+00:00",
+        "runid": 301507,
+        "seconds": 0.15,
+        "start_time": "2026-12-08T11:00:00.218800+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:15:00.500862+00:00",
+        "end_time": "2026-12-08T10:55:00.659735+00:00",
         "jobid": 11,
         "return_message": "REFRESH MATERIALIZED VIEW",
-        "runid": 300517,
-        "seconds": 0.18,
-        "start_time": "2026-12-08T03:15:00.317083+00:00",
+        "runid": 301498,
+        "seconds": 0.23,
+        "start_time": "2026-12-08T10:55:00.434191+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:25:00.991208+00:00",
+        "end_time": "2026-12-08T11:05:00.513569+00:00",
         "jobid": 13,
         "return_message": "1 row",
-        "runid": 300542,
-        "seconds": 0.02,
-        "start_time": "2026-12-08T03:25:00.968386+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:20:00.197969+00:00",
-        "jobid": 13,
-        "return_message": "1 row",
-        "runid": 300533,
-        "seconds": 0.01,
-        "start_time": "2026-12-08T03:20:00.188142+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:15:00.352604+00:00",
-        "jobid": 13,
-        "return_message": "1 row",
-        "runid": 300519,
-        "seconds": 0.04,
-        "start_time": "2026-12-08T03:15:00.309009+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:25:01.000897+00:00",
-        "jobid": 14,
-        "return_message": "1 row",
-        "runid": 300541,
-        "seconds": 0.04,
-        "start_time": "2026-12-08T03:25:00.964263+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:20:00.203060+00:00",
-        "jobid": 14,
-        "return_message": "1 row",
-        "runid": 300532,
-        "seconds": 0.02,
-        "start_time": "2026-12-08T03:20:00.180445+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:15:00.335537+00:00",
-        "jobid": 14,
-        "return_message": "1 row",
-        "runid": 300518,
-        "seconds": 0.03,
-        "start_time": "2026-12-08T03:15:00.307686+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:15:00.411305+00:00",
-        "jobid": 15,
-        "return_message": "1 row",
-        "runid": 300520,
-        "seconds": 0.07,
-        "start_time": "2026-12-08T03:15:00.338347+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:00:00.454831+00:00",
-        "jobid": 15,
-        "return_message": "1 row",
-        "runid": 300486,
-        "seconds": 0.08,
-        "start_time": "2026-12-08T03:00:00.371738+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T02:45:00.392804+00:00",
-        "jobid": 15,
-        "return_message": "1 row",
-        "runid": 300454,
-        "seconds": 0.1,
-        "start_time": "2026-12-08T02:45:00.294034+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:15:00.360105+00:00",
-        "jobid": 16,
-        "return_message": "1 row",
-        "runid": 300521,
-        "seconds": 0.04,
-        "start_time": "2026-12-08T03:15:00.318443+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:00:00.413650+00:00",
-        "jobid": 16,
-        "return_message": "1 row",
-        "runid": 300489,
-        "seconds": 0.03,
-        "start_time": "2026-12-08T03:00:00.379519+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T02:45:00.354731+00:00",
-        "jobid": 16,
-        "return_message": "1 row",
-        "runid": 300455,
+        "runid": 301523,
         "seconds": 0.05,
-        "start_time": "2026-12-08T02:45:00.307089+00:00",
+        "start_time": "2026-12-08T11:05:00.464522+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T11:00:00.261947+00:00",
+        "jobid": 13,
+        "return_message": "1 row",
+        "runid": 301509,
+        "seconds": 0.04,
+        "start_time": "2026-12-08T11:00:00.221583+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:55:00.474174+00:00",
+        "jobid": 13,
+        "return_message": "1 row",
+        "runid": 301500,
+        "seconds": 0.04,
+        "start_time": "2026-12-08T10:55:00.437854+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T11:05:00.506261+00:00",
+        "jobid": 14,
+        "return_message": "1 row",
+        "runid": 301522,
+        "seconds": 0.04,
+        "start_time": "2026-12-08T11:05:00.463181+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T11:00:00.250925+00:00",
+        "jobid": 14,
+        "return_message": "1 row",
+        "runid": 301508,
+        "seconds": 0.03,
+        "start_time": "2026-12-08T11:00:00.220174+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:55:00.487207+00:00",
+        "jobid": 14,
+        "return_message": "1 row",
+        "runid": 301499,
+        "seconds": 0.05,
+        "start_time": "2026-12-08T10:55:00.436043+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T11:00:00.353190+00:00",
+        "jobid": 15,
+        "return_message": "1 row",
+        "runid": 301510,
+        "seconds": 0.13,
+        "start_time": "2026-12-08T11:00:00.222989+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:45:01.215770+00:00",
+        "jobid": 15,
+        "return_message": "1 row",
+        "runid": 301479,
+        "seconds": 0.3,
+        "start_time": "2026-12-08T10:45:00.920209+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:30:00.304242+00:00",
+        "jobid": 15,
+        "return_message": "1 row",
+        "runid": 301448,
+        "seconds": 0.07,
+        "start_time": "2026-12-08T10:30:00.231928+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T11:00:00.288436+00:00",
+        "jobid": 16,
+        "return_message": "1 row",
+        "runid": 301512,
+        "seconds": 0.06,
+        "start_time": "2026-12-08T11:00:00.226604+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:45:01.031582+00:00",
+        "jobid": 16,
+        "return_message": "1 row",
+        "runid": 301480,
+        "seconds": 0.12,
+        "start_time": "2026-12-08T10:45:00.907363+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:30:00.263007+00:00",
+        "jobid": 16,
+        "return_message": "1 row",
+        "runid": 301449,
+        "seconds": 0.03,
+        "start_time": "2026-12-08T10:30:00.236436+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T07:00:00.338946+00:00",
+        "jobid": 17,
+        "return_message": "1 row",
+        "runid": 301004,
+        "seconds": 0.1,
+        "start_time": "2026-12-08T07:00:00.236991+00:00",
         "status": "succeeded"
       },
       {
@@ -384,12 +393,12 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-05T07:00:00.369866+00:00",
-        "jobid": 17,
+        "end_time": "2026-12-08T06:05:00.401124+00:00",
+        "jobid": 18,
         "return_message": "1 row",
-        "runid": 291831,
-        "seconds": 0.13,
-        "start_time": "2026-12-05T07:00:00.242552+00:00",
+        "runid": 300888,
+        "seconds": 0.06,
+        "start_time": "2026-12-08T06:05:00.337566+00:00",
         "status": "succeeded"
       },
       {
@@ -408,15 +417,6 @@
         "runid": 294772,
         "seconds": 0.07,
         "start_time": "2026-12-06T06:05:00.240130+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-05T06:05:00.550259+00:00",
-        "jobid": 18,
-        "return_message": "1 row",
-        "runid": 291715,
-        "seconds": 0.07,
-        "start_time": "2026-12-05T06:05:00.478742+00:00",
         "status": "succeeded"
       },
       {
@@ -501,6 +501,15 @@
         "status": "succeeded"
       },
       {
+        "end_time": "2026-12-08T04:00:00.459515+00:00",
+        "jobid": 22,
+        "return_message": "1 row",
+        "runid": 300617,
+        "seconds": 0.17,
+        "start_time": "2026-12-08T04:00:00.289412+00:00",
+        "status": "succeeded"
+      },
+      {
         "end_time": "2026-12-07T04:00:00.427554+00:00",
         "jobid": 22,
         "return_message": "1 row",
@@ -519,12 +528,12 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-05T04:00:00.709488+00:00",
-        "jobid": 22,
+        "end_time": "2026-12-08T04:05:00.290648+00:00",
+        "jobid": 23,
         "return_message": "1 row",
-        "runid": 291444,
-        "seconds": 0.11,
-        "start_time": "2026-12-05T04:00:00.598108+00:00",
+        "runid": 300632,
+        "seconds": 0.03,
+        "start_time": "2026-12-08T04:05:00.261432+00:00",
         "status": "succeeded"
       },
       {
@@ -546,12 +555,12 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-05T04:05:00.361033+00:00",
-        "jobid": 23,
-        "return_message": "1 row",
-        "runid": 291459,
-        "seconds": 0.04,
-        "start_time": "2026-12-05T04:05:00.319057+00:00",
+        "end_time": "2026-12-08T04:30:01.146815+00:00",
+        "jobid": 24,
+        "return_message": "DELETE 3051",
+        "runid": 300684,
+        "seconds": 0.82,
+        "start_time": "2026-12-08T04:30:00.326464+00:00",
         "status": "succeeded"
       },
       {
@@ -570,24 +579,6 @@
         "runid": 294568,
         "seconds": 0.76,
         "start_time": "2026-12-06T04:30:00.255149+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-05T04:30:01.377984+00:00",
-        "jobid": 24,
-        "return_message": "DELETE 3054",
-        "runid": 291511,
-        "seconds": 0.89,
-        "start_time": "2026-12-05T04:30:00.485654+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-01T06:00:00.481818+00:00",
-        "jobid": 25,
-        "return_message": "1 row",
-        "runid": 279479,
-        "seconds": 0.14,
-        "start_time": "2026-12-01T06:00:00.340056+00:00",
         "status": "succeeded"
       },
       {
@@ -636,57 +627,57 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:28:00.083371+00:00",
+        "end_time": "2026-12-08T11:05:00.490163+00:00",
         "jobid": 30,
         "return_message": "1 row",
-        "runid": 300547,
+        "runid": 301524,
         "seconds": 0.01,
-        "start_time": "2026-12-08T03:28:00.073128+00:00",
+        "start_time": "2026-12-08T11:05:00.476726+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:27:00.048602+00:00",
+        "end_time": "2026-12-08T11:04:00.458777+00:00",
         "jobid": 30,
         "return_message": "1 row",
-        "runid": 300546,
-        "seconds": 0,
-        "start_time": "2026-12-08T03:27:00.044550+00:00",
+        "runid": 301520,
+        "seconds": 0.06,
+        "start_time": "2026-12-08T11:04:00.401328+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:26:00.220527+00:00",
+        "end_time": "2026-12-08T11:03:00.128618+00:00",
         "jobid": 30,
         "return_message": "1 row",
-        "runid": 300545,
+        "runid": 301519,
+        "seconds": 0.01,
+        "start_time": "2026-12-08T11:03:00.117769+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T11:05:00.497037+00:00",
+        "jobid": 31,
+        "return_message": "1 row",
+        "runid": 301525,
         "seconds": 0.02,
-        "start_time": "2026-12-08T03:26:00.195893+00:00",
+        "start_time": "2026-12-08T11:05:00.472282+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:25:01.041596+00:00",
+        "end_time": "2026-12-08T11:00:00.286403+00:00",
         "jobid": 31,
         "return_message": "1 row",
-        "runid": 300544,
-        "seconds": 0.04,
-        "start_time": "2026-12-08T03:25:00.998438+00:00",
+        "runid": 301516,
+        "seconds": 0.05,
+        "start_time": "2026-12-08T11:00:00.237143+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:20:00.210337+00:00",
+        "end_time": "2026-12-08T10:55:00.456601+00:00",
         "jobid": 31,
         "return_message": "1 row",
-        "runid": 300535,
-        "seconds": 0.02,
-        "start_time": "2026-12-08T03:20:00.186023+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:15:00.376406+00:00",
-        "jobid": 31,
-        "return_message": "1 row",
-        "runid": 300525,
-        "seconds": 0.03,
-        "start_time": "2026-12-08T03:15:00.350290+00:00",
+        "runid": 301502,
+        "seconds": 0.01,
+        "start_time": "2026-12-08T10:55:00.442173+00:00",
         "status": "succeeded"
       },
       {
@@ -726,57 +717,57 @@
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:15:00.369202+00:00",
+        "end_time": "2026-12-08T11:00:00.294146+00:00",
         "jobid": 34,
         "return_message": "1 row",
-        "runid": 300523,
+        "runid": 301514,
+        "seconds": 0.06,
+        "start_time": "2026-12-08T11:00:00.238879+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:45:01.067512+00:00",
+        "jobid": 34,
+        "return_message": "1 row",
+        "runid": 301482,
+        "seconds": 0.15,
+        "start_time": "2026-12-08T10:45:00.921421+00:00",
+        "status": "succeeded"
+      },
+      {
+        "end_time": "2026-12-08T10:30:00.271683+00:00",
+        "jobid": 34,
+        "return_message": "1 row",
+        "runid": 301451,
         "seconds": 0.02,
-        "start_time": "2026-12-08T03:15:00.344499+00:00",
+        "start_time": "2026-12-08T10:30:00.252872+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:00:00.420682+00:00",
-        "jobid": 34,
-        "return_message": "1 row",
-        "runid": 300491,
-        "seconds": 0.04,
-        "start_time": "2026-12-08T03:00:00.381595+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T02:45:00.359033+00:00",
-        "jobid": 34,
-        "return_message": "1 row",
-        "runid": 300457,
-        "seconds": 0.04,
-        "start_time": "2026-12-08T02:45:00.323356+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-08T03:15:00.396329+00:00",
+        "end_time": "2026-12-08T11:00:00.304856+00:00",
         "jobid": 35,
         "return_message": "1 row",
-        "runid": 300524,
-        "seconds": 0.05,
-        "start_time": "2026-12-08T03:15:00.349110+00:00",
+        "runid": 301515,
+        "seconds": 0.06,
+        "start_time": "2026-12-08T11:00:00.247825+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T03:00:00.433296+00:00",
+        "end_time": "2026-12-08T10:45:01.099308+00:00",
         "jobid": 35,
         "return_message": "1 row",
-        "runid": 300492,
-        "seconds": 0.05,
-        "start_time": "2026-12-08T03:00:00.386378+00:00",
+        "runid": 301483,
+        "seconds": 0.18,
+        "start_time": "2026-12-08T10:45:00.914381+00:00",
         "status": "succeeded"
       },
       {
-        "end_time": "2026-12-08T02:45:00.380933+00:00",
+        "end_time": "2026-12-08T10:30:00.293763+00:00",
         "jobid": 35,
         "return_message": "1 row",
-        "runid": 300458,
-        "seconds": 0.07,
-        "start_time": "2026-12-08T02:45:00.312120+00:00",
+        "runid": 301452,
+        "seconds": 0.03,
+        "start_time": "2026-12-08T10:30:00.259071+00:00",
         "status": "succeeded"
       },
       {
@@ -816,6 +807,15 @@
         "status": "succeeded"
       },
       {
+        "end_time": "2026-12-08T06:20:01.181438+00:00",
+        "jobid": 66,
+        "return_message": "0 rows",
+        "runid": 300920,
+        "seconds": 1.06,
+        "start_time": "2026-12-08T06:20:00.123087+00:00",
+        "status": "succeeded"
+      },
+      {
         "end_time": "2026-12-08T00:20:01.213725+00:00",
         "jobid": 66,
         "return_message": "0 rows",
@@ -831,15 +831,6 @@
         "runid": 299389,
         "seconds": 0.89,
         "start_time": "2026-12-07T18:20:00.225083+00:00",
-        "status": "succeeded"
-      },
-      {
-        "end_time": "2026-12-07T12:20:00.550678+00:00",
-        "jobid": 66,
-        "return_message": "0 rows",
-        "runid": 298628,
-        "seconds": 0.28,
-        "start_time": "2026-12-07T12:20:00.268329+00:00",
         "status": "succeeded"
       }
     ],
@@ -867,7 +858,7 @@
           "usename": "authenticator"
         },
         {
-          "n": 1,
+          "n": 2,
           "state": "idle",
           "usename": "pgbouncer"
         },
@@ -885,13 +876,18 @@
           "n": 1,
           "state": null,
           "usename": "supabase_admin"
+        },
+        {
+          "n": 1,
+          "state": "idle",
+          "usename": "supabase_storage_admin"
         }
       ],
-      "database_bytes": 51047571,
+      "database_bytes": 51113107,
       "queues": [],
       "schema_bytes": [
         {
-          "bytes": 13017088,
+          "bytes": 13033472,
           "schema": "public"
         },
         {
@@ -914,12 +910,12 @@
           "total_ms": 1049077
         },
         {
-          "calls": 28091,
-          "mean_ms": 12.68,
+          "calls": 28183,
+          "mean_ms": 12.72,
           "query": "SELECT public.close_expired_auctions()",
           "role": "postgres",
-          "rows": 28091,
-          "total_ms": 356053
+          "rows": 28183,
+          "total_ms": 358524
         },
         {
           "calls": 763,
@@ -930,36 +926,36 @@
           "total_ms": 328754
         },
         {
-          "calls": 28091,
-          "mean_ms": 10.83,
+          "calls": 28183,
+          "mean_ms": 10.86,
           "query": "SELECT public.auto_lock_prediction_markets()",
           "role": "postgres",
-          "rows": 28091,
-          "total_ms": 304159
+          "rows": 28183,
+          "total_ms": 306205
         },
         {
-          "calls": 24654,
-          "mean_ms": 11.38,
+          "calls": 25234,
+          "mean_ms": 11.39,
           "query": "SELECT net.http_post( url := (SELECT value FROM _internal.dispatch_config WHERE key = $1) || $2, headers := jsonb_build_object( $3, $4, $5, (SELECT value FROM _internal.dispatch_config WHERE key = $6) ), body := $7::json",
           "role": "postgres",
-          "rows": 24654,
-          "total_ms": 280530
+          "rows": 25234,
+          "total_ms": 287487
         },
         {
-          "calls": 329,
-          "mean_ms": 667.12,
+          "calls": 330,
+          "mean_ms": 668.11,
           "query": "SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE",
           "role": "postgres",
-          "rows": 30504,
-          "total_ms": 219482
+          "rows": 30596,
+          "total_ms": 220477
         },
         {
-          "calls": 337,
-          "mean_ms": 612.57,
+          "calls": 338,
+          "mean_ms": 612.68,
           "query": "SELECT cp.table_schema AS schema, cp.table_name AS \"table\", cp.column_name AS \"column\", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ",
           "role": "postgres",
-          "rows": 5127,
-          "total_ms": 206437
+          "rows": 5143,
+          "total_ms": 207086
         },
         {
           "calls": 334,
@@ -970,44 +966,44 @@
           "total_ms": 184590
         },
         {
-          "calls": 9363,
-          "mean_ms": 18.65,
+          "calls": 9394,
+          "mean_ms": 18.7,
           "query": "SELECT public.check_prediction_markets_health()",
           "role": "postgres",
-          "rows": 9363,
-          "total_ms": 174604
+          "rows": 9394,
+          "total_ms": 175685
         },
         {
-          "calls": 2338,
-          "mean_ms": 72.65,
+          "calls": 2369,
+          "mean_ms": 72.8,
           "query": "SELECT public.snapshot_push_outbox_health()",
           "role": "postgres",
-          "rows": 2338,
-          "total_ms": 169861
+          "rows": 2369,
+          "total_ms": 172461
         },
         {
-          "calls": 21146,
-          "mean_ms": 7.53,
+          "calls": 21603,
+          "mean_ms": 7.55,
           "query": "WITH pgrst_source AS (SELECT \"pgrst_call\".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"p_limit\" FROM json_to_record(pgrst_payload.json_data) AS _(\"p_limit\" integer) LIMIT $4) pgrst_body , LATERAL \"publ",
           "role": "service_role",
-          "rows": 21146,
-          "total_ms": 159162
+          "rows": 21603,
+          "total_ms": 163141
         },
         {
-          "calls": 17561,
-          "mean_ms": 7.96,
+          "calls": 17929,
+          "mean_ms": 7.99,
           "query": "WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT \"_minutes\", \"_slo\" FROM json_to_record(pgrst_payload.json_data) AS _(\"_minutes\" integer, \"_slo\" numeric) L",
           "role": "service_role",
-          "rows": 17561,
-          "total_ms": 139868
+          "rows": 17929,
+          "total_ms": 143251
         },
         {
-          "calls": 349,
-          "mean_ms": 400.63,
+          "calls": 350,
+          "mean_ms": 400.89,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS \"default\", NULLIF(",
           "role": "postgres",
-          "rows": 927779,
-          "total_ms": 139821
+          "rows": 930442,
+          "total_ms": 140313
         },
         {
           "calls": 763,
@@ -1018,12 +1014,12 @@
           "total_ms": 124756
         },
         {
-          "calls": 349,
-          "mean_ms": 304.68,
+          "calls": 350,
+          "mean_ms": 304.76,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 3141,
-          "total_ms": 106333
+          "rows": 3150,
+          "total_ms": 106667
         }
       ]
     },
@@ -2752,7 +2748,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "cron_job_watch_baseline_pkey",
-        "scans": 632,
+        "scans": 636,
         "schema": "public",
         "table": "cron_job_watch_baseline"
       },
@@ -4408,7 +4404,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_login_attempts_created",
-        "scans": 7777,
+        "scans": 7796,
         "schema": "public",
         "table": "login_attempts"
       },
@@ -4417,7 +4413,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_login_attempts_email",
-        "scans": 2843,
+        "scans": 2848,
         "schema": "public",
         "table": "login_attempts"
       },
@@ -4471,7 +4467,7 @@
         "is_primary": false,
         "is_unique": true,
         "name": "lucky_wheel_payout_snapshots_snapshot_date_key",
-        "scans": 334,
+        "scans": 338,
         "schema": "public",
         "table": "lucky_wheel_payout_snapshots"
       },
@@ -4930,7 +4926,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_notifications_user_timeline",
-        "scans": 864,
+        "scans": 875,
         "schema": "public",
         "table": "notifications"
       },
@@ -5686,7 +5682,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "profiles_pkey",
-        "scans": 38,
+        "scans": 39,
         "schema": "public",
         "table": "profiles"
       },
@@ -5794,7 +5790,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_push_outbox_status",
-        "scans": 38581,
+        "scans": 39495,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -5821,7 +5817,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "push_outbox_pkey",
-        "scans": 174930,
+        "scans": 179500,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -5830,12 +5826,12 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_push_outbox_health_snapshots",
-        "scans": 4584,
+        "scans": 4646,
         "schema": "public",
         "table": "push_outbox_health_snapshots"
       },
       {
-        "bytes": 90112,
+        "bytes": 98304,
         "is_primary": true,
         "is_unique": true,
         "name": "push_outbox_health_snapshots_pkey",
@@ -7261,7 +7257,7 @@
         "is_primary": false,
         "is_unique": true,
         "name": "user_combos_user_id_combo_date_key",
-        "scans": 523,
+        "scans": 524,
         "schema": "public",
         "table": "user_combos"
       },
@@ -7847,7 +7843,7 @@
         "dead_rows": 1,
         "est_rows": 999,
         "heap_bytes": 286720,
-        "idx_scan": 10620,
+        "idx_scan": 10644,
         "index_bytes": 409600,
         "last_autoanalyze": "2026-12-07T16:18:58.652239+00:00",
         "last_autovacuum": null,
@@ -7859,34 +7855,34 @@
       {
         "dead_rows": 0,
         "est_rows": 2142,
-        "heap_bytes": 245760,
-        "idx_scan": 4584,
-        "index_bytes": 204800,
+        "heap_bytes": 253952,
+        "idx_scan": 4646,
+        "index_bytes": 212992,
         "last_autoanalyze": "2026-12-05T21:30:04.677841+00:00",
         "last_autovacuum": "2026-11-26T05:30:16.561446+00:00",
         "name": "push_outbox_health_snapshots",
         "schema": "public",
         "seq_scan": 38,
-        "total_bytes": 491520
+        "total_bytes": 507904
       },
       {
         "dead_rows": 72,
         "est_rows": 114,
         "heap_bytes": 106496,
-        "idx_scan": 217520,
+        "idx_scan": 223004,
         "index_bytes": 114688,
         "last_autoanalyze": "2026-11-30T12:00:42.008188+00:00",
         "last_autovacuum": "2026-11-27T20:08:59.679830+00:00",
         "name": "push_outbox",
         "schema": "public",
-        "seq_scan": 42552,
+        "seq_scan": 43497,
         "total_bytes": 262144
       },
       {
         "dead_rows": 26,
         "est_rows": 100,
         "heap_bytes": 49152,
-        "idx_scan": 1469,
+        "idx_scan": 1480,
         "index_bytes": 122880,
         "last_autoanalyze": "2026-11-24T17:46:35.421852+00:00",
         "last_autovacuum": null,
@@ -7899,13 +7895,13 @@
         "dead_rows": 49,
         "est_rows": 8,
         "heap_bytes": 8192,
-        "idx_scan": 40,
+        "idx_scan": 41,
         "index_bytes": 172032,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "profiles",
         "schema": "public",
-        "seq_scan": 41463,
+        "seq_scan": 41629,
         "total_bytes": 188416
       },
       {
@@ -7931,7 +7927,7 @@
         "last_autovacuum": null,
         "name": "sales_campaigns",
         "schema": "public",
-        "seq_scan": 626,
+        "seq_scan": 634,
         "total_bytes": 131072
       },
       {
@@ -7944,7 +7940,7 @@
         "last_autovacuum": null,
         "name": "announcements",
         "schema": "public",
-        "seq_scan": 773,
+        "seq_scan": 777,
         "total_bytes": 114688
       },
       {
@@ -7996,7 +7992,7 @@
         "last_autovacuum": null,
         "name": "lucky_wheel_spins",
         "schema": "public",
-        "seq_scan": 233,
+        "seq_scan": 235,
         "total_bytes": 114688
       },
       {
@@ -8022,7 +8018,7 @@
         "last_autovacuum": null,
         "name": "board_player_states",
         "schema": "public",
-        "seq_scan": 234,
+        "seq_scan": 236,
         "total_bytes": 106496
       },
       {
@@ -8061,7 +8057,7 @@
         "last_autovacuum": null,
         "name": "audit_logs",
         "schema": "public",
-        "seq_scan": 691,
+        "seq_scan": 694,
         "total_bytes": 98304
       },
       {
@@ -8087,7 +8083,7 @@
         "last_autovacuum": null,
         "name": "departments",
         "schema": "public",
-        "seq_scan": 841,
+        "seq_scan": 854,
         "total_bytes": 98304
       },
       {
@@ -8100,7 +8096,7 @@
         "last_autovacuum": null,
         "name": "learning_trails",
         "schema": "public",
-        "seq_scan": 709,
+        "seq_scan": 720,
         "total_bytes": 98304
       },
       {
@@ -8282,7 +8278,7 @@
         "last_autovacuum": null,
         "name": "climate_surveys",
         "schema": "public",
-        "seq_scan": 1490,
+        "seq_scan": 1521,
         "total_bytes": 81920
       },
       {
@@ -8295,7 +8291,7 @@
         "last_autovacuum": null,
         "name": "league_history",
         "schema": "public",
-        "seq_scan": 126,
+        "seq_scan": 131,
         "total_bytes": 81920
       },
       {
@@ -8308,7 +8304,7 @@
         "last_autovacuum": null,
         "name": "leagues",
         "schema": "public",
-        "seq_scan": 1172,
+        "seq_scan": 1177,
         "total_bytes": 81920
       },
       {
@@ -8341,7 +8337,7 @@
         "dead_rows": 0,
         "est_rows": 95,
         "heap_bytes": 16384,
-        "idx_scan": 334,
+        "idx_scan": 338,
         "index_bytes": 32768,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -8438,7 +8434,7 @@
         "last_autovacuum": null,
         "name": "ai_coach_messages",
         "schema": "public",
-        "seq_scan": 985,
+        "seq_scan": 986,
         "total_bytes": 65536
       },
       {
@@ -8464,7 +8460,7 @@
         "last_autovacuum": null,
         "name": "auctions",
         "schema": "public",
-        "seq_scan": 28151,
+        "seq_scan": 28243,
         "total_bytes": 65536
       },
       {
@@ -8646,7 +8642,7 @@
         "last_autovacuum": null,
         "name": "attendance_records",
         "schema": "public",
-        "seq_scan": 1200,
+        "seq_scan": 1206,
         "total_bytes": 57344
       },
       {
@@ -8698,7 +8694,7 @@
         "last_autovacuum": null,
         "name": "module_progress",
         "schema": "public",
-        "seq_scan": 634,
+        "seq_scan": 635,
         "total_bytes": 57344
       },
       {
@@ -8763,7 +8759,7 @@
         "last_autovacuum": null,
         "name": "trail_enrollments",
         "schema": "public",
-        "seq_scan": 641,
+        "seq_scan": 654,
         "total_bytes": 57344
       },
       {
@@ -8776,7 +8772,7 @@
         "last_autovacuum": null,
         "name": "user_achievements",
         "schema": "public",
-        "seq_scan": 35618,
+        "seq_scan": 35710,
         "total_bytes": 57344
       },
       {
@@ -8815,7 +8811,7 @@
         "last_autovacuum": null,
         "name": "user_leagues",
         "schema": "public",
-        "seq_scan": 448,
+        "seq_scan": 449,
         "total_bytes": 57344
       },
       {
@@ -8958,7 +8954,7 @@
         "last_autovacuum": null,
         "name": "goals",
         "schema": "public",
-        "seq_scan": 786,
+        "seq_scan": 796,
         "total_bytes": 49152
       },
       {
@@ -9023,7 +9019,7 @@
         "last_autovacuum": null,
         "name": "lucky_wheel_prizes",
         "schema": "public",
-        "seq_scan": 123,
+        "seq_scan": 124,
         "total_bytes": 49152
       },
       {
@@ -9062,7 +9058,7 @@
         "last_autovacuum": null,
         "name": "onboarding_progress",
         "schema": "public",
-        "seq_scan": 624,
+        "seq_scan": 627,
         "total_bytes": 49152
       },
       {
@@ -9101,7 +9097,7 @@
         "last_autovacuum": null,
         "name": "pulse_responses",
         "schema": "public",
-        "seq_scan": 78,
+        "seq_scan": 79,
         "total_bytes": 49152
       },
       {
@@ -9114,7 +9110,7 @@
         "last_autovacuum": null,
         "name": "pulse_surveys",
         "schema": "public",
-        "seq_scan": 225,
+        "seq_scan": 229,
         "total_bytes": 49152
       },
       {
@@ -9192,7 +9188,7 @@
         "last_autovacuum": null,
         "name": "task_scores",
         "schema": "public",
-        "seq_scan": 35533,
+        "seq_scan": 35625,
         "total_bytes": 49152
       },
       {
@@ -9231,7 +9227,7 @@
         "last_autovacuum": null,
         "name": "user_challenges",
         "schema": "public",
-        "seq_scan": 672,
+        "seq_scan": 674,
         "total_bytes": 49152
       },
       {
@@ -9322,7 +9318,7 @@
         "last_autovacuum": null,
         "name": "enps_surveys",
         "schema": "public",
-        "seq_scan": 590,
+        "seq_scan": 593,
         "total_bytes": 40960
       },
       {
@@ -9413,7 +9409,7 @@
         "last_autovacuum": null,
         "name": "org_members",
         "schema": "public",
-        "seq_scan": 2059,
+        "seq_scan": 2113,
         "total_bytes": 40960
       },
       {
@@ -9426,7 +9422,7 @@
         "last_autovacuum": null,
         "name": "postmortem_actions",
         "schema": "public",
-        "seq_scan": 162,
+        "seq_scan": 163,
         "total_bytes": 40960
       },
       {
@@ -9465,14 +9461,14 @@
         "last_autovacuum": null,
         "name": "user_certifications",
         "schema": "public",
-        "seq_scan": 270,
+        "seq_scan": 272,
         "total_bytes": 40960
       },
       {
         "dead_rows": 1,
         "est_rows": 20,
         "heap_bytes": 8192,
-        "idx_scan": 525,
+        "idx_scan": 526,
         "index_bytes": 32768,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -9491,7 +9487,7 @@
         "last_autovacuum": null,
         "name": "user_roles",
         "schema": "public",
-        "seq_scan": 5696,
+        "seq_scan": 5767,
         "total_bytes": 40960
       },
       {
@@ -9517,7 +9513,7 @@
         "last_autovacuum": null,
         "name": "webhook_idempotency",
         "schema": "public",
-        "seq_scan": 1550,
+        "seq_scan": 1554,
         "total_bytes": 40960
       },
       {
@@ -9530,7 +9526,7 @@
         "last_autovacuum": null,
         "name": "dispatch_config",
         "schema": "_internal",
-        "seq_scan": 33081,
+        "seq_scan": 34241,
         "total_bytes": 32768
       },
       {
@@ -9673,7 +9669,7 @@
         "last_autovacuum": null,
         "name": "certifications",
         "schema": "public",
-        "seq_scan": 55,
+        "seq_scan": 63,
         "total_bytes": 32768
       },
       {
@@ -9693,13 +9689,13 @@
         "dead_rows": 6,
         "est_rows": 2,
         "heap_bytes": 8192,
-        "idx_scan": 632,
+        "idx_scan": 636,
         "index_bytes": 16384,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "cron_job_watch_baseline",
         "schema": "public",
-        "seq_scan": 47,
+        "seq_scan": 48,
         "total_bytes": 32768
       },
       {
@@ -9855,7 +9851,7 @@
         "last_autovacuum": null,
         "name": "lucky_wheel_settings",
         "schema": "public",
-        "seq_scan": 123,
+        "seq_scan": 124,
         "total_bytes": 32768
       },
       {
@@ -10011,7 +10007,7 @@
         "last_autovacuum": null,
         "name": "shop_rewards",
         "schema": "public",
-        "seq_scan": 144,
+        "seq_scan": 148,
         "total_bytes": 32768
       },
       {
@@ -10024,7 +10020,7 @@
         "last_autovacuum": null,
         "name": "trail_prerequisites",
         "schema": "public",
-        "seq_scan": 17,
+        "seq_scan": 26,
         "total_bytes": 32768
       },
       {
@@ -10076,7 +10072,7 @@
         "last_autovacuum": null,
         "name": "webauthn_challenges",
         "schema": "public",
-        "seq_scan": 3115,
+        "seq_scan": 3123,
         "total_bytes": 32768
       },
       {
@@ -10102,7 +10098,7 @@
         "last_autovacuum": null,
         "name": "webhook_subscriptions",
         "schema": "public",
-        "seq_scan": 1521,
+        "seq_scan": 1552,
         "total_bytes": 32768
       },
       {
@@ -10115,7 +10111,7 @@
         "last_autovacuum": null,
         "name": "weekly_challenges",
         "schema": "public",
-        "seq_scan": 1247,
+        "seq_scan": 1251,
         "total_bytes": 32768
       },
       {
@@ -10167,7 +10163,7 @@
         "last_autovacuum": null,
         "name": "announcement_reactions",
         "schema": "public",
-        "seq_scan": 74,
+        "seq_scan": 75,
         "total_bytes": 24576
       },
       {
@@ -10180,7 +10176,7 @@
         "last_autovacuum": null,
         "name": "api_request_logs",
         "schema": "public",
-        "seq_scan": 17612,
+        "seq_scan": 17980,
         "total_bytes": 24576
       },
       {
@@ -10245,7 +10241,7 @@
         "last_autovacuum": null,
         "name": "celebrations",
         "schema": "public",
-        "seq_scan": 1336,
+        "seq_scan": 1347,
         "total_bytes": 24576
       },
       {
@@ -10323,7 +10319,7 @@
         "last_autovacuum": null,
         "name": "department_missions",
         "schema": "public",
-        "seq_scan": 1239,
+        "seq_scan": 1249,
         "total_bytes": 24576
       },
       {
@@ -10440,7 +10436,7 @@
         "last_autovacuum": null,
         "name": "mood_entries",
         "schema": "public",
-        "seq_scan": 1064,
+        "seq_scan": 1079,
         "total_bytes": 24576
       },
       {
@@ -10583,7 +10579,7 @@
         "last_autovacuum": null,
         "name": "prediction_markets",
         "schema": "public",
-        "seq_scan": 37507,
+        "seq_scan": 37630,
         "total_bytes": 24576
       },
       {
@@ -10622,7 +10618,7 @@
         "last_autovacuum": null,
         "name": "quest_assignments",
         "schema": "public",
-        "seq_scan": 145,
+        "seq_scan": 146,
         "total_bytes": 24576
       },
       {
@@ -10726,7 +10722,7 @@
         "last_autovacuum": null,
         "name": "user_positions",
         "schema": "public",
-        "seq_scan": 35541,
+        "seq_scan": 35633,
         "total_bytes": 24576
       },
       {
@@ -10765,7 +10761,7 @@
         "last_autovacuum": null,
         "name": "user_two_factor",
         "schema": "public",
-        "seq_scan": 1962,
+        "seq_scan": 2014,
         "total_bytes": 24576
       },
       {
@@ -10791,7 +10787,7 @@
         "last_autovacuum": null,
         "name": "webhook_delivery_logs",
         "schema": "public",
-        "seq_scan": 17840,
+        "seq_scan": 18210,
         "total_bytes": 24576
       },
       {
@@ -10817,7 +10813,7 @@
         "last_autovacuum": null,
         "name": "announcement_reads",
         "schema": "public",
-        "seq_scan": 74,
+        "seq_scan": 75,
         "total_bytes": 16384
       },
       {
@@ -10830,7 +10826,7 @@
         "last_autovacuum": null,
         "name": "attendance_settings",
         "schema": "public",
-        "seq_scan": 583,
+        "seq_scan": 586,
         "total_bytes": 16384
       },
       {
@@ -10843,7 +10839,7 @@
         "last_autovacuum": null,
         "name": "attendance_streaks",
         "schema": "public",
-        "seq_scan": 1216,
+        "seq_scan": 1224,
         "total_bytes": 16384
       },
       {
@@ -10960,7 +10956,7 @@
         "last_autovacuum": null,
         "name": "seasonal_events",
         "schema": "public",
-        "seq_scan": 640,
+        "seq_scan": 645,
         "total_bytes": 16384
       }
     ]

@@ -845,7 +845,7 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 461,
+   "linhas": 474,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAssignUserPosition",
@@ -1043,7 +1043,7 @@
     "AICoachDialog"
    ],
    "export_default": null,
-   "linhas": 485,
+   "linhas": 518,
    "dominio": "components",
    "hooks_locais": [
     "useAICoach",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2067fb4c55c7876eb57776aecf823f6d69f1b102",
+  "sha": "6b6f6569df7788843355bb779ab61358c6016746",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 00:05 UTC",
-  "files_total": 2118,
-  "code_files": 1993,
-  "code_lines": 341800
+  "generated_at": "2026-12-08 11:06 UTC",
+  "files_total": 2120,
+  "code_files": 1995,
+  "code_lines": 341953
  },
  "version": "1.3.2",
- "facts_hash": "3978b5b6929e5235",
+ "facts_hash": "367e5b26e790abca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 839,
-   ".tsx": 776,
+   ".tsx": 778,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -55472,7 +55472,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 87027,
+   "lines": 87073,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56650,8 +56650,8 @@
   },
   {
    "module": "src/test",
-   "files": 506,
-   "lines": 65917,
+   "files": 508,
+   "lines": 66024,
    "tables": [
     "enps_responses",
     "kudos",
@@ -56711,6 +56711,7 @@
     "src/test/activityReactionsService.test.ts",
     "src/test/adminLazyPorAba129.test.ts",
     "src/test/adminService.test.ts",
+    "src/test/aiCoachCopiarResposta.test.tsx",
     "src/test/aiCoachService.test.ts",
     "src/test/aiCourseBuilderService.test.ts",
     "src/test/altoContrastePorTokens.test.ts",
@@ -56778,8 +56779,7 @@
     "src/test/bundleHomeAdiada124.test.ts",
     "src/test/buscaGlobalDestino.test.tsx",
     "src/test/buscaGlobalQuestDestacada.test.tsx",
-    "src/test/buscaMobileEstados172.test.tsx",
-    "src/test/buscaPorPapel179.test.tsx"
+    "src/test/buscaMobileEstados172.test.tsx"
    ]
   },
   {
@@ -80456,6 +80456,12 @@
    {
     "file": "src/components/AICoachDialog.tsx",
     "field": "role",
+    "value": "assistant",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/AICoachDialog.tsx",
+    "field": "role",
     "value": "user",
     "kind": "compara"
    },
@@ -90694,6 +90700,18 @@
     "name": "getUserSignups propaga erro"
    },
    {
+    "file": "src/test/aiCoachCopiarResposta.test.tsx",
+    "name": "resposta do AI coach"
+   },
+   {
+    "file": "src/test/aiCoachCopiarResposta.test.tsx",
+    "name": "oferece copiar a resposta e tentar de novo"
+   },
+   {
+    "file": "src/test/aiCoachCopiarResposta.test.tsx",
+    "name": "tentar de novo reenvia a ultima pergunta"
+   },
+   {
     "file": "src/test/aiCoachService.test.ts",
     "name": "aiCoachService — leitura"
    },
@@ -94752,6 +94770,18 @@
    {
     "file": "src/test/cargaUnica.test.ts",
     "name": "o esqueleto nao desenha sidebar (so / e /perfil tem) e se anuncia ao leitor de tela"
+   },
+   {
+    "file": "src/test/cargoDialogoTela.test.tsx",
+    "name": "cadastro de cargo"
+   },
+   {
+    "file": "src/test/cargoDialogoTela.test.tsx",
+    "name": "o botao Novo cargo abre o formulario de cargo"
+   },
+   {
+    "file": "src/test/cargoDialogoTela.test.tsx",
+    "name": "salvar o formulario envia o cargo para o banco"
    },
    {
     "file": "src/test/carregamentoPadronizado.test.tsx",
@@ -145844,7 +145874,7 @@
   },
   "src/components/AICoachDialog.tsx": {
    "path": "src/components/AICoachDialog.tsx",
-   "lines": 485,
+   "lines": 518,
    "exports": [
     "function AICoachDialog"
    ],
@@ -145879,6 +145909,11 @@
     {
      "field": "role",
      "value": "user",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "assistant",
      "kind": "compara"
     },
     {
@@ -148245,7 +148280,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 461,
+   "lines": 474,
    "exports": [
     "const PositionsManager"
    ],
@@ -175068,6 +175103,16 @@
     "getUserSignups propaga erro"
    ]
   },
+  "src/test/aiCoachCopiarResposta.test.tsx": {
+   "path": "src/test/aiCoachCopiarResposta.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "resposta do AI coach",
+    "oferece copiar a resposta e tentar de novo",
+    "tentar de novo reenvia a ultima pergunta"
+   ]
+  },
   "src/test/aiCoachService.test.ts": {
    "path": "src/test/aiCoachService.test.ts",
    "lines": 101,
@@ -176896,6 +176941,16 @@
     "o Suspense de rota cai no esqueleto, nao no splash de tela cheia",
     "as paginas com spinner proprio passam pelo esqueleto",
     "o esqueleto nao desenha sidebar (so / e /perfil tem) e se anuncia ao leitor de tela"
+   ]
+  },
+  "src/test/cargoDialogoTela.test.tsx": {
+   "path": "src/test/cargoDialogoTela.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "cadastro de cargo",
+    "o botao Novo cargo abre o formulario de cargo",
+    "salvar o formulario envia o cargo para o banco"
    ]
   },
   "src/test/carregamentoPadronizado.test.tsx": {
@@ -190352,10 +190407,22 @@
   }
  },
  "git": {
-  "sha": "2067fb4c55c7876eb57776aecf823f6d69f1b102",
+  "sha": "6b6f6569df7788843355bb779ab61358c6016746",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6b6f656",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)",
+    "files": [
+     "src/components/AICoachDialog.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/test/aiCoachCopiarResposta.test.tsx",
+     "src/test/cargoDialogoTela.test.tsx"
+    ]
+   },
    {
     "sha": "2067fb4",
     "date": "2026-12-07",
@@ -190749,45 +190816,17 @@
     "files": [
      "src/test/telasDiarias177.test.tsx"
     ]
-   },
-   {
-    "sha": "2a9b750",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "perf(sessao): usar sessao em memoria nos servicos em vez de GET /auth/v1/user (etapa 38) (#596)",
-    "files": [
-     "src/lib/authSessao.ts",
-     "src/services/aiCourseBuilderService.ts",
-     "src/services/announcementsService.ts",
-     "src/services/bossWinRateGoalService.ts",
-     "src/services/campaignImportService.ts",
-     "src/services/campaignTeamsService.ts",
-     "src/services/celebrationsService.ts",
-     "src/services/checkinsService.ts",
-     "src/services/demographicsService.ts",
-     "src/services/feedbackService.ts",
-     "src/services/goalsService.ts",
-     "src/services/ipWhitelistService.ts",
-     "src/services/leaguesService.ts",
-     "src/services/moodTrackerService.ts",
-     "src/services/oneOnOnePreparationService.ts",
-     "src/services/opinionsService.ts",
-     "src/services/positionsService.ts",
-     "src/services/pulseSurveysService.ts",
-     "src/services/pushHistoryService.ts",
-     "src/services/pushSubscriptionService.ts",
-     "src/services/quizQuestionsService.ts",
-     "src/services/quizService.ts",
-     "src/services/quizStatsService.ts",
-     "src/services/salesCampaignsService.ts",
-     "src/services/savedFiltersService.ts",
-     "src/services/wagerBudgetService.ts",
-     "src/services/wagerIntegrityReviewService.ts",
-     "src/test/usuarioDaSessao38.test.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/AICoachDialog.tsx",
+    2
+   ],
+   [
+    "src/components/admin/PositionsManager.tsx",
+    2
+   ],
    [
     "src/components/Providers.tsx",
     2
@@ -190837,6 +190876,14 @@
     2
    ],
    [
+    "src/test/aiCoachCopiarResposta.test.tsx",
+    1
+   ],
+   [
+    "src/test/cargoDialogoTela.test.tsx",
+    1
+   ],
+   [
     ".impeccable/hook.cache.json",
     1
    ],
@@ -190850,22 +190897,6 @@
    ],
    [
     "src/test/retomadaSegundoPlano171.test.tsx",
-    1
-   ],
-   [
-    ".husky/pre-commit",
-    1
-   ],
-   [
-    "index.html",
-    1
-   ],
-   [
-    "src/components/ui/sonner.tsx",
-    1
-   ],
-   [
-    "src/test/questsService.test.ts",
     1
    ]
   ]
