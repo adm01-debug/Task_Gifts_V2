@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3823aa24d7c137edd645c4ff3b6a79b92af5fd59",
+  "sha": "fb4449a236cfce3ff4be5a62b2b656d9e3eeeac8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 14:00 UTC",
-  "files_total": 2125,
-  "code_files": 1999,
-  "code_lines": 342377
+  "generated_at": "2026-12-08 14:11 UTC",
+  "files_total": 2147,
+  "code_files": 2021,
+  "code_lines": 344664
  },
  "version": "1.3.2",
- "facts_hash": "83f7aca38fb0d754",
+ "facts_hash": "52e2778b5ee41995",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,9 +202,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 842,
-   ".tsx": 779,
-   ".sql": 342,
+   ".ts": 853,
+   ".tsx": 786,
+   ".sql": 346,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -20176,6 +20176,229 @@
     "comment": "Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado.",
     "origin": "migration"
    },
+   "ux_events": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "BIGSERIAL PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "event",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "route_pattern",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "prev_pattern",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "nav_type",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "viewport",
+      "type": "TEXT NOT NULL DEFAULT 'm'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "role",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "release",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "occurred_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT ux_events_viewport_check CHECK (viewport IN ('m', 'd'))",
+     "CONSTRAINT ux_events_route_pattern_check CHECK (char_length(route_pattern) <= 200)",
+     "constraint ux_events_event_check CHECK (event IN ( 'page_view', 'nav_back', 'route_404', 'vital', 'form_start', 'form_submit_ok', 'form_submit_error', 'form_abandon' ))"
+    ],
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql",
+    "comment": "Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria.",
+    "origin": "migration"
+   },
+   "ux_feedback": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "ajudou",
+      "type": "boolean NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "route_pattern",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "viewport",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "release",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "comentario",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT ux_feedback_comentario_tamanho CHECK (comentario IS NULL OR char_length(comentario) <= 280)"
+    ],
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "ux_flow_events": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "flow",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "phase",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "step",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "session_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "viewport",
+      "type": "text NOT NULL DEFAULT 'd'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "occurred_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL DEFAULT auth.uid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT ux_flow_events_flow_check CHECK (flow IN ('resgate', 'ponto', 'kudos', 'trilha_modulo', 'missao_criar'))",
+     "CONSTRAINT ux_flow_events_phase_check CHECK (phase IN ('flow_start', 'flow_step', 'flow_done', 'flow_error'))",
+     "CONSTRAINT ux_flow_events_viewport_check CHECK (viewport IN ('m', 'd'))"
+    ],
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql",
+    "comment": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente.",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -26033,6 +26256,96 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
+   },
+   {
+    "name": "Usuarios logados registram navegacao",
+    "table": "ux_events",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "Admins leem navegacao",
+    "table": "ux_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "Admins limpam navegacao",
+    "table": "ux_events",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "ux_feedback_insert_proprio",
+    "table": "ux_feedback",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "ux_feedback_select_proprio",
+    "table": "ux_feedback",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "ux_feedback_delete_proprio",
+    "table": "ux_feedback",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "flow_events_insert_proprio",
+    "table": "ux_flow_events",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "flow_events_select_proprio_ou_admin",
+    "table": "ux_flow_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "flow_events_delete_proprio_ou_admin",
+    "table": "ux_flow_events",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -36885,6 +37198,54 @@
     "unique": true,
     "where": "WHERE request_id IS NOT NULL",
     "src": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql"
+   },
+   {
+    "name": "idx_ux_events_occurred_at",
+    "table": "ux_events",
+    "columns": "occurred_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "idx_ux_events_rota",
+    "table": "ux_events",
+    "columns": "route_pattern, occurred_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "ux_feedback_rota_idx",
+    "table": "ux_feedback",
+    "columns": "route_pattern, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "ux_feedback_autor_idx",
+    "table": "ux_feedback",
+    "columns": "user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "idx_ux_flow_events_flow_quando",
+    "table": "ux_flow_events",
+    "columns": "flow, occurred_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "idx_ux_flow_events_sessao",
+    "table": "ux_flow_events",
+    "columns": "session_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
    }
   ],
   "cron_jobs": [
@@ -37443,7 +37804,11 @@
    "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
    "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
    "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
+   "supabase/migrations/20261232070000_ux_events_navegacao.sql",
    "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql",
+   "supabase/migrations/20261233070000_ux_feedback_tela.sql",
+   "supabase/migrations/20261234070000_ux_events_todos_os_eventos.sql",
+   "supabase/migrations/20261235070000_ux_flow_events.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -37685,7 +38050,10 @@
    "goal_templates": "enabled",
    "_internal.dispatch_config": "enabled",
    "economy_grants": "enabled",
-   "cron_job_watch_baseline": "enabled"
+   "cron_job_watch_baseline": "enabled",
+   "ux_events": "enabled",
+   "ux_feedback": "enabled",
+   "ux_flow_events": "enabled"
   },
   "grants": [
    {
@@ -47554,6 +47922,54 @@
    },
    {
     "kind": "grant",
+    "privs": "select, delete",
+    "object": "ux_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "ux_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage, select",
+    "object": "ux_events_id_seq",
+    "objkind": "sequence",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "ux_feedback",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "ux_feedback",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "ux_flow_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
@@ -48670,7 +49086,12 @@
    "table:cron_job_watch_baseline": "Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado.",
    "table:shop_purchases": "Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga.",
    "column:shop_purchases.request_id": "Chave de idempotencia enviada por purchase_shop_reward: repetir a mesma chave devolve a compra original em vez de cobrar de novo.",
-   "column:profiles.tour_completed": "Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu."
+   "table:ux_events": "Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria.",
+   "column:ux_events.route_pattern": "Padrao da rota com ids normalizados para :id (/trails/abc123 vira /trails/:id). Nunca guarda query, hash nem id real.",
+   "column:ux_events.nav_type": "PUSH, POP ou REPLACE, direto do useNavigationType.",
+   "column:ux_events.viewport": "m abaixo de 768 px, d a partir disso. Relatorio nunca mistura os dois.",
+   "column:profiles.tour_completed": "Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu.",
+   "table:ux_flow_events": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -48708,7 +49129,7 @@
      "add_coins",
      "add_xp"
     ],
-    "deps_count": 101
+    "deps_count": 105
    },
    {
     "path": "",
@@ -48740,7 +49161,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 95
+    "deps_count": 98
    },
    {
     "path": "",
@@ -48760,7 +49181,20 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 91
+    "deps_count": 94
+   },
+   {
+    "path": "",
+    "file": "src/pages/AdminSaudeNavegacao.tsx",
+    "component": "AdminSaudeNavegacao",
+    "tables_transitive": [
+     "role_permissions",
+     "roles",
+     "user_roles"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 69
    },
    {
     "path": "",
@@ -48775,7 +49209,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 94
+    "deps_count": 100
    },
    {
     "path": "",
@@ -48793,7 +49227,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 98
+    "deps_count": 100
    },
    {
     "path": "",
@@ -48812,7 +49246,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 80
+    "deps_count": 84
    },
    {
     "path": "",
@@ -48852,7 +49286,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 107
+    "deps_count": 110
    },
    {
     "path": "",
@@ -48891,7 +49325,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 101
+    "deps_count": 104
    },
    {
     "path": "",
@@ -48930,7 +49364,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 103
+    "deps_count": 106
    },
    {
     "path": "",
@@ -48976,7 +49410,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 87
+    "deps_count": 91
    },
    {
     "path": "",
@@ -48995,7 +49429,7 @@
      "get_or_create_bingo_card",
      "sync_bingo_card"
     ],
-    "deps_count": 84
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49027,7 +49461,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 89
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49054,7 +49488,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 97
+    "deps_count": 101
    },
    {
     "path": "",
@@ -49079,7 +49513,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 115
+    "deps_count": 118
    },
    {
     "path": "",
@@ -49202,7 +49636,7 @@
      "propose_card_trade",
      "respond_card_trade"
     ],
-    "deps_count": 93
+    "deps_count": 97
    },
    {
     "path": "",
@@ -49254,7 +49688,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -49287,7 +49721,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 108
+    "deps_count": 111
    },
    {
     "path": "",
@@ -49317,7 +49751,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 114
+    "deps_count": 116
    },
    {
     "path": "",
@@ -49347,7 +49781,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 105
+    "deps_count": 107
    },
    {
     "path": "",
@@ -49381,7 +49815,7 @@
      "get_engagement_pillar_scores",
      "submit_engagement_answer"
     ],
-    "deps_count": 96
+    "deps_count": 98
    },
    {
     "path": "",
@@ -49407,7 +49841,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty"
     ],
-    "deps_count": 104
+    "deps_count": 107
    },
    {
     "path": "",
@@ -49427,7 +49861,7 @@
      "get_wager_leaderboard",
      "submit_daily_wager"
     ],
-    "deps_count": 87
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49458,7 +49892,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 99
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49484,7 +49918,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 100
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49501,7 +49935,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 97
+    "deps_count": 101
    },
    {
     "path": "",
@@ -49525,7 +49959,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 87
+    "deps_count": 91
    },
    {
     "path": "",
@@ -49551,7 +49985,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 82
+    "deps_count": 86
    },
    {
     "path": "",
@@ -49590,7 +50024,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 100
+    "deps_count": 103
    },
    {
     "path": "",
@@ -49618,7 +50052,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 86
+    "deps_count": 89
    },
    {
     "path": "",
@@ -49689,7 +50123,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 261
+    "deps_count": 263
    },
    {
     "path": "",
@@ -49706,7 +50140,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 89
+    "deps_count": 93
    },
    {
     "path": "",
@@ -49751,7 +50185,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 112
+    "deps_count": 115
    },
    {
     "path": "",
@@ -49771,7 +50205,7 @@
      "finish_lightning_round",
      "start_lightning_round"
     ],
-    "deps_count": 84
+    "deps_count": 88
    },
    {
     "path": "",
@@ -49798,7 +50232,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 108
+    "deps_count": 112
    },
    {
     "path": "",
@@ -49825,7 +50259,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 103
+    "deps_count": 107
    },
    {
     "path": "",
@@ -49895,7 +50329,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 161
+    "deps_count": 164
    },
    {
     "path": "",
@@ -49917,7 +50351,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 89
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49939,7 +50373,7 @@
      "get_memory_leaderboard",
      "start_memory_session"
     ],
-    "deps_count": 88
+    "deps_count": 92
    },
    {
     "path": "",
@@ -49970,7 +50404,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 102
+    "deps_count": 106
    },
    {
     "path": "",
@@ -49986,7 +50420,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 97
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50019,7 +50453,7 @@
      "get_nr1_risk_matrix",
      "get_nr1_summary"
     ],
-    "deps_count": 93
+    "deps_count": 96
    },
    {
     "path": "",
@@ -50042,7 +50476,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 100
+    "deps_count": 102
    },
    {
     "path": "",
@@ -50075,7 +50509,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 96
+    "deps_count": 99
    },
    {
     "path": "",
@@ -50090,7 +50524,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 87
+    "deps_count": 91
    },
    {
     "path": "",
@@ -50134,7 +50568,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 129
+    "deps_count": 132
    },
    {
     "path": "",
@@ -50185,7 +50619,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 136
+    "deps_count": 139
    },
    {
     "path": "",
@@ -50228,7 +50662,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 144
+    "deps_count": 147
    },
    {
     "path": "",
@@ -50299,7 +50733,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 187
+    "deps_count": 190
    },
    {
     "path": "",
@@ -50351,7 +50785,7 @@
      "quiz_fifty_fifty",
      "verify_certificate"
     ],
-    "deps_count": 112
+    "deps_count": 114
    },
    {
     "path": "",
@@ -50378,7 +50812,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 97
+    "deps_count": 101
    },
    {
     "path": "",
@@ -50505,7 +50939,7 @@
      "grant_scratch_card",
      "reveal_scratch_card"
     ],
-    "deps_count": 83
+    "deps_count": 87
    },
    {
     "path": "",
@@ -50585,7 +51019,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 86
+    "deps_count": 90
    },
    {
     "path": "",
@@ -50609,7 +51043,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 97
+    "deps_count": 100
    },
    {
     "path": "",
@@ -50641,7 +51075,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 103
+    "deps_count": 109
    },
    {
     "path": "",
@@ -50675,7 +51109,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 102
+    "deps_count": 104
    },
    {
     "path": "",
@@ -50694,7 +51128,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 109
+    "deps_count": 112
    },
    {
     "path": "",
@@ -50709,7 +51143,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 97
+    "deps_count": 99
    },
    {
     "path": "",
@@ -50730,7 +51164,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 86
+    "deps_count": 90
    },
    {
     "path": "",
@@ -50773,7 +51207,7 @@
      "increment_streak",
      "verify_certificate"
     ],
-    "deps_count": 108
+    "deps_count": 111
    },
    {
     "path": "",
@@ -50800,7 +51234,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 111
+    "deps_count": 114
    },
    {
     "path": "",
@@ -50878,7 +51312,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 104
+    "deps_count": 108
    },
    {
     "path": "/eventos/:eventId",
@@ -50943,7 +51377,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 99
+    "deps_count": 102
    },
    {
     "path": "/reset-password",
@@ -50971,7 +51405,8 @@
      "audit_logs",
      "profiles",
      "shop_purchases",
-     "user_certifications"
+     "user_certifications",
+     "ux_events"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -51774,6 +52209,13 @@
    },
    {
     "path": "/",
+    "component": "Outlet",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/navigationGuard200.test.tsx"
+   },
+   {
+    "path": "/",
     "component": "",
     "guard": "",
     "roles": [],
@@ -51924,6 +52366,15 @@
     "component": "RotaProtegida",
     "guard": "",
     "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/admin/saude-navegacao",
+    "component": "PageTransition",
+    "guard": "ProtectedRoute",
+    "roles": [
+     "admin"
+    ],
     "file": "src/App.tsx"
    },
    {
@@ -52851,6 +53302,13 @@
     "file": "scripts/ai-context/gerar.unit.mjs"
    },
    {
+    "path": "outra",
+    "component": "Destino",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/navigationGuard200.test.tsx"
+   },
+   {
     "path": "y",
     "component": "B",
     "guard": "",
@@ -52890,7 +53348,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 500,
+  "components_count": 503,
   "hooks": [
    {
     "name": "useContacts",
@@ -53917,6 +54375,10 @@
     "file": "src/hooks/useFirstTimeIndicator.ts"
    },
    {
+    "name": "useFlow",
+    "file": "src/hooks/useFlow.ts"
+   },
+   {
     "name": "useFormTelemetry",
     "file": "src/hooks/useFormTelemetry.ts"
    },
@@ -54211,6 +54673,10 @@
    {
     "name": "useMoodTracker",
     "file": "src/hooks/useMoodTracker.ts"
+   },
+   {
+    "name": "useNavigationGuard",
+    "file": "src/hooks/useNavigationGuard.ts"
    },
    {
     "name": "useSmartBack",
@@ -54721,6 +55187,10 @@
     "file": "src/hooks/useRetomadaDoSegundoPlano.ts"
    },
    {
+    "name": "useRouteTelemetry",
+    "file": "src/hooks/useRouteTelemetry.ts"
+   },
+   {
     "name": "useRouteTitle",
     "file": "src/hooks/useRouteTitle.ts"
    },
@@ -55181,6 +55651,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/components/rbac/ProtectedRoute.tsx"
    },
    {
@@ -55438,7 +55912,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 625,
+   "lines": 639,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -55471,8 +55945,8 @@
   },
   {
    "module": "src/components",
-   "files": 494,
-   "lines": 87101,
+   "files": 497,
+   "lines": 87511,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55534,10 +56008,10 @@
    "docs": [
     "LanguageSelector.tsx: LanguageSelector Component Allows users to change the application language",
     "SEOHead.tsx: SEOHead Component Provides dynamic meta tags for SEO optimization",
+    "TelemetriaDeNavegacao.tsx: Ranking de rotas navegadas (etapa 193 do plano de UX). Le `ux_events` e responde a pergunta que o admin realmente faz: quais telas o time abre e quais ninguem abre. Sem sessao no front o page_view nao e gravado, entao a base e sempre \"navegacao de quem esta logado\".",
     "DashboardHeader.tsx: Core & Libs",
     "index.ts: Mobile-specific components",
-    "destinosDaBusca.ts: Etapa 173: registro unico de destinos (telas) e acoes da busca. Telas vem do manifesto de rotas (`routeManifest`), que ja' guarda rotulo, nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui. Acoes e sinonimos ficam neste arquivo. A busca oculta o que o papel nao abre (`rotaLib …",
-    "index.ts: Security module components"
+    "destinosDaBusca.ts: Etapa 173: registro unico de destinos (telas) e acoes da busca. Telas vem do manifesto de rotas (`routeManifest`), que ja' guarda rotulo, nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui. Acoes e sinonimos ficam neste arquivo. A busca oculta o que o papel nao abre (`rotaLib …"
    ],
    "deps": [
     "@radix-ui/react-accordion",
@@ -55711,8 +56185,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 150,
-   "lines": 17282,
+   "files": 153,
+   "lines": 17455,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -55853,6 +56327,7 @@
     "src/hooks/useFeedback.ts",
     "src/hooks/useFeedback360.ts",
     "src/hooks/useFirstTimeIndicator.ts",
+    "src/hooks/useFlow.ts",
     "src/hooks/useFormTelemetry.ts",
     "src/hooks/useFuseSearch.ts",
     "src/hooks/useGoalBetFilter.ts",
@@ -55873,8 +56348,7 @@
     "src/hooks/useLuckyWheel.ts",
     "src/hooks/useMemoryGame.ts",
     "src/hooks/useMentorship.ts",
-    "src/hooks/useMinimoVisivel.ts",
-    "src/hooks/useMissions.ts"
+    "src/hooks/useMinimoVisivel.ts"
    ]
   },
   {
@@ -55924,8 +56398,8 @@
   },
   {
    "module": "src/lib",
-   "files": 144,
-   "lines": 24970,
+   "files": 145,
+   "lines": 25177,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -55969,10 +56443,10 @@
     "cardSetRewards.ts: SET_MILESTONES, SetMilestone, COINS_PER_VALUE_POINT, XP_PER_VALUE_POINT, SetMilestoneReward, SetProgress",
     "certificatePdf.ts: CertificatePdfInput, buildVerificationUrl, buildCertificateFileName, generateCertificatePdf, downloadCertificatePdf",
     "climateBenchmark.ts: PillarBenchmarkRow, BenchmarkPosition, PillarBenchmarkComparison, BenchmarkSummary, BENCHMARK_POSITION_LABEL, BENCHMARK_POSITION_CLASS",
+    "coletaDeEventos.ts: TABELA_DE_EVENTOS, INTERVALO_DE_FLUSH_MS, TAMANHO_MAXIMO_DO_LOTE, LinhaDeEvento, segmentoDeViewport, linhaDeEvento",
     "conexaoOnline.ts: conectarOnlineManager",
     "copy.ts: TERMS, Term",
-    "csvExport.ts: toCSV, downloadCSV",
-    "dailyWager.ts: WagerOption, DailyWagerQuestion, DailyWagerEntry, DailyWagerState, parseWagerOptions, parseDailyWager"
+    "csvExport.ts: toCSV, downloadCSV"
    ],
    "docs": [
     "anuncioDeRota.ts: Regiao viva unica da troca de rota (WCAG 2.2 4.1.3). O nó é persistente: quem cria/remove o `role=\"status\"` a cada anúncio deixa vários leitores de tela em silêncio, porque o nó nasce já com o texto. Aqui ele existe desde o primeiro quadro e só o conteúdo muda. Quem avisa o título é quem sabe o títu …",
@@ -56035,6 +56509,7 @@
     "src/lib/cardSetRewards.ts",
     "src/lib/certificatePdf.ts",
     "src/lib/climateBenchmark.ts",
+    "src/lib/coletaDeEventos.ts",
     "src/lib/conexaoOnline.ts",
     "src/lib/copy.ts",
     "src/lib/csvExport.ts",
@@ -56077,14 +56552,13 @@
     "src/lib/logoutCleanup.ts",
     "src/lib/luckyWheelAudit.ts",
     "src/lib/luckyWheelBudget.ts",
-    "src/lib/luckyWheelBudgetWhatIf.ts",
-    "src/lib/luckyWheelComparisonAlerts.ts"
+    "src/lib/luckyWheelBudgetWhatIf.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 88,
-   "lines": 26493,
+   "files": 89,
+   "lines": 26732,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56100,6 +56574,7 @@
     "Achievements.tsx: Achievements",
     "ActionPlans.tsx: ActionPlans",
     "AdminPanel.tsx: AdminPanel",
+    "AdminSaudeNavegacao.tsx: AdminSaudeNavegacao",
     "AdminTelemetria.tsx: TelemetryRow, SeverityFilter, TimeFilter, getTimeThreshold, formatDuration, formatTime",
     "Announcements.tsx: Announcements",
     "ApiKeysAdmin.tsx: ApiKeysAdmin",
@@ -56135,8 +56610,7 @@
     "ExecutiveMonthlyReport.tsx: ExecutiveMonthlyReport",
     "Feedback.tsx: Feedback",
     "ForgotPassword.tsx: ForgotPassword",
-    "Goals.tsx: Goals",
-    "IncidentMetrics.tsx: IncidentMetrics"
+    "Goals.tsx: Goals"
    ],
    "docs": [
     "Index.tsx: Core & Libs"
@@ -56174,6 +56648,7 @@
     "src/pages/Achievements.tsx",
     "src/pages/ActionPlans.tsx",
     "src/pages/AdminPanel.tsx",
+    "src/pages/AdminSaudeNavegacao.tsx",
     "src/pages/AdminTelemetria.tsx",
     "src/pages/Announcements.tsx",
     "src/pages/ApiKeysAdmin.tsx",
@@ -56249,14 +56724,13 @@
     "src/pages/SequenceProcedureAdminPage.tsx",
     "src/pages/Shop.tsx",
     "src/pages/ShopAdmin.tsx",
-    "src/pages/SocialFeed.tsx",
-    "src/pages/Surveys.tsx"
+    "src/pages/SocialFeed.tsx"
    ]
   },
   {
    "module": "src/services",
-   "files": 105,
-   "lines": 23528,
+   "files": 108,
+   "lines": 23923,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56526,6 +57000,7 @@
     "src/services/enpsService.ts",
     "src/services/executiveService.ts",
     "src/services/feedbackService.ts",
+    "src/services/flowService.ts",
     "src/services/goalsService.ts",
     "src/services/highPotentialService.ts",
     "src/services/ipWhitelistService.ts",
@@ -56561,8 +57036,7 @@
     "src/services/questsService.ts",
     "src/services/quizQuestionsService.ts",
     "src/services/quizService.ts",
-    "src/services/quizStatsService.ts",
-    "src/services/rbacService.ts"
+    "src/services/quizStatsService.ts"
    ]
   },
   {
@@ -56650,8 +57124,8 @@
   },
   {
    "module": "src/test",
-   "files": 509,
-   "lines": 66162,
+   "files": 515,
+   "lines": 66667,
    "tables": [
     "enps_responses",
     "kudos",
@@ -56697,7 +57171,8 @@
     "src/integrations",
     "src/lib",
     "src/pages",
-    "src/services"
+    "src/services",
+    "supabase/functions"
    ],
    "file_list": [
     "src/test/a11yHumorETabs.test.ts",
@@ -56828,8 +57303,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 70,
-   "lines": 9502,
+   "files": 71,
+   "lines": 9654,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -56859,6 +57334,7 @@
     "user_combos",
     "user_roles",
     "user_two_factor",
+    "ux_events",
     "webauthn_challenges",
     "webauthn_credentials",
     "webhook_delivery_logs",
@@ -56904,6 +57380,7 @@
     "index.ts: emptyBodyFixtures, fixturesFor, FIXTURE_NAMES",
     "responses.ts: ResponseFixtures, responsesFor",
     "types.ts: InvalidCase, ValidCase, ContractFixtures, UUID_A, UUID_B",
+    "uxRegression.ts: LinhaDeUx, AlertaDeUx, LIMIARES, avaliarRegressaoDeUx",
     "risk.ts: RiskLevel, PurchaseRiskSignals, RiskFactor, PurchaseRiskAssessment, DUAL_APPROVAL_THRESHOLD, clampScore"
    ],
    "docs": [
@@ -56972,6 +57449,7 @@
     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
     "supabase/functions/_shared/contracts/_fixtures/types.ts",
     "supabase/functions/admin-alerts/index.ts",
+    "supabase/functions/admin-alerts/uxRegression.ts",
     "supabase/functions/ai-coach/index.ts",
     "supabase/functions/ai-course-builder/index.ts",
     "supabase/functions/burn-rate-monitor/index.ts",
@@ -56998,8 +57476,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 330,
-   "lines": 44166,
+   "files": 334,
+   "lines": 44358,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59021,6 +59499,11 @@
      "src/services/twoFactorService.ts"
     ]
    },
+   "ux_events": {
+    "select": [
+     "supabase/functions/admin-alerts/index.ts"
+    ]
+   },
    "wager_budget_settings": {
     "select": [
      "src/services/wagerBudgetService.ts"
@@ -60132,6 +60615,11 @@
     "user_id",
     "verified_at"
    ],
+   "ux_events": [
+    "event",
+    "occurred_at",
+    "route_pattern"
+   ],
    "wager_budget_settings": [
     "expected_players",
     "monthly_coin_budget",
@@ -60494,6 +60982,8 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "VITE_APP_VERSION": [
+    "src/App.tsx",
+    "src/components/navigation/ScreenFeedback.tsx",
     "src/main.tsx",
     "vite.config.ts"
    ],
@@ -60524,6 +61014,7 @@
    "VITE_SUPABASE_PUBLISHABLE_KEY": [
     "scripts/maintenance/maintenance.unit.mjs",
     "src/integrations/supabase/client.ts",
+    "src/lib/coletaDeEventos.ts",
     "src/test/setup.ts"
    ],
    "VITE_SUPABASE_URL": [
@@ -60531,6 +61022,7 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "src/hooks/useAICoach.ts",
     "src/integrations/supabase/client.ts",
+    "src/lib/coletaDeEventos.ts",
     "src/test/rls.test.ts",
     "src/test/rpcAccess.test.ts",
     "src/test/setup.ts"
@@ -61293,7 +61785,8 @@
     "campaign_progress_events",
     "push_subscriptions",
     "push_sync_events",
-    "card_set_claims"
+    "card_set_claims",
+    "ux_feedback"
    ],
    "departments": [
     "team_members",
@@ -61660,6 +62153,8 @@
    "user_competency_assessments",
    "user_permission_groups",
    "user_titles",
+   "ux_feedback",
+   "ux_flow_events",
    "webhook_delivery_stats_24h"
   ],
   "columns_unknown": []
@@ -62744,6 +63239,11 @@
     "file": "src/components/luckywheel/LuckyWheelWindowComparison.tsx",
     "field": "coins-per-spin-budget",
     "rules": "disabled=budgetSyncing"
+   },
+   {
+    "file": "src/components/navigation/ScreenFeedback.tsx",
+    "field": "ux-feedback-comentario",
+    "rules": "max"
    },
    {
     "file": "src/components/positions/PositionFormDialog.tsx",
@@ -63836,6 +64336,16 @@
     "file": "src/services/engagementDiagnosticsService.ts",
     "name": "ScoreZone",
     "values": "critical | attention | neutral | good | excellent"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "name": "FaseDeFluxo",
+    "values": "flow_start | flow_step | flow_done | flow_error"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "name": "FLUXOS",
+    "values": "\"resgate\", \"ponto\", \"kudos\", \"trilha_modulo\", \"missao_criar\""
    },
    {
     "file": "src/services/lightningQuizService.ts",
@@ -66599,6 +67109,10 @@
     "text": "Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto)."
    },
    {
+    "file": "src/components/navigation/ScreenFeedback.tsx",
+    "text": "* - No maximo 1 prompt a cada 14 dias por pessoa e 1 por rota a cada 30 dias."
+   },
+   {
     "file": "src/components/prediction/CreateMarketDialog.tsx",
     "text": "* Criação de mercado com validação espelhada do servidor (falha antes do RPC). */"
    },
@@ -67504,6 +68018,10 @@
    },
    {
     "file": "src/lib/trackEventos.ts",
+    "text": "navegador. O .env.example traz \"true\" apenas como documentacao da flag; os"
+   },
+   {
+    "file": "src/lib/trackEventos.ts",
     "text": "Um destino quebrado nao pode derrubar a navegacao nem os outros."
    },
    {
@@ -67759,6 +68277,14 @@
     "text": "de pedido — antes era possível gravar uma avaliação de gestor num ciclo \"Apenas Pares\"."
    },
    {
+    "file": "src/services/flowService.ts",
+    "text": "conversao de NEGOCIO continua vindo das tabelas de dominio (resgates,"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "text": "* Regra de ouro: falha de envio nao pode sumir calada. O `auditService.log`"
+   },
+   {
     "file": "src/services/highPotentialService.ts",
     "text": "Limit to 50 for performance"
    },
@@ -67853,6 +68379,10 @@
    {
     "file": "src/services/salesCampaignsService.ts",
     "text": "Milestone notifications (25/50/75%) — disparadas apenas na transição"
+   },
+   {
+    "file": "src/services/saudeDaNavegacaoService.ts",
+    "text": "proposito: KPI nao pode expor quem navegou."
    },
    {
     "file": "src/services/savedFiltersService.ts",
@@ -68011,6 +68541,18 @@
     "text": "* Caso inválido: payload + campo que deve aparecer em `fields` (com código opcional). */"
    },
    {
+    "file": "supabase/functions/admin-alerts/uxRegression.ts",
+    "text": "* Etapa 198 do PLANO-200-ETAPAS-UX-NAVEGACAO.md — regra de regressao de UX."
+   },
+   {
+    "file": "supabase/functions/admin-alerts/uxRegression.ts",
+    "text": "* Anti-fadiga: uma regra produz no maximo 1 alerta por chamada e o texto e"
+   },
+   {
+    "file": "supabase/functions/admin-alerts/uxRegression.ts",
+    "text": "* Amostra minima para a regra valer — evita alarme de madrugada. */"
+   },
+   {
     "file": "supabase/functions/ai-course-builder/index.ts",
     "text": "JWT validation"
    },
@@ -68105,6 +68647,10 @@
    {
     "file": "supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql",
     "text": "). Preenchido apenas com status = deferred; claim_push_outbox devolve a linha para pending quando vence.';"
+   },
+   {
+    "file": "supabase/migrations/20261232070000_ux_events_navegacao.sql",
+    "text": "Policy de INSERT apenas para `authenticated`: o hook nao enfileira sem"
    }
   ],
   "db_constraints": [
@@ -78789,6 +79335,136 @@
     "rule": "default now()"
    },
    {
+    "table": "ux_events",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "ux_events",
+    "column": "event",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_events",
+    "column": "route_pattern",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_events",
+    "column": "viewport",
+    "rule": "default 'm'"
+   },
+   {
+    "table": "ux_events",
+    "column": "occurred_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ux_events",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ux_events",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ux_events_viewport_check CHECK (viewport IN ('m', 'd'))"
+   },
+   {
+    "table": "ux_events",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ux_events_route_pattern_check CHECK (char_length(route_pattern) <= 200)"
+   },
+   {
+    "table": "ux_events",
+    "column": "(tabela)",
+    "rule": "constraint ux_events_event_check CHECK (event IN ( 'page_view', 'nav_back', 'route_404', 'vital', 'form_start', 'form_submit_ok', 'form_submit_error', 'form_abandon' ))"
+   },
+   {
+    "table": "ux_feedback",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "ux_feedback",
+    "column": "user_id",
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+   },
+   {
+    "table": "ux_feedback",
+    "column": "ajudou",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_feedback",
+    "column": "route_pattern",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_feedback",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ux_feedback",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ux_feedback_comentario_tamanho CHECK (comentario IS NULL OR char_length(comentario) <= 280)"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "flow",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "phase",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "session_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "viewport",
+    "rule": "default 'd'"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "occurred_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "user_id",
+    "rule": "default auth.uid()"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ux_flow_events_flow_check CHECK (flow IN ('resgate', 'ponto', 'kudos', 'trilha_modulo', 'missao_criar'))"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ux_flow_events_phase_check CHECK (phase IN ('flow_start', 'flow_step', 'flow_done', 'flow_error'))"
+   },
+   {
+    "table": "ux_flow_events",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT ux_flow_events_viewport_check CHECK (viewport IN ('m', 'd'))"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -78934,6 +79610,11 @@
     "file": "src/components/admin/UsersManager.tsx",
     "name": "LIMITE_POR_LOTE",
     "value": "200"
+   },
+   {
+    "file": "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx",
+    "name": "MINIMO_PARA_PORCENTAGEM",
+    "value": "5"
    },
    {
     "file": "src/components/auction/AuctionAdminForm.tsx",
@@ -79474,6 +80155,21 @@
     "file": "src/lib/climateBenchmark.ts",
     "name": "DEFAULT_BENCHMARK_COMPANY_SIZE",
     "value": "\"all\""
+   },
+   {
+    "file": "src/lib/coletaDeEventos.ts",
+    "name": "TABELA_DE_EVENTOS",
+    "value": "\"ux_events\""
+   },
+   {
+    "file": "src/lib/coletaDeEventos.ts",
+    "name": "INTERVALO_DE_FLUSH_MS",
+    "value": "10"
+   },
+   {
+    "file": "src/lib/coletaDeEventos.ts",
+    "name": "TAMANHO_MAXIMO_DO_LOTE",
+    "value": "50"
    },
    {
     "file": "src/lib/deviceFingerprint.ts",
@@ -80256,6 +80952,16 @@
     "value": "5"
    },
    {
+    "file": "src/services/flowService.ts",
+    "name": "MINIMO_PARA_FUNIL",
+    "value": "5"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "name": "CHAVE_DA_SESSAO",
+    "value": "\"ux:flow:session\""
+   },
+   {
     "file": "src/services/memoryGameService.ts",
     "name": "DECK_COLUMNS",
     "value": "\"id, title, description, department_id, is_active\""
@@ -80274,6 +80980,31 @@
     "file": "src/services/profilesService.ts",
     "name": "LIMITE_DE_LISTAGEM",
     "value": "1000"
+   },
+   {
+    "file": "src/services/saudeDaNavegacaoService.ts",
+    "name": "MINIMO_PARA_KPI",
+    "value": "5"
+   },
+   {
+    "file": "src/services/uxFeedbackService.ts",
+    "name": "LIMITE_DO_COMENTARIO",
+    "value": "280"
+   },
+   {
+    "file": "src/services/uxFeedbackService.ts",
+    "name": "DIAS_DE_ESPERA_ENTRE_PROMPTS",
+    "value": "14"
+   },
+   {
+    "file": "src/services/uxFeedbackService.ts",
+    "name": "DIAS_DE_SILENCIO_NA_MESMA_ROTA",
+    "value": "30"
+   },
+   {
+    "file": "src/services/uxFeedbackService.ts",
+    "name": "CHAVE_ULTIMO_PROMPT",
+    "value": "\"ux_feedback:ultimo_prompt\""
    },
    {
     "file": "src/services/wagerBudgetService.ts",
@@ -82332,6 +83063,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/navigation/ScreenFeedback.tsx",
+    "field": "estado",
+    "value": "fechado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/navigation/ScreenFeedback.tsx",
+    "field": "estado",
+    "value": "agradecendo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/navigation/ScreenFeedback.tsx",
+    "field": "estado",
+    "value": "perguntando",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/navigation/TopLoadingBar.tsx",
     "field": "status",
     "value": "pending",
@@ -83196,9 +83945,57 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useFlow.ts",
+    "field": "phase",
+    "value": "flow_start",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useFlow.ts",
+    "field": "phase",
+    "value": "flow_step",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useFlow.ts",
+    "field": "phase",
+    "value": "flow_done",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useFlow.ts",
+    "field": "phase",
+    "value": "flow_error",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useMentorship.ts",
     "field": "status",
     "value": "accepted",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useNavigationGuard.ts",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useNavigationGuard.ts",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useNavigationGuard.ts",
+    "field": "state",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useNavigationGuard.ts",
+    "field": "state",
+    "value": "blocked",
     "kind": "compara"
    },
    {
@@ -85614,6 +86411,36 @@
     "kind": "filtra"
    },
    {
+    "file": "src/services/flowService.ts",
+    "field": "phase",
+    "value": "flow_start",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "field": "phase",
+    "value": "flow_done",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "field": "phase",
+    "value": "flow_error",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "field": "phase",
+    "value": "flow_start",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/flowService.ts",
+    "field": "phase",
+    "value": "flow_done",
+    "kind": "compara"
+   },
+   {
     "file": "src/services/goalsService.ts",
     "field": "status",
     "value": "draft",
@@ -86644,6 +87471,18 @@
     "field": "status",
     "value": "active",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/admin-alerts/uxRegression.ts",
+    "field": "type",
+    "value": "ux_rota_nao_encontrada",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/admin-alerts/uxRegression.ts",
+    "field": "type",
+    "value": "ux_volta_rapida",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/ai-coach/index.ts",
@@ -87680,6 +88519,12 @@
     "body": "const sign = value < 0 ? -1 : 1; return (sign * Math.round(Math.abs(value) * 10)) / 10;"
    },
    {
+    "file": "src/lib/coletaDeEventos.ts",
+    "name": "credenciaisDeSaida",
+    "params": "",
+    "body": "url: string; apikey: string; token: string | null"
+   },
+   {
     "file": "src/lib/deepLink.ts",
     "name": "aplicar",
     "params": "",
@@ -88178,6 +89023,12 @@
     "body": "// Confiança cresce com o volume de sinal disponível. const evidence = (s.streak > 0 ? 1 : 0) + (s.questsCompleted7d > 0 ? 1 : 0) + (s.recentXpGain > 0 ? 1 : 0) + (s.punctualityRate > 0 ? 1 : 0); return clamp(0.4 + evidence * 0.15, 0.4, 1);"
    },
    {
+    "file": "src/services/saudeDaNavegacaoService.ts",
+    "name": "score",
+    "params": "l: LinhaDeNavegacao",
+    "body": ""
+   },
+   {
     "file": "src/services/successionService.ts",
     "name": "calculateMatchScore",
     "params": "hipo: HighPotentialScore, _position?: CriticalPosition",
@@ -88424,6 +89275,10 @@
     "line": "const [endDate, setEndDate] = useState(format(addDays(new Date(), 7), \"yyyy-MM-dd\"));"
    },
    {
+    "file": "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx",
+    "line": "const desde = new Date(Date.now() - DIAS[periodo] * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
     "file": "src/components/auth/TwoFactorSetup.tsx",
     "line": "setTimeout(() => setCopiedBackup(false), 2000);"
    },
@@ -88482,6 +89337,10 @@
    {
     "file": "src/components/navigation/CopiarLink.tsx",
     "line": "window.setTimeout(() => setCopiado(false), 2000);"
+   },
+   {
+    "file": "src/components/navigation/ScreenFeedback.tsx",
+    "line": "const temporizador = window.setTimeout(() => { if (!rotaBloqueada(window.location.pathname) && devePerguntar(rota)) { setEstado(\"perguntando\"); } }, 2000);"
    },
    {
     "file": "src/components/quiz/MillionaireQuiz.tsx",
@@ -88922,6 +89781,14 @@
    {
     "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
     "line": "{ nome: \"challenge sem rpId\", payload: { ok: true, challenge: \"abc\", allowCredentials: [], timeout: 60000, userVerification: \"required\" } },"
+   },
+   {
+    "file": "supabase/functions/admin-alerts/index.ts",
+    "line": "const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);"
+   },
+   {
+    "file": "supabase/functions/admin-alerts/index.ts",
+    "line": "const umDiaAntes = new Date(duasHorasAtras.getTime() - 24 * 60 * 60 * 1000);"
    },
    {
     "file": "supabase/functions/churn-prediction/index.ts",
@@ -98736,6 +99603,30 @@
     "name": "trocar o filtro escreve na URL sem empilhar historico"
    },
    {
+    "file": "src/test/flowService199.test.ts",
+    "name": "funil de fluxos (etapa 199)"
+   },
+   {
+    "file": "src/test/flowService199.test.ts",
+    "name": "calcula conclusao e taxa de erro sobre os iniciados"
+   },
+   {
+    "file": "src/test/flowService199.test.ts",
+    "name": "mediana de tempo usa o primeiro start e o primeiro done da mesma sessao"
+   },
+   {
+    "file": "src/test/flowService199.test.ts",
+    "name": "amostra pequena vira null em vez de porcentagem enganosa"
+   },
+   {
+    "file": "src/test/flowService199.test.ts",
+    "name": "falha de envio e contada, nao engolida"
+   },
+   {
+    "file": "src/test/flowService199.test.ts",
+    "name": "registra a fase com sessao e viewport, sem dado pessoal"
+   },
+   {
     "file": "src/test/focoForcedColors.test.ts",
     "name": "Foco visível em cores forçadas (etapa 96)"
    },
@@ -102150,6 +103041,22 @@
    {
     "file": "src/test/navegacaoAtiva.test.ts",
     "name": "nunca marca item que nao casa"
+   },
+   {
+    "file": "src/test/navigationGuard200.test.tsx",
+    "name": "useNavigationGuard (etapa 200)"
+   },
+   {
+    "file": "src/test/navigationGuard200.test.tsx",
+    "name": "bloqueia a navegacao interna e pergunta antes de descartar"
+   },
+   {
+    "file": "src/test/navigationGuard200.test.tsx",
+    "name": "nao pergunta nada quando o formulario esta limpo"
+   },
+   {
+    "file": "src/test/navigationGuard200.test.tsx",
+    "name": "cancelar mantem a pessoa na tela e o texto intacto"
    },
    {
     "file": "src/test/navigationGuardRouter.test.tsx",
@@ -107148,6 +108055,30 @@
     "name": "recompensa copiada herda categoria/preço e zera o estoque"
    },
    {
+    "file": "src/test/saudeDaNavegacao197.test.ts",
+    "name": "resumirNavegacao (etapa 197)"
+   },
+   {
+    "file": "src/test/saudeDaNavegacao197.test.ts",
+    "name": "conta views, 404 e voltas rapidas por rota"
+   },
+   {
+    "file": "src/test/saudeDaNavegacao197.test.ts",
+    "name": "abandono de formulario aparece por rota com o denominador de inicio"
+   },
+   {
+    "file": "src/test/saudeDaNavegacao197.test.ts",
+    "name": "rankeia as problematicas com peso maior para 404 e limita em 10"
+   },
+   {
+    "file": "src/test/saudeDaNavegacao197.test.ts",
+    "name": "rota nula cai em "
+   },
+   {
+    "file": "src/test/saudeDaNavegacao197.test.ts",
+    "name": "MINIMO_PARA_KPI protege metrica com amostra pequena"
+   },
+   {
     "file": "src/test/savedFiltersService.test.ts",
     "name": "savedFiltersService"
    },
@@ -107262,6 +108193,38 @@
    {
     "file": "src/test/scratchCardService.test.ts",
     "name": "reveal devolve success false sem dado e propaga erro"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "ScreenFeedback (etapa 196)"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "aparece depois de 2 s e some com "
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "nao aparece em /loja nem em /auth"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "nao aparece dentro dos 14 dias do ultimo prompt"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "nao repete na mesma rota por 30 dias, mas permite em outra"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "rotaBloqueada cobre /loja, /auth e recuperacao de senha"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "texto livre e truncado em 280 e vazio vira null"
+   },
+   {
+    "file": "src/test/screenFeedback196.test.tsx",
+    "name": "votar "
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
@@ -108550,6 +109513,42 @@
    {
     "file": "src/test/telemetria404_184.test.tsx",
     "name": "referrer da mesma origem vira o padrao; externo fica "
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "etapa 193 - page_view por rota"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "padraoDaRota troca id por :id e descarta query e hash"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "sem sessao nao enfileira page_view"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "com sessao registra page_view com rota em padrao, papel e release"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "ir para /loja e voltar gera PUSH, POP e o id vira :id"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "VITE_ENABLE_ANALYTICS diferente de true nao gera evento nem insert"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "com a flag ligada a fila vira linha de ux_events"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "linhaDeEvento ignora eventos que nao sao page_view"
+   },
+   {
+    "file": "src/test/telemetriaDeRota193.test.tsx",
+    "name": "segmentoDeViewport separa celular de desktop em 768 px"
    },
    {
     "file": "src/test/telemetriaVoltar183.test.tsx",
@@ -110030,6 +111029,30 @@
    {
     "file": "src/test/usuarioDaSessao38.test.ts",
     "name": "sem sessão devolve null e não bate na rede"
+   },
+   {
+    "file": "src/test/uxRegression198.test.ts",
+    "name": "alerta de regressao de UX (etapa 198)"
+   },
+   {
+    "file": "src/test/uxRegression198.test.ts",
+    "name": "silencia quando a amostra e pequena — evita alarme de madrugada"
+   },
+   {
+    "file": "src/test/uxRegression198.test.ts",
+    "name": "acusa rota quebrada e nomeia a pior rota"
+   },
+   {
+    "file": "src/test/uxRegression198.test.ts",
+    "name": "nao alerta quando a taxa fica abaixo do limiar"
+   },
+   {
+    "file": "src/test/uxRegression198.test.ts",
+    "name": "acusa saida rapida em excesso como severidade baixa"
+   },
+   {
+    "file": "src/test/uxRegression198.test.ts",
+    "name": "severidade sobe para high quando a 404 explode"
    },
    {
     "file": "src/test/validacaoQuestBuilderForm.test.ts",
@@ -118242,6 +119265,96 @@
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
    },
    {
+    "name": "Usuarios logados registram navegacao",
+    "table": "ux_events",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "Admins leem navegacao",
+    "table": "ux_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "Admins limpam navegacao",
+    "table": "ux_events",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "name": "ux_feedback_insert_proprio",
+    "table": "ux_feedback",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "ux_feedback_select_proprio",
+    "table": "ux_feedback",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "ux_feedback_delete_proprio",
+    "table": "ux_feedback",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "name": "flow_events_insert_proprio",
+    "table": "ux_flow_events",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "flow_events_select_proprio_ou_admin",
+    "table": "ux_flow_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "flow_events_delete_proprio_ou_admin",
+    "table": "ux_flow_events",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -125805,6 +126918,14 @@
     "limit": "1000"
    },
    {
+    "file": "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx",
+    "limit": "500"
+   },
+   {
+    "file": "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx",
+    "limit": "5000"
+   },
+   {
     "file": "src/components/campaigns/CampaignProgressChart.tsx",
     "limit": "500"
    },
@@ -125901,6 +127022,10 @@
     "limit": "20"
    },
    {
+    "file": "src/services/flowService.ts",
+    "limit": "20000"
+   },
+   {
     "file": "src/services/highPotentialService.ts",
     "limit": "1"
    },
@@ -125959,6 +127084,10 @@
    {
     "file": "src/services/predictionMarketService.ts",
     "limit": "50"
+   },
+   {
+    "file": "src/services/saudeDaNavegacaoService.ts",
+    "limit": "5000"
    },
    {
     "file": "src/services/scratchCardService.ts",
@@ -126753,6 +127882,27 @@
      "type": "TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','active','archived'))"
     },
     {
+     "table": "ux_flow_events",
+     "column": "phase",
+     "enum": "",
+     "allowed": [
+      "flow_done",
+      "flow_error",
+      "flow_start",
+      "flow_step"
+     ],
+     "default": "",
+     "type": "text NOT NULL"
+    },
+    {
+     "table": "ux_flow_events",
+     "column": "step",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
      "table": "profiles_public",
      "column": "status",
      "enum": "",
@@ -127242,6 +128392,12 @@
      ],
      "activity_spike": [
       "escreve:supabase/functions/admin-alerts/index.ts"
+     ],
+     "ux_rota_nao_encontrada": [
+      "escreve:supabase/functions/admin-alerts/uxRegression.ts"
+     ],
+     "ux_volta_rapida": [
+      "escreve:supabase/functions/admin-alerts/uxRegression.ts"
      ],
      "function": [
       "escreve:supabase/functions/ai-course-builder/index.ts",
@@ -127948,7 +129104,8 @@
       "compara:src/components/ui/sidebar.tsx"
      ],
      "blocked": [
-      "compara:src/contexts/NavigationGuardContext.tsx"
+      "compara:src/contexts/NavigationGuardContext.tsx",
+      "compara:src/hooks/useNavigationGuard.ts"
      ],
      "closed": [
       "escreve:src/lib/opinionChannel.ts"
@@ -127985,6 +129142,15 @@
      ],
      "falha": [
       "compara:src/components/mobile/PullToRefresh.tsx"
+     ],
+     "fechado": [
+      "compara:src/components/navigation/ScreenFeedback.tsx"
+     ],
+     "agradecendo": [
+      "compara:src/components/navigation/ScreenFeedback.tsx"
+     ],
+     "perguntando": [
+      "compara:src/components/navigation/ScreenFeedback.tsx"
      ]
     },
     "step": {
@@ -128001,6 +129167,21 @@
      ],
      "reveal": [
       "compara:src/components/ui/lucky-drop.tsx"
+     ],
+     "flow_start": [
+      "compara:src/services/flowService.ts",
+      "escreve:src/hooks/useFlow.ts"
+     ],
+     "flow_step": [
+      "escreve:src/hooks/useFlow.ts"
+     ],
+     "flow_done": [
+      "compara:src/services/flowService.ts",
+      "escreve:src/hooks/useFlow.ts"
+     ],
+     "flow_error": [
+      "compara:src/services/flowService.ts",
+      "escreve:src/hooks/useFlow.ts"
      ],
      "playing": [
       "compara:src/pages/LightningQuizPage.tsx"
@@ -128092,6 +129273,11 @@
     "org_members",
     "role",
     "TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('admin','member'))"
+   ],
+   [
+    "ux_events",
+    "role",
+    "TEXT"
    ]
   ],
   "jwt_claims": [
@@ -131477,6 +132663,45 @@
     ],
     "DELETE": []
    },
+   "ux_events": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ],
+    "INSERT": [
+     "authenticated: true"
+    ],
+    "UPDATE": [],
+    "DELETE": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ]
+   },
+   "ux_feedback": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')"
+    ],
+    "INSERT": [
+     "authenticated: user_id = auth.uid()"
+    ],
+    "UPDATE": [],
+    "DELETE": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')"
+    ]
+   },
+   "ux_flow_events": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')"
+    ],
+    "INSERT": [
+     "authenticated: user_id = auth.uid()"
+    ],
+    "UPDATE": [],
+    "DELETE": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')"
+    ]
+   },
    "wager_budget_settings": {
     "rls": "enabled",
     "SELECT": [
@@ -131910,7 +133135,8 @@
    "supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql",
    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
-   "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
+   "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
+   "supabase/migrations/20261233070000_ux_feedback_tela.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -142058,6 +143284,54 @@
    },
    {
     "kind": "grant",
+    "privs": "select, delete",
+    "object": "ux_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "ux_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage, select",
+    "object": "ux_events_id_seq",
+    "objkind": "sequence",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261232070000_ux_events_navegacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "ux_feedback",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "ux_feedback",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, delete",
+    "object": "ux_flow_events",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
@@ -142073,6 +143347,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "scripts/ai-context/gerar.unit.mjs"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/App.tsx"
    },
    {
     "guard": "ProtectedRoute",
@@ -142128,6 +143406,15 @@
    }
   ],
   "protected_routes": [
+   {
+    "path": "/admin/saude-navegacao",
+    "component": "PageTransition",
+    "guard": "ProtectedRoute",
+    "roles": [
+     "admin"
+    ],
+    "file": "src/App.tsx"
+   },
    {
     "path": "/app",
     "component": "Shell",
@@ -143161,6 +144448,15 @@
     "created_at"
    ],
    "cron_job_watch_baseline": [],
+   "ux_events": [
+    "created_at"
+   ],
+   "ux_feedback": [
+    "created_at"
+   ],
+   "ux_flow_events": [
+    "created_at"
+   ],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -143599,6 +144895,27 @@
    },
    {
     "kind": "status",
+    "msg": "valor `fechado` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/navigation/ScreenFeedback.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `agradecendo` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/navigation/ScreenFeedback.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `perguntando` para `estado` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/navigation/ScreenFeedback.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `intro` para `phase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/lucky-drop.tsx"
@@ -144007,8 +145324,9 @@
    "`campaign_team_split_batches.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`wager_integrity_review_events.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "238/242 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "239/245 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -145362,9 +146680,12 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 452,
+   "lines": 460,
    "exports": [
     "default App"
+   ],
+   "env": [
+    "VITE_APP_VERSION"
    ],
    "routes": [
     {
@@ -145896,6 +147217,14 @@
      "roles": []
     },
     {
+     "path": "/admin/saude-navegacao",
+     "component": "PageTransition",
+     "guard": "ProtectedRoute",
+     "roles": [
+      "admin"
+     ]
+    },
+    {
      "path": "*",
      "component": "PageTransition",
      "guard": "",
@@ -145909,6 +147238,7 @@
     }
    ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute"
    ],
    "rule_comments": [
@@ -145917,7 +147247,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 168,
+   "lines": 174,
    "env": [
     "MODE",
     "VITE_APP_VERSION",
@@ -148664,6 +149994,36 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx": {
+   "path": "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx",
+   "lines": 145,
+   "exports": [
+    "function SatisfacaoPorRotaCard"
+   ],
+   "params": [
+    {
+     "name": "MINIMO_PARA_PORCENTAGEM",
+     "value": "5"
+    }
+   ],
+   "pagination": [
+    "500"
+   ]
+  },
+  "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx": {
+   "path": "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx",
+   "lines": 116,
+   "exports": [
+    "function TelemetriaDeNavegacao"
+   ],
+   "doc": "Ranking de rotas navegadas (etapa 193 do plano de UX). Le `ux_events` e responde a pergunta que o admin realmente faz: quais telas o time abre e quais ninguem abre. Sem sessao no front o page_view nao e gravado, entao a base e sempre \"navegacao de quem esta logado\".",
+   "temporal": [
+    "const desde = new Date(Date.now() - DIAS[periodo] * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "pagination": [
+    "5000"
    ]
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
@@ -151474,7 +152834,7 @@
   },
   "src/components/navigation/PageShell.tsx": {
    "path": "src/components/navigation/PageShell.tsx",
-   "lines": 229,
+   "lines": 232,
    "exports": [
     "const PageShell"
    ],
@@ -151487,6 +152847,45 @@
    "lines": 98,
    "exports": [
     "const PageTransition"
+   ]
+  },
+  "src/components/navigation/ScreenFeedback.tsx": {
+   "path": "src/components/navigation/ScreenFeedback.tsx",
+   "lines": 146,
+   "exports": [
+    "function ScreenFeedback"
+   ],
+   "env": [
+    "VITE_APP_VERSION"
+   ],
+   "html_constraints": [
+    {
+     "field": "ux-feedback-comentario",
+     "rules": "max"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "fechado",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "agradecendo",
+     "kind": "compara"
+    },
+    {
+     "field": "estado",
+     "value": "perguntando",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* - No maximo 1 prompt a cada 14 dias por pessoa e 1 por rota a cada 30 dias."
+   ],
+   "temporal": [
+    "const temporizador = window.setTimeout(() => { if (!rotaBloqueada(window.location.pathname) && devePerguntar(rota)) { setEstado(\"perguntando\"); } }, 2000);"
    ]
   },
   "src/components/navigation/ScrollToTopFABDaRota.tsx": {
@@ -156096,6 +157495,38 @@
     "useFirstTimeIndicator"
    ]
   },
+  "src/hooks/useFlow.ts": {
+   "path": "src/hooks/useFlow.ts",
+   "lines": 44,
+   "exports": [
+    "function useFlow"
+   ],
+   "status_values": [
+    {
+     "field": "phase",
+     "value": "flow_start",
+     "kind": "escreve"
+    },
+    {
+     "field": "phase",
+     "value": "flow_step",
+     "kind": "escreve"
+    },
+    {
+     "field": "phase",
+     "value": "flow_done",
+     "kind": "escreve"
+    },
+    {
+     "field": "phase",
+     "value": "flow_error",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useFlow"
+   ]
+  },
   "src/hooks/useFormTelemetry.ts": {
    "path": "src/hooks/useFormTelemetry.ts",
    "lines": 128,
@@ -156565,6 +157996,38 @@
    ],
    "hooks": [
     "useMoodTracker"
+   ]
+  },
+  "src/hooks/useNavigationGuard.ts": {
+   "path": "src/hooks/useNavigationGuard.ts",
+   "lines": 63,
+   "exports": [
+    "function useNavigationGuard"
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "blocked",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useNavigationGuard"
    ]
   },
   "src/hooks/useNavigationHelpers.ts": {
@@ -157350,6 +158813,17 @@
    ],
    "hooks": [
     "useRetomadaDoSegundoPlano"
+   ]
+  },
+  "src/hooks/useRouteTelemetry.ts": {
+   "path": "src/hooks/useRouteTelemetry.ts",
+   "lines": 66,
+   "exports": [
+    "type ContextoDeTelemetria",
+    "function useRouteTelemetry"
+   ],
+   "hooks": [
+    "useRouteTelemetry"
    ]
   },
   "src/hooks/useRouteTitle.ts": {
@@ -159906,6 +161380,47 @@
      "name": "round1",
      "params": "value: number",
      "body": "const sign = value < 0 ? -1 : 1; return (sign * Math.round(Math.abs(value) * 10)) / 10;"
+    }
+   ]
+  },
+  "src/lib/coletaDeEventos.ts": {
+   "path": "src/lib/coletaDeEventos.ts",
+   "lines": 197,
+   "exports": [
+    "const TABELA_DE_EVENTOS",
+    "const INTERVALO_DE_FLUSH_MS",
+    "const TAMANHO_MAXIMO_DO_LOTE",
+    "type LinhaDeEvento",
+    "function segmentoDeViewport",
+    "function linhaDeEvento",
+    "function enviarPendentes",
+    "function iniciarColetaDeEventos",
+    "function reiniciarColetaDeEventos",
+    "function pendentesDeEnvio"
+   ],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "TABELA_DE_EVENTOS",
+     "value": "\"ux_events\""
+    },
+    {
+     "name": "INTERVALO_DE_FLUSH_MS",
+     "value": "10"
+    },
+    {
+     "name": "TAMANHO_MAXIMO_DO_LOTE",
+     "value": "50"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "credenciaisDeSaida",
+     "params": "",
+     "body": "url: string; apikey: string; token: string | null"
     }
    ]
   },
@@ -162694,7 +164209,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 159,
+   "lines": 160,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -162710,7 +164225,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 298,
+   "lines": 299,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -163138,10 +164653,11 @@
   },
   "src/lib/trackEventos.ts": {
    "path": "src/lib/trackEventos.ts",
-   "lines": 131,
+   "lines": 139,
    "exports": [
     "type NomeDeEvento",
     "type DadosDoEvento",
+    "function coletaDeEventosPermitida",
     "function padraoDaRota",
     "function track",
     "function registrarDestinoDeEventos",
@@ -163169,6 +164685,7 @@
    "rule_comments": [
     "* Nunca lanca: telemetria com erro nao pode quebrar a navegacao.",
     "* Limite de memoria para o caso de o destino falhar ou nao existir. */",
+    "navegador. O .env.example traz \"true\" apenas como documentacao da flag; os",
     "Um destino quebrado nao pode derrubar a navegacao nem os outros."
    ],
    "doc": "Ponto unico de evento de UX do front (etapas 183, 184, 185 e 193 do plano de UX). Os eventos ficam numa fila em memoria e sao entregues por quem os consome (`registrarDestinoDeEventos`). Hoje o destino e o Sentry (breadcrumb + message), que ja esta inicializado no main.tsx; quando a tabela `ux_event …"
@@ -164023,7 +165540,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 283,
+   "lines": 284,
    "exports": [
     "function AdminPanel"
    ],
@@ -164031,9 +165548,16 @@
     "ProtectedRoute"
    ]
   },
+  "src/pages/AdminSaudeNavegacao.tsx": {
+   "path": "src/pages/AdminSaudeNavegacao.tsx",
+   "lines": 199,
+   "exports": [
+    "function AdminSaudeNavegacao"
+   ]
+  },
   "src/pages/AdminTelemetria.tsx": {
    "path": "src/pages/AdminTelemetria.tsx",
-   "lines": 324,
+   "lines": 345,
    "exports": [
     "interface TelemetryRow",
     "type SeverityFilter",
@@ -165174,7 +166698,7 @@
   },
   "src/pages/Mentoria.tsx": {
    "path": "src/pages/Mentoria.tsx",
-   "lines": 971,
+   "lines": 979,
    "exports": [
     "function Mentoria"
    ],
@@ -165875,7 +167399,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 589,
+   "lines": 599,
    "exports": [
     "function Shop"
    ],
@@ -169483,6 +171007,77 @@
     }
    ]
   },
+  "src/services/flowService.ts": {
+   "path": "src/services/flowService.ts",
+   "lines": 175,
+   "exports": [
+    "const FLUXOS",
+    "type Fluxo",
+    "type FaseDeFluxo",
+    "const MINIMO_PARA_FUNIL",
+    "function perdasDeEnvioDoFunil",
+    "function zerarPerdasDoFunil",
+    "function idDaSessao",
+    "function viewportAtual",
+    "function registrarFaseDoFluxo",
+    "function resumirFunil",
+    "function carregarFunil"
+   ],
+   "enums": [
+    {
+     "name": "FaseDeFluxo",
+     "values": "flow_start | flow_step | flow_done | flow_error"
+    },
+    {
+     "name": "FLUXOS",
+     "values": "\"resgate\", \"ponto\", \"kudos\", \"trilha_modulo\", \"missao_criar\""
+    }
+   ],
+   "params": [
+    {
+     "name": "MINIMO_PARA_FUNIL",
+     "value": "5"
+    },
+    {
+     "name": "CHAVE_DA_SESSAO",
+     "value": "\"ux:flow:session\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "phase",
+     "value": "flow_start",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "flow_done",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "flow_error",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "flow_start",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "flow_done",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "conversao de NEGOCIO continua vindo das tabelas de dominio (resgates,",
+    "* Regra de ouro: falha de envio nao pode sumir calada. O `auditService.log`"
+   ],
+   "pagination": [
+    "20000"
+   ]
+  },
   "src/services/goalsService.ts": {
    "path": "src/services/goalsService.ts",
    "lines": 265,
@@ -172846,6 +174441,36 @@
     "Milestone notifications (25/50/75%) — disparadas apenas na transição"
    ]
   },
+  "src/services/saudeDaNavegacaoService.ts": {
+   "path": "src/services/saudeDaNavegacaoService.ts",
+   "lines": 116,
+   "exports": [
+    "const MINIMO_PARA_KPI",
+    "type LinhaDeNavegacao",
+    "type ResumoDaNavegacao",
+    "function resumirNavegacao",
+    "function carregarNavegacao"
+   ],
+   "params": [
+    {
+     "name": "MINIMO_PARA_KPI",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "proposito: KPI nao pode expor quem navegou."
+   ],
+   "calc_fns": [
+    {
+     "name": "score",
+     "params": "l: LinhaDeNavegacao",
+     "body": ""
+    }
+   ],
+   "pagination": [
+    "5000"
+   ]
+  },
   "src/services/savedFiltersService.ts": {
    "path": "src/services/savedFiltersService.ts",
    "lines": 89,
@@ -173886,6 +175511,40 @@
      "user_id"
     ]
    }
+  },
+  "src/services/uxFeedbackService.ts": {
+   "path": "src/services/uxFeedbackService.ts",
+   "lines": 104,
+   "exports": [
+    "const LIMITE_DO_COMENTARIO",
+    "const DIAS_DE_ESPERA_ENTRE_PROMPTS",
+    "const DIAS_DE_SILENCIO_NA_MESMA_ROTA",
+    "type VotoDeTela",
+    "function truncarComentario",
+    "function segmentoDoViewport",
+    "function devePerguntar",
+    "function rotaBloqueada",
+    "function marcarPromptMostrado",
+    "function salvarVotoDeTela"
+   ],
+   "params": [
+    {
+     "name": "LIMITE_DO_COMENTARIO",
+     "value": "280"
+    },
+    {
+     "name": "DIAS_DE_ESPERA_ENTRE_PROMPTS",
+     "value": "14"
+    },
+    {
+     "name": "DIAS_DE_SILENCIO_NA_MESMA_ROTA",
+     "value": "30"
+    },
+    {
+     "name": "CHAVE_ULTIMO_PROMPT",
+     "value": "\"ux_feedback:ultimo_prompt\""
+    }
+   ]
   },
   "src/services/wagerAdminService.ts": {
    "path": "src/services/wagerAdminService.ts",
@@ -176643,10 +178302,13 @@
   },
   "src/test/buscaPorPapel179.test.tsx": {
    "path": "src/test/buscaPorPapel179.test.tsx",
-   "lines": 89,
+   "lines": 101,
    "is_test": true,
+   "errors": [
+    "resultado de quest ainda nao apareceu"
+   ],
    "temporal": [
-    "const item = await screen.findByText(\"Missao onboarding\", {}, { timeout: 3000 });"
+    "{ timeout: 3000 },"
    ],
    "tests": [
     "etapa 179 — busca respeita o papel",
@@ -178717,6 +180379,22 @@
     "trocar o filtro escreve na URL sem empilhar historico"
    ]
   },
+  "src/test/flowService199.test.ts": {
+   "path": "src/test/flowService199.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "rule_comments": [
+    "done repetido da sessao 0 nao pode virar um segundo par"
+   ],
+   "tests": [
+    "funil de fluxos (etapa 199)",
+    "calcula conclusao e taxa de erro sobre os iniciados",
+    "mediana de tempo usa o primeiro start e o primeiro done da mesma sessao",
+    "amostra pequena vira null em vez de porcentagem enganosa",
+    "falha de envio e contada, nao engolida",
+    "registra a fase com sessao e viewport, sem dado pessoal"
+   ]
+  },
   "src/test/focoForcedColors.test.ts": {
    "path": "src/test/focoForcedColors.test.ts",
    "lines": 37,
@@ -179945,7 +181623,7 @@
   },
   "src/test/manifestoRotas.test.ts": {
    "path": "src/test/manifestoRotas.test.ts",
-   "lines": 87,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "manifesto unico de rotas",
@@ -180421,6 +182099,34 @@
     "devolve null quando nenhum item casa",
     "aria-current: page na rota exata, location no ancestral ativo",
     "nunca marca item que nao casa"
+   ]
+  },
+  "src/test/navigationGuard200.test.tsx": {
+   "path": "src/test/navigationGuard200.test.tsx",
+   "lines": 83,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/",
+     "component": "Outlet",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "outra",
+     "component": "Destino",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "navigates": [
+    "/outra"
+   ],
+   "tests": [
+    "useNavigationGuard (etapa 200)",
+    "bloqueia a navegacao interna e pergunta antes de descartar",
+    "nao pergunta nada quando o formulario esta limpo",
+    "cancelar mantem a pessoa na tela e o texto intacto"
    ]
   },
   "src/test/navigationGuardRouter.test.tsx": {
@@ -182802,6 +184508,19 @@
     "recompensa copiada herda categoria/preço e zera o estoque"
    ]
   },
+  "src/test/saudeDaNavegacao197.test.ts": {
+   "path": "src/test/saudeDaNavegacao197.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "resumirNavegacao (etapa 197)",
+    "conta views, 404 e voltas rapidas por rota",
+    "abandono de formulario aparece por rota com o denominador de inicio",
+    "rankeia as problematicas com peso maior para 404 e limita em 10",
+    "rota nula cai em ",
+    "MINIMO_PARA_KPI protege metrica com amostra pequena"
+   ]
+  },
   "src/test/savedFiltersService.test.ts": {
    "path": "src/test/savedFiltersService.test.ts",
    "lines": 154,
@@ -182864,6 +184583,26 @@
     "reveal devolve o prêmio já persistido pelo servidor",
     "reveal devolve motivos de recusa",
     "reveal devolve success false sem dado e propaga erro"
+   ]
+  },
+  "src/test/screenFeedback196.test.tsx": {
+   "path": "src/test/screenFeedback196.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "temporal": [
+    "await new Promise((r) => setTimeout(r, 2300));",
+    "await screen.findByText(\"Esta tela ajudou?\", undefined, { timeout: 4000 }),",
+    "const botao = await screen.findByRole(\"button\", { name: /sim/i }, { timeout: 4000 });"
+   ],
+   "tests": [
+    "ScreenFeedback (etapa 196)",
+    "aparece depois de 2 s e some com ",
+    "nao aparece em /loja nem em /auth",
+    "nao aparece dentro dos 14 dias do ultimo prompt",
+    "nao repete na mesma rota por 30 dias, mas permite em outra",
+    "rotaBloqueada cobre /loja, /auth e recuperacao de senha",
+    "texto livre e truncado em 280 e vazio vira null",
+    "votar "
    ]
   },
   "src/test/seasonalEventsService.test.ts": {
@@ -183101,7 +184840,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 54,
+   "lines": 60,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_ANON_KEY",
@@ -183485,6 +185224,23 @@
     "remontar a mesma rota nao duplica o evento",
     "kill-switch desliga o evento",
     "referrer da mesma origem vira o padrao; externo fica "
+   ]
+  },
+  "src/test/telemetriaDeRota193.test.tsx": {
+   "path": "src/test/telemetriaDeRota193.test.tsx",
+   "lines": 128,
+   "is_test": true,
+   "doc": "Etapa 193: page_view first-party e destino em ux_events. Cobre o aceite do plano: \"/ -> /loja -> voltar\" gera PUSH,PUSH,POP; o id real vira :id; e VITE_ENABLE_ANALYTICS fora de \"true\" nao gera insert.",
+   "tests": [
+    "etapa 193 - page_view por rota",
+    "padraoDaRota troca id por :id e descarta query e hash",
+    "sem sessao nao enfileira page_view",
+    "com sessao registra page_view com rota em padrao, papel e release",
+    "ir para /loja e voltar gera PUSH, POP e o id vira :id",
+    "VITE_ENABLE_ANALYTICS diferente de true nao gera evento nem insert",
+    "com a flag ligada a fila vira linha de ux_events",
+    "linhaDeEvento ignora eventos que nao sao page_view",
+    "segmentoDeViewport separa celular de desktop em 768 px"
    ]
   },
   "src/test/telemetriaVoltar183.test.tsx": {
@@ -184249,6 +186005,19 @@
     "usuarioDaSessao — sessão local em vez de GET /auth/v1/user (etapa 38)",
     "devolve o usuário da sessão sem chamar getUser",
     "sem sessão devolve null e não bate na rede"
+   ]
+  },
+  "src/test/uxRegression198.test.ts": {
+   "path": "src/test/uxRegression198.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "alerta de regressao de UX (etapa 198)",
+    "silencia quando a amostra e pequena — evita alarme de madrugada",
+    "acusa rota quebrada e nomeia a pior rota",
+    "nao alerta quando a taxa fica abaixo do limiar",
+    "acusa saida rapida em excesso como severidade baixa",
+    "severidade sobe para high quando a 404 explode"
    ]
   },
   "src/test/validacaoQuestBuilderForm.test.ts": {
@@ -186786,7 +188555,7 @@
   },
   "supabase/functions/admin-alerts/index.ts": {
    "path": "supabase/functions/admin-alerts/index.ts",
-   "lines": 217,
+   "lines": 244,
    "tables": [
     {
      "table": "profiles",
@@ -186823,6 +188592,10 @@
     {
      "table": "audit_logs",
      "op": "select"
+    },
+    {
+     "table": "ux_events",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -186856,6 +188629,11 @@
      "action",
      "created_at",
      "id"
+    ],
+    "ux_events": [
+     "event",
+     "occurred_at",
+     "route_pattern"
     ]
    },
    "rpc": [
@@ -186912,7 +188690,39 @@
      "kind": "filtra"
     }
    ],
+   "temporal": [
+    "const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);",
+    "const umDiaAntes = new Date(duasHorasAtras.getTime() - 24 * 60 * 60 * 1000);"
+   ],
    "uses_service_role": true
+  },
+  "supabase/functions/admin-alerts/uxRegression.ts": {
+   "path": "supabase/functions/admin-alerts/uxRegression.ts",
+   "lines": 125,
+   "exports": [
+    "interface LinhaDeUx",
+    "interface AlertaDeUx",
+    "const LIMIARES",
+    "function avaliarRegressaoDeUx"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "ux_rota_nao_encontrada",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "ux_volta_rapida",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Etapa 198 do PLANO-200-ETAPAS-UX-NAVEGACAO.md — regra de regressao de UX.",
+    "* Anti-fadiga: uma regra produz no maximo 1 alerta por chamada e o texto e",
+    "* Amostra minima para a regra valer — evita alarme de madrugada. */"
+   ],
+   "doc": "Etapa 198 do PLANO-200-ETAPAS-UX-NAVEGACAO.md — regra de regressao de UX. Avalia `ux_events` das ultimas 2 h contra as 24 h anteriores e devolve um alerta no mesmo formato dos outros `admin-alerts` (type/severity/title/ message/data). Puro: a funcao so busca as linhas e repassa. Os limiares sao os d …"
   },
   "supabase/functions/ai-coach/index.ts": {
    "path": "supabase/functions/ai-coach/index.ts",
@@ -190447,9 +192257,29 @@
    "path": "supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql",
    "lines": 167
   },
+  "supabase/migrations/20261232070000_ux_events_navegacao.sql": {
+   "path": "supabase/migrations/20261232070000_ux_events_navegacao.sql",
+   "lines": 71,
+   "rule_comments": [
+    "Policy de INSERT apenas para `authenticated`: o hook nao enfileira sem"
+   ]
+  },
   "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql": {
    "path": "supabase/migrations/20261232080000_tour_concluido_no_perfil.sql",
    "lines": 28
+  },
+  "supabase/migrations/20261233070000_ux_feedback_tela.sql": {
+   "path": "supabase/migrations/20261233070000_ux_feedback_tela.sql",
+   "lines": 43,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261234070000_ux_events_todos_os_eventos.sql": {
+   "path": "supabase/migrations/20261234070000_ux_events_todos_os_eventos.sql",
+   "lines": 22
+  },
+  "supabase/migrations/20261235070000_ux_flow_events.sql": {
+   "path": "supabase/migrations/20261235070000_ux_flow_events.sql",
+   "lines": 56
   },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
@@ -190568,10 +192398,64 @@
   }
  },
  "git": {
-  "sha": "3823aa24d7c137edd645c4ff3b6a79b92af5fd59",
+  "sha": "fb4449a236cfce3ff4be5a62b2b656d9e3eeeac8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fb4449a",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "test: estabiliza o teste do papel 179 (clique so' depois do debounce) (#635)",
+    "files": [
+     "src/test/buscaPorPapel179.test.tsx"
+    ]
+   },
+   {
+    "sha": "b10e6b2",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)",
+    "files": [
+     ".env.example",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/App.tsx",
+     "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx",
+     "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx",
+     "src/components/navigation/PageShell.tsx",
+     "src/components/navigation/ScreenFeedback.tsx",
+     "src/hooks/useFlow.ts",
+     "src/hooks/useNavigationGuard.ts",
+     "src/hooks/useRouteTelemetry.ts",
+     "src/lib/coletaDeEventos.ts",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/lib/trackEventos.ts",
+     "src/main.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/pages/AdminSaudeNavegacao.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Mentoria.tsx",
+     "src/pages/Shop.tsx",
+     "src/services/flowService.ts",
+     "src/services/saudeDaNavegacaoService.ts",
+     "src/services/uxFeedbackService.ts",
+     "src/test/flowService199.test.ts",
+     "src/test/manifestoRotas.test.ts",
+     "src/test/navigationGuard200.test.tsx",
+     "src/test/saudeDaNavegacao197.test.ts",
+     "src/test/screenFeedback196.test.tsx",
+     "src/test/setup.ts",
+     "src/test/telemetriaDeRota193.test.tsx",
+     "src/test/uxRegression198.test.ts",
+     "supabase/functions/admin-alerts/index.ts",
+     "supabase/functions/admin-alerts/uxRegression.ts",
+     "supabase/migrations/20261232070000_ux_events_navegacao.sql",
+     "supabase/migrations/20261233070000_ux_feedback_tela.sql",
+     "supabase/migrations/20261234070000_ux_events_todos_os_eventos.sql",
+     "supabase/migrations/20261235070000_ux_flow_events.sql"
+    ]
+   },
    {
     "sha": "3823aa2",
     "date": "2026-12-08",
@@ -190973,28 +192857,33 @@
      "src/lib/modalAberto.ts",
      "src/test/ctrlKRespeitaModalA17.test.tsx"
     ]
-   },
-   {
-    "sha": "e829cdf",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): quest publicada mostra o proximo passo em vez de redirecionar (A14) (#617)",
-    "files": [
-     "src/pages/QuestBuilder.tsx",
-     "src/test/questBuilderEdicao.test.tsx"
-    ]
-   },
-   {
-    "sha": "dfac4d2",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test: cobre cache e invalidacao dos hooks de missao, check-in e kudos (etapa 178) (#598)",
-    "files": [
-     "src/test/hooksDados178.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/navigation/PageShell.tsx",
+    3
+   ],
+   [
+    "src/lib/trackEventos.ts",
+    3
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/pages/Mentoria.tsx",
+    2
+   ],
+   [
+    "src/pages/Shop.tsx",
+    2
+   ],
    [
     "index.html",
     2
@@ -191024,14 +192913,6 @@
     2
    ],
    [
-    "src/lib/trackEventos.ts",
-    2
-   ],
-   [
-    "src/components/navigation/PageShell.tsx",
-    2
-   ],
-   [
     "src/test/movimentoReduzido.test.tsx",
     2
    ],
@@ -191058,22 +192939,6 @@
    [
     "src/pages/SalesCampaignDetail.tsx",
     2
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "docs/pendencias/06-secret-edge-allowlist-ausente.md",
-    1
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    1
    ]
   ]
  }

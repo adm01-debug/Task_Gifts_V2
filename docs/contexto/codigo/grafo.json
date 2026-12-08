@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1116,
- "arestas": 5158,
+ "nos": 1128,
+ "arestas": 5198,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 312
+   "importado_por": 313
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 301
+   "importado_por": 304
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 253
+   "importado_por": 256
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 183
+   "importado_por": 189
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 181
+   "importado_por": 184
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/services/loggingService.ts",
-   "importado_por": 117
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 99
+   "importado_por": 101
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -58,11 +58,11 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 64
+   "importado_por": 65
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 60
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "arquivo": "src/components/SectionErrorBoundary.tsx",
@@ -113,12 +113,12 @@
    "importado_por": 31
   },
   {
-   "arquivo": "src/hooks/useHaptics.ts",
+   "arquivo": "src/components/ConfirmDialog.tsx",
    "importado_por": 30
   },
   {
-   "arquivo": "src/components/ConfirmDialog.tsx",
-   "importado_por": 29
+   "arquivo": "src/hooks/useHaptics.ts",
+   "importado_por": 30
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",
@@ -169,7 +169,7 @@
   "total": 4,
   "maiores": [
    {
-    "tamanho": 74,
+    "tamanho": 75,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",
@@ -266,7 +266,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 35
+   "importado_por": 36
   },
   {
    "modulo": "components",
@@ -274,14 +274,14 @@
    "importado_por": 19
   },
   {
+   "modulo": "components/navigation",
+   "depende_de": 7,
+   "importado_por": 6
+  },
+  {
    "modulo": "integrations/supabase",
    "depende_de": 0,
    "importado_por": 13
-  },
-  {
-   "modulo": "components/navigation",
-   "depende_de": 6,
-   "importado_por": 6
   },
   {
    "modulo": "components/admin",

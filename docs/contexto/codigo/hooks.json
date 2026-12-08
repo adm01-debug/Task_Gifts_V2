@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 177,
+ "total": 180,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -114,7 +114,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/admin/AnnouncementPublisher.tsx",
@@ -136,6 +136,7 @@
     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
     "src/components/trails/TrailModuleEditor.tsx",
     "src/components/webhooks/EditWebhookDialog.tsx",
+    "src/hooks/useNavigationGuard.ts",
     "src/hooks/useUnsavedChanges.ts",
     "src/pages/ApiKeysAdmin.tsx",
     "src/pages/IncidentMetrics.tsx",
@@ -326,12 +327,13 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
     "src/pages/ActionPlans.tsx",
     "src/pages/AdminPanel.tsx",
+    "src/pages/AdminSaudeNavegacao.tsx",
     "src/pages/AdminTelemetria.tsx",
     "src/pages/Announcements.tsx",
     "src/pages/ApiKeysAdmin.tsx",
@@ -356,8 +358,7 @@
     "src/pages/DepartmentWarPage.tsx",
     "src/pages/Duels.tsx",
     "src/pages/EngagementReports.tsx",
-    "src/pages/ExecutiveDashboard.tsx",
-    "src/pages/Feedback.tsx"
+    "src/pages/ExecutiveDashboard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -2380,6 +2381,28 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useFlow.ts",
+   "hooks_exportados": [
+    "useFlow"
+   ],
+   "linhas": 44,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Shop.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useFormTelemetry.ts",
    "hooks_exportados": [
     "useFormTelemetry"
@@ -3035,6 +3058,27 @@
     "src/components/admin/MoodAnalytics.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useNavigationGuard.ts",
+   "hooks_exportados": [
+    "useNavigationGuard"
+   ],
+   "linhas": 63,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useBlocker",
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Mentoria.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNavigationHelpers.ts",
@@ -4010,6 +4054,29 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/Providers.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useRouteTelemetry.ts",
+   "hooks_exportados": [
+    "useRouteTelemetry"
+   ],
+   "linhas": 66,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useLocation",
+    "useNavigationType",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/App.tsx"
    ],
    "coberto_por_testes": 1
   },

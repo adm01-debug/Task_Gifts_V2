@@ -331,6 +331,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261232030000 | [progresso_de_trilha_no_servidor](migrations/20261232030000_progresso_de_trilha_no_servidor.sql) | 0 |
 | 20261232040000 | [compra_da_loja_so_pelo_servidor](migrations/20261232040000_compra_da_loja_so_pelo_servidor.sql) | 15 |
 | 20261232050000 | [ponto_decidido_no_servidor](migrations/20261232050000_ponto_decidido_no_servidor.sql) | 0 |
-| 20261232060000 | [resgate_idempotente_da_loja](migrations/20261232060000_resgate_idempotente_da_loja.sql) | 8 |
+| 20261232060000 | [combo_e_kudos_tudo_no_servidor](migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql) | 8 |
 | 20261232060001 | [resgate_idempotente_da_loja](migrations/20261232060001_resgate_idempotente_da_loja.sql) | 8 |
+| 20261232070000 | [ux_events_navegacao](migrations/20261232070000_ux_events_navegacao.sql) | 0 |
 | 20261232080000 | [tour_concluido_no_perfil](migrations/20261232080000_tour_concluido_no_perfil.sql) | 4 |
+| 20261233070000 | [ux_feedback_tela](migrations/20261233070000_ux_feedback_tela.sql) | 0 |
+| 20261234070000 | [ux_events_todos_os_eventos](migrations/20261234070000_ux_events_todos_os_eventos.sql) | 0 |
+| 20261235070000 | [ux_flow_events](migrations/20261235070000_ux_flow_events.sql) | 0 |

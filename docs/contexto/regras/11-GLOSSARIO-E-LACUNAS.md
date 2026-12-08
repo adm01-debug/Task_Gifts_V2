@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3823aa24d7` · branch `main` · 2026-12-08 14:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb4449a236` · branch `main` · 2026-12-08 14:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -237,6 +237,9 @@
 | `user_seasonal_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `user_titles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `user_two_factor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `ux_events` | Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria. | 10 colunas | migration |
+| `ux_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `ux_flow_events` | Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente. | 9 colunas | migration |
 | `wager_budget_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `wager_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `wager_integrity_review_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -304,10 +307,7 @@
 | `BOSS_COMPARISON_CSV_HEADERS` (TS) | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", |  | `src/lib/bossDepartmentComparisonExport.ts` |
 | `ExecutiveAlertLevel` (TS) | critical \| warning \| info |  | `src/lib/bossExecutiveSummary.ts` |
 | `ExecutiveAlertKind` (TS) | win_rate_drop \| below_target \| awaiting_settlement \| no_activity |  | `src/lib/bossExecutiveSummary.ts` |
-| `BossHistoryStatus` (TS) | draft \| running \| defeated \| expired \| settled |  | `src/lib/bossHistory.ts` |
-| `BOSS_HISTORY_CSV_HEADERS` (TS) | "id", "titulo", "status", "resultado", "hp_total", "hp_destruido", "hp_destruido_pct", "duracao_abate_min", "moedas", "xp", "apurado", "concluido_em", |  | `src/lib/bossHistoryExport.ts` |
-| `BOSS_REPORT_SECTIONS` (TS) | "PARAMETROS", "RESUMO", "TENDENCIA_MENSAL", "COMPARATIVO_DEPARTAMENTOS", "METAS_WIN_RATE", "BATALHAS", |  | `src/lib/bossReport.ts` |
-| … +133 linhas — lista completa em `context.json` | | | |
+| … +138 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -347,6 +347,9 @@ _nenhum item encontrado_
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `fresh` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhookSecurity.ts` |
 | status | valor `unavailable` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhookSecurity.ts` |
+| status | valor `fechado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |
+| status | valor `agradecendo` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |
+| status | valor `perguntando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |
 | status | valor `intro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `opening` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `reveal` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
@@ -425,8 +428,9 @@ _nenhum item encontrado_
 - `campaign_team_split_batches.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `wager_integrity_review_events.previous_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 238/242 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 239/245 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

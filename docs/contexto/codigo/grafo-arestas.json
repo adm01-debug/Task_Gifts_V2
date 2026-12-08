@@ -36,9 +36,11 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useRBAC.ts",
+   "src/hooks/useRouteTelemetry.ts",
    "src/hooks/useRouteTitle.ts",
    "src/hooks/useSwipeNavigation.ts",
    "src/lib/anuncioDeRota.ts",
+   "src/lib/coletaDeEventos.ts",
    "src/lib/lazyWithRetry.ts",
    "src/lib/pendingTwoFactor.ts",
    "src/lib/redirecionamentoSeguro.ts",
@@ -1289,6 +1291,19 @@
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx"
   ],
+  "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/card.tsx",
    "src/hooks/useChartColors.ts"
@@ -2504,6 +2519,7 @@
    "src/components/navigation/CopiarLink.tsx",
    "src/components/navigation/GlobalBreadcrumbs.tsx",
    "src/components/navigation/PageContainer.tsx",
+   "src/components/navigation/ScreenFeedback.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useHaptics.ts",
    "src/lib/anuncioDeRota.ts",
@@ -2513,6 +2529,12 @@
   ],
   "src/components/navigation/PageTransition.tsx": [
    "src/lib/anuncioDeRota.ts"
+  ],
+  "src/components/navigation/ScreenFeedback.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/lib/trackEventos.ts",
+   "src/services/uxFeedbackService.ts"
   ],
   "src/components/navigation/ScrollToTopFABDaRota.tsx": [
    "src/components/mobile/index.ts"
@@ -4036,6 +4058,9 @@
    "src/components/ui/sonner.tsx",
    "src/services/feedbackService.ts"
   ],
+  "src/hooks/useFlow.ts": [
+   "src/services/flowService.ts"
+  ],
   "src/hooks/useFormTelemetry.ts": [
    "src/lib/trackEventos.ts"
   ],
@@ -4124,6 +4149,9 @@
   "src/hooks/useMoodTracker.ts": [
    "src/components/ui/sonner.tsx",
    "src/services/moodTrackerService.ts"
+  ],
+  "src/hooks/useNavigationGuard.ts": [
+   "src/components/ConfirmDialog.tsx"
   ],
   "src/hooks/useNavigationHelpers.ts": [
    "src/contexts/NavigationGuardContext.tsx",
@@ -4238,6 +4266,9 @@
   "src/hooks/useRBAC.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useRouteTelemetry.ts": [
+   "src/lib/trackEventos.ts"
   ],
   "src/hooks/useRouteTitle.ts": [
    "src/contexts/BreadcrumbLabelContext.tsx",
@@ -4448,6 +4479,10 @@
   "src/lib/climateBenchmark.ts": [
    "src/services/climateSurveyService.ts"
   ],
+  "src/lib/coletaDeEventos.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/trackEventos.ts"
+  ],
   "src/lib/departmentWarConfig.ts": [
    "src/lib/departmentWar.ts"
   ],
@@ -4570,6 +4605,7 @@
    "src/pages/Achievements.tsx",
    "src/pages/ActionPlans.tsx",
    "src/pages/AdminPanel.tsx",
+   "src/pages/AdminSaudeNavegacao.tsx",
    "src/pages/AdminTelemetria.tsx",
    "src/pages/Announcements.tsx",
    "src/pages/ApiKeysAdmin.tsx",
@@ -4685,6 +4721,7 @@
   "src/main.tsx": [
    "src/App.tsx",
    "src/index.css",
+   "src/lib/coletaDeEventos.ts",
    "src/lib/destinoSentryDeEventos.ts",
    "src/lib/sentryPrivacidade.ts",
    "src/lib/webVitals.ts"
@@ -4755,8 +4792,18 @@
    "src/hooks/useSEO.ts",
    "src/hooks/useUrlState.ts"
   ],
+  "src/pages/AdminSaudeNavegacao.tsx": [
+   "src/components/navigation/index.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/services/saudeDaNavegacaoService.ts"
+  ],
   "src/pages/AdminTelemetria.tsx": [
    "src/components/PageWrapper.tsx",
+   "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx",
+   "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
    "src/components/admin/telemetry/TelemetryStatsCards.tsx",
    "src/components/admin/telemetry/TelemetryTable.tsx",
@@ -4770,6 +4817,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/tabs.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
@@ -5525,6 +5573,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useMentorship.ts",
+   "src/hooks/useNavigationGuard.ts",
    "src/hooks/useRBAC.ts",
    "src/hooks/useUnsavedChanges.ts",
    "src/services/mentorshipService.ts"
@@ -5985,6 +6034,7 @@
    "src/components/ui/sonner.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFlow.ts",
    "src/hooks/useHistoryModal.ts",
    "src/hooks/useOnlineStatus.ts",
    "src/hooks/useProfiles.ts",
@@ -6365,6 +6415,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts"
   ],
+  "src/services/flowService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/loggingService.ts"
+  ],
   "src/services/goalsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts"
@@ -6559,6 +6613,9 @@
    "src/services/loggingService.ts",
    "src/services/profilesService.ts"
   ],
+  "src/services/saudeDaNavegacaoService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/services/savedFiltersService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -6627,6 +6684,10 @@
   "src/services/userDevicesService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/services/uxFeedbackService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/loggingService.ts"
   ],
   "src/services/wagerAdminService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6955,7 +7016,8 @@
    "supabase/functions/_shared/webauthn.ts"
   ],
   "supabase/functions/admin-alerts/index.ts": [
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/admin-alerts/uxRegression.ts"
   ],
   "supabase/functions/ai-coach/index.ts": [
    "supabase/functions/_shared/contracts/ai-coach.ts",

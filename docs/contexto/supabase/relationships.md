@@ -290,6 +290,7 @@
 | public.user_seasonal_progress | challenge_id | public.seasonal_challenges | id | CASCADE | NO ACTION |
 | public.user_titles | title_id | public.custom_titles | id | CASCADE | NO ACTION |
 | public.user_two_factor | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.ux_feedback | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.wager_budget_settings | updated_by | auth.users | id | SET NULL | NO ACTION |
 | public.wager_entries | question_id | public.wager_questions | id | CASCADE | NO ACTION |
 | public.wager_entries | user_id | auth.users | id | CASCADE | NO ACTION |

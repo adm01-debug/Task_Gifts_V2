@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3823aa24d7` · branch `main` · 2026-12-08 14:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fb4449a236` · branch `main` · 2026-12-08 14:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| … +260 linhas — lista completa em `context.json` | | | | | | |
+| … +269 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1852 linhas — lista completa em `context.json` | | |
+| … +1878 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1050,6 +1050,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `wager_integrity_review_events` | `previous_status` | **livre (sem enum/CHECK)** |  |
 | `wager_integrity_review_events` | `new_status` | **livre (sem enum/CHECK)** |  |
 | `board_trails` | `status` | `active`, `archived`, `draft` | `draft` |
+| `ux_flow_events` | `phase` | `flow_done`, `flow_error`, `flow_start`, `flow_step` |  |
+| `ux_flow_events` | `step` | **livre (sem enum/CHECK)** |  |
 | `profiles_public` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1182,6 +1184,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `updated` | compara | `src/components/Providers.tsx` |
 | `type` | `urgent` | compara, escreve | `src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx` |
 | `type` | `user` | compara | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
+| `type` | `ux_rota_nao_encontrada` | escreve | `supabase/functions/admin-alerts/uxRegression.ts` |
+| `type` | `ux_volta_rapida` | escreve | `supabase/functions/admin-alerts/uxRegression.ts` |
 | `type` | `victory` | escreve | `src/hooks/useWeeklyChallenge.ts` |
 | `type` | `warning` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx`<br>`src/services/certificationsService.ts` |
 | `type` | `webhook_sla_below_threshold` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -1299,7 +1303,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `stage` | `parsing` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `preview` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
 | `stage` | `saving` | compara | `src/components/campaigns/CampaignImportDialog.tsx` |
-| `state` | `blocked` | compara | `src/contexts/NavigationGuardContext.tsx` |
+| `state` | `blocked` | compara | `src/contexts/NavigationGuardContext.tsx`<br>`src/hooks/useNavigationGuard.ts` |
 | `state` | `claimable` | compara | `src/components/cards/SetRewardsPanel.tsx` |
 | `state` | `claimed` | compara | `src/components/cards/SetRewardsPanel.tsx` |
 | `state` | `closed` | escreve | `src/lib/opinionChannel.ts` |
@@ -1313,11 +1317,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `on_track` | escreve | `src/lib/opinionChannel.ts` |
 | `state` | `overdue` | compara, escreve | `src/lib/opinionChannel.ts` |
 | `state` | `unavailable` | escreve | `supabase/functions/_shared/webhookSecurity.ts` |
+| `estado` | `agradecendo` | compara | `src/components/navigation/ScreenFeedback.tsx` |
 | `estado` | `falha` | compara | `src/components/mobile/PullToRefresh.tsx` |
+| `estado` | `fechado` | compara | `src/components/navigation/ScreenFeedback.tsx` |
 | `estado` | `idle` | compara | `src/components/mobile/PullToRefresh.tsx` |
+| `estado` | `perguntando` | compara | `src/components/navigation/ScreenFeedback.tsx` |
 | `estado` | `sucesso` | compara | `src/components/mobile/PullToRefresh.tsx` |
 | `step` | `password` | compara | `src/components/security/ReauthProvider.tsx` |
 | `phase` | `diagnose` | escreve | `src/pages/Runbook.tsx` |
+| `phase` | `flow_done` | compara, escreve | `src/hooks/useFlow.ts`<br>`src/services/flowService.ts` |
+| `phase` | `flow_error` | compara, escreve | `src/hooks/useFlow.ts`<br>`src/services/flowService.ts` |
+| `phase` | `flow_start` | compara, escreve | `src/hooks/useFlow.ts`<br>`src/services/flowService.ts` |
+| `phase` | `flow_step` | escreve | `src/hooks/useFlow.ts` |
 | `phase` | `idle` | compara | `src/pages/LightningQuizPage.tsx` |
 | `phase` | `intro` | compara | `src/components/ui/lucky-drop.tsx` |
 | `phase` | `note` | escreve | `src/pages/Runbook.tsx` |
@@ -1495,6 +1506,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DepartmentWarStatus | draft \| running \| finished \| cancelled | `src/services/departmentWarService.ts` |
 | FaseDoDuelo | recusar \| desfazer-recusa \| cancelar \| desfazer-cancelamento | `src/services/duelsService.ts` |
 | ScoreZone | critical \| attention \| neutral \| good \| excellent | `src/services/engagementDiagnosticsService.ts` |
+| FaseDeFluxo | flow_start \| flow_step \| flow_done \| flow_error | `src/services/flowService.ts` |
+| FLUXOS | "resgate", "ponto", "kudos", "trilha_modulo", "missao_criar" | `src/services/flowService.ts` |
 | LightningDifficulty | easy \| medium \| hard | `src/services/lightningQuizService.ts` |
 | LuckyWheelPrizeType | coins \| xp \| achievement \| nothing | `src/services/luckyWheelService.ts` |
 | LuckyWheelRarity | common \| rare \| epic \| legendary | `src/services/luckyWheelService.ts` |
@@ -1957,6 +1970,7 @@ _nenhum item encontrado_
 | `due-date` | type=date | `src/components/feedback/FeedbackRequestForm.tsx` |
 | `goal-card-2` | type=number | `src/components/goals/GoalCard.tsx` |
 | `coins-per-spin-budget` | disabled=budgetSyncing | `src/components/luckywheel/LuckyWheelWindowComparison.tsx` |
+| `ux-feedback-comentario` | max | `src/components/navigation/ScreenFeedback.tsx` |
 | `position-form-dialog-4` | type=number, min=1, max=10 | `src/components/positions/PositionFormDialog.tsx` |
 | `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
 | `ta` | type=number | `src/components/positions/TaskTemplateFormDialog.tsx` |
@@ -2264,6 +2278,10 @@ _nenhum item encontrado_
 - **round1(value: number)** — `src/lib/climateBenchmark.ts`
   ```
   const sign = value < 0 ? -1 : 1; return (sign * Math.round(Math.abs(value) * 10)) / 10;
+  ```
+- **credenciaisDeSaida()** — `src/lib/coletaDeEventos.ts`
+  ```
+  url: string; apikey: string; token: string | null
   ```
 - **aplicar()** — `src/lib/deepLink.ts`
   ```
@@ -2596,6 +2614,10 @@ _nenhum item encontrado_
 - **computeConfidence(s: EngagementSignals)** — `src/services/predictiveFeedbackService.ts`
   ```
   // Confiança cresce com o volume de sinal disponível. const evidence = (s.streak > 0 ? 1 : 0) + (s.questsCompleted7d > 0 ? 1 : 0) + (s.recentXpGain > 0 ? 1 : 0) + (s.punctualityRate > 0 ? 1 : 0); return clamp(0.4 + evidence * 0.15, 0.4, 1);
+  ```
+- **score(l: LinhaDeNavegacao)** — `src/services/saudeDaNavegacaoService.ts`
+  ```
+  
   ```
 - **calculateMatchScore(hipo: HighPotentialScore, _position?: CriticalPosition)** — `src/services/successionService.ts`
   ```
@@ -2933,6 +2955,7 @@ _nenhum item encontrado_
 | `TEMPO_DESFAZER_MS` | `8000` | `src/components/UndoToast.tsx` |
 | `ITEMS_PER_PAGE` | `10` | `src/components/admin/UsersManager.tsx` |
 | `LIMITE_POR_LOTE` | `200` | `src/components/admin/UsersManager.tsx` |
+| `MINIMO_PARA_PORCENTAGEM` | `5` | `src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx` |
 | `NO_REWARD` | `"none"` | `src/components/auction/AuctionAdminForm.tsx` |
 | `MIN_HOURS` | `1` | `src/components/board/BoardStuckPlayersPanel.tsx` |
 | `MAX_HOURS` | `720` | `src/components/board/BoardStuckPlayersPanel.tsx` |
@@ -3041,6 +3064,9 @@ _nenhum item encontrado_
 | `XP_PER_VALUE_POINT` | `3` | `src/lib/cardSetRewards.ts` |
 | `DEFAULT_BENCHMARK_INDUSTRY` | `"geral"` | `src/lib/climateBenchmark.ts` |
 | `DEFAULT_BENCHMARK_COMPANY_SIZE` | `"all"` | `src/lib/climateBenchmark.ts` |
+| `TABELA_DE_EVENTOS` | `"ux_events"` | `src/lib/coletaDeEventos.ts` |
+| `INTERVALO_DE_FLUSH_MS` | `10` | `src/lib/coletaDeEventos.ts` |
+| `TAMANHO_MAXIMO_DO_LOTE` | `50` | `src/lib/coletaDeEventos.ts` |
 | `FINGERPRINT_LENGTH` | `32` | `src/lib/deviceFingerprint.ts` |
 | `DEVICE_LABEL_MAX_LENGTH` | `40` | `src/lib/deviceLabel.ts` |
 | `DEFAULT_RETRY_AFTER` | `60` | `src/lib/edgeErrors.ts` |
@@ -3197,10 +3223,17 @@ _nenhum item encontrado_
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
+| `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
+| `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
 | `DURACAO_DA_ASSINATURA` | `60` | `src/services/organizationService.ts` |
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
+| `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
+| `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
+| `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
+| `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
+| `CHAVE_ULTIMO_PROMPT` | `"ux_feedback:ultimo_prompt"` | `src/services/uxFeedbackService.ts` |
 | `MAX_BUDGET` | `10` | `src/services/wagerBudgetService.ts` |
 | `MAX_PLAYERS` | `100` | `src/services/wagerBudgetService.ts` |
 | `MAX_CAMPAIGN_DEDUPE_BASE` | `150` | `supabase/functions/_shared/campaignPush.ts` |
@@ -3209,18 +3242,7 @@ _nenhum item encontrado_
 | `VALIDATION_ERROR_STATUS` | `422` | `supabase/functions/_shared/validation.ts` |
 | `CHALLENGE` | `"Y2hhbGxlbmdlLWRlLXRlc3RlLTEyMzQ1Njc4OTA"` | `supabase/functions/_shared/webauthn_test.ts` |
 | `REPLAY_WINDOW_SECONDS` | `300` | `supabase/functions/_shared/webhookSecurity.ts` |
-| `STALE_PROCESSING_SECONDS` | `300` | `supabase/functions/_shared/webhookSecurity.ts` |
-| `WEBHOOK_CURRENT_VERSION` | `"v2"` | `supabase/functions/_shared/contracts/webhook-dispatcher.ts` |
-| `UUID_A` | `"8d6f2b1e-3c4a-4e5f-9a7b-1c2d3e4f5a6b"` | `supabase/functions/_shared/contracts/_fixtures/types.ts` |
-| `UUID_B` | `"0f1e2d3c-4b5a-4968-8777-66554433aabb"` | `supabase/functions/_shared/contracts/_fixtures/types.ts` |
-| `BURN_HIGH` | `75` | `supabase/functions/error-budget-monitor/index.ts` |
-| `BURN_CRITICAL` | `90` | `supabase/functions/error-budget-monitor/index.ts` |
-| `MAX_BODY_BYTES` | `16` | `supabase/functions/passkey-auth/index.ts` |
-| `CHALLENGE_TTL_MS` | `5` | `supabase/functions/passkey-auth/index.ts` |
-| `VERIFY_LIMIT_PER_CREDENTIAL` | `15` | `supabase/functions/passkey-auth/index.ts` |
-| `TYPE` | `"security_device_revoked"` | `supabase/functions/push-device-revoked/index.ts` |
-| `BATCH_SIZE` | `100` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| … +9 linhas — lista completa em `context.json` | | |
+| … +20 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3257,6 +3279,7 @@ _nenhum item encontrado_
 | `const months = eachMonthOfInterval({ start: subMonths(new Date(), 5), end: new Date() });` | `src/components/admin/AdminMetricsDashboard.tsx` |
 | `window.setTimeout(() => setCopied(null), 2000);` | `src/components/admin/IssuedCredentialDialog.tsx` |
 | `const [endDate, setEndDate] = useState(format(addDays(new Date(), 7), "yyyy-MM-dd"));` | `src/components/admin/enps/ENPSSubComponents.tsx` |
+| `const desde = new Date(Date.now() - DIAS[periodo] * 24 * 60 * 60 * 1000).toISOString();` | `src/components/admin/telemetry/TelemetriaDeNavegacao.tsx` |
 | `setTimeout(() => setCopiedBackup(false), 2000);` | `src/components/auth/TwoFactorSetup.tsx` |
 | `setTimeout(() => setCopiedSecret(false), 2000);` | `src/components/auth/TwoFactorSetup.tsx` |
 | `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/components/boss/BossDepartmentComparisonCard.tsx` |
@@ -3272,6 +3295,7 @@ _nenhum item encontrado_
 | `const timer4 = setTimeout(() => setStage(4), 2200);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
 | `return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));` | `src/components/manager/ManagerComponents.tsx` |
 | `window.setTimeout(() => setCopiado(false), 2000);` | `src/components/navigation/CopiarLink.tsx` |
+| `const temporizador = window.setTimeout(() => { if (!rotaBloqueada(window.location.pathname) && devePerguntar(rota)) { setEstado("perguntando"); } }, 2000);` | `src/components/navigation/ScreenFeedback.tsx` |
 | `const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);` | `src/components/quiz/MillionaireQuiz.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/security/AlertHeatmap.tsx` |
 | `const limite = new Date(Date.now() - 5 * 60 * 1000).toISOString();` | `src/components/security/PushOutboxHealthPanel.tsx` |
@@ -3382,6 +3406,8 @@ _nenhum item encontrado_
 | `await new Promise((resolve) => setTimeout(resolve, 2000));` | `src/stories/mobile/MobileComponents.stories.tsx` |
 | `timeout: 60000,` | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | `{ nome: "challenge sem rpId", payload: { ok: true, challenge: "abc", allowCredentials: [], timeout: 60000, userVerification: "required" } },` | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
+| `const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);` | `supabase/functions/admin-alerts/index.ts` |
+| `const umDiaAntes = new Date(duasHorasAtras.getTime() - 24 * 60 * 60 * 1000);` | `supabase/functions/admin-alerts/index.ts` |
 | `const daysInactive = Math.floor((now.getTime() - lastActive.getTime()) / (1000 * 60 * 60 * 24));` | `supabase/functions/churn-prediction/index.ts` |
 | `const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);` | `supabase/functions/churn-prediction/index.ts` |
 | `const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);` | `supabase/functions/churn-prediction/index.ts` |
@@ -3456,6 +3482,8 @@ _nenhum item encontrado_
 |---|---|
 | 100 | `src/components/admin/AdminChangeHistory.tsx` |
 | 1000 | `src/components/admin/economia/SaudeDaEconomia.tsx` |
+| 500 | `src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx` |
+| 5000 | `src/components/admin/telemetry/TelemetriaDeNavegacao.tsx` |
 | 500 | `src/components/campaigns/CampaignProgressChart.tsx` |
 | 200 | `src/components/security/LoginAttemptsPanel.tsx` |
 | 100 | `src/components/security/SecurityAlertsPanel.tsx` |
@@ -3480,6 +3508,7 @@ _nenhum item encontrado_
 | 50 | `src/services/departmentWarService.ts` |
 | 1 | `src/services/duelsService.ts` |
 | 20 | `src/services/duelsService.ts` |
+| 20000 | `src/services/flowService.ts` |
 | 1 | `src/services/highPotentialService.ts` |
 | 1 | `src/services/leaguesService.ts` |
 | 10 | `src/services/lightningQuizService.ts` |
@@ -3495,6 +3524,7 @@ _nenhum item encontrado_
 | 100 | `src/services/predictionMarketService.ts` |
 | 200 | `src/services/predictionMarketService.ts` |
 | 50 | `src/services/predictionMarketService.ts` |
+| 5000 | `src/services/saudeDaNavegacaoService.ts` |
 | 50 | `src/services/scratchCardService.ts` |
 | 50 | `src/services/tradingCardsService.ts` |
 | 1 | `src/services/trailsService.ts` |
@@ -3881,7 +3911,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5621 testes em 520 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5660 testes em 526 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4094,6 +4124,7 @@ _nenhum item encontrado_
 | `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
+| `src/test/telemetriaDeRota193.test.tsx` | 9 | etapa 193 - page_view por rota · padraoDaRota troca id por :id e descarta query e hash · sem sessao nao enfileira page_view · com sessao registra page_view com rota em padrao, papel e release … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
 | `src/test/certificationsService.test.ts` | 8 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
@@ -4105,6 +4136,7 @@ _nenhum item encontrado_
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
+| `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
@@ -4156,6 +4188,7 @@ _nenhum item encontrado_
 | `src/test/destaqueNotificacao174.test.tsx` | 6 | etapa 174 - deep link de notificação com contexto · lê o parâmetro destacado · destaca a conquista apontada pela notificação · não destaca itens que não são o alvo … |
 | `src/test/destinoRedefinirSenha.test.tsx` | 6 | Destino depois da redefinição de senha (etapa 31) · quem está logado só é expulso de /reset-password quando não há token · link do e-mail de recuperação não expulsa para o dashboard (etapa 166) · helper aceita só destino interno e descarta URL externa … |
 | `src/test/dueloDesfazer.test.ts` | 6 | duelsService.restoreDuel · restaura quando o duelo ainda está recusado e dentro da janela · avisa que o duelo mudou quando o adversário já agiu, sem gravar nada · avisa que o duelo mudou quando a gravação não encontra mais o status esperado … |
+| `src/test/flowService199.test.ts` | 6 | funil de fluxos (etapa 199) · calcula conclusao e taxa de erro sobre os iniciados · mediana de tempo usa o primeiro start e o primeiro done da mesma sessao · amostra pequena vira null em vez de porcentagem enganosa … |
 | `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
 | `src/test/hooksDados178.test.tsx` | 6 | Hooks de dados do dia a dia (etapa 178) · useQuests repassa o status para o servico · useDepartmentMissions casa o progresso de cada missao com a missao certa · useUpdateMissionProgress invalida as missoes depois de atualizar … |
@@ -4179,13 +4212,10 @@ _nenhum item encontrado_
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
 | `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
+| `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
-| `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
-| `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
-| … +220 linhas — lista completa em `context.json` | | |
+| … +226 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4287,6 +4317,7 @@ _nenhum item encontrado_
 | * Anexo A10: atualizar a tela era só pelo gesto de puxar, que existe apenas no | `src/components/navigation/BotaoAtualizar.tsx` |
 | Devolve o caminho real do pai (parametros preenchidos) e como o botao deve nomea-lo. | `src/components/navigation/GlobalBreadcrumbs.tsx` |
 | Fora das abas o MobileHeader ja mostra Voltar (mesma regra, mesmo manifesto). | `src/components/navigation/PageShell.tsx` |
+| * - No maximo 1 prompt a cada 14 dias por pessoa e 1 por rota a cada 30 dias. | `src/components/navigation/ScreenFeedback.tsx` |
 | * Criação de mercado com validação espelhada do servidor (falha antes do RPC). */ | `src/components/prediction/CreateMarketDialog.tsx` |
 | * Painel de saúde operacional. Destaca em tom de alerta apenas os estados que | `src/components/prediction/PredictionOverviewCards.tsx` |
 | Pré-seleciona apenas sugestões seguras; empates e casos ambíguos exigem | `src/components/prediction/SettleMarketDialog.tsx` |
@@ -4513,6 +4544,7 @@ _nenhum item encontrado_
 | `wins` conta apenas vitórias efetivas (byes não pagam), evitando inflação | `src/lib/tournamentBracket.ts` |
 | * Nunca lanca: telemetria com erro nao pode quebrar a navegacao. | `src/lib/trackEventos.ts` |
 | * Limite de memoria para o caso de o destino falhar ou nao existir. */ | `src/lib/trackEventos.ts` |
+| navegador. O .env.example traz "true" apenas como documentacao da flag; os | `src/lib/trackEventos.ts` |
 | Um destino quebrado nao pode derrubar a navegacao nem os outros. | `src/lib/trackEventos.ts` |
 | * Pool sorteável: apenas cartas ativas, em ordem canônica. | `src/lib/tradingCards.ts` |
 | * Regra central: só se troca **duplicata**. Sem isso um colaborador poderia | `src/lib/tradingCards.ts` |
@@ -4542,6 +4574,4 @@ _nenhum item encontrado_
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
 | Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
 | acumulado e não pode ser dividido pela contagem atual de quests ativas. | `src/pages/ManagerDashboard.tsx` |
-| Cronômetro apenas informativo: a duração oficial é medida no servidor. | `src/pages/MemoryGamePage.tsx` |
-| Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
-| … +120 linhas — lista completa em `context.json` | |
+| … +129 linhas — lista completa em `context.json` | |

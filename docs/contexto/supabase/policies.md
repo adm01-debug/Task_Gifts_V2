@@ -529,6 +529,15 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_two_factor | Users can insert their own 2FA settings | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.user_two_factor | Users can update their own 2FA settings | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.user_two_factor | Users can view their own 2FA settings | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
+| public.ux_events | Admins leem navegacao | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.ux_events | Admins limpam navegacao | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.ux_events | Usuarios logados registram navegacao | INSERT | PERMISSIVE | authenticated |  | `true` |
+| public.ux_feedback | ux_feedback_delete_proprio | DELETE | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.ux_feedback | ux_feedback_insert_proprio | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
+| public.ux_feedback | ux_feedback_select_proprio | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.ux_flow_events | flow_events_delete_proprio_ou_admin | DELETE | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.ux_flow_events | flow_events_insert_proprio | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
+| public.ux_flow_events | flow_events_select_proprio_ou_admin | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.wager_budget_settings | wager_budget_settings_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.wager_budget_settings | wager_budget_settings_manager_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'manager'::app_role)` |  |
 | public.wager_entries | wager_entries_admin_manage | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |

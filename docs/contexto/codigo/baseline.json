@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3823aa24d7c137edd645c4ff3b6a79b92af5fd59",
+  "commit": "fb4449a236cfce3ff4be5a62b2b656d9e3eeeac8",
   "branch": "main",
-  "data_commit": "2026-12-08T10:56:23-03:00",
+  "data_commit": "2026-12-08T11:04:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fb4449a",
+    "data": "2026-12-08",
+    "assunto": "test: estabiliza o teste do papel 179 (clique so' depois do debounce) (#635)"
+   },
+   {
+    "sha": "b10e6b2",
+    "data": "2026-12-08",
+    "assunto": "feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)"
+   },
    {
     "sha": "3823aa2",
     "data": "2026-12-08",
@@ -121,23 +131,13 @@
     "sha": "ba69b6c",
     "data": "2026-12-07",
     "assunto": "feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)"
-   },
-   {
-    "sha": "01f88ca",
-    "data": "2026-12-07",
-    "assunto": "fix(mobile): indicador de swipe e dono unico do gesto de voltar (Anexo B1) (#608)"
-   },
-   {
-    "sha": "4840c4b",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): escala tipografica no card da loja e nas missoes diarias (etapa 110) (#607)"
    }
   ],
-  "arquivos_mudados_7d": 2170,
+  "arquivos_mudados_7d": 2192,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 264
+    "mudancas": 266
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 64
+    "mudancas": 66
    },
    {
     "pasta": "src/components/mobile",
@@ -188,22 +188,22 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "src/App.tsx",
     "mudancas": 33
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 32
+    "pasta": "src/components/rbac",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -258,6 +258,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/lib/routes.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 12
    },
@@ -270,19 +274,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/components/admin/SurveyCreator.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/lib/routes.ts",
     "mudancas": 11
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/NotFound.tsx",
+    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -306,21 +306,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2114,
-  "arquivos_codigo": 1651,
-  "linhas_codigo": 295155,
-  "rotas": 90,
+  "arquivos_total": 2136,
+  "arquivos_codigo": 1669,
+  "linhas_codigo": 297250,
+  "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 552,
-  "hooks": 177,
+  "componentes": 556,
+  "hooks": 180,
   "edge_functions": 22,
-  "tabelas": 241,
-  "migrations": 330,
+  "tabelas": 244,
+  "migrations": 334,
   "cron_jobs": 41,
-  "testes": 537,
+  "testes": 543,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -380,11 +380,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 452
+   "linhas": 460
   },
   "src/components": {
-   "arquivos": 494,
-   "linhas": 87101
+   "arquivos": 497,
+   "linhas": 87511
   },
   "src/constants": {
    "arquivos": 1,
@@ -395,8 +395,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 150,
-   "linhas": 17282
+   "arquivos": 153,
+   "linhas": 17455
   },
   "src/i18n": {
    "arquivos": 2,
@@ -407,28 +407,28 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 144,
-   "linhas": 24970
+   "arquivos": 145,
+   "linhas": 25177
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 168
+   "linhas": 174
   },
   "src/pages": {
-   "arquivos": 88,
-   "linhas": 26493
+   "arquivos": 89,
+   "linhas": 26732
   },
   "src/services": {
-   "arquivos": 105,
-   "linhas": 23528
+   "arquivos": 108,
+   "linhas": 23923
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 509,
-   "linhas": 66162
+   "arquivos": 515,
+   "linhas": 66667
   },
   "src/types": {
    "arquivos": 2,
@@ -439,8 +439,8 @@
    "linhas": 152
   },
   "supabase/functions": {
-   "arquivos": 70,
-   "linhas": 9502
+   "arquivos": 71,
+   "linhas": 9654
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -493,12 +493,12 @@
    "linhas": 1017
   },
   {
-   "arquivo": "src/i18n/translations.ts",
-   "linhas": 977
+   "arquivo": "src/pages/Mentoria.tsx",
+   "linhas": 979
   },
   {
-   "arquivo": "src/pages/Mentoria.tsx",
-   "linhas": 971
+   "arquivo": "src/i18n/translations.ts",
+   "linhas": 977
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -553,12 +553,12 @@
    "linhas": 621
   },
   {
-   "arquivo": "src/services/trailsService.ts",
-   "linhas": 590
+   "arquivo": "src/pages/Shop.tsx",
+   "linhas": 599
   },
   {
-   "arquivo": "src/pages/Shop.tsx",
-   "linhas": 589
+   "arquivo": "src/services/trailsService.ts",
+   "linhas": 590
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",

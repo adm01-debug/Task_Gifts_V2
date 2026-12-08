@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 258,
+ "total": 262,
  "por_camada": {
   "integrations": 3,
-  "lib": 144,
+  "lib": 145,
   "python": 3,
-  "services": 105,
+  "services": 108,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 170,
+   "usado_por": 176,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -1551,6 +1551,39 @@
     "services"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/coletaDeEventos.ts",
+   "camada": "lib",
+   "exports": [
+    "INTERVALO_DE_FLUSH_MS",
+    "LinhaDeEvento",
+    "TABELA_DE_EVENTOS",
+    "TAMANHO_MAXIMO_DO_LOTE",
+    "enviarPendentes",
+    "iniciarColetaDeEventos",
+    "linhaDeEvento",
+    "pendentesDeEnvio",
+    "reiniciarColetaDeEventos",
+    "segmentoDeViewport"
+   ],
+   "export_default": null,
+   "linhas": 197,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3998,7 +4031,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 160,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4034,7 +4067,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 298,
+   "linhas": 299,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4426,6 +4459,7 @@
    "exports": [
     "DadosDoEvento",
     "NomeDeEvento",
+    "coletaDeEventosPermitida",
     "eventosNaFila",
     "limparEventos",
     "limparQuatroCentoEQuatro",
@@ -4436,7 +4470,7 @@
     "track"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 139,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4449,13 +4483,14 @@
     "ENABLE_ANALYTICS"
    ],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 11,
    "usado_por_modulos": [
+    "components/navigation",
     "hooks",
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 7,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -6597,6 +6632,41 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/flowService.ts",
+   "camada": "services",
+   "exports": [
+    "FLUXOS",
+    "FaseDeFluxo",
+    "Fluxo",
+    "MINIMO_PARA_FUNIL",
+    "carregarFunil",
+    "idDaSessao",
+    "perdasDeEnvioDoFunil",
+    "registrarFaseDoFluxo",
+    "resumirFunil",
+    "viewportAtual",
+    "zerarPerdasDoFunil"
+   ],
+   "export_default": null,
+   "linhas": 175,
+   "tabelas": [
+    "ux_flow_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/goalsService.ts",
    "camada": "services",
    "exports": [
@@ -6827,7 +6897,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 112,
+   "usado_por": 114,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -7960,6 +8030,35 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/saudeDaNavegacaoService.ts",
+   "camada": "services",
+   "exports": [
+    "LinhaDeNavegacao",
+    "MINIMO_PARA_KPI",
+    "ResumoDaNavegacao",
+    "carregarNavegacao",
+    "resumirNavegacao"
+   ],
+   "export_default": null,
+   "linhas": 116,
+   "tabelas": [
+    "ux_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/savedFiltersService.ts",
    "camada": "services",
    "exports": [
@@ -8435,6 +8534,40 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/uxFeedbackService.ts",
+   "camada": "services",
+   "exports": [
+    "DIAS_DE_ESPERA_ENTRE_PROMPTS",
+    "DIAS_DE_SILENCIO_NA_MESMA_ROTA",
+    "LIMITE_DO_COMENTARIO",
+    "VotoDeTela",
+    "devePerguntar",
+    "marcarPromptMostrado",
+    "rotaBloqueada",
+    "salvarVotoDeTela",
+    "segmentoDoViewport",
+    "truncarComentario"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "tabelas": [
+    "ux_feedback"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/navigation"
    ],
    "coberto_por_testes": 1,
    "orfao": false

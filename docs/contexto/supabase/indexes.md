@@ -729,6 +729,15 @@ Uso e tamanho em `stats.md`.
 | public.user_titles | user_titles_pkey | btree | id | sim | sim |  |
 | public.user_two_factor | user_two_factor_pkey | btree | id | sim | sim |  |
 | public.user_two_factor | user_two_factor_user_id_key | btree | user_id | sim | sim |  |
+| public.ux_events | idx_ux_events_occurred_at | btree | occurred_at | não | sim |  |
+| public.ux_events | idx_ux_events_rota | btree | route_pattern, occurred_at | não | sim |  |
+| public.ux_events | ux_events_pkey | btree | id | sim | sim |  |
+| public.ux_feedback | ux_feedback_autor_idx | btree | user_id | não | sim |  |
+| public.ux_feedback | ux_feedback_pkey | btree | id | sim | sim |  |
+| public.ux_feedback | ux_feedback_rota_idx | btree | route_pattern, created_at | não | sim |  |
+| public.ux_flow_events | idx_ux_flow_events_flow_quando | btree | flow, occurred_at | não | sim |  |
+| public.ux_flow_events | idx_ux_flow_events_sessao | btree | session_id | não | sim |  |
+| public.ux_flow_events | ux_flow_events_pkey | btree | id | sim | sim |  |
 | public.wager_budget_settings | wager_budget_settings_pkey | btree | id | sim | sim |  |
 | public.wager_entries | idx_wager_entries_question | btree | question_id | não | sim |  |
 | public.wager_entries | idx_wager_entries_user_created | btree | user_id, created_at | não | sim |  |

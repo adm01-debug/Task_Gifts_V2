@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-08 14:09 UTC
+
+- **colunas** adicionado (27): `public.ux_events.created_at`, `public.ux_events.event`, `public.ux_events.id`, `public.ux_events.nav_type`, `public.ux_events.occurred_at`, `public.ux_events.prev_pattern`, `public.ux_events.release`, `public.ux_events.role`, `public.ux_events.route_pattern`, `public.ux_events.viewport`, `public.ux_feedback.ajudou`, `public.ux_feedback.comentario`, `public.ux_feedback.created_at`, `public.ux_feedback.id`, `public.ux_feedback.release`, `public.ux_feedback.route_pattern`, `public.ux_feedback.user_id`, `public.ux_feedback.viewport`, `public.ux_flow_events.created_at`, `public.ux_flow_events.flow`, `public.ux_flow_events.id`, `public.ux_flow_events.occurred_at`, `public.ux_flow_events.phase`, `public.ux_flow_events.session_id`, `public.ux_flow_events.step`, `public.ux_flow_events.user_id`, `public.ux_flow_events.viewport`
+- **constraints** adicionado (11): `public.ux_events.ux_events_event_check`, `public.ux_events.ux_events_pkey`, `public.ux_events.ux_events_route_pattern_check`, `public.ux_events.ux_events_viewport_check`, `public.ux_feedback.ux_feedback_comentario_tamanho`, `public.ux_feedback.ux_feedback_pkey`, `public.ux_feedback.ux_feedback_user_id_fkey`, `public.ux_flow_events.ux_flow_events_flow_check`, `public.ux_flow_events.ux_flow_events_phase_check`, `public.ux_flow_events.ux_flow_events_pkey`, `public.ux_flow_events.ux_flow_events_viewport_check`
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+- **grants** adicionado (6): `public.ux_events:authenticated`, `public.ux_events:service_role`, `public.ux_feedback:authenticated`, `public.ux_feedback:service_role`, `public.ux_flow_events:authenticated`, `public.ux_flow_events:service_role`
+- **indexes** adicionado (9): `public.idx_ux_events_occurred_at`, `public.idx_ux_events_rota`, `public.idx_ux_flow_events_flow_quando`, `public.idx_ux_flow_events_sessao`, `public.ux_events_pkey`, `public.ux_feedback_autor_idx`, `public.ux_feedback_pkey`, `public.ux_feedback_rota_idx`, `public.ux_flow_events_pkey`
+- **lints** adicionado (8): `policy_auth_fn_not_wrapped:public.ux_events.Admins leem navegacao`, `policy_auth_fn_not_wrapped:public.ux_events.Admins limpam navegacao`, `policy_auth_fn_not_wrapped:public.ux_feedback.ux_feedback_delete_proprio`, `policy_auth_fn_not_wrapped:public.ux_feedback.ux_feedback_insert_proprio`, `policy_auth_fn_not_wrapped:public.ux_feedback.ux_feedback_select_proprio`, `policy_auth_fn_not_wrapped:public.ux_flow_events.flow_events_delete_proprio_ou_admin`, `policy_auth_fn_not_wrapped:public.ux_flow_events.flow_events_insert_proprio`, `policy_auth_fn_not_wrapped:public.ux_flow_events.flow_events_select_proprio_ou_admin`
+- **migrations** adicionado (5): `20261232060000_combo_e_kudos_tudo_no_servidor`, `20261232070000_ux_events_navegacao`, `20261233070000_ux_feedback_tela`, `20261234070000_ux_events_todos_os_eventos`, `20261235070000_ux_flow_events`
+- **migrations** removido (1): `20261232060000_resgate_idempotente_da_loja`
+- **policies (RLS)** adicionado (9): `public.ux_events.Admins leem navegacao`, `public.ux_events.Admins limpam navegacao`, `public.ux_events.Usuarios logados registram navegacao`, `public.ux_feedback.ux_feedback_delete_proprio`, `public.ux_feedback.ux_feedback_insert_proprio`, `public.ux_feedback.ux_feedback_select_proprio`, `public.ux_flow_events.flow_events_delete_proprio_ou_admin`, `public.ux_flow_events.flow_events_insert_proprio`, `public.ux_flow_events.flow_events_select_proprio_ou_admin`
+- **tabelas** adicionado (3): `public.ux_events`, `public.ux_feedback`, `public.ux_flow_events`
+
 ## 2026-12-06 21:40 UTC
 
 - **functions** alterado (2): `public.cleanup_old_security_logs(p_days_to_keep integer)`, `public.get_security_stats(p_hours integer)`

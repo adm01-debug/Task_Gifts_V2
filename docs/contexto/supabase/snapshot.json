@@ -32938,6 +32938,357 @@
       },
       {
         "comment": null,
+        "default": "nextval('ux_events_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": "Padrao da rota com ids normalizados para :id (/trails/abc123 vira /trails/:id). Nunca guarda query, hash nem id real.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "route_pattern",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prev_pattern",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": "PUSH, POP ou REPLACE, direto do useNavigationType.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nav_type",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": "m abaixo de 768 px, d a partir disso. Relatorio nunca mistura os dois.",
+        "default": "'m'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "viewport",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "role",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "release",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurred_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ajudou",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "route_pattern",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "viewport",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "release",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "comentario",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "flow",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "phase",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "step",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "session_id",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'d'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "viewport",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "occurred_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "auth.uid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "true",
         "generated": null,
         "identity": null,
@@ -49929,6 +50280,195 @@
       },
       {
         "columns": [
+          "event"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event = ANY (ARRAY['page_view'::text, 'nav_back'::text, 'route_404'::text, 'vital'::text, 'form_start'::text, 'form_submit_ok'::text, 'form_submit_error'::text, 'form_abandon'::text]))",
+        "name": "ux_events_event_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ux_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "route_pattern"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(route_pattern) <= 200)",
+        "name": "ux_events_route_pattern_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "viewport"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (viewport = ANY (ARRAY['m'::text, 'd'::text]))",
+        "name": "ux_events_viewport_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "comentario"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (comentario IS NULL OR char_length(comentario) <= 280)",
+        "name": "ux_feedback_comentario_tamanho",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ux_feedback_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "ux_feedback_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "ux_feedback",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "flow"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (flow = ANY (ARRAY['resgate'::text, 'ponto'::text, 'kudos'::text, 'trilha_modulo'::text, 'missao_criar'::text]))",
+        "name": "ux_flow_events_flow_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "phase"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (phase = ANY (ARRAY['flow_start'::text, 'flow_step'::text, 'flow_done'::text, 'flow_error'::text]))",
+        "name": "ux_flow_events_phase_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "ux_flow_events_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "viewport"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (viewport = ANY (ARRAY['m'::text, 'd'::text]))",
+        "name": "ux_flow_events_viewport_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ux_flow_events",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "expected_players"
         ],
         "deferrable": false,
@@ -57877,7 +58417,7 @@
               "hits": 9
             }
           ],
-          "code_total_files": 143,
+          "code_total_files": 146,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -63254,7 +63794,26 @@
           "schema": "storage"
         }
       ],
-      "sequences": [],
+      "sequences": [
+        {
+          "grantee": "anon",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "ux_events_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "ux_events_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "ux_events_id_seq"
+        }
+      ],
       "tables": [
         {
           "grantee": "anon",
@@ -66201,6 +66760,42 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "user_two_factor"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ux_events"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ux_events"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ux_feedback"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ux_feedback"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ux_flow_events"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "ux_flow_events"
         },
         {
           "grantee": "authenticated",
@@ -76867,6 +77462,135 @@
       },
       {
         "columns": [
+          "occurred_at"
+        ],
+        "definition": "CREATE INDEX idx_ux_events_occurred_at ON public.ux_events USING btree (occurred_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ux_events_occurred_at",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_events"
+      },
+      {
+        "columns": [
+          "route_pattern",
+          "occurred_at"
+        ],
+        "definition": "CREATE INDEX idx_ux_events_rota ON public.ux_events USING btree (route_pattern, occurred_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ux_events_rota",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_events_pkey ON public.ux_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_events"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX ux_feedback_autor_idx ON public.ux_feedback USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_feedback_autor_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_feedback"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_feedback_pkey ON public.ux_feedback USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_feedback_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_feedback"
+      },
+      {
+        "columns": [
+          "route_pattern",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX ux_feedback_rota_idx ON public.ux_feedback USING btree (route_pattern, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_feedback_rota_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_feedback"
+      },
+      {
+        "columns": [
+          "flow",
+          "occurred_at"
+        ],
+        "definition": "CREATE INDEX idx_ux_flow_events_flow_quando ON public.ux_flow_events USING btree (flow, occurred_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ux_flow_events_flow_quando",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_flow_events"
+      },
+      {
+        "columns": [
+          "session_id"
+        ],
+        "definition": "CREATE INDEX idx_ux_flow_events_sessao ON public.ux_flow_events USING btree (session_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ux_flow_events_sessao",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_flow_events"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_flow_events_pkey ON public.ux_flow_events USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_flow_events_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ux_flow_events"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX wager_budget_settings_pkey ON public.wager_budget_settings USING btree (id)",
@@ -80560,6 +81284,54 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_events.Admins leem navegacao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_events.Admins limpam navegacao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_feedback.ux_feedback_delete_proprio",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_feedback.ux_feedback_insert_proprio",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_feedback.ux_feedback_select_proprio",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_flow_events.flow_events_delete_proprio_ou_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_flow_events.flow_events_insert_proprio",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.ux_flow_events.flow_events_select_proprio_ou_admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.wager_budget_settings.wager_budget_settings_admin_all",
         "severity": "BAIXA"
       },
@@ -82454,7 +83226,7 @@
         "version": "20261232050000"
       },
       {
-        "name": "resgate_idempotente_da_loja",
+        "name": "combo_e_kudos_tudo_no_servidor",
         "statements": 8,
         "statements_sha": "b7ce1dd3cdab3803",
         "version": "20261232060000"
@@ -82466,10 +83238,30 @@
         "version": "20261232060001"
       },
       {
+        "name": "ux_events_navegacao",
+        "statements": null,
+        "version": "20261232070000"
+      },
+      {
         "name": "tour_concluido_no_perfil",
         "statements": 4,
         "statements_sha": "8ab38e0fb0e8cefb",
         "version": "20261232080000"
+      },
+      {
+        "name": "ux_feedback_tela",
+        "statements": null,
+        "version": "20261233070000"
+      },
+      {
+        "name": "ux_events_todos_os_eventos",
+        "statements": null,
+        "version": "20261234070000"
+      },
+      {
+        "name": "ux_flow_events",
+        "statements": null,
+        "version": "20261235070000"
       }
     ],
     "policies": [
@@ -88762,6 +89554,114 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "Admins leem navegacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_events",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "Admins limpam navegacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_events",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Usuarios logados registram navegacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_events",
+        "using": null,
+        "with_check": "true"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "ux_feedback_delete_proprio",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_feedback",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "ux_feedback_insert_proprio",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_feedback",
+        "using": null,
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ux_feedback_select_proprio",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_feedback",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "flow_events_delete_proprio_ou_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_flow_events",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "flow_events_insert_proprio",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_flow_events",
+        "using": null,
+        "with_check": "(user_id = auth.uid())"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "flow_events_select_proprio_ou_admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ux_flow_events",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "wager_budget_settings_admin_all",
         "permissive": "PERMISSIVE",
@@ -89370,7 +90270,17 @@
         "usage_api_roles": "anon, authenticated, service_role"
       }
     ],
-    "sequences": [],
+    "sequences": [
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
+        "name": "ux_events_id_seq",
+        "owned_by": "public.ux_events.id",
+        "schema": "public",
+        "start_value": 1
+      }
+    ],
     "server": {
       "database": "postgres",
       "default_transaction_isolation": "read committed",
@@ -92843,6 +93753,51 @@
         "is_partition": false,
         "kind": "table",
         "name": "user_two_factor",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ux_events",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ux_feedback",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ux_flow_events",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

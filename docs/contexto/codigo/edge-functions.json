@@ -67,8 +67,8 @@
   {
    "nome": "admin-alerts",
    "entrada": "supabase/functions/admin-alerts/index.ts",
-   "arquivos": 1,
-   "linhas": 217,
+   "arquivos": 2,
+   "linhas": 369,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -78,7 +78,8 @@
     "audit_logs",
     "profiles",
     "shop_purchases",
-    "user_certifications"
+    "user_certifications",
+    "ux_events"
    ],
    "rpcs": [
     "has_role"

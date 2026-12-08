@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 552,
+ "total": 556,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -32,12 +32,13 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 452,
+   "linhas": 460,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
     "useAvisarSuspensao",
     "useIsMobile",
+    "useRouteTelemetry",
     "useRouteTitle",
     "useScrollRestoration",
     "useSwipeNavigation",
@@ -898,6 +899,38 @@
     "usePulseSurveys"
    ],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx",
+   "exports": [
+    "SatisfacaoPorRotaCard"
+   ],
+   "export_default": null,
+   "linhas": 145,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "ux_feedback"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/TelemetriaDeNavegacao.tsx",
+   "exports": [
+    "TelemetriaDeNavegacao"
+   ],
+   "export_default": null,
+   "linhas": 116,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "ux_events"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -2388,7 +2421,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -4130,7 +4163,7 @@
     "PageShell"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 232,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useHapticFeedback",
@@ -4155,6 +4188,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/navigation/ScreenFeedback.tsx",
+   "exports": [
+    "ScreenFeedback"
+   ],
+   "export_default": null,
+   "linhas": 146,
+   "dominio": "components/navigation",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -6352,7 +6399,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 252,
+   "usado_por": 255,
    "orfao": false
   },
   {
@@ -6389,7 +6436,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 309,
+   "usado_por": 310,
    "orfao": false
   },
   {
@@ -6424,7 +6471,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 301,
+   "usado_por": 304,
    "orfao": false
   },
   {
@@ -7109,7 +7156,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -7209,7 +7256,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 181,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -7374,7 +7421,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -7404,7 +7451,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -7872,7 +7919,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 283,
+   "linhas": 284,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -7880,6 +7927,20 @@
     "useSEO",
     "useUrlState"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/AdminSaudeNavegacao.tsx",
+   "exports": [
+    "AdminSaudeNavegacao"
+   ],
+   "export_default": "AdminSaudeNavegacao",
+   "linhas": 199,
+   "dominio": "pages",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -7894,7 +7955,7 @@
     "TimeFilter"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 324,
+   "linhas": 345,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8783,7 +8844,7 @@
     "Mentoria"
    ],
    "export_default": "Mentoria",
-   "linhas": 971,
+   "linhas": 979,
    "dominio": "pages",
    "hooks_locais": [
     "useAllMentorshipMissions",
@@ -8796,6 +8857,7 @@
     "useMentorshipCandidates",
     "useMentorshipMissions",
     "useMyMentorshipPairs",
+    "useNavigationGuard",
     "usePairProgress",
     "useRBAC",
     "useRespondMentorshipRequest",
@@ -9303,11 +9365,12 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 589,
+   "linhas": 599,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",
     "useAuth",
+    "useFlow",
     "useHistoryModal",
     "useOnlineStatus",
     "useProfile",

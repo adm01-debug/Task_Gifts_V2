@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (456)",
-   "src/pages (87)",
+   "src/components (459)",
+   "src/pages (88)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (148)",
+   "src/hooks (151)",
    "src/components (23)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (144)",
-   "src/services (105)",
+   "src/lib (145)",
+   "src/services (108)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (510)",
+   "co-localizado (*.test) (516)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (552)"
+  ".tsx (556)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test: estabiliza o teste do papel 179 (clique so' depois do debounce) (#635)",
+   "feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)",
    "feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)",
    "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)",
-   "feat: retoma o tour do passo onde a pessoa pulou (#633)",
-   "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)",
-   "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)"
+   "feat: retoma o tour do passo onde a pessoa pulou (#633)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

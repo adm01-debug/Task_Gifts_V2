@@ -233,6 +233,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_seasonal_progress](tables/public/user_seasonal_progress.md) | table | sim | 4 | 8 | não |  |
 | [public.user_titles](tables/public/user_titles.md) | table | sim | 2 | 6 | não |  |
 | [public.user_two_factor](tables/public/user_two_factor.md) | table | sim | 3 | 8 | não |  |
+| [public.ux_events](tables/public/ux_events.md) | table | sim | 3 | 10 | não | Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria. |
+| [public.ux_feedback](tables/public/ux_feedback.md) | table | sim | 3 | 8 | não |  |
+| [public.ux_flow_events](tables/public/ux_flow_events.md) | table | sim | 3 | 9 | não | Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente. |
 | [public.wager_budget_settings](tables/public/wager_budget_settings.md) | table | sim | 2 | 6 | não |  |
 | [public.wager_entries](tables/public/wager_entries.md) | table | sim | 3 | 10 | não |  |
 | [public.wager_integrity_review_events](tables/public/wager_integrity_review_events.md) | table | sim | 1 | 11 | não |  |

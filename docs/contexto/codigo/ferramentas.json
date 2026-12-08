@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1619)",
-   "SQL (342)",
+   "TypeScript (1637)",
+   "SQL (346)",
    "Markdown (67)",
    "JavaScript (28)",
    "JSON (16)",
@@ -841,7 +841,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 21
+    "ocorrencias": 22
    },
    {
     "papel": "admin",
@@ -1047,7 +1047,7 @@
    "src/components/rbac/ProtectedRoute.tsx",
    "src/contexts/NavigationGuardContext.tsx"
   ],
-  "rotas_protegidas": 17,
+  "rotas_protegidas": 18,
   "rotas_publicas": [
    "/",
    "/*",
@@ -1132,7 +1132,7 @@
   "flags": [
    {
     "flag": "ENABLE_ANALYTICS",
-    "arquivos": 4
+    "arquivos": 7
    }
   ],
   "tabelas_de_flag": [
