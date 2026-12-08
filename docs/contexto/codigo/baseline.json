@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fb4449a236cfce3ff4be5a62b2b656d9e3eeeac8",
+  "commit": "21889a0499e6035755bfd04a2f05f1a15482326a",
   "branch": "main",
-  "data_commit": "2026-12-08T11:04:34-03:00",
+  "data_commit": "2026-12-08T11:21:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "21889a0",
+    "data": "2026-12-08",
+    "assunto": "fix(economia): migration do combo derruba add_xp antes de recriar (#636)"
+   },
    {
     "sha": "fb4449a",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "e50849e",
     "data": "2026-12-07",
     "assunto": "feat(ux): container de pagina com largura unica (Anexo A22) (#611)"
-   },
-   {
-    "sha": "ba69b6c",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): confirmacao ao sair da conta com trabalho nao salvo (Anexo A8) (#609)"
    }
   ],
   "arquivos_mudados_7d": 2192,

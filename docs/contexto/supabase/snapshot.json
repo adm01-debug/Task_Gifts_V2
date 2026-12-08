@@ -52115,12 +52115,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Credita XP pelo evento (kind + sourceId) e devolve amount (creditado agora) e already (evento repetido).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "853a4b281ac5f4a8",
+        "definition_sha": "56efc91ea58362cb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52129,7 +52129,7 @@
         "leakproof": false,
         "name": "add_xp",
         "owner": "postgres",
-        "returns": "TABLE(id uuid, xp integer, level integer)",
+        "returns": "TABLE(id uuid, xp integer, level integer, amount integer, already boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -54695,18 +54695,19 @@
             "public.add_coins",
             "public.add_xp",
             "public.claim_seasonal_reward",
-            "public.complete_quest_assignment"
+            "public.complete_quest_assignment",
+            "public.give_kudos"
           ],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Credita uma vez por evento (economy_grants). O XP leva o bonus do combo vigente do dia, decidido no servidor e limitado a 2x o valor autorizado.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "29c713faa5fadab4",
-        "execute_api_roles": "service_role",
+        "definition_sha": "c3dc5994abc6fa8f",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -58005,12 +58006,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Envia kudos com limite diário por remetente (5) e semanal por par (2), validando destinatário e tamanho da mensagem no banco.",
+        "comment": "Envia kudos com limite diário por remetente (5) e semanal por par (2) e credita o XP do badge na mesma chamada, devolvendo o valor efetivo.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1f2e08524bf3874d",
+        "definition_sha": "596b0dc861ac94d5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58019,7 +58020,7 @@
         "leakproof": false,
         "name": "give_kudos",
         "owner": "postgres",
-        "returns": "TABLE(kudos_id uuid, enviados_hoje integer)",
+        "returns": "TABLE(kudos_id uuid, enviados_hoje integer, xp_creditado integer, xp_repetido boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,

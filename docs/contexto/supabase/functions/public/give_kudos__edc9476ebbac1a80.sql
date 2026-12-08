@@ -1,5 +1,5 @@
 CREATE OR REPLACE FUNCTION public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid DEFAULT NULL::uuid, p_is_public boolean DEFAULT true)
- RETURNS TABLE(kudos_id uuid, enviados_hoje integer)
+ RETURNS TABLE(kudos_id uuid, enviados_hoje integer, xp_creditado integer, xp_repetido boolean)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -14,6 +14,9 @@ DECLARE
   v_hoje  integer;
   v_par   integer;
   v_id    uuid;
+  v_xp    integer := 0;
+  v_already boolean := false;
+  v_anterior uuid;
 BEGIN
   IF v_from IS NULL THEN
     RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000';
@@ -54,6 +57,29 @@ BEGIN
   VALUES (v_from, p_to_user_id, btrim(p_message), p_badge_id, COALESCE(p_is_public, true))
   RETURNING id INTO v_id;
 
-  RETURN QUERY SELECT v_id, v_hoje + 1;
+  -- economy_reward_source só entrega o valor do kudo ao remetente
+  -- (auth.uid()); o crédito é do destinatário. Troca o dono dentro da
+  -- transação e restaura no fim, inclusive em erro. Se falhar, o kudo fica
+  -- registrado e o XP pode ser creditado depois pelo mesmo sourceId (a trava
+  -- de economia_grants garante que não dobra).
+  v_anterior := current_setting('request.jwt.claim.sub', true)::uuid;
+  PERFORM set_config('request.jwt.claim.sub', p_to_user_id::text, true);
+  PERFORM set_config('request.jwt.claims',
+                     jsonb_set(COALESCE(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb),
+                               '{sub}', to_jsonb(p_to_user_id::text))::text, true);
+  BEGIN
+    SELECT c.amount, c.already INTO v_xp, v_already
+      FROM public.economy_credit(p_to_user_id, 'kudos', v_id::text, 'xp', 0) c;
+  EXCEPTION WHEN OTHERS THEN
+    v_xp := 0;
+    v_already := true;
+    RAISE WARNING 'give_kudos: credito de XP falhou para o kudo %: %', v_id, SQLERRM;
+  END;
+  PERFORM set_config('request.jwt.claim.sub', COALESCE(v_anterior::text, ''), true);
+  PERFORM set_config('request.jwt.claims',
+                     jsonb_set(COALESCE(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb),
+                               '{sub}', to_jsonb(COALESCE(v_anterior::text, '')))::text, true);
+
+  RETURN QUERY SELECT v_id, v_hoje + 1, COALESCE(v_xp, 0), COALESCE(v_already, false);
 END;
 $function$

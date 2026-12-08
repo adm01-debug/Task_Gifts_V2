@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-08 14:24 UTC
+
+- **functions** alterado (3): `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.give_kudos(p_to_user_id uuid, p_message text, p_badge_id uuid, p_is_public boolean)`
+
 ## 2026-12-08 14:09 UTC
 
 - **colunas** adicionado (27): `public.ux_events.created_at`, `public.ux_events.event`, `public.ux_events.id`, `public.ux_events.nav_type`, `public.ux_events.occurred_at`, `public.ux_events.prev_pattern`, `public.ux_events.release`, `public.ux_events.role`, `public.ux_events.route_pattern`, `public.ux_events.viewport`, `public.ux_feedback.ajudou`, `public.ux_feedback.comentario`, `public.ux_feedback.created_at`, `public.ux_feedback.id`, `public.ux_feedback.release`, `public.ux_feedback.route_pattern`, `public.ux_feedback.user_id`, `public.ux_feedback.viewport`, `public.ux_flow_events.created_at`, `public.ux_flow_events.flow`, `public.ux_flow_events.id`, `public.ux_flow_events.occurred_at`, `public.ux_flow_events.phase`, `public.ux_flow_events.session_id`, `public.ux_flow_events.step`, `public.ux_flow_events.user_id`, `public.ux_flow_events.viewport`
