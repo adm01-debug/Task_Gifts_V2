@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9570a9feadf9bd3e0d0132bb7ff63363031d4b10",
+  "commit": "2067fb4c55c7876eb57776aecf823f6d69f1b102",
   "branch": "main",
-  "data_commit": "2026-12-07T21:01:42-03:00",
+  "data_commit": "2026-12-07T21:01:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2067fb4",
+    "data": "2026-12-07",
+    "assunto": "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)"
+   },
    {
     "sha": "9570a9f",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "e829cdf",
     "data": "2026-12-07",
     "assunto": "feat(ux): quest publicada mostra o proximo passo em vez de redirecionar (A14) (#617)"
-   },
-   {
-    "sha": "dfac4d2",
-    "data": "2026-12-07",
-    "assunto": "test: cobre cache e invalidacao dos hooks de missao, check-in e kudos (etapa 178) (#598)"
    }
   ],
-  "arquivos_mudados_7d": 2161,
+  "arquivos_mudados_7d": 2163,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -230,11 +230,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 16
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 15
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 15
    },
    {
@@ -306,21 +306,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2105,
-  "arquivos_codigo": 1643,
-  "linhas_codigo": 294383,
+  "arquivos_total": 2107,
+  "arquivos_codigo": 1645,
+  "linhas_codigo": 294578,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
   "componentes": 552,
-  "hooks": 176,
+  "hooks": 177,
   "edge_functions": 22,
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 531,
+  "testes": 532,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 87024
+   "linhas": 87027
   },
   "src/constants": {
    "arquivos": 1,
@@ -395,8 +395,8 @@
    "linhas": 856
   },
   "src/hooks": {
-   "arquivos": 149,
-   "linhas": 17159
+   "arquivos": 150,
+   "linhas": 17251
   },
   "src/i18n": {
    "arquivos": 2,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 505,
-   "linhas": 65817
+   "arquivos": 506,
+   "linhas": 65917
   },
   "src/types": {
    "arquivos": 2,

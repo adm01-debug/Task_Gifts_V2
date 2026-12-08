@@ -4813,10 +4813,11 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 142,
+   "linhas": 145,
    "dominio": "components",
    "hooks_locais": [
-    "useI18n"
+    "useI18n",
+    "useRetomadaDoSegundoPlano"
    ],
    "tabelas": [],
    "edges": [],

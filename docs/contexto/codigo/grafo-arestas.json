@@ -581,6 +581,7 @@
    "src/contexts/SoundSettingsContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useI18n.ts",
+   "src/hooks/useRetomadaDoSegundoPlano.ts",
    "src/hooks/useTheme.tsx",
    "src/lib/conexaoOnline.ts",
    "src/lib/erroDeMutation.ts",

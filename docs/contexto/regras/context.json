@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9570a9feadf9bd3e0d0132bb7ff63363031d4b10",
+  "sha": "2067fb4c55c7876eb57776aecf823f6d69f1b102",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 00:03 UTC",
-  "files_total": 2116,
-  "code_files": 1991,
-  "code_lines": 341605
+  "generated_at": "2026-12-08 00:05 UTC",
+  "files_total": 2118,
+  "code_files": 1993,
+  "code_lines": 341800
  },
  "version": "1.3.2",
- "facts_hash": "830b72512915c369",
+ "facts_hash": "3978b5b6929e5235",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 838,
-   ".tsx": 775,
+   ".ts": 839,
+   ".tsx": 776,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -54717,6 +54717,10 @@
     "file": "src/hooks/useReducedMotion.ts"
    },
    {
+    "name": "useRetomadaDoSegundoPlano",
+    "file": "src/hooks/useRetomadaDoSegundoPlano.ts"
+   },
+   {
     "name": "useRouteTitle",
     "file": "src/hooks/useRouteTitle.ts"
    },
@@ -55468,7 +55472,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 87024,
+   "lines": 87027,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55707,8 +55711,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 149,
-   "lines": 17159,
+   "files": 150,
+   "lines": 17251,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56646,8 +56650,8 @@
   },
   {
    "module": "src/test",
-   "files": 505,
-   "lines": 65817,
+   "files": 506,
+   "lines": 65917,
    "tables": [
     "enps_responses",
     "kudos",
@@ -79212,6 +79216,16 @@
     "file": "src/hooks/useOpinions.ts",
     "name": "STALE",
     "value": "30"
+   },
+   {
+    "file": "src/hooks/useRetomadaDoSegundoPlano.ts",
+    "name": "MINIMO_OCULTO_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/hooks/useRetomadaDoSegundoPlano.ts",
+    "name": "DEBOUNCE_MS",
+    "value": "2"
    },
    {
     "file": "src/hooks/useSocialFeed.ts",
@@ -106762,6 +106776,22 @@
    {
     "file": "src/test/restauracaoRolagem.test.tsx",
     "name": "navegar para uma tela nova apaga a posicao antiga daquela entrada"
+   },
+   {
+    "file": "src/test/retomadaSegundoPlano171.test.tsx",
+    "name": "etapa 171 — retomada do segundo plano"
+   },
+   {
+    "file": "src/test/retomadaSegundoPlano171.test.tsx",
+    "name": "volta visivel apos 2 minutos e refaz notificacoes, perfil e loja"
+   },
+   {
+    "file": "src/test/retomadaSegundoPlano171.test.tsx",
+    "name": "volta rapido (menos de 60s) nao dispara nada — trocar de janela nao refaz dados"
+   },
+   {
+    "file": "src/test/retomadaSegundoPlano171.test.tsx",
+    "name": "duas retomadas completas geram uma rodada cada (sem cascata)"
    },
    {
     "file": "src/test/rewardCard.test.tsx",
@@ -147113,7 +147143,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 142,
+   "lines": 145,
    "exports": [
     "function Providers"
    ],
@@ -156500,7 +156530,7 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 330,
+   "lines": 363,
    "exports": [
     "const JANELA_AGRUPAMENTO_MS",
     "const notificationKeys",
@@ -157183,6 +157213,29 @@
    ],
    "hooks": [
     "useReducedMotion"
+   ]
+  },
+  "src/hooks/useRetomadaDoSegundoPlano.ts": {
+   "path": "src/hooks/useRetomadaDoSegundoPlano.ts",
+   "lines": 59,
+   "exports": [
+    "const MINIMO_OCULTO_MS",
+    "const DEBOUNCE_MS",
+    "const CHAVES_NA_RETOMADA",
+    "function useRetomadaDoSegundoPlano"
+   ],
+   "params": [
+    {
+     "name": "MINIMO_OCULTO_MS",
+     "value": "60"
+    },
+    {
+     "name": "DEBOUNCE_MS",
+     "value": "2"
+    }
+   ],
+   "hooks": [
+    "useRetomadaDoSegundoPlano"
    ]
   },
   "src/hooks/useRouteTitle.ts": {
@@ -182336,6 +182389,17 @@
     "navegar para uma tela nova apaga a posicao antiga daquela entrada"
    ]
   },
+  "src/test/retomadaSegundoPlano171.test.tsx": {
+   "path": "src/test/retomadaSegundoPlano171.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "tests": [
+    "etapa 171 — retomada do segundo plano",
+    "volta visivel apos 2 minutos e refaz notificacoes, perfil e loja",
+    "volta rapido (menos de 60s) nao dispara nada — trocar de janela nao refaz dados",
+    "duas retomadas completas geram uma rodada cada (sem cascata)"
+   ]
+  },
   "src/test/rewardCard.test.tsx": {
    "path": "src/test/rewardCard.test.tsx",
    "lines": 79,
@@ -190288,10 +190352,23 @@
   }
  },
  "git": {
-  "sha": "9570a9feadf9bd3e0d0132bb7ff63363031d4b10",
+  "sha": "2067fb4c55c7876eb57776aecf823f6d69f1b102",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2067fb4",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/Providers.tsx",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/useRetomadaDoSegundoPlano.ts",
+     "src/test/retomadaSegundoPlano171.test.tsx"
+    ]
+   },
    {
     "sha": "9570a9f",
     "date": "2026-12-07",
@@ -190708,20 +190785,13 @@
      "src/services/wagerIntegrityReviewService.ts",
      "src/test/usuarioDaSessao38.test.ts"
     ]
-   },
-   {
-    "sha": "dda4f82",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test(seguranca): assercoes definitivas nos testes RLS/RPC e vitest.config no typecheck (etapas 170, 175) (#591)",
-    "files": [
-     "src/test/rls.test.ts",
-     "src/test/rpcAccess.test.ts",
-     "tsconfig.node.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/Providers.tsx",
+    2
+   ],
    [
     "src/components/LiveLeaderboard.tsx",
     2
@@ -190767,6 +190837,22 @@
     2
    ],
    [
+    ".impeccable/hook.cache.json",
+    1
+   ],
+   [
+    "src/hooks/useNotifications.ts",
+    1
+   ],
+   [
+    "src/hooks/useRetomadaDoSegundoPlano.ts",
+    1
+   ],
+   [
+    "src/test/retomadaSegundoPlano171.test.tsx",
+    1
+   ],
+   [
     ".husky/pre-commit",
     1
    ],
@@ -190780,26 +190866,6 @@
    ],
    [
     "src/test/questsService.test.ts",
-    1
-   ],
-   [
-    "vite.config.ts",
-    1
-   ],
-   [
-    "bun.lock",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "src/components/Providers.tsx",
-    1
-   ],
-   [
-    "src/lib/conexaoOnline.ts",
     1
    ]
   ]

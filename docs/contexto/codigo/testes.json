@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 531,
+ "total": 532,
  "por_tipo": {
   "contrato": 3,
   "e2e": 2,
   "pytest": 2,
-  "unit": 522
+  "unit": 523
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 506
+   "arquivos": 507
   },
   {
    "padrao": "outro",
@@ -3533,6 +3533,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/retomadaSegundoPlano171.test.tsx",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/hooks/useRetomadaDoSegundoPlano.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/rewardCard.test.tsx",
    "tipo": "unit",
    "linhas": 79,
@@ -5062,6 +5071,7 @@
   "src/hooks/useProfiles.ts": 3,
   "src/hooks/useQuests.ts": 2,
   "src/hooks/useRBAC.ts": 3,
+  "src/hooks/useRetomadaDoSegundoPlano.ts": 1,
   "src/hooks/useRouteTitle.ts": 2,
   "src/hooks/useShop.ts": 4,
   "src/hooks/useSocialFeed.ts": 1,

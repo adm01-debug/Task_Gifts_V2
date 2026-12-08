@@ -12,7 +12,7 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (147)",
+   "src/hooks (148)",
    "src/components (23)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (506)",
+   "co-localizado (*.test) (507)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)",
    "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)",
    "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)",
    "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)",
-   "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)",
-   "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)"
+   "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

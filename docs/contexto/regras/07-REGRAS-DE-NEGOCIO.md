@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9570a9fead` · branch `main` · 2026-12-08 00:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2067fb4c55` · branch `main` · 2026-12-08 00:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2990,6 +2990,8 @@ _nenhum item encontrado_
 | `TEMPO_DESFAZER_MS` | `8000` | `src/hooks/useNotifications.ts` |
 | `STALE` | `5` | `src/hooks/useNr1Risk.ts` |
 | `STALE` | `30` | `src/hooks/useOpinions.ts` |
+| `MINIMO_OCULTO_MS` | `60` | `src/hooks/useRetomadaDoSegundoPlano.ts` |
+| `DEBOUNCE_MS` | `2` | `src/hooks/useRetomadaDoSegundoPlano.ts` |
 | `INTERVALO_MS` | `60` | `src/hooks/useSocialFeed.ts` |
 | `SELETOR_OVERLAY` | `'[role="` | `src/hooks/useSwipeNavigation.ts` |
 | `VELOCIDADE_MINIMA` | `0.08` | `src/hooks/useSwipeNavigation.ts` |
@@ -3216,9 +3218,7 @@ _nenhum item encontrado_
 | `TYPE` | `"security_device_revoked"` | `supabase/functions/push-device-revoked/index.ts` |
 | `BATCH_SIZE` | `100` | `supabase/functions/push-outbox-dispatcher/index.ts` |
 | `MAX_ATTEMPTS` | `3` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| `BASE_BACKOFF_MS` | `400` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| `MAX_BACKOFF_MS` | `5000` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| … +6 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3879,7 +3879,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5608 testes em 515 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5612 testes em 516 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4183,7 +4183,7 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| … +215 linhas — lista completa em `context.json` | | |
+| … +216 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

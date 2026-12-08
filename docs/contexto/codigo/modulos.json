@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19374,
+   "linhas": 19377,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -411,6 +411,7 @@
     "useRespondCardTrade",
     "useRespondMentorshipRequest",
     "useRespondToOpinion",
+    "useRetomadaDoSegundoPlano",
     "useRevealScratchCard",
     "useReviewPurchase",
     "useRotaSuspensa",
@@ -9622,9 +9623,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 147,
+   "arquivos": 148,
    "testes": 0,
-   "linhas": 16816,
+   "linhas": 16908,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10017,6 +10018,7 @@
     "useRespondCardTrade",
     "useRespondMentorshipRequest",
     "useRespondToOpinion",
+    "useRetomadaDoSegundoPlano",
     "useRevealScratchCard",
     "useReviewPurchase",
     "useRouteTitle",
@@ -10593,6 +10595,7 @@
     "useHasPermission",
     "useRBAC",
     "useReducedMotion",
+    "useRetomadaDoSegundoPlano",
     "useRouteTitle",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -15352,7 +15355,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 505,
+   "testes": 506,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

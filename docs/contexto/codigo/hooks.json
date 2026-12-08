@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 176,
+ "total": 177,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -3135,7 +3135,7 @@
     "useMarkAsRead",
     "useNotifications"
    ],
-   "linhas": 330,
+   "linhas": 363,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3991,6 +3991,27 @@
     "src/components/onboarding/TourSpotlight.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useRetomadaDoSegundoPlano.ts",
+   "hooks_exportados": [
+    "useRetomadaDoSegundoPlano"
+   ],
+   "linhas": 59,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/Providers.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useRouteTitle.ts",
