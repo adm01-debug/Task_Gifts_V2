@@ -372,6 +372,24 @@ test('REGRESSAO: schema que o snapshot nao cobre nao vira drift, e sim aviso', (
   assert.deepEqual(r.foraDoSnapshot, ['storage.objects']);
 });
 
+test('REGRESSAO: tabela de schema de ferramenta nao vira drift, e sim nota', (t) => {
+  // Caso real: copilot.plan_status existe no banco, nao vem de migration e nao
+  // tem referencia no app. Antes disso o aviso de drift era permanente.
+  const dir = snap(t, { tables: [
+    { schema: 'public', name: 'a', kind: 'table' },
+    { schema: 'copilot', name: 'plan_status', kind: 'table' },
+  ] });
+  const r = compararComSnapshot(new Set(['public.a']), dir);
+  assert.deepEqual(r.soNoBanco, [], 'schema de ferramenta nao entra no drift');
+  assert.deepEqual(r.deFerramenta, ['copilot.plan_status']);
+  // Tabela comum fora do ledger continua sendo drift, mesmo com a lista acima.
+  const r2 = compararComSnapshot(new Set(['public.a']), snap(t, { tables: [
+    { schema: 'public', name: 'a', kind: 'table' },
+    { schema: 'public', name: 'esquecida', kind: 'table' },
+  ] }));
+  assert.deepEqual(r2.soNoBanco, ['public.esquecida']);
+});
+
 // ───────── pendencia declarada (migration-pendentes.json) ─────────
 // O caso real: PR com CREATE TABLE nova e DDL de producao ainda nao aplicado.
 // Sem este mecanismo a guarda fica vermelha em toda PR que cria tabela.
