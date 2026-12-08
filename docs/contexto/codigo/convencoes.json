@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)",
    "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)",
    "feat: retoma o tour do passo onde a pessoa pulou (#633)",
    "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)",
-   "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)",
-   "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)"
+   "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

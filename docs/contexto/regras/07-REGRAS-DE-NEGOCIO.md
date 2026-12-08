@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e084fa9452` · branch `main` · 2026-12-08 12:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3823aa24d7` · branch `main` · 2026-12-08 14:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3881,7 +3881,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5623 testes em 519 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5621 testes em 520 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4140,7 +4140,6 @@ _nenhum item encontrado_
 | `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
-| `tests/e2e/happy-paths.spec.ts` | 7 | Happy Paths - Task Gifts · 1. Fluxo de login redireciona para a dashboard · 2. Rota protegida /profile redireciona para /auth sem sessao · 3. Rota protegida /trails redireciona para /auth sem sessao … |
 | `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
 | `src/test/actionPlanGeneratorService.test.ts` | 6 | actionPlanGeneratorService · envia os parâmetros e devolve o id do plano · encaminha departamento e janela informados · recusa fator vazio sem chamar a RPC … |
 | `src/test/auditLogsPaginacaoUrl.test.tsx` | 6 | Auditoria com paginacao na URL · abre direto na pagina pedida e mostra o intervalo · link Proxima aponta para ?page= e troca de pagina sem empilhar historico · pagina acima do total cai na ultima … |
@@ -4185,7 +4184,8 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| … +219 linhas — lista completa em `context.json` | | |
+| `src/test/twoFactorPassos159.test.tsx` | 6 | ativação do 2FA em 3 passos (etapa 159) · mostra os passos numerados e o progresso · envia o código sozinho ao completar 6 dígitos e vai para o passo 3 · código inválido volta para o passo 2 com a explicação … |
+| … +220 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -6391,7 +6391,8 @@
   "src/services/leaguesService.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts",
-   "src/lib/diaLocal.ts"
+   "src/lib/diaLocal.ts",
+   "src/services/loggingService.ts"
   ],
   "src/services/lightningQuizService.ts": [
    "src/integrations/supabase/client.ts",

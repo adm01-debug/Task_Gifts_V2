@@ -205,7 +205,7 @@
     "ActivityReactions"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 118,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3808,7 +3808,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 203,
+   "linhas": 205,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",

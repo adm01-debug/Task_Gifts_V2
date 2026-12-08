@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e084fa94525ad0bef6c89a259966aa497821a944` (2026-12-08T09:39:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3823aa24d7c137edd645c4ff3b6a79b92af5fd59` (2026-12-08T10:56:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1617), SQL (342), Markdown (66), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1619), SQL (342), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2111 |
-| arquivos_codigo | 1649 |
-| linhas_codigo | 294994 |
+| arquivos_total | 2114 |
+| arquivos_codigo | 1651 |
+| linhas_codigo | 295155 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,10 +48,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 241 |
 | migrations | 330 |
 | cron_jobs | 41 |
-| testes | 535 |
+| testes | 537 |
 | workflows | 7 |
 | scripts | 33 |
-| docs_md | 66 |
+| docs_md | 67 |
 
 ## Onde ficam as coisas
 - telas: src/pages (80), src/components (2)
@@ -297,8 +297,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13787 nós · 36646 arestas · 972 comunidades · grafo do commit `e084fa94`
-- comunidades maiores: Button (288), card.tsx (221), badge.tsx (216), vitest (160), lucide-react (157), react (157), react-router-dom (151), ref_node_fs (141), empty-state.tsx (134), cn (127), trackEventos.ts (112), NotificationCenter.tsx (110)
+- 13799 nós · 36668 arestas · 974 comunidades · grafo do commit `3823aa24`
+- comunidades maiores: card.tsx (359), react (312), badge.tsx (185), vitest (164), Mentoria.tsx (119), useAuth.tsx (115), cn (114), @testing-library/react (112), PersonalStats.tsx (103), useIsMobile (94), App.tsx (93), react-router-dom (90)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -384,10 +384,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (81 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/estado (11), docs/pendencias (9), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
+- subpastas de docs/: docs/estado (11), docs/pendencias (10), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-08 `3823aa2` feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)
 - 2026-12-08 `e084fa9` test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)
 - 2026-12-08 `d607a6c` feat: retoma o tour do passo onde a pessoa pulou (#633)
 - 2026-12-08 `6b6f656` fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)
@@ -402,7 +403,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `c6aa25b` feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)
 - 2026-12-07 `55d369d` feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)
 - 2026-12-07 `73c312b` fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)
-- 2026-12-07 `e494e22` fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

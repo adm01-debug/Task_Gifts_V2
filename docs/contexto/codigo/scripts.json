@@ -86,7 +86,7 @@
   {
    "arquivo": "scripts/ci/check-supabase-env.mjs",
    "descricao": "Guarda de build: impede redeploy com env do Supabase ausente/vazia/placeholder. O incidente de 2026-11-11 (\"supabaseUrl is required\") aconteceu porque o build",
-   "linhas": 50,
+   "linhas": 72,
    "env": [],
    "npm_scripts": [
     "build",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e084fa94525ad0bef6c89a259966aa497821a944",
+  "sha": "3823aa24d7c137edd645c4ff3b6a79b92af5fd59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 12:52 UTC",
-  "files_total": 2122,
-  "code_files": 1997,
-  "code_lines": 342216
+  "generated_at": "2026-12-08 14:00 UTC",
+  "files_total": 2125,
+  "code_files": 1999,
+  "code_lines": 342377
  },
  "version": "1.3.2",
- "facts_hash": "794c64da65753d19",
+ "facts_hash": "83f7aca38fb0d754",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 840,
+   ".ts": 842,
    ".tsx": 779,
    ".sql": 342,
    ".mjs": 28,
@@ -55233,7 +55233,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 707,
+   "lines": 718,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -55308,7 +55308,7 @@
   {
    "module": "scripts",
    "files": 43,
-   "lines": 17843,
+   "lines": 17893,
    "tables": [
     "a",
     "contacts",
@@ -55330,7 +55330,7 @@
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "check-mcp-secret.mjs: arquivosRastreados, auditar",
-    "check-supabase-env.mjs: checar",
+    "check-supabase-env.mjs: checar, allowPlaceholderAtivo",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
     "apply-migrations.mjs: consultar, main",
     "check-migration-drift.mjs: TIPOS, limparCorpo, tokenizar, faixaDe, nomeObjeto, analisarArquivo",
@@ -55472,7 +55472,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 87087,
+   "lines": 87101,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55712,7 +55712,7 @@
   {
    "module": "src/hooks",
    "files": 150,
-   "lines": 17251,
+   "lines": 17282,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56256,7 +56256,7 @@
   {
    "module": "src/services",
    "files": 105,
-   "lines": 23527,
+   "lines": 23528,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57104,10 +57104,12 @@
   },
   {
    "module": "tests",
-   "files": 3,
-   "lines": 267,
+   "files": 5,
+   "lines": 321,
    "tables": [],
-   "exports": [],
+   "exports": [
+    "sessao.ts: E2E_EMAIL, E2E_PASSWORD, HAS_CREDENTIALS, entrar, signOutFromServer"
+   ],
    "docs": [],
    "deps": [
     "@playwright/test"
@@ -57115,8 +57117,10 @@
    "imports_modules": [],
    "file_list": [
     "tests/auth-flow.spec.ts",
+    "tests/e2e/autenticado.spec.ts",
     "tests/e2e/happy-paths.spec.ts",
-    "tests/e2e/smoke.spec.ts"
+    "tests/e2e/smoke.spec.ts",
+    "tests/e2e/_apoio/sessao.ts"
    ]
   }
  ],
@@ -60257,16 +60261,16 @@
     "src/services/loggingService.ts"
    ],
    "E2E_EMAIL": [
-    "tests/e2e/happy-paths.spec.ts"
+    "tests/e2e/_apoio/sessao.ts"
    ],
    "E2E_PASSWORD": [
-    "tests/e2e/happy-paths.spec.ts"
+    "tests/e2e/_apoio/sessao.ts"
    ],
    "E2E_SUPABASE_ANON_KEY": [
-    "tests/e2e/happy-paths.spec.ts"
+    "tests/e2e/_apoio/sessao.ts"
    ],
    "E2E_SUPABASE_URL": [
-    "tests/e2e/happy-paths.spec.ts"
+    "tests/e2e/_apoio/sessao.ts"
    ],
    "FIXTURE_GRAPH_EXIT": [
     "scripts/automation.unit.mjs"
@@ -112536,28 +112540,20 @@
     "name": "acesso à página de recuperar senha"
    },
    {
+    "file": "tests/e2e/autenticado.spec.ts",
+    "name": "Autenticado - Task Gifts"
+   },
+   {
+    "file": "tests/e2e/autenticado.spec.ts",
+    "name": "login abre o dashboard, a loja e as trilhas sem quebrar o JS"
+   },
+   {
     "file": "tests/e2e/happy-paths.spec.ts",
     "name": "Happy Paths - Task Gifts"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
     "name": "1. Fluxo de login redireciona para a dashboard"
-   },
-   {
-    "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "2. Rota protegida /profile redireciona para /auth sem sessao"
-   },
-   {
-    "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "3. Rota protegida /trails redireciona para /auth sem sessao"
-   },
-   {
-    "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "4. Rota protegida /loja redireciona para /auth sem sessao"
-   },
-   {
-    "file": "tests/e2e/happy-paths.spec.ts",
-    "name": "5. Rota protegida /conquistas redireciona para /auth sem sessao"
    },
    {
     "file": "tests/e2e/happy-paths.spec.ts",
@@ -144028,7 +144024,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 39,
+   "lines": 50,
    "exports": [
     "default defineConfig"
    ],
@@ -144702,9 +144698,10 @@
   },
   "scripts/ci/check-supabase-env.mjs": {
    "path": "scripts/ci/check-supabase-env.mjs",
-   "lines": 50,
+   "lines": 72,
    "exports": [
-    "function checar"
+    "function checar",
+    "function allowPlaceholderAtivo"
    ],
    "rule_comments": [
     "O incidente de 2026-11-11 (\"supabaseUrl is required\") aconteceu porque o build",
@@ -144715,7 +144712,7 @@
   },
   "scripts/ci/check-supabase-env.unit.mjs": {
    "path": "scripts/ci/check-supabase-env.unit.mjs",
-   "lines": 68,
+   "lines": 96,
    "doc": "Guarda de env do build: fixtures sinteticas, zero rede/banco. Cobrem o incidente real de 2026-11-11 (bundle com createClient(\"\", ...)) e o fallback placeholder usado só em PRs do Dependabot (CI não expõe secrets)."
   },
   "scripts/ci/commit-msg-lint.mjs": {
@@ -146120,7 +146117,7 @@
   },
   "src/components/ActivityReactions.tsx": {
    "path": "src/components/ActivityReactions.tsx",
-   "lines": 106,
+   "lines": 118,
    "exports": [
     "const ActivityReactions"
    ]
@@ -151239,7 +151236,7 @@
   },
   "src/components/mobile/MobilePageLayout.tsx": {
    "path": "src/components/mobile/MobilePageLayout.tsx",
-   "lines": 203,
+   "lines": 205,
    "exports": [
     "const MobilePageLayout"
    ]
@@ -154771,7 +154768,7 @@
   },
   "src/hooks/useActivityReactions.ts": {
    "path": "src/hooks/useActivityReactions.ts",
-   "lines": 101,
+   "lines": 115,
    "exports": [
     "const activityReactionsKeys",
     "function useActivityReactions",
@@ -156402,7 +156399,7 @@
   },
   "src/hooks/useLoginLockout.ts": {
    "path": "src/hooks/useLoginLockout.ts",
-   "lines": 139,
+   "lines": 153,
    "exports": [
     "function useLoginLockout"
    ],
@@ -157680,7 +157677,7 @@
   },
   "src/hooks/useSwipeNavigation.ts": {
    "path": "src/hooks/useSwipeNavigation.ts",
-   "lines": 162,
+   "lines": 165,
    "exports": [
     "function useSwipeNavigation"
    ],
@@ -169923,7 +169920,7 @@
   },
   "src/services/leaguesService.ts": {
    "path": "src/services/leaguesService.ts",
-   "lines": 335,
+   "lines": 336,
    "exports": [
     "interface League",
     "interface UserLeague",
@@ -190489,35 +190486,32 @@
     "acesso à página de recuperar senha"
    ]
   },
-  "tests/e2e/happy-paths.spec.ts": {
-   "path": "tests/e2e/happy-paths.spec.ts",
-   "lines": 125,
+  "tests/e2e/autenticado.spec.ts": {
+   "path": "tests/e2e/autenticado.spec.ts",
+   "lines": 58,
    "is_test": true,
-   "env": [
-    "E2E_EMAIL",
-    "E2E_PASSWORD",
-    "E2E_SUPABASE_ANON_KEY",
-    "E2E_SUPABASE_URL"
-   ],
-   "errors": [
-    "signOutFromServer: falta access_token ou credenciais E2E_SUPABASE_URL/ANON_KEY",
-    "signOutFromServer: logout respondeu HTTP ${res.status}"
-   ],
    "rule_comments": [
-    "Sem elas, apenas os guards de auth (redirecionamento para /auth) são cobertos,"
+    "publicada ficam de fora para este gate falhar apenas por regressão do PR."
    ],
    "temporal": [
+    "await expect(page.getByRole('region', { name: 'Estatísticas do usuário' })).toBeVisible({ timeout: 20000 });"
+   ],
+   "tests": [
+    "Autenticado - Task Gifts",
+    "login abre o dashboard, a loja e as trilhas sem quebrar o JS"
+   ]
+  },
+  "tests/e2e/happy-paths.spec.ts": {
+   "path": "tests/e2e/happy-paths.spec.ts",
+   "lines": 56,
+   "is_test": true,
+   "temporal": [
     "await expect(page.locator('body')).toContainText(/incorretos|Credenciais incorretas|Conta bloqueada|bloqueada/i, { timeout: 15000 });",
-    "await page.waitForURL(/\\/$/, { timeout: 20000 });",
-    "await page.waitForURL(/\\/auth/, { timeout: 8000 });"
+    "await page.waitForURL(/\\/$/, { timeout: 20000 });"
    ],
    "tests": [
     "Happy Paths - Task Gifts",
     "1. Fluxo de login redireciona para a dashboard",
-    "2. Rota protegida /profile redireciona para /auth sem sessao",
-    "3. Rota protegida /trails redireciona para /auth sem sessao",
-    "4. Rota protegida /loja redireciona para /auth sem sessao",
-    "5. Rota protegida /conquistas redireciona para /auth sem sessao",
     "6. Login falho mostra erro e permanece em /auth"
    ]
   },
@@ -190546,13 +190540,65 @@
     "Smoke — acessibilidade básica",
     "/auth tem landmark e labels"
    ]
+  },
+  "tests/e2e/_apoio/sessao.ts": {
+   "path": "tests/e2e/_apoio/sessao.ts",
+   "lines": 65,
+   "is_test": true,
+   "exports": [
+    "const E2E_EMAIL",
+    "const E2E_PASSWORD",
+    "const HAS_CREDENTIALS",
+    "function entrar",
+    "function signOutFromServer"
+   ],
+   "env": [
+    "E2E_EMAIL",
+    "E2E_PASSWORD",
+    "E2E_SUPABASE_ANON_KEY",
+    "E2E_SUPABASE_URL"
+   ],
+   "errors": [
+    "signOutFromServer: falta access_token ou credenciais E2E_SUPABASE_URL/ANON_KEY",
+    "signOutFromServer: logout respondeu HTTP ${res.status}"
+   ],
+   "temporal": [
+    "await page.waitForURL(/\\/$/, { timeout: 20000 });"
+   ]
   }
  },
  "git": {
-  "sha": "e084fa94525ad0bef6c89a259966aa497821a944",
+  "sha": "3823aa24d7c137edd645c4ff3b6a79b92af5fd59",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3823aa2",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)",
+    "files": [
+     ".env.example",
+     ".github/workflows/ci.yml",
+     "docs/pendencias/06-secret-edge-allowlist-ausente.md",
+     "docs/pendencias/_ordem.md",
+     "index.html",
+     "playwright.config.ts",
+     "scripts/ci/check-supabase-env.mjs",
+     "scripts/ci/check-supabase-env.unit.mjs",
+     "src/components/ActivityReactions.tsx",
+     "src/components/mobile/MobilePageLayout.tsx",
+     "src/hooks/useActivityReactions.ts",
+     "src/hooks/useLoginLockout.ts",
+     "src/hooks/useSwipeNavigation.ts",
+     "src/services/leaguesService.ts",
+     "tests/auth-flow.spec.ts",
+     "tests/e2e/_apoio/sessao.ts",
+     "tests/e2e/autenticado.spec.ts",
+     "tests/e2e/happy-paths.spec.ts",
+     "tests/e2e/smoke.spec.ts"
+    ]
+   },
    {
     "sha": "e084fa9",
     "date": "2026-12-08",
@@ -190946,19 +190992,17 @@
     "files": [
      "src/test/hooksDados178.test.tsx"
     ]
-   },
-   {
-    "sha": "42d2c55",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(sidebar): atalho de Seguranca do rodape respeita o minRole da rota (etapa 69) (#595)",
-    "files": [
-     "src/components/sidebar/SidebarFooter.tsx",
-     "src/test/rodapeSegurancaPorPapel69.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "index.html",
+    2
+   ],
+   [
+    "src/components/mobile/MobilePageLayout.tsx",
+    2
+   ],
    [
     "src/components/AICoachDialog.tsx",
     2
@@ -191016,27 +191060,19 @@
     2
    ],
    [
-    "src/test/voltarMobileRespeitaDestino.test.tsx",
+    ".env.example",
     1
    ],
    [
-    "src/components/onboarding/TourLauncher.tsx",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/contexts/OnboardingTourContext.tsx",
+    "docs/pendencias/06-secret-edge-allowlist-ausente.md",
     1
    ],
    [
-    "src/lib/progressoDoTour.ts",
-    1
-   ],
-   [
-    "src/test/tourRetomaDoPasso.test.tsx",
-    1
-   ],
-   [
-    "src/test/aiCoachCopiarResposta.test.tsx",
+    "docs/pendencias/_ordem.md",
     1
    ]
   ]
