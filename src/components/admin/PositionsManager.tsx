@@ -75,7 +75,7 @@ export const PositionsManager = () => {
   const [templateForm, setTemplateForm] = useState({ ...TEMPLATE_FORM_PADRAO });
   const [assignForm, setAssignForm] = useState({ user_id: "", position_id: "", is_primary: true });
 
-  const _handleSavePosition = async () => {
+  const handleSavePosition = async () => {
     if (!positionForm.name) return;
     
     const data = {
@@ -420,6 +420,19 @@ export const PositionsManager = () => {
           />
         </TabsContent>
       </Tabs>
+      <PositionFormDialog
+        open={isPositionDialogOpen}
+        onOpenChange={(aberto) => {
+          setIsPositionDialogOpen(aberto);
+          if (!aberto) setEditingPosition(null);
+        }}
+        form={positionForm}
+        onFormChange={setPositionForm}
+        onSave={handleSavePosition}
+        isEditing={!!editingPosition}
+        isSaving={createPosition.isPending || updatePosition.isPending}
+        departments={departments}
+      />
       <ConfirmDialog
         open={!!excluirCargo}
         onOpenChange={(aberto) => { if (!aberto) setExcluirCargo(null); }}
