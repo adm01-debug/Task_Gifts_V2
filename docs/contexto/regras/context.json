@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d607a6cec2f0d3f08a0f35c9f6b11518f3165877",
+  "sha": "e084fa94525ad0bef6c89a259966aa497821a944",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 12:14 UTC",
+  "generated_at": "2026-12-08 12:52 UTC",
   "files_total": 2122,
   "code_files": 1997,
-  "code_lines": 342197
+  "code_lines": 342216
  },
  "version": "1.3.2",
- "facts_hash": "51e0b1a5a6c34d4c",
+ "facts_hash": "794c64da65753d19",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56651,7 +56651,7 @@
   {
    "module": "src/test",
    "files": 509,
-   "lines": 66143,
+   "lines": 66162,
    "tables": [
     "enps_responses",
     "kudos",
@@ -110117,7 +110117,7 @@
    },
    {
     "file": "src/test/voltarMobileRespeitaDestino.test.tsx",
-    "name": "nao mostra a seta numa aba principal (seta do cabecalho no celular)"
+    "name": "mantem so a seta do cabecalho numa aba principal, sem trilha duplicada"
    },
    {
     "file": "src/test/wagerAdminService.test.ts",
@@ -184307,7 +184307,7 @@
   },
   "src/test/voltarMobileRespeitaDestino.test.tsx": {
    "path": "src/test/voltarMobileRespeitaDestino.test.tsx",
-   "lines": 67,
+   "lines": 86,
    "is_test": true,
    "routes": [
     {
@@ -184320,7 +184320,7 @@
    "tests": [
     "Voltar no cabecalho do celular",
     "usa o destino declarado pela pagina (seta do cabecalho no celular)",
-    "nao mostra a seta numa aba principal (seta do cabecalho no celular)"
+    "mantem so a seta do cabecalho numa aba principal, sem trilha duplicada"
    ]
   },
   "src/test/wagerAdminService.test.ts": {
@@ -190549,10 +190549,19 @@
   }
  },
  "git": {
-  "sha": "d607a6cec2f0d3f08a0f35c9f6b11518f3165877",
+  "sha": "e084fa94525ad0bef6c89a259966aa497821a944",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e084fa9",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)",
+    "files": [
+     "src/test/voltarMobileRespeitaDestino.test.tsx"
+    ]
+   },
    {
     "sha": "d607a6c",
     "date": "2026-12-08",
@@ -190947,20 +190956,6 @@
      "src/components/sidebar/SidebarFooter.tsx",
      "src/test/rodapeSegurancaPorPapel69.test.tsx"
     ]
-   },
-   {
-    "sha": "f3d8888",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(servicos): distinguir registro inexistente de falta de permissao nos updates por id (etapa 36) (#593)",
-    "files": [
-     "src/services/profilesService.ts",
-     "src/services/trailsService.ts",
-     "src/services/twoFactorService.ts",
-     "src/test/profilesService.test.ts",
-     "src/test/trailsService.test.ts",
-     "src/test/twoFactorService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -191021,6 +191016,10 @@
     2
    ],
    [
+    "src/test/voltarMobileRespeitaDestino.test.tsx",
+    1
+   ],
+   [
     "src/components/onboarding/TourLauncher.tsx",
     1
    ],
@@ -191038,10 +191037,6 @@
    ],
    [
     "src/test/aiCoachCopiarResposta.test.tsx",
-    1
-   ],
-   [
-    "src/test/cargoDialogoTela.test.tsx",
     1
    ]
   ]

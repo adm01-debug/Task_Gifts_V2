@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d607a6cec2f0d3f08a0f35c9f6b11518f3165877",
+  "commit": "e084fa94525ad0bef6c89a259966aa497821a944",
   "branch": "main",
-  "data_commit": "2026-12-08T09:06:13-03:00",
+  "data_commit": "2026-12-08T09:39:29-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e084fa9",
+    "data": "2026-12-08",
+    "assunto": "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)"
+   },
    {
     "sha": "d607a6c",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "b6c3932",
     "data": "2026-12-07",
     "assunto": "feat(ux): telemetria de abandono nos 17 formularios restantes (etapa 195) (#600)"
-   },
-   {
-    "sha": "aa0177a",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)"
    }
   ],
   "arquivos_mudados_7d": 2167,
@@ -188,18 +188,18 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/App.tsx",
+    "pasta": "src/components/rbac",
     "mudancas": 33
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 33
+    "pasta": "src/App.tsx",
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 2111,
   "arquivos_codigo": 1649,
-  "linhas_codigo": 294975,
+  "linhas_codigo": 294994,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/test": {
    "arquivos": 509,
-   "linhas": 66143
+   "linhas": 66162
   },
   "src/types": {
    "arquivos": 2,

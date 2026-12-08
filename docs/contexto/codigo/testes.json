@@ -4670,7 +4670,7 @@
   {
    "arquivo": "src/test/voltarMobileRespeitaDestino.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 86,
    "testa": [
     "src/components/navigation/PageShell.tsx",
     "src/hooks/use-mobile.tsx"

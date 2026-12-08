@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d607a6cec2f0d3f08a0f35c9f6b11518f3165877` (2026-12-08T09:06:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e084fa94525ad0bef6c89a259966aa497821a944` (2026-12-08T09:39:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2111 |
 | arquivos_codigo | 1649 |
-| linhas_codigo | 294975 |
+| linhas_codigo | 294994 |
 | rotas | 90 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -297,13 +297,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13787 nós · 36646 arestas · 972 comunidades · grafo do commit `d607a6ce`
+- 13787 nós · 36646 arestas · 972 comunidades · grafo do commit `e084fa94`
 - comunidades maiores: Button (288), card.tsx (221), badge.tsx (216), vitest (160), lucide-react (157), react (157), react-router-dom (151), ref_node_fs (141), empty-state.tsx (134), cn (127), trackEventos.ts (112), NotificationCenter.tsx (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (33)
+- src/App.tsx (32)
 - src/pages/Shop.tsx (29)
 - src/components/mobile/MobileBottomNav.tsx (23)
 - src/components/navigation/PageShell.tsx (22)
@@ -388,6 +388,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `e084fa9` test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)
 - 2026-12-08 `d607a6c` feat: retoma o tour do passo onde a pessoa pulou (#633)
 - 2026-12-08 `6b6f656` fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)
 - 2026-12-07 `2067fb4` feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)
@@ -402,7 +403,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `55d369d` feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)
 - 2026-12-07 `73c312b` fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)
 - 2026-12-07 `e494e22` fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)
-- 2026-12-07 `8539169` fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

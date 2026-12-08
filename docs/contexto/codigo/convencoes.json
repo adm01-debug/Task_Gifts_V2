@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)",
    "feat: retoma o tour do passo onde a pessoa pulou (#633)",
    "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)",
    "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)",
-   "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)",
-   "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)"
+   "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
