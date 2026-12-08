@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7fe4afcc070f1e036839c612301b20f39eb9dc40",
+  "sha": "eb05463a8994d9d4248b07b26c4e1ebf374ec659",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 21:09 UTC",
+  "generated_at": "2026-12-08 22:11 UTC",
   "files_total": 2148,
   "code_files": 2022,
-  "code_lines": 344928
+  "code_lines": 344943
  },
  "version": "1.3.2",
- "facts_hash": "47a1e94685015f1c",
+ "facts_hash": "70534acc52f033e8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56421,7 +56421,7 @@
   {
    "module": "src/lib",
    "files": 145,
-   "lines": 25177,
+   "lines": 25183,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -57147,7 +57147,7 @@
   {
    "module": "src/test",
    "files": 515,
-   "lines": 66701,
+   "lines": 66710,
    "tables": [
     "enps_responses",
     "kudos",
@@ -98180,6 +98180,10 @@
    {
     "file": "src/test/edgeAvailability.test.ts",
     "name": "função fora da lista continua bloqueada"
+   },
+   {
+    "file": "src/test/edgeAvailability.test.ts",
+    "name": "ai-coach é reconhecida mesmo quando a env do Vercel não a lista"
    },
    {
     "file": "src/test/edgeErrors.simulation.test.ts",
@@ -161696,7 +161700,7 @@
   },
   "src/lib/edgeAvailability.ts": {
    "path": "src/lib/edgeAvailability.ts",
-   "lines": 129,
+   "lines": 135,
    "exports": [
     "function isFunctionDeployed",
     "function markEdgeAvailable",
@@ -179804,13 +179808,14 @@
   },
   "src/test/edgeAvailability.test.ts": {
    "path": "src/test/edgeAvailability.test.ts",
-   "lines": 24,
+   "lines": 33,
    "is_test": true,
    "tests": [
     "isFunctionDeployed — allowlist compilada",
     "allowlist vazia bloqueia todas as funções (kill switch documentado)",
     "passkey-auth é reconhecida mesmo quando a env do Vercel não a lista",
-    "função fora da lista continua bloqueada"
+    "função fora da lista continua bloqueada",
+    "ai-coach é reconhecida mesmo quando a env do Vercel não a lista"
    ]
   },
   "src/test/edgeErrors.simulation.test.ts": {
@@ -192453,10 +192458,43 @@
   }
  },
  "git": {
-  "sha": "7fe4afcc070f1e036839c612301b20f39eb9dc40",
+  "sha": "eb05463a8994d9d4248b07b26c4e1ebf374ec659",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "eb05463",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/pendencias/01-mcp-json-com-segredo.md",
+     "docs/pendencias/06-secret-edge-allowlist-ausente.md",
+     "docs/pendencias/_ordem.md",
+     "src/lib/edgeAvailability.ts",
+     "src/test/edgeAvailability.test.ts"
+    ]
+   },
+   {
+    "sha": "848f64b",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)",
+    "files": [
+     "docs/estado/07-infra-ci-testes.md"
+    ]
+   },
+   {
+    "sha": "5b63384",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#641)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/vercel-deploy.md"
+    ]
+   },
    {
     "sha": "7fe4afc",
     "date": "2026-12-08",
@@ -192841,42 +192879,25 @@
     "author": "adm01-debug",
     "subject": "fix(ux): 404 com h1 real, foco no conteudo e saida interna (A11) (#616)",
     "files": []
-   },
-   {
-    "sha": "e494e22",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)",
-    "files": [
-     "src/test/movimentoReduzido.test.tsx"
-    ]
-   },
-   {
-    "sha": "8539169",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)",
-    "files": [
-     "src/components/KeyboardShortcutsHelp.tsx",
-     "src/hooks/useKeyboardShortcuts.ts",
-     "src/test/atalhosPorPapelA18.test.tsx"
-    ]
-   },
-   {
-    "sha": "b3fc739",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): aviso de offline diz o que fica bloqueado e o que fazer depois (A2) (#618)",
-    "files": [
-     "src/components/OfflineIndicator.tsx",
-     "src/components/ui/error-state.tsx",
-     "src/pages/NotFound.tsx",
-     "src/test/avisoOfflineA2.test.tsx",
-     "src/test/notFoundUtilA11.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    ".impeccable/hook.cache.json",
+    2
+   ],
+   [
+    "docs/pendencias/06-secret-edge-allowlist-ausente.md",
+    2
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
+   ],
+   [
+    "AGENTS.md",
+    2
+   ],
    [
     "bun.lock",
     2
@@ -192940,22 +192961,6 @@
    [
     "src/components/Providers.tsx",
     2
-   ],
-   [
-    "src/components/LiveLeaderboard.tsx",
-    2
-   ],
-   [
-    "src/components/ui/level-up-celebration.tsx",
-    2
-   ],
-   [
-    "src/test/movimentoReduzido.test.tsx",
-    2
-   ],
-   [
-    ".github/workflows/automation-local.yml",
-    1
    ]
   ]
  }

@@ -1534,11 +1534,11 @@
   {
    "arquivo": "src/test/edgeAvailability.test.ts",
    "tipo": "unit",
-   "linhas": 24,
+   "linhas": 33,
    "testa": [
     "src/lib/edgeAvailability.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/edgeErrors.simulation.test.ts",

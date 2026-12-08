@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7fe4afcc070f1e036839c612301b20f39eb9dc40",
+  "commit": "eb05463a8994d9d4248b07b26c4e1ebf374ec659",
   "branch": "main",
-  "data_commit": "2026-12-08T18:05:24-03:00",
+  "data_commit": "2026-12-08T19:08:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb05463",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)"
+   },
+   {
+    "sha": "848f64b",
+    "data": "2026-12-08",
+    "assunto": "docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)"
+   },
+   {
+    "sha": "5b63384",
+    "data": "2026-12-08",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#641)"
+   },
    {
     "sha": "7fe4afc",
     "data": "2026-12-08",
@@ -116,21 +131,6 @@
     "sha": "23126c9",
     "data": "2026-12-07",
     "assunto": "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)"
-   },
-   {
-    "sha": "d107073",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)"
-   },
-   {
-    "sha": "96e07fe",
-    "data": "2026-12-07",
-    "assunto": "fix(test): timeout realista no teste de movimento reduzido (#626)"
-   },
-   {
-    "sha": "c6aa25b",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)"
    }
   ],
   "arquivos_mudados_7d": 2192,
@@ -180,15 +180,15 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/components/shop-admin",
-    "mudancas": 34
-   },
-   {
     "pasta": "src/App.tsx",
     "mudancas": 33
    },
    {
     "pasta": "src/components/rbac",
+    "mudancas": 33
+   },
+   {
+    "pasta": "src/components/shop-admin",
     "mudancas": 33
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 29
+    "mudancas": 27
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -246,10 +246,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 12
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "src/lib/routes.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 12
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2137,
   "arquivos_codigo": 1669,
-  "linhas_codigo": 297345,
+  "linhas_codigo": 297360,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 145,
-   "linhas": 25177
+   "linhas": 25183
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 515,
-   "linhas": 66701
+   "linhas": 66710
   },
   "src/types": {
    "arquivos": 2,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7fe4afcc070f1e036839c612301b20f39eb9dc40` (2026-12-08T18:05:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb05463a8994d9d4248b07b26c4e1ebf374ec659` (2026-12-08T19:08:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2137 |
 | arquivos_codigo | 1669 |
-| linhas_codigo | 297345 |
+| linhas_codigo | 297360 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -298,14 +298,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13927 nós · 37005 arestas · 988 comunidades · grafo do commit `7fe4afcc`
-- comunidades maiores: button.tsx (287), card.tsx (269), badge.tsx (227), vitest (169), react (142), lucide-react (133), client.ts (131), cn (125), Mentoria.tsx (119), profilesService.ts (116), empty-state.tsx (109), App.tsx (106)
+- 13930 nós · 37009 arestas · 975 comunidades · grafo do commit `eb05463a`
+- comunidades maiores: button.tsx (333), lucide-react (330), badge.tsx (299), vitest (227), @testing-library/react (192), cn (163), AdminPanel.tsx (131), react (120), App.tsx (105), react-router-dom (104), mobile/index.ts (101), pages/SocialFeed.tsx (98)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/App.tsx (33)
-- src/pages/Shop.tsx (29)
+- src/pages/Shop.tsx (27)
 - src/components/mobile/MobileBottomNav.tsx (23)
 - src/components/navigation/PageShell.tsx (23)
 - src/pages/Checkins.tsx (17)
@@ -316,9 +316,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/index.css (14)
 - src/pages/IncidentMetrics.tsx (14)
 - src/pages/TrailDetail.tsx (14)
-- src/pages/Auth.tsx (13)
 - src/components/admin/enps/ENPSSubComponents.tsx (12)
 - src/components/shop/RewardCard.tsx (12)
+- src/lib/routes.ts (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -389,6 +389,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `eb05463` fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)
+- 2026-12-08 `848f64b` docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)
+- 2026-12-08 `5b63384` docs: instrucoes dos agentes apontam para a equipe Vercel nova (#641)
 - 2026-12-08 `7fe4afc` chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)
 - 2026-12-08 `432bc75` chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)
 - 2026-12-08 `57f711e` chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)
@@ -401,9 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `21889a0` fix(economia): migration do combo derruba add_xp antes de recriar (#636)
 - 2026-12-08 `fb4449a` test: estabiliza o teste do papel 179 (clique so' depois do debounce) (#635)
 - 2026-12-08 `b10e6b2` feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)
-- 2026-12-08 `3823aa2` feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)
-- 2026-12-08 `e084fa9` test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)
-- 2026-12-08 `d607a6c` feat: retoma o tour do passo onde a pessoa pulou (#633)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
