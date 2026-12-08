@@ -1,39 +1,56 @@
 # 06 — Secret `VITE_DEPLOYED_EDGE_FUNCTIONS` nao existe no repositorio
 
-**Status:** ABERTO — decisao de infra + segredo (regra 8).
+**Status:** ABERTO em parte — so falta criar o secret (decisao de infra + segredo, regra 8).
 **Descoberto em:** 2026-12-07, ao revisar o achado A62.
+**Revalidado em:** 2026-12-08, contra `gh secret list` e o bundle publicado.
 
-## Evidencia
+## Estado real (2026-12-08)
 
 ```
 $ gh secret list
-VITE_SUPABASE_URL        2026-09-05T16:14:38Z
+SUPABASE_ACCESS_TOKEN        2026-11-07T21:39:52Z
+VITE_SUPABASE_PUBLISHABLE_KEY 2026-09-05T16:14:38Z
+VITE_SUPABASE_URL            2026-09-05T16:14:38Z
 ```
 
-Nenhuma outra variavel. `VITE_SUPABASE_PUBLISHABLE_KEY` e
-`VITE_DEPLOYED_EDGE_FUNCTIONS` nao existem como secret.
+`VITE_SUPABASE_PUBLISHABLE_KEY` **existe** — a versao anterior deste documento
+dizia que nao, o que estava errado. Só `VITE_DEPLOYED_EDGE_FUNCTIONS` continua
+**ausente**, e por isso o `ci.yml` cai no fallback `ci-sem-edge` de proposito (o
+job nao faz chamada real de edge).
 
-## Por que importa
+## O Vercel NAO esta com a allowlist vazia (verificado)
 
-`.github/workflows/ci.yml` fazia:
+O site publicado (`https://task-gifts-v2.vercel.app`, build de 2026-12-08) compila
+a env dentro do bundle. Extraido de `/assets/requestId-BwsGmITt.js`:
 
-```yaml
-VITE_DEPLOYED_EDGE_FUNCTIONS: ${{ secrets.VITE_DEPLOYED_EDGE_FUNCTIONS || '' }}
+```js
+_=[`passkey-auth`];
+function v(){let e=new Set(`verify-ip,admin-alerts,ai-course-builder,churn-prediction,
+competency-alerts,detect-new-device,generate-quiz-questions,push-device-revoked,
+push-public-key,reward-approval-review,send-campaign-push,trail-recommendations,
+webhook-dispatcher,webhook-ping`.split(`,`).map(...))}
 ```
 
-Com o secret ausente, a variavel chega **vazia** no job `quality`. Em
-`src/lib/edgeAvailability.ts:41`, allowlist vazia resulta em
-`isFunctionDeployed() === false` para toda funcao, exceto o piso
-`VERIFIED_DEPLOYED` (`passkey-auth`).
+Ou seja: **14 nomes** na env do projeto Vercel — a lista de `.env.example` tem
+**16**. Faltava `ai-coach` (e o piso ja cobria `passkey-auth`).
 
-Efeito: qualquer build feito com esse env (CI, preview, e o Vercel **se** a
-variavel nao estiver no projeto) esconde todos os botoes que dependem de edge
-function — sem erro, sem aviso. E o tipo de falha que so aparece quando o cliente
-reclama que "o botao nao existe".
+## Efeito que isso causava — funcionalidade invisivel
 
-O mesmo vale para `VITE_SUPABASE_PUBLISHABLE_KEY`: o `ci.yml` cai no placeholder
-`eyJ...placeholder`, o que e intencional (o job nao faz chamada real), mas
-significa que o CI nunca valida a chave de verdade.
+`ai-coach` esta **ACTIVE** no projeto Supabase (Management API
+`/v1/projects/<ref>/functions`, 2026-12-08). Mas `src/hooks/useAICoach.ts:40` faz
+`isFunctionDeployed("ai-coach")` antes de qualquer chamada; com a funcao fora da
+allowlist compilada, o hook nunca chamava, e o recurso de AI Coach simplesmente
+nao existia no site publicado — sem erro, sem aviso, so um botao a menos.
+
+## Correcao aplicada no codigo (`VERIFIED_DEPLOYED`)
+
+`src/lib/edgeAvailability.ts` mantem um piso de funcoes sabidamente deployadas,
+que entra na allowlist independentemente da env. `passkey-auth` ja estava la;
+`ai-coach` foi adicionada em 2026-12-08 com a evidencia acima. Teste de regressao:
+`src/test/edgeAvailability.test.ts` (allowlist vazia continua bloqueando tudo).
+
+Adicionar ao piso é seguro para as duas pontas: se a funcao sair do ar, o 404 ja
+e tratado por `markEdgeUnavailable` e a chamada nao se repete na sessao.
 
 ## O que ja foi feito
 
@@ -44,15 +61,11 @@ A PR #544 (branch `claude/feat-resgate-lote-i-261207-0730`) aplica A62:
 - `ci.yml` usa `'ci-sem-edge'` como fallback, para o PR nao quebrar o build e o
   guard continuar protegendo contra allowlist vazia de verdade.
 
-Isso resolve o **CI**. O **Vercel** continua dependendo de a variavel existir no
-projeto — nao verificavel daqui sem acesso ao painel.
+Mergeada. O item "aprovar o merge da #544" que estava aqui **saiu**.
 
 ## O que falta (decisao do dono)
 
-1. Confirmar em Vercel > Project > Settings > Environment Variables que
-   `VITE_DEPLOYED_EDGE_FUNCTIONS` existe em Production e Preview, com a lista de
-   `.env.example:28`.
-2. Criar os secrets `VITE_DEPLOYED_EDGE_FUNCTIONS` e
-   `VITE_SUPABASE_PUBLISHABLE_KEY` no repositorio, para o CI deixar de rodar com
-   placeholders e allowlist ficticia.
-3. Aprovar o merge da #544 (regra 8: toca `ci.yml`).
+1. Criar o secret `VITE_DEPLOYED_EDGE_FUNCTIONS` no repositorio com a lista de
+   `.env.example` (16 nomes). Sem isso o CI continua com `ci-sem-edge`.
+2. Opcional, no painel do Vercel: incluir `ai-coach` na variavel de Production
+   para o bundle parar de depender do piso. O piso ja resolve hoje.
