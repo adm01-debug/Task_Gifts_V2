@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 257,
+ "total": 258,
  "por_camada": {
   "integrations": 3,
-  "lib": 143,
+  "lib": 144,
   "python": 3,
   "services": 105,
   "utils": 3
@@ -3681,6 +3681,34 @@
     "pages"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/progressoDoTour.ts",
+   "camada": "lib",
+   "exports": [
+    "ProgressoDeUmTour",
+    "ProgressoDosTours",
+    "StatusDoTour",
+    "gravarProgresso",
+    "lerProgresso",
+    "passoParaRetomar"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "contexts"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -699,7 +699,7 @@
     "useOnboardingTour",
     "useTour"
    ],
-   "linhas": 332,
+   "linhas": 377,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -724,7 +724,7 @@
     "src/components/onboarding/tours/dashboardTour.ts",
     "src/pages/Index.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/contexts/SoundSettingsContext.tsx",

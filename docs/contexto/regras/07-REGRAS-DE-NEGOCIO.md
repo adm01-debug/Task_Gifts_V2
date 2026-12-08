@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b6f6569df` · branch `main` · 2026-12-08 11:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d607a6cec2` · branch `main` · 2026-12-08 12:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1220,12 +1220,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `bye` | compara | `src/components/tournament/TournamentBracketView.tsx`<br>`src/pages/TournamentsPage.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/checkins/CheckinCard.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>`src/hooks/usePurchaseGovernance.ts`<br>`src/lib/auctionAdmin.ts`<br>… +2 |
 | `status` | `closed` | compara, escreve | `src/components/admin/SurveyCreator.tsx`<br>`src/components/auction/AuctionCard.tsx`<br>`src/lib/auctionAdmin.ts`<br>`src/services/pulseSurveysService.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>`src/components/admin/pdi/PlanDetailView.tsx`<br>`src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>… +20 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>`src/components/admin/pdi/PlanDetailView.tsx`<br>`src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>… +22 |
 | `status` | `critical` | compara | `src/lib/luckyWheelPayoutHistory.ts`<br>`src/pages/ErrorBudget.tsx` |
 | `status` | `decided` | compara | `src/components/tournament/TournamentBracketView.tsx`<br>`src/pages/TournamentsPage.tsx` |
 | `status` | `declined` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/services/duelsService.ts` |
 | `status` | `deferred` | compara, escreve, filtra | `src/components/security/PushOutboxHealthPanel.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts` |
 | `status` | `delivered` | compara | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
+| `status` | `dismissed` | compara | `src/contexts/OnboardingTourContext.tsx`<br>`src/lib/progressoDoTour.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/admin/FeedbackCycleManager.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/components/auction/AuctionAdminForm.tsx`<br>`src/components/boss/BossBattleAdminDialog.tsx`<br>`src/components/campaigns/CampaignGoalBetPanel.tsx`<br>… +30 |
 | `status` | `error` | escreve | `supabase/functions/_shared/sentry.ts` |
 | `status` | `expired` | compara, escreve, filtra | `src/lib/bossHistory.ts`<br>`src/services/bossBattleService.ts`<br>`src/services/certificationsService.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
@@ -1450,6 +1451,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OracleTier | oracle \| analyst \| apprentice \| contrarian | `src/lib/predictionOracle.ts` |
 | PredictionAlertType | prediction_lock_overdue \| prediction_settlement_overdue | `src/lib/predictionWatchdog.ts` |
 | AlertSeverity | low \| medium \| high \| critical | `src/lib/predictionWatchdog.ts` |
+| StatusDoTour | completed \| dismissed | `src/lib/progressoDoTour.ts` |
 | RiskLevel | low \| medium \| high \| critical | `src/lib/purchaseRisk.ts` |
 | PushDeviceStatus | current \| active \| idle \| revoked | `src/lib/pushDevices.ts` |
 | PushDeviceKind | mobile \| tablet \| desktop \| unknown | `src/lib/pushDevices.ts` |
@@ -3120,6 +3122,7 @@ _nenhum item encontrado_
 | `LOCK_GRACE_MS` | `15` | `src/lib/predictionWatchdog.ts` |
 | `SETTLEMENT_GRACE_MS` | `24` | `src/lib/predictionWatchdog.ts` |
 | `HOUR_MS` | `3` | `src/lib/predictionWatchdog.ts` |
+| `CHAVE` | `"onboarding-tours-progresso"` | `src/lib/progressoDoTour.ts` |
 | `MAX_SCORE` | `100` | `src/lib/purchaseRisk.ts` |
 | `MIN_SCORE` | `0` | `src/lib/purchaseRisk.ts` |
 | `DUAL_APPROVAL_THRESHOLD` | `70` | `src/lib/purchaseRisk.ts` |
@@ -3217,8 +3220,7 @@ _nenhum item encontrado_
 | `VERIFY_LIMIT_PER_CREDENTIAL` | `15` | `supabase/functions/passkey-auth/index.ts` |
 | `TYPE` | `"security_device_revoked"` | `supabase/functions/push-device-revoked/index.ts` |
 | `BATCH_SIZE` | `100` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| `MAX_ATTEMPTS` | `3` | `supabase/functions/push-outbox-dispatcher/index.ts` |
-| … +8 linhas — lista completa em `context.json` | | |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3879,7 +3881,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5618 testes em 518 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5623 testes em 519 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4183,7 +4185,7 @@ _nenhum item encontrado_
 | `src/test/swipeNavigationOverlay.test.tsx` | 6 | gesto de voltar · volta quando o deslize comeca na borda e nao ha overlay · ignora o gesto com um dialogo modal aberto · ignora o gesto dentro de area marcada para rolagem horizontal … |
 | `src/test/telemetria404_184.test.tsx` | 6 | route_404 (etapa 184) · rota inexistente grava um unico route_404 com o caminho · id na URL vira :id e a query nao vaza · remontar a mesma rota nao duplica o evento … |
 | `src/test/trailsRecompensaConclusao.test.ts` | 6 | trailsService — recompensa ao concluir trilha · credita XP e moedas da trilha na conclusão · não credita de novo uma trilha já concluída · não credita enquanto a trilha não chega a 100% … |
-| … +218 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4473,6 +4475,7 @@ _nenhum item encontrado_
 | Regra de pontuação própria, ponderada pelas moedas arriscadas. | `src/lib/predictionOracle.ts` |
 | `check_prediction_markets_health()`. Ele decide *o que* alertar; o SQL apenas | `src/lib/predictionWatchdog.ts` |
 | W1. Cada mercado gera no máximo um alerta (nunca duplica o mesmo problema). | `src/lib/predictionWatchdog.ts` |
+| * Passo em que o tour deve abrir. So retoma o que foi pulado no meio: tour | `src/lib/progressoDoTour.ts` |
 | * A IA nunca decide sozinha: ela apenas ajusta a pontuação heurística dentro | `src/lib/purchaseRisk.ts` |
 | - nunca expõe o endpoint (URL sensível), apenas o apelido/plataforma; | `src/lib/pushDevices.ts` |
 | * Fim da janela de silencio; preenchido apenas com status `deferred`. */ | `src/lib/pushOutbox.ts` |
@@ -4541,5 +4544,4 @@ _nenhum item encontrado_
 | acumulado e não pode ser dividido pela contagem atual de quests ativas. | `src/pages/ManagerDashboard.tsx` |
 | Cronômetro apenas informativo: a duração oficial é medida no servidor. | `src/pages/MemoryGamePage.tsx` |
 | Isolado do bloco de mercados: uma falha no ranking não pode | `src/pages/PredictionMarketsPage.tsx` |
-| Avancar valida apenas os campos desta etapa: erro aparece no campo e o | `src/pages/QuestBuilder.tsx` |
-| … +119 linhas — lista completa em `context.json` | |
+| … +120 linhas — lista completa em `context.json` | |

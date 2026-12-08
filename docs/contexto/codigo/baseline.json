@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b6f6569df7788843355bb779ab61358c6016746",
+  "commit": "d607a6cec2f0d3f08a0f35c9f6b11518f3165877",
   "branch": "main",
-  "data_commit": "2026-12-08T08:02:12-03:00",
+  "data_commit": "2026-12-08T09:06:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d607a6c",
+    "data": "2026-12-08",
+    "assunto": "feat: retoma o tour do passo onde a pessoa pulou (#633)"
+   },
    {
     "sha": "6b6f656",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "aa0177a",
     "data": "2026-12-07",
     "assunto": "feat(ux): busca guarda o escopo e leva o filtro para a lista de trilhas (A20) (#622)"
-   },
-   {
-    "sha": "b8eb018",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): Ctrl+K nao abre o painel de comandos por cima de outro dialogo (A17) (#620)"
    }
   ],
-  "arquivos_mudados_7d": 2165,
+  "arquivos_mudados_7d": 2167,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -306,9 +306,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2109,
-  "arquivos_codigo": 1647,
-  "linhas_codigo": 294731,
+  "arquivos_total": 2111,
+  "arquivos_codigo": 1649,
+  "linhas_codigo": 294975,
   "rotas": 90,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,7 +320,7 @@
   "tabelas": 241,
   "migrations": 330,
   "cron_jobs": 41,
-  "testes": 534,
+  "testes": 535,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 66
@@ -384,7 +384,7 @@
   },
   "src/components": {
    "arquivos": 494,
-   "linhas": 87073
+   "linhas": 87087
   },
   "src/constants": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "src/contexts": {
    "arquivos": 6,
-   "linhas": 856
+   "linhas": 901
   },
   "src/hooks": {
    "arquivos": 150,
@@ -407,8 +407,8 @@
    "linhas": 13293
   },
   "src/lib": {
-   "arquivos": 143,
-   "linhas": 24904
+   "arquivos": 144,
+   "linhas": 24970
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -427,8 +427,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 508,
-   "linhas": 66024
+   "arquivos": 509,
+   "linhas": 66143
   },
   "src/types": {
    "arquivos": 2,

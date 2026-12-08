@@ -3810,7 +3810,8 @@
   ],
   "src/contexts/OnboardingTourContext.tsx": [
    "src/hooks/useAuth.tsx",
-   "src/hooks/useTourNoServidor.ts"
+   "src/hooks/useTourNoServidor.ts",
+   "src/lib/progressoDoTour.ts"
   ],
   "src/hooks/useAICoach.ts": [
    "src/hooks/useAuth.tsx",

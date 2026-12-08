@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b6f6569df7788843355bb779ab61358c6016746",
+  "sha": "d607a6cec2f0d3f08a0f35c9f6b11518f3165877",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 11:06 UTC",
-  "files_total": 2120,
-  "code_files": 1995,
-  "code_lines": 341953
+  "generated_at": "2026-12-08 12:14 UTC",
+  "files_total": 2122,
+  "code_files": 1997,
+  "code_lines": 342197
  },
  "version": "1.3.2",
- "facts_hash": "367e5b26e790abca",
+ "facts_hash": "51e0b1a5a6c34d4c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 839,
-   ".tsx": 778,
+   ".ts": 840,
+   ".tsx": 779,
    ".sql": 342,
    ".mjs": 28,
    ".py": 5,
@@ -49689,7 +49689,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 260
+    "deps_count": 261
    },
    {
     "path": "",
@@ -55472,7 +55472,7 @@
   {
    "module": "src/components",
    "files": 494,
-   "lines": 87073,
+   "lines": 87087,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -55680,7 +55680,7 @@
   {
    "module": "src/contexts",
    "files": 6,
-   "lines": 856,
+   "lines": 901,
    "tables": [],
    "exports": [
     "AchievementNotificationContext.tsx: useAchievementNotification, AchievementNotificationProvider",
@@ -55924,8 +55924,8 @@
   },
   {
    "module": "src/lib",
-   "files": 143,
-   "lines": 24904,
+   "files": 144,
+   "lines": 24970,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56650,8 +56650,8 @@
   },
   {
    "module": "src/test",
-   "files": 508,
-   "lines": 66024,
+   "files": 509,
+   "lines": 66143,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63614,6 +63614,11 @@
     "values": "low | medium | high | critical"
    },
    {
+    "file": "src/lib/progressoDoTour.ts",
+    "name": "StatusDoTour",
+    "values": "completed | dismissed"
+   },
+   {
     "file": "src/lib/purchaseRisk.ts",
     "name": "RiskLevel",
     "values": "low | medium | high | critical"
@@ -67340,6 +67345,10 @@
    {
     "file": "src/lib/predictionWatchdog.ts",
     "text": "W1. Cada mercado gera no máximo um alerta (nunca duplica o mesmo problema)."
+   },
+   {
+    "file": "src/lib/progressoDoTour.ts",
+    "text": "* Passo em que o tour deve abrir. So retoma o que foi pulado no meio: tour"
    },
    {
     "file": "src/lib/purchaseRisk.ts",
@@ -79868,6 +79877,11 @@
     "value": "3"
    },
    {
+    "file": "src/lib/progressoDoTour.ts",
+    "name": "CHAVE",
+    "value": "\"onboarding-tours-progresso\""
+   },
+   {
     "file": "src/lib/purchaseRisk.ts",
     "name": "MAX_SCORE",
     "value": "100"
@@ -83058,6 +83072,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/contexts/OnboardingTourContext.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/contexts/OnboardingTourContext.tsx",
+    "field": "status",
+    "value": "dismissed",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useAICoach.ts",
     "field": "role",
     "value": "user",
@@ -84069,6 +84095,24 @@
     "file": "src/lib/predictionWatchdog.ts",
     "field": "status",
     "value": "open",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/progressoDoTour.ts",
+    "field": "status",
+    "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/progressoDoTour.ts",
+    "field": "status",
+    "value": "dismissed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/progressoDoTour.ts",
+    "field": "status",
+    "value": "dismissed",
     "kind": "compara"
    },
    {
@@ -109000,6 +109044,26 @@
     "name": "a conclusão local fica por usuário no localStorage"
    },
    {
+    "file": "src/test/tourRetomaDoPasso.test.tsx",
+    "name": "etapa 161 - retomar o tour do passo onde parou"
+   },
+   {
+    "file": "src/test/tourRetomaDoPasso.test.tsx",
+    "name": "guarda o passo pulado como dismissed"
+   },
+   {
+    "file": "src/test/tourRetomaDoPasso.test.tsx",
+    "name": "abre o launcher oferecendo retomar no passo 4 de 7"
+   },
+   {
+    "file": "src/test/tourRetomaDoPasso.test.tsx",
+    "name": "tour concluido nao oferece retomada"
+   },
+   {
+    "file": "src/test/tourRetomaDoPasso.test.tsx",
+    "name": "passo fora do intervalo cai no primeiro"
+   },
+   {
     "file": "src/test/tourSpotlightAcessivel.test.tsx",
     "name": "tour de onboarding por teclado"
    },
@@ -127370,6 +127434,7 @@
       "compara:src/components/manager/AICopilotDashboard.tsx",
       "compara:src/components/trails/TrailCard.tsx",
       "compara:src/components/ui/micro-quest-card.tsx",
+      "compara:src/lib/progressoDoTour.ts",
       "compara:src/pages/Checkins.tsx",
       "compara:src/pages/Goals.tsx",
       "compara:src/pages/Mentoria.tsx",
@@ -127380,6 +127445,7 @@
       "compara:src/services/oneOnOnePreparationService.ts",
       "compara:src/stories/gamification/Quests.stories.tsx",
       "escreve:src/components/goals/GoalCard.tsx",
+      "escreve:src/contexts/OnboardingTourContext.tsx",
       "escreve:src/services/checkinsService.ts",
       "escreve:src/services/duelsService.ts",
       "escreve:src/services/weeklyChallengesService.ts",
@@ -127641,6 +127707,10 @@
      ],
      "idle": [
       "compara:src/components/ui/micro-quest-card.tsx"
+     ],
+     "dismissed": [
+      "compara:src/contexts/OnboardingTourContext.tsx",
+      "compara:src/lib/progressoDoTour.ts"
      ],
      "rejected": [
       "compara:src/hooks/useAdminUsers.utils.ts",
@@ -151527,7 +151597,7 @@
   },
   "src/components/onboarding/TourLauncher.tsx": {
    "path": "src/components/onboarding/TourLauncher.tsx",
-   "lines": 174,
+   "lines": 188,
    "exports": [
     "const TourLauncher"
    ],
@@ -154502,7 +154572,7 @@
   },
   "src/contexts/OnboardingTourContext.tsx": {
    "path": "src/contexts/OnboardingTourContext.tsx",
-   "lines": 332,
+   "lines": 377,
    "exports": [
     "interface TourStep",
     "interface Tour",
@@ -154525,6 +154595,18 @@
     {
      "name": "DIAS_DE_ADIAMENTO",
      "value": "7"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "dismissed",
+     "kind": "compara"
     }
    ],
    "hooks": [
@@ -162160,6 +162242,51 @@
     "export const LOCK_GRACE_MS = 15 * 60 * 1000;",
     "export const SETTLEMENT_GRACE_MS = 24 * 60 * 60 * 1000;"
    ]
+  },
+  "src/lib/progressoDoTour.ts": {
+   "path": "src/lib/progressoDoTour.ts",
+   "lines": 66,
+   "exports": [
+    "type StatusDoTour",
+    "interface ProgressoDeUmTour",
+    "type ProgressoDosTours",
+    "function lerProgresso",
+    "function gravarProgresso",
+    "function passoParaRetomar"
+   ],
+   "enums": [
+    {
+     "name": "StatusDoTour",
+     "values": "completed | dismissed"
+    }
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"onboarding-tours-progresso\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "dismissed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "dismissed",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Passo em que o tour deve abrir. So retoma o que foi pulado no meio: tour"
+   ],
+   "doc": "Etapa 161: onde cada tour parou, por usuario. O \"concluido\" ja' vive no localStorage e no perfil (`profiles.tour_completed`, etapa 177). Falta distinguir \"concluido\" de \"pulado no passo 4\": o pulo guarda `dismissed` com o passo, e o TourLauncher oferece retomar dali."
   },
   "src/lib/purchaseRisk.ts": {
    "path": "src/lib/purchaseRisk.ts",
@@ -183619,6 +183746,21 @@
     "a conclusão local fica por usuário no localStorage"
    ]
   },
+  "src/test/tourRetomaDoPasso.test.tsx": {
+   "path": "src/test/tourRetomaDoPasso.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "rule_comments": [
+    "* Apenas registra o tour e mostra o launcher, sem pular nada. */"
+   ],
+   "tests": [
+    "etapa 161 - retomar o tour do passo onde parou",
+    "guarda o passo pulado como dismissed",
+    "abre o launcher oferecendo retomar no passo 4 de 7",
+    "tour concluido nao oferece retomada",
+    "passo fora do intervalo cai no primeiro"
+   ]
+  },
   "src/test/tourSpotlightAcessivel.test.tsx": {
    "path": "src/test/tourSpotlightAcessivel.test.tsx",
    "lines": 113,
@@ -190407,10 +190549,22 @@
   }
  },
  "git": {
-  "sha": "6b6f6569df7788843355bb779ab61358c6016746",
+  "sha": "d607a6cec2f0d3f08a0f35c9f6b11518f3165877",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d607a6c",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat: retoma o tour do passo onde a pessoa pulou (#633)",
+    "files": [
+     "src/components/onboarding/TourLauncher.tsx",
+     "src/contexts/OnboardingTourContext.tsx",
+     "src/lib/progressoDoTour.ts",
+     "src/test/tourRetomaDoPasso.test.tsx"
+    ]
+   },
    {
     "sha": "6b6f656",
     "date": "2026-12-08",
@@ -190807,15 +190961,6 @@
      "src/test/trailsService.test.ts",
      "src/test/twoFactorService.test.ts"
     ]
-   },
-   {
-    "sha": "e63b9a4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test: cobre as seis telas diarias com render e estado vazio (etapa 177) (#597)",
-    "files": [
-     "src/test/telasDiarias177.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -190876,27 +191021,27 @@
     2
    ],
    [
+    "src/components/onboarding/TourLauncher.tsx",
+    1
+   ],
+   [
+    "src/contexts/OnboardingTourContext.tsx",
+    1
+   ],
+   [
+    "src/lib/progressoDoTour.ts",
+    1
+   ],
+   [
+    "src/test/tourRetomaDoPasso.test.tsx",
+    1
+   ],
+   [
     "src/test/aiCoachCopiarResposta.test.tsx",
     1
    ],
    [
     "src/test/cargoDialogoTela.test.tsx",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "src/hooks/useNotifications.ts",
-    1
-   ],
-   [
-    "src/hooks/useRetomadaDoSegundoPlano.ts",
-    1
-   ],
-   [
-    "src/test/retomadaSegundoPlano171.test.tsx",
     1
    ]
   ]

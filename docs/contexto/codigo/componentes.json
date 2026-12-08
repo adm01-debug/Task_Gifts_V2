@@ -4341,7 +4341,7 @@
     "TourLauncher"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 188,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useOnboardingTour"
@@ -7767,7 +7767,7 @@
     "TourStep"
    ],
    "export_default": null,
-   "linhas": 332,
+   "linhas": 377,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",

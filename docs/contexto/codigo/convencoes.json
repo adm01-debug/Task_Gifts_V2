@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (143)",
+   "src/lib (144)",
    "src/services (105)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (509)",
+   "co-localizado (*.test) (510)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: retoma o tour do passo onde a pessoa pulou (#633)",
    "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)",
    "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)",
    "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)",
-   "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)",
-   "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)"
+   "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
