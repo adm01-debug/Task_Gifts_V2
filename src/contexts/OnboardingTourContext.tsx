@@ -2,6 +2,12 @@ import React, { createContext, useContext, useState, useCallback, useEffect, use
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useTourConcluidoNoServidor } from "@/hooks/useTourNoServidor";
+import {
+  gravarProgresso,
+  lerProgresso,
+  passoParaRetomar,
+  type ProgressoDosTours,
+} from "@/lib/progressoDoTour";
 
 // Tour step configuration
 export interface TourStep {
@@ -51,6 +57,8 @@ interface OnboardingTourContextType {
   completedTours: string[];
   markTourComplete: (tourId: string) => void;
   resetTourProgress: (tourId?: string) => void;
+  /** Etapa 161: passo onde o tour pulado parou (0 quando nao ha retomada). */
+  passoDeRetomada: (tourId: string) => number;
   
   // Available tours
   availableTours: Tour[];
@@ -91,6 +99,8 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
       return 0;
     }
   });
+  // Etapa 161: o pulo guarda o passo para "Retomar tour (4/7)" no Launcher.
+  const [progresso, setProgresso] = useState<ProgressoDosTours>(() => lerProgresso(chaveDoUsuario));
 
   // Troca de conta no mesmo aparelho: cada usuario tem a sua lista.
   const ultimaChave = useRef(chaveDoUsuario);
@@ -103,6 +113,7 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
       // lista corrompida conta como vazia
     }
     setCompletedTours(guardado);
+    setProgresso(lerProgresso(chaveDoUsuario));
     setActiveTour(null);
     setCurrentStep(0);
   }
@@ -118,6 +129,17 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
       // Ignore storage errors
     }
   }, [completedTours, chaveDoUsuario]);
+
+  useEffect(() => {
+    gravarProgresso(chaveDoUsuario, progresso);
+  }, [progresso, chaveDoUsuario]);
+
+  const registrarProgresso = useCallback(
+    (tourId: string, status: "completed" | "dismissed", lastStep: number) => {
+      setProgresso((prev) => ({ ...prev, [tourId]: { status, lastStep } }));
+    },
+    [],
+  );
 
   const _marcarSeFaltar = useCallback(
     (ids: string[]) => {
@@ -148,6 +170,9 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
       (tour) =>
         tour.triggerOnFirstVisit &&
         !completedTours.includes(tour.id) &&
+        // Etapa 161: quem pulou nao ve o tour abrir sozinho de novo; o Launcher
+        // oferece retomar do passo onde parou.
+        progresso[tour.id]?.status !== "dismissed" &&
         (!tour.route || location.pathname === tour.route),
     );
     if (pendentes.length === 0) return;
@@ -174,6 +199,7 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
     concluidoNoServidor,
     servidorCarregado,
     user,
+    progresso,
   ]);
 
   const registerTour = useCallback((tour: Tour) => {
@@ -192,20 +218,23 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
     const tour = tours.get(tourId);
     if (tour) {
       setActiveTour(tour);
-      setCurrentStep(0);
+      // Etapa 161: tour pulado no passo 4 reabre no passo 4. Le o storage na
+      // hora do clique para o callback nao trocar de identidade a cada passo.
+      setCurrentStep(passoParaRetomar(lerProgresso(chaveDoUsuario), tourId, tour.steps.length));
     }
-  }, [tours]);
+  }, [tours, chaveDoUsuario]);
 
   const endTour = useCallback(() => {
     if (activeTour) {
       setCompletedTours((prev) =>
         prev.includes(activeTour.id) ? prev : [...prev, activeTour.id]
       );
+      registrarProgresso(activeTour.id, "completed", 0);
       marcarNoServidor();
     }
     setActiveTour(null);
     setCurrentStep(0);
-  }, [activeTour, marcarNoServidor]);
+  }, [activeTour, marcarNoServidor, registrarProgresso]);
 
   /** "Agora não": some por uma semana sem marcar como visto no servidor. */
   const adiarTour = useCallback(() => {
@@ -242,28 +271,42 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
 
   const skipTour = useCallback(() => {
     if (activeTour) {
-      setCompletedTours((prev) =>
-        prev.includes(activeTour.id) ? prev : [...prev, activeTour.id]
-      );
+      // Etapa 161: pular nao e concluir. Guarda o passo para retomar dali.
+      registrarProgresso(activeTour.id, "dismissed", currentStep);
       marcarNoServidor();
     }
     setActiveTour(null);
     setCurrentStep(0);
-  }, [activeTour, marcarNoServidor]);
+  }, [activeTour, currentStep, marcarNoServidor, registrarProgresso]);
 
   const markTourComplete = useCallback((tourId: string) => {
     setCompletedTours((prev) => 
       prev.includes(tourId) ? prev : [...prev, tourId]
     );
-  }, []);
+    registrarProgresso(tourId, "completed", 0);
+  }, [registrarProgresso]);
 
   const resetTourProgress = useCallback((tourId?: string) => {
     if (tourId) {
       setCompletedTours((prev) => prev.filter((id) => id !== tourId));
+      setProgresso((prev) => {
+        const next = { ...prev };
+        delete next[tourId];
+        return next;
+      });
     } else {
       setCompletedTours([]);
+      setProgresso({});
     }
   }, []);
+
+  const passoDeRetomada = useCallback(
+    (tourId: string) => {
+      const tour = tours.get(tourId);
+      return passoParaRetomar(progresso, tourId, tour?.steps.length ?? 0);
+    },
+    [progresso, tours],
+  );
 
   const valorDoContexto = useMemo(
     () => ({
@@ -282,6 +325,7 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
       completedTours,
       markTourComplete,
       resetTourProgress,
+      passoDeRetomada,
       availableTours: Array.from(tours.values()),
     }),
     [
@@ -299,6 +343,7 @@ export function OnboardingTourProvider({ children }: { children: ReactNode }) {
       completedTours,
       markTourComplete,
       resetTourProgress,
+      passoDeRetomada,
       tours,
     ]
   );

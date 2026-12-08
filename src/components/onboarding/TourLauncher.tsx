@@ -26,11 +26,14 @@ export const TourLauncher = memo(function TourLauncher({
   className,
   variant = "floating",
 }: TourLauncherProps) {
-  const { availableTours, completedTours, startTour, resetTourProgress, isActive } = useOnboardingTour();
+  const { availableTours, completedTours, startTour, resetTourProgress, isActive, passoDeRetomada } = useOnboardingTour();
   const [isOpen, setIsOpen] = useState(false);
 
   const incompleteTours = availableTours.filter((t) => !completedTours.includes(t.id));
   const hasIncompleteTours = incompleteTours.length > 0;
+  // Etapa 161: o primeiro tour pulado no meio vira "Retomar tour (4/7)".
+  const primeiroRetomavel = incompleteTours.find((t) => passoDeRetomada(t.id) > 0);
+  const passoInicial = primeiroRetomavel ? passoDeRetomada(primeiroRetomavel.id) : 0;
 
   if (availableTours.length === 0 || isActive) return null;
 
@@ -40,11 +43,16 @@ export const TourLauncher = memo(function TourLauncher({
         variant="ghost"
         size="sm"
         className={cn("gap-2", className)}
-        onClick={() => incompleteTours[0] && startTour(incompleteTours[0].id)}
+        onClick={() => {
+          const alvo = primeiroRetomavel ?? incompleteTours[0];
+          if (alvo) startTour(alvo.id);
+        }}
         disabled={!hasIncompleteTours}
       >
         <HelpCircle className="h-4 w-4" />
-        Iniciar tour
+        {primeiroRetomavel
+          ? `Retomar tour (${passoInicial + 1}/${primeiroRetomavel.steps.length})`
+          : "Iniciar tour"}
       </Button>
     );
   }
@@ -106,6 +114,7 @@ export const TourLauncher = memo(function TourLauncher({
         <AnimatePresence>
           {availableTours.map((tour, index) => {
             const isCompleted = completedTours.includes(tour.id);
+            const passoDeRetomadaDoTour = passoDeRetomada(tour.id);
             
             return (
               <motion.div
@@ -142,6 +151,11 @@ export const TourLauncher = memo(function TourLauncher({
                       {isCompleted && (
                         <Badge variant="secondary" className="text-caption px-1.5">
                           Concluído
+                        </Badge>
+                      )}
+                      {!isCompleted && passoDeRetomadaDoTour > 0 && (
+                        <Badge variant="secondary" className="text-caption px-1.5">
+                          Retomar ({passoDeRetomadaDoTour + 1}/{tour.steps.length})
                         </Badge>
                       )}
                     </div>
