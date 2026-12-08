@@ -87,11 +87,20 @@ export function useNotifications(limit = 50) {
     enabled: !!user?.id,
   });
 
-  // Real-time subscription
+  // Etapa 171: guardamos o canal para reassinar quando o WebSocket voltar.
+  const canalRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+  const userIdRef = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!user?.id) return;
+    userIdRef.current = user?.id;
+  }, [user?.id]);
 
-    const channel = supabase
+  /** Cria (ou recria) a inscricao de Realtime. Etapa 171: retomada do celular. */
+  const assinarCanal = useCallback(
+    () => {
+      const userId = userIdRef.current;
+      if (!userId) return;
+      canalRef.current?.unsubscribe();
+      const channel = supabase
       .channel("notifications-realtime")
       .on(
         "postgres_changes",
@@ -99,20 +108,22 @@ export function useNotifications(limit = 50) {
           event: "INSERT",
           schema: "public",
           table: "notifications",
-          filter: `user_id=eq.${user.id}`,
+          filter: `user_id=eq.${userId}`,
         },
         (payload) => {
           const newNotification = payload.new as Notification;
 
-          // Update cache immediately
+          // Anexo A29: so empilha se a lista ja foi carregada. Semear uma lista
+          // de um item fazia o sino mostrar "1 de 30" e, depois, pular quando a
+          // busca inicial chegava. Sem cache, o fetch inicial traz esta mensagem.
           queryClient.setQueryData<Notification[]>(
-            notificationKeys.list(user.id),
-            (old = []) => [newNotification, ...old]
+            notificationKeys.list(userId),
+            (old) => (old ? [newNotification, ...old] : old)
           );
 
           // Update unread count
           queryClient.setQueryData<number>(
-            notificationKeys.count(user.id),
+            notificationKeys.count(userId),
             (old = 0) => old + 1
           );
 
@@ -125,14 +136,14 @@ export function useNotifications(limit = 50) {
           event: "UPDATE",
           schema: "public",
           table: "notifications",
-          filter: `user_id=eq.${user.id}`,
+          filter: `user_id=eq.${userId}`,
         },
         (payload) => {
           const updatedNotification = payload.new as Notification;
 
           // Update cache
           queryClient.setQueryData<Notification[]>(
-            notificationKeys.list(user.id),
+            notificationKeys.list(userId),
             (old = []) =>
               old.map((n) =>
                 n.id === updatedNotification.id ? updatedNotification : n
@@ -141,7 +152,7 @@ export function useNotifications(limit = 50) {
 
           // Recalculate unread count
           queryClient.invalidateQueries({
-            queryKey: notificationKeys.count(user.id),
+            queryKey: notificationKeys.count(userId),
           });
         }
       )
@@ -151,20 +162,20 @@ export function useNotifications(limit = 50) {
           event: "DELETE",
           schema: "public",
           table: "notifications",
-          filter: `user_id=eq.${user.id}`,
+          filter: `user_id=eq.${userId}`,
         },
         (payload) => {
           const deletedId = (payload.old as { id: string }).id;
 
           // Update cache
           queryClient.setQueryData<Notification[]>(
-            notificationKeys.list(user.id),
+            notificationKeys.list(userId),
             (old = []) => old.filter((n) => n.id !== deletedId)
           );
 
           // Recalculate unread count
           queryClient.invalidateQueries({
-            queryKey: notificationKeys.count(user.id),
+            queryKey: notificationKeys.count(userId),
           });
         }
       )
@@ -172,10 +183,32 @@ export function useNotifications(limit = 50) {
         setRealtimeEnabled(status === "SUBSCRIBED");
       });
 
+      canalRef.current = channel;
+    },
+    [queryClient, mostrarAviso],
+  );
+
+  useEffect(() => {
+    if (!user?.id) return;
+    assinarCanal();
     return () => {
-      supabase.removeChannel(channel);
+      const canal = canalRef.current;
+      canalRef.current = null;
+      if (canal) supabase.removeChannel(canal);
     };
-  }, [user?.id, queryClient, mostrarAviso]);
+  }, [user?.id, assinarCanal]);
+
+  // Etapa 171: celular bloqueado / PWA em segundo plano derruba o WebSocket.
+  // Ao voltar a ficar visivel, se o canal nao estiver inscrito, reassina.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const aoVoltar = () => {
+      if (document.hidden || realtimeEnabled || !userIdRef.current) return;
+      assinarCanal();
+    };
+    document.addEventListener("visibilitychange", aoVoltar);
+    return () => document.removeEventListener("visibilitychange", aoVoltar);
+  }, [assinarCanal, realtimeEnabled]);
 
   return {
     notifications,

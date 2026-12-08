@@ -4,6 +4,7 @@ import { registrarErroDeMutation, mensagemDeErroDeMutation } from "@/lib/erroDeM
 import { toast } from "sonner";
 import { escutarMudancas, publicarMudanca } from "@/lib/syncEntreAbas";
 import { conectarOnlineManager } from "@/lib/conexaoOnline";
+import { useRetomadaDoSegundoPlano } from "@/hooks/useRetomadaDoSegundoPlano";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { AchievementNotificationProvider } from "@/contexts/AchievementNotificationContext";
@@ -79,16 +80,18 @@ queryClient.getQueryCache().subscribe((evento) => {
 
 /** Recebe dos outras abas o que mudou e refaz o fetch das mesmas chaves. */
 function SincronizacaoEntreAbas() {
-  useEffect(
-    () =>
-      escutarMudancas((chaves) => {
-        chaves.forEach((chave) => {
-          if (chave[0] === "notifications" || chave[0] === "kudos") return;
-          queryClient.invalidateQueries({ queryKey: chave });
-        });
-      }),
-    [],
-  );
+  // Etapa 171: ao voltar do segundo plano (celular/PWA) refaz notificacoes,
+  // perfil e loja — o WebSocket pode ter caido e o dado estava velho.
+  useRetomadaDoSegundoPlano();
+  useEffect(() => {
+    const pararSincronizacao = escutarMudancas((chaves) => {
+      chaves.forEach((chave) => {
+        if (chave[0] === "notifications" || chave[0] === "kudos") return;
+        queryClient.invalidateQueries({ queryKey: chave });
+      });
+    });
+    return pararSincronizacao;
+  }, []);
   return null;
 }
 
