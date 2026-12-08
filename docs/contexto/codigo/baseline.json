@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "432bc7590263b736903b796297da4053bc4351b9",
+  "commit": "7fe4afcc070f1e036839c612301b20f39eb9dc40",
   "branch": "main",
-  "data_commit": "2026-12-08T17:47:12-03:00",
+  "data_commit": "2026-12-08T18:05:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7fe4afc",
+    "data": "2026-12-08",
+    "assunto": "chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)"
+   },
    {
     "sha": "432bc75",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "c6aa25b",
     "data": "2026-12-07",
     "assunto": "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)"
-   },
-   {
-    "sha": "55d369d",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)"
    }
   ],
   "arquivos_mudados_7d": 2192,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,15 +184,15 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 34
-   },
-   {
     "pasta": "src/App.tsx",
     "mudancas": 33
    },
    {
     "pasta": "src/components/rbac",
+    "mudancas": 33
+   },
+   {
+    "pasta": "src/components/sidebar",
     "mudancas": 33
    }
   ],
@@ -214,20 +214,20 @@
     "mudancas": 23
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 18
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 17
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 16
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -274,6 +274,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/components/PeerRecognition.tsx",
     "mudancas": 11
    },
@@ -292,20 +296,16 @@
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/NotFound.tsx",
-    "mudancas": 11
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 299
+    "commits": 298
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 1
+    "commits": 2
    }
   ]
  },

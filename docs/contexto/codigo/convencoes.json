@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)",
    "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)",
    "chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)",
    "fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)",
-   "fix(drift): tabela de schema de ferramenta nao vira drift (#639)",
-   "fix(drift): ledger aplica create/drop na ordem do texto da migration"
+   "fix(drift): tabela de schema de ferramenta nao vira drift (#639)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `432bc7590263b736903b796297da4053bc4351b9` (2026-12-08T17:47:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7fe4afcc070f1e036839c612301b20f39eb9dc40` (2026-12-08T18:05:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -298,7 +298,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13927 nós · 37005 arestas · 988 comunidades · grafo do commit `432bc759`
+- 13927 nós · 37005 arestas · 988 comunidades · grafo do commit `7fe4afcc`
 - comunidades maiores: button.tsx (287), card.tsx (269), badge.tsx (227), vitest (169), react (142), lucide-react (133), client.ts (131), cn (125), Mentoria.tsx (119), profilesService.ts (116), empty-state.tsx (109), App.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -308,10 +308,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Shop.tsx (29)
 - src/components/mobile/MobileBottomNav.tsx (23)
 - src/components/navigation/PageShell.tsx (23)
-- src/pages/Profile.tsx (18)
-- src/components/MobileDrawer.tsx (17)
 - src/pages/Checkins.tsx (17)
+- src/pages/Profile.tsx (17)
 - src/pages/QuestBuilder.tsx (17)
+- src/components/MobileDrawer.tsx (16)
 - src/components/GlobalSearch.tsx (15)
 - src/index.css (14)
 - src/pages/IncidentMetrics.tsx (14)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `7fe4afc` chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)
 - 2026-12-08 `432bc75` chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)
 - 2026-12-08 `57f711e` chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)
 - 2026-12-08 `0a2b2f2` fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `3823aa2` feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)
 - 2026-12-08 `e084fa9` test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)
 - 2026-12-08 `d607a6c` feat: retoma o tour do passo onde a pessoa pulou (#633)
-- 2026-12-08 `6b6f656` fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -82,8 +82,8 @@
   "dependencias": 63,
   "dev_dependencias": 35,
   "principais": {
-   "@supabase/supabase-js": "^2.119.2",
-   "@tanstack/react-query": "^5.108.4",
+   "@supabase/supabase-js": "^2.120.0",
+   "@tanstack/react-query": "^5.108.5",
    "date-fns": "^4.4.0",
    "framer-motion": "^14.14.0",
    "next-themes": "^0.4.6",
@@ -92,9 +92,9 @@
    "react-dom": "^19.3.1",
    "react-error-boundary": "^6.1.6",
    "react-hook-form": "^7.92.0",
-   "react-resizable-panels": "^4.24.3",
+   "react-resizable-panels": "^4.27.1",
    "react-router-dom": "^7.18.7",
-   "recharts": "^3.11.1",
+   "recharts": "^3.11.3",
    "tailwindcss-animate": "^1.0.7",
    "zod": "^4.6.7"
   },
@@ -597,17 +597,17 @@
    {
     "pacote": "@tanstack/react-query",
     "servico": "react-query",
-    "versao": "^5.108.4"
+    "versao": "^5.108.5"
    },
    {
     "pacote": "@sentry/react",
     "servico": "Sentry",
-    "versao": "^11.19.0"
+    "versao": "^11.23.0"
    },
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.119.2"
+    "versao": "^2.120.0"
    },
    {
     "pacote": "zod",
