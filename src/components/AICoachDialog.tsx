@@ -10,6 +10,9 @@ import {
   BookOpen,
   Clock,
   Zap,
+  Copy,
+  Check,
+  RefreshCw,
 } from "lucide-react";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
@@ -173,7 +176,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
     navigate(`/trails/${trailId}`);
   };
 
-  const _handleCopyMessage = async (content: string, index: number) => {
+  const handleCopyMessage = async (content: string, index: number) => {
     try {
       await navigator.clipboard.writeText(content);
       setCopiedIndex(index);
@@ -184,7 +187,7 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
     }
   };
 
-  const _handleRetryMessage = () => {
+  const handleRetryMessage = () => {
     if (messages.length > 0) {
       const lastUserMessage = [...messages]
         .reverse()
@@ -333,17 +336,47 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
                         <Bot className="w-3.5 h-3.5 text-white" />
                       </div>
                     )}
-                    <div
-                      className={cn(
-                        "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm",
-                        msg.role === "user"
-                          ? "bg-primary text-primary-foreground dark:text-background rounded-br-md"
-                          : "bg-muted rounded-bl-md",
-                      )}
-                    >
-                      {renderMessageContent(
-                        msg.content,
-                        msg.role === "assistant",
+                    <div className="max-w-[85%] space-y-1">
+                      <div
+                        className={cn(
+                          "rounded-2xl px-4 py-2.5 text-sm",
+                          msg.role === "user"
+                            ? "bg-primary text-primary-foreground dark:text-background rounded-br-md"
+                            : "bg-muted rounded-bl-md",
+                        )}
+                      >
+                        {renderMessageContent(
+                          msg.content,
+                          msg.role === "assistant",
+                        )}
+                      </div>
+                      {msg.role === "assistant" && (
+                        <div className="flex items-center gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 text-muted-foreground"
+                            aria-label="Copiar resposta"
+                            onClick={() => handleCopyMessage(msg.content, idx)}
+                          >
+                            {copiedIndex === idx ? (
+                              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                            ) : (
+                              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                            )}
+                          </Button>
+                          {idx === messages.length - 1 && !isLoading && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-7 w-7 text-muted-foreground"
+                              aria-label="Tentar novamente"
+                              onClick={handleRetryMessage}
+                            >
+                              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                            </Button>
+                          )}
+                        </div>
                       )}
                     </div>
                     {msg.role === "user" && (
