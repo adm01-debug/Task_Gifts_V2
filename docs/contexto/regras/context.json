@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b52d9b24ddd0c7e457625ec421296bd8dcdf72bd",
+  "sha": "0a2b2f2c83d3c78435f06f0bf11acbfb2247eb5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 16:13 UTC",
+  "generated_at": "2026-12-08 16:56 UTC",
   "files_total": 2148,
   "code_files": 2022,
-  "code_lines": 344907
+  "code_lines": 344928
  },
  "version": "1.3.2",
- "facts_hash": "f67d09da768dcb84",
+ "facts_hash": "acc26da72a9aaddd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57147,7 +57147,7 @@
   {
    "module": "src/test",
    "files": 515,
-   "lines": 66680,
+   "lines": 66701,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61037,6 +61037,7 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "src/integrations/supabase/client.ts",
     "src/lib/coletaDeEventos.ts",
+    "src/test/rpcAccess.test.ts",
     "src/test/setup.ts"
    ],
    "VITE_SUPABASE_URL": [
@@ -184481,7 +184482,7 @@
   },
   "src/test/rpcAccess.test.ts": {
    "path": "src/test/rpcAccess.test.ts",
-   "lines": 107,
+   "lines": 119,
    "is_test": true,
    "rpc": [
     "get_2fa_status",
@@ -184491,10 +184492,11 @@
    ],
    "env": [
     "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
-    "Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY"
+    "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY"
    ],
    "rule_comments": [
     "Lazy initialization to avoid \"supabaseKey is required\" during module load"
@@ -184888,7 +184890,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 60,
+   "lines": 69,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_ANON_KEY",
@@ -192451,10 +192453,21 @@
   }
  },
  "git": {
-  "sha": "b52d9b24ddd0c7e457625ec421296bd8dcdf72bd",
+  "sha": "0a2b2f2c83d3c78435f06f0bf11acbfb2247eb5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0a2b2f2",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "src/test/rpcAccess.test.ts",
+     "src/test/setup.ts"
+    ]
+   },
    {
     "sha": "b52d9b2",
     "date": "2026-12-08",
@@ -192863,39 +192876,20 @@
     "files": [
      "docs/ux/roteiro-usabilidade.md"
     ]
-   },
-   {
-    "sha": "e50849e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): container de pagina com largura unica (Anexo A22) (#611)",
-    "files": [
-     "src/components/navigation/PageContainer.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/lib/larguraDaPagina.ts",
-     "src/pages/Achievements.tsx",
-     "src/pages/CampaignHistory.tsx",
-     "src/pages/CampaignTeamRanking.tsx",
-     "src/pages/ClimateSurveyAdmin.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/Mentoria.tsx",
-     "src/pages/QuizAdmin.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/SalesCampaignDetail.tsx",
-     "src/pages/Shop.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/test/containerUnicoA22.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/components/navigation/PageShell.tsx",
+    "src/lib/trackEventos.ts",
     3
    ],
    [
-    "src/lib/trackEventos.ts",
-    3
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "src/test/setup.ts",
+    2
    ],
    [
     "scripts/ci/check-migration-drift.unit.mjs",
@@ -192922,11 +192916,7 @@
     2
    ],
    [
-    "src/pages/Mentoria.tsx",
-    2
-   ],
-   [
-    "src/pages/Shop.tsx",
+    "src/components/navigation/PageShell.tsx",
     2
    ],
    [
@@ -192962,12 +192952,12 @@
     2
    ],
    [
-    "src/pages/Achievements.tsx",
-    2
+    "src/test/rpcAccess.test.ts",
+    1
    ],
    [
-    "src/pages/CampaignTeamRanking.tsx",
-    2
+    ".github/workflows/deploy-edge-functions.yml",
+    1
    ]
   ]
  }

@@ -3649,7 +3649,7 @@
   {
    "arquivo": "src/test/rpcAccess.test.ts",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 119,
    "testa": [],
    "casos": 6
   },
@@ -3851,7 +3851,7 @@
   {
    "arquivo": "src/test/setup.ts",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 69,
    "testa": [],
    "casos": 0
   },

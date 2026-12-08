@@ -174,7 +174,9 @@
    "jobs": [
     "quality"
    ],
-   "permissoes": [],
+   "permissoes": [
+    "contents: read"
+   ],
    "scripts_usados": [
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-font-scale.mjs",

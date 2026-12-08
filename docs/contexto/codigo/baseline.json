@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b52d9b24ddd0c7e457625ec421296bd8dcdf72bd",
+  "commit": "0a2b2f2c83d3c78435f06f0bf11acbfb2247eb5a",
   "branch": "main",
-  "data_commit": "2026-12-08T13:08:43-03:00",
+  "data_commit": "2026-12-08T13:39:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a2b2f2",
+    "data": "2026-12-08",
+    "assunto": "fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)"
+   },
    {
     "sha": "b52d9b2",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "e494e22",
     "data": "2026-12-07",
     "assunto": "fix(test): espera o esqueleto da rota sumir no teste de movimento reduzido (#623)"
-   },
-   {
-    "sha": "8539169",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): atalhos G+tecla respeitam o papel e Esc cancela o modo (A18) (#621)"
    }
   ],
   "arquivos_mudados_7d": 2193,
@@ -308,7 +308,7 @@
  "contagens": {
   "arquivos_total": 2137,
   "arquivos_codigo": 1669,
-  "linhas_codigo": 297324,
+  "linhas_codigo": 297345,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/test": {
    "arquivos": 515,
-   "linhas": 66680
+   "linhas": 66701
   },
   "src/types": {
    "arquivos": 2,
