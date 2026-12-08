@@ -17,7 +17,9 @@
 --    feito numa chamada interna com auth.uid() ajustado temporariamente ao
 --    destinatário (e restaurado no fim, mesmo em erro).
 --
--- Idempotente: CREATE OR REPLACE. Não altera dado existente.
+-- Idempotente: CREATE OR REPLACE; onde o RETURNS TABLE muda (add_xp, give_kudos),
+-- a assinatura antiga é derrubada antes, porque o Postgres recusa trocar o tipo de
+-- retorno (42P13). Não altera dado existente.
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
@@ -145,6 +147,12 @@ GRANT EXECUTE ON FUNCTION public.economy_credit(uuid, text, text, text, integer)
 -- -----------------------------------------------------------------------------
 -- 2) add_xp — devolve o valor creditado e a marca de repeticao
 -- -----------------------------------------------------------------------------
+-- RETURNS TABLE ganha `amount` e `already`: a versão anterior é derrubada antes,
+-- porque CREATE OR REPLACE recusa mudar o tipo de retorno (42P13). É o passo que
+-- faltava — sem ele a migration aborta em qualquer banco que já tenha add_xp de
+-- 3 colunas, e é exatamente o estado de produção.
+DROP FUNCTION IF EXISTS public.add_xp(uuid, text, text, integer);
+
 CREATE OR REPLACE FUNCTION public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer DEFAULT 0)
 RETURNS TABLE(id uuid, xp integer, level integer, amount integer, already boolean)
 LANGUAGE plpgsql
