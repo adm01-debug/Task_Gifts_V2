@@ -717,7 +717,7 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 | DashboardLeftColumn / DashboardRightColumn | ✅ | `pages/Index.tsx` | orquestradores (~35 widgets) | Sim | `dashboard/DashboardLeftColumn.tsx:21`; `DashboardRightColumn.tsx:30` | Muitos widgets filhos apontam para tabelas vazias (`kudos`, `mood_entries`, `celebrations`, `enps_surveys`) |
 | DashboardFooter | 🟨 | `pages/Index.tsx` | **nenhuma** | Não | `dashboard/DashboardFooter.tsx:30,35,40,57` — "Systems Online", "Security: Max", "Latency: 12ms", "Engine v4.2.0" | Telemetria 100% fictícia exibida como status real |
 | LazyWidget | ✅ | `pages/Index.tsx`, colunas | — | Sim | `dashboard/LazyWidget.tsx:18-52` | — |
-| DashboardTabs + useDashboardTabs | ⬛ | **nenhum** (nem em `dashboard/index.ts`) | — | Não | `dashboard/DashboardTabs.tsx:33,158` | Pronto para montar, mas o `Index.tsx` é página de rolagem única e as 8 abas duplicariam o menu lateral + barra inferior mobile — montar exige virar o dashboard em abas (decisão de layout). Bug de set-state dentro do inicializador corrigido em 2026-12-10 (`lerAbaSalva`) |
+| ~~DashboardTabs + useDashboardTabs~~ | — | — | — | — | removido em 2026-12-11 | Órfão sem consumidor e sem conteúdo próprio: as 8 abas repetem o menu lateral e a barra inferior, e cada seção já tem rota (`/goals`, `/conquistas`, `/trails`, `/feed`, `/minhas-missoes`, `/estatisticas`, `/loja`). Nenhuma query ou regra de negócio vivia ali — só o seletor visual |
 | **STATS / PUSH** |
 | PersonalStatsCharts | 🟨 | `pages/PersonalStats.tsx` | `user_achievements`/`quest_assignments` (não medidos) | Indeterminado | `stats/PersonalStatsCharts.tsx:43-51` | Sem contagem dessas tabelas |
 | PushDeviceList | 🟨 | `pages/Profile.tsx`, `pages/SecurityDashboard.tsx` | `push_subscriptions`/devices (não medidos) | Indeterminado | `push/PushDeviceList.tsx:61-62` | Sem contagem |
@@ -775,8 +775,8 @@ da organização, sem filtro) e entrou `useAllTeamMembers()` cruzado com `usePro
 (`:43-51`) — a lista agora são os `team_members` de fato cadastrados, com os perfis já em cache pelo
 `ManagerDashboard`. `src/test/equipeRealGestor.test.ts` guarda a regressão.
 
-**5. ~373 linhas mortas em 3 arquivos, um deles duplicando lógica ativa.**
-- `dashboard/DashboardTabs.tsx` (163 linhas): zero consumidores, nem sequer exportado por `dashboard/index.ts`. O bug de set-state no inicializador foi corrigido (`lerAbaSalva` lê a aba salva dentro do `useState`); montar continua dependendo de virar o `Index.tsx` em abas — as 8 abas repetem o menu lateral e a barra inferior mobile.
+**5. ~258 linhas mortas em 2 arquivos, um deles duplicando lógica ativa.**
+- ~~`dashboard/DashboardTabs.tsx`~~ (163 linhas): **removido em 2026-12-11**. Antes de remover, o bug de set-state dentro do inicializador foi corrigido (`lerAbaSalva`) e coberto por teste; nada além do seletor visual ficou de fora — as 8 abas não carregam conteúdo próprio, todas caem em seções que já têm rota e entrada no menu lateral/barra inferior. Montar exigiria transformar o `Index.tsx` em abas (decisão de layout) ou duplicar a navegação existente.
 - `copilot/CopilotAlertCard.tsx` (115 linhas): órfão e cópia literal de `copilot/CopilotAlertSection.tsx:24-52` (mesmo tipo `CopilotAlert`, mesmos `getAlertStyle`/`getAlertIconColor`). Duas fontes da verdade para o mesmo estilo de alerta.
 - `checkins/CheckinDetailDialog.tsx` (95 linhas): órfão, enquanto `pages/Checkins.tsx` importa `Dialog`, `Checkbox` e `moodEmojis` (`:7,13,25`) e reimplementa o mesmo diálogo inline.
 
