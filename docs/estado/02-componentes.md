@@ -236,9 +236,8 @@ não retornou nenhum dos órfãos listados).
   A versão viva (`src/components/navigation/PageTransition.tsx`, 36 linhas) não trata
   `prefers-reduced-motion` nem variantes mobile — recursos que existem no arquivo morto (`:47-52`,
   `:71-88`) e foram perdidos.
-- **Dois componentes distintos chamados `TeamChallenges` renderizados lado a lado** em
-  `src/components/dashboard/DashboardLeftColumn.tsx:105` (`@/components/TeamChallenges`, que na verdade
-  lista Duelos 1v1) e `:113` (`@/components/ui/team-challenges`).
+- ✅ **Resolvido**: só um `TeamChallenges` fica no dashboard — `@/components/TeamChallenges` (que lista
+  Duelos 1v1). O `@/components/ui/team-challenges` saiu da tela e perdeu o array de exemplo.
 - **Divergência no cálculo de XP por nível**: `src/components/MobileDrawer.tsx:76` produz XP negativo no
   nível 1; `src/components/sidebar/SidebarUserStats.tsx:37-40` corrige o mesmo cálculo. Duas fórmulas
   duplicadas, uma errada.
@@ -952,16 +951,16 @@ Ressalva: `skeleton.tsx` (700 ln, 36 exports) e `sidebar.tsx` (643 ln) estão li
 | `skeleton.tsx` | 700 | 153 | shadcn base (~15 ln) + **36 variantes de domínio** (`SkeletonDuel`, `SkeletonKudos`, `SkeletonMission`, `SkeletonCertification`…). Muito usado | ✅ |
 | `micro-interactions.tsx` | 471 | **0** | 12 exports (`Ripple`, `PressableButton`, `HeartLike`, `AnimatedNumber`, `FloatingReward`, `AnimatedProgress`, `Shakeable`, `BounceIn`, `GlowPulse`, `StaggerContainer`, `StaggerItem`, `useRipple`). **Nenhum importador, nem em stories** | ⬛ |
 | `loading-state.tsx` | 395 | 2 (`admin/MoodAnalytics`, `quiz/QuizDailyRanking`) + reexport em `states.ts` | Subutilizado | 🟨 |
-| `daily-challenges.tsx` | 394 | `dashboard/DashboardRightColumn.tsx:53` — **sem props** | `sampleChallenges` hardcoded (`:49`, default em `:252`) → **dados fictícios no dashboard** | 🟨 |
-| `power-ups.tsx` | 366 | `dashboard/DashboardLeftColumn.tsx:51` — **sem props** | `defaultPowerUps` (`:34`) + `userCoins = 500` hardcoded (`:87`) | 🟨 |
+| `daily-challenges.tsx` | 343 | **0** (remontado fora do dashboard) | `sampleChallenges` removido; props agora obrigatorias. Nao e montado porque `AutoChallengesWidget` ja lista a mesma tabela `user_challenges` e credita XP/moedas automaticamente — dois resgates pagariam o mesmo desafio | ⬛ |
+| `power-ups.tsx` | 321 | **0** | `defaultPowerUps` e `userCoins = 500` removidos; props obrigatorias. Nao e montado porque a unica fonte real (`shop_rewards`) ja aparece em `RewardsShop`, sem categoria de buff | ⬛ |
 | `gamified-toast.tsx` | 336 | `contexts/GamificationContext.tsx` | Em uso | ✅ |
-| `team-challenges.tsx` | 334 | `DashboardLeftColumn.tsx:113` — **sem props** | `defaultChallenges` hardcoded (`:45`, `:98`) | 🟨 |
-| `weekly-goals-tracker.tsx` | 327 | `DashboardRightColumn.tsx:61` — **sem props** | `defaultGoals` (`:29`) + `daysRemaining = 3` (`:89`) hardcoded | 🟨 |
+| `team-challenges.tsx` | 288 | **0** | `defaultChallenges` removido; props obrigatorias. Nao e montado: nao existe tabela de desafio em equipe, e `TeamChallengesLazy` (duelos 1v1) ocupa o espaco | ⬛ |
+| `weekly-goals-tracker.tsx` | 292 | **0** | `defaultGoals` e `daysRemaining = 3` removidos; props obrigatorias. Nao e montado porque `GoalsWidget` ja mostra as metas reais com edicao | ⬛ |
 | `level-up-celebration.tsx` | 326 | `contexts/GamificationContext.tsx` | Em uso; `Math.random()` cosmético | ✅ |
 | `lucky-drop.tsx` | 324 | `DashboardLeftColumn.tsx:30` (`LuckyDropTrigger`) | **Sorteio 100% client-side** (`:61-75`) e `handleClaim` com **corpo vazio, só comentários** (`:260-263`) → recompensa nunca persistida | 🟨 |
-| `micro-quest-card.tsx` | 316 | `DashboardLeftColumn.tsx:48` — **sem props** | `sampleMicroQuests` hardcoded (`:233`, `:278`) | 🟨 |
-| `daily-login-bonus.tsx` | 295 | `DashboardLeftColumn.tsx:41` — **sem props** | `currentStreak = 4` e `defaultRewards` hardcoded (`:28`, `:42-43`) | 🟨 |
-| `streak-tracker.tsx` | 274 | `DashboardRightColumn.tsx:44` (sem props) e `DashboardHeader.tsx:195` (`MiniStreakTracker streak={7}`) | `defaultStreakData` (`:24`) + **`streak={7}` literal no header** | 🟨 |
+| `micro-quest-card.tsx` | 269 | **0** | `sampleMicroQuests` removido; props obrigatorias. Nao e montado: nao existe tabela de micro-quest, e `DailyQuestsLazy` cobre as missoes do dia | ⬛ |
+| `daily-login-bonus.tsx` | 291 | `DashboardLeftColumn.tsx` | Montado com `useBonusDiarioDoDashboard` (`hooks/useWidgetsDoDashboard.ts`): slots pagos vem de `attendance_records`, XP de `attendance_settings.xp_punctual_checkin`, botao chama o check-in real | ✅ |
+| `streak-tracker.tsx` | 266 | `DashboardRightColumn.tsx` e `DashboardHeader.tsx:220` | Montado com `useStreakDoDashboard`: `profiles.streak`/`best_streak`, atividade semanal de `attendance_records`; header passa `perfilAtual?.streak ?? 0` | ✅ |
 | `command-trigger.tsx` | 241 | `App.tsx`, `dashboard/DashboardHeader.tsx` | Em uso. `FloatingCommandHint` (`:161`) sem consumidor | ✅ |
 | `responsive-dialog.tsx` | 211 | **0** | 8 exports, nenhum importador | ⬛ |
 | `empty-state.tsx` | 128 | 14 | Bem adotado | ✅ |
@@ -1018,15 +1017,12 @@ Nesse ponto o cliente é `anon`. A RLS de SELECT é `TO authenticated USING (aut
 ### 4. 🟠 Dashboard de segurança comunica "protegido" a partir de tabelas vazias
 `security/SecurityOverviewTab.tsx:111-116` renderiza **"Sua conta está bem protegida! / Todas as configurações de segurança recomendadas estão ativas"** quando `!stats?.unresolved_alerts` e não há dispositivos não-confiáveis. Com `security_alerts`=0, `user_devices`=0, `session_logs`=0, `blocked_ips`=0, `rate_limit_logs`=0, essas condições são satisfeitas **por ausência de telemetria**, não por segurança. Os 5 cards de `:141-162` exibem `0` com legendas "Últimas 24h"/"Ativos agora". Somado: `SecurityNotificationsToggle.tsx:145-199` — os 4 switches gravam em `localStorage['security-notification-prefs']` (`:37`) que **nenhum outro arquivo lê** (grep global); `hooks/useSecurityPushNotifications.ts:91,119,139,164` assina os 4 canais incondicionalmente. E `SessionsPanel.tsx:56-62,77-84` "encerra" sessões apenas marcando `is_active=false` — **não revoga JWT**.
 
-### 5. 🟠 Dashboard principal renderiza gamificação 100% fictícia
-Sete widgets são montados **sem nenhuma prop**, caindo nos defaults hardcoded, e **nenhum deles toca o Supabase** (grep por `supabase|useQuery` nos 7 arquivos: zero ocorrências):
-- `DashboardLeftColumn.tsx:30` `<LuckyDropTrigger />` → sorteio client-side `Math.random()` (`ui/lucky-drop.tsx:61-75`) e `handleClaim` **com corpo vazio** (`:260-263`) — recompensa nunca persistida
-- `:41` `<DailyLoginBonus />` → `currentStreak = 4` (`ui/daily-login-bonus.tsx:42`)
-- `:48` `<MicroQuestsList />` → `sampleMicroQuests` (`ui/micro-quest-card.tsx:233,278`)
-- `:51` `<PowerUps />` → `defaultPowerUps` + `userCoins = 500` (`ui/power-ups.tsx:34,85,87`)
-- `:113` `<TeamChallengesNew />` → `defaultChallenges` (`ui/team-challenges.tsx:45,98`)
-- `DashboardRightColumn.tsx:44,53,61` → `defaultStreakData` / `sampleChallenges` / `defaultGoals`
-- `DashboardHeader.tsx:195` → `<MiniStreakTracker streak={7} />` literal
+### 5. ✅ Dashboard não renderiza mais gamificação fictícia
+Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Supabase. Estado atual:
+- `DashboardLeftColumn.tsx` — `<DailyLoginBonus />` recebe `useBonusDiarioDoDashboard` (ponto real); `<MicroQuestsList />`, `<PowerUps />` e `<TeamChallengesNew />` **saíram do dashboard** e tiveram os arrays de exemplo removidos (props obrigatórias), por duplicarem `DailyQuests`, `RewardsShop` e `TeamChallengesLazy` ou por não existir tabela de origem
+- `DashboardRightColumn.tsx` — `<StreakTracker data={useStreakDoDashboard()} />` (perfil + ponto); `<DailyChallengesWidget />` e `<WeeklyGoalsTracker />` saíram do dashboard pelos mesmos motivos (`AutoChallengesWidget` e `GoalsWidget` já cobrem)
+- `DashboardHeader.tsx:220` — `<MiniStreakTracker streak={perfilAtual?.streak ?? 0} />`, valor real
+- **Continua fictício**: `DashboardLeftColumn.tsx:30` `<LuckyDropTrigger />` → sorteio client-side `Math.random()` (`ui/lucky-drop.tsx:61-75`) e `handleClaim` **com corpo vazio** (`:260-263`) — recompensa nunca persistida
 
 ### Menções honrosas (não entram no top 5)
 - **`security/ReauthProvider.tsx` (244 ln) nunca montado** — `grep -rn "useReauth\|ReauthProvider"` só encontra `index.ts:8`. Nenhuma ação sensível do app pede re-autenticação, apesar do componente existir pronto.

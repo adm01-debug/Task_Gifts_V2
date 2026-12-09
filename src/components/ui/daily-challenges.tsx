@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
 
-interface DailyChallenge {
+export interface DailyChallenge {
   id: string;
   title: string;
   description: string;
@@ -47,64 +47,6 @@ const difficultyStars = {
   hard: 3,
 };
 
-const sampleChallenges: DailyChallenge[] = [
-  {
-    id: "1",
-    title: "Networking Master",
-    description: "Envie reconhecimento para 3 colegas",
-    icon: <Users className="w-5 h-5" />,
-    category: "social",
-    xpReward: 50,
-    coinReward: 10,
-    progress: 2,
-    target: 3,
-    timeLeft: "4h restantes",
-    isCompleted: false,
-    difficulty: "easy",
-  },
-  {
-    id: "2",
-    title: "Estudante Dedicado",
-    description: "Complete 2 módulos de treinamento",
-    icon: <BookOpen className="w-5 h-5" />,
-    category: "learning",
-    xpReward: 100,
-    coinReward: 25,
-    progress: 1,
-    target: 2,
-    timeLeft: "4h restantes",
-    isCompleted: false,
-    difficulty: "medium",
-  },
-  {
-    id: "3",
-    title: "Comunicador Ativo",
-    description: "Participe de 5 discussões no feed",
-    icon: <MessageSquare className="w-5 h-5" />,
-    category: "social",
-    xpReward: 75,
-    coinReward: 15,
-    progress: 5,
-    target: 5,
-    timeLeft: "Completo!",
-    isCompleted: true,
-    difficulty: "medium",
-  },
-  {
-    id: "4",
-    title: "Streak de Fogo",
-    description: "Mantenha seu streak por mais 1 dia",
-    icon: <Flame className="w-5 h-5" />,
-    category: "wellness",
-    xpReward: 150,
-    coinReward: 30,
-    progress: 0,
-    target: 1,
-    timeLeft: "4h restantes",
-    isCompleted: false,
-    difficulty: "hard",
-  },
-];
 
 interface DailyChallengeCardProps {
   challenge: DailyChallenge;
@@ -243,19 +185,19 @@ function DailyChallengeCard({ challenge, onClaim, onStart }: DailyChallengeCardP
 }
 
 interface DailyChallengesWidgetProps {
-  challenges?: DailyChallenge[];
+  challenges: DailyChallenge[];
+  onClaim: (id: string) => void;
+  onStart: (id: string) => void;
+  onRefresh: () => void;
   className?: string;
-  onClaim?: (id: string) => void;
-  onStart?: (id: string) => void;
-  onRefresh?: () => void;
 }
 
 export function DailyChallengesWidget({
-  challenges = sampleChallenges,
-  className,
+  challenges,
   onClaim,
   onStart,
   onRefresh,
+  className,
 }: DailyChallengesWidgetProps) {
   const [filter, setFilter] = useState<"all" | "active" | "completed">("all");
 
@@ -301,8 +243,8 @@ export function DailyChallengesWidget({
           </span>
         </div>
         <Progress
-            aria-label="Progresso do desafio do dia" 
-          value={(completedCount / challenges.length) * 100} 
+            aria-label="Progresso dos desafios do dia" 
+          value={challenges.length === 0 ? 0 : (completedCount / challenges.length) * 100} 
           className="h-2"
         />
       </CardHeader>
@@ -360,7 +302,7 @@ export function DailyChallengesWidget({
               🎉 Todos os desafios completos!
             </p>
             <p className="text-xs text-muted-foreground">
-              Bônus de +50 XP disponível
+              Resgate cada um para receber o XP e as moedas no perfil.
             </p>
           </motion.div>
         )}
@@ -371,9 +313,9 @@ export function DailyChallengesWidget({
 
 // Compact version for sidebar
 export function MiniDailyChallenges({ 
-  challenges = sampleChallenges 
+  challenges 
 }: { 
-  challenges?: DailyChallenge[] 
+  challenges: DailyChallenge[] 
 }) {
   const completedCount = challenges.filter((c) => c.isCompleted).length;
 
@@ -392,8 +334,8 @@ export function MiniDailyChallenges({
         </Badge>
       </div>
       <Progress
-            aria-label="Progresso do desafio do dia" 
-        value={(completedCount / challenges.length) * 100} 
+            aria-label="Progresso dos desafios do dia" 
+        value={challenges.length === 0 ? 0 : (completedCount / challenges.length) * 100} 
         className="h-1.5"
       />
     </motion.div>

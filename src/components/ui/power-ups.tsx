@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { formatNumber } from "@/lib/format";
 
-interface PowerUp {
+export interface PowerUp {
   id: string;
   name: string;
   description: string;
@@ -25,75 +25,29 @@ interface PowerUp {
 }
 
 interface PowerUpsProps {
-  availablePowerUps?: PowerUp[];
+  availablePowerUps: PowerUp[];
+  userCoins: number;
+  onActivate: (powerUp: PowerUp) => void;
   activePowerUp?: PowerUp | null;
-  userCoins?: number;
-  onActivate?: (powerUp: PowerUp) => void;
   className?: string;
 }
 
-const defaultPowerUps: PowerUp[] = [
-  {
-    id: "double-xp",
-    name: "XP Duplo",
-    description: "Dobra todo XP ganho",
-    icon: Zap,
-    multiplier: 2,
-    duration: 30,
-    color: "text-blue-500",
-    gradient: "from-blue-500 to-indigo-500",
-    cost: 100,
-  },
-  {
-    id: "triple-xp",
-    name: "XP Triplo",
-    description: "Triplica todo XP ganho",
-    icon: Rocket,
-    multiplier: 3,
-    duration: 15,
-    color: "text-purple-500",
-    gradient: "from-purple-500 to-pink-500",
-    cost: 200,
-  },
-  {
-    id: "streak-shield",
-    name: "Escudo de Streak",
-    description: "Protege sua sequência por 24h",
-    icon: Shield,
-    multiplier: 1,
-    duration: 1440,
-    color: "text-success",
-    gradient: "from-success/10 to-success/10",
-    cost: 150,
-  },
-  {
-    id: "coin-boost",
-    name: "Bônus de Moedas",
-    description: "+50% em todas as moedas",
-    icon: Star,
-    multiplier: 1.5,
-    duration: 60,
-    color: "text-warning-strong",
-    gradient: "from-warning/10 to-warning/10",
-    cost: 120,
-  },
-];
 
 /**
  * PowerUps - Power-up shop and management
  */
 export function PowerUps({
-  availablePowerUps = defaultPowerUps,
-  activePowerUp = null,
-  userCoins = 500,
+  availablePowerUps,
+  userCoins,
   onActivate,
+  activePowerUp = null,
   className,
 }: PowerUpsProps) {
   const [selectedPowerUp, setSelectedPowerUp] = useState<PowerUp | null>(null);
 
   const handleActivate = (powerUp: PowerUp) => {
     if (userCoins >= powerUp.cost) {
-      onActivate?.(powerUp);
+      onActivate(powerUp);
       setSelectedPowerUp(null);
     }
   };
@@ -185,7 +139,7 @@ export function PowerUps({
                  <div className="flex items-center justify-between mt-auto">
                    <div className="flex items-center gap-1 text-caption font-black text-muted-foreground uppercase tracking-widest italic">
                      <Clock className="w-3 h-3 text-primary" />
-                     <span>{powerUp.duration}M</span>
+                     <span>{powerUp.duration > 0 ? `${powerUp.duration}M` : "RECOMPENSA"}</span>
                    </div>
                    <div className={cn(
                      "flex items-center gap-1 px-2 py-1 rounded-lg text-caption font-black italic shadow-inner",
@@ -235,7 +189,7 @@ export function PowerUps({
                          {selectedPowerUp.name}
                        </p>
                        <p className="text-caption text-primary font-black uppercase tracking-tighter italic opacity-80">
-                         DEPLOYMENT_READY // DUR: {selectedPowerUp.duration}M
+                         DEPLOYMENT_READY // DUR: {selectedPowerUp.duration > 0 ? `${selectedPowerUp.duration}M` : "RECOMPENSA"}
                        </p>
                      </div>
                    </div>

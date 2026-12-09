@@ -5,10 +5,11 @@ import {
    ChevronRight, Sparkles, Calendar, TrendingUp, Zap
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 
-interface WeeklyGoal {
+export interface WeeklyGoal {
   id: string;
   title: string;
   description?: string;
@@ -21,57 +22,11 @@ interface WeeklyGoal {
 }
 
 interface WeeklyGoalsTrackerProps {
-  goals?: WeeklyGoal[];
-  daysRemaining?: number;
+  goals: WeeklyGoal[];
+  daysRemaining: number;
   className?: string;
 }
 
-const defaultGoals: WeeklyGoal[] = [
-  {
-    id: "1",
-    title: "Ganhar XP",
-    description: "Acumule XP completando atividades",
-    target: 1000,
-    current: 750,
-    unit: "XP",
-    icon: Flame,
-    category: "xp",
-    xpReward: 200,
-  },
-  {
-    id: "2",
-    title: "Completar Missões",
-    description: "Finalize missões diárias",
-    target: 7,
-    current: 5,
-    unit: "missões",
-    icon: Target,
-    category: "quests",
-    xpReward: 150,
-  },
-  {
-    id: "3",
-    title: "Horas de Aprendizado",
-    description: "Estude nas trilhas de conhecimento",
-    target: 5,
-    current: 3,
-    unit: "horas",
-    icon: TrendingUp,
-    category: "learning",
-    xpReward: 100,
-  },
-  {
-    id: "4",
-    title: "Dias pontuais",
-    description: "Registre ponto no horário",
-    target: 5,
-    current: 4,
-    unit: "dias",
-    icon: Calendar,
-    category: "attendance",
-    xpReward: 100,
-  },
-];
 
 const categoryColors = {
   xp: "from-warning/10 to-destructive/10",
@@ -85,14 +40,16 @@ const categoryColors = {
  * WeeklyGoalsTracker - Track weekly goals with progress visualization
  */
 export function WeeklyGoalsTracker({
-  goals = defaultGoals,
-  daysRemaining = 3,
+  goals,
+  daysRemaining,
   className,
 }: WeeklyGoalsTrackerProps) {
   const [expandedGoal, setExpandedGoal] = useState<string | null>(null);
 
   const completedGoals = goals.filter(g => g.current >= g.target).length;
-  const totalProgress = goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length * 100;
+  const totalProgress = goals.length === 0
+    ? 0
+    : (goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length) * 100;
   const totalXPReward = goals.reduce((acc, g) => g.current >= g.target ? acc + g.xpReward : acc, 0);
   const potentialXP = goals.reduce((acc, g) => acc + g.xpReward, 0);
 
@@ -150,6 +107,15 @@ export function WeeklyGoalsTracker({
              />
            </div>
          </div>
+
+        {goals.length === 0 && (
+          <EmptyState
+            compact
+            icon={Target}
+            title="Nenhuma meta ativa"
+            description="As metas da semana aparecem aqui assim que forem criadas em Metas."
+          />
+        )}
 
         {/* Goals List */}
         <div className="space-y-2">
@@ -288,11 +254,10 @@ export function WeeklyGoalsTracker({
  * MiniWeeklyProgress - Compact version for sidebars/headers
  */
 export function MiniWeeklyProgress({
-  goals = defaultGoals,
+  goals,
   className,
 }: Pick<WeeklyGoalsTrackerProps, "goals" | "className">) {
   const completedGoals = goals.filter(g => g.current >= g.target).length;
-  const _totalProgress = goals.reduce((acc, g) => acc + Math.min(g.current / g.target, 1), 0) / goals.length * 100;
 
   return (
     <div className={cn("flex items-center gap-2", className)}>

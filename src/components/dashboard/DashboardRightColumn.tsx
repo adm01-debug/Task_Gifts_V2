@@ -17,8 +17,7 @@ import { StaggeredContainer, StaggeredItemRight } from "@/components/StaggeredCo
 import { LazyWidget } from "./LazyWidget";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { StreakTracker } from "@/components/ui/streak-tracker";
-import { DailyChallengesWidget } from "@/components/ui/daily-challenges";
-import { WeeklyGoalsTracker } from "@/components/ui/weekly-goals-tracker";
+import { useStreakDoDashboard } from "@/hooks/useWidgetsDoDashboard";
 import { ActivityHeatmapWidget } from "./ActivityHeatmapWidget";
 
 /**
@@ -29,6 +28,8 @@ import { ActivityHeatmapWidget } from "./ActivityHeatmapWidget";
  * Each widget is wrapped with SectionErrorBoundary for fault isolation
  */
 export const DashboardRightColumn = memo(function DashboardRightColumn() {
+  const sequencia = useStreakDoDashboard();
+
   return (
     <StaggeredContainer
       className="space-y-6 md:space-y-8"
@@ -40,24 +41,8 @@ export const DashboardRightColumn = memo(function DashboardRightColumn() {
       <StaggeredItemRight>
         <SectionErrorBoundary sectionName="Streak Tracker">
           <div data-tour="streak-tracker">
-            <StreakTracker />
+            <StreakTracker data={sequencia} />
           </div>
-        </SectionErrorBoundary>
-      </StaggeredItemRight>
-
-      {/* Daily Challenges - Gamification priority */}
-      <StaggeredItemRight>
-        <SectionErrorBoundary sectionName="Desafios Diários">
-          <div data-tour="daily-challenges">
-            <DailyChallengesWidget />
-          </div>
-        </SectionErrorBoundary>
-      </StaggeredItemRight>
-
-      {/* Weekly Goals Tracker - New gamification widget */}
-      <StaggeredItemRight>
-        <SectionErrorBoundary sectionName="Metas Semanais">
-          <WeeklyGoalsTracker />
         </SectionErrorBoundary>
       </StaggeredItemRight>
 

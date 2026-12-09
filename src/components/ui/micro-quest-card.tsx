@@ -225,60 +225,17 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
   );
 }
 
-// Sample micro-quests
-export const sampleMicroQuests: MicroQuest[] = [
-  {
-    id: "1",
-    title: "Café com Propósito",
-    description: "Reflita sobre sua maior prioridade do dia",
-    duration: "2min",
-    xpReward: 25,
-    coinReward: 5,
-    category: "wellness",
-    icon: <Coffee className="w-5 h-5 text-success" />,
-  },
-  {
-    id: "2",
-    title: "Micro-Leitura",
-    description: "Leia um artigo curto sobre sua área",
-    duration: "5min",
-    xpReward: 50,
-    coinReward: 10,
-    category: "learning",
-    icon: <BookOpen className="w-5 h-5 text-blue-500" />,
-  },
-  {
-    id: "3",
-    title: "Agradeça um Colega",
-    description: "Envie um elogio rápido para alguém",
-    duration: "2min",
-    xpReward: 30,
-    coinReward: 8,
-    category: "social",
-    icon: <MessageSquare className="w-5 h-5 text-pink-500" />,
-  },
-  {
-    id: "4",
-    title: "Meta Check",
-    description: "Revise o progresso de uma meta",
-    duration: "2min",
-    xpReward: 20,
-    coinReward: 5,
-    category: "productivity",
-    icon: <Target className="w-5 h-5 text-purple-500" />,
-  },
-];
 
 // Container for micro-quests list
 export function MicroQuestsList({
-  quests = sampleMicroQuests,
+  quests,
   onComplete,
 }: {
-  quests?: MicroQuest[];
-  onComplete?: (questId: string) => void;
+  quests: MicroQuest[];
+  onComplete: (questId: string) => void;
 }) {
   const handleComplete = (questId: string) => {
-    onComplete?.(questId);
+    onComplete(questId);
   };
 
   return (

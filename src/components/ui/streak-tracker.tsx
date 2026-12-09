@@ -6,7 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-interface StreakData {
+export interface StreakData {
   currentStreak: number;
   bestStreak: number;
   lastActiveDate: string;
@@ -16,19 +16,10 @@ interface StreakData {
 }
 
 interface StreakTrackerProps {
-  data?: StreakData;
+  data: StreakData;
   onMilestoneReached?: (milestone: number) => void;
   className?: string;
 }
-
-const defaultStreakData: StreakData = {
-  currentStreak: 7,
-  bestStreak: 14,
-  lastActiveDate: new Date().toISOString(),
-  weeklyActivity: [true, true, true, false, true, true, true],
-  milestones: [3, 7, 14, 30, 60, 100],
-  nextMilestone: 14,
-};
 
 const streakLevels = [
   { min: 0, max: 2, color: "text-muted-foreground", bg: "bg-muted", label: "Iniciante" },
@@ -40,7 +31,7 @@ const streakLevels = [
 ];
 
 export function StreakTracker({ 
-  data = defaultStreakData, 
+  data, 
   onMilestoneReached,
   className 
 }: StreakTrackerProps) {
@@ -238,10 +229,10 @@ export function StreakTracker({
 
 // Mini version for dashboard
 export function MiniStreakTracker({ 
-  streak = 7, 
+  streak, 
   className 
 }: { 
-  streak?: number; 
+  streak: number; 
   className?: string;
 }) {
   const currentLevel = streakLevels.find(
