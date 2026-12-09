@@ -108,6 +108,7 @@
     "useBoardPlayerState",
     "useBoardTrail",
     "useBoardTrails",
+    "useBonusDiarioDoDashboard",
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
@@ -522,6 +523,7 @@
     "useStartModule",
     "useStartTournament",
     "useState",
+    "useStreakDoDashboard",
     "useStreakLeaderboard",
     "useStrugglingAreas",
     "useStuckBoardPlayers",
@@ -697,6 +699,7 @@
     "useBoardPlayerState",
     "useBoardTrail",
     "useBoardTrails",
+    "useBonusDiarioDoDashboard",
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
@@ -1080,6 +1083,7 @@
     "useStartMemorySession",
     "useStartModule",
     "useStartTournament",
+    "useStreakDoDashboard",
     "useStreakLeaderboard",
     "useStrugglingAreas",
     "useStuckBoardPlayers",
@@ -1598,7 +1602,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 913
+   "arquivos_puxados": 910
   },
   {
    "protegida": false,

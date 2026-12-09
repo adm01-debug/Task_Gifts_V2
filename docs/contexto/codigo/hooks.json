@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 179,
+ "total": 180,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -1094,10 +1094,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/AttendanceModule.tsx",
     "src/components/attendance/TeamAttendanceCard.tsx",
+    "src/hooks/useWidgetsDoDashboard.ts",
     "src/pages/Attendance.tsx",
     "src/pages/PersonalStats.tsx"
    ],
@@ -3614,7 +3615,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_arquivos": [
     "src/components/AnalyticsWidget.tsx",
     "src/components/AttendanceModule.tsx",
@@ -5010,6 +5011,35 @@
     "src/components/WeeklyChallengeCard.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useWidgetsDoDashboard.ts",
+   "hooks_exportados": [
+    "useBonusDiarioDoDashboard",
+    "useStreakDoDashboard"
+   ],
+   "linhas": 105,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAttendanceSettings",
+    "useCheckIn",
+    "useCurrentProfile",
+    "useMemo",
+    "useMutation",
+    "useQueryClient",
+    "useRecentAttendance",
+    "useTodayAttendance"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/dashboard/DashboardLeftColumn.tsx",
+    "src/components/dashboard/DashboardRightColumn.tsx"
+   ],
+   "coberto_por_testes": 0
   }
  ]
 }

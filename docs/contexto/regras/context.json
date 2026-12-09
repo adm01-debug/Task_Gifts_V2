@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7b5ba9b27f7794620714ecb5f8c16dbd5a19099b",
+  "sha": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 11:20 UTC",
-  "files_total": 2193,
-  "code_files": 2067,
-  "code_lines": 349880
+  "generated_at": "2026-12-09 11:47 UTC",
+  "files_total": 2195,
+  "code_files": 2069,
+  "code_lines": 349811
  },
  "version": "1.3.2",
- "facts_hash": "c3ef2f8e7f7db184",
+ "facts_hash": "20ca99fcf86d0ed4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 863,
+   ".ts": 865,
    ".tsx": 820,
    ".sql": 348,
    ".mjs": 28,
@@ -50237,7 +50237,7 @@
      "purchase_shop_reward",
      "reveal_scratch_card"
     ],
-    "deps_count": 268
+    "deps_count": 265
    },
    {
     "path": "",
@@ -55907,6 +55907,14 @@
     "file": "src/hooks/useWeeklyChallenge.ts"
    },
    {
+    "name": "useStreakDoDashboard",
+    "file": "src/hooks/useWidgetsDoDashboard.ts"
+   },
+   {
+    "name": "useBonusDiarioDoDashboard",
+    "file": "src/hooks/useWidgetsDoDashboard.ts"
+   },
+   {
     "name": "useRegisterSW",
     "file": "src/test/stubs/pwaRegister.ts"
    }
@@ -56222,7 +56230,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88641,
+   "lines": 88370,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56461,8 +56469,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 153,
-   "lines": 17583,
+   "files": 154,
+   "lines": 17688,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56674,8 +56682,8 @@
   },
   {
    "module": "src/lib",
-   "files": 148,
-   "lines": 25319,
+   "files": 149,
+   "lines": 25416,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -66064,6 +66072,10 @@
    {
     "file": "src/hooks/useWebAuthn.ts",
     "msg": "Usuário não autenticado"
+   },
+   {
+    "file": "src/hooks/useWidgetsDoDashboard.ts",
+    "msg": "Nao foi possivel registrar o ponto"
    },
    {
     "file": "src/lib/campaignImport.ts",
@@ -81191,6 +81203,21 @@
     "value": "1"
    },
    {
+    "file": "src/lib/dashboard/adaptadoresDosWidgets.ts",
+    "name": "XP_POR_BONUS_DIARIO",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/dashboard/adaptadoresDosWidgets.ts",
+    "name": "COINS_POR_BONUS_DIARIO",
+    "value": "5"
+   },
+   {
+    "file": "src/lib/dashboard/adaptadoresDosWidgets.ts",
+    "name": "BONUS_DO_SETIMO_DIA",
+    "value": "7"
+   },
+   {
     "file": "src/pages/AdminTelemetria.tsx",
     "name": "BOM",
     "value": "\"\\uFEFF\""
@@ -84145,18 +84172,6 @@
     "file": "src/components/ui/team-challenges.tsx",
     "field": "type",
     "value": "collaborative",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/team-challenges.tsx",
-    "field": "type",
-    "value": "collaborative",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/team-challenges.tsx",
-    "field": "type",
-    "value": "competitive",
     "kind": "escreve"
    },
    {
@@ -89831,19 +89846,11 @@
    },
    {
     "file": "src/components/ui/daily-login-bonus.tsx",
-    "line": "setTimeout(() => { onClaimReward?.(day); setClaimingDay(null); setTimeout(() => setShowConfetti(false), 2000);"
+    "line": "setTimeout(() => setShowConfetti(false), 2000);"
    },
    {
     "file": "src/components/ui/streak-tracker.tsx",
     "line": "setTimeout(() => setShowCelebration(false), 3000);"
-   },
-   {
-    "file": "src/components/ui/team-challenges.tsx",
-    "line": "deadline: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),"
-   },
-   {
-    "file": "src/components/ui/team-challenges.tsx",
-    "line": "deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),"
    },
    {
     "file": "src/components/ui/team-challenges.tsx",
@@ -129219,9 +129226,6 @@
       "compara:src/components/ui/team-challenges.tsx",
       "escreve:src/components/ui/team-challenges.tsx"
      ],
-     "competitive": [
-      "escreve:src/components/ui/team-challenges.tsx"
-     ],
      "click": [
       "compara:src/hooks/useFeedback.ts"
      ],
@@ -152563,14 +152567,14 @@
   },
   "src/components/dashboard/DashboardLeftColumn.tsx": {
    "path": "src/components/dashboard/DashboardLeftColumn.tsx",
-   "lines": 121,
+   "lines": 108,
    "exports": [
     "const DashboardLeftColumn"
    ]
   },
   "src/components/dashboard/DashboardRightColumn.tsx": {
    "path": "src/components/dashboard/DashboardRightColumn.tsx",
-   "lines": 180,
+   "lines": 165,
    "exports": [
     "const DashboardRightColumn"
    ]
@@ -156201,8 +156205,9 @@
   },
   "src/components/ui/daily-challenges.tsx": {
    "path": "src/components/ui/daily-challenges.tsx",
-   "lines": 402,
+   "lines": 344,
    "exports": [
+    "interface DailyChallenge",
     "function DailyChallengesWidget",
     "function MiniDailyChallenges"
    ],
@@ -156216,13 +156221,14 @@
   },
   "src/components/ui/daily-login-bonus.tsx": {
    "path": "src/components/ui/daily-login-bonus.tsx",
-   "lines": 296,
+   "lines": 292,
    "exports": [
+    "interface DailyReward",
     "function DailyLoginBonus",
     "function MiniLoginBonus"
    ],
    "temporal": [
-    "setTimeout(() => { onClaimReward?.(day); setClaimingDay(null); setTimeout(() => setShowConfetti(false), 2000);"
+    "setTimeout(() => setShowConfetti(false), 2000);"
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}",
@@ -156524,11 +156530,10 @@
   },
   "src/components/ui/micro-quest-card.tsx": {
    "path": "src/components/ui/micro-quest-card.tsx",
-   "lines": 313,
+   "lines": 270,
    "exports": [
     "interface MicroQuest",
     "function MicroQuestCard",
-    "const sampleMicroQuests",
     "function MicroQuestsList"
    ],
    "status_values": [
@@ -156573,8 +156578,9 @@
   },
   "src/components/ui/power-ups.tsx": {
    "path": "src/components/ui/power-ups.tsx",
-   "lines": 368,
+   "lines": 322,
    "exports": [
+    "interface PowerUp",
     "function PowerUps",
     "function ActivePowerUpBanner",
     "function MiniPowerUpIndicator"
@@ -156712,8 +156718,9 @@
   },
   "src/components/ui/streak-tracker.tsx": {
    "path": "src/components/ui/streak-tracker.tsx",
-   "lines": 276,
+   "lines": 267,
    "exports": [
+    "interface StreakData",
     "function StreakTracker",
     "function MiniStreakTracker"
    ],
@@ -156739,7 +156746,7 @@
   },
   "src/components/ui/team-challenges.tsx": {
    "path": "src/components/ui/team-challenges.tsx",
-   "lines": 337,
+   "lines": 289,
    "exports": [
     "function TeamChallenges",
     "function MiniTeamChallenge"
@@ -156748,16 +156755,6 @@
     {
      "field": "type",
      "value": "collaborative",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "collaborative",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "competitive",
      "kind": "escreve"
     },
     {
@@ -156777,8 +156774,6 @@
     }
    ],
    "temporal": [
-    "deadline: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),",
-    "deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),",
     "return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));"
    ],
    "percents": [
@@ -156816,8 +156811,9 @@
   },
   "src/components/ui/weekly-goals-tracker.tsx": {
    "path": "src/components/ui/weekly-goals-tracker.tsx",
-   "lines": 328,
+   "lines": 293,
    "exports": [
+    "interface WeeklyGoal",
     "function WeeklyGoalsTracker",
     "function MiniWeeklyProgress"
    ],
@@ -160762,6 +160758,22 @@
    ],
    "hooks": [
     "useWeeklyChallenge"
+   ]
+  },
+  "src/hooks/useWidgetsDoDashboard.ts": {
+   "path": "src/hooks/useWidgetsDoDashboard.ts",
+   "lines": 105,
+   "exports": [
+    "const goalsKeys",
+    "function useStreakDoDashboard",
+    "function useBonusDiarioDoDashboard"
+   ],
+   "errors": [
+    "Nao foi possivel registrar o ponto"
+   ],
+   "hooks": [
+    "useStreakDoDashboard",
+    "useBonusDiarioDoDashboard"
    ]
   },
   "src/hooks/__tests__/useAuth.test.tsx": {
@@ -166758,6 +166770,37 @@
      "name": "valorArredondado",
      "params": "nome: NomeDeVital, valor: number",
      "body": "return nome === \"CLS\" ? Math.round(valor * 1000) / 1000 : Math.round(valor);"
+    }
+   ]
+  },
+  "src/lib/dashboard/adaptadoresDosWidgets.ts": {
+   "path": "src/lib/dashboard/adaptadoresDosWidgets.ts",
+   "lines": 97,
+   "exports": [
+    "const XP_POR_BONUS_DIARIO",
+    "const COINS_POR_BONUS_DIARIO",
+    "const BONUS_DO_SETIMO_DIA",
+    "const MARCOS_DE_STREAK",
+    "function recompensaDoDia",
+    "function segundaDaSemana",
+    "function proximoMarcoDoStreak",
+    "function chaveDoDiaLocal",
+    "function atividadeDaSemana",
+    "interface DiasDoBonusDiario",
+    "function diasDoBonusDiario"
+   ],
+   "params": [
+    {
+     "name": "XP_POR_BONUS_DIARIO",
+     "value": "20"
+    },
+    {
+     "name": "COINS_POR_BONUS_DIARIO",
+     "value": "5"
+    },
+    {
+     "name": "BONUS_DO_SETIMO_DIA",
+     "value": "7"
     }
    ]
   },
@@ -194167,10 +194210,30 @@
   }
  },
  "git": {
-  "sha": "7b5ba9b27f7794620714ecb5f8c16dbd5a19099b",
+  "sha": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "66f144b",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/components/dashboard/DashboardRightColumn.tsx",
+     "src/components/ui/daily-challenges.tsx",
+     "src/components/ui/daily-login-bonus.tsx",
+     "src/components/ui/micro-quest-card.tsx",
+     "src/components/ui/power-ups.tsx",
+     "src/components/ui/streak-tracker.tsx",
+     "src/components/ui/team-challenges.tsx",
+     "src/components/ui/weekly-goals-tracker.tsx",
+     "src/hooks/useWidgetsDoDashboard.ts",
+     "src/lib/dashboard/adaptadoresDosWidgets.ts"
+    ]
+   },
    {
     "sha": "7b5ba9b",
     "date": "2026-12-09",
@@ -194600,21 +194663,6 @@
      "src/components/manager/TeamCompetencyDashboard.tsx",
      "src/test/equipeRealGestor.test.ts"
     ]
-   },
-   {
-    "sha": "048a763",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)",
-    "files": [
-     "docs/estado/01-paginas-e-rotas.md",
-     "docs/estado/02-componentes.md",
-     "src/components/manager/ManagerComponents.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/Leagues.tsx",
-     "src/test/botoesAcaoReal.test.tsx",
-     "src/test/telasDiarias177.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -194627,16 +194675,16 @@
     15
    ],
    [
-    "docs/estado/01-paginas-e-rotas.md",
-    3
-   ],
-   [
     "src/services/profilesService.ts",
     3
    ],
    [
     "src/test/profilesService.test.ts",
     3
+   ],
+   [
+    "docs/estado/01-paginas-e-rotas.md",
+    2
    ],
    [
     "src/components/engagement/EngagementCharts.tsx",
@@ -194647,15 +194695,7 @@
     2
    ],
    [
-    "src/pages/BIDashboard.tsx",
-    2
-   ],
-   [
     "src/pages/Checkins.tsx",
-    2
-   ],
-   [
-    "src/pages/Leagues.tsx",
     2
    ],
    [
@@ -194671,10 +194711,6 @@
     2
    ],
    [
-    "src/test/telasDiarias177.test.tsx",
-    2
-   ],
-   [
     "src/hooks/useAudit.ts",
     2
    ],
@@ -194687,15 +194723,27 @@
     2
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "src/components/dashboard/DashboardLeftColumn.tsx",
     1
    ],
    [
-    "src/components/AICoachDialog.tsx",
+    "src/components/dashboard/DashboardRightColumn.tsx",
     1
    ],
    [
-    "src/components/ActivityComments.tsx",
+    "src/components/ui/daily-challenges.tsx",
+    1
+   ],
+   [
+    "src/components/ui/daily-login-bonus.tsx",
+    1
+   ],
+   [
+    "src/components/ui/micro-quest-card.tsx",
+    1
+   ],
+   [
+    "src/components/ui/power-ups.tsx",
     1
    ]
   ]

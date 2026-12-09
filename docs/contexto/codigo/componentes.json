@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 563,
- "orfaos": 8,
+ "orfaos": 13,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
@@ -2634,9 +2634,11 @@
     "DashboardLeftColumn"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 108,
    "dominio": "components/dashboard",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useBonusDiarioDoDashboard"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -2648,9 +2650,11 @@
     "DashboardRightColumn"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 165,
    "dominio": "components/dashboard",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useStreakDoDashboard"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6738,31 +6742,33 @@
   {
    "arquivo": "src/components/ui/daily-challenges.tsx",
    "exports": [
+    "DailyChallenge",
     "DailyChallengesWidget",
     "MiniDailyChallenges"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 344,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/daily-login-bonus.tsx",
    "exports": [
     "DailyLoginBonus",
+    "DailyReward",
     "MiniLoginBonus"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 292,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6855,7 +6861,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {
@@ -7101,13 +7107,13 @@
     "MicroQuestsList"
    ],
    "export_default": null,
-   "linhas": 313,
+   "linhas": 270,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/navigation-menu.tsx",
@@ -7171,16 +7177,17 @@
    "exports": [
     "ActivePowerUpBanner",
     "MiniPowerUpIndicator",
+    "PowerUp",
     "PowerUps"
    ],
    "export_default": null,
-   "linhas": 368,
+   "linhas": 322,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -7468,7 +7475,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "orfao": false
   },
   {
@@ -7490,15 +7497,16 @@
    "arquivo": "src/components/ui/streak-tracker.tsx",
    "exports": [
     "MiniStreakTracker",
+    "StreakData",
     "StreakTracker"
    ],
    "export_default": null,
-   "linhas": 276,
+   "linhas": 267,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -7560,13 +7568,13 @@
     "TeamChallenges"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 289,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -7653,16 +7661,17 @@
    "arquivo": "src/components/ui/weekly-goals-tracker.tsx",
    "exports": [
     "MiniWeeklyProgress",
+    "WeeklyGoal",
     "WeeklyGoalsTracker"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 293,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
-   "orfao": false
+   "usado_por": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/components/UndoToast.tsx",

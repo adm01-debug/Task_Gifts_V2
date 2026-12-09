@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 265,
+ "total": 266,
  "por_camada": {
   "integrations": 3,
-  "lib": 148,
+  "lib": 149,
   "python": 3,
   "services": 108,
   "utils": 3
@@ -1722,6 +1722,39 @@
     "services"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/dashboard/adaptadoresDosWidgets.ts",
+   "camada": "lib",
+   "exports": [
+    "BONUS_DO_SETIMO_DIA",
+    "COINS_POR_BONUS_DIARIO",
+    "DiasDoBonusDiario",
+    "MARCOS_DE_STREAK",
+    "XP_POR_BONUS_DIARIO",
+    "atividadeDaSemana",
+    "chaveDoDiaLocal",
+    "diasDoBonusDiario",
+    "proximoMarcoDoStreak",
+    "recompensaDoDia",
+    "segundaDaSemana"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -5534,10 +5567,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components",
-    "hooks"
+    "hooks",
+    "lib/dashboard"
    ],
    "coberto_por_testes": 2,
    "orfao": false

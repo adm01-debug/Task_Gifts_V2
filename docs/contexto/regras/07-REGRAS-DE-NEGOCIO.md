@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b5ba9b27f` · branch `main` · 2026-12-09 11:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `66f144bfe3` · branch `main` · 2026-12-09 11:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1101,7 +1101,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `collaborative` | compara, escreve | `src/components/ui/team-challenges.tsx` |
 | `type` | `competency_celebration` | escreve, filtra | `supabase/functions/competency-alerts/index.ts` |
 | `type` | `competency_gap` | escreve, filtra | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
-| `type` | `competitive` | escreve | `src/components/ui/team-challenges.tsx` |
 | `type` | `decline` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `development_tip` | escreve | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
 | `type` | `epic` | escreve | `src/components/CelebrationEffect.tsx`<br>`src/pages/Shop.tsx` |
@@ -3211,6 +3210,9 @@ _nenhum item encontrado_
 | `MAX_ITEMS` | `100` | `src/lib/warFeed.ts` |
 | `THREAT_RATIO` | `0.05` | `src/lib/warLeadership.ts` |
 | `THREAT_MIN_SCORE` | `1` | `src/lib/warLeadership.ts` |
+| `XP_POR_BONUS_DIARIO` | `20` | `src/lib/dashboard/adaptadoresDosWidgets.ts` |
+| `COINS_POR_BONUS_DIARIO` | `5` | `src/lib/dashboard/adaptadoresDosWidgets.ts` |
+| `BONUS_DO_SETIMO_DIA` | `7` | `src/lib/dashboard/adaptadoresDosWidgets.ts` |
 | `BOM` | `"\uFEFF"` | `src/pages/AdminTelemetria.tsx` |
 | `ENTITY_TYPE` | `"audit_logs"` | `src/pages/AuditLogs.tsx` |
 | `POR_PAGINA` | `25` | `src/pages/AuditLogs.tsx` |
@@ -3249,10 +3251,7 @@ _nenhum item encontrado_
 | `MAX_BUDGET` | `10` | `src/services/wagerBudgetService.ts` |
 | `MAX_PLAYERS` | `100` | `src/services/wagerBudgetService.ts` |
 | `MAX_CAMPAIGN_DEDUPE_BASE` | `150` | `supabase/functions/_shared/campaignPush.ts` |
-| `USER` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/_shared/campaignPush_test.ts` |
-| `OUTRO` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/_shared/campaignPush_test.ts` |
-| `VALIDATION_ERROR_STATUS` | `422` | `supabase/functions/_shared/validation.ts` |
-| … +22 linhas — lista completa em `context.json` | | |
+| … +25 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3314,10 +3313,8 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => setXpDiff(null), 2000);` | `src/components/sidebar/SidebarUserStats.tsx` |
 | `const hideTimer = setTimeout(() => setVisible(false), 5000);` | `src/components/ui/command-trigger.tsx` |
 | `const showTimer = setTimeout(() => setVisible(true), 30000);` | `src/components/ui/command-trigger.tsx` |
-| `setTimeout(() => { onClaimReward?.(day); setClaimingDay(null); setTimeout(() => setShowConfetti(false), 2000);` | `src/components/ui/daily-login-bonus.tsx` |
+| `setTimeout(() => setShowConfetti(false), 2000);` | `src/components/ui/daily-login-bonus.tsx` |
 | `setTimeout(() => setShowCelebration(false), 3000);` | `src/components/ui/streak-tracker.tsx` |
-| `deadline: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),` | `src/components/ui/team-challenges.tsx` |
-| `deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),` | `src/components/ui/team-challenges.tsx` |
 | `return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));` | `src/components/ui/team-challenges.tsx` |
 | `const ate = Date.now() + DIAS_DE_ADIAMENTO * 24 * 60 * 60 * 1000;` | `src/contexts/OnboardingTourContext.tsx` |
 | `refetchInterval: 10 * 60 * 1000, // Refetch every 10 minutes` | `src/hooks/useAdminAlerts.ts` |
@@ -3851,7 +3848,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +249 linhas — lista completa em `context.json` | |
+| … +250 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

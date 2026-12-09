@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1138,
- "arestas": 5303,
+ "nos": 1140,
+ "arestas": 5308,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 60
+   "importado_por": 61
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",
-   "importado_por": 30
+   "importado_por": 31
   },
   {
    "arquivo": "src/hooks/useHaptics.ts",
@@ -217,13 +217,18 @@
   "src/components/ui/aspect-ratio.tsx",
   "src/components/ui/carousel.tsx",
   "src/components/ui/context-menu.tsx",
+  "src/components/ui/daily-challenges.tsx",
   "src/components/ui/hover-card.tsx",
   "src/components/ui/menubar.tsx",
   "src/components/ui/micro-interactions.tsx",
+  "src/components/ui/micro-quest-card.tsx",
   "src/components/ui/navigation-menu.tsx",
+  "src/components/ui/power-ups.tsx",
   "src/components/ui/sidebar.tsx",
+  "src/components/ui/team-challenges.tsx",
   "src/components/ui/toast.tsx",
   "src/components/ui/toaster.tsx",
+  "src/components/ui/weekly-goals-tracker.tsx",
   "src/constants/texts.ts",
   "src/hooks/useMinimoVisivel.ts",
   "src/hooks/usePullToRefresh.ts",
@@ -242,7 +247,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 11,
+   "depende_de": 12,
    "importado_por": 49
   },
   {
@@ -263,7 +268,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "modulo": "components",

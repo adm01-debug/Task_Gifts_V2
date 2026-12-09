@@ -12,12 +12,12 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (151)",
+   "src/hooks (152)",
    "src/components (22)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (148)",
+   "src/lib (149)",
    "src/services (108)",
    "src/integrations (3)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)",
    "fix(a11y): seis botões só-de-ícone ganham nome acessível (#677)",
    "fix(bi): dashboards executivos sem metricas inventadas (#676)",
    "fix(hipo): metricas de alta performance vem das fontes reais (#675)",
-   "feat(ranking): ranking departamental real por periodo (#674)",
-   "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)"
+   "feat(ranking): ranking departamental real por periodo (#674)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

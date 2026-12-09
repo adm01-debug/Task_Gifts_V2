@@ -3384,7 +3384,7 @@
    "modulo": "components/dashboard",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 813,
+   "linhas": 785,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3419,6 +3419,7 @@
     "useAttendanceSettings",
     "useAuth",
     "useAutoChallenges",
+    "useBonusDiarioDoDashboard",
     "useCanAccess",
     "useCancelDuel",
     "useCelebrations",
@@ -3527,6 +3528,7 @@
     "useSoundFeedback",
     "useSoundSettings",
     "useStartModule",
+    "useStreakDoDashboard",
     "useStreakLeaderboard",
     "useSubmitENPSResponse",
     "useTeamAttendance",
@@ -9395,7 +9397,7 @@
    "modulo": "components/ui",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 10331,
+   "linhas": 10088,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9935,9 +9937,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 151,
+   "arquivos": 152,
    "testes": 0,
-   "linhas": 17240,
+   "linhas": 17345,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10018,6 +10020,7 @@
     "useBoardPlayerState",
     "useBoardTrail",
     "useBoardTrails",
+    "useBonusDiarioDoDashboard",
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
@@ -10396,6 +10399,7 @@
     "useStartMemorySession",
     "useStartModule",
     "useStartTournament",
+    "useStreakDoDashboard",
     "useStreakLeaderboard",
     "useStrugglingAreas",
     "useStuckBoardPlayers",
@@ -11033,7 +11037,9 @@
     "useMyDepartmentId",
     "useWarLeadershipWatch",
     "useWebAuthn",
-    "useWeeklyChallenge"
+    "useWeeklyChallenge",
+    "useBonusDiarioDoDashboard",
+    "useStreakDoDashboard"
    ],
    "edges": [
     "admin-alerts",
@@ -11478,6 +11484,7 @@
     "i18n",
     "integrations/supabase",
     "lib",
+    "lib/dashboard",
     "services"
    ],
    "pacotes_externos": [
@@ -12690,6 +12697,80 @@
    ]
   },
   {
+   "modulo": "lib/dashboard",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 97,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "competency-alerts"
+   ],
+   "tabelas": [
+    "achievements",
+    "attendance_records",
+    "attendance_settings",
+    "attendance_streaks",
+    "audit_logs",
+    "boss_battle_damage",
+    "boss_battles",
+    "department_missions",
+    "direct_duels",
+    "kudos",
+    "league_history",
+    "leagues",
+    "notifications",
+    "profiles",
+    "profiles_public",
+    "trail_enrollments",
+    "user_achievements",
+    "user_leagues",
+    "user_mission_progress"
+   ],
+   "rpcs": [
+    "add_coins",
+    "add_xp",
+    "attendance_check_in",
+    "attendance_check_out",
+    "claim_mission_reward",
+    "claim_seasonal_reward",
+    "complete_quest_assignment",
+    "deal_boss_damage",
+    "get_boss_battle_leaderboard",
+    "get_department_rankings",
+    "get_my_profile_private",
+    "increment_quests_completed",
+    "increment_streak",
+    "settle_boss_battle"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_DEPLOYED_EDGE_FUNCTIONS",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "hooks"
+   ],
+   "depende_de_modulos": [
+    "services"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "pages",
    "arquivos": 89,
    "testes": 0,
@@ -12871,6 +12952,7 @@
     "useBoardPlayerState",
     "useBoardTrail",
     "useBoardTrails",
+    "useBonusDiarioDoDashboard",
     "useBossBattles",
     "useBossLeaderboard",
     "useBossWinRateGoals",
@@ -13257,6 +13339,7 @@
     "useStartMemorySession",
     "useStartModule",
     "useStartTournament",
+    "useStreakDoDashboard",
     "useStreakLeaderboard",
     "useStrugglingAreas",
     "useStuckBoardPlayers",
@@ -14648,6 +14731,7 @@
     "components/war",
     "hooks",
     "lib",
+    "lib/dashboard",
     "pages",
     "services/behavioralBadges"
    ],

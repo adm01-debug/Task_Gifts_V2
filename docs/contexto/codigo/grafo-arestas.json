@@ -1993,9 +1993,7 @@
    "src/components/dashboard/LazyWidget.tsx",
    "src/components/ui/daily-login-bonus.tsx",
    "src/components/ui/lucky-drop.tsx",
-   "src/components/ui/micro-quest-card.tsx",
-   "src/components/ui/power-ups.tsx",
-   "src/components/ui/team-challenges.tsx"
+   "src/hooks/useWidgetsDoDashboard.ts"
   ],
   "src/components/dashboard/DashboardRightColumn.tsx": [
    "src/components/ActivityHeatmap.tsx",
@@ -2016,9 +2014,8 @@
    "src/components/WeeklyPerformanceComparison.tsx",
    "src/components/dashboard/ActivityHeatmapWidget.tsx",
    "src/components/dashboard/LazyWidget.tsx",
-   "src/components/ui/daily-challenges.tsx",
    "src/components/ui/streak-tracker.tsx",
-   "src/components/ui/weekly-goals-tracker.tsx"
+   "src/hooks/useWidgetsDoDashboard.ts"
   ],
   "src/components/dashboard/LazyWidget.tsx": [
    "src/components/ui/skeleton.tsx",
@@ -3802,6 +3799,7 @@
   ],
   "src/components/ui/weekly-goals-tracker.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/lib/utils.ts"
   ],
@@ -4486,6 +4484,14 @@
    "src/services/profilesService.ts",
    "src/services/weeklyChallengesService.ts"
   ],
+  "src/hooks/useWidgetsDoDashboard.ts": [
+   "src/components/ui/daily-login-bonus.tsx",
+   "src/components/ui/sonner.tsx",
+   "src/components/ui/streak-tracker.tsx",
+   "src/hooks/useAttendance.ts",
+   "src/hooks/useProfiles.ts",
+   "src/lib/dashboard/adaptadoresDosWidgets.ts"
+  ],
   "src/i18n/rotasDoMenu.ts": [
    "src/i18n/translations.ts"
   ],
@@ -4570,6 +4576,9 @@
   "src/lib/coletaDeEventos.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/trackEventos.ts"
+  ],
+  "src/lib/dashboard/adaptadoresDosWidgets.ts": [
+   "src/services/attendanceService.ts"
   ],
   "src/lib/departmentWarConfig.ts": [
    "src/lib/departmentWar.ts"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b5ba9b27f7794620714ecb5f8c16dbd5a19099b",
+  "commit": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
   "branch": "main",
-  "data_commit": "2026-12-09T08:07:39-03:00",
+  "data_commit": "2026-12-09T08:39:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "66f144b",
+    "data": "2026-12-09",
+    "assunto": "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)"
+   },
    {
     "sha": "7b5ba9b",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "303b3a9",
     "data": "2026-12-08",
     "assunto": "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)"
-   },
-   {
-    "sha": "256bd8b",
-    "data": "2026-12-08",
-    "assunto": "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)"
    }
   ],
-  "arquivos_mudados_7d": 2239,
+  "arquivos_mudados_7d": 2241,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 162
+    "mudancas": 169
    },
    {
     "pasta": "src/components/security",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "src/components/mobile",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -310,16 +310,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2182,
-  "arquivos_codigo": 1713,
-  "linhas_codigo": 302214,
+  "arquivos_total": 2184,
+  "arquivos_codigo": 1715,
+  "linhas_codigo": 302145,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 74,
+  "modulos": 75,
   "componentes": 563,
-  "hooks": 179,
+  "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 336,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88641
+   "linhas": 88370
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 153,
-   "linhas": 17583
+   "arquivos": 154,
+   "linhas": 17688
   },
   "src/i18n": {
    "arquivos": 2,
@@ -411,8 +411,8 @@
    "linhas": 13336
   },
   "src/lib": {
-   "arquivos": 148,
-   "linhas": 25319
+   "arquivos": 149,
+   "linhas": 25416
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -642,12 +642,17 @@
   "componentes_orfaos": [
    "src/components/ui/carousel.tsx",
    "src/components/ui/context-menu.tsx",
+   "src/components/ui/daily-challenges.tsx",
    "src/components/ui/hover-card.tsx",
    "src/components/ui/menubar.tsx",
    "src/components/ui/micro-interactions.tsx",
+   "src/components/ui/micro-quest-card.tsx",
    "src/components/ui/navigation-menu.tsx",
+   "src/components/ui/power-ups.tsx",
    "src/components/ui/sidebar.tsx",
-   "src/components/ui/toast.tsx"
+   "src/components/ui/team-challenges.tsx",
+   "src/components/ui/toast.tsx",
+   "src/components/ui/weekly-goals-tracker.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "LevelUpCelebration",

@@ -6000,7 +6000,8 @@
    "src/hooks/useWagerAdmin.ts",
    "src/hooks/useWagerIntegrityReviews.ts",
    "src/hooks/useWarLeadership.ts",
-   "src/hooks/useWebAuthn.ts"
+   "src/hooks/useWebAuthn.ts",
+   "src/hooks/useWidgetsDoDashboard.ts"
   ],
   "edges": [
    "admin-alerts",
