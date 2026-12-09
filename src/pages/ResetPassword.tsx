@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { supabase } from "@/integrations/supabase/client";
 import { limparCachesDoUsuario } from "@/lib/logoutCleanup";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -292,19 +293,21 @@ export default function ResetPassword() {
                           disabled={isLoading}
                           {...field}
                         />
-                        <Button
+                        <IconButton
                           type="button"
                           variant="ghost"
-                          size="icon"
+                          label={showPassword ? "Ocultar senha" : "Mostrar senha"}
+                          tooltipSide="left"
                           className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                           onClick={() => setShowPassword(!showPassword)}
-                        >
-                          {showPassword ? (
-                            <EyeOff className="h-4 w-4 text-muted-foreground" />
-                          ) : (
-                            <Eye className="h-4 w-4 text-muted-foreground" />
-                          )}
-                        </Button>
+                          icon={
+                            showPassword ? (
+                              <EyeOff className="h-4 w-4 text-muted-foreground" />
+                            ) : (
+                              <Eye className="h-4 w-4 text-muted-foreground" />
+                            )
+                          }
+                        />
                       </div>
                     </FormControl>
                     <PasswordStrengthIndicator password={password} />
@@ -328,19 +331,21 @@ export default function ResetPassword() {
                           disabled={isLoading}
                           {...field}
                         />
-                        <Button
+                        <IconButton
                           type="button"
                           variant="ghost"
-                          size="icon"
+                          label={showConfirmPassword ? "Ocultar confirmacao de senha" : "Mostrar confirmacao de senha"}
+                          tooltipSide="left"
                           className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        >
-                          {showConfirmPassword ? (
-                            <EyeOff className="h-4 w-4 text-muted-foreground" />
-                          ) : (
-                            <Eye className="h-4 w-4 text-muted-foreground" />
-                          )}
-                        </Button>
+                          icon={
+                            showConfirmPassword ? (
+                              <EyeOff className="h-4 w-4 text-muted-foreground" />
+                            ) : (
+                              <Eye className="h-4 w-4 text-muted-foreground" />
+                            )
+                          }
+                        />
                       </div>
                     </FormControl>
                     <FormMessage />

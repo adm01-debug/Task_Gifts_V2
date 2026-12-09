@@ -17,6 +17,7 @@ import {
 import { useHaptics } from "@/hooks/useHaptics";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import {
   Dialog,
   DialogContent,
@@ -498,18 +499,14 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
             disabled={isLoading}
             className="flex-1 bg-muted rounded-xl px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary/50 transition-shadow disabled:cursor-not-allowed disabled:text-muted-foreground"
           />
-          <Button
+          <IconButton
             type="submit"
-            size="icon"
+            label={isLoading ? "Enviando mensagem" : "Enviar mensagem"}
+            hideTooltip
             disabled={!input.trim() || isLoading}
             className="rounded-xl h-10 w-10"
-          >
-            {isLoading ? (
-              <Spinner className="w-4 h-4" />
-            ) : (
-              <Send className="w-4 h-4" />
-            )}
-          </Button>
+            icon={isLoading ? <Spinner className="w-4 h-4" /> : <Send className="w-4 h-4" />}
+          />
         </form>
       </DialogContent>
     </Dialog>
