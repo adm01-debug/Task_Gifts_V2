@@ -68,16 +68,16 @@ export function SuccessionPanel() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { label: "Posições críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, color: "primary" },
-          { label: "Cobertas", value: healthData?.coveredPositions || 0, icon: Shield, color: "green-500" },
-          { label: "Descobertas", value: uncoveredPositions, icon: AlertTriangle, color: "red-500" },
-          { label: "Bench strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, color: "blue-500" },
+          { label: "Posições críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, cardClass: "from-primary/10 to-primary/5", iconBgClass: "bg-primary/20", iconClass: "text-primary" },
+          { label: "Cobertas", value: healthData?.coveredPositions || 0, icon: Shield, cardClass: "from-success/10 to-success/5", iconBgClass: "bg-success/20", iconClass: "text-success" },
+          { label: "Descobertas", value: uncoveredPositions, icon: AlertTriangle, cardClass: "from-destructive/10 to-destructive/5", iconBgClass: "bg-destructive/20", iconClass: "text-destructive" },
+          { label: "Bench strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, cardClass: "from-warning/10 to-warning/5", iconBgClass: "bg-warning/20", iconClass: "text-warning" },
         ].map((stat) => (
-          <Card key={stat.label} className={`bg-gradient-to-br from-${stat.color}/10 to-${stat.color}/5`}>
+          <Card key={stat.label} className={`bg-gradient-to-br ${stat.cardClass}`}>
             <CardContent className="p-4">
               <div className="flex items-center gap-3">
-                <div className={`p-2 rounded-lg bg-${stat.color}/20`}>
-                  <stat.icon className={`h-5 w-5 text-${stat.color}`} />
+                <div className={`p-2 rounded-lg ${stat.iconBgClass}`}>
+                  <stat.icon className={`h-5 w-5 ${stat.iconClass}`} />
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">{stat.label}</p>

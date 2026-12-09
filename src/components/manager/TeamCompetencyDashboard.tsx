@@ -16,7 +16,8 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { competencyService, CompetencyData } from "@/services/competencyService";
-import { profilesService } from "@/services/profilesService";
+import { useAllTeamMembers } from "@/hooks/useAdminUsers";
+import { useProfiles } from "@/hooks/useProfiles";
 import { invokeEdgeSafe } from "@/lib/requestId";
 import { CompetencyRecommendationsDialog, type RecommendationsResponse } from "./CompetencyRecommendationsDialog";
 import { Spinner } from "@/components/ui/spinner";
@@ -39,10 +40,17 @@ export function TeamCompetencyDashboard() {
   const [selectedMemberForRecs, setSelectedMemberForRecs] = useState<TeamMemberCompetency | null>(null);
   const [recommendations, setRecommendations] = useState<RecommendationsResponse | null>(null);
 
-  const { data: teamMembers, isLoading: loadingMembers } = useQuery({
-    queryKey: ["team-members-profiles"],
-    queryFn: () => profilesService.getTopByLevel(20),
-  });
+  // A fonte era `profilesService.getTopByLevel(20)`: os 20 maiores níveis da
+  // organização inteira, sem filtro. O painel se chama "equipe", então a lista
+  // vem de `team_members` (quem foi de fato cadastrado como membro) cruzada com
+  // os perfis já em cache pelo ManagerDashboard.
+  const { data: memberships = [], isLoading: loadingMemberships } = useAllTeamMembers();
+  const { data: allProfiles = [], isLoading: loadingProfiles } = useProfiles();
+  const teamMembers = useMemo(() => {
+    const idsDosMembros = new Set(memberships.map((membro) => membro.user_id));
+    return allProfiles.filter((perfil) => idsDosMembros.has(perfil.id));
+  }, [memberships, allProfiles]);
+  const loadingMembers = loadingMemberships || loadingProfiles;
 
   const { data: teamCompetencies, isLoading: loadingCompetencies } = useQuery({
     queryKey: ["team-competencies", teamMembers?.map(m => m.id)],

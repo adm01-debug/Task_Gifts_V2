@@ -748,14 +748,30 @@ Código completo, rota registrada em `App.tsx`, zero linhas na tabela de destino
 **1. O diagnóstico de clima é estruturalmente inalcançável neste tenant, não apenas vazio.**
 `MIN_RESPONDENTS = 5` (`services/engagementDiagnosticsService.ts:12`) e a mesma regra no banco (`engagement_min_respondents()` → 5, migration `20260726160221…sql:1-3`, aplicada em `WHERE respondents >= …` na linha 46). Com `profiles = 6` e `departments = 4`, qualquer recorte por departamento precisaria de ≥5 dos ~1,5 colaboradores do departamento. Mesmo que as respostas passassem a existir, a tela só mostraria `AnonymityGuardNotice`. Nove componentes (~1.100 linhas) e sete RPCs ficam inertes por design.
 
-**2. O funil de engajamento está partido no meio — e o erro é engolido.**
-`engagement_question_assignments = 24` e `engagement_answers = 0`: perguntas foram distribuídas e nenhuma resposta chegou ao banco. O handler de envio tem `catch {}` vazio (`engagement/ContinuousSurveyWidget.tsx:96-98`) delegando ao hook, então uma falha recorrente de RLS/RPC em `submit_engagement_answer` não deixaria rastro na UI além de um toast. É a causa-raiz única de 6 das 15 features dormentes.
+**2. O funil de engajamento está partido no meio — o rastro de erro existe, a causa não está diagnosticada.**
+Revalidado em 2026-12-08. O `catch {}` vazio do widget (`engagement/ContinuousSurveyWidget.tsx:95-97`)
+só delega: o hook `useSubmitEngagementAnswer` (`hooks/useContinuousEngagement.ts:44-47`) já mostra
+`toast.error` com a mensagem, e o service loga antes de relançar
+(`services/continuousEngagementService.ts:140-143` — `logger.error("Falha ao registrar resposta…")`).
+Houve `engagement_question_assignments = 24` e `engagement_answers = 0` — perguntas distribuídas e
+nenhuma resposta gravada. **Continua aberto:** a causa (RLS/RPC em `submit_engagement_answer`) precisa
+ser lida no log, não inferida. É a causa-raiz única de 6 das 15 features dormentes.
 
-**3. `SuccessionPanel` gera classes Tailwind dinâmicas que o JIT não compila.**
-`manager/SuccessionPanel.tsx:76-80`: `` className={`bg-gradient-to-br from-${stat.color}/10 to-${stat.color}/5`} ``, `` `bg-${stat.color}/20` ``, `` `text-${stat.color}` ``. Tailwind faz varredura estática do fonte — `from-green-500/10`, `bg-red-500/20` etc. nunca entram no bundle. Os 4 cards de KPI de sucessão renderizam sem cor nem fundo em produção. Bug visual silencioso, invisível em dev com JIT permissivo.
+**3. ~~`SuccessionPanel` gera classes Tailwind dinâmicas que o JIT não compila~~ — RESOLVIDO em 2026-12-08.**
+As classes eram interpoladas (`from-${stat.color}/10`, `bg-${stat.color}/20`, `text-${stat.color}`) e o
+JIT nunca as compilava: os 4 cards de KPI renderizavam sem cor nem fundo. Agora cada card carrega as
+classes completas em campos literais — `cardClass`, `iconBgClass`, `iconClass`
+(`SuccessionPanel.tsx:71-74`, consumidas em `:76-80`), então o Tailwind as encontra na varredura
+estática. As cores também passaram a vir dos tokens de estado (`primary`, `success`, `destructive`,
+`warning`) em vez da paleta crua, como exige `src/test/coresSemanticas91.test.ts`.
 
-**4. `TeamCompetencyDashboard` chama edge function com a chave publicável e trata o top-20 global como "minha equipe".**
-`manager/TeamCompetencyDashboard.tsx:68-70` envia `Authorization: Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` para `/functions/v1/trail-recommendations` em vez do JWT da sessão — a função não consegue identificar o solicitante nem aplicar RLS/rate-limit por usuário (o código já trata 429/402, o que sugere cobrança por chamada). Na linha 43, `profilesService.getTopByLevel(20)` (`services/profilesService.ts:103-110`: `profiles` ordenado por `level`, sem filtro algum) é usado como a equipe do gestor — qualquer gestor vê os 20 maiores níveis da organização inteira, não seus liderados.
+**4. ~~`TeamCompetencyDashboard` trata o top-20 global como "minha equipe" e chama edge com a chave publicável~~ — RESOLVIDO em 2026-12-08.**
+A chamada da edge function passou a usar `invokeEdgeSafe("trail-recommendations", …)`
+(`TeamCompetencyDashboard.tsx:81-83`) — JWT da sessão, 401/429/402 em PT-BR — numa etapa anterior.
+A fonte da equipe também foi corrigida: saiu `profilesService.getTopByLevel(20)` (os 20 maiores níveis
+da organização, sem filtro) e entrou `useAllTeamMembers()` cruzado com `useProfiles()`
+(`:43-51`) — a lista agora são os `team_members` de fato cadastrados, com os perfis já em cache pelo
+`ManagerDashboard`. `src/test/equipeRealGestor.test.ts` guarda a regressão.
 
 **5. ~373 linhas mortas em 3 arquivos, um deles duplicando lógica ativa.**
 - `dashboard/DashboardTabs.tsx` (163 linhas): zero consumidores, nem sequer exportado por `dashboard/index.ts`; contém `useState(() => { … setActiveTab(saved) })` (`:152-157`) usado como se fosse `useEffect` — set-state dentro do inicializador.
