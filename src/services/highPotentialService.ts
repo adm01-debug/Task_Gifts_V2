@@ -173,6 +173,29 @@ export const highPotentialService = {
       .eq("user_id", userId)
       .gte("entry_date", diaLocal(thirtyDaysAgo));
 
+    // Fetch task scores: taxa de entrega no prazo de quem ja concluiu tarefa
+    const { data: taskScores } = await supabase
+      .from("task_scores")
+      .select("is_late")
+      .eq("user_id", userId)
+      // task_scores so tem 'on_time'/'late' depois de concluida: qualquer um dos dois ja foi concluida
+      .in("status", ["on_time", "late"]);
+
+    // Fetch feedbacks enviados (ciclo 360)
+    const { data: feedbacksGiven } = await supabase
+      .from("feedback_requests")
+      .select("id")
+      .eq("from_user_id", userId)
+      .eq("status", "submitted");
+
+
+    // Fetch extrato da economia (fonte real de XP)
+    const { data: xpGrants } = await supabase
+      .from("economy_grants")
+      .select("amount, created_at")
+      .eq("user_id", userId)
+      .eq("credit", "xp");
+
     // Fetch checkins
     const { data: checkins } = await supabase
       .from("checkins")
@@ -201,6 +224,8 @@ export const highPotentialService = {
     const enrollmentsData = enrollments || [];
     const attendanceData = attendance || [];
     const moodsData = moods || [];
+    const taskScoresData = (taskScores || []) as Array<{ is_late: boolean | null }>;
+    const xpGrantsData = (xpGrants || []) as Array<{ amount: number | null; created_at: string }>;
 
     interface GoalData { status: string }
     interface EnrollmentData { completed_at: string | null }
@@ -211,7 +236,9 @@ export const highPotentialService = {
       questsCompleted: profile?.quests_completed || 0,
       goalsAchieved: goalsData.filter((g: GoalData) => g.status === 'completed').length,
       goalsTotal: goalsData.length,
-      taskOnTimeRate: 85, // Would need task_scores to calculate properly
+      taskOnTimeRate: taskScoresData.length > 0
+        ? (taskScoresData.filter((t) => !t.is_late).length / taskScoresData.length) * 100
+        : 0,
 
       trailsCompleted: enrollmentsData.filter((e: EnrollmentData) => e.completed_at).length,
       trailsEnrolled: enrollmentsData.length,
@@ -220,7 +247,7 @@ export const highPotentialService = {
 
       kudosReceived: kudosReceived?.length || 0,
       kudosGiven: kudosGiven?.length || 0,
-      feedbacksGiven: 0, // Would need feedback_responses
+      feedbacksGiven: feedbacksGiven?.length || 0,
       checkinsCompleted: checkins?.length || 0,
       avgMood: moodsData.length > 0 
         ? moodsData.reduce((acc: number, m: MoodData) => acc + m.mood_score, 0) / moodsData.length 
@@ -233,10 +260,12 @@ export const highPotentialService = {
       bestStreak: profile?.best_streak || 0,
 
       mentoringSessions: mentorship?.length || 0,
-      teamChallengesParticipated: 0,
+      teamChallengesParticipated: 0, // sem tabela de participacao em desafio de equipe (weekly_challenges e duelo 1x1)
 
-      xpGained30Days: 0, // Would need XP history
-      levelUpsLast90Days: 0, // Would need level history
+      xpGained30Days: xpGrantsData
+        .filter((g) => new Date(g.created_at) >= thirtyDaysAgo)
+        .reduce((acc, g) => acc + (g.amount || 0), 0),
+      levelUpsLast90Days: 0, // profiles nao guarda historico de nivel; sem fonte confiavel
       nineBoxPosition: nineBox ? {
         performance: nineBox.performance_score,
         potential: nineBox.potential_score,
@@ -265,6 +294,7 @@ export const highPotentialService = {
     const engagement = Math.min(100, (
       (metrics.kudosReceived * 5) + 
       (metrics.kudosGiven * 3) + 
+      (metrics.feedbacksGiven * 5) +
       (metrics.checkinsCompleted * 5) + 
       ((metrics.avgMood / 5) * 20)
     ));

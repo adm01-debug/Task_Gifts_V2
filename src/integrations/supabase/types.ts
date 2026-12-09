@@ -3977,6 +3977,37 @@ export type Database = {
           },
         ]
       }
+      economy_grants: {
+        Row: {
+          amount: number
+          created_at: string
+          credit: string
+          id: string
+          kind: string
+          source_id: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          credit: string
+          id?: string
+          kind: string
+          source_id: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credit?: string
+          id?: string
+          kind?: string
+          source_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+
       engagement_factors: {
         Row: {
           created_at: string
