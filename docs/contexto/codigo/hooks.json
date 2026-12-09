@@ -4499,17 +4499,15 @@
    "hooks_exportados": [
     "useCriticalPositions",
     "useSuccessionHealth",
-    "useSuccessionManual",
     "useSuccessionPlan"
    ],
-   "linhas": 60,
+   "linhas": 28,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useQuery",
-    "useState"
+    "useQuery"
    ],
    "canais_realtime": [],
    "usado_por": 1,

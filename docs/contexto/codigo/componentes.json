@@ -3781,12 +3781,12 @@
     "SuccessionPanel"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 143,
    "dominio": "components/manager",
    "hooks_locais": [
     "useCriticalPositions",
     "useSuccessionHealth",
-    "useSuccessionManual"
+    "useSuccessionPlan"
    ],
    "tabelas": [],
    "edges": [],
@@ -6548,7 +6548,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 317,
+   "usado_por": 318,
    "orfao": false
   },
   {

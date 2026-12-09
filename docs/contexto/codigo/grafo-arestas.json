@@ -2398,6 +2398,7 @@
   "src/components/manager/SuccessionPanel.tsx": [
    "src/components/succession/PositionsList.tsx",
    "src/components/succession/SuccessionPlanDetails.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/skeleton.tsx",

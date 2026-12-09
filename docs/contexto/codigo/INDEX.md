@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3c2ce1aee43c8980818f5dd98c3063949f549785` (2026-12-09T03:46:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5cd675c596ea8ac77ed904d54dd6f194c74c0b18` (2026-12-09T03:46:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1662), SQL (347), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1663), SQL (347), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2162 |
-| arquivos_codigo | 1694 |
-| linhas_codigo | 300388 |
+| arquivos_total | 2163 |
+| arquivos_codigo | 1695 |
+| linhas_codigo | 300426 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 244 |
 | migrations | 335 |
 | cron_jobs | 41 |
-| testes | 562 |
+| testes | 563 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 67 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (465), src/pages (88), src/contexts (6)
 - hooks: src/hooks (151), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (145), src/services (108), src/integrations (3)
-- testes: co-localizado (*.test) (535), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (536), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (7), scripts/db-audit (4)
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 548 | 15 | 182 |
+| components | 1 | 1 | 84 | 547 | 15 | 182 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 50 | 531 | 14 | 180 |
+| components/admin | 0 | 0 | 50 | 530 | 14 | 180 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 5 |
 | components/bi | 0 | 0 | 5 | 5 | 0 | 0 |
@@ -83,9 +83,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
-| components/manager | 0 | 0 | 10 | 73 | 4 | 41 |
-| components/mobile | 0 | 0 | 16 | 531 | 14 | 180 |
-| components/navigation | 0 | 7 | 14 | 531 | 14 | 180 |
+| components/manager | 0 | 0 | 10 | 72 | 4 | 41 |
+| components/mobile | 0 | 0 | 16 | 530 | 14 | 180 |
+| components/navigation | 0 | 7 | 14 | 530 | 14 | 180 |
 | components/onboarding | 0 | 0 | 6 | 30 | 2 | 11 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 18 |
 | components/profile | 0 | 0 | 5 | 45 | 2 | 21 |
@@ -93,15 +93,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 9 | 25 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 15 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
-| components/sidebar | 0 | 0 | 8 | 531 | 14 | 180 |
+| components/sidebar | 0 | 0 | 8 | 530 | 14 | 180 |
 | components/trails | 0 | 0 | 6 | 42 | 3 | 31 |
 | components/ui | 0 | 0 | 71 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 10 |
-| hooks | 0 | 0 | 151 | 544 | 10 | 162 |
-| lib | 0 | 0 | 145 | 531 | 15 | 180 |
-| pages | 12 | 80 | 88 | 555 | 15 | 183 |
+| hooks | 0 | 0 | 151 | 543 | 10 | 162 |
+| lib | 0 | 0 | 145 | 530 | 15 | 180 |
+| pages | 12 | 80 | 88 | 554 | 15 | 183 |
 | services | 0 | 0 | 105 | 8 | 9 | 170 |
-| stories | 0 | 0 | 30 | 531 | 14 | 180 |
+| stories | 0 | 0 | 30 | 530 | 14 | 180 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -299,17 +299,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14035 nós · 37455 arestas · 993 comunidades · grafo do commit `3c2ce1ae`
-- comunidades maiores: react (320), badge.tsx (249), card.tsx (225), vitest (188), select.tsx (182), react-router-dom (135), CardHeader (133), cn (133), ref_node_fs (129), trackEventos.ts (125), button.tsx (120), Shop.tsx (116)
+- 14036 nós · 37459 arestas · 991 comunidades · grafo do commit `5cd675c5`
+- comunidades maiores: Button (290), lucide-react (275), react (251), badge.tsx (202), vitest (170), client.ts (149), @tanstack/react-query (138), ref_node_fs (138), AdminPanel.tsx (137), cn (126), App.tsx (108), progress.tsx (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (30)
+- src/App.tsx (29)
 - src/pages/Shop.tsx (24)
 - src/components/navigation/PageShell.tsx (21)
 - src/components/mobile/MobileBottomNav.tsx (20)
-- docs/estado/03-hooks-services-lib.md (18)
+- docs/estado/03-hooks-services-lib.md (19)
 - src/pages/Checkins.tsx (17)
 - src/components/MobileDrawer.tsx (16)
 - src/pages/Profile.tsx (16)
@@ -319,7 +319,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/index.css (13)
 - src/components/admin/enps/ENPSSubComponents.tsx (12)
 - src/lib/routes.ts (12)
-- src/pages/TrailDetail.tsx (12)
+- package.json (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `5cd675c` feat(sucessao): plano do cargo carregado por useSuccessionPlan com cache e erro (#669)
 - 2026-12-09 `3c2ce1a` feat(opinioes): mover situacao da manifestacao sem escrever resposta (#668)
 - 2026-12-09 `ec80f0a` feat(certificacoes): emissao pelo painel do time e aviso diario de vencimento (#667)
 - 2026-12-09 `3c064b1` feat(ponto): card do ponto do time para gestores (#666)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `4f68474` feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)
 - 2026-12-09 `3fcfe9a` fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)
 - 2026-12-09 `71abe08` fix(duelos): placar em andamento alimentado pelo XP real (#654)
-- 2026-12-08 `303b3a9` feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
