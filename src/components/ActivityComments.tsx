@@ -5,6 +5,7 @@ import { ptBR } from "date-fns/locale";
 import { Send, Trash2, MessageCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import {
   useActivityComments,
@@ -132,14 +133,13 @@ export const ActivityComments = forwardRef<
                         </p>
                       </div>
                       {user?.id === comment.user_id && (
-                        <Button
+                        <IconButton
                           variant="ghost"
-                          size="icon"
+                          label="Excluir comentario"
                           className="h-5 w-5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
                           onClick={() => handleDelete(comment.id)}
                           disabled={deletingId === comment.id}
-                        >
-                          {deletingId === comment.id ? (
+                          icon={deletingId === comment.id ? (
                             <motion.div
                               animate={{ rotate: 360 }}
                               transition={{ repeat: Infinity, duration: 1 }}
@@ -148,7 +148,7 @@ export const ActivityComments = forwardRef<
                           ) : (
                             <Trash2 className="h-3 w-3 text-destructive" />
                           )}
-                        </Button>
+                        />
                       )}
                     </motion.div>
                   ))}

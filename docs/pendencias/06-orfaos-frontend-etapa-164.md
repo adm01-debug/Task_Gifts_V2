@@ -45,12 +45,16 @@ Os dez primeiros são primitivos do shadcn instalados pelo CLI e nunca adotados.
 trabalho de agente e não bloqueiam nada; apagá-los não gera valor e quebraria qualquer
 adoção futura.
 
-Os dois últimos **são** trabalho de agente e ficam registrados como pendência:
+Os dois últimos **são** trabalho de agente. O `icon-button` foi ligado; o
+`micro-interactions` segue registrado como pendência:
 
-- `components/ui/icon-button.tsx` — 61 linhas, botão só-de-ícone com `label` obrigatório
-  (nome acessível + tooltip). Tem teste dedicado (`src/test/iconButtonAcessivel.test.tsx`)
-  e **zero adoção**. O app tem 114 `size="icon"`, dos quais 34 já declaram `aria-label`;
-  esses 34 são os candidatos naturais à migração, em PR própria por tocar ~20 arquivos.
+- `components/ui/icon-button.tsx` — **LIGADO**. 114 `<Button size="icon">` no app; o
+  cruzamento por tag (não por arquivo) mostrou **6 botões só-de-ícone sem nome acessível**,
+  todos migrados: `MyDevelopmentPlanWidget` (expandir plano, marcar ação), `ActivityComments`
+  (excluir comentário), `AICoachDialog` (enviar mensagem) e `ResetPassword` (mostrar/ocultar
+  senha, nos dois campos). `ThemeToggle` já tinha `<span class="sr-only">Alternar tema</span>`
+  e `ui/sidebar.tsx` é primitivo do shadcn — ambos ficaram como estavam. O `label` agora é
+  obrigatório por tipo, então um botão só-de-ícone novo sem nome acessível não compila.
 - `components/ui/micro-interactions.tsx` — 472 linhas com 12 primitivos de animação
   (`Ripple`, `PressableButton`, `HeartLike`, `AnimatedNumber`, `FloatingReward`,
   `AnimatedProgress`, `Shakeable`, `BounceIn`, `GlowPulse`, `StaggerContainer`,

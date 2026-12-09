@@ -301,11 +301,24 @@ export const NotificationCenter = ({ trigger }: NotificationCenterProps = {}) =>
   const gatilho = trigger ? (
     // O texto acessivel vai no proprio element0 do gatilho: o Radix junta
     // as props (aria-haspopup, data-state) num clone direto.
-    React.cloneElement(trigger as React.ReactElement<{ "aria-label"?: string }>, {
+    React.cloneElement(
+      trigger as React.ReactElement<{
+        "aria-label"?: string;
+        "data-notifications-trigger"?: string;
+      }>,
+      {
       "aria-label": textoDoSino(unreadCount),
+      // O CommandPalette abre o sino clicando neste seletor.
+      "data-notifications-trigger": "",
     })
   ) : (
-    <Button variant="ghost" size="icon" className="relative" aria-label={textoDoSino(unreadCount)}>
+    <Button
+      variant="ghost"
+      size="icon"
+      className="relative"
+      aria-label={textoDoSino(unreadCount)}
+      data-notifications-trigger=""
+    >
       <Bell className="w-5 h-5" />
       <AnimatePresence>
         {unreadCount > 0 && (

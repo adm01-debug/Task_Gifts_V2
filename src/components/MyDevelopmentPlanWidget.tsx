@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -146,13 +147,14 @@ function PlanCard({
         <CardContent className="p-3">
           <CollapsibleTrigger asChild>
             <div className="flex items-center gap-3 cursor-pointer">
-              <Button variant="ghost" size="icon" className="h-6 w-6 shrink-0">
-                {isExpanded ? (
-                  <ChevronDown className="w-4 h-4" />
-                ) : (
-                  <ChevronRight className="w-4 h-4" />
-                )}
-              </Button>
+              <IconButton
+                variant="ghost"
+                label={isExpanded ? "Recolher plano" : "Expandir plano"}
+                className="h-6 w-6 shrink-0"
+                icon={
+                  isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />
+                }
+              />
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
@@ -199,20 +201,21 @@ function PlanCard({
                         exit={{ opacity: 0, height: 0 }}
                         className="flex items-center gap-2 p-2 rounded-lg hover:bg-muted/50 transition-colors"
                       >
-                        <Button
+                        <IconButton
                           variant="ghost"
-                          size="icon"
+                          label={isCompleted ? "Reabrir acao" : "Marcar acao como concluida"}
                           className="h-5 w-5 shrink-0"
                           onClick={() => toggleActionComplete(action.id, action.status)}
-                        >
-                          {isCompleted ? (
-                            <CheckCircle2 className="w-4 h-4 text-success" />
-                          ) : action.status === "in_progress" ? (
-                            <Clock className="w-4 h-4 text-blue-500" />
-                          ) : (
-                            <Circle className="w-4 h-4 text-muted-foreground" />
-                          )}
-                        </Button>
+                          icon={
+                            isCompleted ? (
+                              <CheckCircle2 className="w-4 h-4 text-success" />
+                            ) : action.status === "in_progress" ? (
+                              <Clock className="w-4 h-4 text-blue-500" />
+                            ) : (
+                              <Circle className="w-4 h-4 text-muted-foreground" />
+                            )
+                          }
+                        />
 
                         <span className="text-sm">{typeInfo.icon}</span>
 
