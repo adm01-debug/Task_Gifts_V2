@@ -64,6 +64,7 @@ vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { error: vi.fn(), succe
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
 // O Perfil nao monta o SoundSettingsProvider no teste; o cartao fica de fora.
 vi.mock("@/components/SoundSettingsCard", () => ({ SoundSettingsCard: () => null }));
+vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => ({ isAdmin: false, isManager: false, roles: [], permissions: [], hasRole: () => false, hasAnyRole: () => false, hasAllRoles: () => false, hasPermission: () => false, hasAnyPermission: () => false, hasAllPermissions: () => false, hasMinLevel: () => false, canAccess: () => false }) }));
 
 const rotas: { caminho: string; elemento: () => ReactElement }[] = [
   { caminho: "/loja", elemento: () => <Shop /> },

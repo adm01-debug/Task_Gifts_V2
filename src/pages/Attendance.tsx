@@ -13,6 +13,7 @@ import { useId } from "react";
 import { useUserStreak, useTodayAttendance, useRecentAttendance, useCheckIn, useCheckOut, useAttendanceSettings } from "@/hooks/useAttendance";
 import { AttendanceCalendar } from "@/components/AttendanceCalendar";
 import { AttendanceCharts } from "@/components/attendance/AttendanceCharts";
+import { TeamAttendanceCard } from "@/components/attendance/TeamAttendanceCard";
  import { PageShell } from "@/components/navigation";
  import { useIsMobile } from "@/hooks/use-mobile";
  import { MobilePageLayout } from "@/components/mobile";
@@ -179,6 +180,9 @@ const Attendance = () => {
 
         <AttendanceCalendar records={recentRecords || []} />
         <AttendanceCharts weeklyTrendData={weeklyTrendData} checkInTimesData={checkInTimesData} targetMinutes={targetMinutes} />
+
+        {/* Gestores veem quem do time registrou o ponto (RLS: admin/manager) */}
+        <TeamAttendanceCard />
 
         <Card className="border-border/50 bg-card/50">
           <CardHeader><CardTitle className="flex items-center gap-2"><Calendar className="w-5 h-5 text-primary" />Registros recentes</CardTitle></CardHeader>
