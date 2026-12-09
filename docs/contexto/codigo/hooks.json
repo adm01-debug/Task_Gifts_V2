@@ -987,11 +987,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/admin/AdminMetricsDashboard.tsx",
     "src/components/admin/DepartmentsManager.tsx",
     "src/components/admin/UsersManager.tsx",
+    "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/pages/ManagerDashboard.tsx"
    ],
    "coberto_por_testes": 0
@@ -3614,7 +3615,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3641,11 +3642,11 @@
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
     "src/components/manager/ManagerConsolidatedDashboard.tsx",
+    "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/components/prediction/OracleLeaderboard.tsx",
     "src/components/sidebar/SidebarUserStats.tsx",
     "src/hooks/useAICoach.ts",
-    "src/hooks/useShop.ts",
-    "src/hooks/useTourNoServidor.ts"
+    "src/hooks/useShop.ts"
    ],
    "coberto_por_testes": 3
   },

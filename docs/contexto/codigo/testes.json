@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 544,
+ "total": 545,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 533
+  "unit": 534
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 517
+   "arquivos": 518
   },
   {
    "padrao": "outro",
@@ -1626,6 +1626,13 @@
     "src/services/enpsService.ts"
    ],
    "casos": 45
+  },
+  {
+   "arquivo": "src/test/equipeRealGestor.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/test/erroDeMutation194.test.ts",

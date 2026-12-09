@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "048a76312812c72fcc277fd1a5ec491a5711e0fd",
+  "sha": "ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 00:06 UTC",
-  "files_total": 2149,
-  "code_files": 2023,
-  "code_lines": 345317
+  "generated_at": "2026-12-09 00:31 UTC",
+  "files_total": 2150,
+  "code_files": 2024,
+  "code_lines": 345350
  },
  "version": "1.3.2",
- "facts_hash": "d63b2d99900f1c63",
+ "facts_hash": "bbcc36f9ecc989af",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 853,
+   ".ts": 854,
    ".tsx": 787,
    ".sql": 347,
    ".mjs": 28,
@@ -55970,7 +55970,7 @@
   {
    "module": "src/components",
    "files": 497,
-   "lines": 87553,
+   "lines": 87561,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57148,8 +57148,8 @@
   },
   {
    "module": "src/test",
-   "files": 516,
-   "lines": 66897,
+   "files": 517,
+   "lines": 66922,
    "tables": [
     "enps_responses",
     "kudos",
@@ -99062,6 +99062,18 @@
    {
     "file": "src/test/enpsService.test.ts",
     "name": "relança erro do banco"
+   },
+   {
+    "file": "src/test/equipeRealGestor.test.ts",
+    "name": "equipe real do gestor (TeamCompetencyDashboard)"
+   },
+   {
+    "file": "src/test/equipeRealGestor.test.ts",
+    "name": "não usa o ranking global de níveis como fonte da equipe"
+   },
+   {
+    "file": "src/test/equipeRealGestor.test.ts",
+    "name": "monta a equipe a partir de team_members"
    },
    {
     "file": "src/test/erroDeMutation194.test.ts",
@@ -152545,7 +152557,7 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 203,
+   "lines": 211,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
@@ -180191,6 +180203,16 @@
     "relança erro do banco"
    ]
   },
+  "src/test/equipeRealGestor.test.ts": {
+   "path": "src/test/equipeRealGestor.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "equipe real do gestor (TeamCompetencyDashboard)",
+    "não usa o ranking global de níveis como fonte da equipe",
+    "monta a equipe a partir de team_members"
+   ]
+  },
   "src/test/erroDeMutation194.test.ts": {
    "path": "src/test/erroDeMutation194.test.ts",
    "lines": 129,
@@ -192542,10 +192564,22 @@
   }
  },
  "git": {
-  "sha": "048a76312812c72fcc277fd1a5ec491a5711e0fd",
+  "sha": "ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ce6133e",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/manager/SuccessionPanel.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/test/equipeRealGestor.test.ts"
+    ]
+   },
    {
     "sha": "048a763",
     "date": "2026-12-08",
@@ -192911,30 +192945,13 @@
     "files": [
      "src/test/movimentoReduzido.test.tsx"
     ]
-   },
-   {
-    "sha": "c6aa25b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): skeleton, selo de notificacoes e texto de confirmacao (Anexo A: A1/A16/A9/A3/A7) (#606)",
-    "files": [
-     "src/App.tsx",
-     "src/components/BadgeDeNotificacoes.tsx",
-     "src/components/ConfirmDialog.tsx",
-     "src/components/admin/LeaguesManager.tsx",
-     "src/components/admin/OrganizationSettings.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/components/ui/tabs.tsx",
-     "src/hooks/useBadgeNaoLidas.ts",
-     "src/test/badgeNaoLidas.test.tsx",
-     "src/test/confirmDialogTexto.test.tsx",
-     "src/test/skeletonOrganizacao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/estado/02-componentes.md",
+    2
+   ],
    [
     "docs/estado/01-paginas-e-rotas.md",
     2
@@ -192992,10 +193009,6 @@
     2
    ],
    [
-    "src/App.tsx",
-    2
-   ],
-   [
     "src/components/navigation/PageShell.tsx",
     2
    ],
@@ -193008,12 +193021,12 @@
     2
    ],
    [
-    "src/components/admin/PositionsManager.tsx",
+    "src/components/Providers.tsx",
     2
    ],
    [
-    "src/components/Providers.tsx",
-    2
+    "src/components/manager/SuccessionPanel.tsx",
+    1
    ]
   ]
  }

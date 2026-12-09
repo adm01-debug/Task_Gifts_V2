@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1128,
- "arestas": 5202,
+ "arestas": 5203,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -145,11 +145,11 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/services/profilesService.ts",
-   "importado_por": 26
+   "arquivo": "src/lib/routes.ts",
+   "importado_por": 25
   },
   {
-   "arquivo": "src/lib/routes.ts",
+   "arquivo": "src/services/profilesService.ts",
    "importado_por": 25
   },
   {

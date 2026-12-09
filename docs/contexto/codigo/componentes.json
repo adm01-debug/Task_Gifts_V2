@@ -3711,9 +3711,12 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 203,
+   "linhas": 211,
    "dominio": "components/manager",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAllTeamMembers",
+    "useProfiles"
+   ],
    "tabelas": [],
    "edges": [
     "trail-recommendations"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "048a76312812c72fcc277fd1a5ec491a5711e0fd",
+  "commit": "ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81",
   "branch": "main",
-  "data_commit": "2026-12-08T20:58:10-03:00",
+  "data_commit": "2026-12-08T21:27:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce6133e",
+    "data": "2026-12-08",
+    "assunto": "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)"
+   },
    {
     "sha": "048a763",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "31531fd",
     "data": "2026-12-07",
     "assunto": "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)"
-   },
-   {
-    "sha": "6730fb3",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)"
    }
   ],
-  "arquivos_mudados_7d": 2193,
+  "arquivos_mudados_7d": 2194,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,10 +180,6 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/App.tsx",
-    "mudancas": 33
-   },
-   {
     "pasta": "src/components/rbac",
     "mudancas": 33
    },
@@ -194,12 +190,16 @@
    {
     "pasta": "src/components/sidebar",
     "mudancas": 33
+   },
+   {
+    "pasta": "src/App.tsx",
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -258,10 +258,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 12
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/components/admin/SurveyCreator.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2138,
-  "arquivos_codigo": 1670,
-  "linhas_codigo": 297734,
+  "arquivos_total": 2139,
+  "arquivos_codigo": 1671,
+  "linhas_codigo": 297767,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 544,
+  "testes": 545,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 497,
-   "linhas": 87553
+   "linhas": 87561
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 516,
-   "linhas": 66897
+   "arquivos": 517,
+   "linhas": 66922
   },
   "src/types": {
    "arquivos": 2,

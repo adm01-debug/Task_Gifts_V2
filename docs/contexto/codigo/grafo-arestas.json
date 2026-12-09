@@ -2365,9 +2365,10 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/spinner.tsx",
+   "src/hooks/useAdminUsers.ts",
+   "src/hooks/useProfiles.ts",
    "src/lib/requestId.ts",
-   "src/services/competencyService.ts",
-   "src/services/profilesService.ts"
+   "src/services/competencyService.ts"
   ],
   "src/components/memory/MemoryBoard.tsx": [
    "src/lib/memoryGame.ts",
