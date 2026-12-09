@@ -64,7 +64,7 @@ export default function EngagementReports() {
         columns: [
           { key: "name", label: "Departamento" },
           { key: "completion", label: "Conclusão (%)" },
-          { key: "avgTime", label: "Tempo médio (min)" },
+          { key: "avgTime", label: "Tempo médio (h)" },
           { key: "engagement", label: "Engajamento" },
         ],
       });
@@ -77,7 +77,7 @@ export default function EngagementReports() {
         columns: [
           { key: "name", label: "Quest" },
           { key: "completions", label: "Conclusões" },
-          { key: "avgTime", label: "Tempo médio (min)" },
+          { key: "avgTime", label: "Tempo médio" },
         ],
       });
     }
@@ -270,7 +270,7 @@ export default function EngagementReports() {
             aria-label="Conclusão das ações do setor" value={dept.completion} className="h-1.5" /></div>
                       <div><div className="flex justify-between text-sm mb-1"><span className="text-muted-foreground">Engajamento</span><span className="font-medium">{dept.engagement}%</span></div><Progress
             aria-label="Progresso: Conclusão" value={dept.engagement} className="h-1.5" /></div>
-                      <div className="pt-2 border-t border-border flex justify-between text-sm"><span className="text-muted-foreground">Tempo médio</span><span className="font-medium">{dept.avgTime}h</span></div>
+                      <div className="pt-2 border-t border-border flex justify-between text-sm"><span className="text-muted-foreground">Tempo médio</span><span className="font-medium">{dept.avgTime > 0 ? `${dept.avgTime}h` : "—"}</span></div>
                     </div>
                   </Card>
                 </motion.div>
