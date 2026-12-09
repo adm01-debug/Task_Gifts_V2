@@ -21,6 +21,9 @@ import {
 } from "./recomendacoes.ts";
 import type { TrilhaDisponivel } from "./recomendacoes.ts";
 
+/** Falha do provedor de IA (nao do nosso banco): o produto responde com heuristica. */
+class ErroDoProvedor extends HttpError {}
+
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const OPENROUTER_MODEL = "google/gemini-2.5-flash";
 
@@ -272,13 +275,13 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
           : response.status === 402
           ? "O assistente de recomendações está temporariamente indisponível."
           : "Falha ao consultar o assistente de recomendações.";
-        throw new HttpError(response.status, `OpenRouter ${response.status}: ${errorText.slice(0, 500)}`, mensagem);
+        throw new ErroDoProvedor(response.status, `OpenRouter ${response.status}: ${errorText.slice(0, 500)}`, mensagem);
       }
 
       const data = await response.json();
       const content: string | undefined = data.choices?.[0]?.message?.content;
       if (!content) {
-        throw new HttpError(502, "OpenRouter sem conteudo na resposta", "O assistente não devolveu recomendações.");
+        throw new ErroDoProvedor(502, "OpenRouter sem conteudo na resposta", "O assistente não devolveu recomendações.");
       }
       return content;
     };
@@ -304,7 +307,7 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
       try {
         respostaModelo = JSON.parse(extrairJson(raw));
       } catch {
-        throw new HttpError(502, "Resposta do modelo nao e JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
+        throw new ErroDoProvedor(502, "Resposta do modelo nao e JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
       }
     }
 
@@ -312,7 +315,7 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
     const validado = TrailRecommendationsResponseSchema.safeParse(normalizarRespostaModelo(respostaModelo));
     if (!validado.success) {
       console.error("trail-recommendations: fora do contrato", validado.error.issues.slice(0, 5), "requestId:", requestId);
-      throw new HttpError(502, "Resposta do modelo fora do contrato", "O assistente devolveu uma resposta inválida. Tente novamente.");
+      throw new ErroDoProvedor(502, "Resposta do modelo fora do contrato", "O assistente devolveu uma resposta inválida. Tente novamente.");
     }
 
     return new Response(JSON.stringify({ source: "ia", ...validado.data }), {
@@ -324,8 +327,9 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
 
     // Falha do provedor não é falha do produto: entrega recomendações
     // heurísticas com 200 em vez de deixar o botão morto com 500.
-    const falhaDoProvedor =
-      error instanceof HttpError && [401, 402, 403, 429, 502, 503, 504].includes(error.status);
+    // Qualquer falha do provedor (chave invalida, modelo descontinuado, limite,
+    // 5xx) vira heuristica: a lista fixa de status deixava passar 404 do modelo.
+    const falhaDoProvedor = error instanceof ErroDoProvedor;
 
     if (falhaDoProvedor && trilhasDisponiveis.length > 0) {
       addBreadcrumb("trail-recommendations:fallback", { requestId, status: (error as HttpError).status }, "warning");
