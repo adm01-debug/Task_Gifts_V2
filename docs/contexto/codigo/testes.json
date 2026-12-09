@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 551,
+ "total": 552,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 540
+  "unit": 541
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 524
+   "arquivos": 525
   },
   {
    "padrao": "outro",
@@ -303,6 +303,15 @@
     "src/services/aiCoachService.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/test/aiCourseBuilderHistorico.test.tsx",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/components/trails/AICourseBuilderDialog.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/aiCourseBuilderService.test.ts",
@@ -5202,6 +5211,7 @@
   "src/components/sidebar/menus.tsx": 3,
   "src/components/sidebar/sidebarNavigation.tsx": 2,
   "src/components/stats/SinalDeEngajamento.tsx": 1,
+  "src/components/trails/AICourseBuilderDialog.tsx": 1,
   "src/components/trails/TrailModuleEditor.tsx": 1,
   "src/components/ui/badge.tsx": 1,
   "src/components/ui/button.tsx": 3,

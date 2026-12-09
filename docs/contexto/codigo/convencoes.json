@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (524)",
+   "co-localizado (*.test) (525)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(trilhas): histórico de gerações de trilha por IA no diálogo (#659)",
    "feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)",
    "feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)",
    "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)",
-   "fix(duelos): placar em andamento alimentado pelo XP real (#654)",
-   "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)"
+   "fix(duelos): placar em andamento alimentado pelo XP real (#654)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

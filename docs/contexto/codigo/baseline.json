@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f9b9f0f76c6c7968a486e0f4af5ac758294053b",
+  "commit": "1be07d37a58e0b55783bc70590b8d7f21162322a",
   "branch": "main",
-  "data_commit": "2026-12-09T01:35:38-03:00",
+  "data_commit": "2026-12-09T01:47:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1be07d3",
+    "data": "2026-12-09",
+    "assunto": "feat(trilhas): histórico de gerações de trilha por IA no diálogo (#659)"
+   },
    {
     "sha": "6f9b9f0",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "12f1168",
     "data": "2026-12-08",
     "assunto": "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)"
-   },
-   {
-    "sha": "21889a0",
-    "data": "2026-12-08",
-    "assunto": "fix(economia): migration do combo derruba add_xp antes de recriar (#636)"
    }
   ],
-  "arquivos_mudados_7d": 2202,
+  "arquivos_mudados_7d": 2203,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 64
+    "mudancas": 62
    },
    {
     "pasta": "src/components/manager",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2147,
-  "arquivos_codigo": 1679,
-  "linhas_codigo": 298648,
+  "arquivos_total": 2148,
+  "arquivos_codigo": 1680,
+  "linhas_codigo": 298781,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 551,
+  "testes": 552,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 499,
-   "linhas": 87735
+   "linhas": 87791
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 523,
-   "linhas": 67429
+   "arquivos": 524,
+   "linhas": 67506
   },
   "src/types": {
    "arquivos": 2,
