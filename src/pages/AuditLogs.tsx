@@ -3,12 +3,13 @@ import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { User, Activity, Clock, FileText, Settings } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { useAuditLogsByDateRangeComAtualizacao, useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
+import { useAuditLogsByActionComAtualizacao, useAuditLogsByDateRangeComAtualizacao, useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
 import { PageShell } from "@/components/navigation";
 import { AuditFilters, actionLabels } from "@/components/audit/AuditFilters";
 import { AuditPagination, AuditTable } from "@/components/audit/AuditTable";
 import { SavedFiltersBar } from "@/components/filters/SavedFiltersBar";
+import type { AuditAction } from "@/services/auditService";
 import type { SavedFilterPayload } from "@/services/savedFiltersService";
 import { format } from "date-fns";
 import { paginar, usePaginaUrl } from "@/hooks/useUrlState";
@@ -32,6 +33,9 @@ const CHAVES_FILTRO = ["q", "acao", "usuario", "de", "ate"] as const;
 
 /** Linhas por pagina da tabela: evita rolar 500 registros para achar um. */
 const POR_PAGINA = 25;
+
+/** Acao usada so para manter a chave da consulta estavel; ela fica desligada. */
+const ACAO_DESLIGADA = "user_login" as AuditAction;
 
 export default function AuditLogs() {
   // Filtros na URL (link do suporte + Voltar preservando a lista). A URL tem
@@ -73,9 +77,18 @@ export default function AuditLogs() {
 
   const recentes = useRecentAuditLogsComAtualizacao(500, !periodoCompleto);
   const porPeriodo = useAuditLogsByDateRangeComAtualizacao(startDate, fimDoDia, 500);
-  const auditLogs = (periodoCompleto ? porPeriodo.data : recentes.data) ?? [];
-  const logsLoading = periodoCompleto ? porPeriodo.isLoading : recentes.isLoading;
-  const logsAtualizando = periodoCompleto ? porPeriodo.atualizando : recentes.atualizando;
+  // Acao escolhida sem intervalo: a consulta leva a acao para o banco. Os 500
+  // recentes sao do sistema inteiro, entao uma acao pouco frequente ficava de
+  // fora e a tela dizia "nenhum registro" mesmo existindo historico.
+  const acaoSelecionada = selectedAction !== "all" ? (selectedAction as AuditAction) : undefined;
+  const porAcao = useAuditLogsByActionComAtualizacao(
+    acaoSelecionada ?? ACAO_DESLIGADA,
+    500,
+    !!acaoSelecionada && !periodoCompleto,
+  );
+  const auditLogs = (periodoCompleto ? porPeriodo.data : acaoSelecionada ? porAcao.data : recentes.data) ?? [];
+  const logsLoading = periodoCompleto ? porPeriodo.isLoading : acaoSelecionada ? porAcao.isLoading : recentes.isLoading;
+  const logsAtualizando = periodoCompleto ? porPeriodo.atualizando : acaoSelecionada ? porAcao.atualizando : recentes.atualizando;
   const { data: profiles = [] } = useProfiles();
 
   const filteredLogs = useMemo(() => {
