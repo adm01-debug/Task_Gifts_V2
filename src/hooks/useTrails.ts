@@ -3,6 +3,8 @@ import { trailsService, type LearningTrail, type TrailModule, type CreateTrailIn
 import { useAuth } from "./useAuth";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";
+import { scratchCardService, type ScratchCardSource } from "@/services/scratchCardService";
+import { scratchCardKeys } from "./useScratchCards";
 
 export const trailKeys = {
   all: ["trails"] as const,
@@ -87,6 +89,20 @@ export function useStartModule() {
   });
 }
 
+/**
+ * Concede uma raspadinha pelo RPC do servidor. Retorna true só quando a carta é
+ * nova (replayed=false); erro nunca propaga, porque o evento de origem já foi
+ * persistido e não pode ser desfeito.
+ */
+async function concederRaspadinha(source: ScratchCardSource, sourceRef?: string): Promise<boolean> {
+  try {
+    const resultado = await scratchCardService.grant(source, sourceRef);
+    return !!resultado.success && !resultado.replayed;
+  } catch {
+    return false;
+  }
+}
+
 export function useCompleteModule() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
@@ -116,12 +132,20 @@ export function useCompleteModule() {
       
       // Update enrollment progress
       await trailsService.updateEnrollmentProgress(user!.id, trailId, progressPercent);
-      
-      return { progress: result.progress, progressPercent, comboResult: result.comboResult, already: false };
+
+      // Primeira conclusão do módulo concede a raspadinha (dedupe por módulo no
+      // servidor: grant_scratch_card usa source_ref como chave). Falha aqui não
+      // pode desfazer a conclusão já gravada, então só registra e segue.
+      const raspadinha = await concederRaspadinha("training", moduleId);
+
+      return { progress: result.progress, progressPercent, comboResult: result.comboResult, already: false, raspadinha };
     },
-    onSuccess: ({ progressPercent, comboResult, already }) => {
+    onSuccess: ({ progressPercent, comboResult, already, raspadinha }) => {
       queryClient.invalidateQueries({ queryKey: trailKeys.all });
       queryClient.invalidateQueries({ queryKey: ['combo'] });
+      if (raspadinha) {
+        queryClient.invalidateQueries({ queryKey: scratchCardKeys.all });
+      }
 
       if (already) {
         toast.info("Este módulo já estava concluído.");
@@ -136,6 +160,12 @@ export function useCompleteModule() {
         toast.success(`🎉 Parabéns! Você completou a trilha! +${comboResult.finalXp} XP${comboText}`);
       } else {
         toast.success(`✅ Módulo concluído! +${comboResult.finalXp} XP${comboText}`);
+      }
+
+      if (raspadinha) {
+        toast.success("🎁 Você ganhou uma raspadinha!", {
+          description: "Abra Raspadinha para revelar o prêmio.",
+        });
       }
     },
     onError: () => {
