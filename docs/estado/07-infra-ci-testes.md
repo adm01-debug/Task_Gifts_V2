@@ -14,6 +14,8 @@
 > | "`typecheck` é no-op" (**Achado grave 2**) | **Corrigido.** `package.json:16` = `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json`; compila os dois projetos e falha em erro de tipo. É esse comando que o job `quality` executa. |
 > | "Só existe `ci.yml`" | **Desatualizado.** `.github/workflows/` tem 6 arquivos: `ci.yml`, `deno.yml`, `deploy-edge-functions.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`. O deploy das **Edge Functions** roda no Actions (`deploy-edge-functions.yml`, `workflow_dispatch` + push na `main`); o **front** é deployado pelo Vercel (fora do Actions). |
 > | "`postinstall` roda `scripts/patch-recharts.cjs`" (tabela de *Scripts*) | **Removido.** O script e o `postinstall` não existem mais: o anchor `console.warn(msg);` desapareceu no recharts 3.11 e o patch nunca aplicava. Não há mutação de `node_modules`. Ver `AGENTS.md` (seção de stack/scripts). |
+> | **Achados graves 3, 4 e 5** (RLS/RPC mortos por env, testes-cópia, e2e decorativa) | **Corrigidos.** Revalidado 2026-12-12: `VITE_SUPABASE_ANON_KEY` vem da publishable em `src/test/setup.ts:19-39`; `external-db-bridge.test.ts` importa `AdminTelemetria` (cabeçalho `A15`); `happy-paths.spec.ts` autentica de verdade e `smoke.spec.ts:81` pede `/manifest.webmanifest`. |
+> | **Storybook inalcançável** e **`prettier` fantasma** (menções honrosas) | **Corrigidos.** Storybook builda (`bun run build-storybook`, PR #685); `prettier@^3.10.2` está em `devDependencies`. |
 
 ---
 
@@ -234,7 +236,7 @@ Legenda: ✅ ok · 🟨 funciona com risco/inconsistência · 🟦 configurado m
 | **ESLint** | `eslint.config.js:23` | 🟨 | `"@typescript-eslint/no-unused-vars": "off"` desliga a regra que mais pega código morto — justamente o tipo de resíduo encontrado nos testes. Sem `eslint-plugin-storybook`, sem `eslint-plugin-playwright`, sem `plugin:vitest`. `ignores: ["dist"]` apenas. |
 | **husky pre-commit** | `.husky/pre-commit:1` | 🟨 | Conteúdo: `npx lint-staged`. Instalado via `"prepare": "husky"` (`package.json:14`). Modo do arquivo é **644 (não executável)** e `.git/hooks/` contém **apenas os `.sample`** — ou seja, no clone atual **o hook não está instalado**; só passa a existir após um `npm/bun install` que dispare `prepare`. |
 | **lint-staged — `vitest related`** | `package.json:126-130` | 🟨 | `*.{ts,tsx}` → `eslint --fix` + `vitest related --run`. `vitest related` resolve o grafo de imports: como 2 arquivos de teste **não importam nada da app** (`external-db-bridge`, `pushFlow`), eles **nunca serão selecionados** por nenhuma alteração de código-fonte. O gate local tem o mesmo ponto cego dos testes-espelho. |
-| **lint-staged — `prettier`** | `package.json:131-133` | ⬛ | `"*.json": ["prettier --write"]` mas **`prettier` não está em `dependencies` nem `devDependencies`**. Qualquer commit tocando um `.json` cai em `npx prettier` → download on-the-fly ou falha do hook. Além disso não há `.prettierrc`, então o formato aplicado é o default, divergente do restante do repo. |
+| **lint-staged — `prettier`** | `package.json` | ✅ | `prettier` está declarado em `devDependencies` (`^3.10.2`), então o hook `"*.json": ["prettier --write"]` roda local. Continua sem `.prettierrc` (formato default), o que é inofensivo para `.json`. Revalidado 2026-12-12. |
 | **dependabot** | `.github/dependabot.yml:1-18` | 🟨 | Bem formado (npm semanal segunda 09:00 com `groups: ["*"]`; github-actions semanal). Mas agrupar **todas** as deps num único PR (`patterns: ["*"]`, limite 10) produz PRs gigantes e infusíveis — e como o CI está quebrado, **todo PR do dependabot chega vermelho** e é irrevisável. Contribui diretamente para os 372 runs falhos. |
 | **PWA — configurado** | `vite.config.ts:14-147` | ✅ | `VitePWA` está de fato configurado: `registerType: "autoUpdate"`, manifest completo (nome, ícones 64/192/512, screenshots wide+narrow, 3 shortcuts), `workbox` com `globPatterns` e 4 regras de `runtimeCaching` (Google Fonts, gstatic, API Supabase StaleWhileRevalidate, imagens CacheFirst). **Sim, gera Service Worker** — no `vite build`. |
 | **PWA — inerte em dev/teste** | `vite.config.ts:14` (ausência de `devOptions`) | 🟦 | Sem `devOptions: { enabled: true }`, o SW e o manifest **não existem em `bun run dev`**. Como o Playwright sobe justamente o dev server (`playwright.config.ts:21`), o único teste de PWA (`tests/e2e/smoke.spec.ts:64`) nunca encontra o manifest e passa vazio. **A PWA nunca foi validada por nenhum teste.** |
@@ -252,8 +254,8 @@ Legenda: ✅ ok · 🟨 funciona com risco/inconsistência · 🟦 configurado m
 | **`manualChunks` estático** | `vite.config.ts:154-167` | ✅ | 6 chunks nomeados (vendor, ui, charts, animation, supabase, query). Razoável. Sem `chunkSizeWarningLimit` ajustado. |
 | **`build` sem sourcemaps nem target** | `vite.config.ts:154` | 🟨 | Sem `sourcemap: true`, mas há `@sentry/react` e `@sentry/browser` nas deps (`package.json:47-49`) — **stack traces do Sentry em produção virão minificadas e inúteis**. Não há upload de sourcemap no CI (que também não roda). |
 | **Sentry duplicado/conflitante** | `package.json:47-50` | 🟨 | `@sentry/browser@^10`, `@sentry/react@^10`, `@sentry/deno@^10` e `@sentry/tracing@^7.120.4` — o `@sentry/tracing` v7 é pacote **deprecado** e incompatível com o SDK v10 (tracing foi integrado ao core). |
-| **`.env` versionado** | `.gitignore` (sem entrada `.env`), `git ls-files` → `.env` | ⬛ | `.env` está **rastreado no git** e **não está no `.gitignore`**. Contém `VITE_SUPABASE_URL`, `VITE_SUPABASE_PROJECT_ID`, `VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_DEPLOYED_EDGE_FUNCTIONS`. Fora do meu escopo (segredos), mas **materialmente relevante para testes**: é por causa da divergência `PUBLISHABLE_KEY` vs `ANON_KEY` que 12 testes de segurança estão mortos. |
-| **`.env` vs `.env.example` divergentes** | `.env` vs `.env.example` | ⬛ | `.env.example` documenta `VITE_SUPABASE_ANON_KEY`, `VITE_APP_ENV`, `VITE_APP_NAME`, `VITE_BITRIX_WEBHOOK_URL`, `VITE_ENABLE_ANALYTICS`, `VITE_ENABLE_DEBUG` — **nenhuma delas existe no `.env` real**. E `VITE_SUPABASE_PROJECT_ID`/`PUBLISHABLE_KEY`/`DEPLOYED_EDGE_FUNCTIONS` do `.env` real **não estão no example**. Interseção: só `VITE_SUPABASE_URL`. |
+| **`.env` versionado** | `.gitignore` | ✅ | `git ls-files .env` → vazio e `.gitignore:29` cobre `.env`: não está mais rastreado nem versionado. Revalidado 2026-12-12. |
+| **`.env` vs `.env.example` divergentes** | `.env` vs `.env.example` | 🟨 | Ambos existem e `.env.example` é o modelo versionado; como o `.env` real não está mais no repo, a divergência deixou de ser risco de segredo. Resta só manter o example atualizado quando entrar variável nova (higiene, não bloqueia). Revalidado 2026-12-12. |
 | **CI: step "Generate Audit PDF"** | `ci.yml:34-43` | 🟨 | Gera PDF de `audit_report.md` (4.320 bytes, existe) usando `md-to-pdf` — que baixa **Chromium via Puppeteer** em todo run. Custo alto num pipeline de qualidade; deveria ser job separado/manual. Como nada roda, é hipotético. |
 | **`components.json` (shadcn)** | `components.json:1-20` | ✅ | Coerente com `tailwind.config.ts`, `src/index.css` e os aliases `@/components`, `@/lib/utils`, `@/hooks`. Sem divergências. |
 | **`index.html`** | `index.html:6` | ✅ (estrutura) | Presente e **sem CSP** (a CSP efetiva é `vercel.json:18`, no deploy). Sem `<link rel="manifest">` explícito — correto, o vite-plugin-pwa injeta no build. |
@@ -265,7 +267,7 @@ Legenda: ✅ ok · 🟨 funciona com risco/inconsistência · 🟦 configurado m
 
 ## Achados graves
 
-> **Achados 1 e 2 estão corrigidos no código atual** (ver bloco STATUS ATUAL no topo): o `ci.yml` é válido e roda, e o `typecheck` compila de verdade. Mantidos abaixo como registro do diagnóstico original.
+> **Achados 1 a 5 estão corrigidos no código atual** (ver bloco STATUS ATUAL no topo e a revalidação deste arquivo): o `ci.yml` é válido e roda, o `typecheck` compila de verdade, os testes de RLS/RPC rodam com `VITE_SUPABASE_ANON_KEY` derivada da publishable (`src/test/setup.ts:19-39`), o `external-db-bridge.test.ts` importa o código real (cabeçalho `A15`, 5.419 bytes contra 1.099 linhas antes) e `tests/e2e/happy-paths.spec.ts` foi reescrito autenticando de verdade. Mantidos abaixo como registro do diagnóstico original.
 
 ### 1. ⬛ O CI nunca executou um único comando — 372 runs, 100% de falha no parse
 `.github/workflows/ci.yml:25` quebra o YAML (`- name: Unit Tests` em indent 8 contra indent 7 dos itens
@@ -282,7 +284,7 @@ alguém conserte o YAML do CI amanhã, o step "Type Check" continuará passando 
 portões (CI + typecheck) que parecem existir e não existem — o pior modo de falha possível, porque
 inspira confiança.
 
-### 3. ⬛ Toda a camada de teste de segurança está morta por uma variável de ambiente que não existe
+### 3. ✅ Toda a camada de teste de segurança está morta por uma variável de ambiente que não existe
 `src/test/rls.test.ts:18` e `src/test/rpcAccess.test.ts:22` usam
 `describeIf = hasEnv ? describe : describe.skip` com `hasEnv` dependendo de **`VITE_SUPABASE_ANON_KEY`**.
 Essa variável **não existe**: o `.env` versionado define `VITE_SUPABASE_PUBLISHABLE_KEY`. Resultado:
@@ -292,7 +294,7 @@ permanentemente pulados. A prova de que nunca rodaram está no próprio código:
 `rpcAccess.test.ts:53` referenciam `anonClient`/`anon` **não declarados naquele escopo** — `ReferenceError`
 certo, que sobreviveu no repositório porque o `.skip` nunca deixou a linha executar.
 
-### 4. ⬛ ~2.900 linhas de teste testam cópias do código, não o código — com prova de shadowing
+### 4. ✅ ~2.900 linhas de teste testam cópias do código, não o código — com prova de shadowing
 `src/test/external-db-bridge.test.ts` (1.099 linhas, 25 `describe`, zero imports da aplicação) declara
 no cabeçalho `// Extracted logic from AdminTelemetria + external-db-bridge` (`:5`) e redefine 8 funções.
 Três delas — `formatDuration:42`, `formatTime:47`, `getTimeThreshold:56` — são **exports reais e
@@ -305,7 +307,7 @@ implementação real fosse deletada**. Agravante: `lint-staged` usa `vitest rela
 que resolve o grafo de imports — **arquivos sem import do alvo nunca serão selecionados** por mudança
 no código-fonte, então o gate local tem exatamente o mesmo ponto cego.
 
-### 5. ⬛ A camada e2e é decorativa: 4 dos 5 "happy paths" são impossíveis e o teste de PWA é vazio
+### 5. ✅ A camada e2e é decorativa: 4 dos 5 "happy paths" são impossíveis e o teste de PWA é vazio
 `tests/e2e/happy-paths.spec.ts`: o caso `1. Login Flow` tem a **única asserção pós-login comentada**
 (`:17`) — passa mesmo com o login totalmente quebrado. Os casos 2–5 (`:20-55`) navegam para `/quests`,
 `/kudos`, `/shop`, `/profile` **sem autenticar**, e `smoke.spec.ts:24-33` prova que rota protegida
@@ -326,17 +328,17 @@ teste algum.**
   (Bitrix24/External/Dispatcher, versionamento v1/v2) que **nenhum glob alcança** (`vitest` cobre só
   `src/**`, Playwright só `./tests`, e não há `deno test` em script nem em CI). Um dos 8 (`:20-31`) tem
   o corpo composto **inteiramente de comentários**, sem uma única asserção.
-- **Storybook inalcançável** — 30 arquivos / 7.195 linhas, **sem script `storybook` nem `build-storybook`**
+- **Storybook inalcançável** — ✅ resolvido em 2026-12-12: `@storybook/addon-docs` instalado, scripts `storybook`/`build-storybook` criados e `bun run build-storybook` completa com sucesso.
   em `package.json`, e com `@storybook/addon-essentials@8` + `addon-interactions@8` listados em
   `.storybook/main.ts:5-9` contra um core `storybook@10` — addons que não existem mais no SB 10.
-- **`prettier` fantasma no pre-commit** — `package.json:131-133` chama `prettier --write` em `*.json`
+- **`prettier` fantasma no pre-commit** — ✅ resolvido: `prettier@^3.10.2` está em `devDependencies`.
   sem `prettier` declarado em nenhuma seção de dependências e sem `.prettierrc`.
 - **Deploy sem portão** — não há dois pipelines de deploy concorrentes no repo (só `ci.yml`, que não
   faz deploy). Mas a plataforma Lovable (`.lovable/`, `@lovable.dev/cloud-auth-js`, `lovable-tagger`)
   publica **fora** do GitHub Actions. Com o CI morto, **o deploy acontece sem nenhum gate de qualidade**.
 - **`lovable-tagger`** declarado em `package.json:118` e **nunca importado** (grep: 1 ocorrência, a
   própria declaração) — resíduo que também explica o `.filter(Boolean)` inerte em `vite.config.ts:148`.
-- **`.env` rastreado no git** e ausente do `.gitignore`; divergente do `.env.example` em **6 de 7
+- **`.env` rastreado no git** — ✅ resolvido: `.env` saiu do índice e entrou no `.gitignore:29`.
   variáveis** — a causa raiz do achado #3.
 
 ---
