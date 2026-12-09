@@ -4,7 +4,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AlertTriangle, TrendingUp, Target, Crown, Shield, Clock, CheckCircle2, XCircle, Briefcase } from "lucide-react";
-import { useCriticalPositions, useSuccessionManual, useSuccessionHealth } from "@/hooks/useSuccession";
+import { Button } from "@/components/ui/button";
+import { useCriticalPositions, useSuccessionPlan, useSuccessionHealth } from "@/hooks/useSuccession";
 import { CriticalPosition } from "@/services/successionService";
 import { PositionsList } from "@/components/succession/PositionsList";
 import { SuccessionPlanDetails } from "@/components/succession/SuccessionPlanDetails";
@@ -48,15 +49,17 @@ const getReadinessLabel = (readiness: string) => {
 export function SuccessionPanel() {
   const { data: criticalPositions, isLoading: loadingPositions } = useCriticalPositions();
   const { data: healthData, isLoading: loadingHealth } = useSuccessionHealth();
-  const { plan, isLoading: loadingPlan, loadPlan, clear } = useSuccessionManual();
+  const [posicaoDoPlano, setPosicaoDoPlano] = useState<string | null>(null);
+  const { data: plan, isLoading: loadingPlan, isError: erroDoPlano, refetch: recarregarPlano } =
+    useSuccessionPlan(posicaoDoPlano);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const handleViewPlan = async (position: CriticalPosition) => {
-    await loadPlan(position.id);
+  const handleViewPlan = (position: CriticalPosition) => {
+    setPosicaoDoPlano(position.id);
     setIsDialogOpen(true);
   };
 
-  const handleCloseDialog = () => { setIsDialogOpen(false); clear(); };
+  const handleCloseDialog = () => { setIsDialogOpen(false); setPosicaoDoPlano(null); };
 
   if (loadingPositions || loadingHealth) {
     return (<div className="space-y-4"><Skeleton className="h-32 w-full" /><Skeleton className="h-64 w-full" /></div>);
@@ -120,6 +123,15 @@ export function SuccessionPanel() {
           </DialogHeader>
           {loadingPlan ? (
             <div className="space-y-4 p-4"><Skeleton className="h-20 w-full" /><Skeleton className="h-40 w-full" /></div>
+          ) : erroDoPlano ? (
+            <div className="space-y-3 p-4">
+              <p className="text-sm text-muted-foreground">
+                Não foi possível carregar o plano deste cargo.
+              </p>
+              <Button variant="outline" className="min-h-11" onClick={() => recarregarPlano()}>
+                Tentar novamente
+              </Button>
+            </div>
           ) : plan ? (
             <SuccessionPlanDetails plan={plan} getReadinessColor={getReadinessColor} getReadinessLabel={getReadinessLabel} />
           ) : null}
