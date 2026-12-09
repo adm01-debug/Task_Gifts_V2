@@ -7,6 +7,9 @@ const config: StorybookConfig = {
     // parte do core — os pacotes @storybook/addon-essentials e
     // addon-interactions não existem mais e foram removidos.
     "@storybook/addon-a11y",
+    // Sem addon-docs o `.mdx` chega cru ao bundler e o build morre com
+    // PARSE_ERROR em src/stories/Introduction.mdx.
+    "@storybook/addon-docs",
   ],
   framework: {
     name: "@storybook/react-vite",

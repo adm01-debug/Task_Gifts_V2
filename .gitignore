@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+storybook-static
 *.local
 
 # Coverage report (gerado pelo CI, sobido como artifact — não versionar)
