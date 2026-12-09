@@ -12,18 +12,33 @@ import type { ReactNode } from "react";
 const estado = { user: { id: "user-1" } as { id: string } | null };
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: estado.user }) }));
 
-const completeModule = vi.fn();
-const updateEnrollmentProgress = vi.fn(async () => undefined);
+type Conclusao = Awaited<
+  ReturnType<typeof import("@/services/trailsService").trailsService.completeModule>
+>;
+
+const completeModule = vi.fn(
+  async (_userId: string, _moduleId: string, _score?: number, _xp?: number): Promise<Conclusao> => ({
+    progress: { id: "p1" },
+    comboResult: { finalXp: 0, bonusXp: 0, multiplier: 1 },
+  }) as Conclusao,
+);
+const updateEnrollmentProgress = vi.fn(
+  async (_userId: string, _trailId: string, _percent: number) => undefined,
+);
 vi.mock("@/services/trailsService", () => ({
   trailsService: {
-    completeModule: (...a: unknown[]) => completeModule(...a),
-    updateEnrollmentProgress: (...a: unknown[]) => updateEnrollmentProgress(...a),
+    completeModule: (userId: string, moduleId: string, score?: number, xp?: number) =>
+      completeModule(userId, moduleId, score, xp),
+    updateEnrollmentProgress: (userId: string, trailId: string, percent: number) =>
+      updateEnrollmentProgress(userId, trailId, percent),
   },
 }));
 
-const grant = vi.fn();
+const grant = vi.fn(
+  async (_source: string, _sourceRef?: string): Promise<ScratchGrantResult> => ({ success: false }),
+);
 vi.mock("@/services/scratchCardService", () => ({
-  scratchCardService: { grant: (...a: unknown[]) => grant(...a) },
+  scratchCardService: { grant: (source: string, sourceRef?: string) => grant(source, sourceRef) },
 }));
 
 const toastSuccess = vi.fn();
@@ -31,16 +46,25 @@ const toastInfo = vi.fn();
 const toastError = vi.fn();
 vi.mock("sonner", () => ({
   toast: {
-    success: (...a: unknown[]) => toastSuccess(...a),
-    info: (...a: unknown[]) => toastInfo(...a),
-    error: (...a: unknown[]) => toastError(...a),
+    success: (mensagem: string, opcoes?: unknown) => toastSuccess(mensagem, opcoes),
+    info: (mensagem: string) => toastInfo(mensagem),
+    error: (mensagem: string) => toastError(mensagem),
   },
 }));
 
+import type { ScratchGrantResult } from "@/services/scratchCardService";
 import { useCompleteModule } from "@/hooks/useTrails";
 
 const concluido = {
-  progress: { id: "p1", module_id: "mod-1", completed_at: "2026-12-09T12:00:00.000Z" },
+  progress: {
+    id: "p1",
+    user_id: "user-1",
+    module_id: "mod-1",
+    started_at: "2026-12-09T11:00:00.000Z",
+    completed_at: "2026-12-09T12:00:00.000Z",
+    score: 100,
+    attempts: 1,
+  },
   comboResult: { finalXp: 10, bonusXp: 0, multiplier: 1 },
 };
 
