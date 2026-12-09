@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { FileText } from "lucide-react";
+import { FileText, Pencil } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
-  DialogHeader, DialogTitle, DialogDescription,
+  Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription,
 } from "@/components/ui/dialog";
 import { BOX_LABELS } from "@/services/nineBoxService";
 import { pdiGeneratorService } from "@/services/pdiGeneratorService";
+import { EditEvaluationDialog } from "./EditEvaluationDialog";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
@@ -79,6 +80,7 @@ function EvaluationCard({
 }) {
   const { user } = useAuth();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
 
   const handleGeneratePDI = async () => {
     if (!user) return;
@@ -113,6 +115,10 @@ function EvaluationCard({
               </div>
               <div className="flex items-center gap-2">
                 <Badge variant="outline">{evaluation.evaluation_period}</Badge>
+                <Button size="sm" variant="ghost" onClick={() => setIsEditing(true)} className="gap-1">
+                  <Pencil className="w-3 h-3" />
+                  Revisar
+                </Button>
                 <Button size="sm" variant="outline" onClick={handleGeneratePDI} disabled={isGenerating} className="gap-1">
                   {isGenerating ? <Spinner className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
                   Gerar PDI
@@ -161,6 +167,16 @@ function EvaluationCard({
           </div>
         </div>
       </CardContent>
+
+      <Dialog open={isEditing} onOpenChange={setIsEditing}>
+        <DialogContent className="max-w-md">
+          <EditEvaluationDialog
+            evaluation={evaluation}
+            personName={profile?.display_name ?? "Colaborador"}
+            onClose={() => setIsEditing(false)}
+          />
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }

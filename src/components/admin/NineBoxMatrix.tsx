@@ -14,7 +14,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { useNineBoxEvaluations, useNineBoxPeriods } from "@/hooks/useNineBox";
+import { useNineBoxDistribution, useNineBoxEvaluations, useNineBoxPeriods } from "@/hooks/useNineBox";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useDepartments } from "@/hooks/useDepartments";
 import { BOX_LABELS } from "@/services/nineBoxService";
@@ -59,6 +59,12 @@ export function NineBoxMatrix() {
     selectedPeriod || undefined
   );
   const { data: periods } = useNineBoxPeriods();
+  // `useNineBoxDistribution` vinha pronto (RPC admin-only get_nine_box_distribution,
+  // que conta só a última avaliação de cada pessoa) e sem nenhuma tela usando.
+  const { data: distribution } = useNineBoxDistribution(
+    selectedDepartment !== "all" ? selectedDepartment : undefined,
+    selectedPeriod || undefined
+  );
   const { data: profiles } = useProfiles();
   const { data: departments } = useDepartments();
 
@@ -115,9 +121,9 @@ export function NineBoxMatrix() {
             <SelectTrigger className="w-full sm:w-[180px]"><Filter className="w-4 h-4 mr-2" /><SelectValue placeholder="Departamento" /></SelectTrigger>
             <SelectContent><SelectItem value="all">Todos</SelectItem>{departments?.map((dept) => <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>)}</SelectContent>
           </Select>
-          <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
+          <Select value={selectedPeriod || "todos"} onValueChange={(v) => setSelectedPeriod(v === "todos" ? "" : v)}>
             <SelectTrigger className="w-full sm:w-[150px]"><Calendar className="w-4 h-4 mr-2" /><SelectValue placeholder="Período" /></SelectTrigger>
-            <SelectContent><SelectItem value="">Todos</SelectItem>{periods?.map((period) => <SelectItem key={period} value={period}>{period}</SelectItem>)}</SelectContent>
+            <SelectContent><SelectItem value="todos">Todos</SelectItem>{periods?.map((period) => <SelectItem key={period} value={period}>{period}</SelectItem>)}</SelectContent>
           </Select>
           <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
             <DialogTrigger asChild><Button><Plus className="w-4 h-4 mr-2" />Nova avaliação</Button></DialogTrigger>
@@ -150,6 +156,29 @@ export function NineBoxMatrix() {
               <div key={key} className="flex items-center gap-2 text-xs"><div className={`w-3 h-3 rounded ${label.color}`} /><span className="text-muted-foreground truncate">{label.name}</span></div>
             ))}
           </div>
+
+          {distribution && distribution.total > 0 && (
+            <div className="mt-6 space-y-2">
+              <p className="text-sm font-medium">
+                Panorama por colaborador
+                <span className="ml-2 text-muted-foreground font-normal">
+                  {distribution.total} {distribution.total === 1 ? "pessoa" : "pessoas"} · última avaliação de cada uma
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(distribution.distribution)
+                  .sort(([a], [b]) => Number(a) - Number(b))
+                  .map(([box, count]) => (
+                    <div key={box} className="flex items-center gap-2 rounded-lg border border-border/50 px-2 py-1 text-xs">
+                      <div className={`w-2.5 h-2.5 rounded ${BOX_LABELS[Number(box)]?.color ?? "bg-muted"}`} />
+                      <span className="text-muted-foreground">{BOX_LABELS[Number(box)]?.name ?? distribution.labels[box] ?? box}</span>
+                      <span className="font-semibold">{count}</span>
+                      <span className="text-muted-foreground">({Math.round((count / distribution.total) * 100)}%)</span>
+                    </div>
+                  ))}
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
 
