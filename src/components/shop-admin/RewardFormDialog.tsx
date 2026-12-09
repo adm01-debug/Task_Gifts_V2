@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,6 +79,16 @@ export function RewardFormDialog({
   const [formData, setFormData] = useState<RewardFormData>(() =>
     editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData
   );
+
+  // O dialogo fica montado o tempo todo em RewardsManager (`:215`, sem `key`),
+  // entao o useState acima so rodava na primeira montagem: "Editar" abria com
+  // o formulario vazio e salvar sobrescrevia a recompensa com os defaults.
+  useEffect(() => {
+    if (!open) return;
+    setFormData(
+      editingReward ? (duplicando ? dadosDaCopia(editingReward) : dadosDaRecompensa(editingReward)) : emptyFormData,
+    );
+  }, [open, editingReward, duplicando]);
 
   const rascunhoSujo = Boolean(
     formData.name?.trim() || formData.description?.trim(),
