@@ -778,7 +778,17 @@ da organização, sem filtro) e entrou `useAllTeamMembers()` cruzado com `usePro
 - `copilot/CopilotAlertCard.tsx` (115 linhas): órfão e cópia literal de `copilot/CopilotAlertSection.tsx:24-52` (mesmo tipo `CopilotAlert`, mesmos `getAlertStyle`/`getAlertIconColor`). Duas fontes da verdade para o mesmo estilo de alerta.
 - `checkins/CheckinDetailDialog.tsx` (95 linhas): órfão, enquanto `pages/Checkins.tsx` importa `Dialog`, `Checkbox` e `moodEmojis` (`:7,13,25`) e reimplementa o mesmo diálogo inline.
 
-**Menções honrosas (não entram no top 5):** `manager/ManagerComponents.tsx:106` — botão "Ver Detalhes" do alerta de risco sem `onClick`; `dashboard/DashboardFooter.tsx:30-57` — "Systems Online / Security: Max / Latency: 12ms / Engine v4.2.0" totalmente fabricado; `dashboard/DashboardHeader.tsx:195` — `streak={7}` hardcoded; `goals/GoalCard.tsx:88-158` — paleta dark-only com hex e `text-slate-*` fixos, quebrando o tema claro; `engagement/EngagementCharts.tsx:137-147` — as 4 "Recomendações de Melhoria" são texto fixo apresentado como análise.
+**Menções honrosas — revalidadas em 2026-12-08:**
+~~`manager/ManagerComponents.tsx:106` — botão "Ver Detalhes" sem `onClick`~~ — ligado (abre o diálogo
+com XP/streak/quests de cada membro em risco).
+~~`dashboard/DashboardFooter.tsx:30-57` — "Systems Online / Security: Max / Latency: 12ms / Engine v4.2.0"
+fabricado~~ — as métricas inventadas saíram: o rodapé mostra conexão real (`navigator.onLine`, com
+listeners de `online`/`offline`) e a versão real do build (`import.meta.env.VITE_APP_VERSION`).
+~~`dashboard/DashboardHeader.tsx:195` — `streak={7}` hardcoded~~ — usa `perfilAtual?.streak`
+(`useCurrentProfile()`).
+`goals/GoalCard.tsx:88-158` — paleta dark-only com hex e `text-slate-*` fixos, quebrando o tema claro
+(**continua aberto**); `engagement/EngagementCharts.tsx:137-147` — as 4 "Recomendações de Melhoria" são
+texto fixo apresentado como análise (**continua aberto**).
 
 ---
 
