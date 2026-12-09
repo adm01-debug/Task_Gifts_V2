@@ -1,9 +1,13 @@
+import { useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { celebrationsService, CelebrationInsert } from "@/services/celebrationsService";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/components/ui/sonner";
 
 export function useCelebrations() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const jaGerouEsteAno = useRef(false);
 
   const upcomingQuery = useQuery({
     queryKey: ["celebrations", "upcoming"],
@@ -31,6 +35,22 @@ export function useCelebrations() {
     },
   });
 
+  const generateAnnualMutation = useMutation({
+    mutationFn: (userId: string) => celebrationsService.generateAnnualCelebrations(userId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["celebrations"] });
+    },
+  });
+  const { mutate: gerarCelebracoesDoAno } = generateAnnualMutation;
+
+  // Aniversário e tempo de casa do ano corrente não tinham gatilho: dependiam de
+  // alguém abrir o painel de admin. Aqui cada sessão garante o próprio ano uma vez.
+  useEffect(() => {
+    if (!user?.id || jaGerouEsteAno.current) return;
+    jaGerouEsteAno.current = true;
+    gerarCelebracoesDoAno(user.id);
+  }, [user?.id, gerarCelebracoesDoAno]);
+
   return {
     upcomingCelebrations: upcomingQuery.data ?? [],
     myCelebrations: myCelebrationsQuery.data ?? [],
@@ -38,5 +58,7 @@ export function useCelebrations() {
     isLoading: upcomingQuery.isLoading,
     createCelebration: createCelebrationMutation.mutate,
     isCreating: createCelebrationMutation.isPending,
+    generateAnnualCelebrations: generateAnnualMutation.mutate,
+    isGenerating: generateAnnualMutation.isPending,
   };
 }

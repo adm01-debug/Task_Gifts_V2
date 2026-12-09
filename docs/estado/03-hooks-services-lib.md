@@ -517,7 +517,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | bossWinRateGoalService | ✅ | `src/hooks/useBossWinRateGoals.ts` | T: boss_win_rate_goals; RPC: run_boss_win_rate_alerts | `src/services/bossWinRateGoalService.ts:57,83,89,90,93,111,127` | `save` faz select-then-insert/update para o caso global (`:82-95`) — corrida pode duplicar |
 | campaignImportService | 🟨 | `src/pages/CampaignTeamRanking.tsx`, `src/hooks/useCampaignImports.ts`, 2 componentes | T: campaign_result_imports, campaign_result_rows; RPC: admin_profile_directory, apply_campaign_import, revert_campaign_import | `src/services/campaignImportService.ts:61,66,79,119,155,167,174,181,222` | `const db = supabase as any` (`:61`) desliga a tipagem do PostgREST em todo o arquivo. `:190` e `:259` engolem erro e devolvem `[]` (importação parece vazia em vez de falhar). `resolveParsed` (`:85`) e `listRows` (`:195`) sem chamador |
 | campaignTeamsService | 🟨 | `src/hooks/useCampaignTeams.ts`, `useCampaignTeamsDashboard.ts`, `CampaignTeamSplitTrail.tsx` | T: campaign_teams, campaign_team_members, campaign_team_split_batches, campaign_team_split_entries; V: profiles_public; RPC: recalc_campaign_teams, award_campaign_team_split, revert_campaign_team_split | `src/services/campaignTeamsService.ts:108,114,135,157,175,184,203,213,224,241,250,261,270,278,295,314` | `const db = supabase as any` (`:108`). 5 catches devolvem `[]`/Map vazio (`:122,142,167,196,287,304`) — erro de RLS vira "sem equipes". `listMembers` (`:184`) ignora erro do fetch de perfis |
-| celebrationsService | 🟨 | `src/hooks/useCelebrations.ts` | T: celebrations, profiles | `src/services/celebrationsService.ts:35,54,73,87,109,119,173` | `generateAnnualCelebrations` (`:117`), `updateProfileDates` (`:99`) e `getCelebrationIcon` (`:181`) **sem nenhum chamador** — aniversários/tempo de casa nunca são gerados pelo app (existe edge `birthday-celebrations`, não verificada neste lote) |
+| celebrationsService | 🟨 | `src/hooks/useCelebrations.ts` | T: celebrations, profiles | `src/services/celebrationsService.ts:35,54,73,87,109,119,173` | `updateProfileDates` (`:102`) e `generateAnnualCelebrations` (`:120`) agora têm gatilho: `src/components/profile/MyCelebrationDatesCard.tsx` (card de datas no perfil) e `useCelebrations` (gera o ano corrente uma vez por sessão). Resta `getCelebrationIcon` (`:189`) sem chamador |
 | certificationsService | 🟨 | `src/pages/CertificateVerify.tsx`, `src/components/CertificationsPanel.tsx`, `CertificateActions.tsx`, `src/hooks/useCertifications.ts` | T: certifications, user_certifications, team_members; RPC: verify_certificate | `src/services/certificationsService.ts:52,64,75,84,102,129,158,171,203,220,294,297,308,317,327,357` | **N+1 severo**: `getTeamCertificationStatus` (`:315-332`) faz 2 queries por membro e **rebusca a lista de certificações obrigatórias dentro do loop** (`:326`). Subquery `await` dentro do `.eq()` (`:296-303`). `validity_months * 30 dias` (`:167`) aproxima mês como 30 dias |
 | checkinsService | ✅ | `src/pages/Checkins.tsx`, `src/hooks/useCheckins.ts`, `CheckinCard.tsx`, `CheckinDetailDialog.tsx` | T: checkin_templates, checkins | `src/services/checkinsService.ts:58,74,92,113,131,156,177,195` | `.or()` com interpolação de string (`:76,94`) — valor vem de `auth.getUser()`, risco baixo. `getCheckinHistory` (`:193`) sem chamador |
 | churnPredictionService | ✅ | `src/components/ChurnPredictionPanel.tsx`, `src/hooks/useChurnPrediction.ts` | Edge: **churn-prediction** (→ `https://openrouter.ai/api/v1/chat/completions`) | `src/services/churnPredictionService.ts:34` | Sem fallback/mock — falha propaga corretamente |
@@ -588,8 +588,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 
 `duelsService.completeDuel` (`:247`) · `duelsService.updateDuelProgress` (`:226`) ·
 `leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
-`celebrationsService.generateAnnualCelebrations` (`:117`) ·
-`celebrationsService.updateProfileDates` (`:99`) · `celebrationsService.getCelebrationIcon` (`:181`) ·
+`celebrationsService.getCelebrationIcon` (`:189`) ·
 `auditService.getByDateRange` (`:124`) · `auditService.logProfileUpdate` (`:199`) ·
 `announcementsService.updateAnnouncement` (`:138`) · `aiCourseBuilderService.listMyJobs` (`:78`) ·
 `campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`) ·
@@ -656,8 +655,8 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   `feedback_questions` e `feedback_results` (schema B), **sem nenhum consumidor** e com
   `WITH CHECK (true)` nos INSERTs: DROP pendente (DDL = regra 8).
 - **Pesquisa de clima**: deixou de ser órfã — `climateSurveyService` é consumido por `src/hooks/useClimateSurveys.ts`, com telas em `src/pages/ClimateSurveys.tsx` e `src/pages/ClimateSurveyAdmin.tsx`.
-- **Celebrações automáticas**: `generateAnnualCelebrations` (`src/services/celebrationsService.ts:117`)
-  sem chamador — aniversários/tempo de casa não são gerados pelo app.
+- **Celebrações automáticas**: passaram a ter gatilho. `MyCelebrationDatesCard` grava `birth_date`/`hire_date`
+  (`src/services/celebrationsService.ts:102`) e `useCelebrations` gera o ano corrente ao abrir (`:120`).
 
 ### 5. N+1 em escala de produção nos painéis de gestão
 
