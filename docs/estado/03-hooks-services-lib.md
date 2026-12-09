@@ -110,7 +110,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useI18n.ts` (2h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 2 · `src/components/LanguageSelector.tsx:15` | — (sem I/O direto) | `src/hooks/useI18n.ts` · 3 módulos importam | i18n e uma casca. `I18nProvider` e montado em Providers.tsx:34 mas `useI18nContext` (linha 152) tem 0 consumidores; LanguageSelector.tsx:28 chama useI18n() direto, criando estado LOCAL proprio. Nenhum componente da app renderiza `t.*`. Trocar idioma não muda nada na tela. |
 | `useIpWhitelist.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/admin/IpWhitelistManager.tsx:2` | **T**: ip_access_logs, ip_whitelist<br>**RPC**: is_ip_whitelisted, log_ip_access | `src/hooks/useIpWhitelist.ts` · 1 módulos importam | — |
 | `useKeyboardShortcuts.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/KeyboardShortcutsHelp.tsx:3` | — (sem I/O direto) | `src/hooks/useKeyboardShortcuts.ts` · 1 módulos importam | — |
-| `useKudos.ts` (7h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 8 · `src/components/ProfileKudosSection.tsx:9` | **T**: kudos, kudos_badges, profiles | `src/hooks/useKudos.ts` · 3 módulos importam | useKudosGiven:78 e useDeleteKudos:123 mortos — não ha tela de kudos enviados nem de remocao. |
+| `useKudos.ts` (7h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 8 · `src/components/ProfileKudosSection.tsx:9` | **T**: kudos, kudos_badges, profiles | `src/hooks/useKudos.ts` · 3 módulos importam | — (8/8 hooks usados: `useKudosGiven`/`useDeleteKudos` ligados pela aba **Enviados** do perfil, com exclusão confirmada) |
 | `useLeaderboard.ts` (4h/4⬛) | 🗑️ REMOVIDO (PR #127) | 0 · — | — | — | Módulo removido: 4/4 hooks duplicavam `useProfiles.ts:54`, que é o que os componentes importam (`LiveLeaderboard.tsx:6`, `AnalyticsWidget.tsx:21`) com a mesma query e o mesmo `staleTime`. |
 | `useLeagues.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/components/LeagueCard.tsx:7` | **T**: league_history, league_members, leagues, profiles, user_leagues | `src/hooks/useLeagues.ts` · 3 módulos importam | — |
 | `useLightningQuiz.ts` (4h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 4 · `src/pages/LightningQuizPage.tsx:14` | **T**: lightning_quiz_sessions<br>**RPC**: answer_lightning_question, finish_lightning_round, start_lightning_round | `src/hooks/useLightningQuiz.ts` · 1 módulos importam | — |
@@ -232,8 +232,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useHighPotentials` | src/hooks/useHighPotentials.ts:5 |
 | `useTopHighPotentials` | src/hooks/useHighPotentials.ts:13 |
 | `useI18nContext` | src/hooks/useI18n.ts:152 |
-| `useKudosGiven` | src/hooks/useKudos.ts:78 |
-| `useDeleteKudos` | src/hooks/useKudos.ts:123 |
 | `useWeeklyLeaderboard` | src/hooks/useLeaderboard.ts:25 |
 | `useMonthlyLeaderboard` | src/hooks/useLeaderboard.ts:37 |
 | `useAllTimeLeaderboard` | src/hooks/useLeaderboard.ts:48 |

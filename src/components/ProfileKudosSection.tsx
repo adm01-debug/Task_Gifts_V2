@@ -1,12 +1,15 @@
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Filter, Calendar, Search } from "lucide-react";
+import { Heart, Filter, Calendar, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { AllSelectItem } from "@/components/ui/all-select-item";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useKudosReceived, useKudosBadges, useKudosCount } from "@/hooks/useKudos";
+import { useKudosReceived, useKudosGiven, useKudosBadges, useKudosCount, useDeleteKudos } from "@/hooks/useKudos";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { useAuth } from "@/hooks/useAuth";
+import { toast } from "@/components/ui/sonner";
 import { useProfiles } from "@/hooks/useProfiles";
 import { cn } from "@/lib/utils";
 import { formatDistanceToNow, subDays, subMonths, isAfter } from "date-fns";
@@ -18,15 +21,32 @@ interface ProfileKudosSectionProps {
 
 type PeriodFilter = "all" | "week" | "month" | "quarter";
 
+/** "Recebidos" e o que a pessoa ganhou; "Enviados" e o que ela deu (e pode apagar). */
+type AbaDeKudos = "recebidos" | "enviados";
+
 export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
+  const { user } = useAuth();
+  const souEu = !!user?.id && user.id === userId;
+  const [aba, setAba] = useState<AbaDeKudos>("recebidos");
+
   const { data: kudosReceived = [], isLoading } = useKudosReceived(userId);
+  // Só busca os enviados quando a aba esta aberta e a tela e do proprio dono:
+  // o que cada um deu aos outros nao precisa viajar em toda visita ao perfil.
+  const { data: kudosGiven = [], isLoading: carregandoEnviados } = useKudosGiven(aba === "enviados" && souEu ? userId : "");
   const { data: badges = [] } = useKudosBadges();
   const { data: kudosCount } = useKudosCount(userId);
   const { data: profiles = [] } = useProfiles();
-  
+  const excluirKudos = useDeleteKudos();
+  const [kudosAEcluir, setKudosAEcluir] = useState<string | null>(null);
+
   const [selectedBadge, setSelectedBadge] = useState<string>("all");
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const listaAtual = aba === "recebidos" ? kudosReceived : kudosGiven;
+  const carregandoLista = aba === "recebidos" ? isLoading : carregandoEnviados;
+  /** Coluna da pessoa do outro lado da linha: quem enviou (recebidos) ou quem recebeu (enviados). */
+  const campoDaOutraPessoa = aba === "recebidos" ? "from_user_id" : "to_user_id";
 
   const getProfileName = (profileId: string) => {
     const profile = profiles.find(p => p.id === profileId);
@@ -45,7 +65,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
 
   // Filter kudos based on selections
   const filteredKudos = useMemo(() => {
-    let filtered = [...kudosReceived];
+    let filtered = [...listaAtual];
 
     // Filter by badge
     if (selectedBadge !== "all") {
@@ -79,12 +99,12 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
       const query = searchQuery.toLowerCase();
       filtered = filtered.filter(k => 
         k.message.toLowerCase().includes(query) ||
-        getProfileName(k.from_user_id).toLowerCase().includes(query)
+        getProfileName(k[campoDaOutraPessoa]).toLowerCase().includes(query)
       );
     }
 
     return filtered;
-  }, [kudosReceived, selectedBadge, selectedPeriod, searchQuery, profiles]);
+  }, [listaAtual, selectedBadge, selectedPeriod, searchQuery, profiles, campoDaOutraPessoa]);
 
   // Group badges by category for the filter
   const _badgesByCategory = useMemo(() => {
@@ -113,13 +133,34 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
               <Heart className="w-4 h-4 text-pink-500" />
             </div>
             <div>
-              <h3 className="font-bold">Reconhecimentos recebidos</h3>
+              <h3 className="font-bold">{aba === "recebidos" ? "Reconhecimentos recebidos" : "Reconhecimentos enviados"}</h3>
               <p className="text-xs text-muted-foreground">
                 {kudosCount?.received || 0} kudos recebidos • {kudosCount?.given || 0} dados
               </p>
             </div>
           </div>
         </div>
+
+        {/* Abas: o que a pessoa ganhou x o que ela deu (e pode apagar) */}
+        {souEu && (
+          <div className="flex gap-1 mb-4 p-1 rounded-lg bg-muted w-fit" role="tablist" aria-label="Reconhecimentos">
+            {(["recebidos", "enviados"] as const).map((valor) => (
+              <button
+                key={valor}
+                type="button"
+                role="tab"
+                aria-selected={aba === valor}
+                onClick={() => setAba(valor)}
+                className={cn(
+                  "px-3 py-1.5 rounded-md text-xs font-medium transition-colors",
+                  aba === valor ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {valor === "recebidos" ? "Recebidos" : "Enviados"}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2">
@@ -172,7 +213,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
 
       {/* Kudos List */}
       <ScrollArea className="max-h-96">
-        {isLoading ? (
+        {carregandoLista ? (
           <div className="p-4 space-y-4">
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex items-start gap-3">
@@ -193,8 +234,10 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
           <div className="p-8 text-center">
             <Heart className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
             <p className="text-sm text-muted-foreground">
-              {kudosReceived.length === 0 
-                ? "Nenhum reconhecimento recebido ainda" 
+              {listaAtual.length === 0
+                ? aba === "recebidos"
+                  ? "Nenhum reconhecimento recebido ainda"
+                  : "Você ainda não enviou nenhum reconhecimento"
                 : "Nenhum resultado para os filtros selecionados"}
             </p>
           </div>
@@ -215,16 +258,16 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
                     className="p-4 hover:bg-muted/30 transition-colors"
                   >
                     <div className="flex items-start gap-3">
-                      {/* Sender Avatar */}
+                      {/* Avatar da pessoa do outro lado da linha */}
                       <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-sm font-bold text-primary-foreground shrink-0">
-                        {getProfileInitial(kudos.from_user_id)}
+                        {getProfileInitial(kudos[campoDaOutraPessoa])}
                       </div>
 
                       {/* Content */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
                           <span className="font-semibold text-sm">
-                            {getProfileName(kudos.from_user_id)}
+                            {getProfileName(kudos[campoDaOutraPessoa])}
                           </span>
                           {badge && (
                             <span 
@@ -250,6 +293,20 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
                           {badge.icon}
                         </div>
                       )}
+
+                      {/* Quem enviou pode apagar o que enviou (RLS ja limita ao autor) */}
+                      {aba === "enviados" && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          aria-label={`Excluir reconhecimento para ${getProfileName(kudos[campoDaOutraPessoa])}`}
+                          className="shrink-0 text-muted-foreground hover:text-destructive"
+                          onClick={() => setKudosAEcluir(kudos.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </motion.div>
                 );
@@ -260,7 +317,7 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
       </ScrollArea>
 
       {/* Summary Footer */}
-      {kudosReceived.length > 0 && (
+      {aba === "recebidos" && kudosReceived.length > 0 && (
         <div className="p-3 border-t border-border bg-muted/30">
           <div className="flex flex-wrap gap-2 justify-center">
             {badges.slice(0, 5).map((badge) => {
@@ -282,6 +339,27 @@ export const ProfileKudosSection = ({ userId }: ProfileKudosSectionProps) => {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!kudosAEcluir}
+        onOpenChange={(aberto) => { if (!aberto) setKudosAEcluir(null); }}
+        title="Excluir reconhecimento?"
+        description="O elogio sai do seu perfil e do feed do time para todos. Esta ação não pode ser desfeita."
+        confirmText="Excluir"
+        loadingText="Excluindo…"
+        variant="danger"
+        loading={excluirKudos.isPending}
+        onConfirm={() => {
+          if (!kudosAEcluir) return;
+          excluirKudos.mutate(kudosAEcluir, {
+            onSuccess: () => {
+              toast.success("Reconhecimento excluído.");
+              setKudosAEcluir(null);
+            },
+            onError: () => toast.error("Não foi possível excluir o reconhecimento."),
+          });
+        }}
+      />
     </motion.div>
   );
 };
