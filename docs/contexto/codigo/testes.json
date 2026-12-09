@@ -3751,11 +3751,11 @@
   {
    "arquivo": "src/test/realtimeStatusReconexao.test.ts",
    "tipo": "unit",
-   "linhas": 30,
+   "linhas": 50,
    "testa": [
     "src/lib/realtimeStatus.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/test/reauthAcoesSensiveis160.test.tsx",

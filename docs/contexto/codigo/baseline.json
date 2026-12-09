@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "876e0c429c98b8d10ba87abe05558652363cb654",
+  "commit": "5b1d844342fddb143b699c17a8c01e309f9e32e1",
   "branch": "main",
-  "data_commit": "2026-12-09T13:52:14-03:00",
+  "data_commit": "2026-12-09T13:55:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5b1d844",
+    "data": "2026-12-09",
+    "assunto": "fix(realtime): cleanup nao deve logar canal caiu nem revalidar queries (#694)"
+   },
+   {
+    "sha": "c8e0708",
+    "data": "2026-12-09",
+    "assunto": "fix(csp): font-src sem data: bloqueava fonte embutida no navegador (#693)"
+   },
    {
     "sha": "876e0c4",
     "data": "2026-12-09",
@@ -121,16 +131,6 @@
     "sha": "2a7b606",
     "data": "2026-12-09",
     "assunto": "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)"
-   },
-   {
-    "sha": "07ae1dd",
-    "data": "2026-12-09",
-    "assunto": "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)"
-   },
-   {
-    "sha": "168e841",
-    "data": "2026-12-09",
-    "assunto": "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)"
    }
   ],
   "arquivos_mudados_7d": 2254,
@@ -152,16 +152,16 @@
     "mudancas": 60
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 48
-   },
-   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 48
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/navigation",
     "mudancas": 47
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 46
    },
    {
     "pasta": "src/components/engagement",
@@ -192,7 +192,7 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/components/auth",
+    "pasta": "src/components/dashboard",
     "mudancas": 30
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 26
+    "mudancas": 24
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2197,
   "arquivos_codigo": 1721,
-  "linhas_codigo": 302894,
+  "linhas_codigo": 302932,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 155,
-   "linhas": 17799
+   "linhas": 17810
   },
   "src/i18n": {
    "arquivos": 2,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 149,
-   "linhas": 25416
+   "linhas": 25423
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 551,
-   "linhas": 69674
+   "linhas": 69694
   },
   "src/types": {
    "arquivos": 2,

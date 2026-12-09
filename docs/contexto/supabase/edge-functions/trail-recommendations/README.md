@@ -4,7 +4,7 @@
 |---|---|
 | nome | trail-recommendations |
 | status | ACTIVE |
-| versão | 13 |
+| versão | 14 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
 | import_map |  |

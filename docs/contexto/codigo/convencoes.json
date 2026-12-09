@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(realtime): cleanup nao deve logar canal caiu nem revalidar queries (#694)",
+   "fix(csp): font-src sem data: bloqueava fonte embutida no navegador (#693)",
    "fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)",
    "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)",
-   "chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)",
-   "docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)",
-   "feat(duelos): encerra e paga o premio no servidor (#650)"
+   "chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
