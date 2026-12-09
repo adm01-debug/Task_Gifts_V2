@@ -765,11 +765,13 @@ classes completas em campos literais — `cardClass`, `iconBgClass`, `iconClass`
 estática. As cores também passaram a vir dos tokens de estado (`primary`, `success`, `destructive`,
 `warning`) em vez da paleta crua, como exige `src/test/coresSemanticas91.test.ts`.
 
-**4. `TeamCompetencyDashboard` — metade resolvida, metade aberta.** Revalidado em 2026-12-08.
-~~A chamada da edge function usava a chave publicável~~ — hoje usa `invokeEdgeSafe("trail-recommendations", …)`
-(`TeamCompetencyDashboard.tsx:69-71`), que envia o JWT da sessão e traduz 401/429/402 em PT-BR.
-**Continua aberto:** `:44` `profilesService.getTopByLevel(20)` segue como fonte da "equipe" do gestor —
-qualquer gestor vê os 20 maiores níveis da organização, não seus liderados.
+**4. ~~`TeamCompetencyDashboard` trata o top-20 global como "minha equipe" e chama edge com a chave publicável~~ — RESOLVIDO em 2026-12-08.**
+A chamada da edge function passou a usar `invokeEdgeSafe("trail-recommendations", …)`
+(`TeamCompetencyDashboard.tsx:81-83`) — JWT da sessão, 401/429/402 em PT-BR — numa etapa anterior.
+A fonte da equipe também foi corrigida: saiu `profilesService.getTopByLevel(20)` (os 20 maiores níveis
+da organização, sem filtro) e entrou `useAllTeamMembers()` cruzado com `useProfiles()`
+(`:43-51`) — a lista agora são os `team_members` de fato cadastrados, com os perfis já em cache pelo
+`ManagerDashboard`. `src/test/equipeRealGestor.test.ts` guarda a regressão.
 
 **5. ~373 linhas mortas em 3 arquivos, um deles duplicando lógica ativa.**
 - `dashboard/DashboardTabs.tsx` (163 linhas): zero consumidores, nem sequer exportado por `dashboard/index.ts`; contém `useState(() => { … setActiveTab(saved) })` (`:152-157`) usado como se fosse `useEffect` — set-state dentro do inicializador.
