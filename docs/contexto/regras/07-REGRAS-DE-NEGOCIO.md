@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0fd2b7ea0` · branch `main` · 2026-12-09 15:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e1cca7f45` · branch `main` · 2026-12-09 15:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| … +270 linhas — lista completa em `context.json` | | | | | | |
+| … +269 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -982,6 +982,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_department_rankings` | Ranking exige usuario autenticado | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
 | `get_department_rankings` | Periodo invalido: % | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
 | `open_lucky_drop` | sessao expirada | `supabase/migrations/20261237060000_lucky_drop_no_servidor.sql` |
+| `fechar_ciclo_ligas` | fechar_ciclo_ligas: apenas admin | `supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql` |
+| `unlock_avatar_item` | sessao expirada | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | item indisponivel | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | perfil nao encontrado | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | nivel insuficiente para este item | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | sequencia insuficiente para este item | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | conquista necessaria ainda nao desbloqueada | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | item sem preco definido | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | coins insuficientes | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `unlock_avatar_item` | item de evento indisponivel | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `initialize_avatar_defaults` | nao autenticado | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: sessao expirada | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: p_user_id obrigatorio | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: p_xp deve ser positivo | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3922,7 +3937,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5817 testes em 562 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5812 testes em 562 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3935,13 +3950,13 @@ _nenhum item encontrado_
 | `src/test/wagerIntegrity.test.ts` | 45 | accuracyZScore · retorna 0 sem amostra · retorna 0 para baseline degenerada · é zero quando a acurácia bate exatamente o acaso … |
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
-| `src/test/avatarService.test.ts` | 41 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
 | `src/test/duelsService.test.ts` | 41 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/engagementReportsService.test.ts` | 40 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
 | `src/test/positionsService.test.ts` | 39 | positionsService — cargos · lista cargos ordenados por nome · lista vazia vira [] · cargos ativos filtram por is_active … |
+| `src/test/avatarService.test.ts` | 38 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
 | `src/test/twoFactorService.test.ts` | 36 | twoFactorService.getSettings · busca as configurações do usuário · não expõe segredo nem códigos de recuperação · sem configuração devolve null … |
@@ -3965,13 +3980,13 @@ _nenhum item encontrado_
 | `src/test/weeklyChallengesService.test.ts` | 30 | weeklyChallengesService — semanas · cria o desafio com segunda e domingo da semana corrente (fuso de Brasília) · o desafio nasce zerado e com os XP iniciais · domingo à noite ainda pertence à mesma semana … |
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
-| `src/test/leaguesService.test.ts` | 29 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/missionsService.test.ts` | 29 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/onboardingService.test.ts` | 29 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
 | `src/test/pdiService.test.ts` | 29 | pdiService — modelos · lista apenas modelos ativos, em ordem alfabética · filtra por categoria quando informada · lista vazia vira [] … |
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
 | `src/test/auditService.test.ts` | 27 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
+| `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/actionPlansService.test.ts` | 26 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/autoChallengesService.test.ts` | 26 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/departmentWarAdminService.test.ts` | 26 | departmentWarAdminService.departmentOptions · mapeia departamentos em ordem alfabética com efetivo zerado · lista vazia vira array vazio · erro é registrado e propagado … |

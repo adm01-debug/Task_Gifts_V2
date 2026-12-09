@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0fd2b7ea0` · branch `main` · 2026-12-09 15:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e1cca7f45` · branch `main` · 2026-12-09 15:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -231,7 +231,7 @@
 | `trail_prerequisites` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: true | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) |
 | `user_achievements` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — | — |
 | `user_avatar_config` | enabled | public: true | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
-| `user_avatar_items` | enabled | public: true<br>public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — | — |
+| `user_avatar_items` | enabled | public: true<br>public: (auth.uid() = user_id) | — | — | — |
 | `user_cards` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) |
 | `user_certifications` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | — |
 | `user_challenges` | enabled | public: (auth.uid() = user_id) | authenticated: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
@@ -429,6 +429,7 @@
 - `acknowledge_security_alert`
 - `acknowledge_security_digest`
 - `add_coins`
+- `add_league_weekly_xp`
 - `add_xp`
 - `admin_profile_directory`
 - `advance_board_trail`
@@ -500,6 +501,7 @@
 - `enqueue_push`
 - `expire_card_trades`
 - `expire_climate_surveys`
+- `fechar_ciclo_ligas`
 - `finish_lightning_round`
 - `finish_memory_session`
 - `generate_action_plan_from_factor`
@@ -583,6 +585,7 @@
 - `increment_streak`
 - `increment_user_xp_coins`
 - `ingest_war_event`
+- `initialize_avatar_defaults`
 - `is_country_allowed`
 - `is_department_manager`
 - `is_ip_blocked`
@@ -675,6 +678,7 @@
 - `trigger_dispatch_critical_alert`
 - `trim_push_sync_events`
 - `unblock_board_players`
+- `unlock_avatar_item`
 - `update_certification_statuses`
 - `user_has_passkeys`
 - `user_wants_email_notification`
@@ -723,7 +727,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | select | `weekly_challenges`, `organizations` |
 | grant | anon, authenticated, service_role | execute | `get_2fa_status`, `user_has_passkeys`, `request_password_reset_by_email`, `request_password_reset_by_email`, `reset_password_with_token`, `request_password_reset_by_email`, `reset_password_with_token` |
 | grant | authenticated | delete | `pdi_mentors`, `ai_course_jobs`, `checkins`, `climate_question_answers`, `climate_survey_responses`, `development_plans`, `direct_duels`, `feedback_evaluations`, `feedback_requests`, `lucky_wheel_whatif_snapshots`, `mentorship_mission_progress`, `mentorship_pairs`, `mentorship_requests`, `module_progress`, `new_device_alerts` … +17 |
-| grant | authenticated | execute | `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`, `generate_engagement_snapshot`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `get_quiz_category_stats`, `get_webhook_delivery_hourly_24h`, `get_alert_mttr_by_type_7d`, `get_alert_heatmap_30d`, `get_security_digest_history` … +127 |
+| grant | authenticated | execute | `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`, `generate_engagement_snapshot`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `get_quiz_category_stats`, `get_webhook_delivery_hourly_24h`, `get_alert_mttr_by_type_7d`, `get_alert_heatmap_30d`, `get_security_digest_history` … +130 |
 | grant | authenticated | insert | `user_challenges`, `ux_events` |
 | grant | authenticated | insert, delete | `organizations`, `session_logs` |
 | grant | authenticated | insert, update, delete | `boss_battles`, `boss_win_rate_goals`, `memory_decks`, `memory_pairs`, `api_request_logs`, `auction_admin_events`, `auction_bids`, `bingo_cards`, `bingo_marks`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards`, `campaign_team_split_batches`, `campaign_team_split_entries` … +36 |
@@ -736,7 +740,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | update | `organizations`, `activity_reactions`, `ai_coach_messages`, `kudos`, `pdi_mentors`, `query_telemetry` |
 | grant | authenticated | update, delete | `action_plan_updates`, `announcement_reads`, `attendance_records`, `audit_logs`, `bitrix24_webhook_logs`, `campaign_progress_events`, `engagement_answers`, `enps_responses`, `feedback_responses`, `feedback_results`, `geo_access_logs`, `goal_updates`, `league_history`, `opinion_responses`, `org_theme_history` … +8 |
 | grant | authenticated | usage, select | `ux_events_id_seq` |
-| grant | authenticated, anon | select | `profiles_public`, `profiles_public` |
+| grant | authenticated, anon | select | `profiles_public`, `profiles_public`, `user_avatar_items` |
 | grant | authenticated, service_role | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups` |
 | grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +72 |
 | grant | service_role | all | `runbook_executions`, `sla_targets`, `postmortems`, `postmortem_actions`, `executive_monthly_reports`, `ai_course_jobs`, `organizations`, `org_members`, `org_theme_history`, `sales_campaigns`, `campaign_participants`, `campaign_progress_events`, `push_subscriptions`, `push_notification_logs`, `engagement_factors` … +78 |
@@ -746,9 +750,9 @@ Middleware matcher (Next.js): nenhum
 | grant | service_role, authenticated | execute | `get_security_stats`, `log_login_attempt`, `get_nine_box_distribution`, `get_department_metrics`, `get_monthly_trends`, `get_executive_metrics` |
 | revoke | PUBLIC | all | `get_security_digest_history`, `get_reliability_slo`, `get_reliability_timeline`, `acknowledge_security_alert`, `log_runbook_step`, `get_incident_metrics`, `get_incident_metrics`, `recalc_campaign_progress`, `close_expired_sales_campaigns`, `user_wants_in_app_notification`, `close_expired_sales_campaigns`, `user_wants_push_notification`, `user_wants_email_notification`, `enqueue_push`, `claim_push_outbox` … +24 |
 | revoke | PUBLIC | execute | `cleanup_old_security_logs`, `public`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `get_security_stats`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task` … +29 |
-| revoke | PUBLIC, anon | all | `generate_executive_monthly_report`, `generate_action_plan_from_factor`, `generate_action_plan_from_nr1_category`, `get_engagement_nps_history`, `get_engagement_pillar_benchmark`, `get_engagement_pillar_benchmark`, `trim_push_sync_events`, `revoke_push_device`, `can_handle_opinion`, `get_opinion_feed`, `toggle_opinion_support`, `respond_to_opinion`, `set_opinion_status`, `generate_action_plan_from_opinion`, `revoke_push_device` … +117 |
+| revoke | PUBLIC, anon | all | `generate_executive_monthly_report`, `generate_action_plan_from_factor`, `generate_action_plan_from_nr1_category`, `get_engagement_nps_history`, `get_engagement_pillar_benchmark`, `get_engagement_pillar_benchmark`, `trim_push_sync_events`, `revoke_push_device`, `can_handle_opinion`, `get_opinion_feed`, `toggle_opinion_support`, `respond_to_opinion`, `set_opinion_status`, `generate_action_plan_from_opinion`, `revoke_push_device` … +120 |
 | revoke | PUBLIC, anon | execute | `get_webhook_delivery_stats_24h`, `get_webhook_delivery_hourly_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `get_error_budget_30d`, `get_burn_rate`, `get_burn_rate`, `is_org_admin`, `is_org_member`, `get_active_engagement_cycle`, `assign_engagement_questions`, `submit_engagement_answer`, `get_engagement_cycle_progress`, `engagement_min_respondents`, `get_engagement_pillar_scores` … +20 |
-| revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +35 |
+| revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +36 |
 | revoke | PUBLIC, anon, authenticated | execute | `validate_reset_token`, `generate_certificate_code`, `ingest_war_event`, `war_hook_task_scores`, `war_hook_attendance`, `war_hook_trail_enrollments`, `war_hook_module_progress`, `war_hook_quiz_scores`, `war_hook_kudos`, `validate_reset_token`, `claim_push_outbox`, `increment_push_failures`, `reset_push_failures`, `user_wants_push_notification`, `get_passkeys_by_email` … +29 |
 | revoke | anon | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups`, `public`, `public`, `profiles_public`, `_climate_recompute_pillar_scores`, `climate_recalculate_pillar_scores`, `climate_survey_enps`, `climate_submit_response`, `approve_password_reset` … +5 |
 | revoke | anon | execute | `get_lucky_wheel_prizes_display`, `reset_login_attempts`, `is_org_admin`, `is_org_member`, `can_handle_opinion`, `generate_certificate_code` |
@@ -758,14 +762,14 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated | select | `webhook_delivery_stats_24h` |
 | revoke | authenticated | all | `profiles_public`, `_climate_recompute_pillar_scores` |
 | revoke | authenticated | delete | `action_plan_updates`, `ai_course_jobs`, `announcement_reads`, `api_request_logs`, `attendance_records`, `auction_admin_events`, `auction_bids`, `audit_logs`, `bingo_cards`, `bingo_marks`, `bitrix24_webhook_logs`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards` … +86 |
-| revoke | authenticated | execute | `approve_password_reset`, `reject_password_reset`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `apply_task_penalty`, `get_quiz_category_stats` |
+| revoke | authenticated | execute | `approve_password_reset`, `reject_password_reset`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `apply_task_penalty`, `get_quiz_category_stats`, `spend_coins` |
 | revoke | authenticated | insert | `api_request_logs`, `auction_admin_events`, `auction_bids`, `bingo_cards`, `bingo_marks`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards`, `campaign_team_split_batches`, `campaign_team_split_entries`, `card_packs`, `card_set_claims`, `card_trades`, `department_war_contributions` … +33 |
 | revoke | authenticated | insert, update, delete, truncate | `shop_purchases` |
 | revoke | authenticated | select | `profiles` |
 | revoke | authenticated | select, delete, truncate | `profiles` |
 | revoke | authenticated | update | `action_plan_updates`, `activity_reactions`, `ai_coach_messages`, `announcement_reads`, `api_request_logs`, `attendance_records`, `auction_admin_events`, `auction_bids`, `audit_logs`, `bingo_cards`, `bingo_marks`, `bitrix24_webhook_logs`, `board_moves`, `board_player_states`, `boss_battle_damage` … +59 |
 | revoke | authenticated, anon | all | `webhook_delivery_stats_24h`, `leaderboard_cache` |
-| revoke | authenticated, anon | insert, update, delete | `attendance_records`, `attendance_streaks` |
+| revoke | authenticated, anon | insert, update, delete | `attendance_records`, `attendance_streaks`, `user_avatar_items` |
 | revoke | public, anon | all | `unblock_board_players`, `list_stuck_board_players`, `unblock_board_players`, `unblock_board_players`, `unblock_board_players` |
 
 ## Riscos de acesso detectados

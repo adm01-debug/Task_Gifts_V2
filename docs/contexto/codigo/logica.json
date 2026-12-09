@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13340,
+   "linhas": 13357,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4249,10 +4249,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
-    "components",
-    "services"
+    "components"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -5696,14 +5695,15 @@
     "avatarService"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 206,
    "tabelas": [
     "avatar_items",
     "user_avatar_config",
     "user_avatar_items"
    ],
    "rpcs": [
-    "spend_coins"
+    "initialize_avatar_defaults",
+    "unlock_avatar_item"
    ],
    "edges": [],
    "env": [],
@@ -6941,14 +6941,16 @@
     "leaguesService"
    ],
    "export_default": null,
-   "linhas": 346,
+   "linhas": 337,
    "tabelas": [
     "league_history",
     "leagues",
     "profiles",
     "user_leagues"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "add_league_weekly_xp"
+   ],
    "edges": [],
    "env": [],
    "externos": [],

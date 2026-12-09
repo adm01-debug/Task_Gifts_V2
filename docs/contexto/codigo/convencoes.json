@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (10)",
+   "scripts/db-tests (12)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ligas): credita XP semanal pelo servidor (#683)",
+   "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)",
+   "feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)",
    "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)",
-   "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)",
-   "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)",
-   "fix(storybook): build volta a compilar e ganha scripts (#685)",
-   "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)"
+   "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

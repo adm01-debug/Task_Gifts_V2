@@ -561,11 +561,11 @@
   {
    "arquivo": "src/test/avatarService.test.ts",
    "tipo": "unit",
-   "linhas": 332,
+   "linhas": 304,
    "testa": [
     "src/services/avatarService.ts"
    ],
-   "casos": 33
+   "casos": 30
   },
   {
    "arquivo": "src/test/avisoDescartarRascunho.test.tsx",
@@ -2331,12 +2331,12 @@
   {
    "arquivo": "src/test/leaguesService.test.ts",
    "tipo": "unit",
-   "linhas": 283,
+   "linhas": 268,
    "testa": [
     "src/lib/semanaLiga.ts",
     "src/services/leaguesService.ts"
    ],
-   "casos": 28
+   "casos": 26
   },
   {
    "arquivo": "src/test/levels.test.ts",
@@ -3426,7 +3426,7 @@
   {
    "arquivo": "src/test/profilesServiceEconomyKind.test.ts",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 52,
    "testa": [
     "src/services/profilesService.ts"
    ],
@@ -4819,7 +4819,7 @@
   {
    "arquivo": "src/test/unit-legado/leagues.test.ts",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 90,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/leaguesService.ts"

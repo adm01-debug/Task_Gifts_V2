@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f0fd2b7ea0d82b592cc46f64c65319bd117ed0c7",
+  "commit": "4e1cca7f45538192d9a4379b854f3a0de49d253d",
   "branch": "main",
-  "data_commit": "2026-12-09T12:17:52-03:00",
+  "data_commit": "2026-12-09T12:19:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4e1cca7",
+    "data": "2026-12-09",
+    "assunto": "fix(ligas): credita XP semanal pelo servidor (#683)"
+   },
+   {
+    "sha": "8796ebf",
+    "data": "2026-12-09",
+    "assunto": "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)"
+   },
+   {
+    "sha": "e467eee",
+    "data": "2026-12-09",
+    "assunto": "feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)"
+   },
    {
     "sha": "f0fd2b7",
     "data": "2026-12-09",
@@ -116,24 +131,9 @@
     "sha": "9de05f9",
     "data": "2026-12-09",
     "assunto": "feat(auditoria): filtro por ação consulta o banco em vez dos 500 recentes (#664)"
-   },
-   {
-    "sha": "bdf91f9",
-    "data": "2026-12-09",
-    "assunto": "feat(campanha): linhas recusadas na importação com motivo (#661)"
-   },
-   {
-    "sha": "8b73070",
-    "data": "2026-12-09",
-    "assunto": "fix(perfil): atividade recente busca os eventos do proprio usuario (#662)"
-   },
-   {
-    "sha": "f828624",
-    "data": "2026-12-09",
-    "assunto": "feat(auditoria): historico completo de uma entidade na tabela de logs (#663)"
    }
   ],
-  "arquivos_mudados_7d": 2246,
+  "arquivos_mudados_7d": 2251,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 28
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 29
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "arquivo": "src/App.tsx",
     "mudancas": 27
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -246,10 +246,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/lib/routes.ts",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 13
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/lib/routes.ts",
     "mudancas": 12
    },
    {
@@ -272,10 +272,6 @@
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 11
    },
    {
     "arquivo": "src/components/PeerRecognition.tsx",
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/services/profilesService.ts",
+    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2189,
+  "arquivos_total": 2194,
   "arquivos_codigo": 1719,
-  "linhas_codigo": 302541,
+  "linhas_codigo": 302490,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 245,
-  "migrations": 337,
-  "cron_jobs": 41,
+  "migrations": 340,
+  "cron_jobs": 42,
   "testes": 579,
   "workflows": 7,
-  "scripts": 33,
+  "scripts": 35,
   "docs_md": 67
  },
  "por_pasta": {
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13396
+   "linhas": 13413
   },
   "src/lib": {
    "arquivos": 149,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24231
+   "linhas": 24201
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 551,
-   "linhas": 69664
+   "linhas": 69626
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13340
+   "linhas": 13357
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1459,
+  "any": 1460,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -661,6 +661,7 @@
    "TeamChallenges"
   ],
   "scripts_orfaos": [
+   "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
    "scripts/db-tests/ponto-no-servidor.sql"
   ],

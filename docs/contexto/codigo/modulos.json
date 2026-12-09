@@ -776,6 +776,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -874,6 +875,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -918,7 +920,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -931,6 +932,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -1920,6 +1922,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -2018,6 +2021,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -2062,7 +2066,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -2075,6 +2078,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -2287,6 +2291,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "attendance_check_in",
     "attendance_check_out",
@@ -2411,6 +2416,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "cancel_auction",
@@ -2926,6 +2932,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "apply_campaign_import",
@@ -3138,6 +3145,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -3223,6 +3231,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -3632,6 +3641,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "attendance_check_in",
@@ -4014,6 +4024,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -4205,6 +4216,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_mission_reward",
     "claim_seasonal_reward",
@@ -4492,6 +4504,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_mission_reward",
     "claim_seasonal_reward",
@@ -5362,6 +5375,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -5460,6 +5474,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -5504,7 +5519,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -5517,6 +5531,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -6371,6 +6386,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -6469,6 +6485,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -6513,7 +6530,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -6526,6 +6542,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -6764,6 +6781,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -6924,6 +6942,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -7062,6 +7081,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -7310,6 +7330,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_mission_reward",
     "claim_seasonal_reward",
@@ -7817,6 +7838,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "claim_seasonal_reward",
@@ -7934,6 +7956,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "claim_seasonal_reward",
@@ -8726,6 +8749,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -8824,6 +8848,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -8868,7 +8893,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -8881,6 +8905,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -9108,6 +9133,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -9347,6 +9373,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_mission_reward",
     "claim_seasonal_reward",
@@ -9468,6 +9495,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -9944,6 +9972,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "claim_seasonal_reward",
     "complete_quest_assignment",
@@ -11277,6 +11306,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -11356,6 +11386,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_stuck_board_players",
@@ -11392,7 +11423,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -11405,6 +11435,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -11656,7 +11687,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13357,
+   "linhas": 13374,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12444,6 +12475,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -12542,6 +12574,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -12586,7 +12619,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -12599,6 +12631,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -12793,6 +12826,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "attendance_check_in",
     "attendance_check_out",
@@ -13701,6 +13735,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -13800,6 +13835,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -13847,7 +13883,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -13860,6 +13895,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -14085,7 +14121,7 @@
    "modulo": "services",
    "arquivos": 106,
    "testes": 0,
-   "linhas": 23661,
+   "linhas": 23631,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14287,6 +14323,7 @@
    ],
    "rpcs": [
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -14368,6 +14405,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -14407,7 +14445,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -14420,6 +14457,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"
@@ -14625,6 +14663,7 @@
     ],
     "rpcs": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "advance_board_trail",
@@ -14706,6 +14745,7 @@
      "increment_announcement_views",
      "increment_quests_completed",
      "increment_streak",
+     "initialize_avatar_defaults",
      "is_ip_whitelisted",
      "join_tournament",
      "list_external_api_keys",
@@ -14745,7 +14785,6 @@
      "settle_boss_battle",
      "settle_department_war",
      "settle_prediction_market",
-     "spend_coins",
      "spin_lucky_wheel",
      "start_lightning_round",
      "start_memory_session",
@@ -14758,6 +14797,7 @@
      "toggle_opinion_support",
      "transition_prediction_market",
      "unblock_board_players",
+     "unlock_avatar_item",
      "user_has_passkeys",
      "user_wants_in_app_notification",
      "verify_certificate"
@@ -15636,6 +15676,7 @@
    "rpcs": [
     "acknowledge_security_alert",
     "add_coins",
+    "add_league_weekly_xp",
     "add_xp",
     "admin_profile_directory",
     "advance_board_trail",
@@ -15734,6 +15775,7 @@
     "increment_announcement_views",
     "increment_quests_completed",
     "increment_streak",
+    "initialize_avatar_defaults",
     "is_ip_whitelisted",
     "join_tournament",
     "list_external_api_keys",
@@ -15778,7 +15820,6 @@
     "settle_boss_battle",
     "settle_department_war",
     "settle_prediction_market",
-    "spend_coins",
     "spin_lucky_wheel",
     "start_lightning_round",
     "start_memory_session",
@@ -15791,6 +15832,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
     "verify_certificate"

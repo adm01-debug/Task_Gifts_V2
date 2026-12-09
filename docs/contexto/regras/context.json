@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f0fd2b7ea0d82b592cc46f64c65319bd117ed0c7",
+  "sha": "4e1cca7f45538192d9a4379b854f3a0de49d253d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 15:23 UTC",
-  "files_total": 2200,
-  "code_files": 2074,
-  "code_lines": 350404
+  "generated_at": "2026-12-09 15:42 UTC",
+  "files_total": 2205,
+  "code_files": 2079,
+  "code_lines": 351023
  },
  "version": "1.3.2",
- "facts_hash": "6d3fb5436c0b2a2c",
+ "facts_hash": "8c06e38d0bb65a53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 868,
    ".tsx": 821,
-   ".sql": 349,
+   ".sql": 354,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -25626,16 +25626,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own avatar items",
-    "table": "user_avatar_items",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view others avatar items for display",
     "table": "user_avatar_items",
     "cmd": "SELECT",
@@ -32583,6 +32573,92 @@
      "v_peso_total"
     ]
    },
+   "fechar_ciclo_ligas": {
+    "args": "p_week date DEFAULT NULL",
+    "returns": "TABLE (promovidos integer, rebaixados integer, semana date)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_semana date := COALESCE( p_week, date_trunc('week', (now() AT TIME ZONE 'America/Sao_Paulo')::date - 7)::date ); v_semana_nova date := GREATEST( v_semana + 7, date_trunc('week', (now() AT TIME ZONE 'America/Sao_Paulo')::date)::date ); v_pro integer := 0; v_dem integer := 0; r record; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'fechar_ciclo_ligas: apenas admin'; END IF; FOR r IN WITH ciclo AS ( SELECT ul.user_id, ul.league_id, ul.weekly_xp, l.tier, l.promotion_slots, l.demotion_slots, row_number() OVER ( PARTITION BY ul.league_id ORDER BY ul.weekly_xp DESC, ul.created_at ASC, ul.user_id ASC ) AS posicao, count(*) OVER (PARTITION …",
+    "raises": [
+     "fechar_ciclo_ligas: apenas admin"
+    ],
+    "tables": [
+     "ciclo",
+     "league_history",
+     "leagues",
+     "user_leagues"
+    ]
+   },
+   "unlock_avatar_item": {
+    "args": "p_item_id uuid",
+    "returns": "TABLE (\n  item_id uuid,\n  price_paid integer,\n  coins_restantes integer,\n  already_owned boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_item public.avatar_items%ROWTYPE; v_perfil public.profiles%ROWTYPE; v_preco integer; v_coins integer; v_conquista boolean; v_gravou boolean; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao expirada'; END IF; SELECT * INTO v_item FROM public.avatar_items ai WHERE ai.id = p_item_id; IF v_item.id IS NULL OR NOT COALESCE(v_item.is_active, TRUE) THEN RAISE EXCEPTION 'item indisponivel'; END IF; SELECT * INTO v_perfil FROM public.profiles pr WHERE pr.id = v_user; IF v_perfil.id IS NULL THEN RAISE EXCEPTION 'perfil nao encontrado'; END IF; IF EXISTS ( SELECT 1 FROM public.user_avatar_items uai WHERE uai.user_id = v_user AND uai.item_id = p_item_id ) THEN RE …",
+    "raises": [
+     "sessao expirada",
+     "item indisponivel",
+     "perfil nao encontrado",
+     "nivel insuficiente para este item",
+     "sequencia insuficiente para este item",
+     "conquista necessaria ainda nao desbloqueada",
+     "item sem preco definido",
+     "coins insuficientes",
+     "item de evento indisponivel"
+    ],
+    "tables": [
+     "achievements",
+     "avatar_items",
+     "economy_grants",
+     "profiles",
+     "user_achievements",
+     "user_avatar_items",
+     "v_coins",
+     "v_conquista",
+     "v_item",
+     "v_perfil"
+    ]
+   },
+   "initialize_avatar_defaults": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_qtd integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; WITH inseridos AS ( INSERT INTO public.user_avatar_items (user_id, item_id) SELECT v_user, ai.id FROM public.avatar_items ai WHERE ai.unlock_type = 'default' ON CONFLICT DO NOTHING RETURNING 1 ) SELECT count(*) INTO v_qtd FROM inseridos; RETURN COALESCE(v_qtd, 0); END;",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "avatar_items",
+     "inseridos",
+     "user_avatar_items",
+     "v_qtd"
+    ]
+   },
+   "add_league_weekly_xp": {
+    "args": "p_user_id uuid, p_xp integer",
+    "returns": "TABLE (\n  weekly_xp integer,\n  week_start date\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_semana date := date_trunc( 'week', (now() AT TIME ZONE 'America/Sao_Paulo')::date )::date; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'add_league_weekly_xp: sessao expirada'; END IF; IF p_user_id IS NULL THEN RAISE EXCEPTION 'add_league_weekly_xp: p_user_id obrigatorio'; END IF; IF auth.uid() <> p_user_id AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'add_league_weekly_xp: so o proprio usuario ou admin'; END IF; IF p_xp IS NULL OR p_xp <= 0 THEN RAISE EXCEPTION 'add_league_weekly_xp: p_xp deve ser positivo'; END IF; RETURN QUERY UPDATE public.user_leagues ul SET weekly_xp = CASE WHEN ul.week_start IS NOT NULL AND ul.week_start < v_semana THEN p_xp ELSE COA …",
+    "raises": [
+     "add_league_weekly_xp: sessao expirada",
+     "add_league_weekly_xp: p_user_id obrigatorio",
+     "add_league_weekly_xp: so o proprio usuario ou admin",
+     "add_league_weekly_xp: p_xp deve ser positivo"
+    ],
+    "tables": [
+     "user_leagues"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -37595,6 +37671,12 @@
     "schedule": "20 */6 * * *",
     "body": "SELECT * FROM public.check_stale_cron_jobs()",
     "src": "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql"
+   },
+   {
+    "job": "liga-fechamento-semanal",
+    "schedule": "0 7 * * 1",
+    "body": "SELECT public.fechar_ciclo_ligas();",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
    }
   ],
   "views": {
@@ -37961,6 +38043,9 @@
    "supabase/migrations/20261235070000_ux_flow_events.sql",
    "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
    "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+   "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
+   "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+   "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -48218,6 +48303,86 @@
     "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fechar_ciclo_ligas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "unlock_avatar_item",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "unlock_avatar_item",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "initialize_avatar_defaults",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "initialize_avatar_defaults",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "user_avatar_items",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_avatar_items",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "spend_coins",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_league_weekly_xp",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_league_weekly_xp",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -49341,6 +49506,81 @@
     "function": "open_lucky_drop",
     "msg": "sessao expirada",
     "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "function": "fechar_ciclo_ligas",
+    "msg": "fechar_ciclo_ligas: apenas admin",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "sessao expirada",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "item indisponivel",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "perfil nao encontrado",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "nivel insuficiente para este item",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "sequencia insuficiente para este item",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "conquista necessaria ainda nao desbloqueada",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "item sem preco definido",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "coins insuficientes",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "item de evento indisponivel",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "initialize_avatar_defaults",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: sessao expirada",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: p_user_id obrigatorio",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: so o proprio usuario ou admin",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: p_xp deve ser positivo",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -49551,6 +49791,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "attendance_check_in",
      "attendance_check_out",
@@ -49846,6 +50087,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "apply_campaign_import",
@@ -49889,6 +50131,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "award_campaign_team_split",
      "claim_seasonal_reward",
@@ -49975,6 +50218,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -49982,7 +50226,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 118
+    "deps_count": 117
    },
    {
     "path": "",
@@ -50188,6 +50432,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -50325,6 +50570,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -50424,6 +50670,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "claim_mission_reward",
@@ -50456,7 +50703,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "add_league_weekly_xp"
+    ],
     "deps_count": 97
    },
    {
@@ -50499,6 +50748,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_mission_reward",
      "claim_seasonal_reward",
@@ -50514,7 +50764,7 @@
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 122
+    "deps_count": 121
    },
    {
     "path": "",
@@ -50648,6 +50898,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "approve_password_reset",
@@ -50665,7 +50916,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 170
+    "deps_count": 169
    },
    {
     "path": "",
@@ -50737,6 +50988,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -50744,7 +50996,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 111
+    "deps_count": 110
    },
    {
     "path": "",
@@ -50777,6 +51029,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_mission_reward",
      "claim_seasonal_reward",
@@ -50786,7 +51039,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 94
+    "deps_count": 93
    },
    {
     "path": "",
@@ -50888,6 +51141,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -50895,7 +51149,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 104
+    "deps_count": 103
    },
    {
     "path": "",
@@ -50949,6 +51203,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "attendance_check_in",
      "attendance_check_out",
@@ -50963,7 +51218,7 @@
      "increment_streak",
      "settle_boss_battle"
     ],
-    "deps_count": 138
+    "deps_count": 137
    },
    {
     "path": "",
@@ -51046,6 +51301,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51061,7 +51317,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 151
+    "deps_count": 150
    },
    {
     "path": "",
@@ -51120,6 +51376,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_mission_reward",
      "claim_seasonal_reward",
@@ -51131,13 +51388,14 @@
      "give_kudos",
      "increment_quests_completed",
      "increment_streak",
+     "initialize_avatar_defaults",
      "revoke_device_by_fingerprint",
      "revoke_push_device",
-     "spend_coins",
+     "unlock_avatar_item",
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 197
+    "deps_count": 196
    },
    {
     "path": "",
@@ -51221,6 +51479,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51228,7 +51487,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 108
+    "deps_count": 107
    },
    {
     "path": "",
@@ -51284,6 +51543,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "apply_campaign_import",
@@ -51335,6 +51595,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51344,7 +51605,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 50
+    "deps_count": 49
    },
    {
     "path": "",
@@ -51494,6 +51755,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "claim_seasonal_reward",
@@ -51503,7 +51765,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 114
+    "deps_count": 113
    },
    {
     "path": "",
@@ -51531,6 +51793,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
      "claim_seasonal_reward",
@@ -51636,6 +51899,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_mission_reward",
      "claim_seasonal_reward",
@@ -51651,7 +51915,7 @@
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 119
+    "deps_count": 118
    },
    {
     "path": "",
@@ -51753,6 +52017,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51760,7 +52025,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 113
+    "deps_count": 112
    },
    {
     "path": "/eventos/:eventId",
@@ -51784,6 +52049,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51824,6 +52090,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "add_coins",
+     "add_league_weekly_xp",
      "add_xp",
      "claim_mission_reward",
      "claim_seasonal_reward",
@@ -56272,8 +56539,8 @@
   },
   {
    "module": "scripts",
-   "files": 43,
-   "lines": 17953,
+   "files": 45,
+   "lines": 18197,
    "tables": [
     "a",
     "contacts",
@@ -56381,10 +56648,12 @@
     "scripts/db-audit/consultar-sql.mjs",
     "scripts/db-audit/consultas.sql",
     "scripts/db-tests/compra-da-loja.sql",
+    "scripts/db-tests/esquema-liga.sql",
     "scripts/db-tests/esquema-minimo.sql",
     "scripts/db-tests/esquema-missao-kudos.sql",
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
+    "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/missao-e-kudos.sql",
     "scripts/db-tests/ponto-no-servidor.sql",
     "scripts/db-tests/ponto-unico-por-dia.sql",
@@ -56865,7 +57134,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13396,
+   "lines": 13413,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57221,7 +57490,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 24231,
+   "lines": 24201,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57617,7 +57886,7 @@
   {
    "module": "src/test",
    "files": 551,
-   "lines": 69664,
+   "lines": 69626,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57968,8 +58237,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 337,
-   "lines": 44804,
+   "files": 340,
+   "lines": 45230,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59841,12 +60110,6 @@
    "user_avatar_items": {
     "select": [
      "src/services/avatarService.ts"
-    ],
-    "insert": [
-     "src/services/avatarService.ts"
-    ],
-    "ref": [
-     "src/services/avatarService.ts"
     ]
    },
    "user_cards": {
@@ -59917,9 +60180,6 @@
      "src/services/leaguesService.ts"
     ],
     "insert": [
-     "src/services/leaguesService.ts"
-    ],
-    "update": [
      "src/services/leaguesService.ts"
     ]
    },
@@ -60199,9 +60459,7 @@
     "user_id"
    ],
    "avatar_items": [
-    "id",
-    "is_active",
-    "unlock_type"
+    "is_active"
    ],
    "bingo_marks": [
     "card_id",
@@ -61049,7 +61307,6 @@
     "user_id"
    ],
    "user_avatar_items": [
-    "item_id",
     "user_id"
    ],
    "user_cards": [
@@ -61087,9 +61344,7 @@
    ],
    "user_leagues": [
     "league_id",
-    "user_id",
-    "week_start",
-    "weekly_xp"
+    "user_id"
    ],
    "user_mission_progress": [
     "claimed",
@@ -61568,6 +61823,9 @@
     "src/services/onboardingService.ts",
     "src/services/profilesService.ts"
    ],
+   "add_league_weekly_xp": [
+    "src/services/leaguesService.ts"
+   ],
    "add_xp": [
     "src/services/achievementsService.ts",
     "src/services/onboardingService.ts",
@@ -61916,6 +62174,9 @@
    "increment_streak": [
     "src/services/profilesService.ts"
    ],
+   "initialize_avatar_defaults": [
+    "src/services/avatarService.ts"
+   ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -62079,9 +62340,6 @@
    "settle_prediction_market": [
     "src/services/predictionMarketService.ts"
    ],
-   "spend_coins": [
-    "src/services/avatarService.ts"
-   ],
    "spin_lucky_wheel": [
     "src/services/luckyWheelService.ts"
    ],
@@ -62121,6 +62379,9 @@
    ],
    "unblock_board_players": [
     "src/services/boardTrailService.ts"
+   ],
+   "unlock_avatar_item": [
+    "src/services/avatarService.ts"
    ],
    "user_has_passkeys": [
     "src/services/webauthnService.ts"
@@ -68800,6 +69061,10 @@
     "text": "* Trilha auditável append-only (somente leitura, restrita a admins pela RLS). */"
    },
    {
+    "file": "src/services/avatarService.ts",
+    "text": "* Regra de desbloqueio decidida por `unlock_avatar_item`: preco lido de"
+   },
+   {
     "file": "src/services/bingoService.ts",
     "text": "da atividade real do usuário e credita apenas as linhas novas."
    },
@@ -68878,10 +69143,6 @@
    {
     "file": "src/services/leaguesService.ts",
     "text": "Log initial placement only if this is the first time (no history row yet)."
-   },
-   {
-    "file": "src/services/leaguesService.ts",
-    "text": "O ranking da liga é do ciclo semanal: XP de semanas anteriores não pode"
    },
    {
     "file": "src/services/loggingService.ts",
@@ -93345,11 +93606,11 @@
    },
    {
     "file": "src/test/avatarService.test.ts",
-    "name": "registra o item para o usuário"
+    "name": "delega a regra de desbloqueio para o servidor"
    },
    {
     "file": "src/test/avatarService.test.ts",
-    "name": "erro propaga"
+    "name": "erro do banco passa com a mensagem original"
    },
    {
     "file": "src/test/avatarService.test.ts",
@@ -93357,7 +93618,7 @@
    },
    {
     "file": "src/test/avatarService.test.ts",
-    "name": "debita as moedas no banco e libera o item"
+    "name": "nao envia preco: quem cobra e o banco"
    },
    {
     "file": "src/test/avatarService.test.ts",
@@ -93366,10 +93627,6 @@
    {
     "file": "src/test/avatarService.test.ts",
     "name": "outros erros do banco passam intactos"
-   },
-   {
-    "file": "src/test/avatarService.test.ts",
-    "name": "não libera o item quando o débito falha"
    },
    {
     "file": "src/test/avatarService.test.ts",
@@ -93409,19 +93666,11 @@
    },
    {
     "file": "src/test/avatarService.test.ts",
-    "name": "libera os itens padrão que o usuário ainda não tem"
+    "name": "delega ao servidor e não escreve na coleção pelo cliente"
    },
    {
     "file": "src/test/avatarService.test.ts",
-    "name": "não faz nada quando não há itens padrão"
-   },
-   {
-    "file": "src/test/avatarService.test.ts",
-    "name": "não faz nada quando já possui todos"
-   },
-   {
-    "file": "src/test/avatarService.test.ts",
-    "name": "falha ao liberar apenas registra aviso, sem quebrar o fluxo"
+    "name": "erro do servidor apenas registra aviso, sem quebrar o fluxo"
    },
    {
     "file": "src/test/avisoDescartarRascunho.test.tsx",
@@ -101925,23 +102174,15 @@
    },
    {
     "file": "src/test/leaguesService.test.ts",
-    "name": "addWeeklyXP soma ao total existente"
+    "name": "addWeeklyXP credita pela RPC e nao escreve em user_leagues"
    },
    {
     "file": "src/test/leaguesService.test.ts",
-    "name": "addWeeklyXP trata weekly_xp nulo como zero"
+    "name": "addWeeklyXP inicializa a liga e credita de novo quando não há vínculo"
    },
    {
     "file": "src/test/leaguesService.test.ts",
-    "name": "addWeeklyXP recomeça o contador quando o ciclo virou semana"
-   },
-   {
-    "file": "src/test/leaguesService.test.ts",
-    "name": "addWeeklyXP mantém a soma dentro do mesmo ciclo"
-   },
-   {
-    "file": "src/test/leaguesService.test.ts",
-    "name": "addWeeklyXP inicializa a liga e reaplica quando não há vínculo"
+    "name": "addWeeklyXP propaga o erro da RPC em vez de engolir"
    },
    {
     "file": "src/test/leaguesService.test.ts",
@@ -114449,7 +114690,7 @@
    },
    {
     "file": "src/test/unit-legado/leagues.test.ts",
-    "name": "should update weekly XP if user league exists"
+    "name": "credita pelo servidor em vez de escrever weekly_xp no cliente"
    },
    {
     "file": "src/test/unit-legado/leagues.test.ts",
@@ -119857,16 +120098,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert own avatar items",
-    "table": "user_avatar_items",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -126817,6 +127048,92 @@
      "v_peso_total"
     ]
    },
+   "fechar_ciclo_ligas": {
+    "args": "p_week date DEFAULT NULL",
+    "returns": "TABLE (promovidos integer, rebaixados integer, semana date)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_semana date := COALESCE( p_week, date_trunc('week', (now() AT TIME ZONE 'America/Sao_Paulo')::date - 7)::date ); v_semana_nova date := GREATEST( v_semana + 7, date_trunc('week', (now() AT TIME ZONE 'America/Sao_Paulo')::date)::date ); v_pro integer := 0; v_dem integer := 0; r record; BEGIN IF auth.uid() IS NOT NULL AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'fechar_ciclo_ligas: apenas admin'; END IF; FOR r IN WITH ciclo AS ( SELECT ul.user_id, ul.league_id, ul.weekly_xp, l.tier, l.promotion_slots, l.demotion_slots, row_number() OVER ( PARTITION BY ul.league_id ORDER BY ul.weekly_xp DESC, ul.created_at ASC, ul.user_id ASC ) AS posicao, count(*) OVER (PARTITION …",
+    "raises": [
+     "fechar_ciclo_ligas: apenas admin"
+    ],
+    "tables": [
+     "ciclo",
+     "league_history",
+     "leagues",
+     "user_leagues"
+    ]
+   },
+   "unlock_avatar_item": {
+    "args": "p_item_id uuid",
+    "returns": "TABLE (\n  item_id uuid,\n  price_paid integer,\n  coins_restantes integer,\n  already_owned boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_item public.avatar_items%ROWTYPE; v_perfil public.profiles%ROWTYPE; v_preco integer; v_coins integer; v_conquista boolean; v_gravou boolean; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao expirada'; END IF; SELECT * INTO v_item FROM public.avatar_items ai WHERE ai.id = p_item_id; IF v_item.id IS NULL OR NOT COALESCE(v_item.is_active, TRUE) THEN RAISE EXCEPTION 'item indisponivel'; END IF; SELECT * INTO v_perfil FROM public.profiles pr WHERE pr.id = v_user; IF v_perfil.id IS NULL THEN RAISE EXCEPTION 'perfil nao encontrado'; END IF; IF EXISTS ( SELECT 1 FROM public.user_avatar_items uai WHERE uai.user_id = v_user AND uai.item_id = p_item_id ) THEN RE …",
+    "raises": [
+     "sessao expirada",
+     "item indisponivel",
+     "perfil nao encontrado",
+     "nivel insuficiente para este item",
+     "sequencia insuficiente para este item",
+     "conquista necessaria ainda nao desbloqueada",
+     "item sem preco definido",
+     "coins insuficientes",
+     "item de evento indisponivel"
+    ],
+    "tables": [
+     "achievements",
+     "avatar_items",
+     "economy_grants",
+     "profiles",
+     "user_achievements",
+     "user_avatar_items",
+     "v_coins",
+     "v_conquista",
+     "v_item",
+     "v_perfil"
+    ]
+   },
+   "initialize_avatar_defaults": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_qtd integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; WITH inseridos AS ( INSERT INTO public.user_avatar_items (user_id, item_id) SELECT v_user, ai.id FROM public.avatar_items ai WHERE ai.unlock_type = 'default' ON CONFLICT DO NOTHING RETURNING 1 ) SELECT count(*) INTO v_qtd FROM inseridos; RETURN COALESCE(v_qtd, 0); END;",
+    "raises": [
+     "nao autenticado"
+    ],
+    "tables": [
+     "avatar_items",
+     "inseridos",
+     "user_avatar_items",
+     "v_qtd"
+    ]
+   },
+   "add_league_weekly_xp": {
+    "args": "p_user_id uuid, p_xp integer",
+    "returns": "TABLE (\n  weekly_xp integer,\n  week_start date\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_semana date := date_trunc( 'week', (now() AT TIME ZONE 'America/Sao_Paulo')::date )::date; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'add_league_weekly_xp: sessao expirada'; END IF; IF p_user_id IS NULL THEN RAISE EXCEPTION 'add_league_weekly_xp: p_user_id obrigatorio'; END IF; IF auth.uid() <> p_user_id AND NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'add_league_weekly_xp: so o proprio usuario ou admin'; END IF; IF p_xp IS NULL OR p_xp <= 0 THEN RAISE EXCEPTION 'add_league_weekly_xp: p_xp deve ser positivo'; END IF; RETURN QUERY UPDATE public.user_leagues ul SET weekly_xp = CASE WHEN ul.week_start IS NOT NULL AND ul.week_start < v_semana THEN p_xp ELSE COA …",
+    "raises": [
+     "add_league_weekly_xp: sessao expirada",
+     "add_league_weekly_xp: p_user_id obrigatorio",
+     "add_league_weekly_xp: so o proprio usuario ou admin",
+     "add_league_weekly_xp: p_xp deve ser positivo"
+    ],
+    "tables": [
+     "user_leagues"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -128248,6 +128565,81 @@
     "function": "open_lucky_drop",
     "msg": "sessao expirada",
     "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "function": "fechar_ciclo_ligas",
+    "msg": "fechar_ciclo_ligas: apenas admin",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "sessao expirada",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "item indisponivel",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "perfil nao encontrado",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "nivel insuficiente para este item",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "sequencia insuficiente para este item",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "conquista necessaria ainda nao desbloqueada",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "item sem preco definido",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "coins insuficientes",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "unlock_avatar_item",
+    "msg": "item de evento indisponivel",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "initialize_avatar_defaults",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: sessao expirada",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: p_user_id obrigatorio",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: so o proprio usuario ou admin",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "add_league_weekly_xp",
+    "msg": "add_league_weekly_xp: p_xp deve ser positivo",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -133829,9 +134221,7 @@
      "public: true",
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -134539,6 +134929,7 @@
    "acknowledge_security_alert",
    "acknowledge_security_digest",
    "add_coins",
+   "add_league_weekly_xp",
    "add_xp",
    "admin_profile_directory",
    "advance_board_trail",
@@ -134610,6 +135001,7 @@
    "enqueue_push",
    "expire_card_trades",
    "expire_climate_surveys",
+   "fechar_ciclo_ligas",
    "finish_lightning_round",
    "finish_memory_session",
    "generate_action_plan_from_factor",
@@ -134693,6 +135085,7 @@
    "increment_streak",
    "increment_user_xp_coins",
    "ingest_war_event",
+   "initialize_avatar_defaults",
    "is_country_allowed",
    "is_department_manager",
    "is_ip_blocked",
@@ -134785,6 +135178,7 @@
    "trigger_dispatch_critical_alert",
    "trim_push_sync_events",
    "unblock_board_players",
+   "unlock_avatar_item",
    "update_certification_statuses",
    "user_has_passkeys",
    "user_wants_email_notification",
@@ -144821,6 +145215,86 @@
     "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fechar_ciclo_ligas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "unlock_avatar_item",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "unlock_avatar_item",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "initialize_avatar_defaults",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "initialize_avatar_defaults",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "user_avatar_items",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_avatar_items",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "spend_coins",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_league_weekly_xp",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_league_weekly_xp",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -147751,6 +148225,10 @@
     "values ('33333333-3333-3333-3333-333333333333', 'Relampago 50%', 50, now() + interval '1 hour', 1, 0);"
    ]
   },
+  "scripts/db-tests/esquema-liga.sql": {
+   "path": "scripts/db-tests/esquema-liga.sql",
+   "lines": 59
+  },
   "scripts/db-tests/esquema-minimo.sql": {
    "path": "scripts/db-tests/esquema-minimo.sql",
    "lines": 28
@@ -147766,6 +148244,10 @@
   "scripts/db-tests/esquema-ponto-no-servidor.sql": {
    "path": "scripts/db-tests/esquema-ponto-no-servidor.sql",
    "lines": 56
+  },
+  "scripts/db-tests/liga-fechamento.sql": {
+   "path": "scripts/db-tests/liga-fechamento.sql",
+   "lines": 185
   },
   "scripts/db-tests/missao-e-kudos.sql": {
    "path": "scripts/db-tests/missao-e-kudos.sql",
@@ -161226,7 +161708,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13340,
+   "lines": 13357,
    "exports": [
     "type Json",
     "type Database",
@@ -170416,7 +170898,7 @@
   },
   "src/services/avatarService.ts": {
    "path": "src/services/avatarService.ts",
-   "lines": 227,
+   "lines": 206,
    "exports": [
     "type AvatarCategory",
     "type AvatarRarity",
@@ -170441,38 +170923,19 @@
      "op": "select"
     },
     {
-     "table": "user_avatar_items",
-     "op": "insert"
-    },
-    {
      "table": "user_avatar_config",
      "op": "select,update"
     },
     {
      "table": "user_avatar_config",
      "op": "insert,select"
-    },
-    {
-     "table": "avatar_items",
-     "op": "select"
-    },
-    {
-     "table": "user_avatar_items",
-     "op": "select"
-    },
-    {
-     "table": "user_avatar_items",
-     "op": "ref"
     }
    ],
    "table_cols": {
     "avatar_items": [
-     "id",
-     "is_active",
-     "unlock_type"
+     "is_active"
     ],
     "user_avatar_items": [
-     "item_id",
      "user_id"
     ],
     "user_avatar_config": [
@@ -170480,7 +170943,8 @@
     ]
    },
    "rpc": [
-    "spend_coins"
+    "initialize_avatar_defaults",
+    "unlock_avatar_item"
    ],
    "errors": [
     "Não foi possível criar o avatar.",
@@ -170499,6 +170963,9 @@
      "name": "UnlockType",
      "values": "default | level | achievement | purchase | streak | special"
     }
+   ],
+   "rule_comments": [
+    "* Regra de desbloqueio decidida por `unlock_avatar_item`: preco lido de"
    ]
   },
   "src/services/behavioralBadgesService.ts": {
@@ -173276,7 +173743,7 @@
   },
   "src/services/leaguesService.ts": {
    "path": "src/services/leaguesService.ts",
-   "lines": 346,
+   "lines": 337,
    "exports": [
     "interface League",
     "interface UserLeague",
@@ -173325,14 +173792,6 @@
      "op": "select"
     },
     {
-     "table": "user_leagues",
-     "op": "select"
-    },
-    {
-     "table": "user_leagues",
-     "op": "update"
-    },
-    {
      "table": "leagues",
      "op": "select"
     },
@@ -173364,9 +173823,7 @@
    "table_cols": {
     "user_leagues": [
      "league_id",
-     "user_id",
-     "week_start",
-     "weekly_xp"
+     "user_id"
     ],
     "leagues": [
      "demotion_slots",
@@ -173380,12 +173837,14 @@
      "user_id"
     ]
    },
+   "rpc": [
+    "add_league_weekly_xp"
+   ],
    "errors": [
     "Liga Bronze não encontrada."
    ],
    "rule_comments": [
-    "Log initial placement only if this is the first time (no history row yet).",
-    "O ranking da liga é do ciclo semanal: XP de semanas anteriores não pode"
+    "Log initial placement only if this is the first time (no history row yet)."
    ],
    "pagination": [
     "1"
@@ -179245,7 +179704,7 @@
   },
   "src/test/avatarService.test.ts": {
    "path": "src/test/avatarService.test.ts",
-   "lines": 332,
+   "lines": 304,
    "is_test": true,
    "tests": [
     "avatarService.getAllItems",
@@ -179269,13 +179728,12 @@
     "item especial de evento não libera direto",
     "preserva todos os itens na ordem recebida",
     "avatarService.unlockItem",
-    "registra o item para o usuário",
-    "erro propaga",
+    "delega a regra de desbloqueio para o servidor",
+    "erro do banco passa com a mensagem original",
     "avatarService.purchaseItem",
-    "debita as moedas no banco e libera o item",
+    "nao envia preco: quem cobra e o banco",
     "traduz saldo insuficiente para mensagem clara",
     "outros erros do banco passam intactos",
-    "não libera o item quando o débito falha",
     "avatarService.updateConfig",
     "categoria %s grava na coluna %s",
     "atualiza a configuração existente",
@@ -179285,10 +179743,8 @@
     "sem retorno na atualização falha com mensagem clara",
     "sem retorno na criação falha com mensagem clara",
     "avatarService.initializeDefaultItems",
-    "libera os itens padrão que o usuário ainda não tem",
-    "não faz nada quando não há itens padrão",
-    "não faz nada quando já possui todos",
-    "falha ao liberar apenas registra aviso, sem quebrar o fluxo"
+    "delega ao servidor e não escreve na coleção pelo cliente",
+    "erro do servidor apenas registra aviso, sem quebrar o fluxo"
    ]
   },
   "src/test/avisoDescartarRascunho.test.tsx": {
@@ -183076,11 +183532,8 @@
   },
   "src/test/leaguesService.test.ts": {
    "path": "src/test/leaguesService.test.ts",
-   "lines": 283,
+   "lines": 268,
    "is_test": true,
-   "temporal": [
-    "const semanaPassada = semanaLocal(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));"
-   ],
    "tests": [
     "leaguesService",
     "getAllLeagues ordena por tier",
@@ -183097,11 +183550,9 @@
     "getLeagueLeaderboard ordena por XP com desempate estável",
     "getMyLeagueHistory sem usuário devolve []",
     "getMyLeagueHistory usa o limite recebido",
-    "addWeeklyXP soma ao total existente",
-    "addWeeklyXP trata weekly_xp nulo como zero",
-    "addWeeklyXP recomeça o contador quando o ciclo virou semana",
-    "addWeeklyXP mantém a soma dentro do mesmo ciclo",
-    "addWeeklyXP inicializa a liga e reaplica quando não há vínculo",
+    "addWeeklyXP credita pela RPC e nao escreve em user_leagues",
+    "addWeeklyXP inicializa a liga e credita de novo quando não há vínculo",
+    "addWeeklyXP propaga o erro da RPC em vez de engolir",
     "getPromotionZone limita pelos slots de promoção",
     "getPromotionZone devolve [] quando a liga não existe",
     "getDemotionZone devolve [] quando não há slots de rebaixamento",
@@ -185508,7 +185959,7 @@
   },
   "src/test/profilesServiceEconomyKind.test.ts": {
    "path": "src/test/profilesServiceEconomyKind.test.ts",
-   "lines": 51,
+   "lines": 52,
    "is_test": true,
    "tests": [
     "profilesService — kind das RPCs de economia",
@@ -189160,12 +189611,12 @@
   },
   "src/test/unit-legado/leagues.test.ts": {
    "path": "src/test/unit-legado/leagues.test.ts",
-   "lines": 86,
+   "lines": 90,
    "is_test": true,
    "tests": [
     "leaguesService",
     "addWeeklyXP",
-    "should update weekly XP if user league exists",
+    "credita pelo servidor em vez de escrever weekly_xp no cliente",
     "ordem do ranking é estável",
     "o leaderboard desempata por created_at e user_id, não só por weekly_xp"
    ]
@@ -194539,6 +194990,18 @@
    "lines": 194,
    "uses_service_role": true
   },
+  "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql": {
+   "path": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
+   "lines": 158
+  },
+  "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql": {
+   "path": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+   "lines": 184
+  },
+  "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql": {
+   "path": "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
+   "lines": 84
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -194656,10 +195119,54 @@
   }
  },
  "git": {
-  "sha": "f0fd2b7ea0d82b592cc46f64c65319bd117ed0c7",
+  "sha": "4e1cca7f45538192d9a4379b854f3a0de49d253d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4e1cca7",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ligas): credita XP semanal pelo servidor (#683)",
+    "files": [
+     "src/integrations/supabase/types.ts",
+     "src/services/leaguesService.ts",
+     "src/test/leaguesService.test.ts",
+     "src/test/profilesServiceEconomyKind.test.ts",
+     "src/test/unit-legado/leagues.test.ts",
+     "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
+    ]
+   },
+   {
+    "sha": "8796ebf",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/pendencias/_ordem.md",
+     "src/components/AvatarCustomizer.tsx",
+     "src/hooks/useAvatar.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/avatarService.ts",
+     "src/test/avatarService.test.ts",
+     "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
+    ]
+   },
+   {
+    "sha": "e467eee",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "scripts/db-tests/esquema-liga.sql",
+     "scripts/db-tests/liga-fechamento.sql",
+     "scripts/db-tests/rodar.sh",
+     "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
+    ]
+   },
    {
     "sha": "f0fd2b7",
     "date": "2026-12-09",
@@ -195059,51 +195566,12 @@
      "src/components/trails/AICourseBuilderDialog.tsx",
      "src/test/aiCourseBuilderHistorico.test.tsx"
     ]
-   },
-   {
-    "sha": "6f9b9f0",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/checkins/CheckinHistoryPanel.tsx",
-     "src/hooks/useCheckins.ts",
-     "src/pages/Checkins.tsx",
-     "src/test/checkinsHistorico.test.tsx"
-    ]
-   },
-   {
-    "sha": "4f68474",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/hooks/useAudit.ts",
-     "src/pages/AuditLogs.tsx",
-     "src/services/profilesService.ts",
-     "src/test/auditLogsPaginacaoUrl.test.tsx",
-     "src/test/auditoriaPorPeriodo.test.tsx",
-     "src/test/profilesService.test.ts"
-    ]
-   },
-   {
-    "sha": "3fcfe9a",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/admin/CelebrationManager.tsx",
-     "src/test/celebracoesTiposReais.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    22
+    21
    ],
    [
     "docs/estado/02-componentes.md",
@@ -195111,7 +195579,7 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    3
+    5
    ],
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -195130,55 +195598,55 @@
     2
    ],
    [
-    "src/pages/Checkins.tsx",
-    2
-   ],
-   [
-    "src/hooks/useAudit.ts",
-    2
-   ],
-   [
-    "src/pages/AuditLogs.tsx",
-    2
-   ],
-   [
-    "src/test/auditLogsPaginacaoUrl.test.tsx",
-    2
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
+    "src/services/leaguesService.ts",
     1
    ],
    [
-    "src/components/ui/lucky-drop.tsx",
+    "src/test/leaguesService.test.ts",
     1
    ],
    [
-    "src/hooks/useLuckyDrop.ts",
+    "src/test/profilesServiceEconomyKind.test.ts",
     1
    ],
    [
-    "src/services/luckyDropService.ts",
+    "src/test/unit-legado/leagues.test.ts",
     1
    ],
    [
-    "src/test/luckyDropService.test.ts",
+    "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
     1
    ],
    [
-    "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "docs/pendencias/_ordem.md",
     1
    ],
    [
-    ".gitignore",
+    "src/components/AvatarCustomizer.tsx",
     1
    ],
    [
-    ".storybook/main.ts",
+    "src/hooks/useAvatar.ts",
     1
    ],
    [
-    "bun.lock",
+    "src/services/avatarService.ts",
+    1
+   ],
+   [
+    "src/test/avatarService.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
+    1
+   ],
+   [
+    "docs/agentes/banco.md",
+    1
+   ],
+   [
+    "scripts/db-tests/esquema-liga.sql",
     1
    ]
   ]

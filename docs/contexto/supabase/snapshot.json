@@ -52906,8 +52906,13 @@
       {
         "args": "p_user_id uuid, p_xp integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/leaguesService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55982,8 +55987,17 @@
       {
         "args": "p_week date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "scripts/db-tests/liga-fechamento.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
           "cron": [
             "67:liga-fechamento-semanal"
           ],
@@ -59206,6 +59220,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-liga.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/admin-alerts/index.ts",
               "hits": 1
             },
@@ -59320,13 +59338,9 @@
             {
               "file": "supabase/migrations/20251231024333_e62d585a-a5ec-4885-b28a-65ff2d73b23e.sql",
               "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20251231115905_0ed9702b-be85-44c3-bcdf-8a187f2811f9.sql",
-              "hits": 9
             }
           ],
-          "code_total_files": 146,
+          "code_total_files": 149,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -59673,8 +59687,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/avatarService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62748,11 +62767,11 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/avatarService.ts",
+              "file": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261232000000_compra_da_loja_atomica.sql",
+              "file": "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
               "hits": 1
             }
           ],
@@ -63491,8 +63510,13 @@
       {
         "args": "p_item_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/avatarService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

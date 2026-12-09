@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 15:42 UTC
+
+- **functions** alterado (6): `public.add_league_weekly_xp(p_user_id uuid, p_xp integer)`, `public.fechar_ciclo_ligas(p_week date)`, `public.has_role(_user_id uuid, _role app_role)`, `public.initialize_avatar_defaults()`, `public.spend_coins(p_user_id uuid, p_amount integer)`, `public.unlock_avatar_item(p_item_id uuid)`
+
 ## 2026-12-09 15:24 UTC
 
 - **colunas** adicionado (7): `public.lucky_drop_claims.amount`, `public.lucky_drop_claims.created_at`, `public.lucky_drop_claims.id`, `public.lucky_drop_claims.rarity`, `public.lucky_drop_claims.request_id`, `public.lucky_drop_claims.reward_type`, `public.lucky_drop_claims.user_id`

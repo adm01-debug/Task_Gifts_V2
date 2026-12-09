@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 337,
+ "migrations": 340,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -187,6 +187,7 @@
   "acknowledge_security_alert",
   "acknowledge_security_digest",
   "add_coins",
+  "add_league_weekly_xp",
   "add_xp",
   "admin_profile_directory",
   "advance_board_trail",
@@ -262,6 +263,7 @@
   "erf_inverse",
   "expire_card_trades",
   "expire_climate_surveys",
+  "fechar_ciclo_ligas",
   "finish_lightning_round",
   "finish_memory_session",
   "generate_action_plan_from_factor",
@@ -347,6 +349,7 @@
   "increment_streak",
   "increment_user_xp_coins",
   "ingest_war_event",
+  "initialize_avatar_defaults",
   "is_country_allowed",
   "is_department_manager",
   "is_ip_blocked",
@@ -447,6 +450,7 @@
   "trigger_dispatch_critical_alert",
   "trim_push_sync_events",
   "unblock_board_players",
+  "unlock_avatar_item",
   "update_certification_statuses",
   "update_notification_prefs_updated_at",
   "update_saved_filters_updated_at",
@@ -1521,6 +1525,11 @@
    "nome": "expire-climate-surveys",
    "agenda": "*/15 * * * *",
    "migration": "20261224100000_climate_survey_cycle_jobs.sql"
+  },
+  {
+   "nome": "liga-fechamento-semanal",
+   "agenda": "0 7 * * 1",
+   "migration": "20261237070000_fechamento_semanal_de_ligas.sql"
   },
   {
    "nome": "lucky-wheel-payout-snapshot",
@@ -30308,12 +30317,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert own avatar items",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view others avatar items for display",
      "comando": "select",
      "para": "public",
@@ -33966,6 +33969,11 @@
    "usada_em": 3
   },
   {
+   "nome": "add_league_weekly_xp",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "add_xp",
    "definida": true,
    "usada_em": 3
@@ -34491,6 +34499,11 @@
    "usada_em": 1
   },
   {
+   "nome": "initialize_avatar_defaults",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "is_ip_whitelisted",
    "definida": true,
    "usada_em": 1
@@ -34741,11 +34754,6 @@
    "usada_em": 1
   },
   {
-   "nome": "spend_coins",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "spin_lucky_wheel",
    "definida": true,
    "usada_em": 1
@@ -34802,6 +34810,11 @@
   },
   {
    "nome": "unblock_board_players",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "unlock_avatar_item",
    "definida": true,
    "usada_em": 1
   },
