@@ -1587,3 +1587,23 @@ user-select: text;
 .global-message-progress-success { @apply bg-green-500; }
 .global-message-progress-warning { @apply bg-yellow-500; }
 .global-message-progress-info { @apply bg-primary; }
+
+/* ========================================
+   VIEW TRANSITIONS
+   ======================================== */
+/* Cross-fade curto entre telas (useViewTransition). O Chrome usa o padrao
+   nativo de 250ms; 180ms nao atrasa a troca percebida. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+/* Sem animacao para quem pediu menos movimento: a troca de tela continua
+   instantanea, sem o cross-fade. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

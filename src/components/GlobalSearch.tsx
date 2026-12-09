@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect, useCallback, useMemo, cloneElement, isValidElement, type MouseEvent as ReactMouseEvent } from "react";
 import { rotuloDoMenu } from "@/lib/routes";
-import { useNavigate } from "react-router-dom";
+import { useViewTransition } from "@/hooks/useViewTransition";
 import { motion } from "framer-motion";
 import { Search, Filter, Command } from "lucide-react";
 import {
@@ -52,7 +52,8 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>([]);
 
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
-  const navigate = useNavigate();
+  // Troca de tela pela busca usa a View Transitions API (fallback: navegacao normal).
+  const navigate = useViewTransition();
   // Etapa 180: o Voltar do celular fecha a busca em vez de sair da pagina.
   const historicoDaBusca = useHistoryModal(open, () => setOpen(false), { id: "busca-global" });
   /** Fecha a busca sem empilhar: clicar num resultado navega, nao "volta". */
