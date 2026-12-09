@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { leaguesService } from "@/services/leaguesService";
+import { semanaLocal } from "@/lib/semanaLiga";
 
 const db = vi.hoisted(() => {
   const state: any = {
@@ -173,7 +174,29 @@ describe("leaguesService", () => {
 
     await leaguesService.addWeeklyXP("u1", 7);
 
-    expect(db.state.calls.find((c: any) => c.op === "update").args[0]).toEqual({ weekly_xp: 7 });
+    expect(db.state.calls.find((c: { op: string; args: unknown[] }) => c.op === "update").args[0]).toEqual({ weekly_xp: 7 });
+  });
+
+  it("addWeeklyXP recomeça o contador quando o ciclo virou semana", async () => {
+    const semanaPassada = semanaLocal(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
+    db.ler("user_leagues",
+      { data: { weekly_xp: 400, week_start: semanaPassada }, error: null },
+      { data: null, error: null });
+
+    await leaguesService.addWeeklyXP("u1", 25);
+
+    expect(db.state.calls.find((c: { op: string; args: unknown[] }) => c.op === "update").args[0])
+      .toEqual({ weekly_xp: 25, week_start: semanaLocal() });
+  });
+
+  it("addWeeklyXP mantém a soma dentro do mesmo ciclo", async () => {
+    db.ler("user_leagues",
+      { data: { weekly_xp: 40, week_start: semanaLocal() }, error: null },
+      { data: null, error: null });
+
+    await leaguesService.addWeeklyXP("u1", 10);
+
+    expect(db.state.calls.find((c: { op: string; args: unknown[] }) => c.op === "update").args[0]).toEqual({ weekly_xp: 50 });
   });
 
   it("addWeeklyXP inicializa a liga e reaplica quando não há vínculo", async () => {

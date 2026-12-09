@@ -39,6 +39,7 @@ const dep = vi.hoisted(() => ({
   logStreakUpdate: vi.fn(() => Promise.resolve()),
   notifyXpGain: vi.fn(() => Promise.resolve()),
   notifyLevelUp: vi.fn(() => Promise.resolve()),
+  addWeeklyXP: vi.fn(() => Promise.resolve()),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
@@ -48,6 +49,9 @@ vi.mock("@/services/auditService", () => ({
 }));
 vi.mock("@/services/notificationsService", () => ({
   notificationsService: { notifyXpGain: dep.notifyXpGain, notifyLevelUp: dep.notifyLevelUp },
+}));
+vi.mock("@/services/leaguesService", () => ({
+  leaguesService: { addWeeklyXP: dep.addWeeklyXP },
 }));
 
 beforeEach(() => {
@@ -198,6 +202,7 @@ describe("profilesService — XP", () => {
       p_user_id: "u1", p_kind: "checkin", p_source_id: "s1", p_bonus: 0,
     }]);
     expect(dep.logXpGain).toHaveBeenCalledWith("u1", 30, "checkin");
+    expect(dep.addWeeklyXP).toHaveBeenCalledWith("u1", 30);
     expect(dep.notifyXpGain).toHaveBeenCalled();
     expect(dep.logLevelUp).toHaveBeenCalledWith("u1", 2, 3);
     expect(dep.notifyLevelUp).toHaveBeenCalledWith("u1", 3);
@@ -223,6 +228,7 @@ describe("profilesService — XP", () => {
     expect(r.already).toBe(true);
     expect(r.earned).toBe(0);
     expect(dep.notifyXpGain).not.toHaveBeenCalled();
+    expect(dep.addWeeklyXP).not.toHaveBeenCalled();
   });
 
   it("addXp usa kind quest e 'sem_evento' por padrão", async () => {
