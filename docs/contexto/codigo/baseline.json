@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "71abe084e905c03ae71dd8d977f2688bcbc55b4e",
+  "commit": "3fcfe9aa152700343f1491c63bd37118b001a24a",
   "branch": "main",
-  "data_commit": "2026-12-09T00:15:42-03:00",
+  "data_commit": "2026-12-09T00:37:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fcfe9a",
+    "data": "2026-12-09",
+    "assunto": "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)"
+   },
    {
     "sha": "71abe08",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "b10e6b2",
     "data": "2026-12-08",
     "assunto": "feat: resgata etapas 193 e 196-200 da #512 (telemetria, feedback, saude, guarda de navegacao e funil) (#599)"
-   },
-   {
-    "sha": "3823aa2",
-    "data": "2026-12-08",
-    "assunto": "feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)"
    }
   ],
-  "arquivos_mudados_7d": 2198,
+  "arquivos_mudados_7d": 2199,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 266
+    "mudancas": 267
    },
    {
     "pasta": "src/components/ui",
@@ -214,10 +214,6 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 17
-   },
-   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
@@ -227,6 +223,10 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 16
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2143,
-  "arquivos_codigo": 1675,
-  "linhas_codigo": 298268,
+  "arquivos_total": 2144,
+  "arquivos_codigo": 1676,
+  "linhas_codigo": 298324,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 548,
+  "testes": 549,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 498,
-   "linhas": 87674
+   "linhas": 87669
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 520,
-   "linhas": 67191
+   "arquivos": 521,
+   "linhas": 67252
   },
   "src/types": {
    "arquivos": 2,

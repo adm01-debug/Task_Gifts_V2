@@ -307,7 +307,7 @@
     "CelebrationManager"
    ],
    "export_default": null,
-   "linhas": 315,
+   "linhas": 310,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCelebrations",

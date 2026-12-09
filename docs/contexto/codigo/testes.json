@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 548,
+ "total": 549,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 537
+  "unit": 538
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 521
+   "arquivos": 522
   },
   {
    "padrao": "outro",
@@ -1103,6 +1103,15 @@
    "linhas": 51,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "src/test/celebracoesTiposReais.test.tsx",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/components/admin/CelebrationManager.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/celebrationsService.test.ts",
@@ -5117,6 +5126,7 @@
   "src/components/achievements/AchievementGrid.tsx": 1,
   "src/components/admin/AdminTabsList.tsx": 1,
   "src/components/admin/AnnouncementPublisher.tsx": 1,
+  "src/components/admin/CelebrationManager.tsx": 1,
   "src/components/admin/DemographicValuesPanel.tsx": 1,
   "src/components/admin/GoalsManager.tsx": 1,
   "src/components/admin/OrganizationSettings.tsx": 1,

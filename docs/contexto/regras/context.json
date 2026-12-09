@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71abe084e905c03ae71dd8d977f2688bcbc55b4e",
+  "sha": "3fcfe9aa152700343f1491c63bd37118b001a24a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 03:23 UTC",
-  "files_total": 2154,
-  "code_files": 2028,
-  "code_lines": 345851
+  "generated_at": "2026-12-09 03:41 UTC",
+  "files_total": 2155,
+  "code_files": 2029,
+  "code_lines": 345907
  },
  "version": "1.3.2",
- "facts_hash": "e3b0d2413ea4bb90",
+ "facts_hash": "d9dfac5f70f546a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 790,
+   ".tsx": 791,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -56093,7 +56093,7 @@
   {
    "module": "src/components",
    "files": 498,
-   "lines": 87674,
+   "lines": 87669,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57271,8 +57271,8 @@
   },
   {
    "module": "src/test",
-   "files": 520,
-   "lines": 67191,
+   "files": 521,
+   "lines": 67252,
    "tables": [
     "enps_responses",
     "kudos",
@@ -95979,6 +95979,18 @@
    {
     "file": "src/test/carregamentoPadronizado.test.tsx",
     "name": "reticencias de carregamento usam o caractere unico"
+   },
+   {
+    "file": "src/test/celebracoesTiposReais.test.tsx",
+    "name": "gerenciador de celebracoes com os tipos reais"
+   },
+   {
+    "file": "src/test/celebracoesTiposReais.test.tsx",
+    "name": "rotula a celebracao de tempo de casa"
+   },
+   {
+    "file": "src/test/celebracoesTiposReais.test.tsx",
+    "name": "conta as celebracoes nos cartoes de estatistica"
    },
    {
     "file": "src/test/celebrationsService.test.ts",
@@ -149652,7 +149664,7 @@
   },
   "src/components/admin/CelebrationManager.tsx": {
    "path": "src/components/admin/CelebrationManager.tsx",
-   "lines": 315,
+   "lines": 310,
    "exports": [
     "function CelebrationManager"
    ],
@@ -179237,6 +179249,16 @@
     "reticencias de carregamento usam o caractere unico"
    ]
   },
+  "src/test/celebracoesTiposReais.test.tsx": {
+   "path": "src/test/celebracoesTiposReais.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "gerenciador de celebracoes com os tipos reais",
+    "rotula a celebracao de tempo de casa",
+    "conta as celebracoes nos cartoes de estatistica"
+   ]
+  },
   "src/test/celebrationsService.test.ts": {
    "path": "src/test/celebrationsService.test.ts",
    "lines": 282,
@@ -192944,10 +192966,21 @@
   }
  },
  "git": {
-  "sha": "71abe084e905c03ae71dd8d977f2688bcbc55b4e",
+  "sha": "3fcfe9aa152700343f1491c63bd37118b001a24a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3fcfe9a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/admin/CelebrationManager.tsx",
+     "src/test/celebracoesTiposReais.test.tsx"
+    ]
+   },
    {
     "sha": "71abe08",
     "date": "2026-12-09",
@@ -193323,25 +193356,12 @@
      "src/hooks/useRetomadaDoSegundoPlano.ts",
      "src/test/retomadaSegundoPlano171.test.tsx"
     ]
-   },
-   {
-    "sha": "9570a9f",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)",
-    "files": [
-     ".husky/pre-commit",
-     "index.html",
-     "src/components/ui/sonner.tsx",
-     "src/test/questsService.test.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    4
+    5
    ],
    [
     "docs/estado/02-componentes.md",
@@ -193408,15 +193428,15 @@
     2
    ],
    [
-    "index.html",
-    2
-   ],
-   [
-    "src/services/duelsService.ts",
+    "src/components/admin/CelebrationManager.tsx",
     1
    ],
    [
-    "src/test/duelsService.test.ts",
+    "src/test/celebracoesTiposReais.test.tsx",
+    1
+   ],
+   [
+    "src/services/duelsService.ts",
     1
    ]
   ]

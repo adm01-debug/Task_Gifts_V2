@@ -866,7 +866,8 @@
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useCelebrations.ts",
-   "src/hooks/useFormTelemetry.ts"
+   "src/hooks/useFormTelemetry.ts",
+   "src/services/celebrationsService.ts"
   ],
   "src/components/admin/CreateApiKeyDialog.tsx": [
    "src/components/ui/button.tsx",
