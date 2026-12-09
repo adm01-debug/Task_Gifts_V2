@@ -34,26 +34,47 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_run'
     timeout-minutes: 25
+    outputs:
+      publicar: ${{ steps.gate.outputs.publicar }}
     steps:
       - name: Esperar o job quality do CI fechar verde
+        id: gate
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -uo pipefail
           prazo=$((SECONDS + 1200))
+          # Dois pushes na main em seguida: o ci.yml tem cancel-in-progress, entao
+          # o quality do commit antigo fecha como `cancelled` sem estar errado. Se
+          # ja existe um commit mais novo na main, desistir deste aqui nao perde
+          # nada — o deno.yml do commit novo dispara este mesmo workflow depois.
+          desistir() {
+            maisnovo=$(gh api "repos/${GITHUB_REPOSITORY}/commits?sha=main&per_page=1" \
+              --jq '.[0].sha' 2>/dev/null || true)
+            if [ -n "$maisnovo" ] && [ "$maisnovo" != "$SHA" ]; then
+              echo "::notice::main ja avancou para ${maisnovo:0:8}; quality de ${SHA:0:8} nao vale mais como barreira — deploy deste commit nao sera feito."
+              echo "publicar=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::$1"
+            exit 1
+          }
           while [ $SECONDS -lt $prazo ]; do
             estado=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100" \
               --jq '[.check_runs[] | select(.name=="quality")][0] | if .==null then "" else "\(.status)/\(.conclusion)" end' 2>/dev/null || true)
             echo "quality=${estado:-ausente}"
             case "$estado" in
-              completed/success) echo "quality verde neste commit."; exit 0 ;;
-              completed/*) echo "::error::quality nao passou neste commit: $estado"; exit 1 ;;
+              completed/success)
+                echo "quality verde neste commit."
+                echo "publicar=true" >> "$GITHUB_OUTPUT"
+                exit 0
+                ;;
+              completed/*) desistir "quality nao passou neste commit: $estado" ;;
             esac
             sleep 20
           done
-          echo "::error::Timeout de 20 min esperando o quality; deploy cancelado."
-          exit 1
+          desistir "Timeout de 20 min esperando o quality; deploy cancelado."
 
   deploy:
     needs: aguardar-quality
@@ -63,7 +84,8 @@ jobs:
     # deploy nao ser pulado pelo job de espera (que e skipped no dispatch).
     if: >
       always() &&
-      (needs.aguardar-quality.result == 'success' || needs.aguardar-quality.result == 'skipped') &&
+      (needs.aguardar-quality.result == 'skipped' ||
+       (needs.aguardar-quality.result == 'success' && needs.aguardar-quality.outputs.publicar == 'true')) &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event.workflow_run.event == 'push' &&
         github.event.workflow_run.head_branch == 'main' &&
