@@ -162,9 +162,26 @@ export const profilesService = {
       // Etapa 36: UPDATE por id com 0 linhas (registro removido ou RLS
       // filtrando) virava PGRST116 genérico. maybeSingle + mensagem diz o que
       // aconteceu.
+      // Le antes para a trilha de auditoria mostrar de/para (getById nunca lanca).
+      const antes = (await this.getById(id)) as unknown as Record<string, unknown> | null;
       const { data, error } = await supabase.from("profiles").update(updates).eq("id", id).select(PROFILE_SAFE_COLUMNS).maybeSingle();
       if (error) throw error;
       if (!data) throw new Error("Perfil não encontrado ou sem permissão para alterar.");
+      const depois = data as unknown as Record<string, unknown>;
+      if (antes) {
+        const anterior: Record<string, unknown> = {};
+        const novo: Record<string, unknown> = {};
+        for (const chave of Object.keys(updates)) {
+          if (JSON.stringify(antes[chave]) !== JSON.stringify(depois[chave])) {
+            anterior[chave] = antes[chave] ?? null;
+            novo[chave] = depois[chave] ?? null;
+          }
+        }
+        if (Object.keys(novo).length > 0) {
+          // auditoria nao pode derrubar a edicao do perfil
+          auditService.logProfileUpdate(id, anterior, novo).catch(() => {});
+        }
+      }
       return data as unknown as Profile;
     } catch (error) {
       logger.apiError("updateProfile", error, "ProfilesService");

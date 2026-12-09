@@ -37,6 +37,7 @@ const dep = vi.hoisted(() => ({
   logXpGain: vi.fn(() => Promise.resolve()),
   logLevelUp: vi.fn(() => Promise.resolve()),
   logStreakUpdate: vi.fn(() => Promise.resolve()),
+  logProfileUpdate: vi.fn(() => Promise.resolve()),
   notifyXpGain: vi.fn(() => Promise.resolve()),
   notifyLevelUp: vi.fn(() => Promise.resolve()),
   addWeeklyXP: vi.fn(() => Promise.resolve()),
@@ -46,7 +47,12 @@ const dep = vi.hoisted(() => ({
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
 vi.mock("@/services/loggingService", () => ({ logger: { error: dep.apiError, apiError: dep.apiError, warn: vi.fn() } }));
 vi.mock("@/services/auditService", () => ({
-  auditService: { logXpGain: dep.logXpGain, logLevelUp: dep.logLevelUp, logStreakUpdate: dep.logStreakUpdate },
+  auditService: {
+    logXpGain: dep.logXpGain,
+    logLevelUp: dep.logLevelUp,
+    logStreakUpdate: dep.logStreakUpdate,
+    logProfileUpdate: dep.logProfileUpdate,
+  },
 }));
 vi.mock("@/services/notificationsService", () => ({
   notificationsService: { notifyXpGain: dep.notifyXpGain, notifyLevelUp: dep.notifyLevelUp },
@@ -67,7 +73,10 @@ beforeEach(() => {
 
 describe("profilesService.update — 0 linhas nao e erro generico (etapa 36)", () => {
   it("diz que o perfil nao existe/sem permissao em vez de PGRST116", async () => {
-    db.ler("profiles", { data: null, error: null });
+    db.ler("profiles",
+      { data: { id: "u-inexistente" }, error: null },
+      { data: null, error: null },
+    );
 
     await expect(profilesService.update("u-inexistente", { display_name: "Novo" })).rejects.toThrow(
       "Perfil não encontrado ou sem permissão para alterar.",
@@ -75,7 +84,10 @@ describe("profilesService.update — 0 linhas nao e erro generico (etapa 36)", (
   });
 
   it("devolve o perfil quando o UPDATE atinge a linha", async () => {
-    db.ler("profiles", { data: { id: "u1", display_name: "Novo" }, error: null });
+    db.ler("profiles",
+      { data: { id: "u1", display_name: "Antigo" }, error: null },
+      { data: { id: "u1", display_name: "Novo" }, error: null },
+    );
 
     await expect(profilesService.update("u1", { display_name: "Novo" })).resolves.toMatchObject({
       display_name: "Novo",
@@ -176,7 +188,10 @@ describe("profilesService — leitura pública", () => {
 
 describe("profilesService — atualização", () => {
   it("update devolve a linha atualizada e usa seleção segura", async () => {
-    db.ler("profiles", { data: { id: "u1", display_name: "Novo" }, error: null });
+    db.ler("profiles",
+      { data: { id: "u1", display_name: "Antigo" }, error: null },
+      { data: { id: "u1", display_name: "Novo" }, error: null },
+    );
 
     const r = await profilesService.update("u1", { display_name: "Novo" } as any);
 
@@ -186,10 +201,35 @@ describe("profilesService — atualização", () => {
   });
 
   it("update registra e propaga erro", async () => {
-    db.ler("profiles", { data: null, error: new Error("coluna proibida") });
+    db.ler("profiles",
+      { data: { id: "u1", display_name: "Antigo" }, error: null },
+      { data: null, error: new Error("coluna proibida") },
+    );
 
     await expect(profilesService.update("u1", { cpf: "x" } as any)).rejects.toThrow("coluna proibida");
     expect(dep.apiError).toHaveBeenCalled();
+  });
+});
+
+describe("profilesService — trilha de alteração de perfil", () => {
+  it("registra só os campos que realmente mudaram", async () => {
+    db.ler("profiles",
+      { data: { id: "u1", display_name: "Antigo", avatar_url: "igual.png" }, error: null },
+      { data: { id: "u1", display_name: "Novo", avatar_url: "igual.png" }, error: null },
+    );
+
+    await profilesService.update("u1", { display_name: "Novo", avatar_url: "igual.png" });
+
+    expect(dep.logProfileUpdate).toHaveBeenCalledWith("u1", { display_name: "Antigo" }, { display_name: "Novo" });
+  });
+
+  it("não audita quando o valor gravado é igual ao anterior", async () => {
+    const perfil = { id: "u1", display_name: "Igual" };
+    db.ler("profiles", { data: perfil, error: null }, { data: perfil, error: null });
+
+    await profilesService.update("u1", { display_name: "Igual" });
+
+    expect(dep.logProfileUpdate).not.toHaveBeenCalled();
   });
 });
 

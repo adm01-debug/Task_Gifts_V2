@@ -32,6 +32,9 @@ function montar(caminho: string) {
 }
 
 vi.mock("@/hooks/useAudit", () => ({
+  // A pagina so usa o intervalo quando a URL traz `de` e `ate`; estes testes
+  // navegam sem data, entao o hook de periodo fica vazio.
+  useAuditLogsByDateRangeComAtualizacao: () => ({ isLoading: false, data: [], atualizando: false }),
   useRecentAuditLogsComAtualizacao: () => ({
     isLoading: false,
     data: Array.from({ length: totalLogs }, (_, i) => ({
