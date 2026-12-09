@@ -11843,6 +11843,18 @@ export type Database = {
         }[]
       }
       get_auction_summary: { Args: { p_auction_id: string }; Returns: Json }
+      get_department_rankings: {
+        Args: { p_department_id?: string | null; p_period_type?: string }
+        Returns: {
+          user_id: string
+          department_id: string
+          period_start: string
+          period_end: string
+          total_score: number
+          rank_position: number
+          metrics: Json
+        }[]
+      }
       get_board_challenge_stats: {
         Args: { p_trail_id: string }
         Returns: {
