@@ -4434,7 +4434,9 @@
   ],
   "src/hooks/useTrails.ts": [
    "src/hooks/useAuth.tsx",
+   "src/hooks/useScratchCards.ts",
    "src/lib/errorMessages.ts",
+   "src/services/scratchCardService.ts",
    "src/services/trailsService.ts"
   ],
   "src/hooks/useTwoFactor.ts": [

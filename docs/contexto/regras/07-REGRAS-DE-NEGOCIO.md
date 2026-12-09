@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `07ae1ddf25` · branch `main` · 2026-12-09 08:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6449b6514` · branch `main` · 2026-12-09 08:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -979,6 +979,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `purchase_shop_reward` | estoque insuficiente | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 | `purchase_shop_reward` | promocao esgotada ou expirada | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 | `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
+| `get_department_rankings` | Ranking exige usuario autenticado | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
+| `get_department_rankings` | Periodo invalido: % | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2737,7 +2739,6 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.1, duration: 0.3 }}` | `src/components/CompetencyRadar.tsx` |
 | `transition={{ delay: 0.1 + i * 0.05 }}` | `src/components/DailyQuests.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/DepartmentMissions.tsx` |
-| `score: Math.round(p.xp * 0.8 + p.quests_completed * 50 + p.streak * 10),` | `src/components/DepartmentRankings.tsx` |
 | `transition={{ delay: rank * 0.1 }}` | `src/components/DepartmentRankings.tsx` |
 | `transition: { delay: (actions.length - index) * 0.03 }` | `src/components/FloatingActionButton.tsx` |
 | `transition: { delay: index * 0.05 }` | `src/components/FloatingActionButton.tsx` |
@@ -3919,7 +3920,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5759 testes em 552 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5768 testes em 554 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3963,11 +3964,11 @@ _nenhum item encontrado_
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
 | `src/test/highPotentialService.test.ts` | 29 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/leaguesService.test.ts` | 29 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
+| `src/test/missionsService.test.ts` | 29 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/onboardingService.test.ts` | 29 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
 | `src/test/pdiService.test.ts` | 29 | pdiService — modelos · lista apenas modelos ativos, em ordem alfabética · filtra por categoria quando informada · lista vazia vira [] … |
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
-| `src/test/missionsService.test.ts` | 28 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/auditService.test.ts` | 27 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/actionPlansService.test.ts` | 26 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/autoChallengesService.test.ts` | 26 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
@@ -4223,7 +4224,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +252 linhas — lista completa em `context.json` | | |
+| … +254 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4386,6 +4387,7 @@ _nenhum item encontrado_
 | If requireAll, all checks must pass; otherwise any check passing is enough | `src/hooks/useRBAC.ts` |
 | mais externo que deve bloquear o gesto. | `src/hooks/useSwipeNavigation.ts` |
 | * Fica `true` quando `ativo` continua verdadeiro por mais de `limite` ms. | `src/hooks/useTempoEsgotado.ts` |
+| persistido e não pode ser desfeito. | `src/hooks/useTrails.ts` |
 | * Usado apenas em logs, para identificar o modulo de origem. */ | `src/hooks/useTypePreferences.ts` |
 | placares nao deve provocar re-render extra, e o primeiro ciclo apenas | `src/hooks/useWarLeadership.ts` |
 | recusa do aviso ao oponente nao pode derrubar o desafio. | `src/hooks/useWeeklyChallenge.ts` |
@@ -4581,5 +4583,4 @@ _nenhum item encontrado_
 | Código errado: a sessão reaberta acima não pode sobreviver, senão o | `src/pages/Auth.tsx` |
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
-| Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
-| … +132 linhas — lista completa em `context.json` | |
+| … +133 linhas — lista completa em `context.json` | |

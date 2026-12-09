@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13237,
+   "linhas": 13249,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7074,14 +7074,14 @@
     "missionsService"
    ],
    "export_default": null,
-   "linhas": 330,
+   "linhas": 342,
    "tabelas": [
     "department_missions",
-    "department_rankings",
     "user_mission_progress"
    ],
    "rpcs": [
-    "claim_mission_reward"
+    "claim_mission_reward",
+    "get_department_rankings"
    ],
    "edges": [],
    "env": [],
@@ -8126,12 +8126,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -8488,7 +8488,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

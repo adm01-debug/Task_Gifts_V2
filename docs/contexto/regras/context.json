@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "07ae1ddf25c712d9bb3eefacb773fdda9f0e4e7d",
+  "sha": "c6449b651475005290e542524a80b436312ea35e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 08:25 UTC",
-  "files_total": 2183,
-  "code_files": 2057,
-  "code_lines": 349034
+  "generated_at": "2026-12-09 08:32 UTC",
+  "files_total": 2186,
+  "code_files": 2060,
+  "code_lines": 349450
  },
  "version": "1.3.2",
- "facts_hash": "5a7e430f931cfdfc",
+ "facts_hash": "0a65ec531e660352",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,8 +202,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 856,
-   ".tsx": 818,
-   ".sql": 347,
+   ".tsx": 820,
+   ".sql": 348,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -32450,6 +32450,26 @@
      "v_reward"
     ]
    },
+   "get_department_rankings": {
+    "args": "p_department_id UUID DEFAULT NULL, p_period_type TEXT DEFAULT 'weekly'",
+    "returns": "TABLE (\n  user_id UUID,\n  department_id UUID,\n  period_start DATE,\n  period_end DATE,\n  total_score INTEGER,\n  rank_position INTEGER,\n  metrics JSONB\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_hoje DATE; v_inicio DATE; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Ranking exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF p_period_type NOT IN ('weekly', 'monthly') THEN RAISE EXCEPTION 'Periodo invalido: %', p_period_type USING ERRCODE = '22023'; END IF; v_hoje := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio := CASE p_period_type WHEN 'monthly' THEN date_trunc('month', v_hoje)::date ELSE v_hoje - (EXTRACT(ISODOW FROM v_hoje)::int - 1) END; RETURN QUERY WITH membros AS ( SELECT DISTINCT tm.department_id, tm.user_id FROM public.team_members tm WHERE p_department_id IS NULL OR tm.department_id = p_department_id ), pontos AS ( SELECT m.department_i …",
+    "raises": [
+     "Ranking exige usuario autenticado",
+     "Periodo invalido: %"
+    ],
+    "tables": [
+     "economy_grants",
+     "membros",
+     "pontos",
+     "team_members",
+     "v_hoje"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -37810,6 +37830,7 @@
    "supabase/migrations/20261233070000_ux_feedback_tela.sql",
    "supabase/migrations/20261234070000_ux_events_todos_os_eventos.sql",
    "supabase/migrations/20261235070000_ux_flow_events.sql",
+   "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -47986,6 +48007,22 @@
     "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_department_rankings",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_department_rankings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -49094,6 +49131,16 @@
     "function": "purchase_shop_reward",
     "msg": "coins insuficientes",
     "src": "supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql"
+   },
+   {
+    "function": "get_department_rankings",
+    "msg": "Ranking exige usuario autenticado",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
+    "function": "get_department_rankings",
+    "msg": "Periodo invalido: %",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
    }
   ],
   "seed": [],
@@ -49283,7 +49330,6 @@
      "boss_battle_damage",
      "boss_battles",
      "department_missions",
-     "department_rankings",
      "direct_duels",
      "kudos",
      "league_history",
@@ -49312,6 +49358,7 @@
      "complete_quest_assignment",
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "get_department_rankings",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
@@ -50135,7 +50182,6 @@
      "certifications",
      "custom_quests",
      "department_missions",
-     "department_rankings",
      "departments",
      "direct_duels",
      "kudos",
@@ -50154,6 +50200,7 @@
      "quest_steps",
      "role_permissions",
      "roles",
+     "scratch_cards",
      "seasonal_challenges",
      "seasonal_events",
      "shop_promotions",
@@ -50178,14 +50225,17 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "get_department_rankings",
      "get_my_profile_private",
      "give_kudos",
+     "grant_scratch_card",
      "increment_announcement_views",
      "increment_quests_completed",
      "increment_streak",
-     "purchase_shop_reward"
+     "purchase_shop_reward",
+     "reveal_scratch_card"
     ],
-    "deps_count": 265
+    "deps_count": 267
    },
    {
     "path": "",
@@ -50216,7 +50266,6 @@
      "boss_battles",
      "certifications",
      "department_missions",
-     "department_rankings",
      "departments",
      "direct_duels",
      "kudos",
@@ -50230,6 +50279,7 @@
      "profiles_public",
      "role_permissions",
      "roles",
+     "scratch_cards",
      "team_members",
      "trail_enrollments",
      "trail_modules",
@@ -50250,13 +50300,16 @@
      "complete_quest_assignment",
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "get_department_rankings",
      "get_my_profile_private",
+     "grant_scratch_card",
      "increment_quests_completed",
      "increment_streak",
+     "reveal_scratch_card",
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 120
+    "deps_count": 122
    },
    {
     "path": "",
@@ -50346,7 +50399,6 @@
      "competencies",
      "custom_quests",
      "department_missions",
-     "department_rankings",
      "departments",
      "development_plan_actions",
      "development_plans",
@@ -50394,6 +50446,7 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "get_department_rankings",
      "get_my_profile_private",
      "get_nine_box_distribution",
      "get_pending_password_reset_requests",
@@ -50494,7 +50547,6 @@
      "audit_logs",
      "custom_quests",
      "department_missions",
-     "department_rankings",
      "direct_duels",
      "kudos",
      "league_history",
@@ -50521,6 +50573,7 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "get_department_rankings",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak"
@@ -50665,7 +50718,6 @@
      "boss_battles",
      "custom_quests",
      "department_missions",
-     "department_rankings",
      "direct_duels",
      "kudos",
      "league_history",
@@ -50697,6 +50749,7 @@
      "complete_quest_assignment",
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "get_department_rankings",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
@@ -50818,7 +50871,6 @@
      "demographic_attributes",
      "demographic_values_panel",
      "department_missions",
-     "department_rankings",
      "development_plan_actions",
      "development_plans",
      "direct_duels",
@@ -50865,6 +50917,7 @@
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_account_devices",
+     "get_department_rankings",
      "get_my_profile_private",
      "get_nine_box_distribution",
      "give_kudos",
@@ -50889,7 +50942,6 @@
      "boss_battles",
      "certifications",
      "department_missions",
-     "department_rankings",
      "departments",
      "kudos",
      "learning_trails",
@@ -50903,6 +50955,7 @@
      "quiz_questions",
      "role_permissions",
      "roles",
+     "scratch_cards",
      "team_members",
      "trail_enrollments",
      "trail_modules",
@@ -50922,18 +50975,21 @@
      "complete_quest_assignment",
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "get_department_rankings",
      "get_my_profile_private",
      "get_quiz_category_stats",
      "get_quiz_lifeline",
      "get_quiz_play_set",
      "grade_quiz_answer",
+     "grant_scratch_card",
      "increment_quests_completed",
      "increment_streak",
      "quiz_fifty_fifty",
+     "reveal_scratch_card",
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 115
+    "deps_count": 117
    },
    {
     "path": "",
@@ -51345,7 +51401,6 @@
      "boss_battles",
      "certifications",
      "department_missions",
-     "department_rankings",
      "direct_duels",
      "kudos",
      "league_history",
@@ -51358,6 +51413,7 @@
      "profiles_public",
      "role_permissions",
      "roles",
+     "scratch_cards",
      "team_members",
      "trail_enrollments",
      "trail_modules",
@@ -51378,13 +51434,16 @@
      "complete_quest_assignment",
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "get_department_rankings",
      "get_my_profile_private",
+     "grant_scratch_card",
      "increment_quests_completed",
      "increment_streak",
+     "reveal_scratch_card",
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 117
+    "deps_count": 119
    },
    {
     "path": "",
@@ -51535,7 +51594,6 @@
      "audit_logs",
      "custom_quests",
      "department_missions",
-     "department_rankings",
      "direct_duels",
      "kudos",
      "league_history",
@@ -51562,6 +51620,7 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "get_department_rankings",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak"
@@ -56162,7 +56221,7 @@
   {
    "module": "src/components",
    "files": 505,
-   "lines": 88813,
+   "lines": 88830,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56402,7 +56461,7 @@
   {
    "module": "src/hooks",
    "files": 153,
-   "lines": 17553,
+   "lines": 17583,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56590,7 +56649,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13293,
+   "lines": 13305,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -56946,7 +57005,7 @@
   {
    "module": "src/services",
    "files": 108,
-   "lines": 24051,
+   "lines": 24063,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -56997,7 +57056,6 @@
     "demographic_attributes",
     "demographic_values_panel",
     "department_missions",
-    "department_rankings",
     "department_war_contributions",
     "department_war_departments",
     "department_war_metrics",
@@ -57340,8 +57398,8 @@
   },
   {
    "module": "src/test",
-   "files": 541,
-   "lines": 68843,
+   "files": 543,
+   "lines": 69105,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57692,8 +57750,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 335,
-   "lines": 44527,
+   "files": 336,
+   "lines": 44610,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58273,11 +58331,6 @@
     ]
    },
    "department_missions": {
-    "select": [
-     "src/services/missionsService.ts"
-    ]
-   },
-   "department_rankings": {
     "select": [
      "src/services/missionsService.ts"
     ]
@@ -60099,11 +60152,6 @@
     "is_active",
     "metric_key"
    ],
-   "department_rankings": [
-    "department_id",
-    "period_start",
-    "period_type"
-   ],
    "department_war_contributions": [
     "amount",
     "created_at",
@@ -61457,6 +61505,9 @@
    "get_department_metrics": [
     "src/services/executiveService.ts"
    ],
+   "get_department_rankings": [
+    "src/services/missionsService.ts"
+   ],
    "get_department_war_feed": [
     "src/services/departmentWarService.ts"
    ],
@@ -62333,6 +62384,7 @@
    "custom_badges",
    "custom_ranks",
    "custom_titles",
+   "department_rankings",
    "department_war_results",
    "dispatch_config",
    "economy_grants",
@@ -67607,6 +67659,10 @@
    {
     "file": "src/hooks/useTempoEsgotado.ts",
     "text": "* Fica `true` quando `ativo` continua verdadeiro por mais de `limite` ms."
+   },
+   {
+    "file": "src/hooks/useTrails.ts",
+    "text": "persistido e não pode ser desfeito."
    },
    {
     "file": "src/hooks/useTypePreferences.ts",
@@ -90529,10 +90585,6 @@
    },
    {
     "file": "src/components/DepartmentRankings.tsx",
-    "line": "score: Math.round(p.xp * 0.8 + p.quests_completed * 50 + p.streak * 10),"
-   },
-   {
-    "file": "src/components/DepartmentRankings.tsx",
     "line": "transition={{ delay: rank * 0.1 }}"
    },
    {
@@ -103335,11 +103387,15 @@
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "getDepartmentRankings filtra departamento, tipo e período"
+    "name": "getDepartmentRankings pede período e departamento à RPC"
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "getAllRankings não filtra departamento"
+    "name": "getDepartmentRankings mapeia a linha da RPC"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "getAllRankings não passa departamento"
    },
    {
     "file": "src/test/missionsService.test.ts",
@@ -108160,6 +108216,38 @@
    {
     "file": "src/test/quizStatsService.test.ts",
     "name": "devolve zeros quando a consulta da questão falha"
+   },
+   {
+    "file": "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+    "name": "DepartmentRankings por período"
+   },
+   {
+    "file": "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+    "name": "lista na ordem de rank devolvida pelo servidor"
+   },
+   {
+    "file": "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+    "name": "mostra estado vazio quando ninguém pontuou no período"
+   },
+   {
+    "file": "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+    "name": "passa o departamento selecionado e o período para a consulta"
+   },
+   {
+    "file": "src/test/raspadinhaConclusaoModulo.test.tsx",
+    "name": "useCompleteModule e a raspadinha"
+   },
+   {
+    "file": "src/test/raspadinhaConclusaoModulo.test.tsx",
+    "name": "concede a raspadinha de trilha na primeira conclusão do módulo"
+   },
+   {
+    "file": "src/test/raspadinhaConclusaoModulo.test.tsx",
+    "name": "não concede carta quando o módulo já estava concluído"
+   },
+   {
+    "file": "src/test/raspadinhaConclusaoModulo.test.tsx",
+    "name": "mantém a conclusão quando o RPC da raspadinha falha"
    },
    {
     "file": "src/test/rbacHierarquiaPapeis.test.tsx",
@@ -126217,6 +126305,26 @@
      "v_reward"
     ]
    },
+   "get_department_rankings": {
+    "args": "p_department_id UUID DEFAULT NULL, p_period_type TEXT DEFAULT 'weekly'",
+    "returns": "TABLE (\n  user_id UUID,\n  department_id UUID,\n  period_start DATE,\n  period_end DATE,\n  total_score INTEGER,\n  rank_position INTEGER,\n  metrics JSONB\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_hoje DATE; v_inicio DATE; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Ranking exige usuario autenticado' USING ERRCODE = '42501'; END IF; IF p_period_type NOT IN ('weekly', 'monthly') THEN RAISE EXCEPTION 'Periodo invalido: %', p_period_type USING ERRCODE = '22023'; END IF; v_hoje := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_inicio := CASE p_period_type WHEN 'monthly' THEN date_trunc('month', v_hoje)::date ELSE v_hoje - (EXTRACT(ISODOW FROM v_hoje)::int - 1) END; RETURN QUERY WITH membros AS ( SELECT DISTINCT tm.department_id, tm.user_id FROM public.team_members tm WHERE p_department_id IS NULL OR tm.department_id = p_department_id ), pontos AS ( SELECT m.department_i …",
+    "raises": [
+     "Ranking exige usuario autenticado",
+     "Periodo invalido: %"
+    ],
+    "tables": [
+     "economy_grants",
+     "membros",
+     "pontos",
+     "team_members",
+     "v_hoje"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -127633,6 +127741,16 @@
     "function": "purchase_shop_reward",
     "msg": "coins insuficientes",
     "src": "supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql"
+   },
+   {
+    "function": "get_department_rankings",
+    "msg": "Ranking exige usuario autenticado",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
+    "function": "get_department_rankings",
+    "msg": "Periodo invalido: %",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
    }
   ],
   "db_generated": [
@@ -134013,6 +134131,7 @@
    "get_card_set_rewards",
    "get_daily_wager",
    "get_department_metrics",
+   "get_department_rankings",
    "get_department_war_feed",
    "get_department_war_standings",
    "get_engagement_cycle_progress",
@@ -144121,6 +144240,22 @@
     "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_department_rankings",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_department_rankings",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -148694,7 +148829,7 @@
   },
   "src/components/DepartmentRankings.tsx": {
    "path": "src/components/DepartmentRankings.tsx",
-   "lines": 363,
+   "lines": 380,
    "exports": [
     "function DepartmentRankings"
    ],
@@ -148706,7 +148841,6 @@
     }
    ],
    "percents": [
-    "score: Math.round(p.xp * 0.8 + p.quests_completed * 50 + p.streak * 10),",
     "transition={{ delay: rank * 0.1 }}"
    ]
   },
@@ -160201,7 +160335,7 @@
   },
   "src/hooks/useTrails.ts": {
    "path": "src/hooks/useTrails.ts",
-   "lines": 290,
+   "lines": 320,
    "exports": [
     "const trailKeys",
     "function usePublishedTrails",
@@ -160228,6 +160362,9 @@
     "Erro ao adicionar pré-requisito",
     "Erro ao completar módulo",
     "Erro ao criar trilha"
+   ],
+   "rule_comments": [
+    "persistido e não pode ser desfeito."
    ],
    "hooks": [
     "usePublishedTrails",
@@ -160574,7 +160711,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13237,
+   "lines": 13249,
    "exports": [
     "type Json",
     "type Database",
@@ -173190,7 +173327,7 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 330,
+   "lines": 342,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
@@ -173236,14 +173373,6 @@
      "op": "select,update"
     },
     {
-     "table": "department_rankings",
-     "op": "select"
-    },
-    {
-     "table": "department_rankings",
-     "op": "select"
-    },
-    {
      "table": "department_missions",
      "op": "select"
     }
@@ -173261,15 +173390,11 @@
      "period_end",
      "period_start",
      "user_id"
-    ],
-    "department_rankings": [
-     "department_id",
-     "period_start",
-     "period_type"
     ]
    },
    "rpc": [
-    "claim_mission_reward"
+    "claim_mission_reward",
+    "get_department_rankings"
    ],
    "errors": [
     "A missão ainda não foi concluída.",
@@ -183001,7 +183126,7 @@
   },
   "src/test/missionsService.test.ts": {
    "path": "src/test/missionsService.test.ts",
-   "lines": 317,
+   "lines": 348,
    "is_test": true,
    "tests": [
     "missionsService",
@@ -183028,8 +183153,9 @@
     "claimReward recusa recompensa já resgatada no caminho legado",
     "claimReward recusa missão não concluída no caminho legado",
     "claimReward traduz erro de regra da RPC",
-    "getDepartmentRankings filtra departamento, tipo e período",
-    "getAllRankings não filtra departamento",
+    "getDepartmentRankings pede período e departamento à RPC",
+    "getDepartmentRankings mapeia a linha da RPC",
+    "getAllRankings não passa departamento",
     "incrementByMetricKey ignora quando não há missão com a métrica",
     "incrementByMetricKey não propaga erro (só registra)"
    ]
@@ -185296,6 +185422,28 @@
     "calcula a taxa de acerto da questão arredondada",
     "não divide por zero quando a questão nunca foi respondida",
     "devolve zeros quando a consulta da questão falha"
+   ]
+  },
+  "src/test/rankingDepartamentalPorPeriodo.test.tsx": {
+   "path": "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "DepartmentRankings por período",
+    "lista na ordem de rank devolvida pelo servidor",
+    "mostra estado vazio quando ninguém pontuou no período",
+    "passa o departamento selecionado e o período para a consulta"
+   ]
+  },
+  "src/test/raspadinhaConclusaoModulo.test.tsx": {
+   "path": "src/test/raspadinhaConclusaoModulo.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "tests": [
+    "useCompleteModule e a raspadinha",
+    "concede a raspadinha de trilha na primeira conclusão do módulo",
+    "não concede carta quando o módulo já estava concluído",
+    "mantém a conclusão quando o RPC da raspadinha falha"
    ]
   },
   "src/test/rbacHierarquiaPapeis.test.tsx": {
@@ -193588,6 +193736,10 @@
    "path": "supabase/migrations/20261235070000_ux_flow_events.sql",
    "lines": 56
   },
+  "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql": {
+   "path": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
+   "lines": 83
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -193705,10 +193857,37 @@
   }
  },
  "git": {
-  "sha": "07ae1ddf25c712d9bb3eefacb773fdda9f0e4e7d",
+  "sha": "c6449b651475005290e542524a80b436312ea35e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c6449b6",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ranking): ranking departamental real por periodo (#674)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/DepartmentRankings.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/services/missionsService.ts",
+     "src/test/missionsService.test.ts",
+     "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+     "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+    ]
+   },
+   {
+    "sha": "2a7b606",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/hooks/useTrails.ts",
+     "src/test/raspadinhaConclusaoModulo.test.tsx"
+    ]
+   },
    {
     "sha": "07ae1dd",
     "date": "2026-12-09",
@@ -194084,36 +194263,16 @@
     "files": [
      "docs/estado/07-infra-ci-testes.md"
     ]
-   },
-   {
-    "sha": "5b63384",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel nova (#641)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/vercel-deploy.md"
-    ]
-   },
-   {
-    "sha": "7fe4afc",
-    "date": "2026-12-08",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    21
+    23
    ],
    [
     "docs/estado/02-componentes.md",
-    12
+    13
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -194148,43 +194307,43 @@
     2
    ],
    [
+    "src/components/DepartmentRankings.tsx",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "src/services/missionsService.ts",
+    1
+   ],
+   [
+    "src/test/missionsService.test.ts",
+    1
+   ],
+   [
+    "src/test/rankingDepartamentalPorPeriodo.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
+    1
+   ],
+   [
+    "src/hooks/useTrails.ts",
+    1
+   ],
+   [
+    "src/test/raspadinhaConclusaoModulo.test.tsx",
+    1
+   ],
+   [
     "src/components/admin/ENPSTrendChart.tsx",
     1
    ],
    [
     "src/components/admin/enps/ENPSSubComponents.tsx",
-    1
-   ],
-   [
-    "src/test/enpsAcoesPesquisa.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/NineBoxMatrix.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ninebox/BoxDetailView.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ninebox/EditEvaluationDialog.tsx",
-    1
-   ],
-   [
-    "src/services/nineBoxService.ts",
-    1
-   ],
-   [
-    "src/test/nineBoxDistribuicao.test.tsx",
-    1
-   ],
-   [
-    "src/test/nineBoxFiltroDepartamento.test.ts",
-    1
-   ],
-   [
-    "src/test/nineBoxRevisao.test.tsx",
     1
    ]
   ]

@@ -2708,9 +2708,11 @@
     "DepartmentRankings"
    ],
    "export_default": "DepartmentRankings",
-   "linhas": 363,
+   "linhas": 380,
    "dominio": "components",
    "hooks_locais": [
+    "useAllRankings",
+    "useDepartmentRankings",
     "useDepartments",
     "useProfiles"
    ],

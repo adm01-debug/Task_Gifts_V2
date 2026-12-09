@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 335,
+ "migrations": 336,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -283,6 +283,7 @@
   "get_card_set_rewards",
   "get_daily_wager",
   "get_department_metrics",
+  "get_department_rankings",
   "get_department_war_feed",
   "get_department_war_standings",
   "get_engagement_cycle_progress",
@@ -10794,13 +10795,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
     "update_department_rankings_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": false
+   "nao_usada": true
   },
   "department_war_contributions": {
    "colunas": {
@@ -34116,6 +34117,11 @@
   },
   {
    "nome": "get_department_metrics",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_department_rankings",
    "definida": true,
    "usada_em": 1
   },

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 08:31 UTC
+
+- **functions** alterado (1): `public.get_department_rankings(p_department_id uuid, p_period_type text)`
+
 ## 2026-12-09 08:25 UTC
 
 - **functions** adicionado (1): `public.get_department_rankings(p_department_id uuid, p_period_type text)`

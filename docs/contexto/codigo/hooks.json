@@ -4201,8 +4201,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/hooks/useTrails.ts",
     "src/pages/ScratchCardPage.tsx"
    ],
    "coberto_por_testes": 0
@@ -4720,7 +4721,7 @@
     "useUpdateTrail",
     "useUserEnrollments"
    ],
-   "linhas": 290,
+   "linhas": 320,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4744,7 +4745,7 @@
     "src/pages/LearningTrails.tsx",
     "src/pages/TrailDetail.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useTwoFactor.ts",
