@@ -14,3 +14,9 @@ foi **fechado ao vivo** — a funcao foi apagada de producao e `?action=credenti
 que ficaram expostas por ~11 dias, continua pendente de acao humana no painel do Supabase.
 
 Racional: seguranca/dados (1,2) antes de conveniencia (5). Os itens 3, 4, 5 e 6 estao fechados (o 6 pelo piso de funcoes deployadas + doc revalidado; criar o secret do repo e conveniencia, nao bloqueia nada). O 6 nasceu da revisao de A62 (2026-12-07): o guard de build foi aplicado na #544, mas criar o secret e conferir o Vercel continua sendo decisao de infra.
+
+7. **07-fato-da-economia-forjavel-pelo-cliente** — ABERTO (regra 8). O valor do credito
+ja vem do servidor, mas o "fato" (conquista desbloqueada, modulo concluido) ainda e
+inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio XP de
+1500 para 2300 inserindo `user_achievements` de `quiz_master` e chamando
+`economy_credit`. Fechar exige 7 RPCs de fato e migrar 8 servicos.
