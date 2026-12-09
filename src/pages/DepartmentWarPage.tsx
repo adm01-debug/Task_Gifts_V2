@@ -4,6 +4,7 @@ import {
   Building2,
   Coins,
   Ban,
+  Copy,
   PlayCircle,
   Plus,
   Flame,
@@ -68,6 +69,7 @@ export default function DepartmentWarPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const [configOpen, setConfigOpen] = useState(false);
+  const [duplicarDe, setDuplicarDe] = useState<string | null>(null);
 
   const settleMutation = useSettleDepartmentWar();
   const statusMutation = useSetDepartmentWarStatus();
@@ -138,8 +140,27 @@ export default function DepartmentWarPage() {
       />
 
       {isAdmin ? (
-        <div className="mb-4 flex justify-end">
-          <Button className="min-h-[44px]" onClick={() => setConfigOpen(true)}>
+        <div className="mb-4 flex flex-wrap justify-end gap-2">
+          <Button
+            variant="outline"
+            className="min-h-[44px]"
+            disabled={!war}
+            onClick={() => {
+              if (!war) return;
+              setDuplicarDe(war.id);
+              setConfigOpen(true);
+            }}
+          >
+            <Copy className="mr-2 h-4 w-4" />
+            Repetir guerra atual
+          </Button>
+          <Button
+            className="min-h-[44px]"
+            onClick={() => {
+              setDuplicarDe(null);
+              setConfigOpen(true);
+            }}
+          >
             <Plus className="mr-2 h-4 w-4" />
             Nova guerra
           </Button>
@@ -148,7 +169,11 @@ export default function DepartmentWarPage() {
 
       <DepartmentWarConfigDialog
         open={configOpen}
-        onOpenChange={setConfigOpen}
+        baseDraftId={duplicarDe}
+        onOpenChange={(open) => {
+          setConfigOpen(open);
+          if (!open) setDuplicarDe(null);
+        }}
         onCreated={(warId) => setSelectedId(warId)}
       />
 

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { departmentWarAdminService } from "@/services/departmentWarAdminService";
-import { emptyWarDraft } from "@/lib/departmentWarConfig";
+import { emptyWarDraft, renewWarWindow, reviewWarDraft } from "@/lib/departmentWarConfig";
 
 const h = vi.hoisted(() => {
   const state: any = { filas: new Map<string, any[]>(), calls: [] as any[] };
@@ -307,5 +307,46 @@ describe("departmentWarAdminService.buildDraftFrom", () => {
     expect(draft.coins_pool).toBe(800);
     expect(draft.metrics).toHaveLength(1);
     expect(draft.departments).toHaveLength(1);
+  });
+
+  it("a guerra repetida nasce pronta para salvar: periodo renovado para o futuro", () => {
+    const guerra = {
+      title: "Guerra de outubro",
+      description: "Corrida entre areas",
+      starts_at: "2026-10-01T12:00:00.000Z",
+      ends_at: "2026-10-15T12:00:00.000Z",
+      fairness_alpha: 0.5,
+      per_user_cap: 5,
+      participation_bonus: 0.2,
+      coins_pool: 900,
+      xp_pool: 300,
+      placement_shares: [0.5, 0.3, 0.2],
+      per_member_coins_cap: 40,
+    };
+    const metrics = [
+      { metric_key: "xp_ganho", label: "XP ganho", weight: 2 },
+      { metric_key: "tarefa_concluida", label: "Tarefa concluída", weight: 10 },
+    ];
+    const departamentos = [
+      { department_id: "d1", name: "Comercial", headcount: 8 },
+      { department_id: "d2", name: "Operacoes", headcount: 12 },
+    ];
+
+    const copia = renewWarWindow(
+      departmentWarAdminService.buildDraftFrom(guerra, metrics, departamentos),
+      new Date("2026-12-01T09:00:00.000Z"),
+    );
+
+    expect(copia.title).toBe("Guerra de outubro");
+    expect(copia.metrics).toHaveLength(2);
+    expect(copia.departments).toHaveLength(2);
+    // O novo periodo comeca depois do termino da guerra anterior, nunca no passado.
+    expect(new Date(copia.starts_at).getTime()).toBeGreaterThan(
+      new Date("2026-10-15T12:00:00.000Z").getTime(),
+    );
+    expect(new Date(copia.ends_at).getTime() - new Date(copia.starts_at).getTime()).toBe(
+      14 * 24 * 60 * 60 * 1000,
+    );
+    expect(reviewWarDraft(copia).valid).toBe(true);
   });
 });

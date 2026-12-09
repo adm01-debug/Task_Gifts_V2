@@ -526,7 +526,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | competencyService | 🟨 | `src/components/manager/TeamCompetencyDashboard.tsx`, `src/hooks/useCompetencies.ts` | T: module_progress, quest_assignments, user_achievements, kudos, attendance_streaks | `src/services/competencyService.ts:14,30,44,56,62` | Os 6 scores são **fórmulas heurísticas arbitrárias no cliente** (`:75` `len*10 + avg*0.5`, `:111` `kudos*15`, `:121` `streak*5 + dias*2`, `:136` `ach*20 + kudos*5`, `:149` `modulos*12`) sem calibração nem persistência. Os 5 erros de query são ignorados (só `data` é desestruturado) |
 | continuousEngagementService | ✅ | `src/hooks/useContinuousEngagement.ts`, `ContinuousSurveyWidget.tsx`, `AnswerInput.tsx` | RPC: get_active_engagement_cycle, assign_engagement_questions, get_engagement_cycle_progress, submit_engagement_answer | `src/services/continuousEngagementService.ts:96,106,120,132` | — |
 | dailyWagerService | ✅ | `src/hooks/useDailyWager.ts` | T: wager_entries (+wager_questions); RPC: get_daily_wager, submit_daily_wager, get_wager_leaderboard | `src/services/dailyWagerService.ts:39,49,64,83` | — |
-| departmentWarAdminService | 🟨 | `src/hooks/useDepartmentWars.ts` | T: departments, department_wars, department_war_metrics, department_war_departments; RPC: sync_department_war_headcount | `src/services/departmentWarAdminService.ts:43,80,106,117,127,136,153,182` | **`headcount: 0` hardcoded** (`:59`) contradizendo o comentário "efetivo real calculado no banco" (`:40`) — o select só traz `id, name`. Criação multi-tabela sem transação, com delete compensatório manual (`:104-138`) que pode falhar e deixar guerra órfã. Erro da RPC de headcount ignorado (`:127`). `buildDraftFrom` (`:194`) sem chamador |
+| departmentWarAdminService | 🟨 | `src/hooks/useDepartmentWars.ts` | T: departments, department_wars, department_war_metrics, department_war_departments; RPC: sync_department_war_headcount | `src/services/departmentWarAdminService.ts:43,80,106,117,127,136,153,182` | **`headcount: 0` hardcoded** (`:59`) contradizendo o comentário "efetivo real calculado no banco" (`:40`) — o select só traz `id, name`. Criação multi-tabela sem transação, com delete compensatório manual (`:104-138`) que pode falhar e deixar guerra órfã. Erro da RPC de headcount ignorado (`:127`). `buildDraftFrom` (`:194`) deixou de ser órfão: monta o rascunho de "Repetir guerra atual" na `DepartmentWarPage` |
 | departmentWarService | ✅ | `src/pages/DepartmentWarPage.tsx`, `src/hooks/useDepartmentWars.ts` | T: department_wars, department_war_metrics, department_war_contributions; RPC: get_department_war_standings, get_department_war_feed, settle_department_war, sync_department_war_headcount | `src/services/departmentWarService.ts:103,119,139,161,179,200,215` | — |
 | departmentsService | ✅ | `src/components/admin/DepartmentsManager.tsx`, `DepartmentDialogs.tsx`, `src/hooks/useDepartments.ts` | T: departments, team_members | `src/services/departmentsService.ts:16,26,37,48,59,71,81,91,106,116` | — |
 | developmentPlanService | 🟨 | `src/components/MyDevelopmentPlanWidget.tsx`, `DevelopmentPlanManager.tsx`, `PlanDetailView.tsx`, `src/hooks/useDevelopmentPlans.ts` | T: development_plans, development_plan_actions, competencies | `src/services/developmentPlanService.ts:79,97,106,126,137,149,167,185,197,207,228` | `PRIORITY_COLORS` (`:69-74`) usa cores Tailwind cruas (`bg-gray-100`…), contrariando o padrão de token semântico adotado em `actionPlansService.ts:67-73`. `:212` `.or()` com interpolação de `departmentId` vindo do chamador — sem sanitização |
@@ -589,10 +589,10 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 `duelsService.completeDuel` (`:319`) ·
 `leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
 `auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) · `src/hooks/useAudit.ts:useAuditLogsByUser/useAuditLogsByAction/useAuditLogsByEntity` (hooks sem consumidor) ·
-`announcementsService.updateAnnouncement` (`:138`) · `campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`) ·
-`departmentWarAdminService.buildDraftFrom` (`:194`).
+`announcementsService.updateAnnouncement` (`:138`) · `campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`).
 `aiCourseBuilderService.listMyJobs` **saiu** desta lista: virou o histórico de gerações do diálogo de trilha por IA.
 `checkinsService.getCheckinHistory` **saiu** desta lista: virou o histórico de 1:1 no detalhe do check-in.
+`departmentWarAdminService.buildDraftFrom` **saiu** desta lista: virou o molde de "Repetir guerra atual" na tela de guerra.
 `feedbackService.getFeedbackResponse` (`:424`) **saiu** desta lista na PR #132: virou o guard de idempotência do `submitFeedback`.
 
 ### Hooks mortos que ainda importam serviços do lote
@@ -680,6 +680,12 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   `na fila | processando | concluida | falhou`), com "Abrir" que reabre o job: `failed` mostra o motivo
   gravado, `pending`/`processing` voltam a ser acompanhados pelo polling. A lista é invalidada quando um
   job termina.
+- **Repetir guerra atual**: `departmentWarAdminService.buildDraftFrom` (`:194`) existia sem chamador —
+  o gestor tinha que recriar métricas, departamentos e pools à mão a cada nova edição. A tela de guerra
+  ganhou o botão "Repetir guerra atual" (`src/pages/DepartmentWarPage.tsx`), que reabre o diálogo de
+  configuração com o molde da guerra selecionada e o período renovado (`renewWarWindow` em
+  `src/lib/departmentWarConfig.ts`: mesma duração, começando depois do término anterior). O diálogo
+  (`src/components/war/DepartmentWarConfigDialog.tsx`) passa a receber `baseDraftId`.
 
 ### 5. N+1 em escala de produção nos painéis de gestão
 

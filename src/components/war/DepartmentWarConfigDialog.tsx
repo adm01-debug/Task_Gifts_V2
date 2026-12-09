@@ -19,13 +19,17 @@ import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
 import {
   emptyWarDraft,
+  renewWarWindow,
   reviewWarDraft,
   type WarConfigDraft,
 } from "@/lib/departmentWarConfig";
+import { departmentWarAdminService } from "@/services/departmentWarAdminService";
 import {
   useCreateDepartmentWar,
+  useDepartmentWars,
   useWarDepartmentOptions,
 } from "@/hooks/useDepartmentWars";
+import type { DepartmentWar } from "@/services/departmentWarService";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Spinner } from "@/components/ui/spinner";
@@ -34,6 +38,20 @@ export interface DepartmentWarConfigDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onCreated?: (warId: string) => void;
+  /** Id de uma guerra anterior, usada como molde para a proxima edicao. */
+  baseDraftId?: string | null;
+}
+
+/** Departamentos que participaram da guerra de referencia, com o efetivo atual. */
+function departamentosDoRascunho(
+  war: DepartmentWar | undefined,
+): { department_id: string; name: string; headcount: number }[] {
+  if (!war) return [];
+  return (war.standings ?? []).map((s) => ({
+    department_id: s.department_id,
+    name: s.name,
+    headcount: s.headcount,
+  }));
 }
 
 /** Metricas sugeridas — cobrem as dimensoes ja rastreadas pelo sistema. */
@@ -64,15 +82,39 @@ export function DepartmentWarConfigDialog({
   open,
   onOpenChange,
   onCreated,
+  baseDraftId,
 }: DepartmentWarConfigDialogProps) {
   const [draft, setDraft] = useState<WarConfigDraft>(() => emptyWarDraft());
   const { data: options, isLoading: loadingOptions } = useWarDepartmentOptions(open);
   const createMutation = useCreateDepartmentWar();
+  const { data: wars } = useDepartmentWars();
 
-  // Reabrir o diálogo sempre parte de um rascunho limpo.
+  const base = useMemo(
+    () => (baseDraftId ? (wars ?? []).find((war) => war.id === baseDraftId) : undefined),
+    [baseDraftId, wars],
+  );
+  const departamentosDaBase = useMemo(() => departamentosDoRascunho(base), [base]);
+
+  /** Espelha a guerra de referência com o período renovado para o próximo ciclo. */
+  const copiaInicial = useMemo(() => {
+    if (!base) return null;
+    const deptos =
+      departamentosDaBase.length >= 2
+        ? departamentosDaBase
+        : (options ?? []).map((option) => ({
+            department_id: option.id,
+            name: option.name,
+            headcount: 0,
+          }));
+    return renewWarWindow(
+      departmentWarAdminService.buildDraftFrom(base, base.metrics ?? [], deptos),
+    );
+  }, [base, departamentosDaBase, options]);
+
+  // Reabrir o diálogo parte da guerra de referência (quando há) ou de um rascunho limpo.
   useEffect(() => {
-    if (open) setDraft(emptyWarDraft());
-  }, [open]);
+    if (open) setDraft(copiaInicial ?? emptyWarDraft());
+  }, [open, copiaInicial]);
 
   const review = useMemo(() => reviewWarDraft(draft), [draft]);
   const errors = review.issues.filter((issue) => issue.level === "error");
@@ -137,9 +179,13 @@ export function DepartmentWarConfigDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-3xl">
         <DialogHeader>
-          <DialogTitle>Nova guerra de departamentos</DialogTitle>
+          <DialogTitle>
+            {baseDraftId ? "Nova edição da guerra" : "Nova guerra de departamentos"}
+          </DialogTitle>
           <DialogDescription>
-            Configure a disputa. O custo máximo é projetado em tempo real antes de salvar.
+            {baseDraftId
+              ? "Cópia da guerra anterior com período renovado. Ajuste o que mudou antes de salvar."
+              : "Configure a disputa. O custo máximo é projetado em tempo real antes de salvar."}
           </DialogDescription>
         </DialogHeader>
 
