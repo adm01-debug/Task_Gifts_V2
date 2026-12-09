@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { User, Activity, Clock, FileText, Settings } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import { useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
+import { useAuditLogsByDateRangeComAtualizacao, useRecentAuditLogsComAtualizacao } from "@/hooks/useAudit";
 import { useProfiles } from "@/hooks/useProfiles";
 import { PageShell } from "@/components/navigation";
 import { AuditFilters, actionLabels } from "@/components/audit/AuditFilters";
@@ -61,7 +61,21 @@ export default function AuditLogs() {
   const setStartDate = useCallback((valor: Date | undefined) => definirFiltros({ de: valor ? format(valor, "yyyy-MM-dd") : null }), [definirFiltros]);
   const setEndDate = useCallback((valor: Date | undefined) => definirFiltros({ ate: valor ? format(valor, "yyyy-MM-dd") : null }), [definirFiltros]);
 
-  const { data: auditLogs = [], isLoading: logsLoading, atualizando: logsAtualizando } = useRecentAuditLogsComAtualizacao(500);
+  // Intervalo completo vai para o banco: os 500 recentes nao alcancam um
+  // periodo antigo e a tela mostrava "nenhum registro" sem explicar.
+  const fimDoDia = useMemo(() => {
+    if (!endDate) return undefined;
+    const fim = new Date(endDate);
+    fim.setHours(23, 59, 59, 999);
+    return fim;
+  }, [endDate]);
+  const periodoCompleto = !!startDate && !!fimDoDia;
+
+  const recentes = useRecentAuditLogsComAtualizacao(500, !periodoCompleto);
+  const porPeriodo = useAuditLogsByDateRangeComAtualizacao(startDate, fimDoDia, 500);
+  const auditLogs = (periodoCompleto ? porPeriodo.data : recentes.data) ?? [];
+  const logsLoading = periodoCompleto ? porPeriodo.isLoading : recentes.isLoading;
+  const logsAtualizando = periodoCompleto ? porPeriodo.atualizando : recentes.atualizando;
   const { data: profiles = [] } = useProfiles();
 
   const filteredLogs = useMemo(() => {
