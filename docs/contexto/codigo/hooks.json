@@ -3614,9 +3614,8 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 43,
+   "usado_por": 42,
    "usado_por_arquivos": [
-    "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
     "src/components/AttendanceModule.tsx",
     "src/components/DailyQuests.tsx",
@@ -3645,7 +3644,8 @@
     "src/components/manager/ManagerConsolidatedDashboard.tsx",
     "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/components/prediction/OracleLeaderboard.tsx",
-    "src/components/profile/MyCelebrationDatesCard.tsx"
+    "src/components/profile/MyCelebrationDatesCard.tsx",
+    "src/components/sidebar/SidebarUserStats.tsx"
    ],
    "coberto_por_testes": 3
   },

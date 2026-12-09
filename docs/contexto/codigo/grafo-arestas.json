@@ -49,16 +49,14 @@
    "src/pages/Auth.tsx"
   ],
   "src/components/AICoachDialog.tsx": [
-   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/icon-button.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/spinner.tsx",
-   "src/components/ui/tabs.tsx",
    "src/hooks/useAICoach.ts",
    "src/hooks/useFormTelemetry.ts",
    "src/hooks/useHaptics.ts",
-   "src/hooks/useProfiles.ts",
    "src/hooks/useSoundEffects.tsx",
    "src/hooks/useTrails.ts",
    "src/lib/utils.ts",
@@ -74,6 +72,7 @@
   "src/components/ActivityComments.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/icon-button.tsx",
    "src/components/ui/input.tsx",
    "src/hooks/useActivityComments.ts",
    "src/hooks/useAuth.tsx",
@@ -474,6 +473,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/collapsible.tsx",
+   "src/components/ui/icon-button.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/useDevelopmentPlans.ts",
    "src/services/developmentPlanService.ts"
@@ -5971,6 +5971,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/form.tsx",
+   "src/components/ui/icon-button.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useAuth.tsx",

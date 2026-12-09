@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1529fc9ff2` · branch `main` · 2026-12-09 10:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b5ba9b27f` · branch `main` · 2026-12-09 11:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4288,6 +4288,7 @@ _nenhum item encontrado_
 | Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria | `vite.config.ts` |
 | key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
 | - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
+| O schema aplica o limite de 2000 caracteres e a sanetização antes de | `src/components/AICoachDialog.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
@@ -4584,5 +4585,4 @@ _nenhum item encontrado_
 | Sessoes sem interacao do usuario nao contam (regra do CLS). | `src/lib/webVitals.ts` |
 | Código errado: a sessão reaberta acima não pode sobreviver, senão o | `src/pages/Auth.tsx` |
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
-| Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
-| … +134 linhas — lista completa em `context.json` | |
+| … +135 linhas — lista completa em `context.json` | |

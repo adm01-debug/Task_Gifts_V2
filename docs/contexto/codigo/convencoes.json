@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): seis botões só-de-ícone ganham nome acessível (#677)",
    "fix(bi): dashboards executivos sem metricas inventadas (#676)",
    "fix(hipo): metricas de alta performance vem das fontes reais (#675)",
    "feat(ranking): ranking departamental real por periodo (#674)",
-   "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)",
-   "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)"
+   "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

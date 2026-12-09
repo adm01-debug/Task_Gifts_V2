@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19564,
+   "linhas": 19582,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -12693,7 +12693,7 @@
    "modulo": "pages",
    "arquivos": 89,
    "testes": 0,
-   "linhas": 26977,
+   "linhas": 26982,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
