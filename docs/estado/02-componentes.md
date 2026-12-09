@@ -957,10 +957,11 @@ Ressalva: `skeleton.tsx` (700 ln, 36 exports) e `sidebar.tsx` (643 ln) estão li
 | `team-challenges.tsx` | 288 | **0** | `defaultChallenges` removido; props obrigatorias. Nao e montado: nao existe tabela de desafio em equipe, e `TeamChallengesLazy` (duelos 1v1) ocupa o espaco | ⬛ |
 | `weekly-goals-tracker.tsx` | 292 | **0** | `defaultGoals` e `daysRemaining = 3` removidos; props obrigatorias. Nao e montado porque `GoalsWidget` ja mostra as metas reais com edicao | ⬛ |
 | `level-up-celebration.tsx` | 326 | `contexts/GamificationContext.tsx` | Em uso; `Math.random()` cosmético | ✅ |
-| `lucky-drop.tsx` | 324 | `DashboardLeftColumn.tsx:30` (`LuckyDropTrigger`) | **Sorteio 100% client-side** (`:61-75`) e `handleClaim` com **corpo vazio, só comentários** (`:260-263`) → recompensa nunca persistida | 🟨 |
+| `lucky-drop.tsx` | 344 | `DashboardLeftColumn.tsx:30` (`LuckyDropTrigger`) | ✅ Sorteio, valor e limite (3/dia) decididos por `open_lucky_drop` (`20261237060000_lucky_drop_no_servidor.sql`); trigger mostra aberturas restantes e o crédito entra no perfil durante a abertura | ✅ |
 | `micro-quest-card.tsx` | 269 | **0** | `sampleMicroQuests` removido; props obrigatorias. Nao e montado: nao existe tabela de micro-quest, e `DailyQuestsLazy` cobre as missoes do dia | ⬛ |
 | `daily-login-bonus.tsx` | 291 | `DashboardLeftColumn.tsx` | Montado com `useBonusDiarioDoDashboard` (`hooks/useWidgetsDoDashboard.ts`): slots pagos vem de `attendance_records`, XP de `attendance_settings.xp_punctual_checkin`, botao chama o check-in real | ✅ |
 | `streak-tracker.tsx` | 266 | `DashboardRightColumn.tsx` e `DashboardHeader.tsx:220` | Montado com `useStreakDoDashboard`: `profiles.streak`/`best_streak`, atividade semanal de `attendance_records`; header passa `perfilAtual?.streak ?? 0` | ✅ |
+
 | `command-trigger.tsx` | 241 | `App.tsx`, `dashboard/DashboardHeader.tsx` | Em uso. `FloatingCommandHint` (`:161`) sem consumidor | ✅ |
 | `responsive-dialog.tsx` | 211 | **0** | 8 exports, nenhum importador | ⬛ |
 | `empty-state.tsx` | 128 | 14 | Bem adotado | ✅ |
