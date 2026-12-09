@@ -18,6 +18,12 @@ export const TrailRecommendationSchema = z.object({
 });
 
 export const TrailRecommendationsResponseSchema = z.object({
+  /**
+   * Origem da lista: "ia" quando o modelo respondeu, "heuristica" quando o provedor
+   * falhou e a edge caiu na reserva local. A tela precisa mostrar essa diferença
+   * (src/components/TrailRecommendations.tsx e CompetencyRecommendationsDialog.tsx).
+   */
+  source: z.enum(["ia", "heuristica"]).optional(),
   recommendations: z.array(TrailRecommendationSchema),
   analysis: z.object({
     strengths: z.array(z.string()),

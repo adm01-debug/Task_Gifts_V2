@@ -8,7 +8,7 @@ vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
 vi.mock("@/lib/requestId", () => ({
   invokeEdgeSafe: () => Promise.resolve({ data: resposta.atual, error: null, requestId: "r1" }),
 }));
-vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn() } }));
 
 import { TrailRecommendations } from "@/components/TrailRecommendations";
