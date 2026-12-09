@@ -47,6 +47,17 @@ export const nineBoxService = {
       .select("*")
       .order("created_at", { ascending: false });
 
+    if (departmentId) {
+      const { data: equipe, error: erroEquipe } = await supabase
+        .from("team_members")
+        .select("user_id")
+        .eq("department_id", departmentId);
+      if (erroEquipe) throw erroEquipe;
+      const ids = (equipe ?? []).map((m) => (m as { user_id: string }).user_id);
+      if (ids.length === 0) return [];
+      query = query.in("user_id", ids);
+    }
+
     if (period) {
       query = query.eq("evaluation_period", period);
     }

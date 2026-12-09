@@ -28,6 +28,9 @@ const db = vi.hoisted(() => {
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
 
+interface MockCall { op: string; args: unknown[]; tabela: string }
+const chamadas = () => db.state.calls as MockCall[];
+
 beforeEach(() => {
   db.state.filas.clear();
   db.state.calls.length = 0;
@@ -52,10 +55,29 @@ describe("nineBoxService", () => {
 
   it("getEvaluations ordena por data e não filtra período quando não informado", async () => {
     db.ler("nine_box_evaluations", { data: [{ id: "e1" }], error: null });
+    await nineBoxService.getEvaluations();
+
+    const ops = chamadas()
+      .filter((c) => c.tabela === "nine_box_evaluations")
+      .map((c) => c.op);
+    expect(ops).toEqual(["select", "order"]);
+  });
+
+  it("getEvaluations restringe ao departamento informado", async () => {
+    db.ler("team_members", { data: [{ user_id: "u1" }, { user_id: "u2" }], error: null });
+    db.ler("nine_box_evaluations", { data: [], error: null });
     await nineBoxService.getEvaluations("dep1");
 
-    const ops = db.state.calls.map((c: any) => c.op);
-    expect(ops).toEqual(["select", "order"]);
+    const membro = chamadas().find((c) => c.tabela === "team_members" && c.op === "eq");
+    expect(membro?.args).toEqual(["department_id", "dep1"]);
+    const filtro = chamadas().find((c) => c.tabela === "nine_box_evaluations" && c.op === "in");
+    expect(filtro?.args).toEqual(["user_id", ["u1", "u2"]]);
+  });
+
+  it("getEvaluations não consulta avaliações quando o departamento não tem equipe", async () => {
+    db.ler("team_members", { data: [], error: null });
+    await expect(nineBoxService.getEvaluations("dep-vazio")).resolves.toEqual([]);
+    expect(chamadas().some((c) => c.tabela === "nine_box_evaluations" && c.op === "in")).toBe(false);
   });
 
   it("getEvaluations filtra por período quando informado", async () => {
