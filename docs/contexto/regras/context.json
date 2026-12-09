@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ec80f0a0480e5fa3f42b24be59b0016c1c7c16db",
+  "sha": "3c2ce1aee43c8980818f5dd98c3063949f549785",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 06:37 UTC",
-  "files_total": 2172,
-  "code_files": 2046,
-  "code_lines": 347852
+  "generated_at": "2026-12-09 06:51 UTC",
+  "files_total": 2173,
+  "code_files": 2047,
+  "code_lines": 347971
  },
  "version": "1.3.2",
- "facts_hash": "2f60010a865122ba",
+ "facts_hash": "c6699e7f563669d1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 808,
+   ".tsx": 809,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -56117,7 +56117,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88406,
+   "lines": 88450,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57295,8 +57295,8 @@
   },
   {
    "module": "src/test",
-   "files": 533,
-   "lines": 68251,
+   "files": 534,
+   "lines": 68326,
    "tables": [
     "enps_responses",
     "kudos",
@@ -104622,6 +104622,14 @@
    {
     "file": "src/test/oneOnOnePreparationService.test.ts",
     "name": "sempre termina com uma pauta de carreira, mesmo com todo o resto preenchido"
+   },
+   {
+    "file": "src/test/opiniaoMudaSituacao.test.tsx",
+    "name": "Tratativa da manifestação"
+   },
+   {
+    "file": "src/test/opiniaoMudaSituacao.test.tsx",
+    "name": "move a situação sem exigir texto de resposta"
    },
    {
     "file": "src/test/opinionChannel.simulation.test.ts",
@@ -152568,7 +152576,7 @@
   },
   "src/components/engagement/opinions/OpinionTreatmentDialog.tsx": {
    "path": "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
-   "lines": 177,
+   "lines": 221,
    "exports": [
     "interface OpinionTreatmentDialogProps",
     "function OpinionTreatmentDialog"
@@ -183553,6 +183561,15 @@
     "sempre termina com uma pauta de carreira, mesmo com todo o resto preenchido"
    ]
   },
+  "src/test/opiniaoMudaSituacao.test.tsx": {
+   "path": "src/test/opiniaoMudaSituacao.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "Tratativa da manifestação",
+    "move a situação sem exigir texto de resposta"
+   ]
+  },
   "src/test/opinionChannel.simulation.test.ts": {
    "path": "src/test/opinionChannel.simulation.test.ts",
    "lines": 293,
@@ -193414,10 +193431,22 @@
   }
  },
  "git": {
-  "sha": "ec80f0a0480e5fa3f42b24be59b0016c1c7c16db",
+  "sha": "3c2ce1aee43c8980818f5dd98c3063949f549785",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3c2ce1a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(opinioes): mover situacao da manifestacao sem escrever resposta (#668)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
+     "src/test/opiniaoMudaSituacao.test.tsx"
+    ]
+   },
    {
     "sha": "ec80f0a",
     "date": "2026-12-09",
@@ -193775,26 +193804,16 @@
      "scripts/ci/check-migration-drift.unit.mjs",
      "scripts/db-audit/check-migration-drift.mjs"
     ]
-   },
-   {
-    "sha": "9c9208e",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(drift): ledger aplica create/drop na ordem do texto da migration",
-    "files": [
-     "scripts/ci/check-migration-drift.unit.mjs",
-     "scripts/db-audit/check-migration-drift.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    16
+    17
    ],
    [
     "docs/estado/02-componentes.md",
-    7
+    8
    ],
    [
     "src/services/profilesService.ts",
@@ -193829,12 +193848,12 @@
     2
    ],
    [
-    "scripts/ci/check-migration-drift.unit.mjs",
-    2
+    "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
+    1
    ],
    [
-    "scripts/db-audit/check-migration-drift.mjs",
-    2
+    "src/test/opiniaoMudaSituacao.test.tsx",
+    1
    ],
    [
     "src/components/CertificationsPanel.tsx",

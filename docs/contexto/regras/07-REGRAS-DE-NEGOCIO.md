@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec80f0a048` · branch `main` · 2026-12-09 06:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c2ce1aee4` · branch `main` · 2026-12-09 06:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3919,7 +3919,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5737 testes em 544 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5739 testes em 545 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +244 linhas — lista completa em `context.json` | | |
+| … +245 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -3106,12 +3106,13 @@
     "OpinionTreatmentDialogProps"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 221,
    "dominio": "components/engagement",
    "hooks_locais": [
     "useGenerateOpinionActionPlan",
     "useOpinionResponses",
-    "useRespondToOpinion"
+    "useRespondToOpinion",
+    "useSetOpinionStatus"
    ],
    "tabelas": [],
    "edges": [],

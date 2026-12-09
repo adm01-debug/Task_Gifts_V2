@@ -3803,7 +3803,7 @@
    "modulo": "components/engagement",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 2204,
+   "linhas": 2248,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15689,7 +15689,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 533,
+   "testes": 534,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

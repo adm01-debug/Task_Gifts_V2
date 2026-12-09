@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 561,
+ "total": 562,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 550
+  "unit": 551
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 534
+   "arquivos": 535
   },
   {
    "padrao": "outro",
@@ -2974,6 +2974,16 @@
    "casos": 18
   },
   {
+   "arquivo": "src/test/opiniaoMudaSituacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
+    "src/lib/opinionChannel.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/opinionChannel.simulation.test.ts",
    "tipo": "unit",
    "linhas": 293,
@@ -5259,6 +5269,7 @@
   "src/components/climate/ClimateSurveyQuestions.tsx": 1,
   "src/components/climate/ClimateSurveyResults.tsx": 1,
   "src/components/engagement/opinions/OpinionComposer.tsx": 1,
+  "src/components/engagement/opinions/OpinionTreatmentDialog.tsx": 1,
   "src/components/feedback/FeedbackRequestForm.tsx": 1,
   "src/components/feedback/FeedbackSummaryCard.tsx": 1,
   "src/components/lms/ModuleViewer.tsx": 2,
@@ -5458,7 +5469,7 @@
   "src/lib/notificationUrl.ts": 2,
   "src/lib/npsHistory.ts": 1,
   "src/lib/nr1Export.ts": 1,
-  "src/lib/opinionChannel.ts": 1,
+  "src/lib/opinionChannel.ts": 2,
   "src/lib/pendingTwoFactor.ts": 2,
   "src/lib/playerResume.ts": 1,
   "src/lib/predictionAdmin.ts": 3,
