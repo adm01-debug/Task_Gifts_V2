@@ -58,7 +58,7 @@ export function CampaignImportErrorsDialog({ lote, onOpenChange }: CampaignImpor
             {linhas.map((linha) => (
               <li key={linha.id} className="flex items-start gap-3 py-3">
                 <AlertTriangle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-amber-500"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-warning-strong"
                   aria-hidden="true"
                 />
                 <div className="min-w-0 space-y-1">

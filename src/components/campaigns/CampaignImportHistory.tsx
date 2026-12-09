@@ -59,7 +59,7 @@ export function CampaignImportHistory({ campaignId, canManage }: CampaignImportH
                       className="gap-2"
                       onClick={() => setLoteComErros(imp)}
                     >
-                      <AlertTriangle className="h-4 w-4 text-amber-500" aria-hidden="true" />
+                      <AlertTriangle className="h-4 w-4 text-warning-strong" aria-hidden="true" />
                       Ver erros
                     </Button>
                   )}
