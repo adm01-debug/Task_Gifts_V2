@@ -22,6 +22,7 @@ import { CommandTrigger } from "@/components/ui/command-trigger";
 // Hooks
 import { useAuth } from "@/hooks/useAuth";
 import { useUserRank } from "@/hooks/useUserRank";
+import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { useHiddenHeader } from "@/hooks/useScrollDirection";
@@ -53,6 +54,7 @@ export const DashboardHeader = memo(function DashboardHeader({
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const { data: rankData } = useUserRank();
+  const { data: perfilAtual } = useCurrentProfile();
   const isScrolled = useScrollHeader(10);
   const isHidden = useHiddenHeader(15);
   const isMobile = useIsMobile();
@@ -215,7 +217,7 @@ export const DashboardHeader = memo(function DashboardHeader({
 
         <div className="flex items-center gap-3 md:gap-4 bg-muted/30 backdrop-blur-md p-1.5 rounded-3xl border border-border/40">
           <div className="hidden xl:flex items-center gap-2 px-2 border-r border-border/50">
-            <MiniStreakTracker streak={7} />
+            <MiniStreakTracker streak={perfilAtual?.streak ?? 0} />
           </div>
           
           <div className="flex items-center gap-1.5">
