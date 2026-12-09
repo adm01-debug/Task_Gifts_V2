@@ -151,10 +151,11 @@ export function useCheckOut() {
   return mutation;
 }
 
-export function useTeamAttendance(date?: string) {
+export function useTeamAttendance(date?: string, enabled = true) {
   return useQuery({
     queryKey: attendanceKeys.team(date),
     queryFn: () => attendanceService.getTeamAttendance(date),
+    enabled,
   });
 }
 

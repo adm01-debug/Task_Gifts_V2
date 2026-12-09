@@ -14,10 +14,12 @@ vi.mock("@/hooks/useAttendance", () => ({
   useTodayAttendance: () => ({ data: null, isLoading: false }),
   useRecentAttendance: () => ({ data: [], isLoading: false }),
   useAttendanceSettings: () => ({ data: { work_start_time: "09:00", tolerance_minutes: 10 }, isLoading: false }),
+  useTeamAttendance: () => ({ data: { records: [], punctualRate: 0, totalCheckins: 0 }, isLoading: false }),
   useCheckIn: () => ({ mutate: estado.checkIn, isPending: false }),
   useCheckOut: () => ({ mutate: estado.checkOut, isPending: false }),
 }));
 
+vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => ({ isAdmin: false, isManager: false, roles: [], permissions: [], hasRole: () => false, hasAnyRole: () => false, hasAllRoles: () => false, hasPermission: () => false, hasAnyPermission: () => false, hasAllPermissions: () => false, hasMinLevel: () => false, canAccess: () => false }) }));
 vi.mock("@/hooks/useSEO", () => ({ useSEO: () => ({}) }));
 vi.mock("@/components/SEOHead", () => ({ SEOHead: () => null }));
 vi.mock("@/components/PageWrapper", () => ({ PageWrapper: ({ children }: { children: React.ReactNode }) => <>{children}</> }));

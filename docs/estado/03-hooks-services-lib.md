@@ -62,7 +62,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useAdminUsers.ts` (11h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 15 · `src/components/admin/UsersManager.tsx:18` | **T**: team_members, user_roles | `src/hooks/useAdminUsers.ts` · 3 módulos importam | — |
 | `useAICoach.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/AICoachDialog.tsx:11` | **T**: ai_coach_messages<br>**EDGE**: ai-coach | `src/hooks/useAICoach.ts` · 1 módulos importam | Depende da edge `ai-coach` + tabela ai_coach_messages. |
 | `useAnnouncements.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/AnnouncementsBoard.tsx:13` | **T**: announcement_reactions, announcement_reads, announcements<br>**RPC**: increment_announcement_views | `src/hooks/useAnnouncements.ts` · 2 módulos importam | — |
-| `useAttendance.ts` (8h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 13 · `src/components/AttendanceModule.tsx:18` | **T**: attendance_records, attendance_settings, attendance_streaks | `src/hooks/useAttendance.ts` · 2 módulos importam | useTeamAttendance:120 morto. |
+| `useAttendance.ts` (9h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 14 · `src/components/AttendanceModule.tsx:18` | **T**: attendance_records, attendance_settings, attendance_streaks | `src/hooks/useAttendance.ts` · 3 módulos importam | — (9/9 hooks usados: `useTeamAttendance` ligado ao card **Ponto do time** da página de ponto, visível para admin/manager pela RLS) |
 | `useAuctions.ts` (10h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 9 · `src/pages/AuctionsPage.tsx:8` | **T**: auction_admin_events, auction_bids, auctions<br>**RPC**: cancel_auction, close_auction, create_auction_draft, get_auction_summary, place_auction_bid, publish_auction | `src/hooks/useAuctions.ts` · 6 módulos importam | useAuctionSummary:38 morto (RPC get_auction_summary sem consumidor). |
 | `useAudit.ts` (4h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 4 · `src/components/profile/ProfileActivityTimeline.tsx:5` | **T**: audit_logs | `src/hooks/useAudit.ts` · 5 módulos importam | 2/4 mortos: useAuditLogsByAction:20, useAuditLogsByEntity:27. useAuditLogsByUser:12 alimenta a atividade recente do perfil; filtro por ação passa pelo `getRecent` da tela de auditoria. |
 | `useAuth.tsx` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 96 · `src/App.tsx:22` | — (sem I/O direto) | `src/hooks/useAuth.tsx` · 97 módulos importam | — |
@@ -201,7 +201,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 |---|---|
 | `useUnlockAchievement` | src/hooks/useAchievements.ts:24 |
 | `useCheckComboAchievements` | src/hooks/useAchievements.ts:54 |
-| `useTeamAttendance` | src/hooks/useAttendance.ts:120 |
 | `useAuctionSummary` | src/hooks/useAuctions.ts:38 |
 | `useAuditLogsByUser` | src/hooks/useAudit.ts:12 |
 | `useAuditLogsByAction` | src/hooks/useAudit.ts:20 |

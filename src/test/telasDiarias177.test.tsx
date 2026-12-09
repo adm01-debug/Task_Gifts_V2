@@ -101,7 +101,10 @@ vi.mock("@/hooks/useAttendance", () => ({
   useCheckIn: () => ({ mutate: vi.fn(), isPending: false }),
   useCheckOut: () => ({ mutate: vi.fn(), isPending: false }),
   useStreakLeaderboard: () => ({ data: [] }),
+  useTeamAttendance: () => ({ data: { records: [], punctualRate: 0, totalCheckins: 0 }, isLoading: false }),
 }));
+
+vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => ({ isAdmin: false, isManager: false, roles: [], permissions: [], hasRole: () => false, hasAnyRole: () => false, hasAllRoles: () => false, hasPermission: () => false, hasAnyPermission: () => false, hasAllPermissions: () => false, hasMinLevel: () => false, canAccess: () => false }) }));
 
 vi.mock("@/services/profilesService", () => ({
   profilesService: {
