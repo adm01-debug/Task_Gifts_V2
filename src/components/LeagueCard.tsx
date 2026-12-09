@@ -10,6 +10,7 @@ import { Trophy, TrendingUp, TrendingDown, Minus, Crown, Zap, Timer, ChevronRigh
 import { Skeleton } from "@/components/ui/skeleton";
 import { tempoAteFimDaSemana } from "@/lib/semanaLiga";
 import { formatNumber } from "@/lib/format";
+import { AnimatedNumber } from "@/components/ui/micro-interactions";
 
 interface LeaderboardUser {
   user_id: string;
@@ -266,7 +267,7 @@ export const LeagueCard = memo(function LeagueCard() {
               <div className="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center">
                 <Zap className="h-5 w-5 text-warning-strong fill-warning shadow-glow-sm" />
               </div>
-              <span className="text-3xl font-black italic tracking-tighter text-shadow-glow">{formatNumber(myLeague.weekly_xp)}</span>
+              <span className="text-3xl font-black italic tracking-tighter text-shadow-glow"><AnimatedNumber value={myLeague.weekly_xp} /></span>
             </div>
           </motion.div>
         </div>

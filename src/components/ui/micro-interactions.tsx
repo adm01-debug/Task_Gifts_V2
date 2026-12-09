@@ -1,5 +1,5 @@
 import { memo, useCallback, useState, useEffect } from "react";
-import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useHaptics } from "@/hooks/useHaptics";
 import { formatNumber } from "@/lib/format";
@@ -208,19 +208,13 @@ export const AnimatedNumber = memo(function AnimatedNumber({
   className,
   duration = 0.5,
 }: AnimatedNumberProps) {
-  const motionValue = useMotionValue(0);
-  const _rounded = useTransform(motionValue, (latest) => Math.round(latest));
-  
-  useState(() => {
-    const _controls = motionValue.set(value);
-  });
-
   return (
     <span className={className}>
       {prefix}
       <motion.span
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
+        transition={{ duration }}
         key={value}
       >
         {formatNumber(value)}
