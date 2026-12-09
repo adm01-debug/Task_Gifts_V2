@@ -60,3 +60,20 @@ BEGIN
     REVOKE INSERT, DELETE ON public.scratch_cards FROM authenticated;
   END IF;
 END $$;
+
+-- `lucky_drop_rewards()` devolve a tabela de premios com os pesos e
+-- `lucky_drop_limite_diario()` devolve 3. Nenhuma das duas sorteia: o sorteio
+-- (`floor(random() * soma_dos_pesos)`) roda dentro de `open_lucky_drop`, que e'
+-- SECURITY DEFINER e continua executando as duas. Entao `authenticated` nao
+-- precisa de EXECUTE nelas — manter o grant so entrega a distribuicao de
+-- probabilidade da raspadinha de graca. Auditoria de 2026-12-12: nenhuma tela
+-- chama essas RPCs (o limite no cliente e' a constante LUCKY_DROP_ABERTURAS_POR_DIA).
+DO $$
+BEGIN
+  IF to_regprocedure('public.lucky_drop_rewards()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.lucky_drop_rewards() FROM authenticated;
+  END IF;
+  IF to_regprocedure('public.lucky_drop_limite_diario()') IS NOT NULL THEN
+    REVOKE ALL ON FUNCTION public.lucky_drop_limite_diario() FROM authenticated;
+  END IF;
+END $$;

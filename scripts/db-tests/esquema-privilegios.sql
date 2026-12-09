@@ -38,3 +38,22 @@ create policy scratch_cards_user_update on public.scratch_cards
 grant all on all tables in schema public to authenticated;
 grant all on all tables in schema public to service_role;
 alter default privileges in schema public grant all on tables to authenticated;
+
+-- Lucky drop: as duas funcoes de leitura nascem executaveis por authenticated
+-- (como estao em producao) e `open_lucky_drop` e' o unico caminho que sorteia.
+create or replace function public.lucky_drop_rewards()
+returns table (reward_type text, amount integer, rarity text, weight integer)
+language sql immutable set search_path to 'public' as $$
+  select 'xp'::text, 50, 'common'::text, 50
+$$;
+create or replace function public.lucky_drop_limite_diario()
+returns integer language sql immutable set search_path to 'public' as $$ select 3 $$;
+create or replace function public.open_lucky_drop(p_request_id uuid default null)
+returns integer language plpgsql security definer set search_path to 'public' as $$
+  begin return 0; end $$;
+revoke all on function public.lucky_drop_rewards() from public;
+revoke all on function public.lucky_drop_limite_diario() from public;
+revoke all on function public.open_lucky_drop(uuid) from public;
+grant execute on function public.lucky_drop_rewards() to authenticated, service_role;
+grant execute on function public.lucky_drop_limite_diario() to authenticated, service_role;
+grant execute on function public.open_lucky_drop(uuid) to authenticated;

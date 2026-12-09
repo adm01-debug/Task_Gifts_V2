@@ -68,4 +68,36 @@ begin
   reset role;
 end $t$;
 
+do $t$
+declare
+  v_n integer;
+begin
+  -- 7. Ao vivo: authenticated nao executa a tabela de premios nem o limite do
+  -- lucky drop (quem sorteia e' open_lucky_drop, SECURITY DEFINER).
+  set local role authenticated;
+  begin
+    perform count(*) from public.lucky_drop_rewards();
+    raise exception 'FALHOU: authenticated executou lucky_drop_rewards()';
+  exception when insufficient_privilege then
+    null;
+  end;
+  begin
+    perform public.lucky_drop_limite_diario();
+    raise exception 'FALHOU: authenticated executou lucky_drop_limite_diario()';
+  exception when insufficient_privilege then
+    null;
+  end;
+  reset role;
+
+  -- 8. E `open_lucky_drop` continua existindo e executavel por authenticated —
+  -- a raspadinha nao pode ter sido desligada pelo endurecimento dos grants.
+  select count(*) into v_n
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname = 'public' and p.proname = 'open_lucky_drop'
+     and has_function_privilege('authenticated', p.oid, 'EXECUTE');
+  if v_n = 0 then
+    raise exception 'FALHOU: authenticated perdeu EXECUTE em open_lucky_drop()';
+  end if;
+end $t$;
+
 select '=== TODOS OS CASOS PASSARAM ===' as resultado;
