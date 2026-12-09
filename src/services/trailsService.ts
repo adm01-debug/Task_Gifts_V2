@@ -6,6 +6,7 @@ import { achievementsService } from "./achievementsService";
 import { certificationsService } from "./certificationsService";
 import { Json } from "@/integrations/supabase/types";
 import { logger } from "./loggingService";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 export interface LearningTrail {
   id: string;
@@ -290,6 +291,9 @@ export const trailsService = {
     } catch (e) {
       logger.apiError("Failed to update module mission progress", e, "trailsService");
     }
+
+    // Chefao departamental: modulo concluido e uma das fontes de dano.
+    void registrarDanoNoChefao({ source: 'trail_completion', sourceId: moduleId });
 
     return { progress: data as ModuleProgress, comboResult };
   },

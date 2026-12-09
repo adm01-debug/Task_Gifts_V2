@@ -6,6 +6,7 @@ import { missionsService } from "./missionsService";
 import { logger } from "./loggingService";
 import { achievementsService } from "./achievementsService";
 import { diaAnterior, diaLocal, diaSeguinte, inicioDoDia } from "@/lib/diaLocal";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 export interface AttendanceRecord {
   id: string;
@@ -335,6 +336,9 @@ export const attendanceService = {
         streak: newStreak
       }
     });
+
+    // Chefao departamental: presenca pontual e uma das fontes de dano.
+    void registrarDanoNoChefao({ source: 'attendance', sourceId: record.id });
 
     return {
       record: record as AttendanceRecord,
