@@ -3989,7 +3989,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -4005,6 +4005,7 @@
     "src/components/boss/BossExecutiveSummaryCard.tsx",
     "src/components/boss/BossWinRateGoalsCard.tsx",
     "src/components/mobile/MobileBottomNav.tsx",
+    "src/components/profile/ProfileActivityTimeline.tsx",
     "src/components/rbac/AccessControl.tsx",
     "src/components/rbac/ProtectedRoute.tsx",
     "src/components/rbac/RBACProvider.tsx",
@@ -4019,8 +4020,7 @@
     "src/pages/ClimateSurveyAdmin.tsx",
     "src/pages/ClimateSurveys.tsx",
     "src/pages/ContinuousEngagement.tsx",
-    "src/pages/DepartmentWarPage.tsx",
-    "src/pages/Feedback.tsx"
+    "src/pages/DepartmentWarPage.tsx"
    ],
    "coberto_por_testes": 3
   },

@@ -4862,10 +4862,11 @@
     "ProfileActivityTimeline"
    ],
    "export_default": null,
-   "linhas": 178,
+   "linhas": 186,
    "dominio": "components/profile",
    "hooks_locais": [
-    "useRecentAuditLogs"
+    "useAuditLogsByUser",
+    "useRBAC"
    ],
    "tabelas": [],
    "edges": [],
