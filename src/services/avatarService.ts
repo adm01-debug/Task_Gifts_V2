@@ -46,6 +46,14 @@ export interface AvatarItemWithOwnership extends AvatarItem {
   unlockReason?: string;
 }
 
+async function liberarItemDeAvatar(itemId: string): Promise<void> {
+  const { error } = await supabase.rpc("unlock_avatar_item", { p_item_id: itemId });
+
+  if (error) {
+    throw new Error(error.message === "coins insuficientes" ? "Coins insuficientes" : error.message);
+  }
+}
+
 export const avatarService = {
   async getAllItems(): Promise<AvatarItem[]> {
     const { data, error } = await supabase
@@ -130,26 +138,17 @@ export const avatarService = {
     });
   },
 
-  async unlockItem(userId: string, itemId: string): Promise<void> {
-    const { error } = await supabase
-      .from("user_avatar_items")
-      .insert({ user_id: userId, item_id: itemId });
-
-    if (error) throw error;
+  /**
+   * Regra de desbloqueio decidida por `unlock_avatar_item`: preco lido de
+   * `avatar_items`, saldo conferido e item registrado na mesma transacao.
+   * O cliente nao escreve mais em `user_avatar_items`.
+   */
+  async unlockItem(itemId: string): Promise<void> {
+    await liberarItemDeAvatar(itemId);
   },
 
-  async purchaseItem(userId: string, itemId: string, price: number): Promise<void> {
-    // Deduct coins atomically via RPC (SECURITY DEFINER) — valida saldo no banco
-    const { error: spendError } = await supabase.rpc("spend_coins", {
-      p_user_id: userId,
-      p_amount: price,
-    });
-
-    if (spendError) {
-      throw new Error(spendError.message === "coins insuficientes" ? "Coins insuficientes" : spendError.message);
-    }
-
-    await this.unlockItem(userId, itemId);
+  async purchaseItem(itemId: string): Promise<void> {
+    await liberarItemDeAvatar(itemId);
   },
 
   async updateConfig(

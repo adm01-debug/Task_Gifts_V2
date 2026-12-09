@@ -481,7 +481,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | auctionService | ✅ | `src/pages/AuctionsPage.tsx`, `src/hooks/useAuctions.ts`, 4 componentes | T: auctions, auction_bids, auction_admin_events; RPC: get_auction_summary, place_auction_bid, create_auction_draft, publish_auction, close_auction, cancel_auction | `src/services/auctionService.ts:143,159,172,184,200,217,240,255,263,272` | Economia toda em RPC SECURITY DEFINER com `dedupeKey` — padrão correto |
 | auditService | 🟨 | `src/hooks/useAudit.ts` | T: audit_logs | `src/services/auditService.ts:66-73` | **`const { error } = insert(...)` nunca é verificado + `catch {}` vazio.** Toda falha de auditoria é invisível. **`getByDateRange` (`:129`) agora alimenta a tela de auditoria quando `de` e `ate` estão preenchidos** (`useAudit.ts` → `useAuditLogsByDateRange`), e **`logProfileUpdate` (`:221`) é chamado por `profilesService.update` (`:181`)** ao gravar mudança real de perfil |
 | autoChallengesService | 🟨 | `src/hooks/useAutoChallenges.ts` | T: user_challenges | `src/services/autoChallengesService.ts:169,174,179` | `Math.random()` escolhe os desafios da semana no cliente → dois dispositivos geram listas diferentes. `:235` desestrutura `error` e nunca checa. `:223` em falha de insert devolve desafios só em memória (progresso não persiste) |
-| avatarService | 🟨 | `src/components/AvatarCustomizer.tsx`, `src/hooks/useAvatar.ts` | T: avatar_items, user_avatar_items, user_avatar_config, profiles | `src/services/avatarService.ts:140-161` | **`purchaseItem` debita moedas no cliente** (`select coins` → `update coins - price`): corrida permite comprar de graça. `:230` erro só vira `logger.warn`. Tabela `avatar_items` com 0 linhas no banco → catálogo vazio |
+| avatarService | ✅ | `src/components/AvatarCustomizer.tsx`, `src/hooks/useAvatar.ts` | T: avatar_items, user_avatar_items, user_avatar_config, profiles | `src/services/avatarService.ts:135-160` | `purchaseItem`/`unlockItem` só chamam `unlock_avatar_item` (`supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql`): regra de desbloqueio, preço real de `avatar_items.price_coins`, débito e gravação da coleção acontecem na mesma transação no servidor, e `user_avatar_items` não aceita mais INSERT do cliente. Pendência de dado: `avatar_items` com 0 linhas no banco → catálogo vazio |
 | behavioralBadgesService | ✅ | `src/hooks/useBehavioralBadges.ts` → `src/components/BehavioralBadgesWidget.tsx` | (barrel) | `src/services/behavioralBadgesService.ts:1-3` | Arquivo é só `export *` de `src/services/behavioralBadges/{types,badges,index}.ts` (fora deste lote) |
 | bingoService | ✅ | `src/hooks/useBingo.ts` | T: bingo_marks; RPC: get_or_create_bingo_card, sync_bingo_card | `src/services/bingoService.ts:68,79,89` | — |
 | boardTrailService | ✅ | `src/hooks/useBoardTrail.ts` | T: board_trails, board_player_states, quiz_questions (+quiz_options); RPC: advance_board_trail, resolve_board_challenge, get_board_trail_leaderboard, get_board_challenge_stats, save_board_trail, delete_board_trail, list_stuck_board_players, unblock_board_players | `src/services/boardTrailService.ts:102,117,145,171,188,225,240,254,267,299,319,331,349` | Gabarito não trafega (`:190` seleciona `quiz_options(id,text,order_index)` sem `is_correct`) — correto |
@@ -599,9 +599,10 @@ sem `CHECK` de saldo no update — o oposto do padrão correto que `auctionServi
 `boardTrailService`, `dailyWagerService` e `lightningQuizService` já adotam (RPC `SECURITY DEFINER` +
 `dedupeKey`):
 
-- `src/services/avatarService.ts:140-161` — `purchaseItem`: `select coins` → `update coins - price` →
-  `insert item`. Duas compras simultâneas passam pela mesma verificação e o item pode ser adquirido
-  com saldo insuficiente; se o `insert` falhar depois do débito (`:160`), as moedas somem.
+- `src/services/avatarService.ts` — **resolvido**: `purchaseItem`/`unlockItem` agora só chamam a RPC
+  `unlock_avatar_item`, que aplica o desbloqueio, cobra o `price_coins` real e grava a coleção na mesma
+  transação (`supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql`); a policy de
+  INSERT livre em `user_avatar_items` foi removida. Os três abaixo seguem abertos.
 - `src/services/achievementsService.ts:95-109` — `update xp: profile.xp + reward`.
 - `src/services/comboService.ts:90-134` — `registerAction` incrementa `actions_count` a partir de um
   valor lido antes; sob concorrência o multiplicador de combo (até 3,0×) é aplicado duas vezes.

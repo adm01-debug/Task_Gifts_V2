@@ -100,7 +100,7 @@ export function AvatarCustomizer({
     } else if (item.canUnlock) {
       if (item.unlock_type === 'purchase' && item.price_coins) {
         if (userCoins >= item.price_coins) {
-          purchaseItem.mutate({ userId, itemId: item.id, price: item.price_coins });
+          purchaseItem.mutate({ userId, itemId: item.id });
         }
       } else {
         unlockItem.mutate({ userId, itemId: item.id });

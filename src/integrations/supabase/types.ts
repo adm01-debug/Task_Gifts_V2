@@ -12910,6 +12910,15 @@ export type Database = {
           user_id: string
         }[]
       }
+      unlock_avatar_item: {
+        Args: { p_item_id: string }
+        Returns: {
+          item_id: string
+          price_paid: number
+          coins_restantes: number
+          already_owned: boolean
+        }[]
+      }
       update_certification_statuses: { Args: never; Returns: undefined }
       user_has_passkeys: { Args: { p_user_id: string }; Returns: boolean }
       user_wants_email_notification: {

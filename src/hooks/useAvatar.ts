@@ -46,8 +46,8 @@ export function useUnlockItem() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ userId, itemId }: { userId: string; itemId: string }) =>
-      avatarService.unlockItem(userId, itemId),
+    mutationFn: ({ itemId }: { userId: string; itemId: string }) =>
+      avatarService.unlockItem(itemId),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: avatarKeys.items(variables.userId) });
       toast.success("Item desbloqueado!", { description: "Novo item adicionado à sua coleção" });
@@ -62,8 +62,8 @@ export function usePurchaseItem() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ userId, itemId, price }: { userId: string; itemId: string; price: number }) =>
-      avatarService.purchaseItem(userId, itemId, price),
+    mutationFn: ({ itemId }: { userId: string; itemId: string }) =>
+      avatarService.purchaseItem(itemId),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: avatarKeys.items(variables.userId) });
       queryClient.invalidateQueries({ queryKey: ["profiles"] });

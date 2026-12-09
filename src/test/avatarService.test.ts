@@ -188,49 +188,42 @@ describe("avatarService.getItemsWithOwnership", () => {
 });
 
 describe("avatarService.unlockItem", () => {
-  it("registra o item para o usuário", async () => {
-    h.ler("user_avatar_items", { error: null });
+  it("delega a regra de desbloqueio para o servidor", async () => {
+    h.state.rpcResp = { data: [{ item_id: "i1", price_paid: 0, coins_restantes: 10, already_owned: false }], error: null };
 
-    await avatarService.unlockItem("u1", "i1");
+    await avatarService.unlockItem("i1");
 
-    expect(h.tabela("user_avatar_items").find((x: any) => x.op === "insert").args[0]).toEqual({ user_id: "u1", item_id: "i1" });
+    expect(h.state.rpcCalls).toEqual([{ nome: "unlock_avatar_item", args: { p_item_id: "i1" } }]);
+    expect(h.tabela("user_avatar_items")).toHaveLength(0);
   });
 
-  it("erro propaga", async () => {
-    h.ler("user_avatar_items", { error: { message: "duplicado" } });
+  it("erro do banco passa com a mensagem original", async () => {
+    h.state.rpcResp = { error: { message: "nivel insuficiente para este item" } };
 
-    await expect(avatarService.unlockItem("u1", "i1")).rejects.toEqual({ message: "duplicado" });
+    await expect(avatarService.unlockItem("i1")).rejects.toThrow("nivel insuficiente para este item");
   });
 });
 
 describe("avatarService.purchaseItem", () => {
-  it("debita as moedas no banco e libera o item", async () => {
-    h.ler("user_avatar_items", { error: null });
+  it("nao envia preco: quem cobra e o banco", async () => {
+    h.state.rpcResp = { data: [{ item_id: "i1", price_paid: 250, coins_restantes: 50, already_owned: false }], error: null };
 
-    await avatarService.purchaseItem("u1", "i1", 250);
+    await avatarService.purchaseItem("i1");
 
-    expect(h.state.rpcCalls[0]).toEqual({ nome: "spend_coins", args: { p_user_id: "u1", p_amount: 250 } });
-    expect(h.tabela("user_avatar_items").find((x: any) => x.op === "insert").args[0]).toEqual({ user_id: "u1", item_id: "i1" });
+    expect(h.state.rpcCalls).toEqual([{ nome: "unlock_avatar_item", args: { p_item_id: "i1" } }]);
+    expect(h.state.rpcCalls.some((c: any) => c.nome === "spend_coins")).toBe(false);
   });
 
   it("traduz saldo insuficiente para mensagem clara", async () => {
     h.state.rpcResp = { error: { message: "coins insuficientes" } };
 
-    await expect(avatarService.purchaseItem("u1", "i1", 250)).rejects.toThrow("Coins insuficientes");
-    expect(h.tabela("user_avatar_items")).toHaveLength(0);
+    await expect(avatarService.purchaseItem("i1")).rejects.toThrow("Coins insuficientes");
   });
 
   it("outros erros do banco passam intactos", async () => {
-    h.state.rpcResp = { error: { message: "sessão inválida" } };
+    h.state.rpcResp = { error: { message: "sessao expirada" } };
 
-    await expect(avatarService.purchaseItem("u1", "i1", 250)).rejects.toThrow("sessão inválida");
-  });
-
-  it("não libera o item quando o débito falha", async () => {
-    h.state.rpcResp = { error: { message: "coins insuficientes" } };
-
-    await expect(avatarService.purchaseItem("u1", "i1", 10)).rejects.toThrow();
-    expect(h.tabela("user_avatar_items")).toHaveLength(0);
+    await expect(avatarService.purchaseItem("i1")).rejects.toThrow("sessao expirada");
   });
 });
 
