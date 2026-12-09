@@ -7140,9 +7140,10 @@
     "nineBoxService"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 152,
    "tabelas": [
-    "nine_box_evaluations"
+    "nine_box_evaluations",
+    "team_members"
    ],
    "rpcs": [
     "get_nine_box_distribution"
@@ -7153,7 +7154,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -7161,7 +7162,7 @@
     "hooks",
     "services"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

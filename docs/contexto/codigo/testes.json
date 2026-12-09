@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 565,
+ "total": 568,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 554
+  "unit": 557
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 538
+   "arquivos": 541
   },
   {
    "padrao": "outro",
@@ -2808,13 +2808,41 @@
    "casos": 5
   },
   {
-   "arquivo": "src/test/nineBoxService.test.ts",
+   "arquivo": "src/test/nineBoxDistribuicao.test.tsx",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 50,
+   "testa": [
+    "src/components/admin/NineBoxMatrix.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/test/nineBoxFiltroDepartamento.test.ts",
+   "tipo": "unit",
+   "linhas": 71,
    "testa": [
     "src/services/nineBoxService.ts"
    ],
-   "casos": 13
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/nineBoxRevisao.test.tsx",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/components/admin/ninebox/BoxDetailView.tsx",
+    "src/components/ui/dialog.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/test/nineBoxService.test.ts",
+   "tipo": "unit",
+   "linhas": 178,
+   "testa": [
+    "src/services/nineBoxService.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "src/test/notFoundUtilA11.test.tsx",
@@ -5279,10 +5307,12 @@
   "src/components/admin/CelebrationManager.tsx": 1,
   "src/components/admin/DemographicValuesPanel.tsx": 1,
   "src/components/admin/GoalsManager.tsx": 1,
+  "src/components/admin/NineBoxMatrix.tsx": 1,
   "src/components/admin/OrganizationSettings.tsx": 1,
   "src/components/admin/PositionsManager.tsx": 2,
   "src/components/admin/UsersManager.tsx": 1,
   "src/components/admin/economia/SaudeDaEconomia.tsx": 1,
+  "src/components/admin/ninebox/BoxDetailView.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/attendance/TeamAttendanceCard.tsx": 1,
   "src/components/auction/AuctionAdminForm.tsx": 1,
@@ -5347,7 +5377,7 @@
   "src/components/ui/button.tsx": 3,
   "src/components/ui/calendar.tsx": 1,
   "src/components/ui/chart.tsx": 1,
-  "src/components/ui/dialog.tsx": 4,
+  "src/components/ui/dialog.tsx": 5,
   "src/components/ui/empty-state.tsx": 1,
   "src/components/ui/error-state.tsx": 1,
   "src/components/ui/icon-button.tsx": 1,
@@ -5624,7 +5654,7 @@
   "src/services/mentorshipService.ts": 1,
   "src/services/missionsService.ts": 4,
   "src/services/moodTrackerService.ts": 1,
-  "src/services/nineBoxService.ts": 2,
+  "src/services/nineBoxService.ts": 3,
   "src/services/notificationsService.ts": 6,
   "src/services/nr1RiskService.ts": 4,
   "src/services/onboardingService.ts": 3,

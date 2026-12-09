@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3abf3f4c42` · branch `main` · 2026-12-09 07:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `168e841d1d` · branch `main` · 2026-12-09 08:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3919,7 +3919,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5746 testes em 548 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5755 testes em 551 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4039,6 +4039,7 @@ _nenhum item encontrado_
 | `src/test/comboService.test.ts` | 16 | comboService — leitura do dia · filtra pelo usuário e pelo dia local · falha de leitura devolve null e registra o log · sem combo no dia devolve null … |
 | `src/test/goalBetSearch.test.ts` | 16 | normalizeSearchText · remove acentos, caixa e espaços redundantes · tolera valores nulos · parseSearchTerms … |
 | `src/test/lightningQuizService.test.ts` | 16 | lightningQuizService — início · chama a RPC sem parâmetros e devolve a sessão · sem corpo devolve falha segura · erro propaga com registro … |
+| `src/test/nineBoxService.test.ts` | 16 | nineBoxService · os 9 quadrantes têm rótulo, cor e descrição · getEvaluations devolve [] quando o banco traz null · getEvaluations ordena por data e não filtra período quando não informado … |
 | `src/test/notificationUrl.test.ts` | 16 | resolveNotificationUrl · respeita a rota que a fonte gravou · navega o aviso antigo que so gravou o payload de negocio · leva o aviso ao lugar do assunto, nao a uma pagina vizinha … |
 | `src/test/wagerIntegrityExport.test.ts` | 16 | wagerIntegrityExport · inclui metadados do relatório no cabeçalho · exporta anomalia sem apuração como Pendente · casa a apuração pela chave usuário+código+janela … |
 | `src/test/activityCommentsService.test.ts` | 15 | activityCommentsService — listagem · ordena do mais antigo e anexa o autor · busca os perfis sem repetir ids · sem perfil encontrado apenas deixa o autor vazio … |
@@ -4056,7 +4057,6 @@ _nenhum item encontrado_
 | `src/test/departmentWarService.test.ts` | 14 | departmentWarService.settle · encerra a guerra e devolve o resultado do banco · recusa do banco vira falha com motivo legível · resposta sem corpo não é tratada como sucesso … |
 | `src/test/gestoEAtalhosDesligaveis.test.tsx` | 14 | gesto de voltar (etapa 138) · volta no deslize limpo a partir da borda · não volta quando o toque nasce dentro de um campo · não volta quando o toque nasce em área com rolagem horizontal … |
 | `src/test/luckyWheelPayoutCsv.simulation.test.ts` | 14 | buildPayoutCsv — estrutura · emite as quatro seções na ordem esperada · é determinístico para o mesmo relatório e metadados · suporta relatório totalmente vazio sem quebrar as seções … |
-| `src/test/nineBoxService.test.ts` | 14 | nineBoxService · os 9 quadrantes têm rótulo, cor e descrição · getEvaluations devolve [] quando o banco traz null · getEvaluations ordena por data e não filtra período quando não informado … |
 | `src/test/predictionAdmin.simulation.test.ts` | 14 | predictionAdmin — validação de rascunho · aceita um rascunho saudável · rejeita pergunta curta, longa e descrição excessiva · rejeita opções insuficientes, duplicadas, excessivas ou longas … |
 | `src/test/pushFlow.simulation.test.ts` | 14 | push simulation :: 1. environment detection · cobre ${matrix.length} combinações (>=64) sem falso positivo · push simulation :: 2. subscribe orchestration · percorre ${matrix.length} cenários (>=240) sem estados inconsistentes … |
 | `src/test/wagerAuthoring.test.ts` | 14 | wagerAuthoring · aceita um rascunho íntegro · rejeita enunciado curto · rejeita enunciado acima de 500 caracteres … |
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +248 linhas — lista completa em `context.json` | | |
+| … +251 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

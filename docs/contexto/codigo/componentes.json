@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 564,
+ "total": 565,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -640,7 +640,7 @@
     "BoxDetailView"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 183,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -668,15 +668,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/ninebox/EditEvaluationDialog.tsx",
+   "exports": [
+    "EditEvaluationDialog"
+   ],
+   "export_default": null,
+   "linhas": 99,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useUpdateNineBoxEvaluation"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/NineBoxMatrix.tsx",
    "exports": [
     "NineBoxMatrix"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 193,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments",
+    "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
     "useProfiles"
@@ -6572,7 +6589,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 320,
+   "usado_por": 321,
    "orfao": false
   },
   {
@@ -6794,7 +6811,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 86,
+   "usado_por": 87,
    "orfao": false
   },
   {
@@ -6975,7 +6992,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 96,
+   "usado_por": 97,
    "orfao": false
   },
   {
@@ -7457,7 +7474,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -7587,7 +7604,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {

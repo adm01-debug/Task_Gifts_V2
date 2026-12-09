@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3abf3f4c4222b980921b90fcec81510b9217cad2",
+  "commit": "168e841d1df81b1f221ae6f21e3f2f3b1589fad0",
   "branch": "main",
-  "data_commit": "2026-12-09T04:27:40-03:00",
+  "data_commit": "2026-12-09T04:57:56-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "168e841",
+    "data": "2026-12-09",
+    "assunto": "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)"
+   },
    {
     "sha": "3abf3f4",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "9e0b956",
     "data": "2026-12-08",
     "assunto": "fix(manager): exibir travessao em vez de null% na conclusao media (#645)"
-   },
-   {
-    "sha": "eb05463",
-    "data": "2026-12-08",
-    "assunto": "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)"
    }
   ],
-  "arquivos_mudados_7d": 2222,
+  "arquivos_mudados_7d": 2226,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 267
+    "mudancas": 270
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": "src/components/mobile",
@@ -206,15 +206,15 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 21
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 20
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 20
    },
    {
@@ -250,12 +250,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "arquivo": "docs/estado/02-componentes.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 11
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2167,
-  "arquivos_codigo": 1699,
-  "linhas_codigo": 300915,
+  "arquivos_total": 2171,
+  "arquivos_codigo": 1703,
+  "linhas_codigo": 301290,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 564,
+  "componentes": 565,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 565,
+  "testes": 568,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 462
   },
   "src/components": {
-   "arquivos": 504,
-   "linhas": 88597
+   "arquivos": 505,
+   "linhas": 88741
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,15 +424,15 @@
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 24040
+   "linhas": 24051
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 537,
-   "linhas": 68534
+   "arquivos": 540,
+   "linhas": 68754
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1461,
+  "any": 1460,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -3177,11 +3177,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/MyNineBoxWidget.tsx",
     "src/components/admin/NineBoxMatrix.tsx",
     "src/components/admin/ninebox/CreateEvaluationForm.tsx",
+    "src/components/admin/ninebox/EditEvaluationDialog.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
     "src/components/manager/ManagerConsolidatedDashboard.tsx"
    ],
