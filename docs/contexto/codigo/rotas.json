@@ -137,6 +137,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -722,6 +723,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -1593,7 +1595,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 902
+   "arquivos_puxados": 903
   },
   {
    "protegida": false,
@@ -1778,6 +1780,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -2342,6 +2345,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -3184,7 +3188,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -3310,6 +3314,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -3874,6 +3879,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -4716,7 +4722,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -4842,6 +4848,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -5406,6 +5413,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -6248,7 +6256,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -6653,6 +6661,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -7217,6 +7226,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -8059,7 +8069,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -8857,6 +8867,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -9421,6 +9432,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -10263,7 +10275,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -10389,6 +10401,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -10953,6 +10966,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -11795,7 +11809,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -11921,6 +11935,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -12485,6 +12500,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -13327,7 +13343,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -13453,6 +13469,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -14017,6 +14034,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -14859,7 +14877,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -15024,6 +15042,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -15588,6 +15607,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -16430,7 +16450,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -16556,6 +16576,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -17120,6 +17141,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -17962,7 +17984,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -18692,6 +18714,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -19256,6 +19279,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -20098,7 +20122,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -20224,6 +20248,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -20788,6 +20813,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -21630,7 +21656,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -21756,6 +21782,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -22320,6 +22347,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -23162,7 +23190,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -23288,6 +23316,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -23852,6 +23881,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -24694,7 +24724,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -24820,6 +24850,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -25384,6 +25415,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -26226,7 +26258,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -26352,6 +26384,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -26916,6 +26949,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -27758,7 +27792,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -27884,6 +27918,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -28448,6 +28483,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -29290,7 +29326,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -29416,6 +29452,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -29980,6 +30017,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -30822,7 +30860,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -30948,6 +30986,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -31512,6 +31551,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -32354,7 +32394,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -32480,6 +32520,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -33044,6 +33085,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -33886,7 +33928,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -34012,6 +34054,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -34576,6 +34619,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -35418,7 +35462,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -35647,6 +35691,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -36211,6 +36256,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -37053,7 +37099,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -37264,6 +37310,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -37828,6 +37875,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -38670,7 +38718,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -38835,6 +38883,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -39399,6 +39448,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -40241,7 +40291,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -40367,6 +40417,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -40931,6 +40982,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -41773,7 +41825,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -41899,6 +41951,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -42463,6 +42516,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -43305,7 +43359,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -43431,6 +43485,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -43995,6 +44050,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -44837,7 +44893,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -44963,6 +45019,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -45527,6 +45584,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -46369,7 +46427,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -46495,6 +46553,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -47059,6 +47118,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -47901,7 +47961,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -48027,6 +48087,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -48591,6 +48652,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -49433,7 +49495,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -49559,6 +49621,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -50123,6 +50186,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -50965,7 +51029,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -51091,6 +51155,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -51655,6 +51720,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -52497,7 +52563,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -52623,6 +52689,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -53187,6 +53254,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -54029,7 +54097,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -54155,6 +54223,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -54719,6 +54788,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -55561,7 +55631,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -55687,6 +55757,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -56251,6 +56322,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -57093,7 +57165,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -57219,6 +57291,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -57783,6 +57856,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -58625,7 +58699,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -58751,6 +58825,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -59315,6 +59390,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -60157,7 +60233,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -60283,6 +60359,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -60847,6 +60924,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -61689,7 +61767,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -61815,6 +61893,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -62379,6 +62458,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -63221,7 +63301,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -63347,6 +63427,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -63911,6 +63992,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -64753,7 +64835,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -64879,6 +64961,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -65443,6 +65526,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -66285,7 +66369,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -66411,6 +66495,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -66975,6 +67060,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -67817,7 +67903,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -67943,6 +68029,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -68507,6 +68594,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -69349,7 +69437,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -69475,6 +69563,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -70039,6 +70128,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -70881,7 +70971,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -71007,6 +71097,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -71571,6 +71662,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -72413,7 +72505,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -72539,6 +72631,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -73103,6 +73196,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -73945,7 +74039,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -74071,6 +74165,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -74635,6 +74730,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -75477,7 +75573,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -75603,6 +75699,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -76167,6 +76264,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -77009,7 +77107,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -77135,6 +77233,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -77699,6 +77798,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -78541,7 +78641,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -78706,6 +78806,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -79270,6 +79371,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -80112,7 +80214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -80238,6 +80340,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -80802,6 +80905,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -81644,7 +81748,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -81909,6 +82013,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -82473,6 +82578,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -83315,7 +83421,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -83441,6 +83547,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -84005,6 +84112,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -84847,7 +84955,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -84973,6 +85081,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -85537,6 +85646,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -86379,7 +86489,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -86505,6 +86615,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -87069,6 +87180,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -87911,7 +88023,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": true,
@@ -88037,6 +88149,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -88601,6 +88714,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -89443,7 +89557,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -89569,6 +89683,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -90133,6 +90248,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -90975,7 +91091,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -91101,6 +91217,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -91665,6 +91782,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -92507,7 +92625,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 831
+   "arquivos_puxados": 832
   },
   {
    "protegida": false,
@@ -92633,6 +92751,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -93198,6 +93317,7 @@
     "useCheckIn",
     "useCheckOut",
     "useCheckPrerequisites",
+    "useCheckinHistory",
     "useCheckins",
     "useChurnPrediction",
     "useClaimCardSetReward",
@@ -94040,7 +94160,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 837
+   "arquivos_puxados": 838
   },
   {
    "protegida": false,

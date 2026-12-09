@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f684740de5630338bc740b7a278333915d3cd34",
+  "commit": "6f9b9f0f76c6c7968a486e0f4af5ac758294053b",
   "branch": "main",
-  "data_commit": "2026-12-09T01:02:35-03:00",
+  "data_commit": "2026-12-09T01:35:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f9b9f0",
+    "data": "2026-12-09",
+    "assunto": "feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)"
+   },
    {
     "sha": "4f68474",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "21889a0",
     "data": "2026-12-08",
     "assunto": "fix(economia): migration do combo derruba add_xp antes de recriar (#636)"
-   },
-   {
-    "sha": "fb4449a",
-    "data": "2026-12-08",
-    "assunto": "test: estabiliza o teste do papel 179 (clique so' depois do debounce) (#635)"
    }
   ],
-  "arquivos_mudados_7d": 2200,
+  "arquivos_mudados_7d": 2202,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -214,11 +214,11 @@
     "mudancas": 22
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 16
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2145,
-  "arquivos_codigo": 1677,
-  "linhas_codigo": 298485,
+  "arquivos_total": 2147,
+  "arquivos_codigo": 1679,
+  "linhas_codigo": 298648,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 557,
+  "componentes": 558,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 550,
+  "testes": 551,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 460
   },
   "src/components": {
-   "arquivos": 498,
-   "linhas": 87669
+   "arquivos": 499,
+   "linhas": 87735
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 153,
-   "linhas": 17505
+   "linhas": 17525
   },
   "src/i18n": {
    "arquivos": 2,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 89,
-   "linhas": 26893
+   "linhas": 26895
   },
   "src/services": {
    "arquivos": 108,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 522,
-   "linhas": 67354
+   "arquivos": 523,
+   "linhas": 67429
   },
   "src/types": {
    "arquivos": 2,

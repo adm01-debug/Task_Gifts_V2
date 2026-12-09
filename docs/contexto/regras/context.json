@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4f684740de5630338bc740b7a278333915d3cd34",
+  "sha": "6f9b9f0f76c6c7968a486e0f4af5ac758294053b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 04:06 UTC",
-  "files_total": 2156,
-  "code_files": 2030,
-  "code_lines": 346068
+  "generated_at": "2026-12-09 04:43 UTC",
+  "files_total": 2158,
+  "code_files": 2032,
+  "code_lines": 346231
  },
  "version": "1.3.2",
- "facts_hash": "fb9370b09d59ff8c",
+ "facts_hash": "9851292313103538",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 792,
+   ".tsx": 794,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -49733,7 +49733,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -53495,7 +53495,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 504,
+  "components_count": 505,
   "hooks": [
    {
     "name": "useContacts",
@@ -54051,6 +54051,10 @@
    },
    {
     "name": "useCheckins",
+    "file": "src/hooks/useCheckins.ts"
+   },
+   {
+    "name": "useCheckinHistory",
     "file": "src/hooks/useCheckins.ts"
    },
    {
@@ -56100,8 +56104,8 @@
   },
   {
    "module": "src/components",
-   "files": 498,
-   "lines": 87669,
+   "files": 499,
+   "lines": 87735,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56341,7 +56345,7 @@
   {
    "module": "src/hooks",
    "files": 153,
-   "lines": 17505,
+   "lines": 17525,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56383,7 +56387,7 @@
     "useCelebrations.ts: useCelebrations",
     "useCertifications.ts: useCertifications, useMandatoryCertifications, useUserCertifications, useExpiringCertifications, useExpiredCertifications, useTeamCertificationStatus",
     "useChartColors.ts: CHART_SERIES_MAX, Marca, corDaSerie, estiloDaSerie, propsLinha, propsBarra",
-    "useCheckins.ts: useCheckins",
+    "useCheckins.ts: useCheckins, useCheckinHistory",
     "useChurnPrediction.ts: useChurnPrediction",
     "useClickOutside.ts: useClickOutside",
     "useClimateSurveys.ts: useClimateSurveys, useClimateSurvey, useSurveyQuestions, usePillarScores, useENPS, useCreateClimateSurvey",
@@ -56713,7 +56717,7 @@
   {
    "module": "src/pages",
    "files": 89,
-   "lines": 26893,
+   "lines": 26895,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -57279,8 +57283,8 @@
   },
   {
    "module": "src/test",
-   "files": 522,
-   "lines": 67354,
+   "files": 523,
+   "lines": 67429,
    "tables": [
     "enps_responses",
     "kudos",
@@ -96211,6 +96215,22 @@
    {
     "file": "src/test/chaveApiPedeConfirmacao.test.tsx",
     "name": "rotacionar também passa por confirmação"
+   },
+   {
+    "file": "src/test/checkinsHistorico.test.tsx",
+    "name": "historico de check-ins no detalhe do 1:1"
+   },
+   {
+    "file": "src/test/checkinsHistorico.test.tsx",
+    "name": "busca os concluidos do colaborador e mostra data, humor e nota"
+   },
+   {
+    "file": "src/test/checkinsHistorico.test.tsx",
+    "name": "avisa quando o colaborador nunca teve 1:1 concluido"
+   },
+   {
+    "file": "src/test/checkinsHistorico.test.tsx",
+    "name": "mostra erro e tenta de novo quando a busca falha"
    },
    {
     "file": "src/test/checkinsService.test.ts",
@@ -151629,6 +151649,13 @@
     }
    ]
   },
+  "src/components/checkins/CheckinHistoryPanel.tsx": {
+   "path": "src/components/checkins/CheckinHistoryPanel.tsx",
+   "lines": 66,
+   "exports": [
+    "function CheckinHistoryPanel"
+   ]
+  },
   "src/components/checkins/OneOnOnePreparationPanel.tsx": {
    "path": "src/components/checkins/OneOnOnePreparationPanel.tsx",
    "lines": 292,
@@ -157224,16 +157251,18 @@
   },
   "src/hooks/useCheckins.ts": {
    "path": "src/hooks/useCheckins.ts",
-   "lines": 80,
+   "lines": 100,
    "exports": [
-    "function useCheckins"
+    "function useCheckins",
+    "function useCheckinHistory"
    ],
    "errors": [
     "Erro ao agendar check-in",
     "Erro ao concluir check-in"
    ],
    "hooks": [
-    "useCheckins"
+    "useCheckins",
+    "useCheckinHistory"
    ]
   },
   "src/hooks/useChurnPrediction.ts": {
@@ -166472,7 +166501,7 @@
   },
   "src/pages/Checkins.tsx": {
    "path": "src/pages/Checkins.tsx",
-   "lines": 239,
+   "lines": 241,
    "exports": [
     "function Checkins"
    ],
@@ -179391,6 +179420,17 @@
     "a lixeira abre o diálogo e só revoga depois de confirmar",
     "cancelar mantém a chave",
     "rotacionar também passa por confirmação"
+   ]
+  },
+  "src/test/checkinsHistorico.test.tsx": {
+   "path": "src/test/checkinsHistorico.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "historico de check-ins no detalhe do 1:1",
+    "busca os concluidos do colaborador e mostra data, humor e nota",
+    "avisa quando o colaborador nunca teve 1:1 concluido",
+    "mostra erro e tenta de novo quando a busca falha"
    ]
   },
   "src/test/checkinsService.test.ts": {
@@ -193020,10 +193060,23 @@
   }
  },
  "git": {
-  "sha": "4f684740de5630338bc740b7a278333915d3cd34",
+  "sha": "6f9b9f0f76c6c7968a486e0f4af5ac758294053b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6f9b9f0",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/checkins/CheckinHistoryPanel.tsx",
+     "src/hooks/useCheckins.ts",
+     "src/pages/Checkins.tsx",
+     "src/test/checkinsHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "4f68474",
     "date": "2026-12-09",
@@ -193400,24 +193453,12 @@
      "src/lib/progressoDoTour.ts",
      "src/test/tourRetomaDoPasso.test.tsx"
     ]
-   },
-   {
-    "sha": "6b6f656",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)",
-    "files": [
-     "src/components/AICoachDialog.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/test/aiCoachCopiarResposta.test.tsx",
-     "src/test/cargoDialogoTela.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    6
+    7
    ],
    [
     "docs/estado/02-componentes.md",
@@ -193480,19 +193521,19 @@
     2
    ],
    [
-    "src/hooks/useAudit.ts",
+    "src/components/checkins/CheckinHistoryPanel.tsx",
     1
    ],
    [
-    "src/pages/AuditLogs.tsx",
+    "src/hooks/useCheckins.ts",
     1
    ],
    [
-    "src/test/auditLogsPaginacaoUrl.test.tsx",
+    "src/pages/Checkins.tsx",
     1
    ],
    [
-    "src/test/auditoriaPorPeriodo.test.tsx",
+    "src/test/checkinsHistorico.test.tsx",
     1
    ]
   ]

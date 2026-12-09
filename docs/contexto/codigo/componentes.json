@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 557,
+ "total": 558,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -2243,6 +2243,22 @@
    "linhas": 99,
    "dominio": "components/checkins",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/checkins/CheckinHistoryPanel.tsx",
+   "exports": [
+    "CheckinHistoryPanel"
+   ],
+   "export_default": null,
+   "linhas": 66,
+   "dominio": "components/checkins",
+   "hooks_locais": [
+    "useCheckinHistory"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6456,7 +6472,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 311,
+   "usado_por": 312,
    "orfao": false
   },
   {
@@ -7276,7 +7292,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 184,
+   "usado_por": 185,
    "orfao": false
   },
   {
@@ -8326,7 +8342,7 @@
     "Checkins"
    ],
    "export_default": "Checkins",
-   "linhas": 239,
+   "linhas": 241,
    "dominio": "pages",
    "hooks_locais": [
     "useCheckins",

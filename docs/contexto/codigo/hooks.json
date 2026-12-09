@@ -1619,9 +1619,10 @@
   {
    "arquivo": "src/hooks/useCheckins.ts",
    "hooks_exportados": [
+    "useCheckinHistory",
     "useCheckins"
    ],
-   "linhas": 80,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1632,8 +1633,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/checkins/CheckinHistoryPanel.tsx",
     "src/pages/Checkins.tsx"
    ],
    "coberto_por_testes": 1

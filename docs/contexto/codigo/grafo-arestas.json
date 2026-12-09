@@ -1831,6 +1831,12 @@
    "src/components/ui/card.tsx",
    "src/services/checkinsService.ts"
   ],
+  "src/components/checkins/CheckinHistoryPanel.tsx": [
+   "src/components/checkins/CheckinCard.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useCheckins.ts"
+  ],
   "src/components/checkins/OneOnOnePreparationPanel.tsx": [
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",
@@ -5103,6 +5109,7 @@
   ],
   "src/pages/Checkins.tsx": [
    "src/components/checkins/CheckinCard.tsx",
+   "src/components/checkins/CheckinHistoryPanel.tsx",
    "src/components/checkins/OneOnOnePreparationPanel.tsx",
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
