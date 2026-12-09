@@ -38,6 +38,7 @@ export function useLeagues() {
   // Realtime subscription para league_members
   const minhaLigaId = myLeagueQuery.data?.league_id;
   useEffect(() => {
+    let ativo = true;
     const channel = supabase
       .channel(minhaLigaId ? `league-realtime:${minhaLigaId}` : 'league-realtime')
       .on(
@@ -73,10 +74,11 @@ export function useLeagues() {
           queryClient.invalidateQueries({ queryKey: ["leagues", "mine"] });
           queryClient.invalidateQueries({ queryKey: ["leagues", "leaderboard"] });
           queryClient.invalidateQueries({ queryKey: ["leagues", "history"] });
-        })
+        }, () => ativo)
       );
 
     return () => {
+      ativo = false;
       supabase.removeChannel(channel);
     };
   }, [queryClient, minhaLigaId]);

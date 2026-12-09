@@ -25,6 +25,7 @@ export function useActivityComments(activityId: string) {
   useEffect(() => {
     if (!activityId) return;
 
+    let ativo = true;
     const channel = supabase
       .channel(`activity-comments-${activityId}`)
       .on(
@@ -42,10 +43,11 @@ export function useActivityComments(activityId: string) {
       .subscribe(
         tratarStatusRealtime("activity-comments", () => {
           queryClient.invalidateQueries({ queryKey: activityCommentsKeys.byActivity(activityId) });
-        })
+        }, () => ativo)
       );
 
     return () => {
+      ativo = false;
       supabase.removeChannel(channel);
     };
   }, [activityId, queryClient]);

@@ -18,6 +18,26 @@ describe("tratarStatusRealtime (etapa 37)", () => {
     expect(revalidar).toHaveBeenCalledTimes(3);
   });
 
+  it("ignora o CLOSED do proprio cleanup (canal descartado nao caiu)", () => {
+    const revalidar = vi.fn();
+    let ativo = true;
+    const cb = tratarStatusRealtime("leagues", revalidar, () => ativo);
+
+    ativo = false;
+    cb("CLOSED");
+
+    expect(revalidar).not.toHaveBeenCalled();
+  });
+
+  it("continua revalidando erro real mesmo com o terceiro argumento", () => {
+    const revalidar = vi.fn();
+    const cb = tratarStatusRealtime("leagues", revalidar, () => true);
+
+    cb("CHANNEL_ERROR");
+
+    expect(revalidar).toHaveBeenCalledTimes(1);
+  });
+
   it("nao revalida em canal saudavel", () => {
     const revalidar = vi.fn();
     const cb = tratarStatusRealtime("leagues", revalidar);
