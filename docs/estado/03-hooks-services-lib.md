@@ -77,7 +77,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useCampaignTeams.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/campaigns/CampaignTeamsPanel.tsx:27` | **T**: campaign_team_members, campaign_team_split_batches, campaign_team_split_entries, campaign_teams, profiles_public<br>**RPC**: award_campaign_team_split, recalc_campaign_teams, revert_campaign_team_split | `src/hooks/useCampaignTeams.ts` · 2 módulos importam | — |
 | `useCampaignTeamsDashboard.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/pages/CampaignTeamsDashboard.tsx:35` | **T**: campaign_participants, campaign_progress_events, campaign_team_members, campaign_team_split_batches, campaign_team_split_entries, campaign_teams, notification_preferences, notifications, profiles_public, sales_campaigns, team_members<br>**RPC**: award_campaign_team_split, recalc_campaign_progress, recalc_campaign_teams, revert_campaign_team_split, user_wants_in_app_notification<br>**EDGE**: send-campaign-push | `src/hooks/useCampaignTeamsDashboard.ts` · 1 módulos importam | — |
 | `useCelebrations.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/CelebrationsBanner.tsx:2` | **T**: celebrations, profiles | `src/hooks/useCelebrations.ts` · 2 módulos importam | — |
-| `useCertifications.ts` (9h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 8 · `src/components/CertificationsPanel.tsx:11` | **T**: certifications, team_members, user_certifications<br>**RPC**: verify_certificate | `src/hooks/useCertifications.ts` · 3 módulos importam | useIssueCertification:71 e useCheckExpiringCertifications:106 mortos — não ha UI para emitir certificado nem para disparar a checagem de vencimento. |
+| `useCertifications.ts` (11h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 10 · `src/components/CertificationsPanel.tsx:11` | **T**: certifications, team_members, user_certifications<br>**RPC**: verify_certificate | `src/hooks/useCertifications.ts` · 4 módulos importam | — (10/10 hooks usados: `useIssueCertification` no diálogo **Emitir certificação** do painel do time — admin, pela RLS `Authenticated insert certifications`; `useCheckExpiringCertifications` disparado por `useAvisosDeVencimento` em `CertificationsPanel`, uma vez por dia por navegador — não há cron) |
 | `useCheckins.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/pages/Checkins.tsx:14` | **T**: checkin_templates, checkins | `src/hooks/useCheckins.ts` · 1 módulos importam | — |
 | `useChurnPrediction.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/components/ChurnPredictionPanel.tsx:28` | **EDGE**: churn-prediction | `src/hooks/useChurnPrediction.ts` · 3 módulos importam | Depende 100% da edge `churn-prediction`. |
 | `useClickOutside.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/dashboard/DashboardHeader.tsx:24` | — (sem I/O direto) | `src/hooks/useClickOutside.ts` · 1 módulos importam | — |
@@ -204,8 +204,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useAuctionSummary` | src/hooks/useAuctions.ts:38 |
 | `useAuditLogsByUser` | src/hooks/useAudit.ts:12 |
 | `useAuditLogsByEntity` | src/hooks/useAudit.ts:27 |
-| `useIssueCertification` | src/hooks/useCertifications.ts:71 |
-| `useCheckExpiringCertifications` | src/hooks/useCertifications.ts:106 |
 | `useClimateSurveys` | src/hooks/useClimateSurveys.ts:5 |
 | `useClimateSurvey` | src/hooks/useClimateSurveys.ts:12 |
 | `useSurveyQuestions` | src/hooks/useClimateSurveys.ts:20 |
@@ -444,7 +442,6 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 | Combo | `useRegisterComboAction:41` | `comboService.registerAction` em `questsService.ts:244`, `kudosService.ts:216`, `trailsService.ts:255` |
 | Trilhas (admin) | `useCreateTrail:133`, `useUpdateTrail:206`, `useDeleteTrail:219`, `useAddPrerequisite:248`, `useRemovePrerequisite:264` | **em lugar nenhum** — não existe UI de criação/edição de trilha nem de pré-requisitos |
 | Task scores / penalidades | `useTaskScores:160`, `useMyTaskScores:167`, `useCompleteTaskScore:174`, `useApplyPenalty:203`, `useUserTaskStats:267` | **em lugar nenhum** — RPCs `complete_task_score` e `apply_task_penalty` sem consumidor |
-| Certificações | `useIssueCertification:71`, `useCheckExpiringCertifications:106` | **em lugar nenhum** |
 | Membros de departamento | `useAddTeamMember:81`, `useRemoveTeamMember:101`, `useSetManager:114` | reimplementado em `useAdminUsers.ts:117/160/180` |
 
 **Consequência verificada — 7 RPCs sem nenhum chamador vivo em todo o `src`.** Cada uma existe no serviço, mas o método do serviço só é invocado pelo hook morto:

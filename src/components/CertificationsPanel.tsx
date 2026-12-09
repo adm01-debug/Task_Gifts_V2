@@ -13,7 +13,8 @@ import {
   useCertifications, 
   useExpiringCertifications,
   useExpiredCertifications,
-  useRenewCertification 
+  useRenewCertification,
+  useAvisosDeVencimento
 } from '@/hooks/useCertifications';
 import { UserCertification, Certification } from '@/services/certificationsService';
 import { CertificateActions } from '@/components/certifications/CertificateActions';
@@ -211,6 +212,8 @@ export function CertificationsPanel() {
   const { data: expiringCerts } = useExpiringCertifications(30);
   const { data: expiredCerts } = useExpiredCertifications();
   const renewMutation = useRenewCertification();
+  // Certificação expirando vira notificação uma vez por dia ao abrir o perfil.
+  useAvisosDeVencimento();
 
   const handleRenew = (id: string) => {
     setRenewingId(id);

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { certificationsService } from '@/services/certificationsService';
 import { useAuth } from '@/hooks/useAuth';
@@ -109,4 +110,39 @@ export function useCheckExpiringCertifications() {
   return useMutation({
     mutationFn: () => certificationsService.checkAndNotifyExpiringCertifications(user!.id),
   });
+}
+
+/**
+ * Dispara os avisos de vencimento uma vez por dia por navegador.
+ * `checkAndNotifyExpiringCertifications` não tem cron: sem esse gatilho, ninguém
+ * recebia o alerta de certificação expirando. A guarda é por dia (localStorage)
+ * para abrir o perfil várias vezes não repetir a mesma notificação.
+ */
+export function useAvisosDeVencimento() {
+  const { user } = useAuth();
+  const mutation = useCheckExpiringCertifications();
+  const { mutate } = mutation;
+  const jaVerificou = useRef(false);
+
+  useEffect(() => {
+    if (!user?.id || jaVerificou.current) return;
+    const chave = `certificacoes:aviso-vencimento:${user.id}:${new Date().toISOString().slice(0, 10)}`;
+    try {
+      if (localStorage.getItem(chave)) return;
+    } catch {
+      return;
+    }
+    jaVerificou.current = true;
+    mutate(undefined, {
+      onSuccess: () => {
+        try {
+          localStorage.setItem(chave, '1');
+        } catch {
+          /* navegador sem storage: o aviso roda de novo na próxima visita */
+        }
+      },
+    });
+  }, [user?.id, mutate]);
+
+  return mutation;
 }
