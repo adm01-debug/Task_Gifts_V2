@@ -291,8 +291,10 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         // nao era focavel e o leitor de tela nao anunciava acao nele. Agora o
         // proprio gatilho abre a busca; um onClick pre-existente e' preservado.
         <div className="contents">
-          {isValidElement<{ onClick?: (evento: ReactMouseEvent) => void }>(trigger)
+          {isValidElement<{ onClick?: (evento: ReactMouseEvent) => void; "data-search-trigger"?: string }>(trigger)
             ? cloneElement(trigger, {
+                // O CommandPalette abre a busca clicando neste seletor.
+                "data-search-trigger": "",
                 onClick: (evento: ReactMouseEvent) => {
                   trigger.props.onClick?.(evento);
                   setOpen(true);
@@ -302,6 +304,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
         </div>
       ) : (
         <motion.button
+          data-search-trigger=""
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => setOpen(true)}
