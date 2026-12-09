@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 17:31 UTC
+
+- **edge functions** alterado (1): `trail-recommendations`
+
 ## 2026-12-09 17:06 UTC
 
 - **edge functions** alterado (1): `trail-recommendations`

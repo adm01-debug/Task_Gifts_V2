@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b1d844342fddb143b699c17a8c01e309f9e32e1",
+  "commit": "6aea4612c3a0f8aed6d035bdbfa57c08a2f89b0f",
   "branch": "main",
-  "data_commit": "2026-12-09T13:55:48-03:00",
+  "data_commit": "2026-12-09T14:20:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6aea461",
+    "data": "2026-12-09",
+    "assunto": "fix(trilhas): qualquer falha do provedor de IA cai na heuristica (#695)"
+   },
    {
     "sha": "5b1d844",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "c6449b6",
     "data": "2026-12-09",
     "assunto": "feat(ranking): ranking departamental real por periodo (#674)"
-   },
-   {
-    "sha": "2a7b606",
-    "data": "2026-12-09",
-    "assunto": "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)"
    }
   ],
   "arquivos_mudados_7d": 2254,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 171
+    "mudancas": 170
    },
    {
     "pasta": "src/components/security",
@@ -157,14 +157,14 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 47
-   },
-   {
-    "pasta": "src/components/mobile",
     "mudancas": 46
    },
    {
     "pasta": "src/components/engagement",
+    "mudancas": 45
+   },
+   {
+    "pasta": "src/components/mobile",
     "mudancas": 45
    },
    {
@@ -226,11 +226,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 16
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 15
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 15
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2197,
   "arquivos_codigo": 1721,
-  "linhas_codigo": 302932,
+  "linhas_codigo": 302936,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 73,
-   "linhas": 9867
+   "linhas": 9871
   },
   "tailwind.config.ts": {
    "arquivos": 1,

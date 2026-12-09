@@ -515,9 +515,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796835665604,
+        "updated_at": 1796837343536,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1794660106179,

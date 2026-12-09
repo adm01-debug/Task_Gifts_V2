@@ -22,7 +22,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | reward-approval-review | reward-approval-review | ACTIVE | 17 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/reward-approval-review/index.ts |
 | security-weekly-digest | security-weekly-digest | ACTIVE | 40 | [REDACTED] | file:///app/supabase/functions/security-weekly-digest/index.ts |
 | send-campaign-push | send-campaign-push | ACTIVE | 16 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
-| trail-recommendations | trail-recommendations | ACTIVE | 14 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
+| trail-recommendations | trail-recommendations | ACTIVE | 15 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
 | verify-ip | verify-ip | ACTIVE | 10 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/verify-ip/index.ts |
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 13 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |
 | webhook-health-monitor | webhook-health-monitor | ACTIVE | 40 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
