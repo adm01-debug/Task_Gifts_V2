@@ -6,6 +6,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertTriangle, Target } from "lucide-react";
 
 // StatCard component
+/** Alturas (em %) do skeleton de gráfico — fixas para não piscar a cada render. */
+const ALTURAS_DO_SKELETON = [70, 45, 85, 55, 90, 60, 75];
+
 export const StatCard = ({
   icon: Icon, label, value, subValue, change, changeType, color, delay, loading = false,
 }: {
@@ -70,9 +73,11 @@ export const ChartCard = ({
       {loading ? (
         <div className="h-72 space-y-4 p-4">
           <div className="flex items-end justify-between h-full gap-3">
-            {[...Array(7)].map((_, i) => (
+            {/* Alturas fixas: com Math.random() cada render do skeleton mudava de
+                tamanho e a tela piscava enquanto os dados não chegavam. */}
+            {ALTURAS_DO_SKELETON.map((altura, i) => (
               <div key={i} className="flex-1 flex flex-col justify-end gap-2">
-                <Skeleton className="w-full" style={{ height: `${Math.random() * 50 + 30}%` }} />
+                <Skeleton className="w-full" style={{ height: `${altura}%` }} />
                 <Skeleton className="h-3 w-full" />
               </div>
             ))}
