@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3c064b1f5c` · branch `main` · 2026-12-09 06:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ec80f0a048` · branch `main` · 2026-12-09 06:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3919,7 +3919,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5731 testes em 542 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5737 testes em 544 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +242 linhas — lista completa em `context.json` | | |
+| … +244 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4361,6 +4361,7 @@ _nenhum item encontrado_
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
+| * Dispara os avisos de vencimento uma vez por dia por navegador. | `src/hooks/useCertifications.ts` |
 | deve agrupar as extras em "Outros" em vez de repetir cor. | `src/hooks/useChartColors.ts` |
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
 | * Rascunho velho perde valor (a quest pode ter mudado); 7 dias e o limite. */ | `src/hooks/useDraftAutosave.ts` |
@@ -4581,5 +4582,4 @@ _nenhum item encontrado_
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
 | Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
-| acumulado e não pode ser dividido pela contagem atual de quests ativas. | `src/pages/ManagerDashboard.tsx` |
-| … +131 linhas — lista completa em `context.json` | |
+| … +132 linhas — lista completa em `context.json` | |

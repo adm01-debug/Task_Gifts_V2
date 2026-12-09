@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 561,
+ "total": 562,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -2266,14 +2266,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/certifications/EmitirCertificacaoDialog.tsx",
+   "exports": [
+    "EmitirCertificacaoDialog"
+   ],
+   "export_default": null,
+   "linhas": 125,
+   "dominio": "components/certifications",
+   "hooks_locais": [
+    "useCertifications",
+    "useIssueCertification",
+    "useTeamCertificationStatus"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/CertificationsPanel.tsx",
    "exports": [
     "CertificationsPanel"
    ],
    "export_default": null,
-   "linhas": 394,
+   "linhas": 397,
    "dominio": "components",
    "hooks_locais": [
+    "useAvisosDeVencimento",
     "useCertifications",
     "useExpiredCertifications",
     "useExpiringCertifications",
@@ -6198,10 +6217,11 @@
     "TeamCertificationsPanel"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 301,
    "dominio": "components",
    "hooks_locais": [
     "useMandatoryCertifications",
+    "useRBAC",
     "useTeamCertificationStatus"
    ],
    "tabelas": [],
@@ -6527,7 +6547,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 315,
+   "usado_por": 317,
    "orfao": false
   },
   {
@@ -6749,7 +6769,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 84,
+   "usado_por": 85,
    "orfao": false
   },
   {
@@ -6930,7 +6950,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 94,
+   "usado_por": 95,
    "orfao": false
   },
   {
@@ -7247,7 +7267,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {

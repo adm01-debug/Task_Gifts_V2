@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (464)",
+   "src/components (465)",
    "src/pages (88)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (532)",
+   "co-localizado (*.test) (534)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (561)"
+  ".tsx (562)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(certificacoes): emissao pelo painel do time e aviso diario de vencimento (#667)",
    "feat(ponto): card do ponto do time para gestores (#666)",
    "feat(perfil): aba de reconhecimentos enviados com exclusao confirmada (#665)",
    "feat(auditoria): filtro por ação consulta o banco em vez dos 500 recentes (#664)",
-   "feat(campanha): linhas recusadas na importação com motivo (#661)",
-   "fix(perfil): atividade recente busca os eventos do proprio usuario (#662)"
+   "feat(campanha): linhas recusadas na importação com motivo (#661)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

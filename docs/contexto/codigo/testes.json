@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 559,
+ "total": 561,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 548
+  "unit": 550
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 532
+   "arquivos": 534
   },
   {
    "padrao": "outro",
@@ -574,6 +574,15 @@
     "src/components/OfflineIndicator.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/avisosVencimentoCertificado.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/hooks/useCertifications.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/avisoUnico.test.tsx",
@@ -1168,6 +1177,16 @@
     "src/services/celebrationsService.ts"
    ],
    "casos": 26
+  },
+  {
+   "arquivo": "src/test/certificacaoEmitida.test.tsx",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "src/components/TeamCertificationsPanel.tsx",
+    "src/components/certifications/EmitirCertificacaoDialog.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/certificates.simulation.test.ts",
@@ -5210,6 +5229,7 @@
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
+  "src/components/TeamCertificationsPanel.tsx": 1,
   "src/components/accessibility/AccessibilityProvider.tsx": 15,
   "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,
@@ -5232,6 +5252,7 @@
   "src/components/auth/AuthFormContent.tsx": 3,
   "src/components/auth/TwoFactorSetup.tsx": 1,
   "src/components/campaigns/CampaignImportErrorsDialog.tsx": 1,
+  "src/components/certifications/EmitirCertificacaoDialog.tsx": 1,
   "src/components/checkins/CheckinHistoryPanel.tsx": 1,
   "src/components/climate/ClimateSurveyAnswerForm.tsx": 1,
   "src/components/climate/ClimateSurveyForm.tsx": 1,
@@ -5308,6 +5329,7 @@
   "src/hooks/useAudit.ts": 2,
   "src/hooks/useAuth.tsx": 6,
   "src/hooks/useBadgeNaoLidas.ts": 1,
+  "src/hooks/useCertifications.ts": 1,
   "src/hooks/useChartColors.ts": 1,
   "src/hooks/useCheckins.ts": 1,
   "src/hooks/useDemographics.ts": 1,
@@ -5729,7 +5751,6 @@
    "src/hooks/useCampaignTeams.ts",
    "src/hooks/useCampaignTeamsDashboard.ts",
    "src/hooks/useCelebrations.ts",
-   "src/hooks/useCertifications.ts",
    "src/hooks/useChurnPrediction.ts",
    "src/hooks/useClickOutside.ts",
    "src/hooks/useClimateSurveys.ts",

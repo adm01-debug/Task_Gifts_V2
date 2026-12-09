@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3c064b1f5c21aa6b32e9f422a49ec1cc324d6cfe",
+  "commit": "ec80f0a0480e5fa3f42b24be59b0016c1c7c16db",
   "branch": "main",
-  "data_commit": "2026-12-09T03:11:15-03:00",
+  "data_commit": "2026-12-09T03:27:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec80f0a",
+    "data": "2026-12-09",
+    "assunto": "feat(certificacoes): emissao pelo painel do time e aviso diario de vencimento (#667)"
+   },
    {
     "sha": "3c064b1",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "7fe4afc",
     "data": "2026-12-08",
     "assunto": "chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)"
-   },
-   {
-    "sha": "432bc75",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)"
    }
   ],
-  "arquivos_mudados_7d": 2213,
+  "arquivos_mudados_7d": 2216,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -214,12 +214,12 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 17
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 16
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
@@ -246,15 +246,15 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 12
    },
    {
     "arquivo": "src/lib/routes.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 12
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2158,
-  "arquivos_codigo": 1690,
-  "linhas_codigo": 299929,
+  "arquivos_total": 2161,
+  "arquivos_codigo": 1693,
+  "linhas_codigo": 300269,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 561,
+  "componentes": 562,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 559,
+  "testes": 561,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 460
   },
   "src/components": {
-   "arquivos": 502,
-   "linhas": 88247
+   "arquivos": 503,
+   "linhas": 88406
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 153,
-   "linhas": 17549
+   "linhas": 17585
   },
   "src/i18n": {
    "arquivos": 2,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 531,
-   "linhas": 68106
+   "arquivos": 533,
+   "linhas": 68251
   },
   "src/types": {
    "arquivos": 2,

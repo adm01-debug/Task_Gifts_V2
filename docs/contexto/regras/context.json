@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3c064b1f5c21aa6b32e9f422a49ec1cc324d6cfe",
+  "sha": "ec80f0a0480e5fa3f42b24be59b0016c1c7c16db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 06:23 UTC",
-  "files_total": 2169,
-  "code_files": 2043,
-  "code_lines": 347512
+  "generated_at": "2026-12-09 06:37 UTC",
+  "files_total": 2172,
+  "code_files": 2046,
+  "code_lines": 347852
  },
  "version": "1.3.2",
- "facts_hash": "4b328897b834911c",
+ "facts_hash": "2f60010a865122ba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 805,
+   ".tsx": 808,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -50404,7 +50404,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 167
+    "deps_count": 169
    },
    {
     "path": "",
@@ -53495,7 +53495,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 508,
+  "components_count": 509,
   "hooks": [
    {
     "name": "useContacts",
@@ -54051,6 +54051,10 @@
    },
    {
     "name": "useCheckExpiringCertifications",
+    "file": "src/hooks/useCertifications.ts"
+   },
+   {
+    "name": "useAvisosDeVencimento",
     "file": "src/hooks/useCertifications.ts"
    },
    {
@@ -56112,8 +56116,8 @@
   },
   {
    "module": "src/components",
-   "files": 502,
-   "lines": 88247,
+   "files": 503,
+   "lines": 88406,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56353,7 +56357,7 @@
   {
    "module": "src/hooks",
    "files": 153,
-   "lines": 17549,
+   "lines": 17585,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -57291,8 +57295,8 @@
   },
   {
    "module": "src/test",
-   "files": 531,
-   "lines": 68106,
+   "files": 533,
+   "lines": 68251,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57386,6 +57390,7 @@
     "src/test/avisoGlobalMutation86.test.ts",
     "src/test/avisoOfflineA2.test.tsx",
     "src/test/avisoUnico.test.tsx",
+    "src/test/avisosVencimentoCertificado.test.tsx",
     "src/test/backLink.test.tsx",
     "src/test/backLinkCelular.test.tsx",
     "src/test/badgeNaoLidas.test.tsx",
@@ -57420,8 +57425,7 @@
     "src/test/botaoAtualizarA10.test.tsx",
     "src/test/botaoCarregando.test.tsx",
     "src/test/botaoFeedbackNeutro.test.tsx",
-    "src/test/botoesAcaoReal.test.tsx",
-    "src/test/botoesDeIconeNomeados.test.tsx"
+    "src/test/botoesAcaoReal.test.tsx"
    ]
   },
   {
@@ -67457,6 +67461,10 @@
    {
     "file": "src/hooks/useCampaignTeamsDashboard.ts",
     "text": "equipes são buscadas apenas das campanhas visíveis, evitando payload inútil."
+   },
+   {
+    "file": "src/hooks/useCertifications.ts",
+    "text": "* Dispara os avisos de vencimento uma vez por dia por navegador."
    },
    {
     "file": "src/hooks/useChartColors.ts",
@@ -93132,6 +93140,18 @@
     "name": "action (desfazer) e repassada"
    },
    {
+    "file": "src/test/avisosVencimentoCertificado.test.tsx",
+    "name": "avisos de vencimento de certificação"
+   },
+   {
+    "file": "src/test/avisosVencimentoCertificado.test.tsx",
+    "name": "verifica uma vez e registra o dia para não repetir"
+   },
+   {
+    "file": "src/test/avisosVencimentoCertificado.test.tsx",
+    "name": "dia seguinte volta a verificar"
+   },
+   {
     "file": "src/test/backLink.test.tsx",
     "name": "BackLink"
    },
@@ -96230,6 +96250,18 @@
    {
     "file": "src/test/celebrationsService.test.ts",
     "name": "tipo desconhecido cai no ícone genérico"
+   },
+   {
+    "file": "src/test/certificacaoEmitida.test.tsx",
+    "name": "emissão de certificação pelo gestor"
+   },
+   {
+    "file": "src/test/certificacaoEmitida.test.tsx",
+    "name": "exige colaborador e certificação antes de emitir"
+   },
+   {
+    "file": "src/test/certificacaoEmitida.test.tsx",
+    "name": "o atalho de emitir so aparece para admin (RLS exige admin para emitir a outro usuario)"
    },
    {
     "file": "src/test/certificates.simulation.test.ts",
@@ -148388,7 +148420,7 @@
   },
   "src/components/CertificationsPanel.tsx": {
    "path": "src/components/CertificationsPanel.tsx",
-   "lines": 394,
+   "lines": 397,
    "exports": [
     "function CertificationsPanel"
    ],
@@ -149490,7 +149522,7 @@
   },
   "src/components/TeamCertificationsPanel.tsx": {
    "path": "src/components/TeamCertificationsPanel.tsx",
-   "lines": 270,
+   "lines": 301,
    "exports": [
     "function TeamCertificationsPanel"
    ],
@@ -151794,6 +151826,13 @@
    ],
    "temporal": [
     "setTimeout(() => setCopied(false), 2000);"
+   ]
+  },
+  "src/components/certifications/EmitirCertificacaoDialog.tsx": {
+   "path": "src/components/certifications/EmitirCertificacaoDialog.tsx",
+   "lines": 125,
+   "exports": [
+    "const EmitirCertificacaoDialog"
    ]
   },
   "src/components/checkins/CheckinCard.tsx": {
@@ -157386,7 +157425,7 @@
   },
   "src/hooks/useCertifications.ts": {
    "path": "src/hooks/useCertifications.ts",
-   "lines": 113,
+   "lines": 149,
    "exports": [
     "function useCertifications",
     "function useMandatoryCertifications",
@@ -157396,11 +157435,15 @@
     "function useTeamCertificationStatus",
     "function useIssueCertification",
     "function useRenewCertification",
-    "function useCheckExpiringCertifications"
+    "function useCheckExpiringCertifications",
+    "function useAvisosDeVencimento"
    ],
    "errors": [
     "Erro ao emitir certificação",
     "Erro ao renovar certificação"
+   ],
+   "rule_comments": [
+    "* Dispara os avisos de vencimento uma vez por dia por navegador."
    ],
    "hooks": [
     "useCertifications",
@@ -157411,7 +157454,8 @@
     "useTeamCertificationStatus",
     "useIssueCertification",
     "useRenewCertification",
-    "useCheckExpiringCertifications"
+    "useCheckExpiringCertifications",
+    "useAvisosDeVencimento"
    ]
   },
   "src/hooks/useChartColors.ts": {
@@ -178264,6 +178308,16 @@
     "action (desfazer) e repassada"
    ]
   },
+  "src/test/avisosVencimentoCertificado.test.tsx": {
+   "path": "src/test/avisosVencimentoCertificado.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "avisos de vencimento de certificação",
+    "verifica uma vez e registra o dia para não repetir",
+    "dia seguinte volta a verificar"
+   ]
+  },
   "src/test/backLink.test.tsx": {
    "path": "src/test/backLink.test.tsx",
    "lines": 191,
@@ -179614,6 +179668,16 @@
     "celebrationsService.getCelebrationIcon",
     "%s usa %s",
     "tipo desconhecido cai no ícone genérico"
+   ]
+  },
+  "src/test/certificacaoEmitida.test.tsx": {
+   "path": "src/test/certificacaoEmitida.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "emissão de certificação pelo gestor",
+    "exige colaborador e certificação antes de emitir",
+    "o atalho de emitir so aparece para admin (RLS exige admin para emitir a outro usuario)"
    ]
   },
   "src/test/certificates.simulation.test.ts": {
@@ -193350,10 +193414,26 @@
   }
  },
  "git": {
-  "sha": "3c064b1f5c21aa6b32e9f422a49ec1cc324d6cfe",
+  "sha": "ec80f0a0480e5fa3f42b24be59b0016c1c7c16db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ec80f0a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(certificacoes): emissao pelo painel do time e aviso diario de vencimento (#667)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/CertificationsPanel.tsx",
+     "src/components/TeamCertificationsPanel.tsx",
+     "src/components/certifications/EmitirCertificacaoDialog.tsx",
+     "src/hooks/useCertifications.ts",
+     "src/test/avisosVencimentoCertificado.test.tsx",
+     "src/test/certificacaoEmitida.test.tsx"
+    ]
+   },
    {
     "sha": "3c064b1",
     "date": "2026-12-09",
@@ -193705,27 +193785,16 @@
      "scripts/ci/check-migration-drift.unit.mjs",
      "scripts/db-audit/check-migration-drift.mjs"
     ]
-   },
-   {
-    "sha": "f7437fd",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml",
-     "AGENTS.md",
-     "docs/agentes/edge-functions.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    15
+    16
    ],
    [
     "docs/estado/02-componentes.md",
-    6
+    7
    ],
    [
     "src/services/profilesService.ts",
@@ -193756,10 +193825,6 @@
     2
    ],
    [
-    "AGENTS.md",
-    2
-   ],
-   [
     ".github/workflows/contexto.yml",
     2
    ],
@@ -193772,31 +193837,35 @@
     2
    ],
    [
+    "src/components/CertificationsPanel.tsx",
+    1
+   ],
+   [
+    "src/components/TeamCertificationsPanel.tsx",
+    1
+   ],
+   [
+    "src/components/certifications/EmitirCertificacaoDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCertifications.ts",
+    1
+   ],
+   [
+    "src/test/avisosVencimentoCertificado.test.tsx",
+    1
+   ],
+   [
+    "src/test/certificacaoEmitida.test.tsx",
+    1
+   ],
+   [
     "src/components/attendance/TeamAttendanceCard.tsx",
     1
    ],
    [
     "src/hooks/useAttendance.ts",
-    1
-   ],
-   [
-    "src/pages/Attendance.tsx",
-    1
-   ],
-   [
-    "src/test/pontoOffline163.test.tsx",
-    1
-   ],
-   [
-    "src/test/pontoTimeEquipe.test.tsx",
-    1
-   ],
-   [
-    "src/test/skipLinksCincoRotas.test.tsx",
-    1
-   ],
-   [
-    "src/components/ProfileKudosSection.tsx",
     1
    ]
   ]

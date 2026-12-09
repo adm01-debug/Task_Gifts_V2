@@ -1567,6 +1567,7 @@
   {
    "arquivo": "src/hooks/useCertifications.ts",
    "hooks_exportados": [
+    "useAvisosDeVencimento",
     "useCertifications",
     "useCheckExpiringCertifications",
     "useExpiredCertifications",
@@ -1577,25 +1578,28 @@
     "useTeamCertificationStatus",
     "useUserCertifications"
    ],
-   "linhas": 113,
+   "linhas": 149,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useAuth",
+    "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/CertificationsPanel.tsx",
     "src/components/TeamCertificationsPanel.tsx",
+    "src/components/certifications/EmitirCertificacaoDialog.tsx",
     "src/pages/LearningTrails.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useChartColors.ts",
@@ -3994,7 +3998,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -4003,6 +4007,7 @@
     "src/components/KeyboardShortcutsHelp.tsx",
     "src/components/MobileDrawer.tsx",
     "src/components/StatsGrid.tsx",
+    "src/components/TeamCertificationsPanel.tsx",
     "src/components/admin/UsersManager.tsx",
     "src/components/admin/users/BulkActionsBar.tsx",
     "src/components/admin/users/UserDialogs.tsx",
@@ -4024,8 +4029,7 @@
     "src/pages/BossBattlePage.tsx",
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/ClimateSurveyAdmin.tsx",
-    "src/pages/ClimateSurveys.tsx",
-    "src/pages/ContinuousEngagement.tsx"
+    "src/pages/ClimateSurveys.tsx"
    ],
    "coberto_por_testes": 3
   },
