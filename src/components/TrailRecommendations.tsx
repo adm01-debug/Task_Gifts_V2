@@ -78,7 +78,14 @@ export function TrailRecommendations() {
       }
 
       setRecommendations(data);
-      toast.success("Recomendações geradas com sucesso!");
+      // Aviso honesto: quando o provedor de IA falha a edge devolve a reserva
+      // heurística com 200, e um "sucesso" seco faria o colaborador achar que a
+      // análise veio do modelo.
+      if (data.source === "heuristica") {
+        toast.info("A IA está indisponível: sugestões geradas pelas regras do seu perfil.");
+      } else {
+        toast.success("Recomendações geradas com sucesso!");
+      }
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Falha ao gerar recomendações.";
       logger.apiError(

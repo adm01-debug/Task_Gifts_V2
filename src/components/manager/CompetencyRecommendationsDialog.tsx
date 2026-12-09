@@ -30,6 +30,8 @@ interface RecommendationsResponse {
     gaps: string[];
     nextSteps: string;
   };
+  /** "heuristica" = o provedor de IA falhou e a resposta saiu das regras locais. */
+  source?: "ia" | "heuristica";
 }
 
 interface CompetencyRecommendationsDialogProps {
@@ -50,6 +52,11 @@ export function CompetencyRecommendationsDialog({
           <DialogTitle className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-primary" />
             Recomendações de Trilhas para {memberName}
+            {recommendations?.source === "heuristica" && (
+              <Badge variant="outline" className="text-xs font-normal text-muted-foreground">
+                por regras
+              </Badge>
+            )}
           </DialogTitle>
         </DialogHeader>
 
@@ -122,6 +129,12 @@ export function CompetencyRecommendationsDialog({
 
             <div>
               <h4 className="font-semibold text-foreground mb-3">Trilhas recomendadas</h4>
+              {recommendations.source === "heuristica" && (
+                <p className="text-xs text-muted-foreground mb-3">
+                  A IA está indisponível no momento: estas sugestões saíram das regras de departamento
+                  e não de uma análise do perfil deste colaborador.
+                </p>
+              )}
               <div className="space-y-3">
                 <AnimatePresence mode="popLayout">
                   {recommendations.recommendations?.map((rec, index) => (
