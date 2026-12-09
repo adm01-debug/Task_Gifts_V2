@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1130,
- "arestas": 5229,
+ "nos": 1131,
+ "arestas": 5238,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 315
+   "importado_por": 317
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 256
+   "importado_por": 257
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 185
+   "importado_por": 186
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 86
+   "importado_por": 87
   },
   {
    "arquivo": "src/components/navigation/index.ts",
@@ -110,7 +110,7 @@
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 31
+   "importado_por": 32
   },
   {
    "arquivo": "src/components/ConfirmDialog.tsx",

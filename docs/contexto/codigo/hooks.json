@@ -1177,8 +1177,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/audit/AuditEntityHistoryDialog.tsx",
     "src/components/audit/AuditFilters.tsx",
     "src/components/audit/AuditTable.tsx",
     "src/components/profile/ProfileActivityTimeline.tsx",

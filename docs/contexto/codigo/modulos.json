@@ -2379,13 +2379,13 @@
   },
   {
    "modulo": "components/audit",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 310,
+   "linhas": 426,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
@@ -2394,6 +2394,7 @@
     "useAuditLogsByDateRangeComAtualizacao",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
+    "useOverlayHistory",
     "useRecentAuditLogs",
     "useRecentAuditLogsComAtualizacao",
     "useSoundFeedback",
@@ -15574,7 +15575,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 525,
+   "testes": 526,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 558,
+ "total": 559,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -1359,6 +1359,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/audit/AuditEntityHistoryDialog.tsx",
+   "exports": [
+    "AuditEntityHistoryDialog",
+    "EntidadeDaAuditoria"
+   ],
+   "export_default": null,
+   "linhas": 89,
+   "dominio": "components/audit",
+   "hooks_locais": [
+    "useAuditLogsByEntity"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/audit/AuditFilters.tsx",
    "exports": [
     "AuditFilters"
@@ -1369,7 +1386,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1379,7 +1396,7 @@
     "AuditTable"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 238,
    "dominio": "components/audit",
    "hooks_locais": [],
    "tabelas": [],
@@ -6435,7 +6452,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 255,
+   "usado_por": 256,
    "orfao": false
   },
   {
@@ -6472,7 +6489,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 312,
+   "usado_por": 314,
    "orfao": false
   },
   {
@@ -6694,7 +6711,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -7169,7 +7186,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "orfao": false
   },
   {
@@ -7292,7 +7309,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {

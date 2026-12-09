@@ -1425,6 +1425,15 @@
    "src/components/auction/AuctionCountdown.tsx",
    "src/components/auction/BidDialog.tsx"
   ],
+  "src/components/audit/AuditEntityHistoryDialog.tsx": [
+   "src/components/audit/AuditFilters.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAudit.ts"
+  ],
   "src/components/audit/AuditFilters.tsx": [
    "src/components/ui/all-select-item.tsx",
    "src/components/ui/button.tsx",
@@ -1437,7 +1446,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/audit/AuditTable.tsx": [
+   "src/components/audit/AuditEntityHistoryDialog.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/pagination.tsx",

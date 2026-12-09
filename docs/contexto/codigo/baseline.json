@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8eba4e326a30ee94c369379fa73a17cf8dcfb105",
+  "commit": "f8286240900f0a44ff89aeb35e4dc3564b9d53b3",
   "branch": "main",
-  "data_commit": "2026-12-09T02:02:58-03:00",
+  "data_commit": "2026-12-09T02:21:35-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f828624",
+    "data": "2026-12-09",
+    "assunto": "feat(auditoria): historico completo de uma entidade na tabela de logs (#663)"
+   },
    {
     "sha": "8eba4e3",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "f7437fd",
     "data": "2026-12-08",
     "assunto": "ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)"
-   },
-   {
-    "sha": "15a579a",
-    "data": "2026-12-08",
-    "assunto": "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)"
    }
   ],
-  "arquivos_mudados_7d": 2204,
+  "arquivos_mudados_7d": 2206,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -258,6 +258,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/NotFound.tsx",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/PersonalStats.tsx",
-    "mudancas": 11
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2149,
-  "arquivos_codigo": 1681,
-  "linhas_codigo": 299006,
+  "arquivos_total": 2151,
+  "arquivos_codigo": 1683,
+  "linhas_codigo": 299196,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 558,
+  "componentes": 559,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 553,
+  "testes": 554,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 460
   },
   "src/components": {
-   "arquivos": 499,
-   "linhas": 87837
+   "arquivos": 500,
+   "linhas": 87953
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 525,
-   "linhas": 67634
+   "arquivos": 526,
+   "linhas": 67708
   },
   "src/types": {
    "arquivos": 2,
