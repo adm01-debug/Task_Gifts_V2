@@ -8,6 +8,21 @@ import { AccessibilityProvider } from "@/components/accessibility/AccessibilityP
 import { SoundSettingsProvider } from "@/contexts/SoundSettingsContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/hooks/useTheme";
+import type { IpVerificationResult } from "@/lib/ipAccess";
+
+// A tela de /auth só renderiza o formulário depois do verify-ip. Sem mock, a
+// chamada à edge falhava em paralelo aos outros workers e a tela ficava presa
+// em "Verificando acesso..." — a suíte passava isolada e caía na CI (falha
+// observada em 2026-12-09 no run 48375146054).
+vi.mock("@/lib/ipAccess", () => ({
+  verificarAcessoIp: async (): Promise<IpVerificationResult> => ({
+    allowed: true,
+    ip: "127.0.0.1",
+    reason: "teste",
+    message: "",
+  }),
+  limparCacheAcessoIp: vi.fn(),
+}));
 
 // Etapa 177: as telas do dia a dia nao tinham nenhum teste de renderizacao —
 // uma tela branca depois do login so aparecia em producao. Aqui cada pagina e
