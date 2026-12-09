@@ -238,6 +238,11 @@ export const leaguesService = {
     // authenticated, entao o PostgREST devolvia 0 linhas sem erro e o ranking
     // semanal ficava em zero para todo mundo (medido em producao em 2026-12-09:
     // 2 linhas, nenhuma com weekly_xp > 0).
+    //
+    // `xpAmount` continua na assinatura, mas a RPC ignora o valor desde
+    // 20261242000000: `weekly_xp` e' recalculado da soma de `economy_grants`
+    // (credit='xp') da semana, porque o parametro deixava qualquer usuario
+    // autenticado forjar a propria pontuacao de liga.
     const creditar = () =>
       supabase.rpc("add_league_weekly_xp", { p_user_id: userId, p_xp: xpAmount });
 
