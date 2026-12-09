@@ -469,13 +469,15 @@
     "SurveyResultsCard"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 414,
    "dominio": "components/admin",
    "hooks_locais": [
     "useCreateENPSSurvey",
     "useENPSResponses",
+    "useENPSSurvey",
     "useENPSSurveyStats",
-    "useFormTelemetry"
+    "useFormTelemetry",
+    "useUpdateENPSSurvey"
    ],
    "tabelas": [],
    "edges": [],
@@ -2524,7 +2526,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -6864,7 +6866,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {

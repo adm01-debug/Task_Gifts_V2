@@ -56546,6 +56546,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_department_id uuid, p_period_type text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9a690dc00effaef5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_department_rankings",
+        "owner": "postgres",
+        "returns": "TABLE(user_id uuid, department_id uuid, period_start date, period_end date, total_score integer, rank_position integer, metrics jsonb)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_war_id uuid, p_limit integer",
         "callers": {
           "code": [
@@ -83915,6 +83945,12 @@
         "name": "ux_flow_events",
         "statements": null,
         "version": "20261235070000"
+      },
+      {
+        "name": "ranking_departamental_por_periodo",
+        "statements": 3,
+        "statements_sha": "0c0459498515e034",
+        "version": "20261236070000"
       }
     ],
     "policies": [

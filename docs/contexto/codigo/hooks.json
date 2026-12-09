@@ -114,7 +114,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -125,6 +125,7 @@
     "src/components/admin/LeaguesManager.tsx",
     "src/components/admin/PositionsManager.tsx",
     "src/components/admin/SurveyCreator.tsx",
+    "src/components/admin/enps/ENPSSubComponents.tsx",
     "src/components/admin/pdi/PlanDetailView.tsx",
     "src/components/auth/TwoFactorSetup.tsx",
     "src/components/campaigns/CampaignImportHistory.tsx",
@@ -144,8 +145,7 @@
     "src/pages/LuckyWheelAdmin.tsx",
     "src/pages/Postmortems.tsx",
     "src/pages/SalesCampaignDetail.tsx",
-    "src/pages/WagerQuestionAdminPage.tsx",
-    "src/pages/WebhookSubscriptionDetail.tsx"
+    "src/pages/WagerQuestionAdminPage.tsx"
    ],
    "coberto_por_testes": 1
   },

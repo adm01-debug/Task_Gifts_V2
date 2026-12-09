@@ -339,3 +339,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261233070000 | [ux_feedback_tela](migrations/20261233070000_ux_feedback_tela.sql) | 0 |
 | 20261234070000 | [ux_events_todos_os_eventos](migrations/20261234070000_ux_events_todos_os_eventos.sql) | 0 |
 | 20261235070000 | [ux_flow_events](migrations/20261235070000_ux_flow_events.sql) | 0 |
+| 20261236070000 | [ranking_departamental_por_periodo](migrations/20261236070000_ranking_departamental_por_periodo.sql) | 3 |

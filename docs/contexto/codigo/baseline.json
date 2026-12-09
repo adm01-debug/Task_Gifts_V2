@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "168e841d1df81b1f221ae6f21e3f2f3b1589fad0",
+  "commit": "07ae1ddf25c712d9bb3eefacb773fdda9f0e4e7d",
   "branch": "main",
-  "data_commit": "2026-12-09T04:57:56-03:00",
+  "data_commit": "2026-12-09T05:12:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "07ae1dd",
+    "data": "2026-12-09",
+    "assunto": "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)"
+   },
    {
     "sha": "168e841",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "048a763",
     "data": "2026-12-08",
     "assunto": "fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)"
-   },
-   {
-    "sha": "9e0b956",
-    "data": "2026-12-08",
-    "assunto": "fix(manager): exibir travessao em vez de null% na conclusao media (#645)"
    }
   ],
-  "arquivos_mudados_7d": 2226,
+  "arquivos_mudados_7d": 2227,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 270
+    "mudancas": 272
    },
    {
     "pasta": "src/components/ui",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -238,6 +238,14 @@
     "mudancas": 14
    },
    {
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/index.css",
     "mudancas": 13
    },
@@ -248,14 +256,6 @@
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 13
-   },
-   {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
-    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2171,
-  "arquivos_codigo": 1703,
-  "linhas_codigo": 301290,
+  "arquivos_total": 2172,
+  "arquivos_codigo": 1704,
+  "linhas_codigo": 301451,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 568,
+  "testes": 569,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 505,
-   "linhas": 88741
+   "linhas": 88813
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 540,
-   "linhas": 68754
+   "arquivos": 541,
+   "linhas": 68843
   },
   "src/types": {
    "arquivos": 2,

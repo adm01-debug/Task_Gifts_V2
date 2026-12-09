@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `168e841d1df81b1f221ae6f21e3f2f3b1589fad0` (2026-12-09T04:57:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `07ae1ddf25c712d9bb3eefacb773fdda9f0e4e7d` (2026-12-09T05:12:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1671), SQL (347), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1672), SQL (347), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2171 |
-| arquivos_codigo | 1703 |
-| linhas_codigo | 301290 |
+| arquivos_total | 2172 |
+| arquivos_codigo | 1704 |
+| linhas_codigo | 301451 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 244 |
 | migrations | 335 |
 | cron_jobs | 41 |
-| testes | 568 |
+| testes | 569 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 67 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (467), src/pages (89), src/contexts (6)
 - hooks: src/hooks (151), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (145), src/services (108), src/integrations (3)
-- testes: co-localizado (*.test) (541), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (542), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (7), scripts/db-audit (4)
@@ -300,15 +300,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14077 nós · 37612 arestas · 991 comunidades · grafo do commit `168e841d`
-- comunidades maiores: Button (276), lucide-react (256), react (244), badge.tsx (214), vitest (189), @testing-library/react (171), sonner (169), supabase (148), MobileDrawer.tsx (133), cn (127), App.tsx (121), react-router-dom (117)
+- 14081 nós · 37637 arestas · 999 comunidades · grafo do commit `07ae1ddf`
+- comunidades maiores: lucide-react (413), button.tsx (279), vitest (268), @testing-library/react (178), routeChunks.ts (177), client.ts (168), select.tsx (159), cn (134), trackEventos.ts (122), App.tsx (104), Mentoria.tsx (104), Shop.tsx (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/App.tsx (30)
 - src/pages/Shop.tsx (24)
-- docs/estado/03-hooks-services-lib.md (21)
+- docs/estado/03-hooks-services-lib.md (22)
 - src/components/mobile/MobileBottomNav.tsx (20)
 - src/components/navigation/PageShell.tsx (20)
 - src/pages/Checkins.tsx (17)
@@ -316,11 +316,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Profile.tsx (16)
 - src/components/GlobalSearch.tsx (15)
 - src/pages/QuestBuilder.tsx (14)
+- docs/estado/02-componentes.md (13)
+- src/components/admin/enps/ENPSSubComponents.tsx (13)
 - src/index.css (13)
 - src/lib/routes.ts (13)
 - src/pages/IncidentMetrics.tsx (13)
-- docs/estado/02-componentes.md (12)
-- src/components/admin/enps/ENPSSubComponents.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -391,6 +391,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `07ae1dd` feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)
 - 2026-12-09 `168e841` feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)
 - 2026-12-09 `3abf3f4` feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)
 - 2026-12-09 `5cd675c` feat(sucessao): plano do cargo carregado por useSuccessionPlan com cache e erro (#669)
@@ -405,7 +406,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `8eba4e3` feat(guerra): repetir guerra atual a partir do molde da anterior (#660)
 - 2026-12-09 `1be07d3` feat(trilhas): histórico de gerações de trilha por IA no diálogo (#659)
 - 2026-12-09 `6f9b9f0` feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)
-- 2026-12-09 `4f68474` feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

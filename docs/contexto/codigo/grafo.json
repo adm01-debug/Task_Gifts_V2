@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1137,
- "arestas": 5295,
+ "arestas": 5297,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "arquivo": "src/components/navigation/index.ts",
@@ -109,12 +109,12 @@
    "importado_por": 33
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
+   "arquivo": "src/components/ConfirmDialog.tsx",
    "importado_por": 32
   },
   {
-   "arquivo": "src/components/ConfirmDialog.tsx",
-   "importado_por": 31
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 32
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",

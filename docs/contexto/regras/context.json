@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "168e841d1df81b1f221ae6f21e3f2f3b1589fad0",
+  "sha": "07ae1ddf25c712d9bb3eefacb773fdda9f0e4e7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 08:06 UTC",
-  "files_total": 2182,
-  "code_files": 2056,
-  "code_lines": 348873
+  "generated_at": "2026-12-09 08:25 UTC",
+  "files_total": 2183,
+  "code_files": 2057,
+  "code_lines": 349034
  },
  "version": "1.3.2",
- "facts_hash": "60b41117f8d98e04",
+ "facts_hash": "5a7e430f931cfdfc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 856,
-   ".tsx": 817,
+   ".tsx": 818,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -56162,7 +56162,7 @@
   {
    "module": "src/components",
    "files": 505,
-   "lines": 88741,
+   "lines": 88813,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57340,8 +57340,8 @@
   },
   {
    "module": "src/test",
-   "files": 540,
-   "lines": 68754,
+   "files": 541,
+   "lines": 68843,
    "tables": [
     "enps_responses",
     "kudos",
@@ -82289,6 +82289,48 @@
     "file": "src/components/admin/enps/ENPSSubComponents.tsx",
     "field": "status",
     "value": "active",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "closed",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "archived",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "draft",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "closed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "field": "status",
+    "value": "archived",
     "kind": "compara"
    },
    {
@@ -99274,6 +99316,22 @@
    {
     "file": "src/test/engagementReportsService.test.ts",
     "name": "sem usuários a taxa de atividade é zero"
+   },
+   {
+    "file": "src/test/enpsAcoesPesquisa.test.tsx",
+    "name": "acoes de status da pesquisa eNPS"
+   },
+   {
+    "file": "src/test/enpsAcoesPesquisa.test.tsx",
+    "name": "encerra a pesquisa depois da confirmacao"
+   },
+   {
+    "file": "src/test/enpsAcoesPesquisa.test.tsx",
+    "name": "publica a pesquisa em rascunho sem pedir confirmacao"
+   },
+   {
+    "file": "src/test/enpsAcoesPesquisa.test.tsx",
+    "name": "mostra o titulo da pesquisa escolhida no detalhe"
    },
    {
     "file": "src/test/enpsAtivoSemN1.test.ts",
@@ -129335,6 +129393,7 @@
      "draft": [
       "compara:src/components/admin/FeedbackCycleManager.tsx",
       "compara:src/components/admin/SurveyCreator.tsx",
+      "compara:src/components/admin/enps/ENPSSubComponents.tsx",
       "compara:src/components/campaigns/CampaignGoalBetPanel.tsx",
       "compara:src/components/climate/ClimateSurveyQuestions.tsx",
       "compara:src/components/manager/QuestCard.tsx",
@@ -129415,9 +129474,16 @@
      ],
      "closed": [
       "compara:src/components/admin/SurveyCreator.tsx",
+      "compara:src/components/admin/enps/ENPSSubComponents.tsx",
       "compara:src/components/auction/AuctionCard.tsx",
       "compara:src/lib/auctionAdmin.ts",
+      "escreve:src/components/admin/enps/ENPSSubComponents.tsx",
       "escreve:src/services/pulseSurveysService.ts"
+     ],
+     "archived": [
+      "compara:src/components/admin/enps/ENPSSubComponents.tsx",
+      "compara:src/components/manager/QuestCard.tsx",
+      "escreve:src/services/questsService.ts"
      ],
      "refunded": [
       "compara:src/components/auction/AuctionCard.tsx"
@@ -129479,10 +129545,6 @@
      ],
      "at_risk": [
       "compara:src/components/goals/GoalCard.tsx"
-     ],
-     "archived": [
-      "compara:src/components/manager/QuestCard.tsx",
-      "escreve:src/services/questsService.ts"
      ],
      "open": [
       "compara:src/components/prediction/PredictionAdminRow.tsx",
@@ -150608,7 +150670,7 @@
   },
   "src/components/admin/enps/ENPSSubComponents.tsx": {
    "path": "src/components/admin/enps/ENPSSubComponents.tsx",
-   "lines": 342,
+   "lines": 414,
    "exports": [
     "function CreateSurveyForm",
     "function SurveyCard",
@@ -150630,6 +150692,41 @@
     {
      "field": "status",
      "value": "active",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "archived",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "draft",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "closed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "archived",
      "kind": "compara"
     }
    ],
@@ -181027,6 +181124,17 @@
     "sem usuários a taxa de atividade é zero"
    ]
   },
+  "src/test/enpsAcoesPesquisa.test.tsx": {
+   "path": "src/test/enpsAcoesPesquisa.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "acoes de status da pesquisa eNPS",
+    "encerra a pesquisa depois da confirmacao",
+    "publica a pesquisa em rascunho sem pedir confirmacao",
+    "mostra o titulo da pesquisa escolhida no detalhe"
+   ]
+  },
   "src/test/enpsAtivoSemN1.test.ts": {
    "path": "src/test/enpsAtivoSemN1.test.ts",
    "lines": 27,
@@ -193597,10 +193705,23 @@
   }
  },
  "git": {
-  "sha": "168e841d1df81b1f221ae6f21e3f2f3b1589fad0",
+  "sha": "07ae1ddf25c712d9bb3eefacb773fdda9f0e4e7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "07ae1dd",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/admin/ENPSTrendChart.tsx",
+     "src/components/admin/enps/ENPSSubComponents.tsx",
+     "src/test/enpsAcoesPesquisa.test.tsx"
+    ]
+   },
    {
     "sha": "168e841",
     "date": "2026-12-09",
@@ -193983,26 +194104,16 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "432bc75",
-    "date": "2026-12-08",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)",
-    "files": [
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/contexto.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    20
+    21
    ],
    [
     "docs/estado/02-componentes.md",
-    11
+    12
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -194037,6 +194148,18 @@
     2
    ],
    [
+    "src/components/admin/ENPSTrendChart.tsx",
+    1
+   ],
+   [
+    "src/components/admin/enps/ENPSSubComponents.tsx",
+    1
+   ],
+   [
+    "src/test/enpsAcoesPesquisa.test.tsx",
+    1
+   ],
+   [
     "src/components/admin/NineBoxMatrix.tsx",
     1
    ],
@@ -194062,18 +194185,6 @@
    ],
    [
     "src/test/nineBoxRevisao.test.tsx",
-    1
-   ],
-   [
-    "src/test/nineBoxService.test.ts",
-    1
-   ],
-   [
-    "src/App.tsx",
-    1
-   ],
-   [
-    "src/components/manager/AtribuirQuestDialog.tsx",
     1
    ]
   ]

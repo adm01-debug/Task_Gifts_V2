@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 08:25 UTC
+
+- **functions** adicionado (1): `public.get_department_rankings(p_department_id uuid, p_period_type text)`
+- **migrations** adicionado (1): `20261236070000_ranking_departamental_por_periodo`
+
 ## 2026-12-08 16:46 UTC
 
 - **edge functions** alterado (1): `dispatch-critical-alert`
