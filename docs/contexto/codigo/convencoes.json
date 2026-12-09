@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(hipo): metricas de alta performance vem das fontes reais (#675)",
    "feat(ranking): ranking departamental real por periodo (#674)",
    "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)",
    "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)",
-   "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)",
-   "feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)"
+   "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

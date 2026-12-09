@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6449b651475005290e542524a80b436312ea35e` (2026-12-09T05:21:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ba48266b7d773f627cc8fccbdf557ce1d5f88a5` (2026-12-09T05:53:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2175 |
 | arquivos_codigo | 1706 |
-| linhas_codigo | 301784 |
+| linhas_codigo | 301888 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 547 | 15 | 181 |
+| components | 1 | 1 | 84 | 547 | 15 | 182 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 51 | 530 | 14 | 179 |
+| components/admin | 0 | 0 | 51 | 530 | 14 | 180 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 5 |
 | components/bi | 0 | 0 | 5 | 5 | 0 | 0 |
@@ -83,9 +83,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
-| components/manager | 0 | 0 | 11 | 87 | 4 | 40 |
-| components/mobile | 0 | 0 | 16 | 530 | 14 | 179 |
-| components/navigation | 0 | 7 | 14 | 530 | 14 | 179 |
+| components/manager | 0 | 0 | 11 | 87 | 4 | 43 |
+| components/mobile | 0 | 0 | 16 | 530 | 14 | 180 |
+| components/navigation | 0 | 7 | 14 | 530 | 14 | 180 |
 | components/onboarding | 0 | 0 | 6 | 30 | 2 | 11 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 18 |
 | components/profile | 0 | 0 | 5 | 45 | 2 | 21 |
@@ -93,15 +93,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 9 | 25 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 15 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
-| components/sidebar | 0 | 0 | 8 | 530 | 14 | 179 |
+| components/sidebar | 0 | 0 | 8 | 530 | 14 | 180 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
 | components/ui | 0 | 0 | 71 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 10 |
-| hooks | 0 | 0 | 151 | 543 | 10 | 161 |
-| lib | 0 | 0 | 145 | 530 | 15 | 179 |
-| pages | 12 | 81 | 89 | 554 | 15 | 182 |
-| services | 0 | 0 | 105 | 8 | 9 | 169 |
-| stories | 0 | 0 | 30 | 530 | 14 | 179 |
+| hooks | 0 | 0 | 151 | 543 | 10 | 162 |
+| lib | 0 | 0 | 145 | 530 | 15 | 180 |
+| pages | 12 | 81 | 89 | 554 | 15 | 183 |
+| services | 0 | 0 | 105 | 8 | 9 | 170 |
+| stories | 0 | 0 | 30 | 530 | 14 | 180 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -300,14 +300,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14102 nós · 37677 arestas · 1000 comunidades · grafo do commit `c6449b65`
+- 14102 nós · 37677 arestas · 1000 comunidades · grafo do commit `3ba48266`
 - comunidades maiores: react (354), badge.tsx (253), card.tsx (251), select.tsx (213), vitest (181), skeleton.tsx (170), ref_node_fs (134), react-router-dom (127), MobileBottomNav.tsx (124), cn (121), lucide-react (119), trackEventos.ts (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/App.tsx (30)
-- docs/estado/03-hooks-services-lib.md (24)
+- docs/estado/03-hooks-services-lib.md (25)
 - src/pages/Shop.tsx (24)
 - src/components/mobile/MobileBottomNav.tsx (20)
 - src/components/navigation/PageShell.tsx (19)
@@ -391,6 +391,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `3ba4826` fix(hipo): metricas de alta performance vem das fontes reais (#675)
 - 2026-12-09 `c6449b6` feat(ranking): ranking departamental real por periodo (#674)
 - 2026-12-09 `2a7b606` feat(trilhas): conceder raspadinha na conclusão do módulo (#673)
 - 2026-12-09 `07ae1dd` feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)
@@ -405,7 +406,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `bdf91f9` feat(campanha): linhas recusadas na importação com motivo (#661)
 - 2026-12-09 `8b73070` fix(perfil): atividade recente busca os eventos do proprio usuario (#662)
 - 2026-12-09 `f828624` feat(auditoria): historico completo de uma entidade na tabela de logs (#663)
-- 2026-12-09 `8eba4e3` feat(guerra): repetir guerra atual a partir do molde da anterior (#660)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

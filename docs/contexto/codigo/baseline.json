@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6449b651475005290e542524a80b436312ea35e",
+  "commit": "3ba48266b7d773f627cc8fccbdf557ce1d5f88a5",
   "branch": "main",
-  "data_commit": "2026-12-09T05:21:56-03:00",
+  "data_commit": "2026-12-09T05:53:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ba4826",
+    "data": "2026-12-09",
+    "assunto": "fix(hipo): metricas de alta performance vem das fontes reais (#675)"
+   },
    {
     "sha": "c6449b6",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "e841d92",
     "data": "2026-12-08",
     "assunto": "fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)"
-   },
-   {
-    "sha": "274a431",
-    "data": "2026-12-08",
-    "assunto": "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)"
    }
   ],
   "arquivos_mudados_7d": 2230,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2175,
   "arquivos_codigo": 1706,
-  "linhas_codigo": 301784,
+  "linhas_codigo": 301888,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13305
+   "linhas": 13336
   },
   "src/lib": {
    "arquivos": 145,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 24063
+   "linhas": 24093
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 543,
-   "linhas": 69105
+   "linhas": 69148
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13249
+   "linhas": 13280
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 34
+  "arquivos_acima_500_linhas": 35
  },
  "todos": [
   {

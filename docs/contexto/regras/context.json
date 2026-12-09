@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6449b651475005290e542524a80b436312ea35e",
+  "sha": "3ba48266b7d773f627cc8fccbdf557ce1d5f88a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 08:32 UTC",
+  "generated_at": "2026-12-09 08:54 UTC",
   "files_total": 2186,
   "code_files": 2060,
-  "code_lines": 349450
+  "code_lines": 349554
  },
  "version": "1.3.2",
- "facts_hash": "0a65ec531e660352",
+ "facts_hash": "7c2c253c833febab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50403,6 +50403,8 @@
      "development_plan_actions",
      "development_plans",
      "direct_duels",
+     "economy_grants",
+     "feedback_requests",
      "goal_updates",
      "goals",
      "key_results",
@@ -50427,6 +50429,7 @@
      "quest_steps",
      "role_permissions",
      "roles",
+     "task_scores",
      "team_members",
      "trail_enrollments",
      "user_achievements",
@@ -56649,7 +56652,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13305,
+   "lines": 13336,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57005,7 +57008,7 @@
   {
    "module": "src/services",
    "files": 108,
-   "lines": 24063,
+   "lines": 24093,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57064,6 +57067,7 @@
     "development_plan_actions",
     "development_plans",
     "direct_duels",
+    "economy_grants",
     "engagement_snapshots",
     "enps_responses",
     "enps_surveys",
@@ -57399,7 +57403,7 @@
   {
    "module": "src/test",
    "files": 543,
-   "lines": 69105,
+   "lines": 69148,
    "tables": [
     "enps_responses",
     "kudos",
@@ -58437,6 +58441,11 @@
      "src/services/duelsService.ts"
     ]
    },
+   "economy_grants": {
+    "select": [
+     "src/services/highPotentialService.ts"
+    ]
+   },
    "emails": {
     "insert": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -58501,7 +58510,8 @@
    },
    "feedback_requests": {
     "select": [
-     "src/services/feedbackService.ts"
+     "src/services/feedbackService.ts",
+     "src/services/highPotentialService.ts"
     ],
     "insert": [
      "src/services/feedbackService.ts"
@@ -59500,6 +59510,7 @@
    },
    "task_scores": {
     "select": [
+     "src/services/highPotentialService.ts",
      "src/services/positionsService.ts"
     ],
     "insert": [
@@ -60196,6 +60207,12 @@
     "status",
     "updated_at"
    ],
+   "economy_grants": [
+    "amount",
+    "created_at",
+    "credit",
+    "user_id"
+   ],
    "enps_responses": [
     "category",
     "id",
@@ -60766,6 +60783,7 @@
    "task_scores": [
     "bitrix_task_id",
     "coins_earned",
+    "is_late",
     "status",
     "user_id",
     "xp_earned",
@@ -62387,7 +62405,6 @@
    "department_rankings",
    "department_war_results",
    "dispatch_config",
-   "economy_grants",
    "engagement_action_playbooks",
    "engagement_answers",
    "engagement_cycles",
@@ -68599,6 +68616,10 @@
    {
     "file": "src/services/flowService.ts",
     "text": "* Regra de ouro: falha de envio nao pode sumir calada. O `auditService.log`"
+   },
+   {
+    "file": "src/services/highPotentialService.ts",
+    "text": "Fetch task scores: taxa de entrega no prazo de quem ja concluiu tarefa"
    },
    {
     "file": "src/services/highPotentialService.ts",
@@ -86874,6 +86895,18 @@
    {
     "file": "src/services/highPotentialService.ts",
     "field": "status",
+    "value": "on_time",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/highPotentialService.ts",
+    "field": "status",
+    "value": "submitted",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/highPotentialService.ts",
+    "field": "status",
     "value": "completed",
     "kind": "filtra"
    },
@@ -101112,6 +101145,26 @@
    {
     "file": "src/test/highPotentialService.test.ts",
     "name": "faixas de 70, 60 e abaixo têm textos distintos"
+   },
+   {
+    "file": "src/test/highPotentialService.test.ts",
+    "name": "métricas de quem foi identificado"
+   },
+   {
+    "file": "src/test/highPotentialService.test.ts",
+    "name": "taxa de entrega no prazo usa as tarefas concluídas reais"
+   },
+   {
+    "file": "src/test/highPotentialService.test.ts",
+    "name": "sem tarefa concluída a taxa é 0, não um valor fixo"
+   },
+   {
+    "file": "src/test/highPotentialService.test.ts",
+    "name": "feedbacks enviados entram no engagement"
+   },
+   {
+    "file": "src/test/highPotentialService.test.ts",
+    "name": "XP dos últimos 30 dias vem do extrato, ignorando o que é mais antigo"
    },
    {
     "file": "src/test/highPotentialService.test.ts",
@@ -129782,7 +129835,8 @@
       "compara:src/lib/cardPackTriggers.ts",
       "compara:src/services/positionsService.ts",
       "escreve:src/hooks/usePositions.ts",
-      "escreve:src/services/positionsService.ts"
+      "escreve:src/services/positionsService.ts",
+      "filtra:src/services/highPotentialService.ts"
      ],
      "no_data": [
       "compara:src/lib/bossExecutiveSummary.ts"
@@ -129875,7 +129929,8 @@
      ],
      "submitted": [
       "escreve:src/services/feedbackService.ts",
-      "filtra:src/services/feedbackService.ts"
+      "filtra:src/services/feedbackService.ts",
+      "filtra:src/services/highPotentialService.ts"
      ],
      "rework": [
       "compara:src/services/positionsService.ts"
@@ -160711,7 +160766,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13249,
+   "lines": 13280,
    "exports": [
     "type Json",
     "type Database",
@@ -172311,7 +172366,7 @@
   },
   "src/services/highPotentialService.ts": {
    "path": "src/services/highPotentialService.ts",
-   "lines": 485,
+   "lines": 515,
    "exports": [
     "interface HighPotentialScore",
     "interface HiPoMetrics",
@@ -172356,6 +172411,18 @@
     },
     {
      "table": "mood_entries",
+     "op": "select"
+    },
+    {
+     "table": "task_scores",
+     "op": "select"
+    },
+    {
+     "table": "feedback_requests",
+     "op": "select"
+    },
+    {
+     "table": "economy_grants",
      "op": "select"
     },
     {
@@ -172430,6 +172497,21 @@
      "entry_date",
      "user_id"
     ],
+    "task_scores": [
+     "is_late",
+     "user_id"
+    ],
+    "feedback_requests": [
+     "from_user_id",
+     "id",
+     "status"
+    ],
+    "economy_grants": [
+     "amount",
+     "created_at",
+     "credit",
+     "user_id"
+    ],
     "checkins": [
      "employee_id",
      "status"
@@ -172471,6 +172553,16 @@
     },
     {
      "field": "status",
+     "value": "on_time",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "submitted",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
      "value": "completed",
      "kind": "filtra"
     },
@@ -172481,6 +172573,7 @@
     }
    ],
    "rule_comments": [
+    "Fetch task scores: taxa de entrega no prazo de quem ja concluiu tarefa",
     "Limit to 50 for performance"
    ],
    "calc_fns": [
@@ -182043,8 +182136,12 @@
   },
   "src/test/highPotentialService.test.ts": {
    "path": "src/test/highPotentialService.test.ts",
-   "lines": 175,
+   "lines": 218,
    "is_test": true,
+   "temporal": [
+    "const haQuarentaDias = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString();",
+    "const haSeteDias = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+   ],
    "tests": [
     "highPotentialService",
     "nota geral",
@@ -182072,6 +182169,11 @@
     "nota alta com risco baixo vira Star Player",
     "nota alta com risco alto pede retenção urgente",
     "faixas de 70, 60 e abaixo têm textos distintos",
+    "métricas de quem foi identificado",
+    "taxa de entrega no prazo usa as tarefas concluídas reais",
+    "sem tarefa concluída a taxa é 0, não um valor fixo",
+    "feedbacks enviados entram no engagement",
+    "XP dos últimos 30 dias vem do extrato, ignorando o que é mais antigo",
     "top high potentials",
     "filtra quem está abaixo de 60 e respeita o limite",
     "não devolve ninguém quando todos estão abaixo de 60"
@@ -193857,10 +193959,22 @@
   }
  },
  "git": {
-  "sha": "c6449b651475005290e542524a80b436312ea35e",
+  "sha": "3ba48266b7d773f627cc8fccbdf557ce1d5f88a5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3ba4826",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(hipo): metricas de alta performance vem das fontes reais (#675)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/integrations/supabase/types.ts",
+     "src/services/highPotentialService.ts",
+     "src/test/highPotentialService.test.ts"
+    ]
+   },
    {
     "sha": "c6449b6",
     "date": "2026-12-09",
@@ -194254,21 +194368,12 @@
      "src/lib/edgeAvailability.ts",
      "src/test/edgeAvailability.test.ts"
     ]
-   },
-   {
-    "sha": "848f64b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)",
-    "files": [
-     "docs/estado/07-infra-ci-testes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    23
+    24
    ],
    [
     "docs/estado/02-componentes.md",
@@ -194285,6 +194390,10 @@
    [
     "src/test/profilesService.test.ts",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/components/manager/SuccessionPanel.tsx",
@@ -194307,11 +194416,15 @@
     2
    ],
    [
-    "src/components/DepartmentRankings.tsx",
+    "src/services/highPotentialService.ts",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/test/highPotentialService.test.ts",
+    1
+   ],
+   [
+    "src/components/DepartmentRankings.tsx",
     1
    ],
    [
@@ -194336,14 +194449,6 @@
    ],
    [
     "src/test/raspadinhaConclusaoModulo.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/ENPSTrendChart.tsx",
-    1
-   ],
-   [
-    "src/components/admin/enps/ENPSSubComponents.tsx",
     1
    ]
   ]

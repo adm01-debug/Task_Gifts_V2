@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6449b6514` · branch `main` · 2026-12-09 08:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ba48266b7` · branch `main` · 2026-12-09 08:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1258,7 +1258,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `number` | compara | `src/lib/edgeErrors.ts` |
 | `status` | `offline` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `ok` | escreve | `supabase/functions/_shared/sentry.ts` |
-| `status` | `on_time` | compara, escreve | `src/hooks/usePositions.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/cardPackTriggers.ts`<br>`src/services/positionsService.ts` |
+| `status` | `on_time` | compara, escreve, filtra | `src/hooks/usePositions.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/cardPackTriggers.ts`<br>`src/services/highPotentialService.ts`<br>`src/services/positionsService.ts` |
 | `status` | `on_track` | compara | `src/components/boss/BossExecutiveSummaryCard.tsx`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/services/behavioralBadges/index.ts` |
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
@@ -1281,7 +1281,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
 | `status` | `settled` | compara | `src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/bossHistory.ts`<br>`src/lib/goalBetExposure.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetHistory.ts`<br>… +3 |
 | `status` | `skipped` | compara, escreve | `src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>`src/lib/pushOutbox.ts` |
-| `status` | `submitted` | escreve, filtra | `src/services/feedbackService.ts` |
+| `status` | `submitted` | escreve, filtra | `src/services/feedbackService.ts`<br>`src/services/highPotentialService.ts` |
 | `status` | `succeeded` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `today-pending` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `unconfigured` | compara, escreve | `src/lib/luckyWheelPayout.ts` |
@@ -3920,7 +3920,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5768 testes em 554 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5773 testes em 554 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3944,6 +3944,7 @@ _nenhum item encontrado_
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
 | `src/test/twoFactorService.test.ts` | 36 | twoFactorService.getSettings · busca as configurações do usuário · não expõe segredo nem códigos de recuperação · sem configuração devolve null … |
 | `src/test/nr1RiskService.test.ts` | 35 | riskGrade · aplica a matriz probabilidade x severidade · clima perfeito zera o grau · prende o score no intervalo 0 a 10 … |
+| `src/test/highPotentialService.test.ts` | 34 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
 | `src/test/campaignImport.simulation.test.ts` | 33 | normalizeHeader · remove acentos, caixa e espacos redundantes · nunca lanca para entradas nao textuais · detectColumns … |
 | `src/test/checkinsService.test.ts` | 33 | checkinsService — templates · lista templates com o padrão primeiro · devolve as perguntas do template · sem templates devolve [] … |
@@ -3962,7 +3963,6 @@ _nenhum item encontrado_
 | `src/test/weeklyChallengesService.test.ts` | 30 | weeklyChallengesService — semanas · cria o desafio com segunda e domingo da semana corrente (fuso de Brasília) · o desafio nasce zerado e com os XP iniciais · domingo à noite ainda pertence à mesma semana … |
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
-| `src/test/highPotentialService.test.ts` | 29 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/leaguesService.test.ts` | 29 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/missionsService.test.ts` | 29 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/onboardingService.test.ts` | 29 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
@@ -4583,4 +4583,4 @@ _nenhum item encontrado_
 | Código errado: a sessão reaberta acima não pode sobreviver, senão o | `src/pages/Auth.tsx` |
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
-| … +133 linhas — lista completa em `context.json` | |
+| … +134 linhas — lista completa em `context.json` | |
