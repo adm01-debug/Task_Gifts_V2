@@ -109,6 +109,7 @@ bloqueado no proxy). Nenhuma delas altera dado existente; todas são idempotente
 | `20261232010000_missao_e_kudos_no_servidor.sql` | `claim_mission_reward(uuid)`, `give_kudos(uuid, text, uuid, boolean)` (5/dia, 2/semana por par) e guarda `completed_at` no ramo `mission` de `economy_reward_source` | #280 |
 | `20261232020000_ponto_unico_por_dia.sql` | índice único `(user_id, dia em America/Sao_Paulo)` em `attendance_records`; **não cria** se houver duplicata, só avisa | #283 |
 | `20261232030000_progresso_de_trilha_no_servidor.sql` | trigger que recalcula `progress_percent`/`completed_at` de `trail_enrollments` a partir dos módulos | #289 |
+| `20261237070000_fechamento_semanal_de_ligas.sql` | `fechar_ciclo_ligas(date)` — aplica `promotion_slots`/`demotion_slots`, grava `league_history`, preenche `rank_in_league`/`promoted_at`/`demoted_at` e zera `weekly_xp`; job pg_cron `liga-fechamento-semanal` (segunda 07:00 UTC). Provada em Postgres 16 descartável por `scripts/db-tests/liga-fechamento.sql` | (esta PR) |
 
 O front já chama as três RPCs **com fallback**: se a função não existe, o Postgres devolve `42883` e o
 código segue pelo caminho antigo (PRs #291 e #292). Ou seja: aplicar as migrations **liga** o caminho novo
