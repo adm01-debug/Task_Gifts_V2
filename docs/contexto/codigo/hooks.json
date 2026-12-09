@@ -1161,12 +1161,14 @@
    "arquivo": "src/hooks/useAudit.ts",
    "hooks_exportados": [
     "useAuditLogsByAction",
+    "useAuditLogsByDateRange",
+    "useAuditLogsByDateRangeComAtualizacao",
     "useAuditLogsByEntity",
     "useAuditLogsByUser",
     "useRecentAuditLogs",
     "useRecentAuditLogsComAtualizacao"
    ],
-   "linhas": 59,
+   "linhas": 87,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1183,7 +1185,7 @@
     "src/pages/AuditLogs.tsx",
     "src/pages/RealTimeAnalytics.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",

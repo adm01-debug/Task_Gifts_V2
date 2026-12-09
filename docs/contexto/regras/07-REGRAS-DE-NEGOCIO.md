@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fcfe9aa15` · branch `main` · 2026-12-09 03:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f684740de` · branch `main` · 2026-12-09 04:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3915,7 +3915,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5694 testes em 532 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5700 testes em 533 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3923,8 +3923,8 @@ _nenhum item encontrado_
 | `src/test/enpsService.test.ts` | 57 | enpsService.getSurveys · anexa contagem de respostas e nota de cada pesquisa · contagem ausente vira zero · a contagem é feita com head e sem trazer linhas … |
 | `src/test/campaignTeamsService.test.ts` | 54 | campaignTeamsService.list · ordena pelo ranking e nunca lança · erro vira lista vazia com log · resposta nula vira lista vazia … |
 | `src/test/pushSubscriptionService.test.ts` | 53 | pushSubscriptionService — suporte · isSupported falso sem service worker · isSupported falso quando a página roda dentro de iframe · isSupported verdadeiro no domínio normal … |
+| `src/test/profilesService.test.ts` | 48 | profilesService.update — 0 linhas nao e erro generico (etapa 36) · diz que o perfil nao existe/sem permissao em vez de PGRST116 · devolve o perfil quando o UPDATE atinge a linha · profilesService — leitura pública … |
 | `src/test/campaignImportService.test.ts` | 47 | campaignImportService.loadDirectory · usa a RPC administrativa (dados pessoais não são lidos direto em profiles) · lista vazia vira array vazio · erro da RPC é propagado … |
-| `src/test/profilesService.test.ts` | 45 | profilesService.update — 0 linhas nao e erro generico (etapa 36) · diz que o perfil nao existe/sem permissao em vez de PGRST116 · devolve o perfil quando o UPDATE atinge a linha · profilesService — leitura pública … |
 | `src/test/wagerIntegrity.test.ts` | 45 | accuracyZScore · retorna 0 sem amostra · retorna 0 para baseline degenerada · é zero quando a acurácia bate exatamente o acaso … |
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
@@ -4219,7 +4219,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +232 linhas — lista completa em `context.json` | | |
+| … +233 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4578,4 +4578,4 @@ _nenhum item encontrado_
 | Gestor apenas consulta, e nao ve valor de atributo marcado como restrito. | `src/pages/DemographicAttributesAdmin.tsx` |
 | Cronômetro server-authoritative: a UI apenas espelha o prazo persistido. | `src/pages/LightningQuizPage.tsx` |
 | acumulado e não pode ser dividido pela contagem atual de quests ativas. | `src/pages/ManagerDashboard.tsx` |
-| … +130 linhas — lista completa em `context.json` | |
+| … +131 linhas — lista completa em `context.json` | |

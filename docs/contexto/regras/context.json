@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3fcfe9aa152700343f1491c63bd37118b001a24a",
+  "sha": "4f684740de5630338bc740b7a278333915d3cd34",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 03:41 UTC",
-  "files_total": 2155,
-  "code_files": 2029,
-  "code_lines": 345907
+  "generated_at": "2026-12-09 04:06 UTC",
+  "files_total": 2156,
+  "code_files": 2030,
+  "code_lines": 346068
  },
  "version": "1.3.2",
- "facts_hash": "d9dfac5f70f546a4",
+ "facts_hash": "fb9370b09d59ff8c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 791,
+   ".tsx": 792,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -53842,6 +53842,14 @@
     "file": "src/hooks/useAudit.ts"
    },
    {
+    "name": "useAuditLogsByDateRange",
+    "file": "src/hooks/useAudit.ts"
+   },
+   {
+    "name": "useAuditLogsByDateRangeComAtualizacao",
+    "file": "src/hooks/useAudit.ts"
+   },
+   {
     "name": "useAuth",
     "file": "src/hooks/useAuth.tsx"
    },
@@ -56333,7 +56341,7 @@
   {
    "module": "src/hooks",
    "files": 153,
-   "lines": 17477,
+   "lines": 17505,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56705,7 +56713,7 @@
   {
    "module": "src/pages",
    "files": 89,
-   "lines": 26879,
+   "lines": 26893,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56877,7 +56885,7 @@
   {
    "module": "src/services",
    "files": 108,
-   "lines": 24019,
+   "lines": 24036,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57271,8 +57279,8 @@
   },
   {
    "module": "src/test",
-   "files": 521,
-   "lines": 67252,
+   "files": 522,
+   "lines": 67354,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57354,6 +57362,7 @@
     "src/test/auditLogsPaginacaoUrl.test.tsx",
     "src/test/auditService.test.ts",
     "src/test/auditoriaAtualizando.test.tsx",
+    "src/test/auditoriaPorPeriodo.test.tsx",
     "src/test/auth2faFailClosed.test.tsx",
     "src/test/authFormAcessivel.test.tsx",
     "src/test/autoChallengesService.test.ts",
@@ -57400,8 +57409,7 @@
     "src/test/botoesDeIconeNomeados.test.tsx",
     "src/test/breadcrumbManifesto.test.tsx",
     "src/test/bundleHomeAdiada124.test.ts",
-    "src/test/buscaGlobalDestino.test.tsx",
-    "src/test/buscaGlobalQuestDestacada.test.tsx"
+    "src/test/buscaGlobalDestino.test.tsx"
    ]
   },
   {
@@ -68529,6 +68537,10 @@
    {
     "file": "src/services/profilesService.ts",
     "text": "chega truncada sem aviso. O teto declarado aqui e o mesmo limite do"
+   },
+   {
+    "file": "src/services/profilesService.ts",
+    "text": "auditoria nao pode derrubar a edicao do perfil"
    },
    {
     "file": "src/services/profilesService.ts",
@@ -92617,6 +92629,18 @@
     "name": "sem atualizacao nao mostra barra nem esmaece"
    },
    {
+    "file": "src/test/auditoriaPorPeriodo.test.tsx",
+    "name": "auditoria por periodo"
+   },
+   {
+    "file": "src/test/auditoriaPorPeriodo.test.tsx",
+    "name": "consulta o intervalo no banco quando de e ate estao preenchidos"
+   },
+   {
+    "file": "src/test/auditoriaPorPeriodo.test.tsx",
+    "name": "sem as duas datas nao consulta nada"
+   },
+   {
     "file": "src/test/auth2faFailClosed.test.tsx",
     "name": "login com segundo fator (fail-closed)"
    },
@@ -106171,6 +106195,18 @@
    {
     "file": "src/test/profilesService.test.ts",
     "name": "update registra e propaga erro"
+   },
+   {
+    "file": "src/test/profilesService.test.ts",
+    "name": "profilesService — trilha de alteração de perfil"
+   },
+   {
+    "file": "src/test/profilesService.test.ts",
+    "name": "registra só os campos que realmente mudaram"
+   },
+   {
+    "file": "src/test/profilesService.test.ts",
+    "name": "não audita quando o valor gravado é igual ao anterior"
    },
    {
     "file": "src/test/profilesService.test.ts",
@@ -156848,21 +156884,25 @@
   },
   "src/hooks/useAudit.ts": {
    "path": "src/hooks/useAudit.ts",
-   "lines": 59,
+   "lines": 87,
    "exports": [
     "const auditKeys",
     "function useAuditLogsByUser",
     "function useAuditLogsByAction",
     "function useAuditLogsByEntity",
     "function useRecentAuditLogs",
-    "function useRecentAuditLogsComAtualizacao"
+    "function useRecentAuditLogsComAtualizacao",
+    "function useAuditLogsByDateRange",
+    "function useAuditLogsByDateRangeComAtualizacao"
    ],
    "hooks": [
     "useAuditLogsByUser",
     "useAuditLogsByAction",
     "useAuditLogsByEntity",
     "useRecentAuditLogs",
-    "useRecentAuditLogsComAtualizacao"
+    "useRecentAuditLogsComAtualizacao",
+    "useAuditLogsByDateRange",
+    "useAuditLogsByDateRangeComAtualizacao"
    ]
   },
   "src/hooks/useAuth.tsx": {
@@ -166095,7 +166135,7 @@
   },
   "src/pages/AuditLogs.tsx": {
    "path": "src/pages/AuditLogs.tsx",
-   "lines": 184,
+   "lines": 198,
    "exports": [
     "function AuditLogs"
    ],
@@ -173926,7 +173966,7 @@
   },
   "src/services/profilesService.ts": {
    "path": "src/services/profilesService.ts",
-   "lines": 313,
+   "lines": 330,
    "exports": [
     "type Profile",
     "type ProfileInsert",
@@ -174013,6 +174053,7 @@
     "* Recorte mínimo exibível em rankings — apenas identidade visual. */",
     "agora falha com `permission denied`. Use `getMyPrivate()` para os próprios",
     "chega truncada sem aviso. O teto declarado aqui e o mesmo limite do",
+    "auditoria nao pode derrubar a edicao do perfil",
     "banco resolve o quanto creditar (20261230000000). `xpAmount` fica apenas"
    ],
    "side_effects": [
@@ -177715,7 +177756,7 @@
   },
   "src/test/auditLogsPaginacaoUrl.test.tsx": {
    "path": "src/test/auditLogsPaginacaoUrl.test.tsx",
-   "lines": 106,
+   "lines": 109,
    "is_test": true,
    "routes": [
     {
@@ -177788,6 +177829,16 @@
     "tabela de auditoria com atualizacao em curso (etapa 66)",
     "mantem as linhas anteriores e anuncia que esta atualizando",
     "sem atualizacao nao mostra barra nem esmaece"
+   ]
+  },
+  "src/test/auditoriaPorPeriodo.test.tsx": {
+   "path": "src/test/auditoriaPorPeriodo.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "auditoria por periodo",
+    "consulta o intervalo no banco quando de e ate estao preenchidos",
+    "sem as duas datas nao consulta nada"
    ]
   },
   "src/test/auth2faFailClosed.test.tsx": {
@@ -183849,7 +183900,7 @@
   },
   "src/test/profilesService.test.ts": {
    "path": "src/test/profilesService.test.ts",
-   "lines": 441,
+   "lines": 481,
    "is_test": true,
    "tests": [
     "profilesService.update — 0 linhas nao e erro generico (etapa 36)",
@@ -183870,6 +183921,9 @@
     "profilesService — atualização",
     "update devolve a linha atualizada e usa seleção segura",
     "update registra e propaga erro",
+    "profilesService — trilha de alteração de perfil",
+    "registra só os campos que realmente mudaram",
+    "não audita quando o valor gravado é igual ao anterior",
     "profilesService — XP",
     "addXp usa o valor creditado pela RPC e avisa quando sobe de nível",
     "addXp ignora o valor enviado pelo cliente quando a RPC não devolve amount",
@@ -192966,10 +193020,25 @@
   }
  },
  "git": {
-  "sha": "3fcfe9aa152700343f1491c63bd37118b001a24a",
+  "sha": "4f684740de5630338bc740b7a278333915d3cd34",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4f68474",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/hooks/useAudit.ts",
+     "src/pages/AuditLogs.tsx",
+     "src/services/profilesService.ts",
+     "src/test/auditLogsPaginacaoUrl.test.tsx",
+     "src/test/auditoriaPorPeriodo.test.tsx",
+     "src/test/profilesService.test.ts"
+    ]
+   },
    {
     "sha": "3fcfe9a",
     "date": "2026-12-09",
@@ -193343,25 +193412,12 @@
      "src/test/aiCoachCopiarResposta.test.tsx",
      "src/test/cargoDialogoTela.test.tsx"
     ]
-   },
-   {
-    "sha": "2067fb4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/Providers.tsx",
-     "src/hooks/useNotifications.ts",
-     "src/hooks/useRetomadaDoSegundoPlano.ts",
-     "src/test/retomadaSegundoPlano171.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    5
+    6
    ],
    [
     "docs/estado/02-componentes.md",
@@ -193369,11 +193425,11 @@
    ],
    [
     "src/services/profilesService.ts",
-    2
+    3
    ],
    [
     "src/test/profilesService.test.ts",
-    2
+    3
    ],
    [
     "src/services/leaguesService.ts",
@@ -193381,10 +193437,6 @@
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
-    2
-   ],
-   [
-    ".impeccable/hook.cache.json",
     2
    ],
    [
@@ -193428,15 +193480,19 @@
     2
    ],
    [
-    "src/components/admin/CelebrationManager.tsx",
+    "src/hooks/useAudit.ts",
     1
    ],
    [
-    "src/test/celebracoesTiposReais.test.tsx",
+    "src/pages/AuditLogs.tsx",
     1
    ],
    [
-    "src/services/duelsService.ts",
+    "src/test/auditLogsPaginacaoUrl.test.tsx",
+    1
+   ],
+   [
+    "src/test/auditoriaPorPeriodo.test.tsx",
     1
    ]
   ]

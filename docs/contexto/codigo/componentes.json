@@ -8080,9 +8080,10 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 184,
+   "linhas": 198,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuditLogsByDateRangeComAtualizacao",
     "usePaginaUrl",
     "useProfiles",
     "useRecentAuditLogsComAtualizacao"

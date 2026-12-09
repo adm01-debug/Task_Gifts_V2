@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (522)",
+   "co-localizado (*.test) (523)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)",
    "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)",
    "fix(duelos): placar em andamento alimentado pelo XP real (#654)",
    "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)",
-   "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)",
-   "feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)"
+   "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
