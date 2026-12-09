@@ -79,7 +79,7 @@ function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
                     aria-hidden
                     className={cn(
                       "mt-0.5 h-4 w-4 shrink-0",
-                      feita ? "text-success" : atual ? "text-primary" : "text-muted-foreground/40",
+                      feita ? "text-success" : atual ? "text-primary" : "text-muted-foreground",
                     )}
                   />
                   <span className={cn(feita && "line-through text-muted-foreground", atual && "font-medium text-foreground")}>
