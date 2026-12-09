@@ -2734,7 +2734,7 @@
     "DuelCard"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 145,
    "dominio": "components/duels",
    "hooks_locais": [
     "useRealceDeNotificacao"
@@ -8637,14 +8637,17 @@
     "Duels"
    ],
    "export_default": "Duels",
-   "linhas": 124,
+   "linhas": 130,
    "dominio": "pages",
    "hooks_locais": [
     "useAcceptDuel",
     "useAuth",
     "useCancelDuel",
+    "useCompleteDuel",
+    "useCurrentProfile",
     "useDeclineDuel",
     "useSEO",
+    "useSettleDueDuels",
     "useUserDuels"
    ],
    "tabelas": [],

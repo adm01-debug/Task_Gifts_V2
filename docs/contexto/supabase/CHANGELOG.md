@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 16:13 UTC
+
+- **edge functions** alterado (1): `dispatch-critical-alert`
+- **functions** adicionado (1): `public.settle_duel(p_duel_id uuid)`
+- **functions** alterado (3): `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.onboarding_step_rewards()`
+- **migrations** adicionado (1): `20261238060000_duelos_encerrados_no_servidor`
+
 ## 2026-12-09 15:48 UTC
 
 - **edge functions** alterado (1): `dispatch-critical-alert`

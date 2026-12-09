@@ -2127,13 +2127,15 @@
     "useActiveDuel",
     "useActiveDuels",
     "useCancelDuel",
+    "useCompleteDuel",
     "useCreateDuel",
     "useDeclineDuel",
     "useDuelReverso",
     "usePotentialOpponents",
+    "useSettleDueDuels",
     "useUserDuels"
    ],
-   "linhas": 167,
+   "linhas": 245,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3616,7 +3618,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 44,
+   "usado_por": 46,
    "usado_por_arquivos": [
     "src/components/AnalyticsWidget.tsx",
     "src/components/AttendanceModule.tsx",

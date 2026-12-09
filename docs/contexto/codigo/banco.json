@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 340,
+ "migrations": 341,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -426,6 +426,7 @@
   "settle_auction",
   "settle_boss_battle",
   "settle_department_war",
+  "settle_duel",
   "settle_prediction_market",
   "settle_tournament_rewards",
   "snapshot_lucky_wheel_payout",
@@ -34745,6 +34746,11 @@
   },
   {
    "nome": "settle_department_war",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "settle_duel",
    "definida": true,
    "usada_em": 1
   },

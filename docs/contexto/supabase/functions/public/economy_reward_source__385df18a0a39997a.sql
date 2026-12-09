@@ -59,6 +59,14 @@ BEGIN
        WHERE uc.id::text = p_source_id
          AND uc.user_id = auth.uid()
          AND uc.completed_at IS NOT NULL;
+  ELSIF p_kind = 'duel' THEN
+    -- Vencedor do duelo direto encerrado no prazo.
+    RETURN QUERY
+      SELECT 'duel'::text, d.winner_id, d.xp_reward, d.coin_reward
+        FROM public.direct_duels d
+       WHERE d.id::text = p_source_id
+         AND d.status = 'completed'
+         AND d.winner_id IS NOT NULL;
   ELSIF p_kind = 'checkin' THEN
     RETURN QUERY
       SELECT 'checkin'::text, ar.user_id, COALESCE(s.xp_punctual_checkin, 15), 0
@@ -108,7 +116,7 @@ BEGIN
          AND mp.completed_at IS NOT NULL;
   ELSE
     RAISE EXCEPTION 'evento de economia desconhecido: %', p_kind
-      USING HINT = 'use achiev, seasonal, quest, mission, checkin, kudos ou onboard';
+      USING HINT = 'use achiev, seasonal, quest, mission, checkin, kudos, duel ou onboard';
   END IF;
 END;
 $function$

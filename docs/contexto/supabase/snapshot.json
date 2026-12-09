@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796831288766,
+        "updated_at": 1796832358622,
         "verify_jwt": "[REDACTED]",
-        "version": 67
+        "version": 69
       },
       {
         "created_at": 1795376894026,
@@ -55533,16 +55533,21 @@
             {
               "file": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.add_coins",
             "public.add_xp",
             "public.claim_seasonal_reward",
             "public.complete_quest_assignment",
-            "public.give_kudos"
+            "public.give_kudos",
+            "public.settle_duel"
           ],
           "triggers": [],
           "views": []
@@ -55593,7 +55598,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "50646ce2370bf6ff",
+        "definition_sha": "ebadd60ec4c93b46",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60630,9 +60635,13 @@
             {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.economy_reward_source"
@@ -62597,6 +62606,41 @@
         "name": "settle_department_war",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_duel_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/duelsService.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Encerra o duelo direto vencido no prazo e paga xp_reward/coin_reward ao vencedor uma vez (economy_grants). Empate nao paga.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c66e7d96f0d0da1d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "settle_duel",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, status text, winner_id uuid, challenger_xp_gained integer, opponent_xp_gained integer, xp_pago integer, coins_pago integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -84453,6 +84497,12 @@
         "statements": 4,
         "statements_sha": "6640e09bcd930d27",
         "version": "20261237070000"
+      },
+      {
+        "name": "duelos_encerrados_no_servidor",
+        "statements": 7,
+        "statements_sha": "7a5c1cdd1025b6f6",
+        "version": "20261238060000"
       },
       {
         "name": "item_de_avatar_so_pelo_servidor",

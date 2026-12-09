@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13357,
+   "linhas": 13371,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6531,17 +6531,20 @@
    "exports": [
     "DirectDuel",
     "DuelWithProfiles",
+    "DueloSettled",
     "FaseDoDuelo",
     "JANELA_DESFAZER_DUELO_MS",
     "duelsService"
    ],
    "export_default": null,
-   "linhas": 382,
+   "linhas": 414,
    "tabelas": [
     "direct_duels",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "settle_duel"
+   ],
    "edges": [],
    "env": [],
    "externos": [],

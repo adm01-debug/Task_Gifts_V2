@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1eec1c6882` · branch `main` · 2026-12-09 15:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b132498f61` · branch `main` · 2026-12-09 16:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -954,7 +954,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `review_purchase` | Somente pedidos pendentes podem ser aprovados | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Pedido de risco elevado exige um segundo aprovador distinto | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Somente pedidos aprovados podem ser entregues | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
-| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
@@ -983,6 +982,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_department_rankings` | Periodo invalido: % | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
 | `open_lucky_drop` | sessao expirada | `supabase/migrations/20261237060000_lucky_drop_no_servidor.sql` |
 | `fechar_ciclo_ligas` | fechar_ciclo_ligas: apenas admin | `supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql` |
+| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
+| `settle_duel` | sem sessao | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
+| `settle_duel` | duelo nao encontrado | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
+| `settle_duel` | so participante encerra o duelo | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
+| `settle_duel` | duelo nao esta em andamento: % | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
+| `settle_duel` | o duelo ainda esta em andamento | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
 | `unlock_avatar_item` | sessao expirada | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
 | `unlock_avatar_item` | item indisponivel | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
 | `unlock_avatar_item` | perfil nao encontrado | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
@@ -1179,6 +1184,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `security_weekly_digest` | escreve, filtra | `supabase/functions/security-weekly-digest/index.ts` |
 | `type` | `select` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/accessibility/AccessibilitySettings.tsx`<br>`src/services/pulseSurveysService.ts` |
 | `type` | `selection` | compara, escreve | `src/components/mobile/GestureHandler.tsx`<br>`src/components/mobile/HapticWrapper.tsx` |
+| `type` | `settle` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +26 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
@@ -3937,7 +3943,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5812 testes em 562 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5813 testes em 562 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3949,8 +3955,8 @@ _nenhum item encontrado_
 | `src/test/campaignImportService.test.ts` | 47 | campaignImportService.loadDirectory · usa a RPC administrativa (dados pessoais não são lidos direto em profiles) · lista vazia vira array vazio · erro da RPC é propagado … |
 | `src/test/wagerIntegrity.test.ts` | 45 | accuracyZScore · retorna 0 sem amostra · retorna 0 para baseline degenerada · é zero quando a acurácia bate exatamente o acaso … |
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
+| `src/test/duelsService.test.ts` | 42 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
-| `src/test/duelsService.test.ts` | 41 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
 | `src/test/engagementReportsService.test.ts` | 40 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
@@ -4327,6 +4333,7 @@ _nenhum item encontrado_
 | Libera a memória apenas após o download ser iniciado pelo browser. | `src/components/boss/BossHistoryCard.tsx` |
 | Hidrata os controles com o padrão global persistido apenas uma vez, para | `src/components/boss/BossWinRateGoalsCard.tsx` |
 | e cópia do link público de validação. | `src/components/certifications/CertificateActions.tsx` |
+| Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio. | `src/components/duels/DuelCard.tsx` |
 | * Exibido quando o recorte não atinge o mínimo de respondentes. */ | `src/components/engagement/diagnostics/AnonymityGuardNotice.tsx` |
 | * Grau máximo teórico da matriz (probabilidade 10 x severidade 3). */ | `src/components/engagement/nr1/Nr1RiskMatrix.tsx` |
 | e' a regra documentada na coluna `is_default`. Depois disso a pagina nao e' | `src/components/filters/SavedFiltersBar.tsx` |
@@ -4385,6 +4392,8 @@ _nenhum item encontrado_
 | @param limit - Minimum time between calls in milliseconds (default: 300ms) | `src/hooks/useDebounce.ts` |
 | * Rascunho velho perde valor (a quest pode ter mudado); 7 dias e o limite. */ | `src/hooks/useDraftAutosave.ts` |
 | localStorage bloqueado (modo privado, cota cheia) nao pode quebrar a tela. | `src/hooks/useDraftAutosave.ts` |
+| sincronização alimenta o progresso dos duelos em prazo e encerra no servidor | `src/hooks/useDuels.ts` |
+| * Encerramento pago no servidor (`settle_duel`). O duelo já passou do prazo e o | `src/hooks/useDuels.ts` |
 | * Falha de validacao/envio. Passe o nome do campo que reprovou. */ | `src/hooks/useFormTelemetry.ts` |
 | Erro de validacao nao fecha o formulario: continua medindo abandono. | `src/hooks/useFormTelemetry.ts` |
 | \| `termo1 termo2` \| AND (both terms must match)     \| `react hook`      \| | `src/hooks/useFuseSearch.ts` |
@@ -4597,7 +4606,4 @@ _nenhum item encontrado_
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| Sessoes sem interacao do usuario nao contam (regra do CLS). | `src/lib/webVitals.ts` |
-| Código errado: a sessão reaberta acima não pode sobreviver, senão o | `src/pages/Auth.tsx` |
-| Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
-| … +136 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |
