@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import { motion } from "framer-motion";
-import { Swords, Check, X, Zap, Timer } from "lucide-react";
+import { Swords, Check, X, Zap, Timer, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DuelWithProfiles } from "@/services/duelsService";
 import { formatDistanceToNow, differenceInSeconds } from "date-fns";
@@ -13,14 +13,16 @@ interface DuelCardProps {
   onAccept?: () => void;
   onDecline?: () => void;
   onCancel?: () => void;
-  pendingAction?: { duelId: string; type: 'accept' | 'decline' | 'cancel' } | null;
+  onSettle?: () => void;
+  pendingAction?: { duelId: string; type: 'accept' | 'decline' | 'cancel' | 'settle' } | null;
 }
 
-export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userId, onAccept, onDecline, onCancel, pendingAction }, ref) => {
+export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userId, onAccept, onDecline, onCancel, onSettle, pendingAction }, ref) => {
   const isThisDuelPending = pendingAction?.duelId === duel.id;
   const isAccepting = isThisDuelPending && pendingAction?.type === 'accept';
   const isDeclining = isThisDuelPending && pendingAction?.type === 'decline';
   const isCancelling = isThisDuelPending && pendingAction?.type === 'cancel';
+  const isSettling = isThisDuelPending && pendingAction?.type === 'settle';
   const isChallenger = duel.challenger_id === userId;
   const opponent = isChallenger ? duel.opponent : duel.challenger;
   const myXpGained = isChallenger ? duel.challenger_xp_gained : duel.opponent_xp_gained;
@@ -34,6 +36,10 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
     const minutes = Math.floor((remaining % 3600) / 60);
     return `${hours}h ${minutes}m`;
   };
+
+  // Passou do prazo e ainda está `active`: falta encerrar e pagar o prêmio.
+  const prazoVencido = duel.status === 'active' && !!duel.ends_at
+    && differenceInSeconds(new Date(duel.ends_at), new Date()) <= 0;
 
   const getStatusColor = () => {
     switch (duel.status) {
@@ -121,6 +127,13 @@ export const DuelCard = forwardRef<HTMLDivElement, DuelCardProps>(({ duel, userI
 
         {duel.status === 'pending' && isChallenger && onCancel && (
           <Button onClick={onCancel} variant="outline" className="w-full" disabled={isCancelling}>{isCancelling ? "Cancelando..." : "Cancelar Desafio"}</Button>
+        )}
+
+        {prazoVencido && onSettle && (
+          <Button onClick={onSettle} className="w-full gap-2" disabled={isSettling}>
+            <Trophy className="w-4 h-4" />
+            {isSettling ? "Encerrando..." : "Encerrar e ver o resultado"}
+          </Button>
         )}
 
         <p className="text-xs text-muted-foreground text-center mt-3">{formatDistanceToNow(new Date(duel.created_at), { addSuffix: true, locale: ptBR })}</p>

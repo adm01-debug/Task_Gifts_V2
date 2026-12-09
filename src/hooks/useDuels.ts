@@ -1,8 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { tratarStatusRealtime } from "@/lib/realtimeStatus";
 import { duelsService, DuelWithProfiles } from "@/services/duelsService";
+import { profileKeys } from "@/hooks/useProfiles";
 import { toast } from "sonner";
 import { showErrorToast } from "@/lib/errorMessages";
 import { showUndoToast } from "@/components/UndoToast";
@@ -69,6 +70,53 @@ export function useActiveDuels() {
     queryKey: [...duelKeys.all, "all-active"],
     queryFn: () => duelsService.getAllActiveDuels(),
   });
+}
+
+/**
+ * O duelo acaba no `ends_at` mesmo com o app fechado. Ao abrir a tela, esta
+ * sincronização alimenta o progresso dos duelos em prazo e encerra no servidor
+ * (`settle_duel`) os vencidos, que creditam `xp_reward`/`coin_reward` ao vencedor.
+ * Roda uma vez por sessão de tela: `currentXp` só é esperado para alimentar a barra.
+ */
+export function useSettleDueDuels(userId: string | undefined, currentXp: number | undefined) {
+  const queryClient = useQueryClient();
+  const jaSincronizou = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!userId || currentXp == null || jaSincronizou.current === userId) return;
+    jaSincronizou.current = userId;
+
+    let telaAberta = true;
+
+    duelsService
+      .settleDueDuels(userId, currentXp)
+      .then((encerrados) => {
+        if (!telaAberta || encerrados.length === 0) return;
+
+        // O vencedor recebeu XP/moedas no banco: perfil e lista revalidam.
+        queryClient.invalidateQueries({ queryKey: duelKeys.all });
+        queryClient.invalidateQueries({ queryKey: profileKeys.current() });
+
+        for (const duelo of encerrados) {
+          if (duelo.winner_id === userId) {
+            toast.success("Você venceu o duelo!", {
+              description: `+${duelo.xp_pago} XP e +${duelo.coins_pago} moedas creditados`,
+            });
+          } else if (duelo.winner_id) {
+            toast("Duelo encerrado", { description: "O adversário fez mais XP. Fica para a próxima." });
+          } else {
+            toast("Duelo terminou empatado", { description: "Ninguém fez mais XP no período." });
+          }
+        }
+      })
+      .catch((error: Error) => {
+        if (telaAberta) showErrorToast(error, "encerrar duelos vencidos");
+      });
+
+    return () => {
+      telaAberta = false;
+    };
+  }, [userId, currentXp, queryClient]);
 }
 
 export function usePotentialOpponents(userId: string | undefined) {
@@ -163,4 +211,34 @@ export function useDeclineDuel({ oponente = "" }: OfertaDuelo = {}) {
 
 export function useCancelDuel({ oponente = "" }: OfertaDuelo = {}) {
   return useDuelReverso("cancelar", oponente);
+}
+
+/**
+ * Encerramento pago no servidor (`settle_duel`). O duelo já passou do prazo e o
+ * vencedor recebe `xp_reward`/`coin_reward` uma vez; empate não paga.
+ */
+export function useCompleteDuel() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ duelId }: { duelId: string; userId: string }) =>
+      duelsService.completeDuel(duelId),
+    onSuccess: (duelo, variables) => {
+      queryClient.invalidateQueries({ queryKey: duelKeys.all });
+      queryClient.invalidateQueries({ queryKey: profileKeys.current() });
+
+      if (duelo.winner_id === variables.userId) {
+        toast.success("Você venceu o duelo!", {
+          description: `+${duelo.xp_reward} XP e +${duelo.coin_reward} moedas creditados`,
+        });
+      } else if (duelo.winner_id) {
+        toast("Duelo encerrado", { description: "O adversário fez mais XP. Fica para a próxima." });
+      } else {
+        toast("Duelo terminou empatado", { description: "Ninguém fez mais XP no período." });
+      }
+    },
+    onError: (error: Error) => {
+      showErrorToast(error, "encerrar duelo");
+    },
+  });
 }

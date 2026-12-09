@@ -11,7 +11,8 @@ import { useSEO } from "@/hooks/useSEO";
  import { PageShell } from "@/components/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
-import { useUserDuels, useAcceptDuel, useDeclineDuel, useCancelDuel } from "@/hooks/useDuels";
+import { useUserDuels, useAcceptDuel, useDeclineDuel, useCancelDuel, useCompleteDuel, useSettleDueDuels } from "@/hooks/useDuels";
+import { useCurrentProfile } from "@/hooks/useProfiles";
 import { DuelCard } from "@/components/duels/DuelCard";
 import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
 import { SkeletonDuelList } from "@/components/ui/skeleton";
@@ -37,12 +38,17 @@ const Duels = () => {
   };
   /** Nome do adversário do duelo que está sendo recusado/cancelado (etapa 124). */
   const [oponenteAtual, setOponenteAtual] = useState("");
-  const [pendingAction, setPendingAction] = useState<{ duelId: string; type: 'accept' | 'decline' | 'cancel' } | null>(null);
+  const [pendingAction, setPendingAction] = useState<{ duelId: string; type: 'accept' | 'decline' | 'cancel' | 'settle' } | null>(null);
 
   const { data: duels, isLoading: loadingDuels } = useUserDuels(user?.id);
+  const { data: perfilAtual } = useCurrentProfile();
   const acceptDuel = useAcceptDuel();
   const declineDuel = useDeclineDuel({ oponente: oponenteAtual });
   const cancelDuel = useCancelDuel({ oponente: oponenteAtual });
+  const completeDuel = useCompleteDuel();
+
+  // Encerra no servidor os duelos que passaram do prazo e paga o prêmio ao vencedor.
+  useSettleDueDuels(user?.id, perfilAtual?.xp);
 
   const recusarDuelo = (duelId: string, oponente: string) => {
     if (!user) return;
@@ -102,7 +108,7 @@ const Duels = () => {
                      {activeDuels.map(duel => {
                        const isChallenger = duel.challenger_id === user!.id;
                        const opponentName = isChallenger ? (duel.opponent?.display_name || "Oponente") : (duel.challenger?.display_name || "Desafiante");
-                       return <DuelCard key={duel.id} duel={duel} userId={user!.id} onAccept={() => { setPendingAction({ duelId: duel.id, type: 'accept' }); acceptDuel.mutate({ duelId: duel.id, userId: user!.id }, { onSettled: () => setPendingAction(null) }); }} onDecline={() => recusarDuelo(duel.id, opponentName)} onCancel={() => cancelarDuelo(duel.id, opponentName)} pendingAction={pendingAction} />;
+                       return <DuelCard key={duel.id} duel={duel} userId={user!.id} onAccept={() => { setPendingAction({ duelId: duel.id, type: 'accept' }); acceptDuel.mutate({ duelId: duel.id, userId: user!.id }, { onSettled: () => setPendingAction(null) }); }} onDecline={() => recusarDuelo(duel.id, opponentName)} onCancel={() => cancelarDuelo(duel.id, opponentName)} onSettle={() => { setPendingAction({ duelId: duel.id, type: 'settle' }); completeDuel.mutate({ duelId: duel.id, userId: user!.id }, { onSettled: () => setPendingAction(null) }); }} pendingAction={pendingAction} />;
                      })}
                    </div>
                  )}
