@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-interface DailyReward {
+export interface DailyReward {
   day: number;
   xp: number;
   coins: number;
@@ -19,43 +19,35 @@ interface DailyReward {
 }
 
 interface DailyLoginBonusProps {
-  currentStreak?: number;
-  rewards?: DailyReward[];
-  onClaimReward?: (day: number) => void;
+  currentStreak: number;
+  rewards: DailyReward[];
+  onClaimReward: (day: number) => Promise<void> | void;
   className?: string;
 }
 
-const defaultRewards: DailyReward[] = [
-  { day: 1, xp: 50, coins: 10, claimed: true, available: false },
-  { day: 2, xp: 75, coins: 15, claimed: true, available: false },
-  { day: 3, xp: 100, coins: 20, claimed: true, available: false },
-  { day: 4, xp: 125, coins: 25, claimed: false, available: true },
-  { day: 5, xp: 150, coins: 30, claimed: false, available: false },
-  { day: 6, xp: 175, coins: 35, claimed: false, available: false },
-  { day: 7, xp: 300, coins: 100, special: "Caixa Misteriosa", claimed: false, available: false, isMilestone: true },
-];
 
 /**
  * DailyLoginBonus - Calendar-style daily rewards with escalating bonuses
  */
 export function DailyLoginBonus({
-  currentStreak = 4,
-  rewards = defaultRewards,
+  currentStreak,
+  rewards,
   onClaimReward,
   className,
 }: DailyLoginBonusProps) {
   const [showConfetti, setShowConfetti] = useState(false);
   const [claimingDay, setClaimingDay] = useState<number | null>(null);
 
-  const handleClaim = (day: number) => {
+  const handleClaim = async (day: number) => {
     setClaimingDay(day);
-    setShowConfetti(true);
-    
-    setTimeout(() => {
-      onClaimReward?.(day);
-      setClaimingDay(null);
+
+    try {
+      await onClaimReward(day);
+      setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 2000);
-    }, 500);
+    } finally {
+      setClaimingDay(null);
+    }
   };
 
   const availableReward = rewards.find(r => r.available && !r.claimed);
@@ -185,8 +177,12 @@ export function DailyLoginBonus({
                   <p className="font-semibold text-sm">Recompensa do Dia {availableReward.day}</p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span className="text-blue-500 font-medium">+{availableReward.xp} XP</span>
-                    <span>•</span>
-                    <span className="text-warning-strong font-medium">+{availableReward.coins} coins</span>
+                    {availableReward.coins > 0 && (
+                      <>
+                        <span>•</span>
+                        <span className="text-warning-strong font-medium">+{availableReward.coins} coins</span>
+                      </>
+                    )}
                     {availableReward.special && (
                       <>
                         <span>•</span>

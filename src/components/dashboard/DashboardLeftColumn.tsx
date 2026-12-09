@@ -12,13 +12,13 @@ import { AutoChallengesWidget } from "@/components/AutoChallengesWidget";
 import { StaggeredContainer, StaggeredItemLeft } from "@/components/StaggeredContainer";
 import { LazyWidget } from "./LazyWidget";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
-import { MicroQuestsList } from "@/components/ui/micro-quest-card";
 import { LuckyDropTrigger } from "@/components/ui/lucky-drop";
 import { DailyLoginBonus } from "@/components/ui/daily-login-bonus";
-import { PowerUps } from "@/components/ui/power-ups";
-import { TeamChallenges as TeamChallengesNew } from "@/components/ui/team-challenges";
+import { useBonusDiarioDoDashboard } from "@/hooks/useWidgetsDoDashboard";
 
 export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
+  const bonusDiario = useBonusDiarioDoDashboard();
+
   return (
     <StaggeredContainer
       className="lg:col-span-2 space-y-6 md:space-y-8"
@@ -38,19 +38,12 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
 
       <StaggeredItemLeft>
         <SectionErrorBoundary sectionName="Bônus Diário">
-          <DailyLoginBonus />
+          <DailyLoginBonus
+            currentStreak={bonusDiario.currentStreak}
+            rewards={bonusDiario.rewards}
+            onClaimReward={bonusDiario.resgatar}
+          />
         </SectionErrorBoundary>
-      </StaggeredItemLeft>
-
-      <StaggeredItemLeft>
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
-          <SectionErrorBoundary sectionName="Micro Quests">
-            <MicroQuestsList />
-          </SectionErrorBoundary>
-          <SectionErrorBoundary sectionName="Power-Ups">
-            <PowerUps />
-          </SectionErrorBoundary>
-        </div>
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
@@ -108,12 +101,6 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
             </SectionErrorBoundary>
           </LazyWidget>
         </div>
-      </StaggeredItemLeft>
-
-      <StaggeredItemLeft>
-        <SectionErrorBoundary sectionName="Desafios em Equipe">
-          <TeamChallengesNew />
-        </SectionErrorBoundary>
       </StaggeredItemLeft>
     </StaggeredContainer>
   );

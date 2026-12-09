@@ -39,64 +39,16 @@ interface TeamChallenge {
 }
 
 interface TeamChallengesProps {
-  challenges?: TeamChallenge[];
+  challenges: TeamChallenge[];
   className?: string;
 }
 
-const defaultChallenges: TeamChallenge[] = [
-  {
-    id: "1",
-    title: "Maratona de XP",
-    description: "Juntos, acumulem 50.000 XP esta semana",
-    type: "collaborative",
-    icon: Zap,
-    target: 50000,
-    current: 32500,
-    unit: "XP",
-    xpReward: 1000,
-    coinReward: 500,
-    deadline: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
-    teamName: "Alpha Squad",
-    myContribution: 4200,
-    teamMembers: [
-      { id: "1", name: "Ana Silva", contribution: 8500, rank: 1 },
-      { id: "2", name: "Carlos Lima", contribution: 7200, rank: 2 },
-      { id: "3", name: "Maria Santos", contribution: 6800, rank: 3 },
-      { id: "4", name: "João Costa", contribution: 5800, rank: 4 },
-      { id: "5", name: "Você", contribution: 4200, rank: 5 },
-    ],
-  },
-  {
-    id: "2",
-    title: "Desafio de Pontualidade",
-    description: "Equipe com mais dias pontuais vence!",
-    type: "competitive",
-    icon: Calendar,
-    target: 100,
-    current: 78,
-    unit: "dias",
-    xpReward: 800,
-    coinReward: 400,
-    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-    teamName: "Alpha Squad",
-    teamRank: 2,
-    totalTeams: 8,
-    myContribution: 5,
-    teamMembers: [
-      { id: "1", name: "Ana Silva", contribution: 20, rank: 1 },
-      { id: "2", name: "Carlos Lima", contribution: 18, rank: 2 },
-      { id: "3", name: "Maria Santos", contribution: 18, rank: 3 },
-      { id: "4", name: "João Costa", contribution: 17, rank: 4 },
-      { id: "5", name: "Você", contribution: 5, rank: 5 },
-    ],
-  },
-];
 
 /**
  * TeamChallenges - Collaborative and competitive team challenges
  */
 export function TeamChallenges({
-  challenges = defaultChallenges,
+  challenges,
   className,
 }: TeamChallengesProps) {
   const [expandedChallenge, setExpandedChallenge] = useState<string | null>(null);
