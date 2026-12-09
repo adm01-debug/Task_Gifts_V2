@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e841d9254860bedd82a884992dc4cb515e46e5b7` (2026-12-08T22:04:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `528d85a5711c2fa6775c4326cbb66a77eaf280eb` (2026-12-08T23:12:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2141 |
 | arquivos_codigo | 1673 |
-| linhas_codigo | 297831 |
+| linhas_codigo | 297941 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -79,7 +79,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/boss | 0 | 0 | 9 | 32 | 1 | 10 |
 | components/campaigns | 0 | 0 | 11 | 47 | 3 | 21 |
 | components/cards | 0 | 0 | 6 | 15 | 1 | 6 |
-| components/dashboard | 0 | 0 | 8 | 162 | 3 | 57 |
+| components/dashboard | 0 | 0 | 8 | 162 | 3 | 59 |
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
@@ -88,12 +88,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/navigation | 0 | 7 | 14 | 526 | 14 | 180 |
 | components/onboarding | 0 | 0 | 6 | 30 | 2 | 7 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 14 |
-| components/quiz | 0 | 0 | 9 | 42 | 3 | 24 |
+| components/quiz | 0 | 0 | 9 | 42 | 3 | 26 |
 | components/rbac | 0 | 0 | 9 | 25 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 15 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 10 |
 | components/sidebar | 0 | 0 | 8 | 526 | 14 | 180 |
-| components/trails | 0 | 0 | 6 | 42 | 3 | 25 |
+| components/trails | 0 | 0 | 6 | 42 | 3 | 27 |
 | components/ui | 0 | 0 | 71 | 14 | 0 | 0 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 6 |
 | hooks | 0 | 0 | 151 | 538 | 10 | 162 |
@@ -298,8 +298,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13940 nós · 37075 arestas · 985 comunidades · grafo do commit `e841d925`
-- comunidades maiores: button.tsx (281), lucide-react (251), card.tsx (249), react (183), cn (163), @testing-library/react (160), select.tsx (156), useAuth (154), client.ts (135), ref_node_fs (124), App.tsx (108), Mentoria.tsx (104)
+- 13945 nós · 37095 arestas · 975 comunidades · grafo do commit `528d85a5`
+- comunidades maiores: card.tsx (392), Button (307), cn (300), lucide-react (260), vitest (185), react (148), react-router-dom (138), client.ts (136), Mentoria.tsx (131), @tanstack/react-query (128), useAuth (118), toast (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `528d85a` feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)
 - 2026-12-08 `e841d92` fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)
 - 2026-12-08 `274a431` fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)
 - 2026-12-08 `ce6133e` fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `0a2b2f2` fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)
 - 2026-12-08 `b52d9b2` fix(drift): tabela de schema de ferramenta nao vira drift (#639)
 - 2026-12-08 `9c9208e` fix(drift): ledger aplica create/drop na ordem do texto da migration
-- 2026-12-08 `f7437fd` ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

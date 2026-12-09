@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e841d9254860bedd82a884992dc4cb515e46e5b7",
+  "sha": "528d85a5711c2fa6775c4326cbb66a77eaf280eb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 01:15 UTC",
+  "generated_at": "2026-12-09 02:15 UTC",
   "files_total": 2152,
   "code_files": 2026,
-  "code_lines": 345414
+  "code_lines": 345524
  },
  "version": "1.3.2",
- "facts_hash": "7de2ab644a645dd8",
+ "facts_hash": "181ad9e9e22ce739",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49280,6 +49280,8 @@
      "attendance_settings",
      "attendance_streaks",
      "audit_logs",
+     "boss_battle_damage",
+     "boss_battles",
      "department_missions",
      "department_rankings",
      "kudos",
@@ -49304,11 +49306,14 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
      "get_my_profile_private",
      "increment_quests_completed",
-     "increment_streak"
+     "increment_streak",
+     "settle_boss_battle"
     ],
-    "deps_count": 110
+    "deps_count": 112
    },
    {
     "path": "",
@@ -49846,6 +49851,8 @@
     "file": "src/pages/DailyQuiz.tsx",
     "component": "DailyQuiz",
     "tables_transitive": [
+     "boss_battle_damage",
+     "boss_battles",
      "new_device_alerts",
      "profiles",
      "quiz_answers",
@@ -49859,13 +49866,16 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
      "get_quiz_category_stats",
      "get_quiz_lifeline",
      "get_quiz_play_set",
      "grade_quiz_answer",
-     "quiz_fifty_fifty"
+     "quiz_fifty_fifty",
+     "settle_boss_battle"
     ],
-    "deps_count": 107
+    "deps_count": 109
    },
    {
     "path": "",
@@ -50174,6 +50184,8 @@
      "achievements",
      "ai_course_jobs",
      "audit_logs",
+     "boss_battle_damage",
+     "boss_battles",
      "certifications",
      "department_missions",
      "department_rankings",
@@ -50204,12 +50216,15 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 115
+    "deps_count": 117
    },
    {
     "path": "",
@@ -50560,6 +50575,8 @@
      "attendance_settings",
      "attendance_streaks",
      "audit_logs",
+     "boss_battle_damage",
+     "boss_battles",
      "custom_quests",
      "department_missions",
      "department_rankings",
@@ -50588,11 +50605,14 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
      "get_my_profile_private",
      "increment_quests_completed",
-     "increment_streak"
+     "increment_streak",
+     "settle_boss_battle"
     ],
-    "deps_count": 132
+    "deps_count": 134
    },
    {
     "path": "",
@@ -50766,6 +50786,8 @@
     "tables_transitive": [
      "achievements",
      "audit_logs",
+     "boss_battle_damage",
+     "boss_battles",
      "certifications",
      "department_missions",
      "department_rankings",
@@ -50799,6 +50821,8 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
      "get_my_profile_private",
      "get_quiz_category_stats",
      "get_quiz_lifeline",
@@ -50807,9 +50831,10 @@
      "increment_quests_completed",
      "increment_streak",
      "quiz_fifty_fifty",
+     "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -51197,6 +51222,8 @@
     "tables_transitive": [
      "achievements",
      "audit_logs",
+     "boss_battle_damage",
+     "boss_battles",
      "certifications",
      "department_missions",
      "department_rankings",
@@ -51226,12 +51253,15 @@
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -56754,7 +56784,7 @@
   {
    "module": "src/services",
    "files": 108,
-   "lines": 23924,
+   "lines": 23979,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57149,7 +57179,7 @@
   {
    "module": "src/test",
    "files": 519,
-   "lines": 66976,
+   "lines": 67031,
    "tables": [
     "enps_responses",
     "kudos",
@@ -59765,7 +59795,9 @@
     "wasted"
    ],
    "boss_battles": [
+    "ends_at",
     "id",
+    "starts_at",
     "status"
    ],
    "boss_win_rate_goals": [
@@ -86119,6 +86151,12 @@
    {
     "file": "src/services/bossBattleService.ts",
     "field": "status",
+    "value": "running",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/bossBattleService.ts",
+    "field": "status",
     "value": "draft",
     "kind": "filtra"
    },
@@ -86763,6 +86801,18 @@
     "field": "status",
     "value": "on_time",
     "kind": "escreve"
+   },
+   {
+    "file": "src/services/positionsService.ts",
+    "field": "status",
+    "value": "on_time",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/positionsService.ts",
+    "field": "status",
+    "value": "late",
+    "kind": "compara"
    },
    {
     "file": "src/services/positionsService.ts",
@@ -93979,6 +94029,22 @@
    {
     "file": "src/test/bossBattleService.test.ts",
     "name": "erro propaga para a tela poder avisar"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "registrarDanoNoChefao"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "acha a batalha em andamento e golpeia com dedupe do evento"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "sem batalha em andamento não chama a RPC"
+   },
+   {
+    "file": "src/test/bossBattleService.test.ts",
+    "name": "falha do chefe não derruba a conclusão que gerou o golpe"
    },
    {
     "file": "src/test/bossDepartmentComparison.simulation.test.ts",
@@ -127111,6 +127177,10 @@
    },
    {
     "file": "src/services/bossBattleService.ts",
+    "limit": "1"
+   },
+   {
+    "file": "src/services/bossBattleService.ts",
     "limit": "50"
    },
    {
@@ -129010,7 +129080,8 @@
       "compara:src/pages/TournamentsPage.tsx",
       "escreve:src/hooks/useDepartmentWars.ts",
       "escreve:src/pages/DepartmentWarPage.tsx",
-      "escreve:src/services/bossBattleService.ts"
+      "escreve:src/services/bossBattleService.ts",
+      "filtra:src/services/bossBattleService.ts"
      ],
      "SUBSCRIBED": [
       "compara:src/hooks/useNotifications.ts"
@@ -168528,7 +168599,7 @@
   },
   "src/services/attendanceService.ts": {
    "path": "src/services/attendanceService.ts",
-   "lines": 432,
+   "lines": 436,
    "exports": [
     "interface AttendanceRecord",
     "interface AttendanceSettings",
@@ -169126,7 +169197,7 @@
   },
   "src/services/bossBattleService.ts": {
    "path": "src/services/bossBattleService.ts",
-   "lines": 259,
+   "lines": 296,
    "exports": [
     "type BossBattleStatus",
     "interface BossBattle",
@@ -169134,9 +169205,14 @@
     "interface DealDamageResult",
     "interface BossLeaderboardEntry",
     "interface BossBattleDraftPayload",
+    "function registrarDanoNoChefao",
     "const bossBattleService"
    ],
    "tables": [
+    {
+     "table": "boss_battles",
+     "op": "select"
+    },
     {
      "table": "boss_battles",
      "op": "select"
@@ -169160,7 +169236,9 @@
    ],
    "table_cols": {
     "boss_battles": [
+     "ends_at",
      "id",
+     "starts_at",
      "status"
     ],
     "boss_battle_damage": [
@@ -169200,6 +169278,11 @@
     },
     {
      "field": "status",
+     "value": "running",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
      "value": "draft",
      "kind": "filtra"
     },
@@ -169213,6 +169296,7 @@
     "publish("
    ],
    "pagination": [
+    "1",
     "50"
    ]
   },
@@ -173300,7 +173384,7 @@
   },
   "src/services/positionsService.ts": {
    "path": "src/services/positionsService.ts",
-   "lines": 493,
+   "lines": 499,
    "exports": [
     "interface Position",
     "interface PositionTaskTemplate",
@@ -173439,6 +173523,16 @@
      "field": "status",
      "value": "on_time",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "on_time",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "late",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -174205,7 +174299,7 @@
   },
   "src/services/quizService.ts": {
    "path": "src/services/quizService.ts",
-   "lines": 141,
+   "lines": 145,
    "exports": [
     "interface QuizScore",
     "interface DailyRankingEntry",
@@ -175380,7 +175474,7 @@
   },
   "src/services/trailsService.ts": {
    "path": "src/services/trailsService.ts",
-   "lines": 590,
+   "lines": 594,
    "exports": [
     "interface LearningTrail",
     "interface TrailModule",
@@ -178137,7 +178231,7 @@
   },
   "src/test/bossBattleService.test.ts": {
    "path": "src/test/bossBattleService.test.ts",
-   "lines": 134,
+   "lines": 189,
    "is_test": true,
    "tests": [
     "bossBattleService.dealDamage",
@@ -178154,7 +178248,11 @@
     "bossBattleService.leaderboard",
     "converte as linhas do banco para o formato da tela",
     "ranking vazio devolve lista vazia",
-    "erro propaga para a tela poder avisar"
+    "erro propaga para a tela poder avisar",
+    "registrarDanoNoChefao",
+    "acha a batalha em andamento e golpeia com dedupe do evento",
+    "sem batalha em andamento não chama a RPC",
+    "falha do chefe não derruba a conclusão que gerou o golpe"
    ]
   },
   "src/test/bossDepartmentComparison.simulation.test.ts": {
@@ -192622,10 +192720,26 @@
   }
  },
  "git": {
-  "sha": "e841d9254860bedd82a884992dc4cb515e46e5b7",
+  "sha": "528d85a5711c2fa6775c4326cbb66a77eaf280eb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "528d85a",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/services/attendanceService.ts",
+     "src/services/bossBattleService.ts",
+     "src/services/positionsService.ts",
+     "src/services/quizService.ts",
+     "src/services/trailsService.ts",
+     "src/test/bossBattleService.test.ts",
+     "src/test/pontoNoServidor.test.ts"
+    ]
+   },
    {
     "sha": "e841d92",
     "date": "2026-12-08",
@@ -192997,17 +193111,6 @@
      "src/lib/trackEventos.ts",
      "src/test/contrasteEFrustracaoA6A15.test.tsx"
     ]
-   },
-   {
-    "sha": "23126c9",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): botao de atualizar no cabecalho, alternativa ao pull-to-refresh (A10) (#619)",
-    "files": [
-     "src/components/navigation/BotaoAtualizar.tsx",
-     "src/components/navigation/PageShell.tsx",
-     "src/test/botaoAtualizarA10.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -193072,10 +193175,6 @@
     2
    ],
    [
-    "src/components/navigation/PageShell.tsx",
-    2
-   ],
-   [
     "src/lib/trackEventos.ts",
     2
    ],
@@ -193088,7 +193187,11 @@
     2
    ],
    [
-    "src/components/engagement/EngagementCharts.tsx",
+    "docs/estado/03-hooks-services-lib.md",
+    1
+   ],
+   [
+    "src/services/attendanceService.ts",
     1
    ]
   ]

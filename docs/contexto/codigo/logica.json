@@ -5440,7 +5440,7 @@
     "attendanceService"
    ],
    "export_default": null,
-   "linhas": 432,
+   "linhas": 436,
    "tabelas": [
     "attendance_records",
     "attendance_settings",
@@ -5801,10 +5801,11 @@
     "BossDamageEntry",
     "BossLeaderboardEntry",
     "DealDamageResult",
-    "bossBattleService"
+    "bossBattleService",
+    "registrarDanoNoChefao"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 296,
    "tabelas": [
     "boss_battle_damage",
     "boss_battles"
@@ -5820,10 +5821,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 6,
    "usado_por_modulos": [
     "hooks",
-    "pages"
+    "pages",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7498,7 +7500,7 @@
     "positionsService"
    ],
    "export_default": null,
-   "linhas": 493,
+   "linhas": 499,
    "tabelas": [
     "penalty_rules",
     "position_task_templates",
@@ -7901,7 +7903,7 @@
     "quizService"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 145,
    "tabelas": [
     "profiles",
     "quiz_scores"
@@ -8452,7 +8454,7 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 590,
+   "linhas": 594,
    "tabelas": [
     "certifications",
     "learning_trails",

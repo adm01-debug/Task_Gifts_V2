@@ -741,11 +741,11 @@
   {
    "arquivo": "src/test/bossBattleService.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 189,
    "testa": [
     "src/services/bossBattleService.ts"
    ],
-   "casos": 12
+   "casos": 15
   },
   {
    "arquivo": "src/test/bossDepartmentComparison.simulation.test.ts",

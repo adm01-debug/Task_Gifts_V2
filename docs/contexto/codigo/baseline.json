@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e841d9254860bedd82a884992dc4cb515e46e5b7",
+  "commit": "528d85a5711c2fa6775c4326cbb66a77eaf280eb",
   "branch": "main",
-  "data_commit": "2026-12-08T22:04:17-03:00",
+  "data_commit": "2026-12-08T23:12:25-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "528d85a",
+    "data": "2026-12-08",
+    "assunto": "feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)"
+   },
    {
     "sha": "e841d92",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "6b6f656",
     "data": "2026-12-08",
     "assunto": "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)"
-   },
-   {
-    "sha": "2067fb4",
-    "data": "2026-12-07",
-    "assunto": "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)"
    }
   ],
   "arquivos_mudados_7d": 2196,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2141,
   "arquivos_codigo": 1673,
-  "linhas_codigo": 297831,
+  "linhas_codigo": 297941,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 23924
+   "linhas": 23979
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 519,
-   "linhas": 66976
+   "linhas": 67031
   },
   "src/types": {
    "arquivos": 2,
@@ -562,7 +562,7 @@
   },
   {
    "arquivo": "src/services/trailsService.ts",
-   "linhas": 590
+   "linhas": 594
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",

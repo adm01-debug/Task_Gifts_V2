@@ -1,334 +1,325 @@
 # Graph Report - Task_Gifts_V2  (2026-12-09)
 
 ## Corpus Check
-- 2110 files · ~1,570,414 words
+- 2110 files · ~1,570,853 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 15 file(s) not represented in the graph (top: .toml 5, (none) 4, .css 2)
 
 ## Summary
-- 13940 nodes · 37075 edges · 985 communities (645 shown, 340 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 567 edges (avg confidence: 0.92)
+- 13945 nodes · 37095 edges · 975 communities (640 shown, 335 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 574 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e841d925`
+- Built from commit: `528d85a5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- button.tsx
-- lucide-react
 - card.tsx
-- react
+- Button
 - cn
-- @testing-library/react
-- select.tsx
-- useAuth
+- lucide-react
+- vitest
+- react
+- react-router-dom
 - client.ts
-- ref_node_fs
-- App.tsx
 - Mentoria.tsx
-- BIDashboard.tsx
-- Shop.tsx
-- useRBAC
+- @tanstack/react-query
+- useAuth
+- toast
 - PageShell.tsx
-- trailsService.ts
+- requestId.ts
+- App.tsx
+- profilesService.ts
+- WagerIntegrityCard.tsx
+- AdminPanel.tsx
+- AdminTelemetria.tsx
 - contracts/index.ts
-- progress.tsx
-- formatNumber
+- StatsGrid.tsx
+- useShop.ts
+- button.tsx
 - gerar.mjs
-- trackEventos.ts
+- useQuests.ts
+- ComboHistory.tsx
 - NotificationCenter.tsx
 - generate.py
-- useProfiles.ts
-- profilesService.ts
-- GlobalSearch.tsx
-- vitest
+- PersonalStats.tsx
+- kudosDestinatarioEEnvio.test.tsx
 - ref_https
-- AccessibilityProvider.tsx
+- snapshot.py
 - dependencies
 - main
-- snapshot.py
-- hooksDados178.test.tsx
-- Providers.tsx
-- opinionChannel.ts
 - package.json
-- showErrorToast
-- AdminTelemetria.tsx
-- attendanceService.ts
-- UsersManager.tsx
-- 20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql
-- useKudos.ts
-- useIsMobile
-- lib.mjs
-- exportReports.ts
+- predictionAdmin.ts
+- opinionChannel.ts
+- GlobalSearch.tsx
+- useTrails.ts
 - mobile/index.ts
-- AdminPanel.tsx
-- goalBetting.ts
-- nr1RiskService.ts
+- exportReports.ts
+- 20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql
+- lib.mjs
+- CampaignNotificationPreferences.tsx
+- demographicsService.ts
+- BoardChallengeReport.tsx
+- engagementDiagnosticsService.ts
+- PredictionMarketRow
+- validation.ts
+- useKeyboardShortcuts.ts
 - ref_node_child_process
 - graphify-local.mjs
-- useAdminUsers.ts
-- CampaignNotificationPreferences.tsx
-- useKeyboardShortcuts.ts
-- 20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql
-- DashboardHeader.tsx
-- demographicsService.ts
-- PredictionMarketRow
-- GlobalErrorBoundary.tsx
-- boardStats.ts
-- PredictionMarketsPage.tsx
-- DashboardLeftColumn.tsx
-- OnboardingTourContext.tsx
-- clientUpdatePayloads.test.ts
-- coletaDeEventos.ts
-- useHaptics
-- test_snapshot.py
-- .collect
-- Bloco 11 — Instrumentação, KPIs e validação
-- requestId.ts
-- toast
-- sonner.tsx
-- predictionAdmin.ts
-- Database
+- tournamentBracket.ts
+- AuditLogs.tsx
 - validations.ts
-- validation.ts
-- campaignImport.ts
-- sequenceProcedureStats.ts
+- 20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql
+- apiKeysService.ts
+- useIsMobile
+- LuckyWheelPayoutPanel.tsx
+- useDevelopmentPlans.ts
 - NavigationGuardContext.tsx
+- useNotifications.ts
+- useRBAC
+- predictionMarketService.ts
+- MobileBottomNav.tsx
+- test_snapshot.py
+- GlobalErrorBoundary.tsx
+- .collect
+- send-campaign-push/index.ts
+- luckyWheelPayoutHistory.ts
+- MillionaireQuiz.tsx
+- QuestBuilder
+- menus.tsx
+- AvatarCustomizer.tsx
+- MyNineBoxWidget.tsx
+- OnboardingTourContext.tsx
+- campaignImport.ts
+- SearchResultsList.tsx
 - automation.mjs
 - climateBenchmark.ts
-- engagementDiagnosticsService.ts
-- luckyWheelPayout.ts
 - luckyWheelBudgetWhatIf.ts
-- SearchResultsList.tsx
-- AuditLogs.tsx
 - devDependencies
-- bossReport.ts
-- predictionWatchdog.ts
-- luckyWheelPayoutHistory.ts
+- nr1RiskService.ts
+- Providers.tsx
+- trackEventos.ts
 - webauthn.ts
-- webhook-dispatcher.ts
-- useScrollRestoration
 - check-migration-drift.mjs
 - engagementInsights.ts
-- luckyWheelOdds.ts
 - 📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema
-- ComboHistory.tsx
-- trailAuthoring.ts
 - useLuckyWheel.ts
 - scripts
-- LightningQuizPage.tsx
-- push-outbox-dispatcher/index.ts
-- departmentWarConfig.ts
+- predictionWatchdog.ts
 - Auth.test.tsx
-- ActivityHeatmap.tsx
+- trailAuthoring.ts
+- departmentWarConfig.ts
+- webhook-dispatcher.ts
 - 20261228230000_reaproveita_indices_de_producao.sql
 - 20261228290000_paridade_de_triggers_e_retextos_funcionais.sql
-- ActionPlans.tsx
-- quizQuestionsService.ts
-- 20251223123126_bc9dcc3a-7d2a-4205-99b0-3dc91ca837b0.sql
-- QuestCard.tsx
+- Bloco 10 — Busca, notificações, modais e multi-aba
+- bossReport.ts
 - bossHistory.ts
-- botoesAcaoReal.test.tsx
-- predictionMarketService.ts
+- useI18n.ts
+- sequenceProcedureStats.ts
 - public.bingo_metric_value
-- Fase 6 — UX: estados, formulários e feedback
+- Auth.tsx
 - boardTrailAuthoring.ts
 - 📝 DETALHAMENTO TÉCNICO COMPLETO
-- bossExecutiveSummary.ts
-- useClimateSurveys.ts
+- Bloco 3 — Histórico de navegação e breadcrumbs
 - luckyWheelAudit.ts
-- Plano de 190 etapas — melhorias e correções do front-end
-- check-copy.mjs
+- luckyWheelOdds.ts
+- Fase 4 — Regras de negócio na UI
+- Anexo B — propostas descartadas na checagem
 - cenarios.mjs
-- goalBetFilter.ts
-- luckyWheelPayoutComparison.ts
+- showErrorToast
+- boardTrail.ts
 - loading-state.tsx
-- QuestBuilder
-- SaudeDaEconomia.tsx
-- usePDIAlerts.ts
+- dailyWager.ts
+- BoardTrailPage.tsx
+- luckyWheelPayoutComparison.ts
+- tradingCards.ts
+- feedbackService.ts
 - 20251231115905_0ed9702b-be85-44c3-bcdf-8a187f2811f9.sql
-- purchaseRisk.ts
 - public.db_health_check
-- Auth.tsx
+- ResetPassword.tsx
 - bossDepartmentComparison.ts
-- tournamentBracket.ts
-- WagerIntegrityCard.tsx
-- wagerIntegrityExport.ts
-- cardSetRewards.ts
+- continuousEngagementService.ts
+- ActionPlans.tsx
 - 20251225223108_0cefeb56-0f31-454b-8422-7dad048d070f.sql
 - Fase 12 — Testes, CI e qualidade
-- dailyWager.ts
-- transicaoDirecional.test.tsx
-- predictionOracle.ts
+- 20251223123126_bc9dcc3a-7d2a-4205-99b0-3dc91ca837b0.sql
+- downloadCSV
 - deviceLabel.ts
-- WarLeadershipAlert.tsx
+- PredictionMarketsPage.tsx
+- useMentorship.ts
 - behavioralBadges/index.ts
-- registry.contract.spec.ts
-- Bloco 3 — Histórico de navegação e breadcrumbs
+- Bloco 4 — Feedback visual de transição e carregamento
 - 20260727231914_e85bd74f-7295-4e96-8574-5961a889ed41.sql
 - 20260727225705_3f1a6745-9d47-4f97-aa97-b73f6a05b1da.sql
 - contexto-publicacao.unit.mjs
-- useAttendance.ts
+- accessibility/index.ts
 - boardTrailService.ts
-- gestosDoApp.ts
-- wagerLeaderboard.ts
-- tradingCards.ts
-- feedbackService.ts
+- predictionOracle.ts
 - passkey-auth/index.ts
 - 20260728103329_1a2a8f0f-b71b-495d-b706-44a4e87e31d1.sql
-- CopilotAlertSection.tsx
-- Bloco 4 — Feedback visual de transição e carregamento
+- Bloco 11 — Instrumentação, KPIs e validação
+- Fase 6 — UX: estados, formulários e feedback
+- flowService.ts
 - 20260727230544_2dc28ece-3091-4d64-900d-c9af22c8ba3f.sql
-- bossBattlePlanner.ts
-- continuousEngagementService.ts
+- useHaptics
+- bossExecutiveSummary.ts
+- campaignImportService.ts
 - highPotentialService.ts
-- MillionaireQuiz.tsx
-- useMentorship.ts
+- goalBetFilter.ts
 - bingoEngine.ts
+- bossAutoHooks.ts
 - cardPackTriggers.ts
+- cardSetRewards.ts
 - pushDevices.ts
 - sequenceGame.ts
+- 02-profiles-update-sem-restricao-de-coluna.md
+- Superados — prova de que o conteúdo já vive em outro arquivo
+- twoFactorService
+- Bloco 2 — Botão Voltar e controle de fluxo
 - public.bingo_metric_value
-- PersonalStatsCharts.tsx
-- ResetPassword.tsx
-- BossHistoryInput
-- NpsHistoryChart.tsx
+- main.tsx
+- gestosDoApp.ts
+- ScreenFeedback.tsx
 - OddsHistoryChart.tsx
-- useCampaignTeamsDashboard.ts
-- bossAutoHooks.ts
+- purchaseGovernanceService.ts
+- micro-interactions.tsx
+- DepartmentWarPage.tsx
 - memoryGame.ts
-- Bloco 7 — Feedback de ação, confirmação e reversão
-- Bloco 8 — Acessibilidade e inclusão na navegação
-- useDevelopmentPlans.ts
-- webauthnService.ts
-- ProfileAvatarSection.tsx
-- webVitals.ts
-- erroDeMutation.ts
 - wagerBulkImport.ts
+- Bloco 5 — Consistência e padrões de UI
+- bossBattlePlanner.ts
+- erroDeMutation.ts
+- auctionService.ts
+- useCampaignTeamsDashboard.ts
 - Notifications.stories.tsx
 - compilerOptions
 - O que você precisa fazer (via MCP do Supabase)
-- Bloco 5 — Consistência e padrões de UI
+- Fase 1 — Bloqueadores confirmados (P0/P1)
+- Fase 8 — Performance e Core Web Vitals
+- Bloco 9 — Otimização de fluxos complexos
+- useNavigationHelpers.ts
 - 20260711184952_8d4b6413-104e-4a16-9826-2e9a02ab453c.sql
-- BossContributorsCard.tsx
-- ScreenFeedback.tsx
-- flowService.ts
+- Containers.stories.tsx
+- useClimateSurveys.ts
+- coletaDeEventos.ts
 - predictionMarket.ts
 - sequenceProcedureAuthoring.ts
+- webVitals.ts
+- public.generate_engagement_snapshot
 - 20260728121542_4ac8cbd1-0d6d-410d-8734-4fd032804ddc.sql
-- mentorshipService.test.ts
 - Fase 7 — Acessibilidade (WCAG 2.2 AA)
-- Bloco 2 — Botão Voltar e controle de fluxo
-- Anexo B — propostas descartadas na checagem
+- Bloco 8 — Acessibilidade e inclusão na navegação
+- playerResume.ts
 - public.departments
 - modulos
-- campaignTeamHealth.ts
-- useChartColors.ts
+- useSequenceGame.ts
 - auctionAdmin.ts
-- boardTrail.ts
 - departmentWar.ts
 - luckyWheelPayoutAlerts.simulation.test.ts
-- predictiveFeedbackService.ts
-- 20261228231000_reaplica_indices_do_repositorio_em_producao.sql
-- Bloco 6 — Hierarquia visual e contraste
-- apiKeysService.ts
-- 20260727171415_85c57bb0-f886-41ab-bd07-e3a1688256ec.sql
-- parseCampaignResultFile
-- ipWhitelistService.ts
-- BossBattlePage.tsx
-- slaTargets.ts
-- useDepartmentWars.ts
-- useSequenceGame.ts
-- campaignTeamSplit.ts
-- wagerAdminService.ts
 - mentorshipService.ts
+- 20261228231000_reaplica_indices_do_repositorio_em_producao.sql
+- Anexo B — achados descartados na verificação
+- Bloco 6 — Hierarquia visual e contraste
+- 20260727171415_85c57bb0-f886-41ab-bd07-e3a1688256ec.sql
+- check-copy.mjs
+- ipWhitelistService.ts
+- useAdminUsers.ts
+- useBossWinRateGoals.ts
+- npsHistory.ts
+- slaTargets.ts
+- goalBetSettlement.ts
+- LightningQuizPage.tsx
+- bossBattle.ts
+- campaignTeamSplit.ts
+- wagerAuthoring.ts
+- reward-approval-review/index.ts
 - components.json
-- twoFactorService
-- ManagerDashboard
-- bingoRpc.simulation.test.ts
-- playerResume.ts
-- Containers.stories.tsx
+- transicaoDirecional.test.tsx
 - uniq
 - SnapshotCallerFreshnessTests
-- useOrganization.ts
+- useDuels.ts
+- charts.ts
+- BossHistoryInput
+- sequenceGameService.ts
+- SoundSettingsContext.tsx
+- warLeadership.ts
+- luckyWheelComparisonAlerts.ts
 - memoryDeckAuthoring.ts
 - pushOutbox.ts
-- wagerIntegrity.ts
 - warAutoHooks.simulation.test.ts
-- reward-approval-review/index.ts
-- contexto
-- Auditoria das RPCs do front contra o banco vivo
+- predictiveFeedbackService.ts
+- Leaderboard.stories.tsx
 - edgeErrors.ts
-- cardPackNotifications.ts
+- bingoRpc.simulation.test.ts
 - 2. Definição dos KPIs
+- @storybook/react
+- CurrentSqlSourcesTests
 - SnapshotDBStatsTests
+- bossLeaderboard.ts
+- campaignTeamHealth.ts
 - PackList.tsx
 - tradingCardsService.ts
 - oneOnOnePreparationService.ts
 - warFeed.ts
-- campaignTeamsService.ts
 - pulseSurveysService.ts
-- luckyWheelComparisonAlerts.ts
-- wagerBudgetService.ts
+- format.ts
+- lightningQuizScoring.ts
+- xpBalancingService.ts
 - Quests.stories.tsx
+- _fixtures/index.ts
 - 20260726182807_60e2ae2c-7399-42d5-80ca-722803ff15c9.sql
 - 20260728183324_769cbcc5-0748-41f8-9c78-dc908102506d.sql
 - compilerOptions
 - public.get_error_budget_30d
-- Fase 1 — Bloqueadores confirmados (P0/P1)
 - Fase 10 — SEO, meta e PWA
-- Fase 3 — Integração Supabase e edge functions
-- Fase 4 — Regras de negócio na UI
+- Fase 5 — Rotas, navegação e guards
 - redirecionamentoSeguro.ts
-- Prod Readiness — TaskGifts (Task_Gifts_V2)
+- carousel.tsx
 - CampaignProgressChart.tsx
-- @storybook/react
 - readText
+- SaudeDaEconomia.tsx
 - gamified-toast.tsx
-- wagerMonthlyExposure.ts
-- wagerScheduleExport.ts
-- departmentWarService.ts
-- weeklyChallenge.test.tsx
-- checkinsService.ts
-- useWagerAdmin.ts
-- useDeviceDetection.ts
 - useMemoryGame.ts
-- bossBattle.ts
+- positionsService.ts
+- XPRewards.stories.tsx
+- q
 - 20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql
 - 20251223013914_4514f2b9-d08c-4a33-86e1-5d6cc0278616.sql
 - 20260727221909_f26719a2-a70b-4f38-ab93-5bda56de8d26.sql
 - 20260727221910_f26719a2_lightning_relampago_schema.sql
 - Fase 9 — Responsividade e mobile
 - pushFlow.simulation.test.ts
+- Fase 3 — Integração Supabase e edge functions
+- Prod Readiness — TaskGifts (Task_Gifts_V2)
 - 🏆 Relatório de Auditoria de Software Enterprise
 - public.validate_department_war
 - vite.config.ts
-- Accessibility.stories.tsx
-- useBoardTrail.ts
-- bossBattleService.ts
-- campaignImportService.test.ts
-- close-button.tsx
-- GoalBetCountdownBadge.tsx
+- duelsService.ts
+- goalBetExposure.ts
+- wagerScheduleExport.ts
 - auctionEngine.ts
 - bossAlerts.ts
+- cardPackNotifications.ts
+- purchaseRisk.ts
+- wagerAdminService.ts
 - Postmortems.tsx
-- profiles
-- send-campaign-push/index.ts
+- Plano de 190 etapas — melhorias e correções do front-end
 - LoggingService
-- useEngagementDiagnostics.ts
-- useTwoFactor
-- certificatePdf.ts
+- ActivityHeatmap.tsx
+- ThemeInjector.tsx
+- useChartColors.ts
 - sessao.ts
 - 20260712222316_d8f7eabc-3e3b-437f-b041-70b9f3b88f9b.sql
-- useDestaqueDeNotificacao.ts
-- PersonalStats.tsx
-- skipLinksCincoRotas.test.tsx
-- boardChallenge.ts
+- contexto
+- ScrollToTopFAB.tsx
+- wagerMonthlyExposure.ts
+- bossHistoryTrend.ts
 - pushOutboxHealth.ts
-- wagerAuthoring.ts
 - EmptyAndErrorStates.stories.tsx
+- weeklyChallenge.test.tsx
 - 20251223004907_a86e0107-2f15-44d6-a578-ac74fe6e8679.sql
 - 20251225225354_ec3c2c74-d17b-41fd-a580-34d15f079b99.sql
 - 20260728113255_b0c9ae8e-e19d-44ea-ad4d-a0366d453980.sql
@@ -338,41 +329,45 @@
 - 20260728160710_b44a5761-2e2e-411a-87d5-5f4df8341b48.sql
 - public.advance_board_trail
 - 🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10)
-- 02-profiles-update-sem-restricao-de-coluna.md
-- Bloco 9 — Otimização de fluxos complexos
+- AuthFormContent.tsx
+- reauthAcoesSensiveis160.test.tsx
 - Roteiro de teste de usabilidade (etapa 182)
 - 20260728131056_e5e1de7c-be59-4331-a29c-61de27488ac2.sql
-- CurrentSqlSourcesTests
-- AnswerInput.tsx
-- NetworkStatusBar.tsx
-- ThemeInjector.tsx
+- parseCampaignResultFile
+- `check-migration-drift.mjs`
+- supabase-snapshot
+- barraDeProgressoReal.test.tsx
+- useDestaqueDeNotificacao.ts
+- usePushDevice.ts
+- contrasteEFrustracaoA6A15.test.tsx
+- campaignTeamSplitRevert.ts
 - saudeDaNavegacaoService.ts
-- auctionService.ts
-- q
-- charts.ts
+- departmentWarService.ts
 - webhookSecurity.ts
 - 20241231000000_saved_filters.sql
 - 20251212195545_7f624875-5a3e-4a74-a814-2bfd3f005b69.sql
 - 20260726160221_c8b3bb1b-a935-48e0-863b-116196c16a88.sql
 - 20260727200404_b6247676-84b3-41f8-a725-ac3055868320.sql
+- AGENTS.md — Task Gifts V2
+- Regras de domínio que o código não deixa óbvio — referência para agentes
 - Regras de negócio — preencha o que o código não diz
 - pushRevocationBroadcast.simulation.test.ts
+- certificatePdf.ts
 - overrides
 - 20261123180000_climate_survey_engine.sql
-- PermissionModuleAccordion.tsx
+- toast.tsx
 - exists
-- `check-migration-drift.mjs`
-- supabase-snapshot
+- commit-msg-lint.mjs
 - SnapshotFunctionCallerTests
 - sus.ts
-- useAuctions.ts
-- ipAccess.ts
-- usePushDevice.ts
+- goalBetStakePreview.ts
 - PWAInstallPrompt.tsx
-- tournamentService.ts
-- moodTrackerService.ts
+- __tests__/useAuth.test.tsx
+- useShop.test.tsx
 - useSecurityPushNotifications.ts
-- sequenceGameService.ts
+- goalBetCountdown.ts
+- ExecutiveMonthlyReport.tsx
+- securityService.ts
 - CSSAnimations.stories.tsx
 - Charts.stories.tsx
 - LoadingStates.stories.tsx
@@ -383,17 +378,16 @@
 - 20251231124457_aa8a8f7e-bc42-420d-bfb8-9b569a1ddf59.sql
 - 20260723101331_463fe946-3615-4294-ad69-fb70cdde9cf2.sql
 - 20260728174502_9599d853-7767-44ec-a435-2014f411d00f.sql
-- AGENTS.md — Task Gifts V2
-- Regras de domínio que o código não deixa óbvio — referência para agentes
+- Banco de dados — referência para agentes
 - Incidente: `migrate-helper` vaza credenciais administrativas
+- SalesCampaignDetail
+- check-botoes-icone.mjs
 - RELATÓRIO CI — Task_Gifts_V2
 - apply-migrations.mjs
-- useCompetencies.ts
 - CardAlbumPage.tsx
 - auctionAdmin.simulation.test.ts
 - bingoService.ts
 - memoryGameService.ts
-- scratchCardService.ts
 - FramerMotion.stories.tsx
 - Avatar.stories.tsx
 - Badge.stories.tsx
@@ -411,11 +405,14 @@
 - Contexto autônomo para agentes de IA
 - Pendencias — .mcp.json versionado com segredo (risco #0)
 - 20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql
+- luckywheel/index.ts
 - MemoryBoard.tsx
-- goalBetStakePreview.ts
-- lightningQuizService.ts
+- NetworkStatusBar.tsx
+- lucky-drop.tsx
+- deviceFingerprint.ts
 - Progress.stories.tsx
 - foundations/Colors.stories.tsx
+- mentorshipService.test.ts
 - salesCampaignsService.test.ts
 - 20251212191618_c4be8585-0081-43e5-b20c-b46286802027.sql
 - 20251212193329_5c696f63-c339-422b-ae1a-5164c51e7f44.sql
@@ -431,20 +428,21 @@
 - 20260728123140_f03388ee-e8bd-41ab-8096-ce007be8f3b2.sql
 - stubs.sql
 - 06 — Secret `VITE_DEPLOYED_EDGE_FUNCTIONS` nao existe no repositorio
+- ✅ Melhorias Executadas
 - Task_Gifts_V2 — Regras da Casa (Hermes) — suplemento
 - 20251231125900_49faed3d-039a-4937-836e-021eda0dc415.sql
 - public.push_sync_events
+- check-claude-md-integrity.mjs
 - esquema-ponto-no-servidor.sql
 - publish.sh
 - AuctionAdminForm
-- SetRewardsPanel.tsx
-- useAtualizacao.ts
 - indicadorAtrasado.test.tsx
-- wagerReenvioFalhas154.test.tsx
-- churnPredictionService.ts
-- goalBetSearch.test.ts
+- WarLeadershipAlert.tsx
+- useContadoresAdmin.ts
 - Spacing.stories.tsx
 - foundations/Typography.stories.tsx
+- bossBattleService.test.ts
+- paletaGraficos.test.ts
 - trailsRecompensaConclusao.test.ts
 - 20251213020807_83148b3d-b345-40e8-9a18-ba77584c933a.sql
 - public.quiz_answers
@@ -461,12 +459,13 @@
 - 20260806233000_memory_rpcs_only.sql
 - tsconfig.tests.json
 - esquema-ponto-e-trilha.sql
+- BossDamageSourcesCard.tsx
 - TradeInbox.tsx
 - containerUnicoA22.test.tsx
-- useContadoresAdmin.ts
-- useNavigationGuard.ts
+- buscaGlobalDestino.test.tsx
 - contrasteContornoCampo.test.ts
 - questsService.test.ts
+- security-weekly-digest/index.ts
 - 20251213120509_26044135-7540-4fb2-83da-ade54033dfa2.sql
 - 20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql
 - 20251225230238_0f975e88-ad46-43fc-8b20-3fbe8fe213e0.sql
@@ -487,7 +486,7 @@
 - Edge Functions (Supabase) — referência para agentes
 - GitHub (perímetro, CI, workflows) — referência para agentes
 - Vercel e deploy — referência para agentes
-- useUnsavedChanges
+- ReauthProvider
 - Escala tipográfica (etapa 110)
 - public.send_climate_survey_reminders
 - PULL_REQUEST_TEMPLATE.md
@@ -498,14 +497,12 @@
 - public.query_telemetry
 - 20261123000000_create_goal_templates.sql
 - public.trail_enrollment_progresso_real
-- commit-msg-lint.mjs
 - esquema-minimo.sql
 - scripts/graphify — grafo de código
-- DashboardTabs.tsx
+- copiarLinkTela.test.tsx
 - pushSubscriptionService.test.ts
-- PageShell.stories.tsx
-- coresDeJogoSeguemTema.test.ts
-- rotasRegistradas.test.ts
+- test/useAuth.test.tsx
+- wagerReenvioFalhas154.test.tsx
 - public.entity_versions
 - 20251212212415_6bae54a6-54e0-40fe-9db5-c2bbea6b8128.sql
 - 20251212235443_b9e56089-4d22-48c2-a83d-6b0eb4707f3e.sql
@@ -538,20 +535,19 @@
 - public.get_memory_leaderboard
 - public.task_scores
 - 20260306011144_7065412b-5983-4258-9bfe-768cfb22f1fc.sql
-- check-font-scale.mjs
 - esquema-missao-kudos.sql
 - Manutenção local sem IA
-- SequenceStepList.tsx
+- AuctionAdminTable
+- goals.ts
+- calculateRiskLevel
 - canPerform
-- vocabularioUnico.test.ts
+- navigationGuard200.test.tsx
+- design-system/Typography.stories.tsx
 - altoContrastePorTokens.test.ts
-- attendanceService.test.ts
 - climateSurveyService.test.ts
 - copyBotoes.test.ts
-- enpsAtivoSemN1.test.ts
-- pisoFonteLegivel.test.ts
-- queryKeysInvalidacao.test.ts
-- tituloUnico.test.tsx
+- oneOnOnePreparationService.test.ts
+- templateMetaDesfazer.test.tsx
 - useFuseSearchIndice.test.tsx
 - 20251213112440_38e80eed-5551-47fb-9ee2-2a2712215362.sql
 - 20251213121942_4fbd9edd-1cc7-417e-8dfa-614c68da7af5.sql
@@ -587,17 +583,10 @@
 - public.org_members
 - 20260712203400_c0990109-c9a3-4d2f-90e9-0a48ff66a5ed.sql
 - isSrc
-- ai-context — contexto de código para agentes de IA
 - texts.ts
-- origemVoltarRegistrada.test.tsx
-- wagerIntegrityReviewService.test.ts
 - auctionService.test.ts
-- contrasteTokens.test.ts
-- goalsService.test.ts
-- manifestoRotas.test.ts
-- manifestPwa.test.ts
 - memoryGameService.test.ts
-- textoAvisoLegivel.test.ts
+- tradingCardsService.test.ts
 - 20251212211147_160ba614-b593-4d97-9c37-2483c86d154b.sql
 - 20251213121541_d4e0d11a-3b42-4c74-b9a0-eb2bb1556829.sql
 - 20251213142115_78a04989-63c1-4672-ac84-1006f00a1054.sql
@@ -651,6 +640,7 @@
 - 20261235070000_ux_flow_events.sql
 - vercel.json
 - session-start.sh
+- Política de navegação e histórico (etapa 35)
 - public.check_login_lockout
 - public.auto_promote_expired_webhook_secrets
 - public.bitrix24_sync_mappings
@@ -661,14 +651,14 @@
 - public.goal_updates
 - public.development_plans
 - public.position_competencies
-- react-dom
 - ci — guardas do repositório
 - climate-sql-check/run.sh
 - rodar.sh
 - setup.sh
+- SetRewardsPanel
 - usePullToRefresh.ts
-- landmarkMainUnico.test.ts
-- landmarkPrincipalUnico.test.ts
+- acaoDestrutivaConfirma.test.tsx
+- cargoDialogoTela.test.tsx
 - 20251213124108_bc29f680-422f-4c61-8b6a-efb7af89d398.sql
 - public.profiles
 - public.profiles
@@ -898,207 +888,207 @@
 ## Import Cycles
 - None detected.
 
-## Communities (985 total, 340 thin omitted)
+## Communities (975 total, 335 thin omitted)
 
-### Community 0 - "button.tsx"
-Cohesion: 0.03
-Nodes (176): B16. Desativar 2FA e promover segredo de webhook: confirmacao com consequencia e protecao extra, class-variance-authority, sonner, AnnouncementPublisher(), emptyForm, CelebrationManager(), AVAILABLE_PERMISSIONS, CreateApiKeyDialogProps (+168 more)
-
-### Community 1 - "lucide-react"
+### Community 0 - "card.tsx"
 Cohesion: 0.02
-Nodes (171): canvas-confetti, date-fns, framer-motion, lucide-react, Achievement, AchievementGrid(), AchievementGridProps, rarityConfig (+163 more)
+Nodes (243): recharts, LinhaFeedback, DIAS, LinhaDeRota, Periodo, TelemetriaDeNavegacao(), TopOffendersCardProps, ActivityByTypeCard() (+235 more)
 
-### Community 2 - "card.tsx"
+### Community 1 - "Button"
 Cohesion: 0.03
-Nodes (165): CreateApiKeyDialog(), IssuedCredentialDialog(), MetricsChartsProps, tooltipStyle, LinhaFeedback, ActivityByTypeCardProps, ActivityItem, AttendanceCharts() (+157 more)
+Nodes (214): AccessibilitySettingsProps, AnnouncementPublisher(), emptyForm, CelebrationManager(), AVAILABLE_PERMISSIONS, FORM_VAZIO, AddMemberDialogProps, DepartmentFormData (+206 more)
 
-### Community 3 - "react"
-Cohesion: 0.03
-Nodes (110): react, react-router-dom, ActivityByTypeCard(), AnalyticsStats, AnalyticsStatsCards(), AnalyticsStatsCardsProps, DuelCard, MobilePageLayout (+102 more)
-
-### Community 4 - "cn"
-Cohesion: 0.02
-Nodes (149): embla-carousel-react, input-otp, @radix-ui/react-context-menu, @radix-ui/react-hover-card, @radix-ui/react-menubar, @radix-ui/react-navigation-menu, @radix-ui/react-toast, AlertRow() (+141 more)
-
-### Community 5 - "@testing-library/react"
+### Community 2 - "cn"
 Cohesion: 0.01
-Nodes (80): 6. Banco de dados e RLS, @testing-library/jest-dom, @testing-library/react, @testing-library/user-event, GoalsManager(), NotificationQuietHoursCard(), paraBanco(), paraInput() (+72 more)
+Nodes (249): @radix-ui/react-accordion, @radix-ui/react-context-menu, @radix-ui/react-menubar, @radix-ui/react-navigation-menu, categoryStyles, PermissionModuleAccordion(), AttendanceCalendar(), AuditFilters() (+241 more)
 
-### Community 6 - "select.tsx"
-Cohesion: 0.03
-Nodes (107): AccessibilitySettingsProps, actionConfig, adminActions, AdminChangeHistory(), AuditAction, AuditLog, entityFilters, useAdminAuditLogs() (+99 more)
-
-### Community 7 - "useAuth"
+### Community 3 - "lucide-react"
 Cohesion: 0.02
-Nodes (117): 178. [P2] Testar os hooks de dados do dia a dia (useAuth, useShop, useQuests, useMissions, useKudos, useCheckins), 4. Limpar cache e sessao em todas as abas ao trocar/encerrar a conta, @tanstack/react-query, EvaluationCard(), BossWinRateGoalsCard(), MyCampaignBadgeCard(), CertificationsPanel(), ENPSSurveyWidget() (+109 more)
+Nodes (180): B11. Substituir useProfiles() (tabela inteira) nos widgets do dashboard por consultas por id, canvas-confetti, date-fns, framer-motion, lucide-react, Achievement, AchievementGrid(), AchievementGridProps (+172 more)
 
-### Community 8 - "client.ts"
-Cohesion: 0.03
-Nodes (83): otpauth, @supabase/supabase-js, CampaignTeamsPanelProps, LockoutStatus, usePushHistory(), PreferenceValues, supabase, usuarioDaSessao() (+75 more)
-
-### Community 9 - "ref_node_fs"
+### Community 4 - "vitest"
 Cohesion: 0.02
-Nodes (52): ref_node_fs, ref_node_path, atual, base, CONJUNTO_RAIZ, missing, REQUIRED_SECTIONS, JANELA_REAUTH_MS (+44 more)
+Nodes (88): ref_node_fs, ref_node_path, vitest, conectarOnlineManager(), Term, TERMS, tabs, painel (+80 more)
 
-### Community 10 - "App.tsx"
+### Community 5 - "react"
+Cohesion: 0.04
+Nodes (103): class-variance-authority, react, sonner, CreateApiKeyDialog(), CreateApiKeyDialogProps, IssuedCredentialDialog(), IssuedCredentialDialogProps, GoogleOAuthButtonProps (+95 more)
+
+### Community 6 - "react-router-dom"
 Cohesion: 0.02
-Nodes (99): 40. Aviso de alteracoes nao salvas tambem na navegacao interna (hoje so fechar/atualizar aba), Achievements, ActionPlans, AdminPanel, AdminSaudeNavegacao, AdminTelemetria, Announcements, ApiKeysAdmin (+91 more)
+Nodes (53): react-router-dom, @testing-library/react, @testing-library/user-event, AtRiskAlert(), NotificationQuietHoursCard(), paraBanco(), paraInput(), SurveyNotificationPreferences() (+45 more)
 
-### Community 11 - "Mentoria.tsx"
-Cohesion: 0.05
-Nodes (81): FORM_VAZIO, AddMemberDialogProps, DepartmentFormData, emptyForm, PRESET_COLORS, ACTION_LABEL, AuctionAdminTableProps, STATUS_LABEL (+73 more)
-
-### Community 12 - "BIDashboard.tsx"
-Cohesion: 0.04
-Nodes (58): recharts, AdminTabsList(), tabs, PermissionsManager(), RolePermissionsManager(), AnalyticsChartTabs(), AnalyticsChartTabsProps, AvatarCustomizerProps (+50 more)
-
-### Community 13 - "Shop.tsx"
-Cohesion: 0.04
-Nodes (76): 7. [P1] Validar preço do resgate no banco, não no cliente, 167. Sincronizar saldo e estoque entre abas apos resgate e ao voltar o foco, 7. Card de recompensa: CTA e motivo de bloqueio legiveis (saldo insuficiente/sem estoque), calculateTimeLeft(), CountdownTimer(), FlashSalesBanner(), FlashSalesBannerProps, PromotionCard (+68 more)
-
-### Community 14 - "useRBAC"
-Cohesion: 0.05
-Nodes (62): Como verificar, Política de navegação e histórico (etapa 35), AppSidebar, AppSidebarProps, MobileBottomNav, MobileBottomNavProps, NavItem, MobileDrawer() (+54 more)
-
-### Community 15 - "PageShell.tsx"
-Cohesion: 0.04
-Nodes (73): 56. [P2] Honrar ?redirect= (returnTo) depois do login, 200. Proteger dado digitado tambem na navegacao interna (useBlocker) e adotar nos formularios longos, 59. Unificar a cadeia de loaders do primeiro acesso (auth -> RBAC -> chunk -> hidratacao), B4. Breadcrumb dinamico com nome real da entidade (Trilha, Campanha, Webhook), B7. Guarda de rota: nao perder o destino quando a sessao expira durante o uso, ref_app_tsx_raw, @radix-ui/react-slot, AnimatedRoutes() (+65 more)
-
-### Community 16 - "trailsService.ts"
+### Community 7 - "client.ts"
 Cohesion: 0.03
-Nodes (68): BadgeDeNotificacoes(), CertificateActionsProps, ModuleViewerProps, TreeNode, TrailModuleEditorProps, LIMITE_DO_BADGE, useBadgeNaoLidas(), JANELA_AGRUPAMENTO_MS (+60 more)
+Nodes (90): 42. [P2] Ligas: contagem regressiva fixa '3D 14H' e barra de XP com teto 1000 fixo, ActivityReactionsProps, OrganizationSettings(), PermissionModuleAccordionProps, CertificateActions(), CertificateActionsProps, LeagueCard, SidebarLogo (+82 more)
 
-### Community 17 - "contracts/index.ts"
-Cohesion: 0.05
-Nodes (70): AdminAlertSchema, adminAlertsContract, AdminAlertsResponseSchema, aiCoachContract, AiCoachRequestSchema, AiCoachSuggestionsResponseSchema, AvailableTrailSchema, ChatMessageSchema (+62 more)
-
-### Community 18 - "progress.tsx"
-Cohesion: 0.03
-Nodes (70): 20. Guarda de 'alteracoes nao salvas' em formularios longos (QuestBuilder, admin) cobrindo Voltar in-app, AuthFormErrors, AuthView, LoginFormProps, TwoFactorVerify, DailyQuests, LuckyWheelHistory(), MetricProps (+62 more)
-
-### Community 19 - "formatNumber"
+### Community 8 - "Mentoria.tsx"
 Cohesion: 0.04
-Nodes (69): 75. Formatar numeros e datas sempre em pt-BR com helpers unicos, AnalyticsWidget(), renderCustomTooltip(), getRankIcon(), getRankStyles(), RankingCard(), LeagueCard, LeaderboardPlayer (+61 more)
+Nodes (101): dompurify, BulkActionsBar(), AssignDeptDialog(), AssignDeptDialogProps, AssignRoleDialog(), AssignRoleDialogProps, BulkAssignDeptDialog(), BulkAssignDeptDialogProps (+93 more)
 
-### Community 20 - "gerar.mjs"
+### Community 9 - "@tanstack/react-query"
+Cohesion: 0.03
+Nodes (84): 125. [P2] Calcular o ranking do usuário no banco em vez de baixar todos os profiles a cada 2 minutos, 144. Tornar o painel de acessibilidade alcancavel (hoje nao esta em nenhuma tela), 167. Sincronizar saldo e estoque entre abas apos resgate e ao voltar o foco, 179. Fazer resultado de quest e de usuario abrir o item certo (e respeitar o papel), 4. Limpar cache e sessao em todas as abas ao trocar/encerrar a conta, 7. Card de recompensa: CTA e motivo de bloqueio legiveis (saldo insuficiente/sem estoque), 6. Banco de dados e RLS, @tanstack/react-query (+76 more)
+
+### Community 10 - "useAuth"
+Cohesion: 0.03
+Nodes (91): 178. [P2] Testar os hooks de dados do dia a dia (useAuth, useShop, useQuests, useMissions, useKudos, useCheckins), 59. Unificar a cadeia de loaders do primeiro acesso (auth -> RBAC -> chunk -> hidratacao), @supabase/supabase-js, @testing-library/jest-dom, EvaluationCard(), BossContributorsCard(), MyCampaignBadgeCard(), CertificationsPanel() (+83 more)
+
+### Community 11 - "toast"
+Cohesion: 0.03
+Nodes (78): next-themes, CampaignCardProps, CampaignTeamsPanelProps, QuestsList(), getAccuracyColor(), QuizCategoryStats(), comTom, OpcoesDeAviso (+70 more)
+
+### Community 12 - "PageShell.tsx"
+Cohesion: 0.04
+Nodes (73): B4. Breadcrumb dinamico com nome real da entidade (Trilha, Campanha, Webhook), ref_app_tsx_raw, @radix-ui/react-slot, TituloDaAba(), mainNavItems, BotaoAtualizar(), executar(), GlobalBreadcrumbs() (+65 more)
+
+### Community 13 - "requestId.ts"
+Cohesion: 0.03
+Nodes (74): 194. MutationCache global para medir erro de mutation por tela (wrapper unico), @sentry/react, AdminAlertsPanel(), AICoachDialog(), PasskeyLogin(), CompetencyRadar(), TeamMemberCompetency, PasskeysPanel() (+66 more)
+
+### Community 14 - "App.tsx"
+Cohesion: 0.02
+Nodes (95): 40. Aviso de alteracoes nao salvas tambem na navegacao interna (hoje so fechar/atualizar aba), Achievements, ActionPlans, AdminPanel, AdminSaudeNavegacao, AdminTelemetria, Announcements, ApiKeysAdmin (+87 more)
+
+### Community 15 - "profilesService.ts"
+Cohesion: 0.03
+Nodes (76): 17. [P1] Progresso de missão é atestado pelo cliente e não respeita expiração/ativação, 76. [P2] Kudos: botão Enviar não fica desabilitado durante o envio (double-submit), B10. Atualizacao otimista com rollback visivel (hoje inexistente em todo o app), DailyQuests, DailyQuestsComponent(), DepartmentMissions(), ProfileKudosSection(), assinantesKudos (+68 more)
+
+### Community 16 - "WagerIntegrityCard.tsx"
+Cohesion: 0.05
+Nodes (75): FILTERS, REVIEW_LABEL, ReviewFilter, SEVERITY_STYLE, WagerIntegrityCard(), handleExport(), handleReview(), noteValue() (+67 more)
+
+### Community 17 - "AdminPanel.tsx"
+Cohesion: 0.03
+Nodes (73): alertIcons, severityBorders, severityColors, AdminMetricsDashboard(), COLORS, useAttendanceStats(), useQuizActivity(), useTrailEnrollments() (+65 more)
+
+### Community 18 - "AdminTelemetria.tsx"
+Cohesion: 0.04
+Nodes (59): AdminTabsList(), tabs, PermissionsManager(), categoryColors, moduleIcons, moduleLabels, roleIcons, RolePermissionsManager() (+51 more)
+
+### Community 19 - "contracts/index.ts"
+Cohesion: 0.05
+Nodes (69): 166. Push: clique abre a tela certa em vez de so focar uma aba qualquer, AdminAlertSchema, adminAlertsContract, AdminAlertsResponseSchema, aiCoachContract, AiCoachRequestSchema, AiCoachSuggestionsResponseSchema, AvailableTrailSchema (+61 more)
+
+### Community 20 - "StatsGrid.tsx"
+Cohesion: 0.04
+Nodes (70): 161. [P2] Corrigir 16 invalidações de queryKey ["profile"] que não casam com nenhuma query, 177. [P2] Criar teste de renderização das telas diárias (Auth, Index, Profile, Checkins, Leagues, Attendance), AchievementContainer(), DashboardFooter, DashboardLeftColumn, DashboardRightColumn, AnimatedCoinsIndicator(), AnimatedCoinsIndicatorProps (+62 more)
+
+### Community 21 - "useShop.ts"
+Cohesion: 0.04
+Nodes (58): PromotionCardProps, OfflineIndicator(), PromotionFormDialogProps, PromotionsManager, RewardFormDialogProps, RewardCard, RewardCardProps, baseReward (+50 more)
+
+### Community 22 - "button.tsx"
+Cohesion: 0.05
+Nodes (52): DemographicValuesPanel(), BoxDetailView(), BoxDetailViewProps, Evaluation, Profile, BOX_COLORS, getBoxIcon(), NineBoxMatrix() (+44 more)
+
+### Community 23 - "gerar.mjs"
 Cohesion: 0.03
 Nodes (68): AGG_KEYS, aliasesByBase, ALL, allDocs, ambiguos, apiHttp, args, banco (+60 more)
 
-### Community 21 - "trackEventos.ts"
-Cohesion: 0.06
-Nodes (51): Clique, CLIQUES_PARA_FRUSTACAO, ESPERA_DO_TOQUE_MORTO_MS, JANELA_DE_CLIQUES_MS, RAIO_DO_MESMO_ALVO_PX, useDeteccaoDeFrustracao(), hashDoExperimento(), OpcoesDoExperimento (+43 more)
-
-### Community 22 - "NotificationCenter.tsx"
+### Community 24 - "useQuests.ts"
 Cohesion: 0.04
-Nodes (53): mainNavItems, BolinhaDeNaoLidas(), ContagemDeNaoLidas(), ContagemDeNaoLidasCtx, NotificationCenter(), NotificationCenterProps, notificationIcons, NotificationItem (+45 more)
+Nodes (55): DeleteConfirmDialogProps, DepartmentFormDialogProps, QuestCardProps, QuestStatsModalProps, questKeys, useAssignQuest(), useMyAssignments(), useMyQuests() (+47 more)
 
-### Community 23 - "generate.py"
-Cohesion: 0.08
-Nodes (74): collections, hashlib, analyze_code_file(), balanced(), build_access(), build_audit(), build_dataflow(), chain() (+66 more)
-
-### Community 24 - "useProfiles.ts"
+### Community 25 - "ComboHistory.tsx"
 Cohesion: 0.05
-Nodes (57): 161. [P2] Corrigir 16 invalidações de queryKey ["profile"] que não casam com nenhuma query, AchievementContainer(), AnimatedCoinsIndicator(), AnimatedCoinsIndicatorProps, AnimatedFireIndicator(), AnimatedFireIndicatorProps, AnimatedLevelIndicator(), AnimatedLevelIndicatorProps (+49 more)
+Nodes (58): chartConfig, ComboHistory(), ComboIndicator(), ComboIndicatorProps, ComboExplosion(), ComboExplosionProps, Particle, TIER_COLORS (+50 more)
 
-### Community 25 - "profilesService.ts"
+### Community 26 - "NotificationCenter.tsx"
 Cohesion: 0.04
-Nodes (53): DeleteConfirmDialogProps, DepartmentFormDialogProps, questKeys, useAssignQuest(), useMyAssignments(), useMyQuests(), CompositeTypes, Constants (+45 more)
+Nodes (41): MobileHeader(), BolinhaDeNaoLidas(), ContagemDeNaoLidas(), ContagemDeNaoLidasCtx, NotificationCenter(), NotificationCenterProps, notificationIcons, NotificationItem (+33 more)
 
-### Community 26 - "GlobalSearch.tsx"
-Cohesion: 0.06
-Nodes (49): GlobalSearch(), GlobalSearchProps, ROTAS_LEGADAS, AcaoDaBusca, ACOES_DA_BUSCA, acoesVisiveis(), DestinoDaBusca, destinosVisiveis() (+41 more)
+### Community 27 - "generate.py"
+Cohesion: 0.08
+Nodes (72): collections, analyze_code_file(), balanced(), build_access(), build_audit(), build_dataflow(), chain(), collect_existing_docs() (+64 more)
 
-### Community 27 - "vitest"
-Cohesion: 0.03
-Nodes (34): vitest, rolarParaOAlvoDoHash(), arquivo, Res, st, db, ok(), Res (+26 more)
+### Community 28 - "PersonalStats.tsx"
+Cohesion: 0.05
+Nodes (57): AttendanceCalendarProps, DayInfo, AttendanceModule(), BehavioralBadgesWidget(), ProfileAchievements(), AchievementHistoryItem, DifficultyDataItem, PersonalStatsCharts() (+49 more)
 
-### Community 28 - "ref_https"
+### Community 29 - "kudosDestinatarioEEnvio.test.tsx"
+Cohesion: 0.02
+Nodes (41): PeerRecognition, adminService, db, dep, arquivo, Res, st, db (+33 more)
+
+### Community 30 - "ref_https"
 Cohesion: 0.08
 Nodes (47): ref_https, AlertResult, UserMetrics, AttendanceStreakItem, CompetencyData, KudosItem, ModuleProgressItem, ProfileItem (+39 more)
 
-### Community 29 - "AccessibilityProvider.tsx"
-Cohesion: 0.04
-Nodes (33): 95. [P2] Respeitar prefers-reduced-motion no framer-motion (245 arquivos, 153 loops infinitos), AccessibilityContext, AccessibilityContextType, AccessibilityProvider, AccessibilitySettings, defaultSettings, foiEscolhidoNaMao(), lerEscolhasManuais() (+25 more)
+### Community 31 - "snapshot.py"
+Cohesion: 0.08
+Nodes (62): Connection, decimal, hashlib, psycopg, psycopg_rows, build_function_callers(), _cursor_para(), excluded_sql() (+54 more)
 
-### Community 30 - "dependencies"
+### Community 32 - "dependencies"
 Cohesion: 0.03
 Nodes (64): dependencies, canvas-confetti, class-variance-authority, clsx, cmdk, date-fns, dompurify, embla-carousel-react (+56 more)
 
-### Community 31 - "main"
+### Community 33 - "main"
 Cohesion: 0.07
 Nodes (50): Any, Exception, api(), api_consulta(), api_section(), ApiConnection, _ApiCursor, approx() (+42 more)
 
-### Community 32 - "snapshot.py"
-Cohesion: 0.08
-Nodes (60): Connection, decimal, psycopg, psycopg_rows, build_function_callers(), _cursor_para(), excluded_sql(), get_columns() (+52 more)
+### Community 34 - "package.json"
+Cohesion: 0.03
+Nodes (58): engines, node, lint-staged, *.json, *.{ts,tsx}, name, packageManager, private (+50 more)
 
-### Community 33 - "hooksDados178.test.tsx"
-Cohesion: 0.04
-Nodes (50): 17. [P1] Progresso de missão é atestado pelo cliente e não respeita expiração/ativação, Anexo B — achados descartados na verificação, B10. Corrigir CSS global que apaga o contorno de foco (classe keyboard-navigation nunca é aplicada), B11. Substituir useProfiles() (tabela inteira) nos widgets do dashboard por consultas por id, B12. Filtrar/limitar as assinaturas realtime que invalidam queries para todos os clientes, B13. Cache de Workbox guarda respostas autenticadas do Supabase por URL, sem limpar no logout, B14. offline.html nunca e usado como fallback: navegacao sem rede cai no index.html e a pagina promete recursos inexistentes, B15. Missões: calcular período e 'hoje' em America/Sao_Paulo, não em UTC (+42 more)
-
-### Community 34 - "Providers.tsx"
+### Community 35 - "predictionAdmin.ts"
 Cohesion: 0.06
-Nodes (45): 92. [P2] Associar label a input no formulário de login/cadastro e adicionar autocomplete, 128. Formularios de login/cadastro: label associada ao input, autocomplete e aria-invalid, AuthFormContent(), InputField(), LanguageSelector, LanguageSelectorProps, I18nBridge(), ProvidersProps (+37 more)
+Nodes (54): CreateMarketDialog(), dadosDoMercadoCopiado(), defaultLocksAt(), GoalBetDialog(), toLocalInput(), PredictionAdminRow(), PredictionOverviewCardsProps, useCreatePredictionMarket() (+46 more)
 
-### Community 35 - "opinionChannel.ts"
+### Community 36 - "opinionChannel.ts"
 Cohesion: 0.06
 Nodes (55): OpinionCardProps, OpinionTreatmentDialog(), OpinionTreatmentDialogProps, reportError(), useCreateOpinion(), useGenerateOpinionActionPlan(), useOpinionFeed(), useOpinionResponses() (+47 more)
 
-### Community 36 - "package.json"
-Cohesion: 0.04
-Nodes (55): engines, node, lint-staged, *.json, *.{ts,tsx}, name, packageManager, private (+47 more)
+### Community 37 - "GlobalSearch.tsx"
+Cohesion: 0.08
+Nodes (45): CommandPalette(), GlobalSearch(), GlobalSearchProps, ROTAS_LEGADAS, MobileDrawerProps, acoesVisiveis(), destinosVisiveis(), lerEscopo() (+37 more)
 
-### Community 37 - "showErrorToast"
-Cohesion: 0.06
-Nodes (46): B3. Criar um mapeador central de PostgrestError (23505, 42501, PGRST116) e usá-lo nos fluxos do dia a dia, ActivityReactionsProps, PenaltyRulesManager(), PositionsManager(), activityReactionsKeys, useApplyPenalty(), useAssignUserPosition(), useCompleteTaskScore() (+38 more)
+### Community 38 - "useTrails.ts"
+Cohesion: 0.05
+Nodes (45): ModuleViewerProps, buildDependencyTree(), TrailDependencyTree(), TreeNode, TrailModuleEditorProps, bossBattleKeys, useBossBattles(), useExpireBossBattle() (+37 more)
 
-### Community 38 - "AdminTelemetria.tsx"
+### Community 39 - "mobile/index.ts"
 Cohesion: 0.06
-Nodes (47): @radix-ui/react-popover, react-day-picker, SatisfacaoPorRotaCard(), TelemetriaDeNavegacao(), COLORS, _SEVERITY_COLORS, TelemetryCharts(), TelemetryChartsProps (+39 more)
+Nodes (44): GestureDirection, GestureHandler, GestureHandlerProps, useHapticClick(), withHapticFeedback(), MobilePageLayoutProps, MobileCardSkeleton(), MobileFeedSkeleton() (+36 more)
 
-### Community 39 - "attendanceService.ts"
+### Community 40 - "exportReports.ts"
 Cohesion: 0.06
-Nodes (41): QuizDailyRanking(), quizKeys, useDailyQuizRanking(), deslocarDia(), diaAnterior(), diaLocal(), diaSeguinte(), FORMATADOR (+33 more)
-
-### Community 40 - "UsersManager.tsx"
-Cohesion: 0.06
-Nodes (44): BulkActionsBar(), AssignDeptDialog(), AssignDeptDialogProps, AssignRoleDialog(), BulkAssignDeptDialog(), BulkAssignDeptDialogProps, BulkAssignRoleDialog(), BulkRemoveDeptsConfirm() (+36 more)
+Nodes (48): 2. [P1] Escapar HTML no export de relatório em PDF (document.write em janela same-origin), useCompletionTrend(), useDepartmentPerformance(), useEngagementMetrics(), useQuestDifficultyDistribution(), useStrugglingAreas(), useTopQuests(), useWeeklyEngagement() (+40 more)
 
 ### Community 41 - "20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql"
 Cohesion: 0.06
 Nodes (52): idx_geo_access_logs_allowed, idx_geo_access_logs_country, idx_geo_access_logs_created, idx_geo_access_logs_user_id, idx_geo_blocking_rules_allowed, idx_geo_blocking_rules_created_by, idx_user_demographic_values_attribute_id, idx_user_permission_groups_permission_group_id (+44 more)
 
-### Community 42 - "useKudos.ts"
-Cohesion: 0.06
-Nodes (41): 42. [P2] Ligas: contagem regressiva fixa '3D 14H' e barra de XP com teto 1000 fixo, ActivityComments, CreateDuelDialog, DuelCardProps, TeamChallengesComponent(), showUndoToast(), activityCommentsKeys, useActivityComments() (+33 more)
-
-### Community 43 - "useIsMobile"
-Cohesion: 0.05
-Nodes (50): 127. Fazer os Skip Links realmente pularem para o conteudo, a navegacao e a busca, 162. Formularios em dialogo no celular: rodape fixo e rolagem interna (RewardFormDialog e similares), 76. Dialog com altura maxima e rolagem interna (e folha inferior no celular), B8. Trocar o Suspense global por fallback so na area de conteudo, vaul, AtalhosDePulo(), MobileGlobalComponents(), colorClasses (+42 more)
-
-### Community 44 - "lib.mjs"
+### Community 42 - "lib.mjs"
 Cohesion: 0.12
 Nodes (49): ref_node_events, ref_node_module, acquire(), activeChildren, checked(), commitWithHooks(), dependencyFingerprint(), digest() (+41 more)
 
-### Community 45 - "exportReports.ts"
+### Community 43 - "CampaignNotificationPreferences.tsx"
+Cohesion: 0.07
+Nodes (44): CampaignNotificationPreferences(), CampaignPrefKey, Channel, CHANNELS, DEFAULTS, FALLBACK, ROWS, TYPES (+36 more)
+
+### Community 44 - "demographicsService.ts"
 Cohesion: 0.06
-Nodes (45): 2. [P1] Escapar HTML no export de relatório em PDF (document.write em janela same-origin), useCompletionTrend(), useDepartmentPerformance(), useEngagementMetrics(), useQuestDifficultyDistribution(), useStrugglingAreas(), useTopQuests(), useWeeklyEngagement() (+37 more)
+Nodes (41): DemographicAttributesManager(), FormState, paraForm(), AtributoCampo(), doValorSalvo(), igual(), MyDemographicValuesCard(), normalizarRascunho() (+33 more)
 
-### Community 46 - "mobile/index.ts"
-Cohesion: 0.06
-Nodes (41): GestureDirection, GestureHandler, GestureHandlerProps, useHapticClick(), withHapticFeedback(), LazyImage, LazyImageProps, MobileInput (+33 more)
+### Community 45 - "BoardChallengeReport.tsx"
+Cohesion: 0.09
+Nodes (38): BoardChallengeReport(), BoardChallengeReportProps, DIFFICULTY_LABEL, DIFFICULTY_VARIANT, FLAG_LABEL, useBoardChallengeStats(), analyzeChallenge(), AnalyzedChallenge (+30 more)
 
-### Community 47 - "AdminPanel.tsx"
-Cohesion: 0.05
-Nodes (43): alertIcons, severityBorders, severityColors, AdminMetricsDashboard(), COLORS, useAttendanceStats(), useQuizActivity(), useTrailEnrollments() (+35 more)
-
-### Community 48 - "goalBetting.ts"
+### Community 46 - "engagementDiagnosticsService.ts"
 Cohesion: 0.08
-Nodes (39): GoalBetDialog(), toLocalInput(), useGoalBetSuggestion(), useCreatePredictionMarket(), displayName(), extractGoalBetCampaignName(), GOAL_ACHIEVED_PERCENT, GoalBetOption (+31 more)
+Nodes (37): FactorListProps, FactorRankingProps, PillarHeatmap(), PillarHeatmapProps, ScoreBadge(), ScoreBadgeProps, ActionPlanCardProps, useGenerateActionPlanFromFactor() (+29 more)
 
-### Community 49 - "nr1RiskService.ts"
-Cohesion: 0.10
-Nodes (36): Nr1RiskMatrix(), Nr1RiskMatrixProps, RiskLevelBadge(), RiskLevelBadgeProps, useGenerateNr1ActionPlan(), useNr1RiskMatrix(), useNr1Summary(), buildNr1ExportRows() (+28 more)
+### Community 47 - "PredictionMarketRow"
+Cohesion: 0.08
+Nodes (32): CreateMarketDialogProps, GoalBetCountdownBadgeProps, dateLabel(), GoalBetHistoryPanel(), GoalBetHistoryPanelProps, num(), pct(), MyGoalBetPosition() (+24 more)
+
+### Community 48 - "validation.ts"
+Cohesion: 0.09
+Nodes (40): Contratos e validação (422 único), EdgeContract, CONTRACTS, EDGE_FUNCTION_NAMES, supabase_functions_shared_contracts_index_edgecontract, passkeyAuthContract, PasskeyAuthRequest, PasskeyAuthRequestSchema (+32 more)
+
+### Community 49 - "useKeyboardShortcuts.ts"
+Cohesion: 0.07
+Nodes (27): 191. Confirmar e ativar o Sentry em producao com release e source maps, AccessibilitySettings, JANELA_DO_G_MS, KeyboardShortcut, OVERLAYS_NAO_ARIA, SELETOR_DE_DIGITACAO, SEM_PAPEIS, ShortcutGroup (+19 more)
 
 ### Community 50 - "ref_node_child_process"
 Cohesion: 0.06
@@ -1108,2397 +1098,2377 @@ Nodes (31): ref_node_assert, ref_node_child_process, ref_node_os, ref_node_test,
 Cohesion: 0.13
 Nodes (42): ref_node_crypto, ref_node_string_decoder, acquire(), acquireGlobal(), active, adoptInitial(), assertResources(), atomic() (+34 more)
 
-### Community 52 - "useAdminUsers.ts"
+### Community 52 - "tournamentBracket.ts"
 Cohesion: 0.07
-Nodes (41): BulkActionsBarProps, AssignRoleDialogProps, BulkAssignRoleDialogProps, BulkRemoveRoleConfirmProps, RemoveRoleConfirmProps, UserRowProps, UsersManager(), AccessControl() (+33 more)
+Nodes (40): participantLabel(), TournamentBracketView(), TournamentBracketViewProps, tournamentKeys, useInvalidateTournaments(), useJoinTournament(), useReportMatch(), useStartTournament() (+32 more)
 
-### Community 53 - "CampaignNotificationPreferences.tsx"
+### Community 53 - "AuditLogs.tsx"
 Cohesion: 0.07
-Nodes (39): CampaignNotificationPreferences(), CampaignPrefKey, Channel, CHANNELS, DEFAULTS, FALLBACK, ROWS, TYPES (+31 more)
+Nodes (32): 38. Filtro de categoria da Loja e busca de logs na URL (padrao em varias telas), 47. Link compartilhavel de qualquer tela: botao 'Copiar link' e estados de detalhe na URL, actionLabels, AuditPagination(), AuditTable(), SavedFiltersBar(), SavedFiltersBarProps, ProfileActivityTimeline() (+24 more)
 
-### Community 54 - "useKeyboardShortcuts.ts"
-Cohesion: 0.07
-Nodes (27): 121. Aviso ao sair de formulario preenchido: navegacao interna e fechar dialogo, nao so recarregar aba, 191. Confirmar e ativar o Sentry em producao com release e source maps, 92. Fazer bordas de campos e switch atingirem 3:1 (tokens --input e --border), B17. Confirmar descarte ao fechar dialogos de formulario com dados (Esc, clique fora, Cancelar), AccessibilitySettings, JANELA_DO_G_MS, KeyboardShortcut, OVERLAYS_NAO_ARIA (+19 more)
+### Community 54 - "validations.ts"
+Cohesion: 0.05
+Nodes (41): aiCoachMessageSchema, commentSchema, createStringSchema(), DepartmentData, departmentSchema, displayNameSchema, emailSchema, forgotPasswordSchema (+33 more)
 
 ### Community 55 - "20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
 Cohesion: 0.05
 Nodes (25): public.check_boss_win_rate_alerts_impl(), public.generate_certificate_code(), public.get_passkeys_by_email(), public.get_push_outbox_health(), public.get_sequence_procedure_stats(), public.get_wager_leaderboard(), public.join_tournament(), public.list_wager_questions() (+17 more)
 
-### Community 56 - "DashboardHeader.tsx"
-Cohesion: 0.08
-Nodes (32): 125. [P2] Calcular o ranking do usuário no banco em vez de baixar todos os profiles a cada 2 minutos, AICoachDialog(), DashboardFooter, DashboardHeader, DashboardHeaderProps, DashboardLeftColumn, DashboardRightColumn, MobileHidingHeader (+24 more)
-
-### Community 57 - "demographicsService.ts"
-Cohesion: 0.07
-Nodes (38): DemographicAttributesManager(), FormState, paraForm(), DemographicValuesPanel(), AtributoCampo(), doValorSalvo(), igual(), MyDemographicValuesCard() (+30 more)
-
-### Community 58 - "PredictionMarketRow"
-Cohesion: 0.09
-Nodes (28): CreateMarketDialogProps, dateLabel(), GoalBetHistoryPanel(), GoalBetHistoryPanelProps, num(), pct(), MyGoalBetPositionProps, PredictionAdminRowProps (+20 more)
-
-### Community 59 - "GlobalErrorBoundary.tsx"
-Cohesion: 0.09
-Nodes (28): 59. [P2] Resetar o ErrorBoundary global ao mudar de rota, 73. [P2] Loja: falha ao carregar produtos aparece como 'Módulos Indisponíveis / em manutenção', 84. [P2] Criar componente ErrorState com retry e usá-lo nas páginas (hoje só 3 de 87 tratam isError), 192. Reportar ao Sentry o erro capturado pelo GlobalErrorBoundary e mostrar codigo de suporte, 58. Recuperar de falha de chunk (deploy novo) com retry e tela especifica, react-error-boundary, App(), lazyComCarregador() (+20 more)
-
-### Community 60 - "boardStats.ts"
-Cohesion: 0.10
-Nodes (33): BoardChallengeReport(), BoardLeaderboard(), analyzeChallenge(), AnalyzedChallenge, BoardChallengeReport, BoardChallengeStatRow, BoardMedal, buildChallengeReport() (+25 more)
-
-### Community 61 - "PredictionMarketsPage.tsx"
-Cohesion: 0.09
-Nodes (34): CampaignGoalBetPanel(), CampaignGoalBetPanelProps, GoalBetExposureAlert(), GoalBetExposureAlertProps, GoalBetFilterBar(), GoalBetSearchInput(), MyGoalBetPosition(), OracleLeaderboard() (+26 more)
-
-### Community 62 - "DashboardLeftColumn.tsx"
-Cohesion: 0.05
-Nodes (36): DailyQuestsLazy, LazyWidget, LazyWidgetProps, DepartmentMissionsLazy, PeerRecognitionLazy, _containerVariants, itemVariants, slideInLeftVariants (+28 more)
-
-### Community 63 - "OnboardingTourContext.tsx"
-Cohesion: 0.08
-Nodes (34): 177. [P2] Criar teste de renderização das telas diárias (Auth, Index, Profile, Checkins, Leagues, Attendance), TourLauncher, allTours, dashboardTour, goalsTour, trailsTour, OnboardingTourContext, OnboardingTourContextType (+26 more)
-
-### Community 64 - "clientUpdatePayloads.test.ts"
-Cohesion: 0.07
-Nodes (28): 51. [P2] Mesma troca de fuso nos demais serviços que usam toISOString().split('T') (check-in, combo, quiz, humor, semana), ChallengeWithProfiles, VictoryData, AvatarCategory, AvatarItem, AvatarItemWithOwnership, AvatarRarity, avatarService (+20 more)
-
-### Community 65 - "coletaDeEventos.ts"
-Cohesion: 0.08
-Nodes (33): @sentry/react, aoSair(), credenciaisDeSaida(), enviarPendentes(), Estado, iniciarColetaDeEventos(), INTERVALO_DE_FLUSH_MS, larguraAtual() (+25 more)
-
-### Community 66 - "useHaptics"
+### Community 56 - "apiKeysService.ts"
 Cohesion: 0.06
-Nodes (37): Achievement, AchievementContainerProps, AchievementToast(), AchievementToastProps, iconMap, LevelUpCelebration(), LevelUpProps, rarityColors (+29 more)
+Nodes (40): 111. Exigir confirmacao (ou undo) antes de revogar chave de API, 112. Resgate na loja: fechar o dialogo so quando o servidor confirmar, e travar fechamento durante o envio, 113. Aprovar, entregar e estornar resgate com resumo, motivo obrigatorio no estorno e confirmacao da 2a aprovacao, 114. Confirmar 'Limpar todas' as notificacoes com contagem e undo, 115. Sucesso de resgate que diz o que mudou e qual o proximo passo, 116. Fortalecer UndoToast: tempo suficiente, acessibilidade e aplicar nos itens reversiveis, 117. Toast de check-in/check-out com horario registrado e proximo passo, 118. Kudos: previa de destinatario e consequencia antes de enviar, e XP real no sucesso (+32 more)
 
-### Community 67 - "test_snapshot.py"
+### Community 57 - "useIsMobile"
+Cohesion: 0.06
+Nodes (41): 127. Fazer os Skip Links realmente pularem para o conteudo, a navegacao e a busca, 162. Formularios em dialogo no celular: rodape fixo e rolagem interna (RewardFormDialog e similares), 76. Dialog com altura maxima e rolagem interna (e folha inferior no celular), vaul, AtalhosDePulo(), MobileGlobalComponents(), colorClasses, FABAction (+33 more)
+
+### Community 58 - "LuckyWheelPayoutPanel.tsx"
+Cohesion: 0.07
+Nodes (37): LuckyWheelPayoutPanel(), MetricProps, numberFormat, percentFormat, PERIODS, SectorRow(), STATUS_META, useLuckyWheelSpins() (+29 more)
+
+### Community 59 - "useDevelopmentPlans.ts"
+Cohesion: 0.07
+Nodes (28): 51. [P2] Mesma troca de fuso nos demais serviços que usam toISOString().split('T') (check-in, combo, quiz, humor, semana), useCreateDevelopmentPlan(), ChallengeWithProfiles, VictoryData, Celebration, CelebrationInsert, celebrationsService, ACTION_TYPES (+20 more)
+
+### Community 60 - "NavigationGuardContext.tsx"
+Cohesion: 0.06
+Nodes (22): 156. Guardar navegacao interna (links, menu, voltar) em formularios sujos, nao so o fechamento da aba, ref_virtual_pwa_register, AtualizacaoDoApp(), Interceptador, NavigationGuardContext, NavigationGuardProvider(), NavigationGuardValue, NEUTRA (+14 more)
+
+### Community 61 - "useNotifications.ts"
+Cohesion: 0.07
+Nodes (32): FiltroDeNotificacoes, ListaDeNotificacoes(), JANELA_AGRUPAMENTO_MS, notificationKeys, ROTULO_GRUPO, rotuloAgrupado(), TEMPO_DESFAZER_MS, useExclusaoAdiadaDeNotificacoes() (+24 more)
+
+### Community 62 - "useRBAC"
+Cohesion: 0.08
+Nodes (37): B6. Fazer requiredRole respeitar hierarquia (admin satisfaz manager), BulkActionsBarProps, UserRowProps, ExecutiveReportPreferenceToggle(), AccessControl(), AccessControlProps, RequireAdmin(), RequireLevel() (+29 more)
+
+### Community 63 - "predictionMarketService.ts"
+Cohesion: 0.07
+Nodes (32): CampaignGoalBetPanel(), CampaignGoalBetPanelProps, predictionKeys, useMyPredictionStakes(), useOracleAggregates(), usePredictionAdminEvents(), usePredictionMarkets(), goalBetMarketsForCampaign() (+24 more)
+
+### Community 64 - "MobileBottomNav.tsx"
+Cohesion: 0.10
+Nodes (27): MobileBottomNav, MobileBottomNavProps, NavItem, LinkAnimado, LinkDeMenu, SidebarFooterProps, NavItem, SidebarNavGroup (+19 more)
+
+### Community 65 - "test_snapshot.py"
 Cohesion: 0.07
 Nodes (29): argparse, contextlib, datetime, importlib_util, io, json, os, pathlib (+21 more)
 
-### Community 68 - ".collect"
+### Community 66 - "GlobalErrorBoundary.tsx"
+Cohesion: 0.10
+Nodes (26): 59. [P2] Resetar o ErrorBoundary global ao mudar de rota, 73. [P2] Loja: falha ao carregar produtos aparece como 'Módulos Indisponíveis / em manutenção', 192. Reportar ao Sentry o erro capturado pelo GlobalErrorBoundary e mostrar codigo de suporte, react-error-boundary, App(), lazyComCarregador(), ErrorBoundary, Props (+18 more)
+
+### Community 67 - ".collect"
 Cohesion: 0.14
 Nodes (10): function(), migration(), 24 sequências: seção × histórico/SQL disponível × repetição × recuperação., Credencial que nao le mais o banco nao pode virar snapshot verde com dado velho., SnapshotCredencialMortaTests, SnapshotFailureMatrixTests, SnapshotFixture, SnapshotHeartbeatTests (+2 more)
 
-### Community 69 - "Bloco 11 — Instrumentação, KPIs e validação"
-Cohesion: 0.05
-Nodes (38): 165. Corrigir atalhos de pagina da busca que caem em 404 (/achievements, /shop), 166. Push: clique abre a tela certa em vez de so focar uma aba qualquer, 168. Historico de busca por usuario e com os termos, nao so itens abertos, 169. Eliminar SWs de push orfaos com mapa de rotas quebrado (sw.js, sw-push.js), 170. Toast de notificacao em tempo real com acao 'Ver' e sem poluir, 171. Reconectar tempo real e atualizar dados ao voltar do segundo plano (PWA/mobile), 172. Mostrar a busca no mobile fora do drawer e dar feedback de lista vazia/erro, 173. Ampliar o escopo da busca: telas, acoes e prefixos, filtrados por papel (+30 more)
-
-### Community 70 - "requestId.ts"
-Cohesion: 0.11
-Nodes (32): 194. MutationCache global para medir erro de mutation por tela (wrapper unico), AdminAlertsPanel(), CompetencyRadar(), AdminAlert, useAdminAlerts(), isCoachUsable(), Message, tokenAtual() (+24 more)
-
-### Community 71 - "toast"
+### Community 68 - "send-campaign-push/index.ts"
 Cohesion: 0.06
-Nodes (33): Contexto verificado, Detalhes técnicos, Fora de escopo (a confirmar depois), Item 1 — Motor de ingestão de resultados (planilha + API), Item 2 — Metas coletivas por equipe, Item 3 — Governança de resgate + análise por IA, Item 4 — Validação, Plano — executar um item de cada vez (+25 more)
+Nodes (23): ref_npm_supabase, ref_npm_web_push_3_6_7, AI_TOOL_SCHEMA, AICourseSchema, Pair, PAIRS, SLO, Surface (+15 more)
 
-### Community 72 - "sonner.tsx"
-Cohesion: 0.07
-Nodes (27): next-themes, comTom, OpcoesDeAviso, Toaster(), ToasterProps, ToastOptions, ToastTone, TOM_DA_VARIANTE (+19 more)
-
-### Community 73 - "predictionAdmin.ts"
+### Community 69 - "luckyWheelPayoutHistory.ts"
 Cohesion: 0.08
-Nodes (34): CreateMarketDialog(), dadosDoMercadoCopiado(), defaultLocksAt(), PredictionAdminRow(), PredictionOverviewCardsProps, useTransitionPredictionMarket(), GoalBetBuildResult, canPerform() (+26 more)
+Nodes (31): LuckyWheelPayoutTrend(), shortDate(), useLuckyWheelPayoutSnapshots(), buildPayoutTrend(), buildPayoutTrendCsv(), cell(), csvLine(), daysBetween() (+23 more)
 
-### Community 74 - "Database"
-Cohesion: 0.06
-Nodes (28): Database, PostmortemAction, PostmortemActionInsert, postmortemActionsService, PostmortemActionUpdate, BlockedIP, BlockedIPInsert, BlockedIPRow (+20 more)
-
-### Community 75 - "validations.ts"
-Cohesion: 0.06
-Nodes (36): aiCoachMessageSchema, commentSchema, createStringSchema(), DepartmentData, departmentSchema, displayNameSchema, forgotPasswordSchema, GiveKudosData (+28 more)
-
-### Community 76 - "validation.ts"
-Cohesion: 0.11
-Nodes (32): Contratos e validação (422 único), query(), passkeyAuthContract, PasskeyAuthRequest, PasskeyAuthRequestSchema, PasskeyAuthResponseSchema, PasskeyOptionsResponseSchema, PasskeyVerifyResponseSchema (+24 more)
-
-### Community 77 - "campaignImport.ts"
-Cohesion: 0.10
-Nodes (33): CampaignImportDialog(), CampaignReconciliationPanel(), ReconciliationRow(), buildDedupeKey(), buildDirectoryIndex(), buildReconciliationReport(), buildResultRows(), detectColumns() (+25 more)
-
-### Community 78 - "sequenceProcedureStats.ts"
+### Community 70 - "MillionaireQuiz.tsx"
 Cohesion: 0.09
-Nodes (32): jspdf, jspdf-autotable, SequenceProcedureStatsCard(), useSequenceProcedureStats(), exportBoardChallengePdf(), asArray(), asRecord(), formatDuration() (+24 more)
+Nodes (33): AIQuestionGenerator(), AudienceHelp(), CHECKPOINTS, formatPrize(), GameOverScreen(), PhoneHelp(), PRIZE_LADDER, PrizeLadder() (+25 more)
 
-### Community 79 - "NavigationGuardContext.tsx"
+### Community 71 - "QuestBuilder"
+Cohesion: 0.06
+Nodes (26): 8. Fazer o QuestBuilder abrir rascunho e quest existente via ?edit=, lerSempre(), RascunhoGravado, RascunhoSalvo, useDraftAutosave(), useCreateQuest(), useQuest(), useUpdateQuest() (+18 more)
+
+### Community 72 - "menus.tsx"
+Cohesion: 0.09
+Nodes (28): AppSidebar, AppSidebarProps, AcaoDaBusca, ACOES_DA_BUSCA, DestinoDaBusca, EscopoDaBusca, PapelMinimo, RecompensaBuscavel (+20 more)
+
+### Community 73 - "AvatarCustomizer.tsx"
+Cohesion: 0.10
+Nodes (30): AvatarCustomizer(), AvatarCustomizerProps, categoryConfig, rarityColors, rarityLabels, AvatarCollectionPreview(), AvatarCollectionPreviewProps, AvatarPreview() (+22 more)
+
+### Community 74 - "MyNineBoxWidget.tsx"
 Cohesion: 0.08
-Nodes (18): ref_virtual_pwa_register, AtualizacaoDoApp(), Interceptador, NavigationGuardContext, NavigationGuardProvider(), NavigationGuardValue, NEUTRA, useNavigationGuardContext() (+10 more)
+Nodes (27): BOX_COLORS, getBoxIcon(), MyNineBoxWidget(), useCreateNineBoxEvaluation(), useLatestNineBoxEvaluation(), ActionData, fetchPDIAlerts(), NineBoxEvaluation (+19 more)
 
-### Community 80 - "automation.mjs"
+### Community 75 - "OnboardingTourContext.tsx"
+Cohesion: 0.10
+Nodes (30): TourLauncher, allTours, dashboardTour, goalsTour, trailsTour, OnboardingTourContext, OnboardingTourContextType, OnboardingTourProvider() (+22 more)
+
+### Community 76 - "campaignImport.ts"
+Cohesion: 0.10
+Nodes (33): CampaignImportDialog(), CampaignReconciliationPanel(), buildDedupeKey(), buildDirectoryIndex(), buildReconciliationReport(), buildResultRows(), buildResultRowsIncremental(), detectColumns() (+25 more)
+
+### Community 77 - "SearchResultsList.tsx"
+Cohesion: 0.08
+Nodes (31): cmdk, fuse.js, @radix-ui/react-dialog, CommandItemData, HighlightLabel(), CategoryFilter, getCategoryLabel(), getDifficultyColor() (+23 more)
+
+### Community 78 - "automation.mjs"
 Cohesion: 0.18
 Nodes (36): adapter(), appendExclude(), APPROVED, atomic(), command(), digest(), doctor(), EVENTS (+28 more)
 
-### Community 81 - "climateBenchmark.ts"
+### Community 79 - "climateBenchmark.ts"
 Cohesion: 0.11
 Nodes (32): BenchmarkComparison(), BenchmarkComparisonProps, BENCHMARK_COMPANY_SIZES, BENCHMARK_INDUSTRIES, BENCHMARK_POSITION_CLASS, BENCHMARK_POSITION_LABEL, BenchmarkCompanySize, benchmarkFallbackChain() (+24 more)
 
-### Community 82 - "engagementDiagnosticsService.ts"
-Cohesion: 0.10
-Nodes (26): FactorListProps, FactorRankingProps, META, NpsCards(), npsTone(), PillarHeatmap(), PillarHeatmapProps, ScoreBadge() (+18 more)
-
-### Community 83 - "luckyWheelPayout.ts"
-Cohesion: 0.08
-Nodes (32): LuckyWheelPayoutPanel(), useLuckyWheelAdminPrizes(), useLuckyWheelSpins(), buildPayoutCsv(), buildPayoutReport(), csvLine(), DailyPayout, DEFAULTS (+24 more)
-
-### Community 84 - "luckyWheelBudgetWhatIf.ts"
+### Community 80 - "luckyWheelBudgetWhatIf.ts"
 Cohesion: 0.12
 Nodes (31): formatValue(), LuckyWheelWindowComparison(), BudgetAuditEntry, DEFAULT_COINS_PER_SPIN_BUDGET, fetchBudgetHistory(), fetchRemoteBudget(), loadBudget(), MAX_COINS_PER_SPIN_BUDGET (+23 more)
 
-### Community 85 - "SearchResultsList.tsx"
-Cohesion: 0.09
-Nodes (30): 180. Botao Voltar do celular fecha o modal/folha em vez de sair da pagina, 1. Corrigir atalhos da busca global que levam ao 404 e padronizar slugs de rota, cmdk, fuse.js, @radix-ui/react-dialog, CommandItemData, HighlightLabel(), CategoryFilter (+22 more)
-
-### Community 86 - "AuditLogs.tsx"
-Cohesion: 0.08
-Nodes (26): 38. Filtro de categoria da Loja e busca de logs na URL (padrao em varias telas), actionLabels, AuditFilters(), AuditPagination(), AuditTable(), SavedFiltersBar(), SavedFiltersBarProps, auditKeys (+18 more)
-
-### Community 87 - "devDependencies"
+### Community 81 - "devDependencies"
 Cohesion: 0.06
 Nodes (36): devDependencies, autoprefixer, eslint, @eslint/js, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals, husky (+28 more)
 
-### Community 88 - "bossReport.ts"
+### Community 82 - "nr1RiskService.ts"
 Cohesion: 0.12
-Nodes (32): BossConsolidatedReportCard(), DepartmentComparisonResult, BossHistorySummary, formatDuration(), BossTrendResult, BOSS_REPORT_SECTIONS, BossReport, bossReportFileName() (+24 more)
+Nodes (27): Nr1RiskMatrixProps, RiskLevelBadgeProps, useGenerateNr1ActionPlan(), useNr1RiskMatrix(), useNr1Summary(), Nr1Risks(), DiagnosticsFilters, generateActionPlanFromNr1Category() (+19 more)
 
-### Community 89 - "predictionWatchdog.ts"
-Cohesion: 0.09
-Nodes (29): PredictionWatchdogPanel(), PredictionWatchdogPanelProps, SEVERITY_LABEL, usePredictionAdminEvents(), PredictionAdminStatus, AlertSeverity, evaluateMarket(), hourBucket() (+21 more)
+### Community 83 - "Providers.tsx"
+Cohesion: 0.08
+Nodes (25): GlobalMessageContext, GlobalMessageContextType, GlobalMessageProvider(), Message, MessageType, ProvidersProps, SincronizacaoEntreAbas(), CHAVES_NA_RETOMADA (+17 more)
 
-### Community 90 - "luckyWheelPayoutHistory.ts"
-Cohesion: 0.09
-Nodes (28): buildPayoutTrend(), buildPayoutTrendCsv(), cell(), csvLine(), daysBetween(), DEFAULTS, deviation(), emptyPoint() (+20 more)
+### Community 84 - "trackEventos.ts"
+Cohesion: 0.10
+Nodes (28): hashDoExperimento(), OpcoesDoExperimento, pesosValidos(), ResultadoDoExperimento, useExperiment(), varianteDoExperimento(), useTelemetriaDeVoltarDoNavegador(), ContextoDeTelemetria (+20 more)
 
-### Community 91 - "webauthn.ts"
+### Community 85 - "webauthn.ts"
 Cohesion: 0.11
 Nodes (34): asBufferSource(), AssertionCheck, AssertionFailure, AssertionVerificationInput, base64UrlToBytes(), bytesToBase64Url(), constantTimeEquals(), derToRawEcdsaSignature() (+26 more)
 
-### Community 92 - "webhook-dispatcher.ts"
-Cohesion: 0.10
-Nodes (31): RFC-8594, CONTRACTS, EDGE_FUNCTION_NAMES, buildDeliveryEnvelope(), detectWebhookVersion(), isWebhookV1Sunset(), resolveWebhookDispatch(), RFC-9745 (+23 more)
-
-### Community 93 - "useScrollRestoration"
-Cohesion: 0.08
-Nodes (26): 2. Tema escuro (padrao): trocar foreground branco por escuro nos fundos vivos (primary, success, secondary, destructive, accent), 3. Remover papel (role) de usuario so com confirmacao, inclusive o papel admin, 5. Hook unico `useOverlayHistory` para Dialog/Sheet/Drawer/overlays (Voltar do sistema fecha o overlay primeiro), 6. Compactar o cabecalho de pagina no celular (hoje ate 3 barras fixas empilhadas), B23. Playwright autenticado por perfil (storageState) com asserts de Voltar e redirect, Bloco 1 — Alto impacto confirmado, containerRolavel(), podeRolar() (+18 more)
-
-### Community 94 - "check-migration-drift.mjs"
+### Community 86 - "check-migration-drift.mjs"
 Cohesion: 0.13
 Nodes (31): mig(), raiz(), snap(), ALVO_APOS_DELETE(), analisarArquivo(), analisavel(), apagaPropriaReserva(), auditar() (+23 more)
 
-### Community 95 - "engagementInsights.ts"
+### Community 87 - "engagementInsights.ts"
 Cohesion: 0.11
 Nodes (31): AutoInsights(), AutoInsightsProps, PillarBenchmarkComparison, benchmarkInsights(), buildEngagementInsights(), clampPriority(), climateScore(), EngagementInsight (+23 more)
 
-### Community 96 - "luckyWheelOdds.ts"
-Cohesion: 0.10
-Nodes (28): useCreateLuckyWheelPrize(), useDeleteLuckyWheelPrize(), useSaveLuckyWheelPrizes(), measureEconomicImpact(), activePrizes(), hasBlockingIssues(), OddsPrize, OddsPrizeType (+20 more)
-
-### Community 97 - "📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema"
+### Community 88 - "📊 Relatório de Auditoria Enterprise & Inventário Minucioso do Sistema"
 Cohesion: 0.06
 Nodes (31): 1. Visão Geral do Sistema, 2. Inventário de Módulos e Funcionalidades, 3. Detalhamento de UI/UX (Botões e Seções), 4. Matriz de Riscos (Probabilidade x Impacto), 5. Checklist Operacional (Auditoria Contínua), 6. Sustentação Técnica e Métricas, Cabeçalho (Header), 🛠️ Módulo Administrativo e Infraestrutura (+23 more)
 
-### Community 98 - "ComboHistory.tsx"
-Cohesion: 0.09
-Nodes (26): 50. [P2] Bônus de combo exibido não é creditado: o servidor ignora o XP calculado no cliente, chartConfig, ComboHistory(), ComboIndicator(), ComboIndicatorProps, ComboExplosion(), ComboExplosionProps, Particle (+18 more)
-
-### Community 99 - "trailAuthoring.ts"
+### Community 89 - "useLuckyWheel.ts"
 Cohesion: 0.08
-Nodes (29): 150. Rascunho persistente e validacao em tempo real no editor de modulos de trilha, zod, FieldError(), draftToPreviewModule(), TrailModuleEditor(), useCreateModule(), useDeleteModule(), useReorderModules() (+21 more)
+Nodes (30): 9. Resgate idempotente: chave de operacao e compra atomica no servidor, getDailyDedupeKey(), luckyWheelKeys, useCreateLuckyWheelPrize(), useDeleteLuckyWheelPrize(), useLuckyWheelAdminPrizes(), useLuckyWheelPrizes(), useLuckyWheelStatus() (+22 more)
 
-### Community 100 - "useLuckyWheel.ts"
-Cohesion: 0.09
-Nodes (29): 9. Resgate idempotente: chave de operacao e compra atomica no servidor, LuckyWheel(), LuckyWheelProps, polarToCartesian(), sectorPath(), getDailyDedupeKey(), luckyWheelKeys, useLuckyWheelHistory() (+21 more)
-
-### Community 101 - "scripts"
+### Community 90 - "scripts"
 Cohesion: 0.06
 Nodes (34): scripts, automation:check, automation:doctor, automation:graph, automation:heal, automation:install-hooks, automation:nightly, automation:status (+26 more)
 
-### Community 102 - "LightningQuizPage.tsx"
+### Community 91 - "predictionWatchdog.ts"
 Cohesion: 0.10
-Nodes (28): lightningQuizKeys, useAnswerLightningQuestion(), useFinishLightningRound(), useLightningHistory(), useStartLightningRound(), accuracyPercent(), bestStreakOf(), calculateLightningReward() (+20 more)
+Nodes (27): PredictionWatchdogPanel(), PredictionWatchdogPanelProps, SEVERITY_LABEL, PredictionAdminStatus, AlertSeverity, evaluateMarket(), hourBucket(), LOCK_GRACE_MS (+19 more)
 
-### Community 103 - "push-outbox-dispatcher/index.ts"
+### Community 92 - "Auth.test.tsx"
 Cohesion: 0.07
-Nodes (18): ref_npm_supabase, ref_npm_web_push_3_6_7, AI_TOOL_SCHEMA, AICourseSchema, Pair, PAIRS, SLO, Surface (+10 more)
+Nodes (27): Causa, Correcao, Evidence, PasswordStrengthIndicator, cacheResult(), checkPasswordLeaked(), displayNameSchema, emailSchema (+19 more)
 
-### Community 104 - "departmentWarConfig.ts"
+### Community 93 - "trailAuthoring.ts"
+Cohesion: 0.09
+Nodes (28): 150. Rascunho persistente e validacao em tempo real no editor de modulos de trilha, FieldError(), draftToPreviewModule(), TrailModuleEditor(), useCreateModule(), useDeleteModule(), useReorderModules(), useUpdateModule() (+20 more)
+
+### Community 94 - "departmentWarConfig.ts"
 Cohesion: 0.10
 Nodes (26): distributeWarRewards(), clamp(), emptyWarDraft(), normalizeWarDraft(), parseDate(), projectWarCost(), reviewWarDraft(), toFloat() (+18 more)
 
-### Community 105 - "Auth.test.tsx"
-Cohesion: 0.07
-Nodes (26): Causa, Correcao, Evidence, PasswordStrengthIndicator, cacheResult(), checkPasswordLeaked(), displayNameSchema, emailSchema (+18 more)
+### Community 95 - "webhook-dispatcher.ts"
+Cohesion: 0.11
+Nodes (29): RFC-8594, buildDeliveryEnvelope(), detectWebhookVersion(), isWebhookV1Sunset(), resolveWebhookDispatch(), RFC-9745, WEBHOOK_CONTRACT_VERSIONS, WEBHOOK_CURRENT_VERSION (+21 more)
 
-### Community 106 - "ActivityHeatmap.tsx"
-Cohesion: 0.07
-Nodes (30): 112. [P2] Reduzir /pwa-192x192.png (1024x1024, 935 KB) para um ícone 192x192 real, 113. [P2] Trocar o Suspense global por fallback por rota (sidebar/chrome não podem sumir a cada rota lazy), 115. [P2] Substituir as bolhas blur-[120px]/[150px] animadas infinitamente do dashboard por gradiente estático, 116. [P2] Criar public/grid.svg ou remover as referências: hoje o rewrite devolve index.html no lugar da imagem, 117. [P2] Memoizar o value dos contextos globais (Auth, Theme, Sound, Gamification, Achievement, GlobalMessage, RBAC), 118. [P2] Eliminar o select('*') em duas etapas do feed social e a leitura duplicada de audit_logs, 119. [P2] Corrigir as dependências do useMemo do Fuse (índice reconstruído a cada digitação), 120. [P2] Carregar as fontes sem @import em CSS (bloqueio em cascata) e reduzir variações (+22 more)
-
-### Community 107 - "20261228230000_reaproveita_indices_de_producao.sql"
+### Community 96 - "20261228230000_reaproveita_indices_de_producao.sql"
 Cohesion: 0.08
 Nodes (31): public.boss_battle_rewards, public.new_device_alerts, public.opinion_tags, idx_api_request_logs_api_key_id, idx_boss_battle_rewards, idx_campaign_team_members, idx_feedback_questions_competency_id, idx_feedback_questions_cycle_id (+23 more)
 
-### Community 108 - "20261228290000_paridade_de_triggers_e_retextos_funcionais.sql"
+### Community 97 - "20261228290000_paridade_de_triggers_e_retextos_funcionais.sql"
 Cohesion: 0.06
 Nodes (26): public.boss_phase_alert_hook, public.card_pack_hook_attendance_streaks, public.award_campaign_team_split(), public.card_pack_hook_task_scores, public.card_pack_hook_trail_enrollments, public.log_prediction_settlement, public.log_wager_integrity_review_event, public.set_certificate_identity (+18 more)
 
-### Community 109 - "ActionPlans.tsx"
-Cohesion: 0.12
-Nodes (25): ActionPlanCard(), ActionPlanCardProps, formatDate(), ActionPlanItemList(), ActionPlanItemListProps, nextStatus(), reportError(), useActionPlanItems() (+17 more)
+### Community 98 - "Bloco 10 — Busca, notificações, modais e multi-aba"
+Cohesion: 0.07
+Nodes (30): 130. Unificar o atalho Ctrl/Cmd+K: hoje dois dialogos abrem juntos na Home, 165. Corrigir atalhos de pagina da busca que caem em 404 (/achievements, /shop), 168. Historico de busca por usuario e com os termos, nao so itens abertos, 169. Eliminar SWs de push orfaos com mapa de rotas quebrado (sw.js, sw-push.js), 170. Toast de notificacao em tempo real com acao 'Ver' e sem poluir, 171. Reconectar tempo real e atualizar dados ao voltar do segundo plano (PWA/mobile), 172. Mostrar a busca no mobile fora do drawer e dar feedback de lista vazia/erro, 173. Ampliar o escopo da busca: telas, acoes e prefixos, filtrados por papel (+22 more)
 
-### Community 110 - "quizQuestionsService.ts"
-Cohesion: 0.09
-Nodes (27): B8. Quiz diário: falha ao salvar pontuação é totalmente silenciosa, questionKeys, useDeleteQuizQuestion(), useQuizPlaySet(), useQuizQuestion(), useQuizQuestions(), useToggleQuizQuestionActive(), useUpdateQuizQuestion() (+19 more)
+### Community 99 - "bossReport.ts"
+Cohesion: 0.14
+Nodes (28): BossConsolidatedReportCard(), DepartmentComparisonResult, BossHistorySummary, formatDuration(), BossTrendResult, BOSS_REPORT_SECTIONS, BossReport, bossReportFileName() (+20 more)
 
-### Community 111 - "20251223123126_bc9dcc3a-7d2a-4205-99b0-3dc91ca837b0.sql"
-Cohesion: 0.12
-Nodes (30): feedback_responses, idx_competencies_dept, idx_development_plans_status, idx_development_plans_user, idx_engagement_snapshots_date, idx_enps_responses_survey, idx_enps_surveys_status, idx_nine_box_evaluator (+22 more)
-
-### Community 112 - "QuestCard.tsx"
-Cohesion: 0.11
-Nodes (27): @radix-ui/react-dropdown-menu, difficultyConfig, QuestCard(), QuestCardProps, statusConfig, QuestStatsModalProps, TourLauncherProps, DifficultyFilter (+19 more)
-
-### Community 113 - "bossHistory.ts"
+### Community 100 - "bossHistory.ts"
 Cohesion: 0.12
 Nodes (24): BossHistoryCard(), BossHistoryRow, BossHistoryStatus, clamp01(), CONCLUDED, concludedAt(), HistoryDepartmentOption, listHistoryDepartments() (+16 more)
 
-### Community 114 - "botoesAcaoReal.test.tsx"
-Cohesion: 0.09
-Nodes (20): AtRiskAlert(), defaultSettings, getStoredSettings(), SoundSettings, SoundSettingsContext, SoundSettingsContextType, SoundSettingsProvider, useSoundSettings() (+12 more)
+### Community 101 - "useI18n.ts"
+Cohesion: 0.14
+Nodes (24): LanguageSelector, LanguageSelectorProps, I18nBridge(), TraducaoDoMenu, getStoredLocale(), I18nContext, I18nContextValue, I18nProvider (+16 more)
 
-### Community 115 - "predictionMarketService.ts"
-Cohesion: 0.08
-Nodes (22): locksAtMs(), sortMarketsByUrgency(), STATUS_WEIGHT, statusWeight(), StakeRejection, AdminActionResult, CreateMarketInput, fetchOddsHistory() (+14 more)
+### Community 102 - "sequenceProcedureStats.ts"
+Cohesion: 0.12
+Nodes (27): SequenceProcedureStatsCard(), asArray(), asRecord(), formatDuration(), Json, parseSequenceProcedureStats(), SequenceDailyPoint, SequenceRecentAttempt (+19 more)
 
-### Community 116 - "public.bingo_metric_value"
+### Community 103 - "public.bingo_metric_value"
 Cohesion: 0.10
 Nodes (30): idx_bingo_board_tasks_board, idx_bingo_cards_user, idx_bingo_marks_card, public.bingo_board_tasks, public.bingo_boards, public.bingo_cards, public.bingo_marks, public.bingo_metric_value() (+22 more)
 
-### Community 117 - "Fase 6 — UX: estados, formulários e feedback"
-Cohesion: 0.08
-Nodes (26): 76. [P2] Kudos: botão Enviar não fica desabilitado durante o envio (double-submit), 77. [P2] Perfil: salvar nome com erro fecha a edição e descarta o texto digitado, 78. [P2] Erros em inglês lançados por services chegam ao usuário via toast, 79. [P2] Login/cadastro: error.message cru do Supabase Auth exibido e formulário manual sem RHF, 80. [P2] Campos de e-mail/senha do login sem autoComplete e sem aria-invalid/aria-describedby, 81. [P2] 'Limpar todas' as notificações apaga sem confirmação e sem tratar erro, 82. [P2] Check-in agendado: formulário é limpo e o diálogo fecha antes do resultado da mutation, 83. [P2] QueryClient sem defaults de erro: sem MutationCache/QueryCache.onError, sem retry configurado (+18 more)
+### Community 104 - "Auth.tsx"
+Cohesion: 0.13
+Nodes (22): @lovable.dev/cloud-auth-js, AuthBackground(), AuthBranding(), AuthLoadingScreen(), IpCheckingScreen(), GoogleOAuthButton(), IpAccessGuard(), IpAccessGuardProps (+14 more)
 
-### Community 118 - "boardTrailAuthoring.ts"
+### Community 105 - "boardTrailAuthoring.ts"
 Cohesion: 0.11
 Nodes (28): BoardTileRowProps, useAdminBoardTrails(), useDeleteBoardTrail(), useSaveBoardTrail(), createInitialState(), BOARD_DESCRIPTION_MAX, BOARD_LABEL_MAX, BOARD_MAX_MOVES_PER_DAY (+20 more)
 
-### Community 119 - "📝 DETALHAMENTO TÉCNICO COMPLETO"
+### Community 106 - "📝 DETALHAMENTO TÉCNICO COMPLETO"
 Cohesion: 0.07
 Nodes (28): 10. TAILWIND CONFIG ESSENCIAL, 1. TIPOGRAFIA, 2. CORES - LIGHT MODE, 3. CORES - DARK MODE, 4. CORES ESPECIAIS - GAMIFICAÇÃO, 5. GRADIENTES, 6. EFEITOS VISUAIS, 7. ANIMAÇÕES (+20 more)
 
-### Community 120 - "bossExecutiveSummary.ts"
-Cohesion: 0.11
-Nodes (26): AlertRowProps, BossExecutiveSummaryCard(), DepartmentComparisonRow, BossExecutiveAlert, BossExecutiveDepartmentRow, BossExecutiveOptions, BossExecutiveSummary, buildBossExecutiveSummary() (+18 more)
+### Community 107 - "Bloco 3 — Histórico de navegação e breadcrumbs"
+Cohesion: 0.07
+Nodes (25): 68. [P2] Remover o filtro blur(0px) do PageTransition e respeitar reduced motion, 95. [P2] Respeitar prefers-reduced-motion no framer-motion (245 arquivos, 153 loops infinitos), 29. Devolver o usuario a pagina original apos login (returnTo), 30. Abas da Loja e do Admin na URL (?tab=), 31. Preservar returnTo no login com Google (OAuth) e no reset de senha, 32. Restaurar scroll tambem em containers internos (Dashboard com overflow-auto), 33. Breadcrumb/voltar no celular: trilha de contexto em vez de 'Visualizando X', 34. Mover foco e anunciar a pagina nova a cada troca de rota (SPA a11y) (+17 more)
 
-### Community 121 - "useClimateSurveys.ts"
-Cohesion: 0.11
-Nodes (24): ClimateSurveyAnswerFormProps, ClimateSurveyQuestionsProps, ClimateSurveyResults(), enpsTone(), pillarTone(), useClimateSurveys(), useCreateClimateSurvey(), useCreateSurveyQuestion() (+16 more)
-
-### Community 122 - "luckyWheelAudit.ts"
+### Community 108 - "luckyWheelAudit.ts"
 Cohesion: 0.10
 Nodes (24): AuditRow(), formatMoment(), LuckyWheelAuditTrail(), useLuckyWheelAudit(), AUDITED_FIELDS, AuditedField, AuditEntry, AuditOperation (+16 more)
 
-### Community 123 - "Plano de 190 etapas — melhorias e correções do front-end"
-Cohesion: 0.07
-Nodes (27): 19. [P2] Validar domínio e formato do videoId do YouTube antes de montar o iframe, 20. [P2] Restringir o parâmetro ?redirect= a caminhos internos antes de navegar, 21. [P2] Abrir apenas URLs de notificação permitidas em vez de qualquer http(s) vindo do banco, 22. [P2] Fazer o ErrorBoundary reportar ao Sentry e não manter stack/PII só em console e memória, 23. [P2] Adicionar scrubbing de PII e do token de reset em beforeSend/URLs do Sentry, 24. [P2] Aplicar o bloqueio de login no servidor: o lockout é só uma checagem do formulário, 57. [P2] Corrigir rotas /shop e /achievements na busca global, 58. [P2] Corrigir rotas /perfil e /trilhas do onboarding (+19 more)
+### Community 109 - "luckyWheelOdds.ts"
+Cohesion: 0.12
+Nodes (22): measureEconomicImpact(), activePrizes(), hasBlockingIssues(), OddsPrize, OddsPrizeType, PrizeOdds, projectBudget(), projectWheel() (+14 more)
 
-### Community 124 - "check-copy.mjs"
-Cohesion: 0.10
-Nodes (25): typescript, rel(), arquivos(), INCLUI_JA, problemas, RAIZ, temTexto(), temTextoDeElemento() (+17 more)
+### Community 110 - "Fase 4 — Regras de negócio na UI"
+Cohesion: 0.08
+Nodes (28): 162. [P2] Unificar a fórmula de nível/XP (hoje 3 no front e 1 no banco), 163. [P2] Usar useCurrentProfile na página de Perfil em vez de fetch manual com useState, 164. [P2] Apagar ou ligar 11 componentes que ninguém importa, 165. [P2] Colocar o seletor de idioma para valer ou removê-lo (i18n de 944 linhas sem consumidor), 166. [P2] Revisar o guard de /reset-password que redireciona usuário já autenticado, 40. [P2] Quatro fórmulas de nível/XP na UI contradizem o banco (nível = floor(xp/1000)+1), 41. [P2] Quest: ignorar efeitos colaterais quando a RPC devolve already=true, 43. [P2] Bloquear confirmação de resgate quando o saldo não cobre o preço (inclui flash sale) (+20 more)
 
-### Community 125 - "cenarios.mjs"
+### Community 111 - "Anexo B — propostas descartadas na checagem"
+Cohesion: 0.08
+Nodes (28): 19. QuestBuilder: impedir publicacao duplicada e navegar com replace apos salvar, 41. Fechar modal/gaveta com o Voltar (mobile) em vez de sair da pagina, Anexo B — propostas descartadas na checagem, B11. Trocar window.confirm/confirm por ConfirmDialog em toda acao destrutiva, B12. Dashboard: uma zona 'Hoje' com acao principal e secoes secundarias recolhidas, B13. Resumo de gasto no lance de leilao antes de comprometer as moedas, B14. Trocar error.message cru por mensagem acionavel via mapa de erros central, B16. Desativar 2FA e promover segredo de webhook: confirmacao com consequencia e protecao extra (+20 more)
+
+### Community 112 - "cenarios.mjs"
 Cohesion: 0.08
 Nodes (21): base(), comp(), fails, GERADOR, JS, KEEP, PKG(), scenarios (+13 more)
 
-### Community 126 - "goalBetFilter.ts"
-Cohesion: 0.15
-Nodes (18): GoalBetFilterBarProps, useGoalBetFilter(), GoalBetViewState, useGoalBetUrlSync(), GOAL_BET_FILTER_LABELS, GOAL_BET_FILTER_STORAGE_KEY, GOAL_BET_FILTERS, GoalBetFilter (+10 more)
+### Community 113 - "showErrorToast"
+Cohesion: 0.14
+Nodes (23): PenaltyRulesManager(), PositionsManager(), useAddComment(), useDeleteComment(), useToggleReaction(), useApplyPenalty(), useAssignUserPosition(), useCompleteTaskScore() (+15 more)
 
-### Community 127 - "luckyWheelPayoutComparison.ts"
-Cohesion: 0.16
-Nodes (26): aggregate(), betaContinuedFraction(), clampP(), comparePayoutWindows(), dailyCoinsPerSpin(), dailyDeviation(), dailySpins(), DEFAULTS (+18 more)
+### Community 114 - "boardTrail.ts"
+Cohesion: 0.14
+Nodes (23): BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeOutcome, buildChallengeDedupeKey(), challengeRewardFactor(), clampReward(), normalizeAttempt(), resolveChallenge(), toSafeInt() (+15 more)
 
-### Community 128 - "loading-state.tsx"
+### Community 115 - "loading-state.tsx"
 Cohesion: 0.10
 Nodes (10): 74. [P2] Histórico de resgates: erro de carga vira 'Nenhum Registro Encontrado', EmptyStateCard(), LoadingState(), LoadingStateCard(), LoadingStateCardProps, LoadingStateProps, SkeletonGrid(), SkeletonList() (+2 more)
 
-### Community 129 - "QuestBuilder"
-Cohesion: 0.08
-Nodes (22): 156. Guardar navegacao interna (links, menu, voltar) em formularios sujos, nao so o fechamento da aba, 8. Fazer o QuestBuilder abrir rascunho e quest existente via ?edit=, CommandPalette(), ThemeToggle(), lerSempre(), RascunhoGravado, RascunhoSalvo, useDraftAutosave() (+14 more)
+### Community 116 - "dailyWager.ts"
+Cohesion: 0.14
+Nodes (24): 75. [P2] Kudos: mensagem de validação (messageError) é calculada mas nunca renderizada, B18. Tratar erro de rede/finalizacao do 2FA no login sem apagar o codigo nem mentir 'Codigo invalido', useSubmitWager(), clampStake(), DailyWagerEntry, DailyWagerQuestion, DailyWagerState, DIFFICULTIES (+16 more)
 
-### Community 130 - "SaudeDaEconomia.tsx"
-Cohesion: 0.15
-Nodes (20): carregarAmostras(), fmtMultiplicador(), fmtPercentual(), ROTULO, SaudeDaEconomia(), SinalDeEngajamento(), SaudeDaEconomia, clamp() (+12 more)
+### Community 117 - "BoardTrailPage.tsx"
+Cohesion: 0.14
+Nodes (22): BoardChallengeDialog(), BoardLeaderboard(), BoardStuckPlayersPanel(), useAdvanceBoardTrail(), useBoardChallenge(), useBoardLeaderboard(), useBoardPlayerState(), useBoardTrail() (+14 more)
 
-### Community 131 - "usePDIAlerts.ts"
+### Community 118 - "luckyWheelPayoutComparison.ts"
+Cohesion: 0.17
+Nodes (25): aggregate(), betaContinuedFraction(), clampP(), comparePayoutWindows(), dailyCoinsPerSpin(), dailyDeviation(), dailySpins(), DEFAULTS (+17 more)
+
+### Community 119 - "tradingCards.ts"
+Cohesion: 0.13
+Nodes (22): CardDefinition, checkTrade(), compareCards(), drawablePool(), DrawnCard, drawPack(), isCardRarity(), OwnedCard (+14 more)
+
+### Community 120 - "feedbackService.ts"
 Cohesion: 0.10
-Nodes (20): ActionData, fetchPDIAlerts(), NineBoxEvaluation, PDIAlert, PDIData, Profile, usePDIAlertCounts(), usePDIAlerts() (+12 more)
+Nodes (19): aggregateFeedbackSummary(), allowedRelationshipsForCycle(), CycleInsert, FeedbackQuestion, FeedbackResponse, feedbackService, FeedbackSummary, FeedbackSummaryRow (+11 more)
 
-### Community 132 - "20251231115905_0ed9702b-be85-44c3-bcdf-8a187f2811f9.sql"
+### Community 121 - "20251231115905_0ed9702b-be85-44c3-bcdf-8a187f2811f9.sql"
 Cohesion: 0.12
 Nodes (21): idx_blocked_ips_address, idx_blocked_ips_expires, idx_login_attempts_created, idx_login_attempts_email, idx_login_attempts_ip, idx_rate_limit_logs_blocked, idx_rate_limit_logs_created, idx_rate_limit_logs_endpoint (+13 more)
 
-### Community 133 - "purchaseRisk.ts"
-Cohesion: 0.14
-Nodes (19): Resgate de recompensa — governança com dupla aprovação, applyAiAdjustment(), assessPurchaseRisk(), clampScore(), DUAL_APPROVAL_THRESHOLD, normalizeSignals(), PurchaseRiskAssessment, PurchaseRiskSignals (+11 more)
-
-### Community 134 - "public.db_health_check"
+### Community 122 - "public.db_health_check"
 Cohesion: 0.10
 Nodes (22): extensions.pg_stat_statements, pg_attribute, pg_class, pg_constraint, pg_index, pg_indexes, pg_stat_activity, pg_stat_database (+14 more)
 
-### Community 135 - "Auth.tsx"
-Cohesion: 0.15
-Nodes (19): @lovable.dev/cloud-auth-js, AuthBackground(), AuthBranding(), AuthLoadingScreen(), IpCheckingScreen(), GoogleOAuthButton(), useLoginLockout(), lovable (+11 more)
+### Community 123 - "ResetPassword.tsx"
+Cohesion: 0.14
+Nodes (21): @hookform/resolvers, @radix-ui/react-label, react-hook-form, zod, src_components_ui_form_form, FormControl, FormDescription, FormField() (+13 more)
 
-### Community 136 - "bossDepartmentComparison.ts"
+### Community 124 - "bossDepartmentComparison.ts"
 Cohesion: 0.15
 Nodes (21): BossDepartmentComparisonCard(), compareDepartments(), ComparisonOptions, lastDaysWindow(), NO_DEPARTMENT, BOSS_COMPARISON_CSV_HEADERS, BossComparisonCsvOptions, bossComparisonFileName() (+13 more)
 
-### Community 137 - "tournamentBracket.ts"
+### Community 125 - "continuousEngagementService.ts"
+Cohesion: 0.12
+Nodes (20): AnswerInputProps, ContinuousSurveyWidget(), useActiveEngagementCycle(), useMyEngagementQuestions(), useSubmitEngagementAnswer(), ContinuousEngagement(), applyReverse(), clamp() (+12 more)
+
+### Community 126 - "ActionPlans.tsx"
 Cohesion: 0.14
-Nodes (23): participantLabel(), TournamentBracketView(), awardFor(), BracketMatch, BracketPlan, bracketRounds(), BracketSeed, bracketSize() (+15 more)
+Nodes (21): ActionPlanItemList(), ActionPlanItemListProps, nextStatus(), reportError(), useActionPlanItems(), useActionPlans(), useUpdateActionItemStatus(), useUpdateActionPlanStatus() (+13 more)
 
-### Community 138 - "WagerIntegrityCard.tsx"
-Cohesion: 0.14
-Nodes (18): FILTERS, REVIEW_LABEL, ReviewFilter, SEVERITY_STYLE, WagerIntegrityCardProps, WINDOWS, SaveWagerReviewInput, useSaveWagerIntegrityReview() (+10 more)
-
-### Community 139 - "wagerIntegrityExport.ts"
-Cohesion: 0.16
-Nodes (23): WagerIntegrityCard(), handleExport(), handleReview(), noteValue(), severityLabel(), WagerIntegrityReport, ANOMALY_LABEL, anomalyCodeLabel() (+15 more)
-
-### Community 140 - "cardSetRewards.ts"
-Cohesion: 0.13
-Nodes (21): cardsRequiredFor(), checkSetClaim(), COINS_PER_VALUE_POINT, MILESTONE_SHARE, rarityValue(), safeQuantity(), SET_CLAIM_REJECTION_LABEL, SET_LABEL (+13 more)
-
-### Community 141 - "20251225223108_0cefeb56-0f31-454b-8422-7dad048d070f.sql"
+### Community 127 - "20251225223108_0cefeb56-0f31-454b-8422-7dad048d070f.sql"
 Cohesion: 0.15
 Nodes (25): idx_action_plan_items_plan, idx_action_plans_owner, idx_action_plans_status, idx_climate_pillar_scores_survey, idx_climate_survey_questions_survey, idx_climate_survey_responses_survey, idx_climate_survey_responses_user, idx_climate_surveys_dates (+17 more)
 
-### Community 142 - "Fase 12 — Testes, CI e qualidade"
+### Community 128 - "Fase 12 — Testes, CI e qualidade"
 Cohesion: 0.08
 Nodes (24): 167. [P2] Corrigir o gate de bun audit que nunca reprova, 168. [P2] Definir coverage.include para o threshold medir o código todo, 169. [P2] Adicionar `vite build` ao CI e rodar o E2E contra `vite preview`, 170. [P2] Endurecer os testes RLS/RPC (asserções que aceitam qualquer resultado) e a condição que os pula, 171. [P2] Alinhar o nome do secret da chave anon entre o env do job e o step de RPC, 172. [P2] Fazer o teste de ProtectedRoute provar o redirecionamento para /auth, 173. [P2] Endurecer ci.yml: permissions, concurrency, timeout, versões fixas, 174. [P2] Fechar o gate de lint: 325 warnings sem limite (+16 more)
 
-### Community 143 - "dailyWager.ts"
-Cohesion: 0.16
-Nodes (22): 75. [P2] Kudos: mensagem de validação (messageError) é calculada mas nunca renderizada, B18. Tratar erro de rede/finalizacao do 2FA no login sem apagar o codigo nem mentir 'Codigo invalido', clampStake(), DailyWagerEntry, DailyWagerQuestion, DIFFICULTIES, maxAllowedStake(), parseDailyWager() (+14 more)
+### Community 129 - "20251223123126_bc9dcc3a-7d2a-4205-99b0-3dc91ca837b0.sql"
+Cohesion: 0.15
+Nodes (24): feedback_responses, idx_competencies_dept, idx_development_plans_status, idx_development_plans_user, idx_engagement_snapshots_date, idx_enps_responses_survey, idx_enps_surveys_status, idx_nine_box_evaluator (+16 more)
 
-### Community 144 - "transicaoDirecional.test.tsx"
-Cohesion: 0.11
-Nodes (11): aoTrocarDeRota(), PageTransition, PageTransitionProps, anunciarRota(), atualizarAnuncioDeRota(), escrever(), navegacaoPorClique(), movimento (+3 more)
+### Community 130 - "downloadCSV"
+Cohesion: 0.13
+Nodes (23): jspdf-autotable, AlertHeatmap(), downloadCSV(), toCSV(), buildNr1ExportRows(), exportNr1Csv(), exportNr1Pdf(), Nr1ExportContext (+15 more)
 
-### Community 145 - "predictionOracle.ts"
-Cohesion: 0.12
-Nodes (20): OracleRow(), RowProps, Accumulator, aggregateStakes(), buildOracleRanking(), canonicalOrder(), DEFAULT_MIN_MARKETS, DEFAULT_SHRINKAGE_COINS (+12 more)
-
-### Community 146 - "deviceLabel.ts"
+### Community 131 - "deviceLabel.ts"
 Cohesion: 0.14
 Nodes (22): DeviceNicknameField(), usePushDevice(), BROWSER_MATCHERS, buildSyncHistory(), DEVICE_LABEL_MAX_LENGTH, displayDeviceLabel(), EVENT_LABEL, EVENT_TONE (+14 more)
 
-### Community 147 - "WarLeadershipAlert.tsx"
-Cohesion: 0.14
-Nodes (19): iconFor(), SEVERITY_STYLE, WarLeadershipAlert(), useMyDepartmentId(), useWarLeadershipWatch(), WarLeadershipWatch, buildLeadSnapshot(), detectLeadEvents() (+11 more)
+### Community 132 - "PredictionMarketsPage.tsx"
+Cohesion: 0.15
+Nodes (14): useDebounce(), countMarketsByFilter(), filterMarkets(), isClosed(), locksAtMs(), sortMarketsByUrgency(), STATUS_WEIGHT, statusWeight() (+6 more)
 
-### Community 148 - "behavioralBadges/index.ts"
+### Community 133 - "useMentorship.ts"
+Cohesion: 0.11
+Nodes (24): mentorshipKeys, useAllMentorshipMissions(), useCloseMentorshipPair(), useCreateMentorshipMission(), useCreateMentorshipRequest(), useIncomingMentorshipRequests(), useMarkMentorshipPart(), useMentorshipCandidates() (+16 more)
+
+### Community 134 - "behavioralBadges/index.ts"
 Cohesion: 0.12
 Nodes (18): BEHAVIORAL_BADGES, AttendanceRow, behavioralBadgesService, CheckinRow, CountResult, DataResult, GoalRow, PdiActionRow (+10 more)
 
-### Community 149 - "registry.contract.spec.ts"
-Cohesion: 0.12
-Nodes (19): FIXTURE_NAMES, FIXTURES, fixturesFor(), webhookDispatchFixtures, ResponseFixtures, RESPONSES, responsesFor(), ContractFixtures (+11 more)
-
-### Community 150 - "Bloco 3 — Histórico de navegação e breadcrumbs"
+### Community 135 - "Bloco 4 — Feedback visual de transição e carregamento"
 Cohesion: 0.08
-Nodes (24): 68. [P2] Remover o filtro blur(0px) do PageTransition e respeitar reduced motion, 29. Devolver o usuario a pagina original apos login (returnTo), 30. Abas da Loja e do Admin na URL (?tab=), 31. Preservar returnTo no login com Google (OAuth) e no reset de senha, 32. Restaurar scroll tambem em containers internos (Dashboard com overflow-auto), 33. Breadcrumb/voltar no celular: trilha de contexto em vez de 'Visualizando X', 34. Mover foco e anunciar a pagina nova a cada troca de rota (SPA a11y), 35. Evitar historico empilhado: usar replace em trocas de estado da mesma tela (+16 more)
+Nodes (23): 51. Ativar startTransition do React Router para manter a tela anterior ate o chunk chegar, 52. Eliminar a dupla transicao (App + PageShell) e remover o blur animado, 53. Remover o atraso de saida (mode=wait) e encurtar a transicao para <=150 ms, 54. Respeitar prefers-reduced-motion nas animacoes do framer-motion (MotionConfig), 55. Corrigir o salto de layout da barra inferior e do padding no mobile (useIsMobile inicia indefinido), 56. Tocar som/haptico de sucesso so quando a acao realmente conclui, 57. Pull-to-refresh com falha visivel, confirmacao de sucesso e escopo da pagina, 58. Recuperar de falha de chunk (deploy novo) com retry e tela especifica (+15 more)
 
-### Community 151 - "20260727231914_e85bd74f-7295-4e96-8574-5961a889ed41.sql"
+### Community 136 - "20260727231914_e85bd74f-7295-4e96-8574-5961a889ed41.sql"
 Cohesion: 0.09
 Nodes (17): public.war_hook_kudos, public.war_hook_quiz_scores, idx_department_wars_running, public.ingest_war_event(), public.department_war_departments, public.department_war_metrics, public.department_wars, public.war_hook_attendance (+9 more)
 
-### Community 152 - "20260727225705_3f1a6745-9d47-4f97-aa97-b73f6a05b1da.sql"
+### Community 137 - "20260727225705_3f1a6745-9d47-4f97-aa97-b73f6a05b1da.sql"
 Cohesion: 0.14
 Nodes (18): ranked, idx_tournament_matches_tid, idx_tournament_participants_tid, idx_tournament_participants_user, idx_tournaments_status, public.join_tournament(), public.report_tournament_match(), public.start_tournament() (+10 more)
 
-### Community 153 - "contexto-publicacao.unit.mjs"
+### Community 138 - "contexto-publicacao.unit.mjs"
 Cohesion: 0.11
 Nodes (21): DOWNLOADS, fixture(), run(), GIT, GIT_ENV, isTrue(), property(), PUBLISH_SCRIPT (+13 more)
 
-### Community 154 - "useAttendance.ts"
-Cohesion: 0.14
-Nodes (20): AttendanceCalendarProps, DayInfo, AttendanceModule(), attendanceKeys, avisarFalhaDoPonto(), horaDoServidor(), useAttendanceSettings(), useCheckIn() (+12 more)
+### Community 139 - "accessibility/index.ts"
+Cohesion: 0.11
+Nodes (18): useAccessibilityOpcoes(), FOCUSABLE_SELECTOR, FocusTrap, FocusTrapProps, MotionProvider(), defaultLinks, focarAlvo(), SkipLink (+10 more)
 
-### Community 155 - "boardTrailService.ts"
+### Community 140 - "boardTrailService.ts"
 Cohesion: 0.11
 Nodes (20): BoardPath(), BoardPathProps, TILE_ICONS, TILE_STYLES, BoardChallengeInput, BoardLeaderboardRow, BoardTile, BoardTileType (+12 more)
 
-### Community 156 - "gestosDoApp.ts"
-Cohesion: 0.12
-Nodes (19): SwipeablePage, SwipeablePageProps, SwipeBackOptions, SwipeState, useSwipeBack(), aoMudarProgressoDoSwipe(), Chave, DetalheDoEvento (+11 more)
-
-### Community 157 - "wagerLeaderboard.ts"
+### Community 141 - "predictionOracle.ts"
 Cohesion: 0.13
-Nodes (19): initials(), WagerLeaderboardCard(), useDailyWager(), useSubmitWager(), useWagerHistory(), useWagerLeaderboard(), DailyWagerState, formatNet() (+11 more)
+Nodes (19): RowProps, Accumulator, aggregateStakes(), buildOracleRanking(), canonicalOrder(), DEFAULT_MIN_MARKETS, DEFAULT_SHRINKAGE_COINS, formatOracleScore() (+11 more)
 
-### Community 158 - "tradingCards.ts"
-Cohesion: 0.14
-Nodes (19): checkTrade(), compareCards(), drawablePool(), DrawnCard, drawPack(), isCardRarity(), PACK_GUARANTEED_RARITY, PACK_SIZE (+11 more)
-
-### Community 159 - "feedbackService.ts"
-Cohesion: 0.11
-Nodes (17): aggregateFeedbackSummary(), allowedRelationshipsForCycle(), CycleInsert, FeedbackQuestion, FeedbackResponse, feedbackService, FeedbackSummary, FeedbackSummaryRow (+9 more)
-
-### Community 160 - "passkey-auth/index.ts"
+### Community 142 - "passkey-auth/index.ts"
 Cohesion: 0.15
 Nodes (16): allowedOrigins(), originMatches(), readBodyCapped(), readJsonBody(), requiredString(), resolveRpId(), ValidationHttpError, clientIpForLogging() (+8 more)
 
-### Community 161 - "20260728103329_1a2a8f0f-b71b-495d-b706-44a4e87e31d1.sql"
+### Community 143 - "20260728103329_1a2a8f0f-b71b-495d-b706-44a4e87e31d1.sql"
 Cohesion: 0.13
 Nodes (18): authenticated, public.validate_auction_window, idx_auction_bids_auction_amount, idx_auction_bids_dedupe, idx_auctions_reward, idx_auctions_status_ends, public.auction_bids, public.auctions (+10 more)
 
-### Community 162 - "CopilotAlertSection.tsx"
-Cohesion: 0.13
-Nodes (18): Ligados nesta rodada, Pendentes de decisão de produto (não ligar sem o dono), Primitivos de UI e stories, Superados — prova de que o conteúdo já vive em outro arquivo, Órfãos de frontend — etapa 164 do plano de 190 etapas, MetricsCharts(), CompactAlertCard(), CompactAlertCardProps (+10 more)
-
-### Community 163 - "Bloco 4 — Feedback visual de transição e carregamento"
+### Community 144 - "Bloco 11 — Instrumentação, KPIs e validação"
 Cohesion: 0.09
-Nodes (22): 51. Ativar startTransition do React Router para manter a tela anterior ate o chunk chegar, 52. Eliminar a dupla transicao (App + PageShell) e remover o blur animado, 53. Remover o atraso de saida (mode=wait) e encurtar a transicao para <=150 ms, 54. Respeitar prefers-reduced-motion nas animacoes do framer-motion (MotionConfig), 55. Corrigir o salto de layout da barra inferior e do padding no mobile (useIsMobile inicia indefinido), 56. Tocar som/haptico de sucesso so quando a acao realmente conclui, 57. Pull-to-refresh com falha visivel, confirmacao de sucesso e escopo da pagina, 60. Barra de topo guiada por carregamento real, unica e sem timer fake (+14 more)
+Nodes (23): 56. [P2] Honrar ?redirect= (returnTo) depois do login, 182. Roteiro pronto de teste de usabilidade com 5 usuarios por perfil e fluxo, 183. Medir uso do Voltar (botao, gesto de borda, popstate) e Voltar que nao volta, 184. Registrar 404 e rota morta em producao (hoje so console em DEV), 185. Web Vitals (INP/LCP/CLS) por rota em campo, nao so em DEV, 186. Nomear transacoes do Sentry por padrao de rota (rotas parametrizadas), 187. Aplicar o SUS trimestral reutilizando o motor de Pulse que ja existe, 188. Teste de integridade rota x menu em vitest (trava link morto e rota sem entrada) (+15 more)
 
-### Community 164 - "20260727230544_2dc28ece-3091-4d64-900d-c9af22c8ba3f.sql"
+### Community 145 - "Fase 6 — UX: estados, formulários e feedback"
+Cohesion: 0.10
+Nodes (19): 77. [P2] Perfil: salvar nome com erro fecha a edição e descarta o texto digitado, 78. [P2] Erros em inglês lançados por services chegam ao usuário via toast, 79. [P2] Login/cadastro: error.message cru do Supabase Auth exibido e formulário manual sem RHF, 80. [P2] Campos de e-mail/senha do login sem autoComplete e sem aria-invalid/aria-describedby, 81. [P2] 'Limpar todas' as notificações apaga sem confirmação e sem tratar erro, 82. [P2] Check-in agendado: formulário é limpo e o diálogo fecha antes do resultado da mutation, 83. [P2] QueryClient sem defaults de erro: sem MutationCache/QueryCache.onError, sem retry configurado, 84. [P2] Criar componente ErrorState com retry e usá-lo nas páginas (hoje só 3 de 87 tratam isError) (+11 more)
+
+### Community 146 - "flowService.ts"
+Cohesion: 0.13
+Nodes (18): 199. Definir os 6 fluxos-chave e medir tempo ate a acao e taxa de conclusao com eventos de funil, useFlow(), RealTimeAnalytics(), FaseDeFluxo, Fluxo, FLUXOS, idDaSessao(), LinhaDeFunil (+10 more)
+
+### Community 147 - "20260727230544_2dc28ece-3091-4d64-900d-c9af22c8ba3f.sql"
 Cohesion: 0.14
 Nodes (18): public.validate_department_war, idx_department_wars_status, idx_war_contrib_user, idx_war_contrib_war_dept, idx_war_departments_war, idx_war_metrics_war, idx_war_results_war, public.department_war_contributions (+10 more)
 
-### Community 165 - "bossBattlePlanner.ts"
+### Community 148 - "useHaptics"
+Cohesion: 0.10
+Nodes (19): Achievement, AchievementContainerProps, AchievementToast(), AchievementToastProps, iconMap, LevelUpCelebration(), LevelUpProps, rarityColors (+11 more)
+
+### Community 149 - "bossExecutiveSummary.ts"
 Cohesion: 0.15
-Nodes (19): BossBattleAdminDialog(), fromLocalInput(), toLocalInput(), useCreateBossBattle(), DEFAULT_DAMAGE_RULES, BossPaceAssumptions, BossPlanInput, BossPlanProjection (+11 more)
+Nodes (21): AlertRowProps, DepartmentComparisonRow, BossExecutiveAlert, BossExecutiveDepartmentRow, BossExecutiveOptions, BossExecutiveSummary, buildBossExecutiveSummary(), ExecutiveAlertKind (+13 more)
 
-### Community 166 - "continuousEngagementService.ts"
-Cohesion: 0.13
-Nodes (17): ContinuousSurveyWidget(), useActiveEngagementCycle(), useMyEngagementQuestions(), useSubmitEngagementAnswer(), ContinuousEngagement(), applyReverse(), clamp(), continuousEngagementService (+9 more)
+### Community 150 - "campaignImportService.ts"
+Cohesion: 0.12
+Nodes (18): CampaignReconciliationPanelProps, useCampaignImports(), DirectoryEntry, DirectoryIndex, ParsedResultRow, ParseResult, ReconciliationOverrides, ResolvedResultRow (+10 more)
 
-### Community 167 - "highPotentialService.ts"
+### Community 151 - "highPotentialService.ts"
 Cohesion: 0.13
 Nodes (14): SuccessionPanel(), PositionsListProps, SuccessionPlanDetailsProps, useCriticalPositions(), useSuccessionHealth(), useSuccessionManual(), HighPotentialScore, highPotentialService (+6 more)
 
-### Community 168 - "MillionaireQuiz.tsx"
-Cohesion: 0.15
-Nodes (18): HardestQuestionsRanking(), MagicCardQuiz(), MagicCardQuizProps, QuizQuestion, AudienceHelp(), CHECKPOINTS, formatPrize(), GameOverScreen() (+10 more)
+### Community 152 - "goalBetFilter.ts"
+Cohesion: 0.20
+Nodes (17): GoalBetFilterBar(), GoalBetFilterBarProps, useGoalBetFilter(), GoalBetViewState, useGoalBetUrlSync(), GOAL_BET_FILTER_LABELS, GOAL_BET_FILTER_STORAGE_KEY, GOAL_BET_FILTERS (+9 more)
 
-### Community 169 - "useMentorship.ts"
-Cohesion: 0.11
-Nodes (22): mentorshipKeys, useAllMentorshipMissions(), useCloseMentorshipPair(), useCreateMentorshipMission(), useIncomingMentorshipRequests(), useMarkMentorshipPart(), useMentorshipMissions(), useMyMentorshipPairs() (+14 more)
-
-### Community 170 - "bingoEngine.ts"
+### Community 153 - "bingoEngine.ts"
 Cohesion: 0.17
 Nodes (19): BINGO_CELLS, BINGO_FREE_POSITION, BINGO_SIZE, BINGO_TOTAL_LINES, BingoAward, bingoLineIndexes(), bingoProgressPercent(), BingoRewardRules (+11 more)
 
-### Community 171 - "cardPackTriggers.ts"
+### Community 154 - "bossAutoHooks.ts"
+Cohesion: 0.16
+Nodes (19): applyBossEvent(), AttendanceStreakRow, BOSS_DEDUPE_KEY_MAX, BossBattleTarget, BossDamageEvent, BossHookContext, buildBossDedupeKey(), buildEvent() (+11 more)
+
+### Community 155 - "cardPackTriggers.ts"
 Cohesion: 0.16
 Nodes (21): applyGrant(), AttendanceStreakRow, buildPackDedupeKey(), CARD_PACK_MAX_SIZE, CARD_PACK_MIN_SIZE, CardPackGrant, clampSize(), evaluateAttendanceStreakPack() (+13 more)
 
-### Community 172 - "pushDevices.ts"
+### Community 156 - "cardSetRewards.ts"
+Cohesion: 0.14
+Nodes (18): cardsRequiredFor(), checkSetClaim(), COINS_PER_VALUE_POINT, MILESTONE_SHARE, rarityValue(), safeQuantity(), SET_CLAIM_REJECTION_LABEL, SET_LABEL (+10 more)
+
+### Community 157 - "pushDevices.ts"
 Cohesion: 0.14
 Nodes (20): buildDeviceList(), describeDevice(), NewDeviceAlertInput, parseTime(), PushDeviceKind, PushDeviceRow, PushDeviceStatus, RevocationBroadcast (+12 more)
 
-### Community 173 - "sequenceGame.ts"
+### Community 158 - "sequenceGame.ts"
 Cohesion: 0.15
 Nodes (20): createRandom(), OrderValidation, renumberSteps(), scoreSequence(), seedFromString(), SEQUENCE_COINS_PER_CORRECT, SEQUENCE_DAILY_REWARDED_ATTEMPTS, SEQUENCE_MAX_COINS (+12 more)
 
-### Community 174 - "public.bingo_metric_value"
+### Community 159 - "02-profiles-update-sem-restricao-de-coluna.md"
+Cohesion: 0.10
+Nodes (20): Auditoria das RPCs do front contra o banco vivo, Cobertura ampliada (28/11, rodada seguinte), Falso positivo que quase entrou, Limite deste metodo, Metodo, O que a auditoria pegou, Relacionamentos aninhados (28/11, terceira rodada), Resultados (+12 more)
+
+### Community 160 - "Superados — prova de que o conteúdo já vive em outro arquivo"
+Cohesion: 0.12
+Nodes (18): Ligados nesta rodada, Pendentes de decisão de produto (não ligar sem o dono), Primitivos de UI e stories, Superados — prova de que o conteúdo já vive em outro arquivo, Órfãos de frontend — etapa 164 do plano de 190 etapas, MetricsCharts(), CompactAlertCard(), getAlertIconColor() (+10 more)
+
+### Community 161 - "twoFactorService"
+Cohesion: 0.11
+Nodes (8): 15. [P1] Parar de guardar o segredo TOTP e os backup codes em texto puro e legíveis pelo próprio cliente, 18. [P1] Registrar ponto/pontualidade com horário do servidor e fuso correto, B1. Gerar backup codes com crypto.getRandomValues em vez de Math.random, otpauth, twoFactorService, h, estado, encadeavel
+
+### Community 162 - "Bloco 2 — Botão Voltar e controle de fluxo"
+Cohesion: 0.09
+Nodes (22): 10. Bloquear o gesto/atalho de voltar quando ha overlay aberto ou conteudo rolavel horizontal, 11. Rotulo contextual do Voltar ('Voltar para Loja') e regra pai explicita x history, 12. Fazer o Voltar do cabecalho mobile respeitar backPath/backFallback da pagina, 13. Pos-resgate: confirmacao com destino claro em vez de so celebracao, 14. Usar replace (e destino unico) apos login, cadastro e criacao de registros, 15. NotFound: Voltar seguro quando nao ha historico interno, 16. Voltar das telas MobilePageLayout deve respeitar a origem, nao ir sempre ao Dashboard, 17. Bottom nav: trocar de aba com replace para o Voltar nao percorrer todas as abas (+14 more)
+
+### Community 163 - "public.bingo_metric_value"
 Cohesion: 0.09
 Nodes (20): public.bingo_boards, public.bingo_metric_value(), public.get_or_create_bingo_card(), activity_comments, activity_reactions, announcement_reads, attendance_records, checkins (+12 more)
 
-### Community 175 - "PersonalStatsCharts.tsx"
+### Community 164 - "main.tsx"
 Cohesion: 0.13
-Nodes (17): AchievementHistoryItem, DifficultyDataItem, PersonalStatsCharts(), PersonalStatsChartsProps, QuestStatsData, RarityDataItem, ChartConfig, ChartContainer (+9 more)
+Nodes (14): react-dom, ligarDestinoSentry(), PARAMETROS_SECRETOS, urlSemSegredo(), registrarDestinoDeEventos(), beforeBreadcrumb(), beforeSend(), SENTRY_DSN (+6 more)
 
-### Community 176 - "ResetPassword.tsx"
-Cohesion: 0.15
-Nodes (18): @hookform/resolvers, @radix-ui/react-label, react-hook-form, src_components_ui_form_form, FormControl, FormDescription, FormField(), FormFieldContext (+10 more)
+### Community 165 - "gestosDoApp.ts"
+Cohesion: 0.13
+Nodes (18): SwipeablePage, SwipeBackOptions, SwipeState, useSwipeBack(), aoMudarProgressoDoSwipe(), Chave, DetalheDoEvento, EVENTO_PREFERENCIAS (+10 more)
 
-### Community 177 - "BossHistoryInput"
-Cohesion: 0.14
-Nodes (19): BossConsolidatedReportCardProps, BossDepartmentComparisonCardProps, BossExecutiveSummaryCardProps, BossHistoryCardProps, BossTrendChart(), BossTrendChartProps, BossWinRateGoalsCardProps, BossHistoryInput (+11 more)
+### Community 166 - "ScreenFeedback.tsx"
+Cohesion: 0.20
+Nodes (18): Estado, rotaAtual(), ScreenFeedback(), padraoDaRota(), chaveDaRota(), devePerguntar(), DIAS_DE_ESPERA_ENTRE_PROMPTS, DIAS_DE_SILENCIO_NA_MESMA_ROTA (+10 more)
 
-### Community 178 - "NpsHistoryChart.tsx"
-Cohesion: 0.17
-Nodes (19): METRIC_TITLE, NpsHistoryChart(), NpsHistoryChartProps, TREND_META, ZONE_TONE, buildNpsSeries(), computeNpsScore(), formatPeriodLabel() (+11 more)
-
-### Community 179 - "OddsHistoryChart.tsx"
+### Community 167 - "OddsHistoryChart.tsx"
 Cohesion: 0.16
 Nodes (18): formatClock(), OddsHistoryChart(), OddsHistoryChartProps, SERIES_COLORS, usePredictionOddsHistory(), buildOddsHistory(), emptyHistory(), formatMultiplier() (+10 more)
 
-### Community 180 - "useCampaignTeamsDashboard.ts"
-Cohesion: 0.17
-Nodes (17): useCampaignTeamsDashboard(), buildTeamMetrics(), campaignInPeriod(), MetricsCampaign, MetricsTeam, PERIOD_OPTIONS, PeriodPreset, PeriodRange (+9 more)
+### Community 168 - "purchaseGovernanceService.ts"
+Cohesion: 0.12
+Nodes (16): parseFactors(), PurchaseGovernanceDialog, governanceKeys, useAnalyzePurchaseRisk(), usePurchaseTrail(), useReviewPurchase(), RiskFactor, RiskLevel (+8 more)
 
-### Community 181 - "bossAutoHooks.ts"
-Cohesion: 0.17
-Nodes (18): applyBossEvent(), AttendanceStreakRow, BOSS_DEDUPE_KEY_MAX, BossBattleTarget, BossHookContext, buildBossDedupeKey(), buildEvent(), evaluateAttendanceDamage() (+10 more)
+### Community 169 - "micro-interactions.tsx"
+Cohesion: 0.10
+Nodes (21): AnimatedNumber, AnimatedNumberProps, AnimatedProgress, AnimatedProgressProps, BounceIn, BounceInProps, FloatingRewardProps, GlowPulse (+13 more)
 
-### Community 182 - "memoryGame.ts"
+### Community 170 - "DepartmentWarPage.tsx"
+Cohesion: 0.19
+Nodes (20): DepartmentWarConfigDialog(), fromLocalInput(), toLocalInput(), departmentWarKeys, useCreateDepartmentWar(), useDepartmentWarBoard(), useDepartmentWarMetrics(), useDepartmentWars() (+12 more)
+
+### Community 171 - "memoryGame.ts"
 Cohesion: 0.14
 Nodes (19): buildMemoryBoard(), calculateMemoryReward(), clampInt(), createRandom(), MEMORY_COINS_PER_PAIR, MEMORY_DAILY_REWARDED_SESSIONS, MEMORY_MAX_COINS, MEMORY_MAX_XP (+11 more)
 
-### Community 183 - "Bloco 7 — Feedback de ação, confirmação e reversão"
+### Community 172 - "wagerBulkImport.ts"
+Cohesion: 0.20
+Nodes (19): comparisonKey(), isValidISODate(), normalizeText(), validateWagerDraft(), detectDelimiter(), DIFFICULTY_ALIASES, HEADER_ALIASES, headerKey() (+11 more)
+
+### Community 173 - "Bloco 5 — Consistência e padrões de UI"
 Cohesion: 0.10
-Nodes (21): 112. Resgate na loja: fechar o dialogo so quando o servidor confirmar, e travar fechamento durante o envio, 113. Aprovar, entregar e estornar resgate com resumo, motivo obrigatorio no estorno e confirmacao da 2a aprovacao, 114. Confirmar 'Limpar todas' as notificacoes com contagem e undo, 115. Sucesso de resgate que diz o que mudou e qual o proximo passo, 116. Fortalecer UndoToast: tempo suficiente, acessibilidade e aplicar nos itens reversiveis, 117. Toast de check-in/check-out com horario registrado e proximo passo, 118. Kudos: previa de destinatario e consequencia antes de enviar, e XP real no sucesso, 119. Aprovar acoes de alto impacto de mercado de predicao com confirmacao (travar e publicar, nao so anular) (+13 more)
+Nodes (21): 71. Exigir confirmacao ou desfazer na exclusao de template de meta, 72. Remover a dupla animacao de pagina (PageTransition no App e dentro do PageShell), 73. Botao de fechar unico (PT-BR, 24px+, com nome acessivel) em Dialog, Sheet e Toast, 74. Restringir som/haptic automatico do Button (hoje toca 'erro' ao clicar Excluir), 75. Formatar numeros e datas sempre em pt-BR com helpers unicos, 77. Unificar notificacoes em um unico sistema de toast (sonner), 78. Eliminar titulo duplicado quando a pagina ja esta dentro do PageShell, 79. Fonte unica de nomes de tela (menu, breadcrumb, titulo, busca) (+13 more)
 
-### Community 184 - "Bloco 8 — Acessibilidade e inclusão na navegação"
-Cohesion: 0.10
-Nodes (20): 129. Transformar o sheet 'Mais' do bottom nav em dialogo acessivel (Esc, foco, botao Fechar), 130. Unificar o atalho Ctrl/Cmd+K: hoje dois dialogos abrem juntos na Home, 131. Tour de onboarding: nao sequestrar Enter/setas, dar role=dialog e devolver o foco, 132. Respeitar movimento reduzido tambem nas animacoes do framer-motion (243 arquivos), 133. Sidebar: grupos como disclosure (aria-expanded), tooltip em foco e landmarks sem duplicidade, 134. Um unico <main> por pagina (hoje ha main aninhado e a Home nem tem main), 135. Titulo da aba (document.title) automatico a partir do `title` do PageShell, 136. Estados de rede e carregamento como regioes vivas (offline, sincronizando, carregando rota) (+12 more)
-
-### Community 185 - "useDevelopmentPlans.ts"
-Cohesion: 0.15
-Nodes (16): PlanDetailInline(), PlanDetailView(), PlanCard(), useCreateDevelopmentPlan(), useCreatePlanAction(), useDeletePlanAction(), useDevelopmentPlan(), useUpdateDevelopmentPlan() (+8 more)
-
-### Community 186 - "webauthnService.ts"
-Cohesion: 0.13
-Nodes (14): PasskeyLogin(), useWebAuthn(), base64URLEncode(), generateChallenge(), isBiometricAvailable(), isWebAuthnSupported(), PASSKEY_ERROR_MESSAGES, PasskeyOptionsResponse (+6 more)
-
-### Community 187 - "ProfileAvatarSection.tsx"
-Cohesion: 0.17
-Nodes (18): AvatarCustomizer(), AvatarCollectionPreview(), AvatarCollectionPreviewProps, AvatarPreview(), AvatarPreviewProps, EffectAnimation, effectAnimations, sizeConfig (+10 more)
-
-### Community 188 - "webVitals.ts"
+### Community 174 - "bossBattlePlanner.ts"
 Cohesion: 0.16
-Nodes (15): rotaAtual(), ClassificacaoDeVital, classificar(), emitir(), eventoDeVital(), iniciarWebVitals(), lerEntradas(), METAS (+7 more)
+Nodes (17): BossBattleAdminDialog(), fromLocalInput(), toLocalInput(), useCreateBossBattle(), BossPaceAssumptions, BossPlanProjection, BossPlanReview, DEFAULT_PACE (+9 more)
 
-### Community 189 - "erroDeMutation.ts"
+### Community 175 - "erroDeMutation.ts"
 Cohesion: 0.15
 Nodes (18): queryClient, categoriaDe(), CategoriaDeErro, chaveDaMutation(), codigoDoErro(), descreverErroDeMutation(), ehFalhaDeRede(), ErroDeMutation (+10 more)
 
-### Community 190 - "wagerBulkImport.ts"
-Cohesion: 0.21
-Nodes (18): comparisonKey(), isValidISODate(), normalizeText(), validateWagerDraft(), detectDelimiter(), DIFFICULTY_ALIASES, HEADER_ALIASES, headerKey() (+10 more)
+### Community 176 - "auctionService.ts"
+Cohesion: 0.11
+Nodes (18): auctionKeys, useAuctions(), useAuctionSummary(), useMyAuctionBids(), AuctionsPage(), ADMIN_REASON_LABELS, AuctionAdminAction, AuctionAdminError (+10 more)
 
-### Community 191 - "Notifications.stories.tsx"
+### Community 177 - "useCampaignTeamsDashboard.ts"
+Cohesion: 0.19
+Nodes (16): useCampaignTeamsDashboard(), buildTeamMetrics(), campaignInPeriod(), MetricsCampaign, MetricsTeam, PERIOD_OPTIONS, PeriodPreset, PeriodRange (+8 more)
+
+### Community 178 - "Notifications.stories.tsx"
 Cohesion: 0.10
 Nodes (15): AchievementToast, ActivityFeed, alertConfig, AlertProps, Alerts, AllToasts, ErrorToast, meta (+7 more)
 
-### Community 192 - "compilerOptions"
+### Community 179 - "compilerOptions"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowImportingTsExtensions, isolatedModules, jsx, lib, module, moduleDetection, moduleResolution (+12 more)
 
-### Community 193 - "O que você precisa fazer (via MCP do Supabase)"
+### Community 180 - "O que você precisa fazer (via MCP do Supabase)"
 Cohesion: 0.10
 Nodes (19): 1. Inventário completo do banco atual, 2. Verificar dependências das Edge Functions, 3. Verificar RPCs esperadas, 4. Garantir extensões habilitadas, 5. Criar tabelas e migrations faltantes, 6. Seed mínimo (apenas onde faz sentido), 7. Criar/confirmar buckets de Storage, A) Inventário (+11 more)
 
-### Community 194 - "Bloco 5 — Consistência e padrões de UI"
-Cohesion: 0.10
-Nodes (20): 71. Exigir confirmacao ou desfazer na exclusao de template de meta, 72. Remover a dupla animacao de pagina (PageTransition no App e dentro do PageShell), 73. Botao de fechar unico (PT-BR, 24px+, com nome acessivel) em Dialog, Sheet e Toast, 74. Restringir som/haptic automatico do Button (hoje toca 'erro' ao clicar Excluir), 77. Unificar notificacoes em um unico sistema de toast (sonner), 78. Eliminar titulo duplicado quando a pagina ja esta dentro do PageShell, 79. Fonte unica de nomes de tela (menu, breadcrumb, titulo, busca), 80. Um unico landmark main por pagina e foco movido ao trocar de rota (+12 more)
+### Community 181 - "Fase 1 — Bloqueadores confirmados (P0/P1)"
+Cohesion: 0.11
+Nodes (19): 10. [P1] Kudos: sem limite diário/por destinatário e deletar kudos não reverte o XP, 11. [P1] Mover a compra da loja para uma RPC atômica que lê o preço no banco, 12. [P1] Corrigir e testar a falha pós-débito em purchaseReward (moedas perdidas sem compra registrada), 13. [P1] Evitar que o service worker de push substitua o SW do PWA no mesmo escopo '/', 16. [P1] Resgate na loja não é atômico: moedas debitadas antes de estoque e registro, sem compensação, 1. [P0] Promoção relâmpago: contar claims e impor max_claims/janela no servidor, 25. [P2] Corrigir o 'hoje' do check-in (fuso UTC) e o maybeSingle que quebra com mais de um registro, 4. [P1] Mover a compra da loja para uma RPC atômica que calcula preço, baixa estoque e grava o pedido (+11 more)
 
-### Community 195 - "20260711184952_8d4b6413-104e-4a16-9826-2e9a02ab453c.sql"
+### Community 182 - "Fase 8 — Performance e Core Web Vitals"
+Cohesion: 0.10
+Nodes (20): 112. [P2] Reduzir /pwa-192x192.png (1024x1024, 935 KB) para um ícone 192x192 real, 113. [P2] Trocar o Suspense global por fallback por rota (sidebar/chrome não podem sumir a cada rota lazy), 114. [P2] Remover key={pathname}+mode=wait+filter blur da transição de página, 115. [P2] Substituir as bolhas blur-[120px]/[150px] animadas infinitamente do dashboard por gradiente estático, 116. [P2] Criar public/grid.svg ou remover as referências: hoje o rewrite devolve index.html no lugar da imagem, 117. [P2] Memoizar o value dos contextos globais (Auth, Theme, Sound, Gamification, Achievement, GlobalMessage, RBAC), 118. [P2] Eliminar o select('*') em duas etapas do feed social e a leitura duplicada de audit_logs, 119. [P2] Corrigir as dependências do useMemo do Fuse (índice reconstruído a cada digitação) (+12 more)
+
+### Community 183 - "Bloco 9 — Otimização de fluxos complexos"
+Cohesion: 0.11
+Nodes (18): 121. Aviso ao sair de formulario preenchido: navegacao interna e fechar dialogo, nao so recarregar aba, 149. Auto-save local do QuestBuilder e aviso ao sair com dados, 151. 'Salvar e criar outro' e 'Duplicar' nas telas de cadastro repetitivo, 152. Selecao em lote de usuarios coerente entre filtros/paginas e 'selecionar todos os N filtrados', 153. Mostrar falhas parciais e permitir 'tentar so os que falharam' nas acoes em lote, 154. Importacao em lote de perguntas: depois de falha parcial, remover as ja salvas e oferecer reenvio so das falhas, 155. Guardar a aba do painel admin na URL (deep link, voltar e recarregar), 157. Quebrar o QuestBuilder em 3 etapas com progresso e validacao por etapa (+10 more)
+
+### Community 184 - "useNavigationHelpers.ts"
+Cohesion: 0.15
+Nodes (13): B23. Playwright autenticado por perfil (storageState) com asserts de Voltar e redirect, containerRolavel(), MetodoDeVoltar, podeRolar(), RolagemSalva, useScrollRestoration(), globalComMap, Store (+5 more)
+
+### Community 185 - "20260711184952_8d4b6413-104e-4a16-9826-2e9a02ab453c.sql"
 Cohesion: 0.11
 Nodes (19): public.bitrix24_webhook_logs, public.session_logs, idx_attendance_user_checkin, idx_bitrix24_webhook_logs_processed_created, idx_blocked_ips_ip_expires, idx_ip_whitelist_active, idx_league_history_user_created, idx_login_attempts_email_created (+11 more)
 
-### Community 196 - "BossContributorsCard.tsx"
-Cohesion: 0.18
-Nodes (15): BossContributorsCard(), BossContributorsCardProps, ContributorRow(), initials(), useBossLeaderboard(), RewardOptions, buildBossLeaderboard(), BuildLeaderboardOptions (+7 more)
+### Community 186 - "Containers.stories.tsx"
+Cohesion: 0.14
+Nodes (16): react-resizable-panels, percentageSize(), ResizableHandle(), ResizableOrientation, ResizablePanel(), ResizablePanelGroup(), ResizablePanelGroupProps, AspectRatios (+8 more)
 
-### Community 197 - "ScreenFeedback.tsx"
-Cohesion: 0.22
-Nodes (16): Estado, ScreenFeedback(), chaveDaRota(), devePerguntar(), DIAS_DE_ESPERA_ENTRE_PROMPTS, DIAS_DE_SILENCIO_NA_MESMA_ROTA, gravar(), lerNumero() (+8 more)
-
-### Community 198 - "flowService.ts"
+### Community 187 - "useClimateSurveys.ts"
 Cohesion: 0.15
-Nodes (15): FaseDeFluxo, Fluxo, FLUXOS, idDaSessao(), LinhaDeFunil, mediana(), MINIMO_PARA_FUNIL, perdasDeEnvioDoFunil() (+7 more)
+Nodes (18): ClimateSurveyResults(), enpsTone(), pillarTone(), useClimateSurveys(), useCreateClimateSurvey(), useCreateSurveyQuestion(), useDeleteSurveyQuestion(), useENPS() (+10 more)
 
-### Community 199 - "predictionMarket.ts"
+### Community 188 - "coletaDeEventos.ts"
+Cohesion: 0.16
+Nodes (17): aoSair(), credenciaisDeSaida(), enviarPendentes(), Estado, iniciarColetaDeEventos(), INTERVALO_DE_FLUSH_MS, larguraAtual(), linhaDeEvento (+9 more)
+
+### Community 189 - "predictionMarket.ts"
 Cohesion: 0.21
 Nodes (17): aggregate(), applyStake(), impliedOdds(), isConserved(), Payout, poolByOption(), PredictionMarket, PredictionStake (+9 more)
 
-### Community 200 - "sequenceProcedureAuthoring.ts"
+### Community 190 - "sequenceProcedureAuthoring.ts"
 Cohesion: 0.16
 Nodes (18): AuthoringIssue, comparisonKey(), normalizeText(), PersistedStep, ProcedureChangeSummary, ProcedureDraft, ProcedureValidation, SOP_DESCRIPTION_MAX (+10 more)
 
-### Community 201 - "20260728121542_4ac8cbd1-0d6d-410d-8734-4fd032804ddc.sql"
+### Community 191 - "webVitals.ts"
+Cohesion: 0.17
+Nodes (14): ClassificacaoDeVital, classificar(), emitir(), eventoDeVital(), iniciarWebVitals(), lerEntradas(), METAS, NomeDeVital (+6 more)
+
+### Community 192 - "public.generate_engagement_snapshot"
+Cohesion: 0.11
+Nodes (18): profiles, public.get_executive_metrics(), public.get_monthly_trends(), attendance_records, departments, kudos, module_progress, team_members (+10 more)
+
+### Community 193 - "20260728121542_4ac8cbd1-0d6d-410d-8734-4fd032804ddc.sql"
 Cohesion: 0.18
 Nodes (17): idx_card_definitions_active, idx_card_packs_user_status, idx_card_trades_proposer, idx_card_trades_responder, idx_user_cards_user, public.card_definitions, public.card_packs, public.card_trades (+9 more)
 
-### Community 202 - "mentorshipService.test.ts"
-Cohesion: 0.11
-Nodes (13): Banco de dados — referência para agentes, Banco OFICIAL, Divergências conhecidas (confirmar antes de agir), Migrations commitadas e NÃO aplicadas (02/12/2026), Onde se trabalha, Projetos que NÃO são este (não escrever neles), Regras de migration, Segredo exposto — leia antes de tocar em `.mcp.json` (+5 more)
-
-### Community 203 - "Fase 7 — Acessibilidade (WCAG 2.2 AA)"
+### Community 194 - "Fase 7 — Acessibilidade (WCAG 2.2 AA)"
 Cohesion: 0.11
 Nodes (19): 100. [P2] Botões de humor (emoji) do check-in sem nome nem estado selecionado, 101. [P2] Kudos: campos 'Para quem?' e 'Mensagem' só com placeholder, 102. [P2] Modais e menus: textos 'Close' em inglês e sheet/toast com botão de fechar sem nome, 103. [P2] Anunciar carregamento, offline e erros: loaders e banner offline sem role/aria-live, 104. [P2] Trocar <div onClick> por elementos interativos (TeamChallenges e GlobalSearch), 105. [P2] Header sticky gigante do PageShell prejudica zoom 200% e oculta o foco, 106. [P2] Dar nome acessível aos botões só-ícone (130 ocorrências em 97 arquivos), 107. [P2] Eliminar <main> aninhado e <h1> duplicado em páginas que usam PageShell (+11 more)
 
-### Community 204 - "Bloco 2 — Botão Voltar e controle de fluxo"
+### Community 195 - "Bloco 8 — Acessibilidade e inclusão na navegação"
 Cohesion: 0.11
-Nodes (19): 10. Bloquear o gesto/atalho de voltar quando ha overlay aberto ou conteudo rolavel horizontal, 11. Rotulo contextual do Voltar ('Voltar para Loja') e regra pai explicita x history, 12. Fazer o Voltar do cabecalho mobile respeitar backPath/backFallback da pagina, 13. Pos-resgate: confirmacao com destino claro em vez de so celebracao, 14. Usar replace (e destino unico) apos login, cadastro e criacao de registros, 15. NotFound: Voltar seguro quando nao ha historico interno, 16. Voltar das telas MobilePageLayout deve respeitar a origem, nao ir sempre ao Dashboard, 17. Bottom nav: trocar de aba com replace para o Voltar nao percorrer todas as abas (+11 more)
+Nodes (18): 129. Transformar o sheet 'Mais' do bottom nav em dialogo acessivel (Esc, foco, botao Fechar), 131. Tour de onboarding: nao sequestrar Enter/setas, dar role=dialog e devolver o foco, 132. Respeitar movimento reduzido tambem nas animacoes do framer-motion (243 arquivos), 133. Sidebar: grupos como disclosure (aria-expanded), tooltip em foco e landmarks sem duplicidade, 134. Um unico <main> por pagina (hoje ha main aninhado e a Home nem tem main), 135. Titulo da aba (document.title) automatico a partir do `title` do PageShell, 136. Estados de rede e carregamento como regioes vivas (offline, sincronizando, carregando rota), 137. Corrigir o Progress: valor nao chega ao role=progressbar (79 telas usam) (+10 more)
 
-### Community 205 - "Anexo B — propostas descartadas na checagem"
-Cohesion: 0.11
-Nodes (19): Anexo B — propostas descartadas na checagem, B11. Trocar window.confirm/confirm por ConfirmDialog em toda acao destrutiva, B12. Dashboard: uma zona 'Hoje' com acao principal e secoes secundarias recolhidas, B13. Resumo de gasto no lance de leilao antes de comprometer as moedas, B14. Trocar error.message cru por mensagem acionavel via mapa de erros central, B19. Nao fechar nem limpar o formulario de 1:1 antes de a gravacao dar certo, e resetar respostas ao trocar de check-in, B1. Eliminar o duplo/triplo 'voltar' no gesto de swipe da tela mobile, B20. Parar de esconder falha de carregamento de rota apos deploy (chunk/import dinamico) (+11 more)
+### Community 196 - "playerResume.ts"
+Cohesion: 0.24
+Nodes (14): B15. Fechar modulo/quiz no meio com confirmacao de progresso (ESC e botao X), ModuleViewer(), clampInt(), clearResume(), CONTENT_TYPES, describeResume(), loadResume(), normalizeResume() (+6 more)
 
-### Community 206 - "public.departments"
+### Community 197 - "public.departments"
 Cohesion: 0.12
 Nodes (19): public.department_rankings, public.engagement_snapshots, public.action_plans, public.announcements, public.certifications, public.climate_pillar_scores, public.climate_surveys, public.competencies (+11 more)
 
-### Community 207 - "modulos"
+### Community 198 - "modulos"
 Cohesion: 0.17
 Nodes (19): aggregate(), anyFile(), camadaDe(), cap(), closure(), componentes, dominioDe(), enrich() (+11 more)
 
-### Community 208 - "campaignTeamHealth.ts"
-Cohesion: 0.16
-Nodes (15): CampaignTeamHealthAlert(), CampaignTeamHealthAlertProps, SEVERITY_STYLE, analyzeTeamHealth(), EMPTY_REPORT, HealthMember, HealthParticipant, HealthTeam (+7 more)
+### Community 199 - "useSequenceGame.ts"
+Cohesion: 0.15
+Nodes (18): sequenceAdminKeys, sequenceGameKeys, useAdminSequenceProcedure(), useAdminSequenceProcedures(), useDeleteSequenceProcedure(), useSaveSequenceProcedure(), useSequenceHistory(), useSequenceProcedure() (+10 more)
 
-### Community 209 - "useChartColors.ts"
-Cohesion: 0.13
-Nodes (14): CHART_SERIES_MAX, CORES, CORES_EIXO, estiloDaSerie(), Marca, MARCAS, propsBarra(), propsLinha() (+6 more)
-
-### Community 210 - "auctionAdmin.ts"
+### Community 200 - "auctionAdmin.ts"
 Cohesion: 0.13
 Nodes (14): AdminOverview, AuctionNotification, AuctionNotificationOutcome, AuctionNotifyInput, AuctionNotifyParticipant, DeliveryInput, DeliveryOutcome, DraftIssue (+6 more)
 
-### Community 211 - "boardTrail.ts"
-Cohesion: 0.23
-Nodes (16): applyMove(), BOARD_DICE_FACES, BOARD_MAX_TILES, BOARD_MIN_TILES, BoardMoveOutcome, BoardPlayerState, boardProgressPercent(), buildMoveDedupeKey() (+8 more)
-
-### Community 212 - "departmentWar.ts"
+### Community 201 - "departmentWar.ts"
 Cohesion: 0.18
 Nodes (17): clamp(), computeWarStandings(), DEFAULT_WAR_REWARDS, DEFAULT_WAR_SCORING, normalizeScoringConfig(), round4(), WarContributionInput, WarDepartmentInput (+9 more)
 
-### Community 213 - "luckyWheelPayoutAlerts.simulation.test.ts"
+### Community 202 - "luckyWheelPayoutAlerts.simulation.test.ts"
 Cohesion: 0.15
 Nodes (16): PayoutReport, PayoutSpin, chiSquareCritical(), decidePayoutAlerts(), DEFAULTS, normalQuantile(), PayoutAlertDecision, PayoutAlertOptions (+8 more)
 
-### Community 214 - "predictiveFeedbackService.ts"
-Cohesion: 0.20
-Nodes (15): buildHeadline(), buildSuggestions(), clamp(), classifyTrend(), computeConfidence(), computeEngagementScore(), EngagementSignals, EngagementTrend (+7 more)
+### Community 203 - "mentorshipService.ts"
+Cohesion: 0.13
+Nodes (17): DEFAULT_MENTORSHIP_MISSIONS, MarkMissionPartResult, MentorshipCandidate, MentorshipDifficulty, MentorshipMission, MentorshipMissionProgress, MentorshipMissionType, MentorshipPair (+9 more)
 
-### Community 215 - "20261228231000_reaplica_indices_do_repositorio_em_producao.sql"
+### Community 204 - "20261228231000_reaplica_indices_do_repositorio_em_producao.sql"
 Cohesion: 0.14
 Nodes (18): boss_win_rate_goals_department_key, boss_win_rate_goals_global_key, idx_eanswers_answered_at, idx_eanswers_cycle, idx_eanswers_dept_date, idx_eanswers_question, idx_eanswers_user_question, idx_wager_review_events_lookup (+10 more)
 
-### Community 216 - "Bloco 6 — Hierarquia visual e contraste"
+### Community 205 - "Anexo B — achados descartados na verificação"
+Cohesion: 0.12
+Nodes (18): Anexo B — achados descartados na verificação, B10. Corrigir CSS global que apaga o contorno de foco (classe keyboard-navigation nunca é aplicada), B12. Filtrar/limitar as assinaturas realtime que invalidam queries para todos os clientes, B13. Cache de Workbox guarda respostas autenticadas do Supabase por URL, sem limpar no logout, B14. offline.html nunca e usado como fallback: navegacao sem rede cai no index.html e a pagina promete recursos inexistentes, B15. Missões: calcular período e 'hoje' em America/Sao_Paulo, não em UTC, B16. Parar de cachear respostas REST do Supabase por URL (profiles etc.) no service worker, B3. Criar um mapeador central de PostgrestError (23505, 42501, PGRST116) e usá-lo nos fluxos do dia a dia (+10 more)
+
+### Community 206 - "Bloco 6 — Hierarquia visual e contraste"
 Cohesion: 0.11
-Nodes (18): 100. Notificacoes: estado lido/nao lido sem depender de cor e acoes visiveis no toque, 101. Token de texto para aviso/amarelo: parar de usar warning e amber/yellow-300..500 como cor de texto no tema claro, 102. Criar StatusBadge unico (icone + rotulo + tokens) e substituir badges verde/vermelho/ambar soltos, 103. Proibir opacidade sobre text-muted-foreground em texto informativo (60%, 40%) e criar token --text-subtle seguro, 104. Padrao unico de estado desabilitado (nao apenas opacity-50) com motivo acessivel, 105. Modo alto contraste real por tokens (remover filter: contrast e border-color forcado), 106. Desktop denso: cabecalho de pagina sticky encolhe ao rolar e perde o chip decorativo, 107. Paleta de graficos unica, acessivel a daltonismo, com padrao alem de cor (+10 more)
+Nodes (18): 100. Notificacoes: estado lido/nao lido sem depender de cor e acoes visiveis no toque, 101. Token de texto para aviso/amarelo: parar de usar warning e amber/yellow-300..500 como cor de texto no tema claro, 102. Criar StatusBadge unico (icone + rotulo + tokens) e substituir badges verde/vermelho/ambar soltos, 103. Proibir opacidade sobre text-muted-foreground em texto informativo (60%, 40%) e criar token --text-subtle seguro, 104. Padrao unico de estado desabilitado (nao apenas opacity-50) com motivo acessivel, 105. Modo alto contraste real por tokens (remover filter: contrast e border-color forcado), 106. Desktop denso: cabecalho de pagina sticky encolhe ao rolar e perde o chip decorativo, 108. Tema claro quebrado por cores fixas de tema escuro (text-white, zinc-*) em componentes de jogo (+10 more)
 
-### Community 217 - "apiKeysService.ts"
-Cohesion: 0.19
-Nodes (16): 111. Exigir confirmacao (ou undo) antes de revogar chave de API, ConfirmDialogProps, ApiKeysAdmin(), formatDate(), createApiKey(), CreateApiKeyInput, deleteApiKey(), ExternalApiKeySummary (+8 more)
-
-### Community 218 - "20260727171415_85c57bb0-f886-41ab-bd07-e3a1688256ec.sql"
+### Community 207 - "20260727171415_85c57bb0-f886-41ab-bd07-e3a1688256ec.sql"
 Cohesion: 0.18
 Nodes (16): public.enforce_campaign_team_consistency, idx_campaign_team_members_team, idx_campaign_team_members_user, idx_campaign_teams_campaign, idx_campaign_teams_department, public.campaign_team_members, public.campaign_teams, public.enforce_campaign_team_consistency() (+8 more)
 
-### Community 219 - "parseCampaignResultFile"
-Cohesion: 0.14
-Nodes (12): exceljs, buildResultRowsIncremental(), ControleProgresso, excelCellToPrimitive(), OperacaoCancelada, parseCampaignResultFile(), proximoQuadro(), emailSchema (+4 more)
+### Community 208 - "check-copy.mjs"
+Cohesion: 0.17
+Nodes (17): analisa(), arquivos(), ehCaixaAlta(), ehImperativo(), ehTitleCase(), ehValidacao(), linhas(), NAO_TITULOS (+9 more)
 
-### Community 220 - "ipWhitelistService.ts"
+### Community 209 - "ipWhitelistService.ts"
 Cohesion: 0.14
 Nodes (7): IpWhitelistManager(), useIpWhitelist(), CreateIpWhitelistInput, IpAccessLog, IpWhitelistEntry, ipWhitelistService, UpdateIpWhitelistInput
 
-### Community 221 - "BossBattlePage.tsx"
-Cohesion: 0.18
-Nodes (14): BossDamageSourcesCard(), SOURCES, bossBattleKeys, useBossBattles(), useExpireBossBattle(), useMyBossDamage(), usePublishBossBattle(), useSettleBossBattle() (+6 more)
+### Community 210 - "useAdminUsers.ts"
+Cohesion: 0.20
+Nodes (15): UsersManager(), adminUsersKeys, TeamMember, useAllUserRoles(), useAssignRole(), useBulkAssignDepartment(), useBulkAssignRole(), useBulkRemoveFromDepartments() (+7 more)
 
-### Community 222 - "slaTargets.ts"
+### Community 211 - "useBossWinRateGoals.ts"
+Cohesion: 0.17
+Nodes (14): BossWinRateGoalsCard(), bossWinRateGoalKeys, BossWinRateGoalsConfig, useBossWinRateGoals(), useRemoveBossWinRateGoal(), useRunBossWinRateAlerts(), useSaveBossWinRateGoal(), BossWinRateGoal (+6 more)
+
+### Community 212 - "npsHistory.ts"
+Cohesion: 0.19
+Nodes (16): NpsHistoryChart(), NpsHistoryChartProps, buildNpsSeries(), computeNpsScore(), formatPeriodLabel(), METRIC_ORDER, metricRank(), MONTH_ABBR (+8 more)
+
+### Community 213 - "slaTargets.ts"
 Cohesion: 0.20
 Nodes (14): SlaTargetEditor(), clampMinutes(), draftToRow(), formatMinutes(), MAX_SLA_MINUTES, MIN_SLA_MINUTES, parseMinutes(), rowToDraft() (+6 more)
 
-### Community 223 - "useDepartmentWars.ts"
-Cohesion: 0.19
-Nodes (17): DepartmentWarConfigDialog(), fromLocalInput(), toLocalInput(), departmentWarKeys, useCreateDepartmentWar(), useDepartmentWarBoard(), useDepartmentWarMetrics(), useDepartmentWars() (+9 more)
+### Community 214 - "goalBetSettlement.ts"
+Cohesion: 0.22
+Nodes (14): useGoalBetSuggestion(), displayName(), extractGoalBetCampaignName(), GOAL_ACHIEVED_PERCENT, GoalBetOption, GoalBetOutcome, GoalBetOutcomeKind, normalizeLabel() (+6 more)
 
-### Community 224 - "useSequenceGame.ts"
-Cohesion: 0.16
-Nodes (17): sequenceAdminKeys, sequenceGameKeys, useAdminSequenceProcedure(), useAdminSequenceProcedures(), useDeleteSequenceProcedure(), useSaveSequenceProcedure(), useSequenceHistory(), useSequenceProcedure() (+9 more)
+### Community 215 - "LightningQuizPage.tsx"
+Cohesion: 0.18
+Nodes (15): lightningQuizKeys, useAnswerLightningQuestion(), useFinishLightningRound(), useLightningHistory(), useStartLightningRound(), accuracyPercent(), LIGHTNING_DAILY_ROUNDS, LIGHTNING_ROUND_SECONDS (+7 more)
 
-### Community 225 - "campaignTeamSplit.ts"
+### Community 216 - "bossBattle.ts"
+Cohesion: 0.20
+Nodes (15): applyDamage(), BossBattleState, BossDamageSource, bossPhase, computeRawDamage(), ContributorDamage, DamageOutcome, DamageRequest (+7 more)
+
+### Community 217 - "campaignTeamSplit.ts"
 Cohesion: 0.19
 Nodes (13): awardCampaignTeamSplit(), MemberSharePreview, pgRound(), previewTeamShares(), recalcCampaignTeams(), SimCampaignState, SimParticipant, SimTeam (+5 more)
 
-### Community 226 - "wagerAdminService.ts"
-Cohesion: 0.18
-Nodes (13): clampMaxStake(), clampMultiplier(), estimateExposure(), WagerQuestionDraft, WagerImportRow, parseOptions(), parseQuestion(), toInt() (+5 more)
+### Community 218 - "wagerAuthoring.ts"
+Cohesion: 0.15
+Nodes (16): clampMaxStake(), clampMultiplier(), estimateExposure(), WAGER_EXPLANATION_MAX, WAGER_MAX_MULTIPLIER, WAGER_MAX_STAKE, WAGER_MIN_MULTIPLIER, WAGER_MIN_OPTIONS (+8 more)
 
-### Community 227 - "mentorshipService.ts"
-Cohesion: 0.14
-Nodes (16): DEFAULT_MENTORSHIP_MISSIONS, MarkMissionPartResult, MentorshipCandidate, MentorshipDifficulty, MentorshipMission, MentorshipMissionProgress, MentorshipMissionType, MentorshipPair (+8 more)
+### Community 219 - "reward-approval-review/index.ts"
+Cohesion: 0.19
+Nodes (15): AI_TOOL_SCHEMA, callAI(), json(), applyAiAdjustment(), assessPurchaseRisk(), clampScore(), DUAL_APPROVAL_THRESHOLD, normalizeSignals() (+7 more)
 
-### Community 228 - "components.json"
+### Community 220 - "components.json"
 Cohesion: 0.12
 Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
 
-### Community 229 - "twoFactorService"
+### Community 221 - "transicaoDirecional.test.tsx"
 Cohesion: 0.15
-Nodes (6): 15. [P1] Parar de guardar o segredo TOTP e os backup codes em texto puro e legíveis pelo próprio cliente, 18. [P1] Registrar ponto/pontualidade com horário do servidor e fuso correto, B1. Gerar backup codes com crypto.getRandomValues em vez de Math.random, twoFactorService, estado, encadeavel
+Nodes (8): aoTrocarDeRota(), PageTransition, PageTransitionProps, anunciarRota(), movimento, reduzirMovimento, tipoDeNavegacao, contagem
 
-### Community 230 - "ManagerDashboard"
-Cohesion: 0.14
-Nodes (15): 162. [P2] Unificar a fórmula de nível/XP (hoje 3 no front e 1 no banco), 163. [P2] Usar useCurrentProfile na página de Perfil em vez de fetch manual com useState, 164. [P2] Apagar ou ligar 11 componentes que ninguém importa, 165. [P2] Colocar o seletor de idioma para valer ou removê-lo (i18n de 944 linhas sem consumidor), 166. [P2] Revisar o guard de /reset-password que redireciona usuário já autenticado, 40. [P2] Quatro fórmulas de nível/XP na UI contradizem o banco (nível = floor(xp/1000)+1), 55. [P2] Gestor: 'conclusão da equipe' divide tudo que o usuário já concluiu pelo número de quests ativas hoje, Fase 11 — Arquitetura e manutenibilidade (+7 more)
-
-### Community 231 - "bingoRpc.simulation.test.ts"
-Cohesion: 0.16
-Nodes (10): 144. Tornar o painel de acessibilidade alcancavel (hoje nao esta em nenhuma tela), InAppNotificationToggle(), SoundSettingsCard(), BingoDb, BOARD, BoardModel, CardRow, countLines() (+2 more)
-
-### Community 232 - "playerResume.ts"
-Cohesion: 0.29
-Nodes (14): B15. Fechar modulo/quiz no meio com confirmacao de progresso (ESC e botao X), ModuleViewer(), clampInt(), clearResume(), CONTENT_TYPES, describeResume(), loadResume(), normalizeResume() (+6 more)
-
-### Community 233 - "Containers.stories.tsx"
-Cohesion: 0.15
-Nodes (15): react-resizable-panels, percentageSize(), ResizableHandle(), ResizableOrientation, ResizablePanel(), ResizablePanelGroup(), ResizablePanelGroupProps, AspectRatios (+7 more)
-
-### Community 234 - "uniq"
+### Community 222 - "uniq"
 Cohesion: 0.20
 Nodes (17): baseOf(), byCount(), convencoes, flags, git(), gitInfo, gitInfoCommit(), graphify (+9 more)
 
-### Community 235 - "SnapshotCallerFreshnessTests"
+### Community 223 - "SnapshotCallerFreshnessTests"
 Cohesion: 0.20
 Nodes (7): db_stats_case(), recovery_case(), run(), SnapshotCallerFreshnessTests, section(), source_freshness_case(), run()
 
-### Community 236 - "useOrganization.ts"
-Cohesion: 0.21
-Nodes (11): OrganizationSettings(), SidebarLogo, SidebarLogoProps, useArquivoDaOrganizacao(), useUrlDoArquivo(), useOrganization(), assinarLogo(), Organization (+3 more)
+### Community 224 - "useDuels.ts"
+Cohesion: 0.17
+Nodes (15): GoalsManager(), CreateDuelDialog, TeamChallengesComponent(), showUndoToast(), duelKeys, OfertaDuelo, useAcceptDuel(), useActiveDuels() (+7 more)
 
-### Community 237 - "memoryDeckAuthoring.ts"
+### Community 225 - "charts.ts"
+Cohesion: 0.13
+Nodes (15): AnalyticsWidget(), renderCustomTooltip(), AchievementRecord, BitrixChatInfo, BitrixTimemanReport, BitrixTimemanSettings, BitrixUnreadCounters, BitrixUserStatus (+7 more)
+
+### Community 226 - "BossHistoryInput"
+Cohesion: 0.13
+Nodes (15): BossConsolidatedReportCardProps, BossDepartmentComparisonCardProps, BossExecutiveSummaryCardProps, BossHistoryCardProps, BossTrendChartProps, BossWinRateGoalsCardProps, BossHistoryInput, makeBattles() (+7 more)
+
+### Community 227 - "sequenceGameService.ts"
+Cohesion: 0.17
+Nodes (12): SequenceStepList(), SequenceStepListProps, SequencePlayStep, SequenceStep, SequenceProcedureStats, SequenceAttempt, SequenceProcedure, SequenceProcedureAuthoring (+4 more)
+
+### Community 228 - "SoundSettingsContext.tsx"
+Cohesion: 0.17
+Nodes (11): defaultSettings, getStoredSettings(), SoundSettings, SoundSettingsContext, SoundSettingsContextType, SoundSettingsProvider, useSoundSettings(), useAjusteDeSom() (+3 more)
+
+### Community 229 - "warLeadership.ts"
+Cohesion: 0.18
+Nodes (12): WarLeadershipWatch, buildLeadSnapshot(), detectLeadEvents(), indexByDepartment(), prioritizeLeadEvents(), SEVERITY_ORDER, toFiniteNumber(), toText() (+4 more)
+
+### Community 230 - "luckyWheelComparisonAlerts.ts"
+Cohesion: 0.21
+Nodes (15): ComparisonAlertOptions, ComparisonAlertSeverity, comparisonWindowKey(), decideComparisonAlerts(), DEFAULTS, findTest(), num(), pct() (+7 more)
+
+### Community 231 - "memoryDeckAuthoring.ts"
 Cohesion: 0.22
 Nodes (14): comparisonKey(), DeckValidation, diffPairs(), isBlank(), MEMORY_CARD_TEXT_MAX, MEMORY_DESCRIPTION_MAX, MEMORY_MAX_PAIRS_PER_DECK, MEMORY_MIN_PAIRS (+6 more)
 
-### Community 238 - "pushOutbox.ts"
+### Community 232 - "pushOutbox.ts"
 Cohesion: 0.23
 Nodes (13): applyDispatch(), claimBatch(), deferForQuietHours(), DispatchResult, isTerminal(), MAX_PUSH_ATTEMPTS, minutesOfDay(), OutboxItem (+5 more)
 
-### Community 239 - "wagerIntegrity.ts"
-Cohesion: 0.18
-Nodes (13): accuracyZScore(), analyzeWagerIntegrity(), clampPercent(), daysBetween(), DEFAULTS, integritySummary(), SEVERITY_ORDER, SEVERITY_WEIGHT (+5 more)
-
-### Community 240 - "warAutoHooks.simulation.test.ts"
+### Community 233 - "warAutoHooks.simulation.test.ts"
 Cohesion: 0.23
 Nodes (15): AUTO_METRIC_KEYS, AutoMetricKey, deriveWarIntents(), filterNewIntents(), intent(), isUsableId(), justCompleted(), MAX_CONTRIBUTION_AMOUNT (+7 more)
 
-### Community 241 - "reward-approval-review/index.ts"
-Cohesion: 0.21
-Nodes (14): AI_TOOL_SCHEMA, callAI(), json(), applyAiAdjustment(), assessPurchaseRisk(), clampScore(), DUAL_APPROVAL_THRESHOLD, normalizeSignals() (+6 more)
+### Community 234 - "predictiveFeedbackService.ts"
+Cohesion: 0.24
+Nodes (13): buildHeadline(), buildSuggestions(), clamp(), classifyTrend(), computeConfidence(), computeEngagementScore(), EngagementSignals, normalizeSignals() (+5 more)
 
-### Community 242 - "contexto"
-Cohesion: 0.13
-Nodes (11): Serviços, Arquivos, Fontes SQL, Regras humanas, regras_negocio — regras de negócio para agentes de IA, Rodar local, Testes de regressão, Comportamento (+3 more)
+### Community 235 - "Leaderboard.stories.tsx"
+Cohesion: 0.12
+Nodes (13): departmentData, DepartmentLeaderboard(), DepartmentRanking, Leaderboard(), LeaderboardEntry, meta, MiniWidget, mockLeaderboard (+5 more)
 
-### Community 243 - "Auditoria das RPCs do front contra o banco vivo"
-Cohesion: 0.13
-Nodes (12): Auditoria das RPCs do front contra o banco vivo, Cobertura ampliada (28/11, rodada seguinte), Falso positivo que quase entrou, Limite deste metodo, Metodo, O que a auditoria pegou, Relacionamentos aninhados (28/11, terceira rodada), Resultados (+4 more)
-
-### Community 244 - "edgeErrors.ts"
+### Community 236 - "edgeErrors.ts"
 Cohesion: 0.24
 Nodes (12): 26. [P2] Não marcar a edge function como indisponível por 404 de negócio, classifyEdgeError(), describeEdgeError(), describeEdgeErrorMessage(), EdgeErrorKind, EdgeErrorPayload, ErrorWithContext, nonEmpty() (+4 more)
 
-### Community 245 - "cardPackNotifications.ts"
-Cohesion: 0.21
-Nodes (14): 95. Rotulos da barra inferior mobile: 10px com 5 itens, trocar por 12px e rotulo sempre visivel, Estado medido em 2026-11-08 (266 arquivos), buildCardPackPush(), CARD_PACK_URL, CardPackPushPayload, CardPackRow, cardsLabel(), PUSH_MESSAGE_MAX (+6 more)
+### Community 237 - "bingoRpc.simulation.test.ts"
+Cohesion: 0.17
+Nodes (9): 85. [P2] Perfil: falha ao carregar mostra '0 XP / 0 dias / 0 Coins' como se fossem dados reais, IpBlockedScreen(), BingoDb, BOARD, BoardModel, CardRow, countLines(), ProfileRow (+1 more)
 
-### Community 246 - "2. Definição dos KPIs"
+### Community 238 - "2. Definição dos KPIs"
 Cohesion: 0.12
 Nodes (15): 1. Estado real medido (06/12/2026), 2. Definição dos KPIs, 3. Protocolo de baseline (14 dias), 4. Tabela de acompanhamento, 5. Regra de decisão, 6. O que falta para este documento sair do papel, K1 — Conclusão do resgate, K2 — Voltar rápido (retrabalho de navegação) (+7 more)
 
-### Community 247 - "SnapshotDBStatsTests"
+### Community 239 - "@storybook/react"
+Cohesion: 0.12
+Nodes (11): @storybook/react, src_index, ComAcaoNoConteudo, meta, Mobile, Padrao, Story, AllColors (+3 more)
+
+### Community 240 - "CurrentSqlSourcesTests"
+Cohesion: 0.24
+Nodes (4): CurrentSqlSourcesTests, query(), Contratos das Edge Functions, Testes
+
+### Community 241 - "SnapshotDBStatsTests"
 Cohesion: 0.23
 Nodes (3): OfflineConnection, Catálogo e resultados sintéticos; nenhum driver, socket ou banco real., SnapshotDBStatsTests
 
-### Community 248 - "PackList.tsx"
+### Community 242 - "bossLeaderboard.ts"
+Cohesion: 0.19
+Nodes (12): ContributorRow(), initials(), RewardOptions, buildBossLeaderboard(), BuildLeaderboardOptions, fallbackName(), formatShare(), LeaderboardInput (+4 more)
+
+### Community 243 - "campaignTeamHealth.ts"
+Cohesion: 0.17
+Nodes (13): CampaignTeamHealthAlertProps, analyzeTeamHealth(), EMPTY_REPORT, HealthMember, HealthParticipant, HealthTeam, normalizeName(), summarizeTeamHealth() (+5 more)
+
+### Community 244 - "PackList.tsx"
 Cohesion: 0.19
 Nodes (12): CardTile(), RARITY_STYLE, CollectionProgressBar(), CollectionProgressBarProps, PackList(), PackListProps, SOURCE_LABEL, useOpenCardPack() (+4 more)
 
-### Community 249 - "tradingCardsService.ts"
-Cohesion: 0.15
-Nodes (14): CardTileProps, CardRarity, CardDefinitionRow, CardPackSource, CardTradeStatus, ClaimSetRewardResult, OpenedCard, OpenPackResult (+6 more)
+### Community 245 - "tradingCardsService.ts"
+Cohesion: 0.16
+Nodes (15): CardTileProps, SetRewardsPanelProps, SetMilestone, CardRarity, CardDefinitionRow, CardPackSource, CardTradeStatus, ClaimSetRewardResult (+7 more)
 
-### Community 250 - "oneOnOnePreparationService.ts"
+### Community 246 - "oneOnOnePreparationService.ts"
 Cohesion: 0.14
 Nodes (11): OneOnOnePreparationPanelProps, useOneOnOnePreparationManual(), GoalRecord, KudosRecord, MoodEntry, OneOnOneContext, OneOnOnePreparation, oneOnOnePreparationService (+3 more)
 
-### Community 251 - "warFeed.ts"
+### Community 247 - "warFeed.ts"
 Cohesion: 0.21
 Nodes (12): WarLiveFeed(), useDepartmentWarFeed(), normalizeFeed(), normalizeFeedItem(), relativeTime(), summarizeFeed(), toFiniteNumber(), toText() (+4 more)
 
-### Community 252 - "campaignTeamsService.ts"
-Cohesion: 0.15
-Nodes (12): CampaignTeam, CampaignTeamInsert, CampaignTeamMember, campaignTeamsService, db, TeamSplitBatch, TeamSplitEntry, TeamSplitResult (+4 more)
-
-### Community 253 - "pulseSurveysService.ts"
+### Community 248 - "pulseSurveysService.ts"
 Cohesion: 0.16
 Nodes (12): PulseResponse, PulseSurvey, pulseSurveysService, QuestionStats, SurveyAnalytics, SurveyInsert, SurveyQuestion, db (+4 more)
 
-### Community 254 - "luckyWheelComparisonAlerts.ts"
-Cohesion: 0.23
-Nodes (14): ComparisonAlertOptions, ComparisonAlertSeverity, comparisonWindowKey(), decideComparisonAlerts(), DEFAULTS, findTest(), num(), pct() (+6 more)
+### Community 249 - "format.ts"
+Cohesion: 0.17
+Nodes (14): data, dataHora, dataLonga, EstiloDeData, formatCoins(), formatCompacto(), formatDate(), formatRelative() (+6 more)
 
-### Community 255 - "wagerBudgetService.ts"
-Cohesion: 0.18
-Nodes (11): clampBudget(), clampPlayers(), WAGER_BUDGET_DEFAULTS, wagerBudgetService, WagerBudgetSettings, db, Result, Row (+3 more)
+### Community 250 - "lightningQuizScoring.ts"
+Cohesion: 0.17
+Nodes (13): bestStreakOf(), calculateLightningReward(), LIGHTNING_COINS_PER_CORRECT, LIGHTNING_MAX_COINS, LIGHTNING_MAX_XP, LIGHTNING_QUESTIONS_PER_ROUND, LIGHTNING_STREAK_COIN_BONUS, LIGHTNING_STREAK_THRESHOLD (+5 more)
 
-### Community 256 - "Quests.stories.tsx"
+### Community 251 - "xpBalancingService.ts"
+Cohesion: 0.25
+Nodes (11): clamp(), classifyHealth(), computeGini(), mean(), median(), recommendBalancing(), XpBalancingRecommendation, xpBalancingService (+3 more)
+
+### Community 252 - "Quests.stories.tsx"
 Cohesion: 0.12
 Nodes (11): ActiveQuest, CompletedQuest, DailyMissionProps, DailyMissionsCard, difficultyConfig, LockedQuest, meta, QuestList (+3 more)
 
-### Community 257 - "20260726182807_60e2ae2c-7399-42d5-80ca-722803ff15c9.sql"
+### Community 253 - "_fixtures/index.ts"
+Cohesion: 0.17
+Nodes (12): FIXTURE_NAMES, FIXTURES, fixturesFor(), webhookDispatchFixtures, ResponseFixtures, RESPONSES, responsesFor(), ContractFixtures (+4 more)
+
+### Community 254 - "20260726182807_60e2ae2c-7399-42d5-80ca-722803ff15c9.sql"
 Cohesion: 0.19
 Nodes (13): idx_opinion_supports_opinion, idx_opinions_sender, idx_opinions_status_created, public.can_handle_opinion(), public.get_opinion_feed(), public.opinion_supports, public.toggle_opinion_support(), public.departments (+5 more)
 
-### Community 258 - "20260728183324_769cbcc5-0748-41f8-9c78-dc908102506d.sql"
+### Community 255 - "20260728183324_769cbcc5-0748-41f8-9c78-dc908102506d.sql"
 Cohesion: 0.14
 Nodes (4): public.recalc_campaign_progress(), public.recalc_campaign_teams(), pg_namespace, pg_proc
 
-### Community 259 - "compilerOptions"
+### Community 256 - "compilerOptions"
 Cohesion: 0.12
 Nodes (15): compilerOptions, allowImportingTsExtensions, isolatedModules, lib, module, moduleDetection, moduleResolution, noEmit (+7 more)
 
-### Community 260 - "public.get_error_budget_30d"
+### Community 257 - "public.get_error_budget_30d"
 Cohesion: 0.13
 Nodes (10): days, _internal.dispatch_config, api, public.get_error_budget_30d(), public.trigger_dispatch_critical_alert(), public.api_request_logs, public.webhook_delivery_logs, public.webhook_subscriptions (+2 more)
 
-### Community 261 - "Fase 1 — Bloqueadores confirmados (P0/P1)"
-Cohesion: 0.13
-Nodes (14): 10. [P1] Kudos: sem limite diário/por destinatário e deletar kudos não reverte o XP, 11. [P1] Mover a compra da loja para uma RPC atômica que lê o preço no banco, 12. [P1] Corrigir e testar a falha pós-débito em purchaseReward (moedas perdidas sem compra registrada), 13. [P1] Evitar que o service worker de push substitua o SW do PWA no mesmo escopo '/', 16. [P1] Resgate na loja não é atômico: moedas debitadas antes de estoque e registro, sem compensação, 1. [P0] Promoção relâmpago: contar claims e impor max_claims/janela no servidor, 3. [P1] Corrigir contraste do botão primário: branco sobre laranja 3,5:1 (claro) e 2,6:1 (escuro), 4. [P1] Mover a compra da loja para uma RPC atômica que calcula preço, baixa estoque e grava o pedido (+6 more)
-
-### Community 262 - "Fase 10 — SEO, meta e PWA"
+### Community 258 - "Fase 10 — SEO, meta e PWA"
 Cohesion: 0.13
 Nodes (15): 146. [P2] Icone de notificacao push aponta para /icon-192.png que nao existe, 147. [P2] Icones do manifest com tipo/tamanho falsos: pwa-192x192.png e 1024x1024 (935 KB) e pwa-512x512.png e um JPEG, 148. [P2] SEOHead usa dominio e imagem diferentes do index.html e a imagem /og-image.png nao existe, 149. [P2] Icone 'any maskable' no mesmo arquivo e favicon.ico 256x256 declarado como 64x64, 150. [P2] Screenshots do manifest reutilizam o icone 512 como print 'wide' e 'narrow', 151. [P2] Manifest sem id/lang e orientation travada em portrait (quebra tablet/desktop), 152. [P2] Aviso de nova versao inexistente: registerType autoUpdate sem 'virtual:pwa-register', 153. [P2] Prompt de instalacao PWA e barra de rede so existem no mobile; desktop nunca instala nem sabe que esta offline (+7 more)
 
-### Community 263 - "Fase 3 — Integração Supabase e edge functions"
+### Community 259 - "Fase 5 — Rotas, navegação e guards"
 Cohesion: 0.13
-Nodes (15): 25. [P2] Corrigir o 'hoje' do check-in (fuso UTC) e o maybeSingle que quebra com mais de um registro, 27. [P2] Não repetir automaticamente chamadas de edge com efeito colateral (push, webhook, dispositivo), 28. [P2] Tratar 401 de edge e de PostgREST com refresh e redirecionamento, não só mensagem, 29. [P2] Configurar o QueryClient: retry sem 4xx e onError global (401/42501), 30. [P2] Adicionar filtro aos canais realtime de duelos, ligas, quiz, kudos e eventos sazonais, 31. [P2] Evitar canal realtime duplicado e toast duplicado quando useRecentKudos monta em dois componentes, 32. [P2] Não enviar 'Bearer undefined' nem ignorar 401 nos fetch diretos do AI Coach e do dashboard de equipe, 33. [P2] Corrigir o rollback de mensagem no AI Coach quando o stream falha depois de começar (+7 more)
+Nodes (15): 57. [P2] Corrigir rotas /shop e /achievements na busca global, 58. [P2] Corrigir rotas /perfil e /trilhas do onboarding, 60. [P2] Recarregar a página quando um chunk lazy falha após deploy, 61. [P2] Corrigir ou apagar rotas mortas em public/sw.js, 62. [P2] Fazer o clique do push navegar na aba já aberta (push-sw.js), 63. [P2] Corrigir link /admin/security no runbook de previsões, 64. [P2] Alinhar as chaves do mapa de SEO com as rotas reais, 65. [P2] Remover badges fixos 3 e 2 dos menus (+7 more)
 
-### Community 264 - "Fase 4 — Regras de negócio na UI"
-Cohesion: 0.13
-Nodes (15): 41. [P2] Quest: ignorar efeitos colaterais quando a RPC devolve already=true, 43. [P2] Bloquear confirmação de resgate quando o saldo não cobre o preço (inclui flash sale), 44. [P2] Remover/ligar ao banco a rota legada updatePurchaseStatus (sem máquina de estados nem estorno), 45. [P2] Incluir o status awaiting_second_approval no tipo PurchaseStatus e nos rótulos, 46. [P2] Trocar o 'NÍVEL ELITE ATIVO' fixo e o rótulo 'Tokens' por dados reais, 47. [P2] Contador 'xH restantes' das missões diárias congela e usa o relógio do aparelho, 48. [P2] Kudos: XP mostrado vem do cliente (25 fixo) e a lista de badges é cortada em 4, 49. [P2] Auth: mensagens e validação de nome com limites fixos desalinhados do backend (+7 more)
-
-### Community 265 - "redirecionamentoSeguro.ts"
+### Community 260 - "redirecionamentoSeguro.ts"
 Cohesion: 0.26
 Nodes (10): B5. Remover o redirect cego de /reset-password para quem tem sessão, RotasDoApp(), caminhoInternoSeguro(), CHAVE_DESTINO_POS_LOGIN, destinoAposRedefinirSenha(), destinoPosLogin(), destinoSeguro(), deveRedirecionarDaRedefinicao() (+2 more)
 
-### Community 266 - "Prod Readiness — TaskGifts (Task_Gifts_V2)"
-Cohesion: 0.13
-Nodes (15): 1. Inventário de funcionalidades (linha de base), 2 & 3. Qualidade (build/typecheck/lint/testes), 4. GitHub Actions — status em main, 5. Sem código pela metade — APROVADO, 7. Produção, 8. Entrega, 9. Pendências / aguardando decisão, Aplicação (+7 more)
+### Community 261 - "carousel.tsx"
+Cohesion: 0.17
+Nodes (14): embla-carousel-react, Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext (+6 more)
 
-### Community 267 - "CampaignProgressChart.tsx"
+### Community 262 - "CampaignProgressChart.tsx"
 Cohesion: 0.18
 Nodes (12): @radix-ui/react-toggle, @radix-ui/react-toggle-group, CampaignProgressChart(), CampaignProgressChartProps, db, PeriodFilter, ProgressEvent, ToggleGroup (+4 more)
 
-### Community 268 - "@storybook/react"
-Cohesion: 0.13
-Nodes (9): @storybook/react, src_index, AllColors, meta, Story, AllTypography, meta, Story (+1 more)
-
-### Community 269 - "readText"
+### Community 263 - "readText"
 Cohesion: 0.16
 Nodes (15): allMatches(), changelogTopo, composes, countLines(), dockerfiles, docsRaiz, docTitle(), envExample (+7 more)
 
-### Community 270 - "gamified-toast.tsx"
+### Community 264 - "SaudeDaEconomia.tsx"
+Cohesion: 0.18
+Nodes (12): carregarAmostras(), fmtMultiplicador(), fmtPercentual(), ROTULO, SaudeDaEconomia(), APARENCIA, SinalDeEngajamento(), SaudeDaEconomia (+4 more)
+
+### Community 265 - "gamified-toast.tsx"
 Cohesion: 0.15
 Nodes (10): gamifiedToast, GamifiedToastOptions, ToastContent(), toastStyles, ToastType, LevelUpCelebration(), GamificationContext, GamificationContextType (+2 more)
 
-### Community 271 - "wagerMonthlyExposure.ts"
-Cohesion: 0.26
-Nodes (12): MonthRow(), usageTone(), WagerMonthlyExposureCard(), aggregateMonthlyExposure(), budgetUsage(), monthKeyOf(), monthLabel(), questionWorstCase() (+4 more)
-
-### Community 272 - "wagerScheduleExport.ts"
-Cohesion: 0.21
-Nodes (12): WagerMonthlyExposureCardProps, optionKeyAt(), WAGER_MAX_OPTIONS, WagerOptionDraft, buildWagerScheduleCsv(), cell(), DIFFICULTY_CSV, escapeCell() (+4 more)
-
-### Community 273 - "departmentWarService.ts"
-Cohesion: 0.16
-Nodes (12): WarLeadershipAlertProps, WarStanding, DepartmentWar, DepartmentWarBoard, DepartmentWarMetric, departmentWarService, mapStandings(), mapWar() (+4 more)
-
-### Community 274 - "weeklyChallenge.test.tsx"
-Cohesion: 0.16
-Nodes (12): WeeklyChallengeCard(), useWeeklyChallenge(), buildChallenge(), createChallengeAndCollectPayloads(), makeWrapper(), mockCreateChallenge, mockCreateNotification, mockGetById (+4 more)
-
-### Community 275 - "checkinsService.ts"
-Cohesion: 0.17
-Nodes (10): CheckinInsert, CheckinQuestion, checkinsService, CheckinTemplate, h, mockEq, mockMaybeSingle, mockSelect (+2 more)
-
-### Community 276 - "useWagerAdmin.ts"
-Cohesion: 0.17
-Nodes (14): dailyWagerKeys, useAdminWagerQuestions(), useDeleteWagerQuestion(), useSaveWagerBudgetSettings(), useSaveWagerQuestion(), useWagerBudgetSettings(), wagerAdminKeys, wagerBudgetKeys (+6 more)
-
-### Community 277 - "useDeviceDetection.ts"
-Cohesion: 0.23
-Nodes (12): DeviceAlert, DeviceInfo, useDeviceDetection(), UserDevice, collectFingerprintSignals(), computeDeviceFingerprint(), digest(), encodeBase64() (+4 more)
-
-### Community 278 - "useMemoryGame.ts"
+### Community 266 - "useMemoryGame.ts"
 Cohesion: 0.22
 Nodes (14): memoryGameKeys, useAdminMemoryDecks(), useDeleteMemoryDeck(), useFinishMemorySession(), useInvalidateDecks(), useMemoryDecks(), useMemoryHistory(), useMemoryPairs() (+6 more)
 
-### Community 279 - "bossBattle.ts"
-Cohesion: 0.25
-Nodes (12): applyDamage(), BossBattleState, bossPhase, computeRawDamage(), ContributorDamage, DamageOutcome, DamageRequest, distributeRewards() (+4 more)
+### Community 267 - "positionsService.ts"
+Cohesion: 0.14
+Nodes (13): PenaltyRule, PenaltyRuleInsert, Position, PositionInsert, positionsService, PositionTaskTemplate, TaskPenalty, TaskScore (+5 more)
 
-### Community 280 - "20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql"
+### Community 268 - "XPRewards.stories.tsx"
+Cohesion: 0.13
+Nodes (11): AchievementUnlocks, CoinDisplay(), Coins, LevelUp, meta, RewardCard(), RewardShop, Story (+3 more)
+
+### Community 269 - "q"
+Cohesion: 0.13
+Nodes (6): campo(), consultas, encadeavel(), q, resposta, ok()
+
+### Community 270 - "20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql"
 Cohesion: 0.22
 Nodes (13): public.complete_task_score(), public.penalty_rules, public.position_task_templates, public.positions, public.task_penalties, public.task_scores, public.user_positions, public.departments (+5 more)
 
-### Community 281 - "20251223013914_4514f2b9-d08c-4a33-86e1-5d6cc0278616.sql"
+### Community 271 - "20251223013914_4514f2b9-d08c-4a33-86e1-5d6cc0278616.sql"
 Cohesion: 0.24
 Nodes (14): idx_custom_badges_theme, idx_custom_ranks_theme, idx_custom_titles_theme, idx_leagues_department, idx_level_configs_theme, idx_user_titles_user, public.custom_badges, public.custom_ranks (+6 more)
 
-### Community 282 - "20260727221909_f26719a2-a70b-4f38-ab93-5bda56de8d26.sql"
+### Community 272 - "20260727221909_f26719a2-a70b-4f38-ab93-5bda56de8d26.sql"
 Cohesion: 0.25
 Nodes (13): lightning_answers_session_idx_uidx, lightning_answers_user_idx, lightning_questions_active_idx, lightning_questions_updated_at, lightning_sessions_updated_at, lightning_sessions_user_created_idx, lightning_sessions_user_dedupe_uidx, public.finish_lightning_round() (+5 more)
 
-### Community 283 - "20260727221910_f26719a2_lightning_relampago_schema.sql"
+### Community 273 - "20260727221910_f26719a2_lightning_relampago_schema.sql"
 Cohesion: 0.21
 Nodes (12): lightning_answers_session_idx_uidx, lightning_answers_user_idx, lightning_questions_updated_at, lightning_sessions_updated_at, lightning_sessions_user_created_idx, lightning_sessions_user_dedupe_uidx, public.lightning_quiz_answers, public.lightning_quiz_sessions (+4 more)
 
-### Community 284 - "Fase 9 — Responsividade e mobile"
+### Community 274 - "Fase 9 — Responsividade e mobile"
 Cohesion: 0.14
 Nodes (14): 133. [P2] Limitar altura do DialogContent base e permitir scroll interno, 134. [P2] Dialog de confirmar resgate da loja corta botoes com overflow-hidden sem max-h, 135. [P2] Bottom nav duplicada em paginas que usam MobilePageLayout, 136. [P2] Tabela de IncidentMetrics sem wrapper de overflow horizontal, 137. [P2] Substituir min-h-screen/h-screen por dvh (100vh quebra no Safari iOS), 138. [P2] TabsList com grid-cols-4..7 fixo estoura/espreme no celular, 139. [P2] LuckyWheel com tamanho fixo de 320px, 140. [P2] Toasts fixos no topo sem safe-area em celular com notch (+6 more)
 
-### Community 285 - "pushFlow.simulation.test.ts"
+### Community 275 - "pushFlow.simulation.test.ts"
 Cohesion: 0.15
 Nodes (8): 159. [P2] Registrar push-sw.js com scope "/" substitui o service worker do PWA e mata cache/offline, Channel, isPreviewHost(), isSupported(), LogStatus, Prefs, SubscribeInputs, SubscribeReason
 
-### Community 286 - "🏆 Relatório de Auditoria de Software Enterprise"
+### Community 276 - "Fase 3 — Integração Supabase e edge functions"
+Cohesion: 0.14
+Nodes (14): 27. [P2] Não repetir automaticamente chamadas de edge com efeito colateral (push, webhook, dispositivo), 28. [P2] Tratar 401 de edge e de PostgREST com refresh e redirecionamento, não só mensagem, 29. [P2] Configurar o QueryClient: retry sem 4xx e onError global (401/42501), 30. [P2] Adicionar filtro aos canais realtime de duelos, ligas, quiz, kudos e eventos sazonais, 31. [P2] Evitar canal realtime duplicado e toast duplicado quando useRecentKudos monta em dois componentes, 32. [P2] Não enviar 'Bearer undefined' nem ignorar 401 nos fetch diretos do AI Coach e do dashboard de equipe, 33. [P2] Corrigir o rollback de mensagem no AI Coach quando o stream falha depois de começar, 34. [P2] Guardar URL pública estável (ou o path) do logo da organização, não uma signed URL de 1 ano (+6 more)
+
+### Community 277 - "Prod Readiness — TaskGifts (Task_Gifts_V2)"
+Cohesion: 0.14
+Nodes (14): 1. Inventário de funcionalidades (linha de base), 2 & 3. Qualidade (build/typecheck/lint/testes), 4. GitHub Actions — status em main, 5. Sem código pela metade — APROVADO, 7. Produção, 8. Entrega, 9. Pendências / aguardando decisão, Aplicação (+6 more)
+
+### Community 278 - "🏆 Relatório de Auditoria de Software Enterprise"
 Cohesion: 0.14
 Nodes (13): 1. Resumo Executivo, 2.1 Módulo Core & Dashboard (Index), 2.2 Módulo de Gamificação Avançada, 2.3 Módulo Administrativo e Business Intelligence, 2.4 Módulo de RH e Talent Management, 2. Inventário de Funcionalidades e Módulos, 3. Matriz de Riscos, 4. Checklist Auditável (Implementado vs. A Implementar) (+5 more)
 
-### Community 287 - "public.validate_department_war"
+### Community 279 - "public.validate_department_war"
 Cohesion: 0.14
 Nodes (13): OLD.coins_pool, OLD.ends_at, OLD.fairness_alpha, OLD.participation_bonus, OLD.per_member_coins_cap, OLD.per_user_cap, OLD.placement_shares, OLD.starts_at (+5 more)
 
-### Community 288 - "vite.config.ts"
+### Community 280 - "vite.config.ts"
 Cohesion: 0.15
 Nodes (11): ref_fs, ref_path, vite, vite-plugin-pwa, @vitejs/plugin-react-swc, indexCss, semComentarios, PACOTES_CHARTS (+3 more)
 
-### Community 289 - "Accessibility.stories.tsx"
-Cohesion: 0.16
-Nodes (12): defaultLinks, focarAlvo(), SkipLink, SkipLinks, SkipLinksProps, AccessibilitySettingsDemo, ColorContrast, KeyboardNavigation (+4 more)
-
-### Community 290 - "useBoardTrail.ts"
+### Community 281 - "duelsService.ts"
 Cohesion: 0.20
-Nodes (13): BoardChallengeDialog(), BoardStuckPlayersPanel(), useAdvanceBoardTrail(), useBoardChallenge(), useBoardChallengeStats(), useBoardLeaderboard(), useBoardPlayerState(), useBoardTrail() (+5 more)
+Nodes (10): DuelCardProps, DirectDuel, duelsService, DuelWithProfiles, FaseDoDuelo, JANELA_DESFAZER_DUELO_MS, STATUS_ANTERIOR, estado (+2 more)
 
-### Community 291 - "bossBattleService.ts"
+### Community 282 - "goalBetExposure.ts"
 Cohesion: 0.19
-Nodes (13): BossDamageSourcesCardProps, BossDamageEvent, BossDamageRules, BossDamageSource, BossBattle, BossBattleDraftPayload, bossBattleService, BossBattleStatus (+5 more)
+Nodes (10): GoalBetExposureAlertProps, classify(), computeGoalBetExposure(), describe(), EMPTY, EXPOSURE_ATTENTION_RATIO, EXPOSURE_HIGH_RATIO, ExposureLevel (+2 more)
 
-### Community 292 - "campaignImportService.test.ts"
-Cohesion: 0.16
-Nodes (12): CampaignReconciliationPanelProps, DirectoryEntry, DirectoryIndex, ParsedResultRow, ParseResult, ReconciliationOverrides, ResolvedResultRow, db (+4 more)
+### Community 283 - "wagerScheduleExport.ts"
+Cohesion: 0.22
+Nodes (11): WagerMonthlyExposureCardProps, optionKeyAt(), WAGER_MAX_OPTIONS, WagerOptionDraft, buildWagerScheduleCsv(), cell(), DIFFICULTY_CSV, escapeCell() (+3 more)
 
-### Community 293 - "close-button.tsx"
-Cohesion: 0.18
-Nodes (11): CELEBRATION_COLORS, CELEBRATION_ICONS, CelebrationsBanner(), GlobalMessageContext, GlobalMessageContextType, GlobalMessageProvider(), Message, MessageType (+3 more)
-
-### Community 294 - "GoalBetCountdownBadge.tsx"
-Cohesion: 0.20
-Nodes (10): GoalBetCountdownBadge(), GoalBetCountdownBadgeProps, computeGoalBetCountdown(), COUNTDOWN_SOON_MS, COUNTDOWN_URGENT_MS, CountdownUrgency, GoalBetCountdown, humanize() (+2 more)
-
-### Community 295 - "auctionEngine.ts"
+### Community 284 - "auctionEngine.ts"
 Cohesion: 0.24
 Nodes (11): applyBid(), BidOutcome, BidRejection, cancelRefunds(), EngineAuction, EngineBid, escrowDelta(), minNextBid() (+3 more)
 
-### Community 296 - "bossAlerts.ts"
+### Community 285 - "bossAlerts.ts"
 Cohesion: 0.22
 Nodes (11): ALERT_PHASES, applyBossAlert(), BossAlert, BossAlertInput, BossAlertPhase, buildBossAlertDedupeKey(), clampHp(), COPY (+3 more)
 
-### Community 297 - "Postmortems.tsx"
+### Community 286 - "cardPackNotifications.ts"
+Cohesion: 0.25
+Nodes (12): buildCardPackPush(), CARD_PACK_URL, CardPackPushPayload, CardPackRow, cardsLabel(), PUSH_MESSAGE_MAX, PUSH_TITLE_MAX, PUSH_TYPE_CARD_PACK (+4 more)
+
+### Community 287 - "purchaseRisk.ts"
+Cohesion: 0.31
+Nodes (10): applyAiAdjustment(), assessPurchaseRisk(), clampScore(), DUAL_APPROVAL_THRESHOLD, normalizeSignals(), PurchaseRiskAssessment, PurchaseRiskSignals, riskLevelFromScore() (+2 more)
+
+### Community 288 - "wagerAdminService.ts"
+Cohesion: 0.19
+Nodes (10): WagerQuestionDraft, WagerImportRow, parseOptions(), parseQuestion(), toInt(), wagerAdminService, WagerBulkSaveResult, WagerSaveResponse (+2 more)
+
+### Community 289 - "Postmortems.tsx"
 Cohesion: 0.18
 Nodes (12): ActionItem, Editor(), fmtDur(), fmtRel(), IncidentTimeline(), Milestone, PersistedFilters, Postmortem (+4 more)
 
-### Community 298 - "profiles"
-Cohesion: 0.16
-Nodes (12): profiles, public.get_executive_metrics(), public.get_monthly_trends(), attendance_records, departments, kudos, module_progress, team_members (+4 more)
+### Community 290 - "Plano de 190 etapas — melhorias e correções do front-end"
+Cohesion: 0.15
+Nodes (12): 19. [P2] Validar domínio e formato do videoId do YouTube antes de montar o iframe, 20. [P2] Restringir o parâmetro ?redirect= a caminhos internos antes de navegar, 21. [P2] Abrir apenas URLs de notificação permitidas em vez de qualquer http(s) vindo do banco, 22. [P2] Fazer o ErrorBoundary reportar ao Sentry e não manter stack/PII só em console e memória, 23. [P2] Adicionar scrubbing de PII e do token de reset em beforeSend/URLs do Sentry, 24. [P2] Aplicar o bloqueio de login no servidor: o lockout é só uma checagem do formulário, Anexo A — backlog fora das 190 etapas, Anexo C — cobertura da auditoria (+4 more)
 
-### Community 299 - "send-campaign-push/index.ts"
-Cohesion: 0.22
-Nodes (10): computeBackoff(), parseRetryAfter(), PushOutcome, sendWithRetry(), sleep(), CampaignPushDedupeInput, campaignPushDedupeKey(), MAX_CAMPAIGN_DEDUPE_BASE (+2 more)
-
-### Community 300 - "LoggingService"
+### Community 291 - "LoggingService"
 Cohesion: 0.33
 Nodes (3): 111. [P2] Ligar <Label> aos controles com htmlFor/id (184 <Label> sem htmlFor em 47 arquivos, incluindo Select), LoggingService, redigir()
 
-### Community 301 - "useEngagementDiagnostics.ts"
-Cohesion: 0.29
-Nodes (12): 114. [P2] Remover key={pathname}+mode=wait+filter blur da transição de página, B2. Trocar a heuristica `history.length > 2` por indice real do router em useSmartBack, useGenerateActionPlanFromFactor(), key(), useEngagementBenchmark(), useEngagementCorrelations(), useEngagementFactorScores(), useEngagementNps() (+4 more)
+### Community 292 - "ActivityHeatmap.tsx"
+Cohesion: 0.21
+Nodes (11): 126. [P2] Agregar o heatmap de atividade no banco e não buscar 1 ano de audit_logs a cada carga do dashboard, ActivityData, ActivityHeatmap(), ActivityHeatmapProps, getActivityLevel(), levelColors, levelGlow, MONTHS (+3 more)
 
-### Community 302 - "useTwoFactor"
-Cohesion: 0.19
-Nodes (10): 14. [P1] Mover verificação de 2FA para o servidor: hoje o login já cria sessão válida antes do TOTP, baixarCodigos(), TwoFactorSetup(), chaveDaAcao(), gravarConfirmacao(), lerUltimaConfirmacao(), ReauthProvider(), useTwoFactor() (+2 more)
+### Community 293 - "ThemeInjector.tsx"
+Cohesion: 0.28
+Nodes (11): 3. [P1] Corrigir contraste do botão primário: branco sobre laranja 3,5:1 (claro) e 2,6:1 (escuro), apply(), ThemeInjector(), definirMarcaApp(), getContrastRatio(), hexToHslString(), hexToRgb(), hslToRgb() (+3 more)
 
-### Community 303 - "certificatePdf.ts"
-Cohesion: 0.24
-Nodes (8): qrcode, CertificateActions(), buildCertificateFileName(), buildVerificationUrl(), CertificatePdfInput, downloadCertificatePdf(), formatDate(), generateCertificatePdf()
+### Community 294 - "useChartColors.ts"
+Cohesion: 0.18
+Nodes (11): 107. Paleta de graficos unica, acessivel a daltonismo, com padrao alem de cor, CHART_SERIES_MAX, CORES, CORES_EIXO, estiloDaSerie(), Marca, MARCAS, propsBarra() (+3 more)
 
-### Community 304 - "sessao.ts"
+### Community 295 - "sessao.ts"
 Cohesion: 0.29
 Nodes (6): @playwright/test, E2E_EMAIL, E2E_PASSWORD, entrar(), HAS_CREDENTIALS, signOutFromServer()
 
-### Community 305 - "20260712222316_d8f7eabc-3e3b-437f-b041-70b9f3b88f9b.sql"
+### Community 296 - "20260712222316_d8f7eabc-3e3b-437f-b041-70b9f3b88f9b.sql"
 Cohesion: 0.21
 Nodes (11): public.set_postmortem_action_completed_at, idx_pm_actions_postmortem, idx_pm_actions_status_due, public.check_overdue_postmortem_actions(), public.postmortem_actions, auth.users, public.postmortems, public.security_alerts (+3 more)
 
-### Community 306 - "useDestaqueDeNotificacao.ts"
+### Community 297 - "contexto"
+Cohesion: 0.17
+Nodes (10): ai-context — contexto de código para agentes de IA, Alcance dos alertas, Divergência do pacote original, Arquivos, Fontes SQL, Regras humanas, regras_negocio — regras de negócio para agentes de IA, Rodar local (+2 more)
+
+### Community 298 - "ScrollToTopFAB.tsx"
+Cohesion: 0.22
+Nodes (9): MobileHidingHeader, MobileHidingHeaderProps, ScrollToTopFAB, ScrollToTopFABProps, ScrollToTopFABDaRota(), ScrollDirectionOptions, ScrollDirectionState, useHiddenHeader() (+1 more)
+
+### Community 299 - "wagerMonthlyExposure.ts"
+Cohesion: 0.32
+Nodes (10): WagerMonthlyExposureCard(), aggregateMonthlyExposure(), budgetUsage(), monthKeyOf(), monthLabel(), questionWorstCase(), safeInt(), safeNumber() (+2 more)
+
+### Community 300 - "bossHistoryTrend.ts"
 Cohesion: 0.23
-Nodes (9): ConquistaComDestaque(), Destaque, DURACAO_REALCE_MS, lerDestaque(), PARAMETRO_DESTAQUE, useDestaqueDaUrl(), useRealceDeNotificacao(), ItemDoFeed() (+1 more)
+Nodes (11): BossTrendOptions, BossTrendPoint, buildBossHistoryTrend(), empty(), label(), monthKey(), MONTHS, nextMonth() (+3 more)
 
-### Community 307 - "PersonalStats.tsx"
-Cohesion: 0.23
-Nodes (12): BehavioralBadgesWidget(), ProfileAchievements(), useAllAchievements(), useUserAchievements(), Achievements(), DIFFICULTY_COLORS, PersonalStats(), RARITY_COLORS (+4 more)
-
-### Community 308 - "skipLinksCincoRotas.test.tsx"
-Cohesion: 0.19
-Nodes (10): SocialFeed, useCommentsCounts(), useActivityReactions(), socialFeedKeys, useSocialFeed(), SocialFeedPage(), getRecentActivities, montar() (+2 more)
-
-### Community 309 - "boardChallenge.ts"
-Cohesion: 0.31
-Nodes (11): BOARD_CHALLENGE_MAX_ATTEMPTS, BoardChallengeOutcome, buildChallengeDedupeKey(), challengeRewardFactor(), clampReward(), normalizeAttempt(), resolveChallenge(), toSafeInt() (+3 more)
-
-### Community 310 - "pushOutboxHealth.ts"
+### Community 301 - "pushOutboxHealth.ts"
 Cohesion: 0.22
 Nodes (9): clamp(), evaluateOutboxHealth(), HealthAlert, HealthSeverity, OUTBOX_THRESHOLDS, OutboxHealthReport, OutboxHealthSnapshot, sanitize() (+1 more)
 
-### Community 311 - "wagerAuthoring.ts"
-Cohesion: 0.15
-Nodes (12): WAGER_EXPLANATION_MAX, WAGER_MAX_MULTIPLIER, WAGER_MAX_STAKE, WAGER_MIN_MULTIPLIER, WAGER_MIN_OPTIONS, WAGER_MIN_STAKE, WAGER_OPTION_MAX, WAGER_QUESTION_MAX (+4 more)
-
-### Community 312 - "EmptyAndErrorStates.stories.tsx"
+### Community 302 - "EmptyAndErrorStates.stories.tsx"
 Cohesion: 0.15
 Nodes (12): EmptyAchievements, EmptyGeneric, EmptyRewards, EmptySearch, EmptyStateVariantes, EmptyTeam, EmptyWithIllustration, ErrorConnection (+4 more)
 
-### Community 313 - "20251223004907_a86e0107-2f15-44d6-a578-ac74fe6e8679.sql"
+### Community 303 - "weeklyChallenge.test.tsx"
+Cohesion: 0.18
+Nodes (10): buildChallenge(), createChallengeAndCollectPayloads(), makeWrapper(), mockCreateChallenge, mockCreateNotification, mockGetById, mockGetCurrentChallenge, mockProfilesOrder (+2 more)
+
+### Community 304 - "20251223004907_a86e0107-2f15-44d6-a578-ac74fe6e8679.sql"
 Cohesion: 0.26
 Nodes (11): public.api_request_logs, public.complete_external_task(), public.external_api_keys, public.external_tasks, public.process_external_task(), public.webhook_delivery_logs, public.webhook_subscriptions, public.update_updated_at_column (+3 more)
 
-### Community 314 - "20251225225354_ec3c2c74-d17b-41fd-a580-34d15f079b99.sql"
+### Community 305 - "20251225225354_ec3c2c74-d17b-41fd-a580-34d15f079b99.sql"
 Cohesion: 0.24
 Nodes (12): public.feedback_evaluations, public.feedback_questions, public.feedback_results, public.pdi_checkins, public.pdi_mentors, public.pdi_templates, public.position_competencies, public.user_competency_assessments (+4 more)
 
-### Community 315 - "20260728113255_b0c9ae8e-e19d-44ea-ad4d-a0366d453980.sql"
+### Community 306 - "20260728113255_b0c9ae8e-e19d-44ea-ad4d-a0366d453980.sql"
 Cohesion: 0.27
 Nodes (11): idx_prediction_markets_status, idx_prediction_options_market, idx_prediction_stakes_dedupe, idx_prediction_stakes_market, idx_prediction_stakes_user, public.place_prediction_stake(), public.prediction_markets, public.prediction_options (+3 more)
 
-### Community 316 - "20260728122626_32e02751-3e63-4896-adef-653b53012bbf.sql"
+### Community 307 - "20260728122626_32e02751-3e63-4896-adef-653b53012bbf.sql"
 Cohesion: 0.18
 Nodes (9): idx_card_set_claims_user, public.card_set_claims, public._card_set_milestone_split(), set_card_set_claims_updated_at, auth, auth.users, public.card_definitions, public.update_updated_at_column (+1 more)
 
-### Community 317 - "20260728125833_b6b2c15a-1960-4e13-9c2a-0cdff052ea01.sql"
+### Community 308 - "20260728125833_b6b2c15a-1960-4e13-9c2a-0cdff052ea01.sql"
 Cohesion: 0.24
 Nodes (10): idx_boss_battles_department, idx_boss_battles_status, idx_boss_damage_battle_created, idx_boss_damage_battle_user, public.boss_battle_damage, public.boss_battle_rewards, public.boss_battles, public.departments (+2 more)
 
-### Community 318 - "20260728155537_900a1488-1655-4e15-b4be-26a2b8676126.sql"
+### Community 309 - "20260728155537_900a1488-1655-4e15-b4be-26a2b8676126.sql"
 Cohesion: 0.26
 Nodes (12): idx_memory_pairs_deck, idx_memory_sessions_user_date, public.finish_memory_session(), public.memory_decks, public.memory_pairs, public.memory_sessions, public.start_memory_session(), public.departments (+4 more)
 
-### Community 319 - "20260728160710_b44a5761-2e2e-411a-87d5-5f4df8341b48.sql"
+### Community 310 - "20260728160710_b44a5761-2e2e-411a-87d5-5f4df8341b48.sql"
 Cohesion: 0.27
 Nodes (12): idx_sequence_attempts_leaderboard, idx_sequence_attempts_user_day, idx_sequence_steps_procedure, public.sequence_attempts, public.sequence_procedures, public.sequence_steps, public.submit_sequence_attempt(), public (+4 more)
 
-### Community 320 - "public.advance_board_trail"
+### Community 311 - "public.advance_board_trail"
 Cohesion: 0.17
 Nodes (9): public.advance_board_trail(), public.get_board_trail_leaderboard(), PUBLIC, public.board_moves, public.board_player_states, public.board_tiles, public.board_trails, public.profiles (+1 more)
 
-### Community 321 - "🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10)"
+### Community 312 - "🛡️ Relatório de Auditoria de Confiabilidade e Robustez (Versão 10/10)"
 Cohesion: 0.15
 Nodes (12): 1. Escopo da Auditoria, 2. Diagnóstico de Pontos Críticos, 3. Plano de Correções Exaustivas (Executando...), 4. Checklist de Integridade de Produção, 5. Resultados dos Testes de Stress e Carga, 6. Conclusão da Varredura 10/10, 🛠️ Ação 1: Centralização de Tratamento de Erros nos Serviços, 🛠️ Ação 2: Refatoração de Arquitetura (Service Layer) (+4 more)
 
-### Community 322 - "02-profiles-update-sem-restricao-de-coluna.md"
-Cohesion: 0.17
-Nodes (11): Acao necessaria, Causa, E-mail corporativo fechado (2026-11-25, PR `fix: e-mail corporativo sai do SELECT aberto`), Impacto no negocio, Leitura de PII fechada (2026-11-25, PR `fix: profiles SELECT por allowlist`), Por que nao feito nesta sessao, Risco residual (nao e regressao introduzida; e o proximo passo de arquitetura), Solucao implementada (+3 more)
+### Community 313 - "AuthFormContent.tsx"
+Cohesion: 0.21
+Nodes (9): 92. [P2] Associar label a input no formulário de login/cadastro e adicionar autocomplete, 128. Formularios de login/cadastro: label associada ao input, autocomplete e aria-invalid, AuthFormContent(), AuthFormErrors, AuthView, InputField(), LoginFormProps, TwoFactorVerify (+1 more)
 
-### Community 323 - "Bloco 9 — Otimização de fluxos complexos"
+### Community 314 - "reauthAcoesSensiveis160.test.tsx"
 Cohesion: 0.17
-Nodes (12): 151. 'Salvar e criar outro' e 'Duplicar' nas telas de cadastro repetitivo, 152. Selecao em lote de usuarios coerente entre filtros/paginas e 'selecionar todos os N filtrados', 153. Mostrar falhas parciais e permitir 'tentar so os que falharam' nas acoes em lote, 154. Importacao em lote de perguntas: depois de falha parcial, remover as ja salvas e oferecer reenvio so das falhas, 155. Guardar a aba do painel admin na URL (deep link, voltar e recarregar), 157. Quebrar o QuestBuilder em 3 etapas com progresso e validacao por etapa, 158. Bloquear resgate sem saldo e sem conexao, com idempotencia e proximo passo pos-resgate, 159. Ativacao de 2FA em 3 passos com progresso, confirmacao dos codigos de backup e auto-envio (+4 more)
+Nodes (7): 160. Ligar o ReauthProvider as acoes sensiveis e trocar confirm() nativo por dialogo padrao, baixarCodigos(), TwoFactorSetup(), JANELA_REAUTH_MS, useReauth(), estado, estado
 
-### Community 324 - "Roteiro de teste de usabilidade (etapa 182)"
+### Community 315 - "Roteiro de teste de usabilidade (etapa 182)"
 Cohesion: 0.17
 Nodes (11): Conta de teste, Metodo, Modelo de planilha de achados, Perfil A (celular), Perfil B (desktop, gestor), Perfil C (admin), Perfis, Referencias (+3 more)
 
-### Community 325 - "20260728131056_e5e1de7c-be59-4331-a29c-61de27488ac2.sql"
+### Community 316 - "20260728131056_e5e1de7c-be59-4331-a29c-61de27488ac2.sql"
 Cohesion: 0.17
 Nodes (8): public.boss_hook_attendance_streaks, public.boss_hook_task_scores, public.boss_hook_trail_enrollments, public.apply_boss_damage_internal(), public.boss_battle_damage, trg_boss_damage_attendance_streaks, trg_boss_damage_task_scores, trg_boss_damage_trail_enrollments
 
-### Community 327 - "AnswerInput.tsx"
-Cohesion: 0.18
-Nodes (8): AnswerInput(), AnswerInputProps, CardsAnswer(), EMOJI_LABELS, EmojiAnswer(), EMOJIS, StarsAnswer(), EngagementAnswerFormat
+### Community 317 - "parseCampaignResultFile"
+Cohesion: 0.20
+Nodes (7): exceljs, papaparse, ControleProgresso, excelCellToPrimitive(), OperacaoCancelada, parseCampaignResultFile(), proximoQuadro()
 
-### Community 328 - "NetworkStatusBar.tsx"
-Cohesion: 0.23
-Nodes (8): NetworkStatusBar, NetworkStatusBarProps, Navigator, NetworkConnection, NetworkStatus, useNetworkPendingIndicator(), useNetworkStatus(), estadoRede
+### Community 318 - "`check-migration-drift.mjs`"
+Cohesion: 0.17
+Nodes (11): apply-migrations.mjs e consultar-sql.mjs, `check-migration-drift.mjs`, Como a análise funciona (e por que não é um grep), db-audit — guarda das migrations, `DELETE` que desfaz a própria reserva, Estado medido em 2026-11-08 (266 arquivos), Fase 2 — o que é comparado, Limite conhecido (+3 more)
 
-### Community 329 - "ThemeInjector.tsx"
-Cohesion: 0.32
-Nodes (10): apply(), ThemeInjector(), definirMarcaApp(), getContrastRatio(), hexToHslString(), hexToRgb(), hslToRgb(), luminance() (+2 more)
+### Community 319 - "supabase-snapshot"
+Cohesion: 0.17
+Nodes (11): Como interpretar referências a funções, Comportamento, Estatísticas de consultas, O que é coletado, Onde está o resultado (neste repo), Rodar localmente, Role somente leitura (opcional — não enxerga pg_cron), Secret necessário (+3 more)
 
-### Community 330 - "saudeDaNavegacaoService.ts"
+### Community 320 - "barraDeProgressoReal.test.tsx"
+Cohesion: 0.27
+Nodes (7): FallbackDaRota(), SinalDeCarregamentoDaRota(), SinalDeSuspensao, useAvisarSuspensao(), useRotaSuspensa(), TopLoadingBar, Suspenso()
+
+### Community 321 - "useDestaqueDeNotificacao.ts"
+Cohesion: 0.26
+Nodes (8): ConquistaComDestaque(), Destaque, DURACAO_REALCE_MS, lerDestaque(), PARAMETRO_DESTAQUE, useDestaqueDaUrl(), useRealceDeNotificacao(), Item()
+
+### Community 322 - "usePushDevice.ts"
+Cohesion: 0.20
+Nodes (11): PushDeviceList(), PushSyncHistory(), DEVICE_KEY, DEVICES_KEY, ENDPOINT_KEY, SYNC_KEY, usePushDevices(), usePushSyncHistory() (+3 more)
+
+### Community 323 - "contrasteEFrustracaoA6A15.test.tsx"
+Cohesion: 0.20
+Nodes (9): Clique, CLIQUES_PARA_FRUSTACAO, ESPERA_DO_TOQUE_MORTO_MS, JANELA_DE_CLIQUES_MS, RAIO_DO_MESMO_ALVO_PX, useDeteccaoDeFrustracao(), Barra(), eventosDe() (+1 more)
+
+### Community 324 - "campaignTeamSplitRevert.ts"
+Cohesion: 0.24
+Nodes (9): debit(), RevertBalances, RevertBatch, revertCampaignTeamSplit(), RevertEntry, RevertFailure, RevertOutcome, RevertState (+1 more)
+
+### Community 325 - "saudeDaNavegacaoService.ts"
 Cohesion: 0.21
 Nodes (9): AdminSaudeNavegacao(), porcentagem(), TabelaProblematicas(), carregarNavegacao(), LinhaDeNavegacao, MINIMO_PARA_KPI, RegistroBruto, resumirNavegacao() (+1 more)
 
-### Community 331 - "auctionService.ts"
-Cohesion: 0.17
-Nodes (10): ADMIN_REASON_LABELS, AuctionAdminAction, AuctionAdminError, AuctionAdminEvent, AuctionAdminReason, AuctionBidStatus, AuctionRpcResult, AuctionStatus (+2 more)
+### Community 326 - "departmentWarService.ts"
+Cohesion: 0.20
+Nodes (9): DepartmentWar, DepartmentWarMetric, departmentWarService, mapStandings(), mapWar(), StandingRow, toNumber(), WarContributionRow (+1 more)
 
-### Community 332 - "q"
-Cohesion: 0.17
-Nodes (4): campo(), encadeavel(), q, ok()
-
-### Community 333 - "charts.ts"
-Cohesion: 0.17
-Nodes (11): AchievementRecord, BitrixChatInfo, BitrixTimemanReport, BitrixTimemanSettings, BitrixUnreadCounters, BitrixUserStatus, DepartmentData, ProfileBasic (+3 more)
-
-### Community 334 - "webhookSecurity.ts"
+### Community 327 - "webhookSecurity.ts"
 Cohesion: 0.23
 Nodes (7): computeHmacSha256(), hexToBytes(), IdempotencyClaim, SignatureCheck, timingSafeEqualBytes(), verifyHmacSha256(), verifySignedWebhook()
 
-### Community 335 - "20241231000000_saved_filters.sql"
+### Community 328 - "20241231000000_saved_filters.sql"
 Cohesion: 0.26
 Nodes (11): ensure_single_default_filter(), idx_saved_filters_default, idx_saved_filters_entity_type, idx_saved_filters_user_entity, idx_saved_filters_user_id, public.saved_filters, auth, auth.users (+3 more)
 
-### Community 336 - "20251212195545_7f624875-5a3e-4a74-a814-2bfd3f005b69.sql"
+### Community 329 - "20251212195545_7f624875-5a3e-4a74-a814-2bfd3f005b69.sql"
 Cohesion: 0.27
 Nodes (11): idx_custom_quests_department, idx_custom_quests_status, idx_quest_assignments_quest, idx_quest_assignments_user, idx_quest_steps_quest, public.custom_quests, public.quest_assignments, public.quest_steps (+3 more)
 
-### Community 337 - "20260726160221_c8b3bb1b-a935-48e0-863b-116196c16a88.sql"
+### Community 330 - "20260726160221_c8b3bb1b-a935-48e0-863b-116196c16a88.sql"
 Cohesion: 0.29
 Nodes (10): public.get_engagement_factor_scores(), public.get_engagement_nps(), public.get_engagement_overview(), public.get_engagement_pillar_correlations(), public.get_engagement_pillar_scores(), public.engagement_answers, public.engagement_factors, public.engagement_question_pool (+2 more)
 
-### Community 338 - "20260727200404_b6247676-84b3-41f8-a725-ac3055868320.sql"
+### Community 331 - "20260727200404_b6247676-84b3-41f8-a725-ac3055868320.sql"
 Cohesion: 0.24
 Nodes (10): lucky_wheel_prizes_active_idx, lucky_wheel_prizes_updated_at, lucky_wheel_spins_one_per_day, lucky_wheel_spins_user_created_idx, public.get_lucky_wheel_status(), public.lucky_wheel_prizes, public.lucky_wheel_spins, auth.users (+2 more)
 
-### Community 339 - "Regras de negócio — preencha o que o código não diz"
+### Community 332 - "AGENTS.md — Task Gifts V2"
+Cohesion: 0.18
+Nodes (10): AGENTS.md — Task Gifts V2, Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy, Bugs e funcionalidades, Comunicação, Fluxo Git — detalhe em `docs/agentes/github-ci.md`, Grafo de código (graphify), Onde fica o código nesta máquina (regra do dono), Postura (+2 more)
+
+### Community 333 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
+Cohesion: 0.18
+Nodes (10): Fila de notificação, O que "existe" aqui pode não estar ligado, Pergunta do Dia (wager) — orçamento é espelho do banco, Processamento semanal / cron, Regras de domínio que o código não deixa óbvio — referência para agentes, Resgate de recompensa — governança com dupla aprovação, UI, Vocabulário de gamificação (etapa 85 do plano de UX) (+2 more)
+
+### Community 334 - "Regras de negócio — preencha o que o código não diz"
 Cohesion: 0.18
 Nodes (10): 1. O que o sistema faz e para quem (1 parágrafo), 2. Atores / perfis e o que cada um pode fazer, 3. Entidades principais e o que significam (glossário do negócio), 4. Ciclo de vida / estados e transições permitidas, 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos), 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano), 7. Integrações: o que entra, o que sai, o que acontece se falhar, 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê) (+2 more)
 
-### Community 340 - "pushRevocationBroadcast.simulation.test.ts"
+### Community 335 - "pushRevocationBroadcast.simulation.test.ts"
 Cohesion: 0.18
 Nodes (9): B7. Corrigir deep link de push de segurança que cai em rota só-admin, buildRevocationBroadcast(), buildRevocationNotice(), IDS, LABELS, NOWS, IDS, LABELS (+1 more)
 
-### Community 341 - "overrides"
+### Community 336 - "certificatePdf.ts"
+Cohesion: 0.22
+Nodes (6): jspdf, qrcode, buildCertificateFileName(), CertificatePdfInput, formatDate(), generateCertificatePdf()
+
+### Community 337 - "overrides"
 Cohesion: 0.18
 Nodes (11): zod, glob, overrides, chromium-bidi, @joshwooding/vite-plugin-react-docgen-typescript, @tailwindcss/typography, unzipper, uuid (+3 more)
 
-### Community 342 - "20261123180000_climate_survey_engine.sql"
+### Community 338 - "20261123180000_climate_survey_engine.sql"
 Cohesion: 0.25
 Nodes (9): public.climate_survey_questions, climate_pillar_scores_global_key, climate_survey_responses_survey_user_key, public._climate_recompute_pillar_scores(), public.climate_submit_response(), public.climate_survey_enps(), public.climate_pillar_scores, public.climate_survey_responses (+1 more)
 
-### Community 343 - "PermissionModuleAccordion.tsx"
-Cohesion: 0.25
-Nodes (9): @radix-ui/react-accordion, categoryStyles, PermissionModuleAccordion(), PermissionModuleAccordionProps, src_components_ui_accordion_accordion, AccordionContent, AccordionItem, AccordionTrigger (+1 more)
+### Community 339 - "toast.tsx"
+Cohesion: 0.20
+Nodes (10): @radix-ui/react-toast, Toast, ToastAction, ToastActionElement, ToastClose, ToastDescription, ToastProps, ToastTitle (+2 more)
 
-### Community 344 - "exists"
+### Community 340 - "exists"
 Cohesion: 0.18
 Nodes (11): aliasesFor(), componentFile(), dirOf(), edges, exists(), isAliasSpec(), isCurrentSql(), migDir (+3 more)
 
-### Community 345 - "`check-migration-drift.mjs`"
-Cohesion: 0.18
-Nodes (10): apply-migrations.mjs e consultar-sql.mjs, `check-migration-drift.mjs`, Como a análise funciona (e por que não é um grep), db-audit — guarda das migrations, `DELETE` que desfaz a própria reserva, Fase 2 — o que é comparado, Limite conhecido, Pendência declarada (`migration-pendentes.json`) (+2 more)
+### Community 341 - "commit-msg-lint.mjs"
+Cohesion: 0.20
+Nodes (9): achados, EXCECOES, RAIZ, varrer(), cabecalhoDaMensagem(), main(), SUBJECT_MIN_LENGTH, TIPOS (+1 more)
 
-### Community 346 - "supabase-snapshot"
-Cohesion: 0.18
-Nodes (10): Como interpretar referências a funções, Estatísticas de consultas, O que é coletado, Onde está o resultado (neste repo), Rodar localmente, Role somente leitura (opcional — não enxerga pg_cron), Secret necessário, supabase-snapshot (+2 more)
-
-### Community 348 - "sus.ts"
+### Community 343 - "sus.ts"
 Cohesion: 0.35
 Nodes (9): SurveyCreator(), faixaSus, META_SUS, PERGUNTAS_SUS, rotuloSUS(), sus(), SusAgrupado, susDaResposta() (+1 more)
 
-### Community 349 - "useAuctions.ts"
-Cohesion: 0.22
-Nodes (10): AuctionAdminTable(), auctionKeys, useAuctionSummary(), useCancelAuction(), useCloseAuction(), usePublishAuction(), describeAction(), auctionAdminService (+2 more)
+### Community 344 - "goalBetStakePreview.ts"
+Cohesion: 0.27
+Nodes (9): StakeDialog(), usePlacePredictionStake(), base(), computeGoalBetStakePreview(), GoalBetStakePreview, multiplier(), StakePreviewBlock, call() (+1 more)
 
-### Community 350 - "ipAccess.ts"
-Cohesion: 0.29
-Nodes (8): IpAccessGuard(), IpAccessGuardProps, executarVerificacao(), IpVerificationResult, LIBERADO_POR_FALHA, limparCacheAcessoIp(), verificarAcessoIp(), invokeEdgeSafe
-
-### Community 351 - "usePushDevice.ts"
-Cohesion: 0.22
-Nodes (10): PushSyncHistory(), DEVICE_KEY, DEVICES_KEY, ENDPOINT_KEY, SYNC_KEY, usePushDevices(), usePushSyncHistory(), canRevokeDevice() (+2 more)
-
-### Community 352 - "PWAInstallPrompt.tsx"
+### Community 345 - "PWAInstallPrompt.tsx"
 Cohesion: 0.29
 Nodes (8): features, gravarNoStorage(), lerDoStorage(), PWAInstallPrompt(), removerDoStorage(), BeforeInstallPromptEvent, NavigatorStandalone, usePWAInstall()
 
-### Community 353 - "tournamentService.ts"
-Cohesion: 0.22
-Nodes (9): TournamentBracketViewProps, TournamentActionResult, TournamentBracket, TournamentMatch, TournamentParticipant, tournamentService, TournamentStatus, TournamentSummary (+1 more)
+### Community 346 - "__tests__/useAuth.test.tsx"
+Cohesion: 0.18
+Nodes (8): getSession, onAuthStateChange, registerDevice, showMessage, signInWithPassword, signOutApi, signUpApi, unsubscribe
 
-### Community 354 - "moodTrackerService.ts"
-Cohesion: 0.27
-Nodes (7): MOOD_FACTORS, MOOD_OPTIONS, MoodEntry, MoodInsert, moodTrackerService, TeamMoodStats, h
+### Community 347 - "useShop.test.tsx"
+Cohesion: 0.18
+Nodes (9): getRewards, getRewardsByCategory, getUserPurchases, purchaseReward, recompensa, toastError, toastInfo, toastSuccess (+1 more)
 
-### Community 355 - "useSecurityPushNotifications.ts"
+### Community 348 - "useSecurityPushNotifications.ts"
 Cohesion: 0.25
 Nodes (9): PushNotificationState, usePushNotifications(), BlockedIP, getSeverityIcon(), LoginAttempt, NewDeviceAlert, SecurityAlert, useSecurityPushNotifications() (+1 more)
 
-### Community 356 - "sequenceGameService.ts"
-Cohesion: 0.24
-Nodes (8): SequenceStep, SequenceAttempt, SequenceProcedure, SequenceProcedureAuthoring, SequenceProcedureWithSteps, SequenceSaveResult, SequenceSubmitResult, h
+### Community 349 - "goalBetCountdown.ts"
+Cohesion: 0.22
+Nodes (8): computeGoalBetCountdown(), COUNTDOWN_SOON_MS, COUNTDOWN_URGENT_MS, CountdownUrgency, GoalBetCountdown, humanize(), NONE, NOW
 
-### Community 357 - "CSSAnimations.stories.tsx"
+### Community 350 - "ExecutiveMonthlyReport.tsx"
+Cohesion: 0.25
+Nodes (9): buildDelta(), csvEscape(), DeltaInfo, ExecutiveMonthlyReport(), fmtMin(), fmtPeriod(), MONTH_NAMES, Report (+1 more)
+
+### Community 351 - "securityService.ts"
+Cohesion: 0.20
+Nodes (9): BlockedIP, BlockedIPInsert, BlockedIPRow, RateLimitRule, RateLimitRuleInsert, RateLimitRuleRow, RateLimitRuleUpdate, securityService (+1 more)
+
+### Community 352 - "CSSAnimations.stories.tsx"
 Cohesion: 0.18
 Nodes (10): CombinedAnimations, FadeAnimations, HoverEffects, LinkUnderline, meta, PulseAnimation, ScaleAnimations, SlideAnimations (+2 more)
 
-### Community 358 - "Charts.stories.tsx"
+### Community 353 - "Charts.stories.tsx"
 Cohesion: 0.18
 Nodes (10): AreaChartEngagement, BarChartDepartments, barData, LineChartXP, lineData, meta, PieChartTasks, pieData (+2 more)
 
-### Community 359 - "LoadingStates.stories.tsx"
+### Community 354 - "LoadingStates.stories.tsx"
 Cohesion: 0.18
 Nodes (10): FullPageLoader, LoadingButtons, meta, ProgressLoading, SkeletonCard, SkeletonDashboard, SkeletonList, SkeletonStats (+2 more)
 
-### Community 360 - "integridadeRotaMenu188.test.ts"
+### Community 355 - "integridadeRotaMenu188.test.ts"
 Cohesion: 0.20
 Nodes (8): app, arquivos(), ARQUIVOS_IGNORADOS, PADROES, RAIZ, regexes, rotaParaRegex(), rotas
 
-### Community 361 - "trailsService.test.ts"
+### Community 356 - "trailsService.test.ts"
 Cohesion: 0.20
 Nodes (9): addCoins, addXp, checkTrailAchievements, db, incrementByMetricKey, issueCertification, log, ok() (+1 more)
 
-### Community 362 - "uxRegression.ts"
+### Community 357 - "uxRegression.ts"
 Cohesion: 0.29
 Nodes (8): AlertaDeUx, avaliarRegressaoDeUx(), Janela, LIMIARES, LinhaDeUx, porMil(), resumir(), rotaQueMaisErra()
 
-### Community 363 - "20251231024333_e62d585a-a5ec-4885-b28a-65ff2d73b23e.sql"
+### Community 358 - "20251231024333_e62d585a-a5ec-4885-b28a-65ff2d73b23e.sql"
 Cohesion: 0.29
 Nodes (10): idx_password_reset_requests_reviewed_by, idx_password_reset_requests_status, idx_password_reset_requests_user_id, public.approve_password_reset(), public.password_reset_requests, public.reject_password_reset(), public.request_password_reset(), auth.users (+2 more)
 
-### Community 364 - "20251231124457_aa8a8f7e-bc42-420d-bfb8-9b569a1ddf59.sql"
+### Community 359 - "20251231124457_aa8a8f7e-bc42-420d-bfb8-9b569a1ddf59.sql"
 Cohesion: 0.29
 Nodes (8): idx_webauthn_challenges_challenge, idx_webauthn_challenges_user_id, idx_webauthn_credentials_credential_id, idx_webauthn_credentials_user_id, public.user_has_passkeys(), public.webauthn_challenges, public.webauthn_credentials, auth.users
 
-### Community 365 - "20260723101331_463fe946-3615-4294-ad69-fb70cdde9cf2.sql"
+### Community 360 - "20260723101331_463fe946-3615-4294-ad69-fb70cdde9cf2.sql"
 Cohesion: 0.31
 Nodes (10): idx_org_members_org, idx_org_members_user, idx_org_theme_history_org, public.is_org_admin(), public.is_org_member(), public.org_members, public.org_theme_history, public.organizations (+2 more)
 
-### Community 366 - "20260728174502_9599d853-7767-44ec-a435-2014f411d00f.sql"
+### Community 361 - "20260728174502_9599d853-7767-44ec-a435-2014f411d00f.sql"
 Cohesion: 0.24
 Nodes (9): idx_board_moves_trail_challenge, idx_board_player_states_trail_rank, public.get_board_trail_leaderboard(), public.resolve_board_challenge(), public.board_moves, public.board_player_states, public.board_tiles, public.profiles (+1 more)
 
-### Community 367 - "AGENTS.md — Task Gifts V2"
+### Community 362 - "Banco de dados — referência para agentes"
 Cohesion: 0.20
-Nodes (9): AGENTS.md — Task Gifts V2, Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy, Bugs e funcionalidades, Comunicação, Fluxo Git — detalhe em `docs/agentes/github-ci.md`, Grafo de código (graphify), Onde fica o código nesta máquina (regra do dono), Postura (+1 more)
+Nodes (9): Banco de dados — referência para agentes, Banco OFICIAL, Divergências conhecidas (confirmar antes de agir), Migrations commitadas e NÃO aplicadas (02/12/2026), Onde se trabalha, Projetos que NÃO são este (não escrever neles), Regras de migration, Segredo exposto — leia antes de tocar em `.mcp.json` (+1 more)
 
-### Community 368 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
-Cohesion: 0.20
-Nodes (9): Fila de notificação, O que "existe" aqui pode não estar ligado, Pergunta do Dia (wager) — orçamento é espelho do banco, Processamento semanal / cron, Regras de domínio que o código não deixa óbvio — referência para agentes, UI, Vocabulário de gamificação (etapa 85 do plano de UX), 93. Trocar microcopy tecnico em ingles/SNAKE_CASE por PT-BR claro nos cards de jogo (+1 more)
-
-### Community 369 - "Incidente: `migrate-helper` vaza credenciais administrativas"
+### Community 363 - "Incidente: `migrate-helper` vaza credenciais administrativas"
 Cohesion: 0.20
 Nodes (8): Acao unica que fecha o incidente, Correcao do PR #249 (29/11): a funcao e removida, nao corrigida, Impacto provado (nao teorico), Incidente: `migrate-helper` vaza credenciais administrativas, O que está vazando, O que tentei pelo banco e por que nao resolveu, Por que a correcao nao subiu, Registro
 
-### Community 370 - "RELATÓRIO CI — Task_Gifts_V2"
+### Community 364 - "SalesCampaignDetail"
+Cohesion: 0.20
+Nodes (9): Contexto verificado, Detalhes técnicos, Fora de escopo (a confirmar depois), Item 1 — Motor de ingestão de resultados (planilha + API), Item 2 — Metas coletivas por equipe, Item 3 — Governança de resgate + análise por IA, Item 4 — Validação, Plano — executar um item de cada vez (+1 more)
+
+### Community 365 - "check-botoes-icone.mjs"
+Cohesion: 0.22
+Nodes (8): typescript, rel(), arquivos(), INCLUI_JA, problemas, RAIZ, temTexto(), temTextoDeElemento()
+
+### Community 366 - "RELATÓRIO CI — Task_Gifts_V2"
 Cohesion: 0.20
 Nodes (9): 1. Inventário de Workflows, 2. Baseline, 3. Correções CI realizadas (PRs #17–#29), 4. Análise de Segurança (Agente 5), 5. Gaps e Melhorias, Implementadas, Pendentes (documentadas), RELATÓRIO CI — Task_Gifts_V2 (+1 more)
 
-### Community 371 - "apply-migrations.mjs"
+### Community 367 - "apply-migrations.mjs"
 Cohesion: 0.38
 Nodes (8): aspas(), consultar(), lerArgs(), listarLocais(), main(), imprimir(), lerSql(), main()
 
-### Community 372 - "useCompetencies.ts"
-Cohesion: 0.24
-Nodes (5): TeamMemberCompetency, competencyKeys, CompetencyData, competencyService, h
-
-### Community 373 - "CardAlbumPage.tsx"
+### Community 368 - "CardAlbumPage.tsx"
 Cohesion: 0.47
 Nodes (8): tradingCardKeys, useCardDefinitions(), useCardPacks(), useCardSetRewards(), useCardTrades(), useClaimCardSetReward(), useOwnedCards(), CardAlbumPage()
 
-### Community 374 - "auctionAdmin.simulation.test.ts"
+### Community 369 - "auctionAdmin.simulation.test.ts"
 Cohesion: 0.20
 Nodes (7): AdminAction, AuctionAdminStatus, AuctionDraft, AuctionStateView, ENDING_SOON_MS, MIN_WINDOW_MS, NOW
 
-### Community 375 - "bingoService.ts"
+### Community 370 - "bingoService.ts"
 Cohesion: 0.24
 Nodes (7): BingoCell, BingoBoardSummary, BingoCardResult, BingoMarkRow, bingoService, BingoSyncResult, h
 
-### Community 376 - "memoryGameService.ts"
+### Community 371 - "memoryGameService.ts"
 Cohesion: 0.20
 Nodes (9): DeckDraft, PairDiff, MemoryDeck, memoryDeckAdminService, MemoryFinishResult, memoryGameService, MemoryLeaderboardEntry, MemorySession (+1 more)
 
-### Community 377 - "scratchCardService.ts"
-Cohesion: 0.22
-Nodes (8): ScratchCard, scratchCardService, ScratchGrantResult, ScratchPrizeType, ScratchRarity, ScratchRevealResult, db, espiao
-
-### Community 378 - "FramerMotion.stories.tsx"
+### Community 372 - "FramerMotion.stories.tsx"
 Cohesion: 0.20
 Nodes (9): AchievementUnlock, FadeIn, HoverEffects, meta, PulseGlow, ScaleBounce, SlideUp, StaggeredList (+1 more)
 
-### Community 379 - "Avatar.stories.tsx"
+### Community 373 - "Avatar.stories.tsx"
 Cohesion: 0.20
 Nodes (9): AvatarGroup, Default, LeaderboardAvatar, meta, OnlineStatus, Sizes, Story, WithFallback (+1 more)
 
-### Community 380 - "Badge.stories.tsx"
+### Community 374 - "Badge.stories.tsx"
 Cohesion: 0.20
 Nodes (9): AchievementRarity, AllVariants, Default, GamificationBadges, LevelBadges, meta, RankBadges, StatusBadges (+1 more)
 
-### Community 381 - "Button.stories.tsx"
+### Community 375 - "Button.stories.tsx"
 Cohesion: 0.20
 Nodes (9): AllSizes, AllVariants, Default, DisabledWithReason, GamificationCTAs, Loading, meta, Story (+1 more)
 
-### Community 382 - "Task Gifts Design System"
+### Community 376 - "Task Gifts Design System"
 Cohesion: 0.20
 Nodes (9): ♿ Acessibilidade, 🎯 Componentes, Cores de Gamificação, Cores Principais, Estrutura, 🎨 Filosofia de Design, 📱 Mobile, Padrões (+1 more)
 
-### Community 383 - "savedFiltersService.test.ts"
+### Community 377 - "savedFiltersService.test.ts"
 Cohesion: 0.20
 Nodes (6): JsPdfFalso, pdf, db, filtro(), Result, Row
 
-### Community 384 - "public.assign_engagement_questions"
+### Community 378 - "public.assign_engagement_questions"
 Cohesion: 0.24
 Nodes (9): public.assign_engagement_questions(), public.get_active_engagement_cycle(), public.get_engagement_cycle_progress(), public.submit_engagement_answer(), public.engagement_answers, public.engagement_cycles, public.engagement_question_assignments, public.engagement_question_pool (+1 more)
 
-### Community 385 - "20260726161512_c9a872a1-6ea2-47cc-99fd-f15f74cecd34.sql"
+### Community 379 - "20260726161512_c9a872a1-6ea2-47cc-99fd-f15f74cecd34.sql"
 Cohesion: 0.31
 Nodes (8): idx_nr1_map_category, idx_nr1_map_factor, public.get_nr1_risk_matrix(), public.nr1_factor_mappings, public.nr1_risk_categories, public.engagement_factors, public.update_updated_at_column, trg_nr1_categories_updated
 
-### Community 386 - "20260726185808_e7a57694-09ab-46fd-8b63-6dd2149b5517.sql"
+### Community 380 - "20260726185808_e7a57694-09ab-46fd-8b63-6dd2149b5517.sql"
 Cohesion: 0.24
 Nodes (8): public.generate_certificate_code(), public.verify_certificate(), public.certifications, public.profiles, public.set_certificate_identity, public.user_certifications, trg_user_certifications_identity, user_certifications_certificate_code_key
 
-### Community 387 - "20260727221231_aacc3a8b-99f9-4836-85f0-f639d99184f1.sql"
+### Community 381 - "20260727221231_aacc3a8b-99f9-4836-85f0-f639d99184f1.sql"
 Cohesion: 0.33
 Nodes (8): public.grant_scratch_card(), public.scratch_card_prizes, public.scratch_cards, scratch_card_prizes_updated_at, scratch_cards_updated_at, scratch_cards_user_dedupe_uidx, scratch_cards_user_status_idx, public.handle_updated_at
 
-### Community 388 - "20260728111343_cf6a1baa-1658-4bb8-a8ef-0e51e0d8241b.sql"
+### Community 382 - "20260728111343_cf6a1baa-1658-4bb8-a8ef-0e51e0d8241b.sql"
 Cohesion: 0.24
 Nodes (4): idx_auction_admin_events_auction, idx_auction_admin_events_created, public.auction_admin_events, public.auctions
 
-### Community 389 - "20260728162910_ce6804ee-af74-4b26-a85c-c0b3c83c0965.sql"
+### Community 383 - "20260728162910_ce6804ee-af74-4b26-a85c-c0b3c83c0965.sql"
 Cohesion: 0.29
 Nodes (7): idx_wager_entries_question, idx_wager_entries_user_date, public.wager_entries, public.wager_questions, public.update_updated_at_column, update_wager_questions_updated_at, uq_wager_questions_date_active
 
-### Community 390 - "public.get_pending_password_reset_requests"
+### Community 384 - "public.get_pending_password_reset_requests"
 Cohesion: 0.27
 Nodes (8): public.approve_password_reset(), public.get_pending_password_reset_requests(), public.reject_password_reset(), auth.users, password_reset_requests, public.password_reset_requests, public.profiles, team_members
 
-### Community 391 - "20261230000000_economia_valor_no_servidor.sql"
+### Community 385 - "20261230000000_economia_valor_no_servidor.sql"
 Cohesion: 0.20
 Nodes (3): public.economy_grants, public.economy_reward_source(), public.team_members
 
-### Community 392 - "Contexto autônomo para agentes de IA"
+### Community 386 - "Contexto autônomo para agentes de IA"
 Cohesion: 0.22
 Nodes (8): Contexto autônomo para agentes de IA, Guardas no CI, O que NÃO foi portado do Zapp_Web_V2, Onde ler (nunca em `main`), Regras humanas, Rodar local, Secret pendente (o produtor do banco está desligado), Um workflow, três produtores, um índice, uma branch
 
-### Community 393 - "Pendencias — .mcp.json versionado com segredo (risco #0)"
+### Community 387 - "Pendencias — .mcp.json versionado com segredo (risco #0)"
 Cohesion: 0.22
 Nodes (8): Acao necessaria, Causa, Impacto no negocio, Pendencias — .mcp.json versionado com segredo (risco #0), Pendente de acao humana (nao resolvivel por codigo), Por que nao feito nesta sessao, Revalidado em 2026-12-08, Solucao implementada (2026-11-28)
 
-### Community 394 - "20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql"
+### Community 388 - "20260712110233_c2c516f4-081f-48da-a073-abbbe32b95c6.sql"
 Cohesion: 0.22
 Nodes (3): nine_box_evaluations, public.get_department_metrics(), team_members
 
-### Community 395 - "MemoryBoard.tsx"
+### Community 389 - "luckywheel/index.ts"
+Cohesion: 0.36
+Nodes (7): LuckyWheel(), LuckyWheelProps, polarToCartesian(), sectorPath(), LuckyWheelHistory(), useLuckyWheelHistory(), LuckyWheelPrizeDisplay
+
+### Community 390 - "MemoryBoard.tsx"
 Cohesion: 0.31
 Nodes (7): MemoryBoard(), MemoryBoardProps, formatDuration(), MemoryLeaderboard(), MemoryLeaderboardProps, useMemoryLeaderboard(), MemoryCard
 
-### Community 396 - "goalBetStakePreview.ts"
-Cohesion: 0.36
-Nodes (7): base(), computeGoalBetStakePreview(), GoalBetStakePreview, multiplier(), StakePreviewBlock, call(), market()
+### Community 391 - "NetworkStatusBar.tsx"
+Cohesion: 0.31
+Nodes (7): NetworkStatusBar, NetworkStatusBarProps, Navigator, NetworkConnection, NetworkStatus, useNetworkPendingIndicator(), useNetworkStatus()
 
-### Community 397 - "lightningQuizService.ts"
+### Community 392 - "lucky-drop.tsx"
 Cohesion: 0.25
-Nodes (7): LightningAnswerResult, LightningDifficulty, LightningFinishResult, lightningQuizService, LightningSessionRow, LightningStartResult, h
+Nodes (7): LuckyDropProps, LuckyDropReward, LuckyDropTrigger(), possibleRewards, rarityColors, rarityGlow, useLuckyDrop()
 
-### Community 398 - "Progress.stories.tsx"
+### Community 393 - "deviceFingerprint.ts"
+Cohesion: 0.36
+Nodes (8): collectFingerprintSignals(), computeDeviceFingerprint(), digest(), encodeBase64(), FINGERPRINT_LENGTH, FingerprintSignals, getDeviceFingerprint(), toToken()
+
+### Community 394 - "Progress.stories.tsx"
 Cohesion: 0.22
 Nodes (8): ColorVariants, Default, meta, ProgressSizes, QuestProgress, Story, TrailProgress, XPBar
 
-### Community 399 - "foundations/Colors.stories.tsx"
+### Community 395 - "foundations/Colors.stories.tsx"
 Cohesion: 0.22
 Nodes (7): BrandColors, GamificationColors, Gradients, meta, NeutralColors, OpacityScale, SemanticColors
 
-### Community 400 - "salesCampaignsService.test.ts"
+### Community 396 - "mentorshipService.test.ts"
+Cohesion: 0.22
+Nodes (4): db, pair, Result, Row
+
+### Community 397 - "salesCampaignsService.test.ts"
 Cohesion: 0.28
 Nodes (8): addCoins, addXp, campanha, db, invokeEdgeSafe, ok(), progresso(), Res
 
-### Community 401 - "20251212191618_c4be8585-0081-43e5-b20c-b46286802027.sql"
+### Community 398 - "20251212191618_c4be8585-0081-43e5-b20c-b46286802027.sql"
 Cohesion: 0.22
 Nodes (6): on_auth_user_created, public.profiles, auth.users, public.handle_new_user, public.update_updated_at_column, update_profiles_updated_at
 
-### Community 402 - "20251212193329_5c696f63-c339-422b-ae1a-5164c51e7f44.sql"
+### Community 399 - "20251212193329_5c696f63-c339-422b-ae1a-5164c51e7f44.sql"
 Cohesion: 0.33
 Nodes (8): public.departments, public.has_role(), public.is_department_manager(), public.team_members, public.user_roles, auth.users, public.update_updated_at_column, update_departments_updated_at
 
-### Community 403 - "20251213011346_bebf2b43-337d-432d-bfd0-dc2daddfcedd.sql"
+### Community 400 - "20251213011346_bebf2b43-337d-432d-bfd0-dc2daddfcedd.sql"
 Cohesion: 0.33
 Nodes (8): public.learning_trails, public.module_progress, public.trail_enrollments, public.trail_modules, public.departments, public.update_updated_at_column, update_learning_trails_updated_at, update_trail_modules_updated_at
 
-### Community 404 - "20251213150249_671a194d-3559-428d-b0f0-ffbc991d82de.sql"
+### Community 401 - "20251213150249_671a194d-3559-428d-b0f0-ffbc991d82de.sql"
 Cohesion: 0.31
 Nodes (8): public.mentorship_mission_progress, public.mentorship_missions, public.mentorship_pairs, public.mentorship_requests, public, public.update_updated_at_column, update_mentorship_mission_progress_updated_at, update_mentorship_pairs_updated_at
 
-### Community 405 - "20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql"
+### Community 402 - "20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql"
 Cohesion: 0.28
 Nodes (7): public.certifications, public.user_certifications, public.departments, public.learning_trails, public.update_updated_at_column, update_certifications_updated_at, update_user_certifications_updated_at
 
-### Community 406 - "20251213171744_b38f4523-9701-4553-bcfc-0d95347c20a1.sql"
+### Community 403 - "20251213171744_b38f4523-9701-4553-bcfc-0d95347c20a1.sql"
 Cohesion: 0.33
 Nodes (8): idx_quiz_options_question, idx_quiz_questions_department, idx_quiz_questions_type, public.quiz_options, public.quiz_questions, public.departments, public.update_updated_at_column, update_quiz_questions_updated_at
 
-### Community 407 - "20260712222124_0a235aa5-fd55-4549-b78b-f1de5dff2dbd.sql"
+### Community 404 - "20260712222124_0a235aa5-fd55-4549-b78b-f1de5dff2dbd.sql"
 Cohesion: 0.28
 Nodes (7): idx_postmortems_alert, idx_postmortems_status_created, public.postmortems, auth.users, public.security_alerts, public.update_updated_at_column, trg_postmortems_updated_at
 
-### Community 408 - "public.sales_campaigns"
+### Community 405 - "public.sales_campaigns"
 Cohesion: 0.31
 Nodes (7): idx_sales_campaigns_metric_key, idx_sales_campaigns_org_status, idx_sales_campaigns_period, public.sales_campaigns, auth.users, public.departments, public.organizations
 
-### Community 409 - "20260726160940_73598534-820c-416f-8663-cb0272ff160a.sql"
+### Community 406 - "20260726160940_73598534-820c-416f-8663-cb0272ff160a.sql"
 Cohesion: 0.28
 Nodes (7): idx_action_plans_factor, idx_playbooks_pillar, public.engagement_action_playbooks, public.action_plans, public.update_updated_at_column, trg_playbooks_updated, uq_playbooks_pillar_title
 
-### Community 410 - "20260727184545_b9620ff8-06a2-4ece-9b16-9736d339b3e0.sql"
+### Community 407 - "20260727184545_b9620ff8-06a2-4ece-9b16-9736d339b3e0.sql"
 Cohesion: 0.36
 Nodes (7): idx_team_split_batches_campaign, idx_team_split_entries_batch, idx_team_split_entries_campaign, idx_team_split_entries_user, public.campaign_team_split_batches, public.campaign_team_split_entries, public.sales_campaigns
 
-### Community 411 - "20260727211017_30d9a02a-0c84-4b45-8702-4bab7e71f005.sql"
+### Community 408 - "20260727211017_30d9a02a-0c84-4b45-8702-4bab7e71f005.sql"
 Cohesion: 0.22
 Nodes (5): public.lucky_wheel_payout_snapshots, security_alerts_lucky_wheel_dedupe_idx, public.security_alerts, public.update_updated_at_column, trg_lucky_wheel_payout_snapshots_updated_at
 
-### Community 412 - "20260728123140_f03388ee-e8bd-41ab-8096-ce007be8f3b2.sql"
+### Community 409 - "20260728123140_f03388ee-e8bd-41ab-8096-ce007be8f3b2.sql"
 Cohesion: 0.22
 Nodes (4): public.card_pack_hook_task_scores, public.card_pack_hook_trail_enrollments, trg_card_pack_task_scores, trg_card_pack_trail_enrollments
 
-### Community 413 - "stubs.sql"
+### Community 410 - "stubs.sql"
 Cohesion: 0.42
 Nodes (6): public.climate_pillar_scores, public.climate_question_answers, public.climate_survey_questions, public.climate_survey_responses, public.climate_surveys, public.departments
 
-### Community 414 - "06 — Secret `VITE_DEPLOYED_EDGE_FUNCTIONS` nao existe no repositorio"
+### Community 411 - "06 — Secret `VITE_DEPLOYED_EDGE_FUNCTIONS` nao existe no repositorio"
 Cohesion: 0.25
 Nodes (7): 06 — Secret `VITE_DEPLOYED_EDGE_FUNCTIONS` nao existe no repositorio, Correcao aplicada no codigo (`VERIFIED_DEPLOYED`), Efeito que isso causava — funcionalidade invisivel, Estado real (2026-12-08), O que falta (decisao do dono), O que ja foi feito, O Vercel NAO esta com a allowlist vazia (verificado)
 
-### Community 415 - "Task_Gifts_V2 — Regras da Casa (Hermes) — suplemento"
+### Community 412 - "✅ Melhorias Executadas"
+Cohesion: 0.25
+Nodes (7): 1. Persistência de Desafios (Issue 15.2.1), 2. Integração de Combo (Issue 15.2.3), 3. Refatoração de UI e Performance (Issue 15.2.2), 4. Lógica de Streak e XP (Sugestão 15.3.1), 🎮 Auditoria de Gamificação - Status de Implementação, ✅ Melhorias Executadas, 📊 Status Final
+
+### Community 413 - "Task_Gifts_V2 — Regras da Casa (Hermes) — suplemento"
 Cohesion: 0.25
 Nodes (7): Barreiras (cadeado físico), Comandos usuais, GIT: isolamento por worktree (específico do Hermes), Identidade, Padrão de Chat (Hermes) — subpasta por sessão, Regra de Ouro (casa do Joaquim), Task_Gifts_V2 — Regras da Casa (Hermes) — suplemento
 
-### Community 416 - "20251231125900_49faed3d-039a-4937-836e-021eda0dc415.sql"
+### Community 414 - "20251231125900_49faed3d-039a-4937-836e-021eda0dc415.sql"
 Cohesion: 0.43
 Nodes (7): public.roles, idx_permissions_key, idx_permissions_module, idx_role_permissions_permission, idx_role_permissions_role, public.permissions, public.role_permissions
 
-### Community 417 - "public.push_sync_events"
+### Community 415 - "public.push_sync_events"
 Cohesion: 0.32
 Nodes (7): public.trim_push_sync_events, public.push_sync_events, public.trim_push_sync_events(), push_sync_events_user_recent_idx, auth.users, public.push_subscriptions, trg_trim_push_sync_events
 
-### Community 418 - "esquema-ponto-no-servidor.sql"
+### Community 416 - "check-claude-md-integrity.mjs"
+Cohesion: 0.25
+Nodes (5): atual, base, CONJUNTO_RAIZ, missing, REQUIRED_SECTIONS
+
+### Community 417 - "esquema-ponto-no-servidor.sql"
 Cohesion: 0.36
 Nodes (6): attendance_records_usuario_dia_uniq, public.attendance_records, public.attendance_settings, public.attendance_streaks, public.departments, public.team_members
 
-### Community 419 - "publish.sh"
+### Community 418 - "publish.sh"
 Cohesion: 0.46
 Nodes (7): assert_no_foreign_staged_changes(), discard_generated_output_commit(), generated_commit_is_head(), generated_output_conflict_is_recoverable(), remember_generated_head(), publish.sh script, stage()
 
-### Community 420 - "AuctionAdminForm"
+### Community 419 - "AuctionAdminForm"
 Cohesion: 0.25
 Nodes (8): AuctionAdminForm(), defaultEnd(), defaultStart(), toIso(), useCreateAuction(), hasBlockingIssues(), isPositiveInteger(), validateAuctionDraft()
 
-### Community 421 - "SetRewardsPanel.tsx"
-Cohesion: 0.43
-Nodes (7): milestoneState(), SetRewardsPanel(), SetRewardsPanelProps, setLabel(), SetMilestone, SetMilestoneRow, SetRewardRow
-
-### Community 422 - "useAtualizacao.ts"
-Cohesion: 0.32
-Nodes (6): EstadoAtualizacao, Haptico, Opcoes, useAtualizacao(), haptico, montarHook()
-
-### Community 423 - "indicadorAtrasado.test.tsx"
+### Community 420 - "indicadorAtrasado.test.tsx"
 Cohesion: 0.46
 Nodes (5): ATRASO_PADRAO_MS, IndicadorAtrasado(), MINIMO_VISIVEL_PADRAO_MS, Props, useMinimoVisivel()
 
-### Community 424 - "wagerReenvioFalhas154.test.tsx"
-Cohesion: 0.25
-Nodes (5): WagerBulkImportDialog(), useBulkImportWagerQuestions(), arquivo, estado, linhas
+### Community 421 - "WarLeadershipAlert.tsx"
+Cohesion: 0.32
+Nodes (7): iconFor(), SEVERITY_STYLE, WarLeadershipAlert(), WarLeadershipAlertProps, WarStanding, WarLeadSeverity, DepartmentWarBoard
 
-### Community 425 - "churnPredictionService.ts"
-Cohesion: 0.36
-Nodes (5): ChurnPrediction, ChurnPredictionResponse, churnPredictionService, ChurnPredictionSummary, dep
+### Community 422 - "useContadoresAdmin.ts"
+Cohesion: 0.32
+Nodes (6): contadoresAdminKeys, useContadoresAdmin(), AdminPanelContent(), ContadoresAdmin, contarItensAdmin(), RespostaDeContagem
 
-### Community 426 - "goalBetSearch.test.ts"
-Cohesion: 0.61
-Nodes (5): buildMarketSearchIndex(), marketMatchesTerms(), normalizeSearchText(), parseSearchTerms(), searchMarkets()
-
-### Community 427 - "Spacing.stories.tsx"
+### Community 423 - "Spacing.stories.tsx"
 Cohesion: 0.25
 Nodes (7): BorderRadius, ContainerWidths, GapExamples, GridLayouts, meta, PaddingExamples, SpacingScale
 
-### Community 428 - "foundations/Typography.stories.tsx"
+### Community 424 - "foundations/Typography.stories.tsx"
 Cohesion: 0.25
 Nodes (7): BodyText, HeadingScale, meta, NumbersAndData, TextColors, TextStyles, TextWeights
 
-### Community 429 - "trailsRecompensaConclusao.test.ts"
+### Community 425 - "bossBattleService.test.ts"
+Cohesion: 0.25
+Nodes (3): h, limit(), then()
+
+### Community 426 - "paletaGraficos.test.ts"
+Cohesion: 0.29
+Nodes (5): arquivos(), contraste(), css, luminancia(), raiz
+
+### Community 427 - "trailsRecompensaConclusao.test.ts"
 Cohesion: 0.25
 Nodes (6): addCoins, addXp, db, enrollment, incrementByMetricKey, Result
 
-### Community 430 - "20251213020807_83148b3d-b345-40e8-9a18-ba77584c933a.sql"
+### Community 428 - "20251213020807_83148b3d-b345-40e8-9a18-ba77584c933a.sql"
 Cohesion: 0.36
 Nodes (7): public.department_missions, public.department_rankings, public.user_mission_progress, public.departments, public.update_updated_at_column, update_department_missions_updated_at, update_department_rankings_updated_at
 
-### Community 431 - "public.quiz_answers"
+### Community 429 - "public.quiz_answers"
 Cohesion: 0.36
 Nodes (6): idx_quiz_answers_created, idx_quiz_answers_question, idx_quiz_answers_user, public.quiz_answers, public.quiz_options, public.quiz_questions
 
-### Community 432 - "20251231122338_50a9b738-f90d-4742-99d3-dd5be59ad065.sql"
+### Community 430 - "20251231122338_50a9b738-f90d-4742-99d3-dd5be59ad065.sql"
 Cohesion: 0.46
 Nodes (7): idx_new_device_alerts_unread, idx_new_device_alerts_user_id, idx_user_devices_fingerprint, idx_user_devices_user_id, public.new_device_alerts, public.register_device(), public.user_devices
 
-### Community 433 - "20260712220916_7df9a342-9572-4145-996a-0f4460cdba43.sql"
+### Community 431 - "20260712220916_7df9a342-9572-4145-996a-0f4460cdba43.sql"
 Cohesion: 0.36
 Nodes (6): idx_runbook_exec_alert, idx_runbook_exec_slug, idx_security_alerts_ack, public.runbook_executions, auth.users, public.security_alerts
 
-### Community 434 - "public.ai_course_jobs"
+### Community 432 - "public.ai_course_jobs"
 Cohesion: 0.32
 Nodes (7): idx_ai_course_jobs_status, idx_ai_course_jobs_user, public.ai_course_jobs, auth.users, public.learning_trails, public.update_updated_at_column, trg_ai_course_jobs_updated_at
 
-### Community 435 - "20260728115201_58fcd8a8-c7ad-4a49-863c-74e07cdbc8e5.sql"
+### Community 433 - "20260728115201_58fcd8a8-c7ad-4a49-863c-74e07cdbc8e5.sql"
 Cohesion: 0.25
 Nodes (6): public.check_prediction_markets_health(), security_alerts_prediction_dedupe_idx, public.log_prediction_settlement, public.prediction_markets, public.security_alerts, trg_log_prediction_settlement
 
-### Community 437 - "20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql"
+### Community 435 - "20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql"
 Cohesion: 0.25
 Nodes (3): public.create_external_api_key(), public.external_api_keys, public.security_alerts
 
-### Community 438 - "20261218000000_profiles_economia_rpcs.sql"
+### Community 436 - "20261218000000_profiles_economia_rpcs.sql"
 Cohesion: 0.25
 Nodes (4): public.add_xp(), public.increment_streak(), public.kudos, public.profiles
 
-### Community 439 - "20261228280000_uma_aposta_por_dia_e_reabertura_da_pergunta.sql"
+### Community 437 - "20261228280000_uma_aposta_por_dia_e_reabertura_da_pergunta.sql"
 Cohesion: 0.32
 Nodes (7): public.get_daily_wager(), public.save_wager_question(), public.submit_daily_wager(), public.wager_entries, public.wager_questions, wager_entries, wager_questions
 
-### Community 440 - "Mapa do repositório — referência para agentes"
+### Community 438 - "Mapa do repositório — referência para agentes"
 Cohesion: 0.29
 Nodes (6): Automações (`scripts/`), Comandos, Grafo de código (graphify) — detalhes, Mapa do repositório — referência para agentes, Mapa rápido, Onde olhar primeiro
 
-### Community 441 - "Automação local — Task_Gifts_V2"
+### Community 439 - "Automação local — Task_Gifts_V2"
 Cohesion: 0.29
 Nodes (6): Automação local — Task_Gifts_V2, Comandos, Gatilhos e ativação, Hooks e workflows anteriores, Registro exato dos demais scripts, Suites efetivamente executadas
 
-### Community 442 - "20260806233000_memory_rpcs_only.sql"
+### Community 440 - "20260806233000_memory_rpcs_only.sql"
 Cohesion: 0.33
 Nodes (6): public.memory_decks, public.finish_memory_session(), public.get_memory_leaderboard(), public.start_memory_session(), public.memory_sessions, public.profiles
 
-### Community 443 - "tsconfig.tests.json"
+### Community 441 - "tsconfig.tests.json"
 Cohesion: 0.29
 Nodes (6): ./tsconfig.node.json, compilerOptions, lib, types, extends, include
 
-### Community 444 - "esquema-ponto-e-trilha.sql"
+### Community 442 - "esquema-ponto-e-trilha.sql"
 Cohesion: 0.43
 Nodes (5): public.attendance_records, public.learning_trails, public.module_progress, public.trail_enrollments, public.trail_modules
 
-### Community 445 - "TradeInbox.tsx"
+### Community 443 - "BossDamageSourcesCard.tsx"
+Cohesion: 0.33
+Nodes (6): BossDamageSourcesCard(), BossDamageSourcesCardProps, SOURCES, BossDamageRules, BossPlanInput, BossBattle
+
+### Community 444 - "TradeInbox.tsx"
 Cohesion: 0.38
 Nodes (6): REASON_LABEL, STATUS_LABEL, TradeInbox(), TradeInboxProps, useRespondCardTrade(), CardTradeRow
 
-### Community 446 - "containerUnicoA22.test.tsx"
+### Community 445 - "containerUnicoA22.test.tsx"
 Cohesion: 0.33
 Nodes (5): PageContainerProps, LarguraDaPagina, LARGURAS_DA_PAGINA, arquivos(), RAIZ
 
-### Community 447 - "useContadoresAdmin.ts"
-Cohesion: 0.38
-Nodes (5): contadoresAdminKeys, useContadoresAdmin(), ContadoresAdmin, contarItensAdmin(), RespostaDeContagem
+### Community 446 - "buscaGlobalDestino.test.tsx"
+Cohesion: 0.33
+Nodes (3): buscar(), navigate, renderizar()
 
-### Community 448 - "useNavigationGuard.ts"
-Cohesion: 0.38
-Nodes (3): useNavigationGuard(), UseNavigationGuardOptions, FormularioSujo()
-
-### Community 449 - "contrasteContornoCampo.test.ts"
+### Community 447 - "contrasteContornoCampo.test.ts"
 Cohesion: 0.33
 Nodes (5): contraste(), css, escuro, luminancia(), raiz
 
-### Community 450 - "questsService.test.ts"
+### Community 448 - "questsService.test.ts"
 Cohesion: 0.29
 Nodes (4): audit, db, logger, Result
 
-### Community 451 - "20251213120509_26044135-7540-4fb2-83da-ade54033dfa2.sql"
+### Community 449 - "security-weekly-digest/index.ts"
+Cohesion: 0.33
+Nodes (4): AlertRow, ExistingDigest, guardInternalRequest(), timingSafeEqual()
+
+### Community 450 - "20251213120509_26044135-7540-4fb2-83da-ade54033dfa2.sql"
 Cohesion: 0.38
 Nodes (6): idx_shop_promotions_active, idx_shop_promotions_reward, public.shop_promotions, public.shop_rewards, public.update_updated_at_column, update_shop_promotions_updated_at
 
-### Community 452 - "20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
+### Community 451 - "20251213235240_d90d4919-c9a1-4cc8-9eeb-698f19ba1fb8.sql"
 Cohesion: 0.33
 Nodes (6): public.bitrix24_sync_mappings, public.bitrix24_tokens, public.bitrix24_webhook_logs, public.update_updated_at_column, update_bitrix24_sync_mappings_updated_at, update_bitrix24_tokens_updated_at
 
-### Community 453 - "20251225230238_0f975e88-ad46-43fc-8b20-3fbe8fe213e0.sql"
+### Community 452 - "20251225230238_0f975e88-ad46-43fc-8b20-3fbe8fe213e0.sql"
 Cohesion: 0.38
 Nodes (6): public.notification_templates, public.permissions, public.role_permissions, public.roles, public.update_updated_at_column, update_notification_templates_updated_at
 
-### Community 454 - "20251231131217_c2ec197f-c709-4fd4-8202-2738c37dddf7.sql"
+### Community 453 - "20251231131217_c2ec197f-c709-4fd4-8202-2738c37dddf7.sql"
 Cohesion: 0.52
 Nodes (6): idx_geo_allowed_countries_active, idx_geo_allowed_countries_code, public.geo_allowed_countries, public.geo_settings, public.is_country_allowed(), auth.users
 
-### Community 455 - "20260513183827_1482161a-9eb2-4ef4-abf0-c73c5957c046.sql"
+### Community 454 - "20260513183827_1482161a-9eb2-4ef4-abf0-c73c5957c046.sql"
 Cohesion: 0.33
 Nodes (5): idx_user_challenges_user_active, public.user_challenges, set_updated_at_user_challenges, auth.users, public.handle_updated_at
 
-### Community 456 - "public.generate_executive_monthly_report"
+### Community 455 - "public.generate_executive_monthly_report"
 Cohesion: 0.33
 Nodes (6): idx_exec_reports_period, public.executive_monthly_reports, public.generate_executive_monthly_report(), public.postmortem_actions, public.postmortems, public.security_alerts
 
-### Community 457 - "20260726183456_991e0996-06a9-4aeb-995c-65460c007e0c.sql"
+### Community 456 - "20260726183456_991e0996-06a9-4aeb-995c-65460c007e0c.sql"
 Cohesion: 0.48
 Nodes (6): idx_push_subscriptions_user_fingerprint, public.get_account_devices(), public.revoke_device_by_fingerprint(), public.revoke_push_device(), public.push_subscriptions, public.user_devices
 
-### Community 458 - "20260727205544_b7279835-115a-4407-9e02-6fed78ac0f63.sql"
+### Community 457 - "20260727205544_b7279835-115a-4407-9e02-6fed78ac0f63.sql"
 Cohesion: 0.38
 Nodes (5): lucky_wheel_prize_audit_changed_at_idx, lucky_wheel_prize_audit_prize_idx, lucky_wheel_prizes_audit, public.lucky_wheel_prize_audit, public.log_lucky_wheel_prize_change
 
-### Community 459 - "20260728112123_ea25bb13-aa3c-4f75-9892-c58e2785e70b.sql"
+### Community 458 - "20260728112123_ea25bb13-aa3c-4f75-9892-c58e2785e70b.sql"
 Cohesion: 0.33
 Nodes (4): idx_push_outbox_pending, public.push_outbox, push_outbox_updated_at, public.handle_updated_at
 
-### Community 460 - "20260728114514_7f6f6bd8-8c0c-4762-9f48-2e4474ed0b2b.sql"
+### Community 459 - "20260728114514_7f6f6bd8-8c0c-4762-9f48-2e4474ed0b2b.sql"
 Cohesion: 0.38
 Nodes (4): idx_prediction_admin_events_market, public.create_prediction_market(), public.prediction_admin_events, public.prediction_markets
 
-### Community 461 - "20260728171612_1d7a91fb-2bc6-4dbd-b18c-99a6b9ee7326.sql"
+### Community 460 - "20260728171612_1d7a91fb-2bc6-4dbd-b18c-99a6b9ee7326.sql"
 Cohesion: 0.33
 Nodes (5): idx_wager_review_events_lookup, public.wager_integrity_review_events, public.log_wager_integrity_review_event, public.wager_integrity_reviews, trg_log_wager_integrity_review_event
 
-### Community 462 - "20260728175346_9062e6fd-34a2-4490-82cd-d4877f2beafd.sql"
+### Community 461 - "20260728175346_9062e6fd-34a2-4490-82cd-d4877f2beafd.sql"
 Cohesion: 0.29
 Nodes (4): idx_board_player_states_blocked, public.board_player_states, public.sync_board_blocked_at, trg_sync_board_blocked_at
 
-### Community 463 - "public.unblock_board_players"
+### Community 462 - "public.unblock_board_players"
 Cohesion: 0.29
 Nodes (4): public.unblock_board_players(), public.board_player_states, public.board_trails, public.profiles
 
-### Community 464 - "20261228200000_alinha_triggers_department_war_e_auditoria.sql"
+### Community 463 - "20261228200000_alinha_triggers_department_war_e_auditoria.sql"
 Cohesion: 0.38
 Nodes (6): department_war_metrics_updated_at, department_wars_updated_at, dept_war_departments_updated_at, lucky_wheel_prizes_audit, public.log_lucky_wheel_prize_change, public.update_updated_at_column
 
-### Community 465 - "20261228210000_reaplica_mensagens_funcoes_divergentes.sql"
+### Community 464 - "20261228210000_reaplica_mensagens_funcoes_divergentes.sql"
 Cohesion: 0.33
 Nodes (5): public.check_api_key_rotation_overdue(), public.snapshot_push_outbox_health(), public.external_api_keys, public.push_outbox, public.security_alerts
 
-### Community 466 - "compilerOptions"
+### Community 465 - "compilerOptions"
 Cohesion: 0.29
 Nodes (6): compilerOptions, allowJs, paths, skipLibCheck, files, references
 
-### Community 467 - "ECC for Codex CLI"
+### Community 466 - "ECC for Codex CLI"
 Cohesion: 0.33
 Nodes (5): ECC for Codex CLI, MCP Baseline, Multi-Agent Support, Repo Skill, Workflow Files
 
-### Community 468 - "Edge Functions (Supabase) — referência para agentes"
+### Community 467 - "Edge Functions (Supabase) — referência para agentes"
 Cohesion: 0.33
 Nodes (5): Ao editar uma função, As três portas que derrubam uma chamada antes do handler, Edge Functions (Supabase) — referência para agentes, Inventário por área (16 funções em `main`), Versionamento do webhook-dispatcher
 
-### Community 469 - "GitHub (perímetro, CI, workflows) — referência para agentes"
+### Community 468 - "GitHub (perímetro, CI, workflows) — referência para agentes"
 Cohesion: 0.33
 Nodes (5): Escrita no GitHub, GitHub (perímetro, CI, workflows) — referência para agentes, Guardas do CI que você pode rodar antes do PR, Perímetro do GitHub — estado canônico, Workflows
 
-### Community 470 - "Vercel e deploy — referência para agentes"
+### Community 469 - "Vercel e deploy — referência para agentes"
 Cohesion: 0.33
 Nodes (5): Deploy, Estado medido em 2026-11-08 (`mcp__Vercel__filter_project_envs`) — 2 problemas abertos, Headers de segurança — `vercel.json`, Regras de env vars no Vercel, Vercel e deploy — referência para agentes
 
-### Community 471 - "useUnsavedChanges"
+### Community 470 - "ReauthProvider"
 Cohesion: 0.40
-Nodes (4): 149. Auto-save local do QuestBuilder e aviso ao sair com dados, useUnsavedChanges(), MissionDraftForm(), draft()
+Nodes (6): 14. [P1] Mover verificação de 2FA para o servidor: hoje o login já cria sessão válida antes do TOTP, B7. Guarda de rota: nao perder o destino quando a sessao expira durante o uso, chaveDaAcao(), gravarConfirmacao(), lerUltimaConfirmacao(), ReauthProvider()
 
-### Community 472 - "Escala tipográfica (etapa 110)"
+### Community 471 - "Escala tipográfica (etapa 110)"
 Cohesion: 0.33
 Nodes (5): Como conferir, Degraus, Escala tipográfica (etapa 110), Onde já está aplicado, Regras
 
-### Community 473 - "public.send_climate_survey_reminders"
+### Community 472 - "public.send_climate_survey_reminders"
 Cohesion: 0.33
 Nodes (5): e.is_anonymous, public.send_climate_survey_reminders(), public.climate_survey_responses, public.climate_surveys, public.profiles
 
-### Community 474 - "PULL_REQUEST_TEMPLATE.md"
+### Community 473 - "PULL_REQUEST_TEMPLATE.md"
 Cohesion: 0.33
 Nodes (5): Checklist, Descrição, Evidências / Screenshots, Impacto em produção, Tipo de mudança
 
-### Community 475 - "PENDÊNCIAS"
+### Community 474 - "PENDÊNCIAS"
 Cohesion: 0.33
 Nodes (5): Estado atual, Melhorias documentadas (sem urgência), ~~P-001 — CI falha por quota esgotada do GitHub Actions~~ ✅ RESOLVIDO, ~~P-002 — PR #18 do Dependabot fechado: majors incompatíveis~~ ✅ RESOLVIDO, PENDÊNCIAS
 
-### Community 476 - "public.attendance_check_in"
+### Community 475 - "public.attendance_check_in"
 Cohesion: 0.40
 Nodes (5): public.attendance_streaks, public.attendance_check_in(), public.attendance_check_out(), public.attendance_records, public.team_members
 
-### Community 477 - "20261227120000_engagement_integridade_e_anon.sql"
+### Community 476 - "20261227120000_engagement_integridade_e_anon.sql"
 Cohesion: 0.40
 Nodes (5): public.guard_engagement_answer_assignment, public.guard_engagement_answer_assignment(), public.submit_engagement_answer(), public.engagement_question_assignments, trg_guard_engagement_answer_assignment
 
-### Community 478 - "20260727220212_7a58639d-4928-43be-a7a8-325c67d39983.sql"
+### Community 477 - "20260727220212_7a58639d-4928-43be-a7a8-325c67d39983.sql"
 Cohesion: 0.40
 Nodes (4): public.log_lucky_wheel_budget_change, idx_lw_settings_audit_changed_at, public.lucky_wheel_settings_audit, trg_lucky_wheel_budget_audit
 
-### Community 479 - "public.query_telemetry"
+### Community 478 - "public.query_telemetry"
 Cohesion: 0.53
 Nodes (5): public.query_telemetry, idx_query_telemetry_created_at, idx_query_telemetry_severity, idx_query_telemetry_severity_created, idx_query_telemetry_table_name
 
-### Community 480 - "20261123000000_create_goal_templates.sql"
+### Community 479 - "20261123000000_create_goal_templates.sql"
 Cohesion: 0.33
 Nodes (4): public.set_goal_templates_updated_at, public.goal_templates, auth.users, trg_goal_templates_updated_at
 
-### Community 481 - "public.trail_enrollment_progresso_real"
+### Community 480 - "public.trail_enrollment_progresso_real"
 Cohesion: 0.33
 Nodes (5): public.trail_enrollment_progresso_real, public.trail_enrollment_progresso_real(), public.module_progress, public.trail_modules, trail_enrollments_progresso_real
 
-### Community 482 - "commit-msg-lint.mjs"
-Cohesion: 0.47
-Nodes (5): cabecalhoDaMensagem(), main(), SUBJECT_MIN_LENGTH, TIPOS, validarMensagem()
-
-### Community 483 - "esquema-minimo.sql"
+### Community 481 - "esquema-minimo.sql"
 Cohesion: 0.40
 Nodes (4): public.profiles, public.shop_promotions, public.shop_purchases, public.shop_rewards
 
-### Community 484 - "scripts/graphify — grafo de código"
+### Community 482 - "scripts/graphify — grafo de código"
 Cohesion: 0.33
 Nodes (5): Como consultar, Como rodar, Saída, scripts/graphify — grafo de código, Secrets
 
-### Community 485 - "DashboardTabs.tsx"
+### Community 483 - "copiarLinkTela.test.tsx"
 Cohesion: 0.33
-Nodes (4): DashboardTab, DashboardTabs, DashboardTabsProps, tabs
+Nodes (4): CopiarLink(), compartilhar, escrever, toast
 
-### Community 486 - "pushSubscriptionService.test.ts"
+### Community 484 - "pushSubscriptionService.test.ts"
 Cohesion: 0.40
 Nodes (5): pushSubscriptionService, db, edge, fakeSub(), instalarServiceWorker()
 
-### Community 487 - "PageShell.stories.tsx"
+### Community 485 - "test/useAuth.test.tsx"
 Cohesion: 0.33
-Nodes (5): ComAcaoNoConteudo, meta, Mobile, Padrao, Story
+Nodes (4): avisos, dispositivo, sessaoFalsa, supa
 
-### Community 488 - "coresDeJogoSeguemTema.test.ts"
+### Community 486 - "wagerReenvioFalhas154.test.tsx"
 Cohesion: 0.33
-Nodes (4): ARQUIVOS_DE_JOGO, css, raiz, tailwind
+Nodes (3): arquivo, estado, linhas
 
-### Community 489 - "rotasRegistradas.test.ts"
-Cohesion: 0.33
-Nodes (4): app, arquivos(), raiz, registradas
-
-### Community 490 - "public.entity_versions"
+### Community 487 - "public.entity_versions"
 Cohesion: 0.47
 Nodes (5): idx_versions_date, idx_versions_entity, public.entity_versions, auth, auth.users
 
-### Community 491 - "20251212212415_6bae54a6-54e0-40fe-9db5-c2bbea6b8128.sql"
+### Community 488 - "20251212212415_6bae54a6-54e0-40fe-9db5-c2bbea6b8128.sql"
 Cohesion: 0.60
 Nodes (5): idx_kudos_created_at, idx_kudos_from_user, idx_kudos_to_user, public.kudos, public.kudos_badges
 
-### Community 492 - "20251212235443_b9e56089-4d22-48c2-a83d-6b0eb4707f3e.sql"
+### Community 489 - "20251212235443_b9e56089-4d22-48c2-a83d-6b0eb4707f3e.sql"
 Cohesion: 0.60
 Nodes (5): idx_audit_logs_action, idx_audit_logs_created_at, idx_audit_logs_entity, idx_audit_logs_user_id, public.audit_logs
 
-### Community 493 - "20251213022800_5c4135c0-8a6d-4241-8fc3-b7b0d389fb3f.sql"
+### Community 490 - "20251213022800_5c4135c0-8a6d-4241-8fc3-b7b0d389fb3f.sql"
 Cohesion: 0.40
 Nodes (5): public.attendance_records, public.attendance_settings, public.attendance_streaks, auth.users, public.departments
 
-### Community 494 - "20251213152442_ffa9f1d5-d6a2-42d4-b546-6df6c8410103.sql"
+### Community 491 - "20251213152442_ffa9f1d5-d6a2-42d4-b546-6df6c8410103.sql"
 Cohesion: 0.47
 Nodes (5): public.avatar_items, public.user_avatar_config, public.user_avatar_items, public.update_updated_at_column, update_user_avatar_config_updated_at
 
-### Community 495 - "20251231024756_983ec7a4-23bf-410d-b0f6-9d33d9a60fbc.sql"
+### Community 492 - "20251231024756_983ec7a4-23bf-410d-b0f6-9d33d9a60fbc.sql"
 Cohesion: 0.40
 Nodes (5): idx_user_two_factor_user_id, public.user_two_factor, auth.users, public.update_updated_at_column, update_user_two_factor_updated_at
 
-### Community 496 - "20260712112604_ad3b2cb2-b80b-48e3-b81e-db4bd77c51fe.sql"
+### Community 493 - "20260712112604_ad3b2cb2-b80b-48e3-b81e-db4bd77c51fe.sql"
 Cohesion: 0.33
 Nodes (4): public.user_has_passkeys(), public.validate_reset_token(), public.password_reset_requests, public.webauthn_credentials
 
-### Community 497 - "public.close_expired_sales_campaigns"
+### Community 494 - "public.close_expired_sales_campaigns"
 Cohesion: 0.33
 Nodes (5): public.close_expired_sales_campaigns(), public.user_wants_in_app_notification(), public.campaign_participants, public.notification_preferences, public.sales_campaigns
 
-### Community 498 - "20260723152219_292e92ab-dd1b-473f-bedb-4ab88b75a41e.sql"
+### Community 495 - "20260723152219_292e92ab-dd1b-473f-bedb-4ab88b75a41e.sql"
 Cohesion: 0.40
 Nodes (5): public.push_subscriptions, push_subscriptions_user_idx, auth.users, public.update_updated_at_column, trg_push_subs_updated_at
 
-### Community 499 - "public.push_notification_logs"
+### Community 496 - "public.push_notification_logs"
 Cohesion: 0.53
 Nodes (5): idx_push_logs_campaign, idx_push_logs_subscription, idx_push_logs_user_created, public.push_notification_logs, public.push_subscriptions
 
-### Community 500 - "20260726160248_bfb5652a-bbaa-44cf-9e3d-270014e00449.sql"
+### Community 497 - "20260726160248_bfb5652a-bbaa-44cf-9e3d-270014e00449.sql"
 Cohesion: 0.40
 Nodes (5): idx_eanswers_answered_at, idx_eanswers_user_question, public.submit_engagement_answer(), public.engagement_answers, public.team_members
 
-### Community 501 - "20260727100045_69d56c43-b506-405f-8469-2c59a6bf1cdf.sql"
+### Community 498 - "20260727100045_69d56c43-b506-405f-8469-2c59a6bf1cdf.sql"
 Cohesion: 0.33
 Nodes (3): public.campaign_result_imports, auth.users, public.sales_campaigns
 
-### Community 502 - "20260727183427_72f9c05a-39cb-439b-9460-a965561e3d62.sql"
+### Community 499 - "20260727183427_72f9c05a-39cb-439b-9460-a965561e3d62.sql"
 Cohesion: 0.47
 Nodes (4): idx_purchase_approvals_purchase, idx_shop_purchases_status_risk, public.purchase_approvals, public.shop_purchases
 
-### Community 503 - "public.get_wager_leaderboard"
+### Community 500 - "public.get_wager_leaderboard"
 Cohesion: 0.40
 Nodes (5): idx_wager_entries_user_created, public.get_wager_leaderboard(), public.profiles, public.wager_entries, public.wager_questions
 
-### Community 504 - "public.resolve_board_challenge"
+### Community 501 - "public.resolve_board_challenge"
 Cohesion: 0.33
 Nodes (5): public.resolve_board_challenge(), public.board_moves, public.board_player_states, public.board_tiles, public.quiz_options
 
-### Community 505 - "20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql"
+### Community 502 - "20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql"
 Cohesion: 0.47
 Nodes (4): public.get_quiz_play_set(), public.grade_quiz_answer(), public.quiz_options, public.quiz_questions
 
-### Community 506 - "public.submit_sequence_attempt"
+### Community 503 - "public.submit_sequence_attempt"
 Cohesion: 0.33
 Nodes (4): public.submit_sequence_attempt(), public.sequence_attempts, public.sequence_procedures, public.sequence_steps
 
-### Community 507 - "20260806230000_lightning_relampago_rpcs_only.sql"
+### Community 504 - "20260806230000_lightning_relampago_rpcs_only.sql"
 Cohesion: 0.33
 Nodes (3): public.start_lightning_round(), public.lightning_quiz_answers, public.lightning_quiz_sessions
 
-### Community 508 - "public.get_opinion_feed"
+### Community 505 - "public.get_opinion_feed"
 Cohesion: 0.33
 Nodes (5): public.get_opinion_feed(), public.opinion_responses, public.opinion_supports, public.opinions, public.profiles
 
-### Community 509 - "20261114134238_9b119528-da6f-4f43-b6cb-dcdcd7aa7ab1.sql"
+### Community 506 - "20261114134238_9b119528-da6f-4f43-b6cb-dcdcd7aa7ab1.sql"
 Cohesion: 0.33
 Nodes (4): public.user_has_passkeys(), public.validate_reset_token(), public.password_reset_requests, public.webauthn_credentials
 
-### Community 510 - "public.send_climate_survey_reminders"
+### Community 507 - "public.send_climate_survey_reminders"
 Cohesion: 0.33
 Nodes (4): public.send_climate_survey_reminders(), public.climate_survey_responses, public.climate_surveys, public.profiles
 
-### Community 511 - "20261228120000_cron_jobs_e_leaderboard_cache.sql"
+### Community 508 - "20261228120000_cron_jobs_e_leaderboard_cache.sql"
 Cohesion: 0.53
 Nodes (5): idx_leaderboard_cache_dept, idx_leaderboard_cache_level, idx_leaderboard_cache_user, idx_leaderboard_cache_xp, public.leaderboard_cache
 
-### Community 512 - "public.user_avatar_config"
+### Community 509 - "public.user_avatar_config"
 Cohesion: 0.33
 Nodes (6): idx_user_avatar_config_selected_accessory, idx_user_avatar_config_selected_background, idx_user_avatar_config_selected_badge_style, idx_user_avatar_config_selected_effect, idx_user_avatar_config_selected_frame, public.user_avatar_config
 
-### Community 513 - "public.submit_daily_wager"
+### Community 510 - "public.submit_daily_wager"
 Cohesion: 0.33
 Nodes (5): public.save_wager_question(), public.submit_daily_wager(), public.wager_entries, public.wager_questions, wager_questions
 
-### Community 514 - "public.check_sla_breaches_and_alert"
+### Community 511 - "public.check_sla_breaches_and_alert"
 Cohesion: 0.40
 Nodes (4): agg, public.sla_targets, public.check_sla_breaches_and_alert(), public.security_alerts
 
-### Community 515 - "✅ Checklist de Inventário Auditável"
+### Community 512 - "✅ Checklist de Inventário Auditável"
 Cohesion: 0.40
 Nodes (4): ✅ Checklist de Inventário Auditável, 🧪 Cobertura de Código, 📂 Estrutura de Diretórios, 🛠 Funcionalidades Críticas
 
-### Community 516 - "_linha-de-base.md"
+### Community 513 - "_linha-de-base.md"
 Cohesion: 0.40
 Nodes (4): Achados da auditoria (ESTADO_ATUAL.md / docs/estado/09-validacao-e-errata.md) — revalidados neste main, Estrutura de pendências (este diretório), Gates de qualidade no main b30f52b (evidência real executada nesta sessão), Revalidação em produção — 2026-11-23 (main `046ebeb`)
 
-### Community 517 - "20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql"
+### Community 514 - "20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql"
 Cohesion: 0.40
 Nodes (4): public.notify_admins_of_monthly_report, public.notify_admins_of_monthly_report(), public.user_roles, trg_notify_admins_monthly_report
 
-### Community 518 - "public.get_prediction_oracle_aggregates"
+### Community 515 - "public.get_prediction_oracle_aggregates"
 Cohesion: 0.40
 Nodes (4): public.prediction_options, public.get_prediction_oracle_aggregates(), public.prediction_markets, public.prediction_stakes
 
-### Community 519 - "public.get_memory_leaderboard"
+### Community 516 - "public.get_memory_leaderboard"
 Cohesion: 0.50
 Nodes (4): public.profiles_public, idx_memory_sessions_leaderboard, public.get_memory_leaderboard(), public.memory_sessions
 
-### Community 520 - "public.task_scores"
+### Community 517 - "public.task_scores"
 Cohesion: 0.40
 Nodes (5): public.task_scores, idx_task_scores_status_date, idx_task_scores_task_template_id, idx_task_scores_user_deadline, idx_task_scores_user_status
 
-### Community 521 - "20260306011144_7065412b-5983-4258-9bfe-768cfb22f1fc.sql"
+### Community 518 - "20260306011144_7065412b-5983-4258-9bfe-768cfb22f1fc.sql"
 Cohesion: 0.40
 Nodes (4): public.user_two_factor, public.get_2fa_status(), public.validate_reset_token(), public.password_reset_requests
 
-### Community 522 - "check-font-scale.mjs"
-Cohesion: 0.40
-Nodes (4): achados, EXCECOES, RAIZ, varrer()
-
-### Community 523 - "esquema-missao-kudos.sql"
+### Community 519 - "esquema-missao-kudos.sql"
 Cohesion: 0.50
 Nodes (3): public.department_missions, public.kudos, public.user_mission_progress
 
-### Community 524 - "Manutenção local sem IA"
+### Community 520 - "Manutenção local sem IA"
 Cohesion: 0.40
 Nodes (4): Ciclo de correção, Manutenção local sem IA, Relatórios e códigos de saída, Uso
 
-### Community 525 - "SequenceStepList.tsx"
-Cohesion: 0.70
-Nodes (3): SequenceStepList(), SequenceStepListProps, SequencePlayStep
+### Community 521 - "AuctionAdminTable"
+Cohesion: 0.40
+Nodes (5): AuctionAdminTable(), useCancelAuction(), useCloseAuction(), usePublishAuction(), describeAction()
 
-### Community 526 - "canPerform"
+### Community 522 - "goals.ts"
+Cohesion: 0.40
+Nodes (4): GoalCardProps, Goal, GoalUpdate, KeyResult
+
+### Community 523 - "calculateRiskLevel"
+Cohesion: 0.50
+Nodes (3): calculateRiskLevel(), diasDesdeAcesso(), hoje
+
+### Community 524 - "canPerform"
 Cohesion: 0.40
 Nodes (5): useAdminAuctions(), canPerform(), parseTime(), summarizeAuctions(), AuctionsAdmin()
 
-### Community 527 - "vocabularioUnico.test.ts"
-Cohesion: 0.50
-Nodes (3): Term, TERMS, arquivos()
+### Community 526 - "design-system/Typography.stories.tsx"
+Cohesion: 0.40
+Nodes (3): AllTypography, meta, Story
 
-### Community 528 - "altoContrastePorTokens.test.ts"
+### Community 527 - "altoContrastePorTokens.test.ts"
 Cohesion: 0.50
 Nodes (3): contraste(), css, luminancia()
 
-### Community 529 - "attendanceService.test.ts"
-Cohesion: 0.40
-Nodes (3): db, padroes, Result
-
-### Community 530 - "climateSurveyService.test.ts"
+### Community 528 - "climateSurveyService.test.ts"
 Cohesion: 0.50
 Nodes (4): db, ok(), Result, rpc
 
-### Community 531 - "copyBotoes.test.ts"
+### Community 529 - "copyBotoes.test.ts"
 Cohesion: 0.60
 Nodes (4): arquivos(), com(), fonte(), RAIZ
 
-### Community 532 - "enpsAtivoSemN1.test.ts"
+### Community 531 - "templateMetaDesfazer.test.tsx"
 Cohesion: 0.40
-Nodes (4): fim, fonte, inicio, metodo
+Nodes (3): excluir, templates, undo
 
-### Community 533 - "pisoFonteLegivel.test.ts"
-Cohesion: 0.40
-Nodes (4): arquivos(), css, raiz, tailwind
-
-### Community 534 - "queryKeysInvalidacao.test.ts"
-Cohesion: 0.40
-Nodes (4): arquivos(), fontes, raiz, raizesDeQuery
-
-### Community 535 - "tituloUnico.test.tsx"
-Cohesion: 0.50
-Nodes (3): arquivos(), paginas(), raiz
-
-### Community 537 - "20251213112440_38e80eed-5551-47fb-9ee2-2a2712215362.sql"
+### Community 533 - "20251213112440_38e80eed-5551-47fb-9ee2-2a2712215362.sql"
 Cohesion: 0.50
 Nodes (4): public.shop_purchases, public.shop_rewards, public.update_updated_at_column, update_shop_rewards_updated_at
 
-### Community 538 - "20251213121942_4fbd9edd-1cc7-417e-8dfa-614c68da7af5.sql"
+### Community 534 - "20251213121942_4fbd9edd-1cc7-417e-8dfa-614c68da7af5.sql"
 Cohesion: 0.50
 Nodes (4): idx_user_combos_user_date, public.user_combos, public.update_updated_at_column, update_user_combos_updated_at
 
-### Community 539 - "public.trail_prerequisites"
+### Community 535 - "public.trail_prerequisites"
 Cohesion: 0.60
 Nodes (4): idx_trail_prerequisites_prerequisite_id, idx_trail_prerequisites_trail_id, public.trail_prerequisites, public.learning_trails
 
-### Community 541 - "20260712221704_bedd64f9-3dae-4e14-b609-5482a05f82d4.sql"
+### Community 537 - "20260712221704_bedd64f9-3dae-4e14-b609-5482a05f82d4.sql"
 Cohesion: 0.40
 Nodes (3): public.sla_targets, public.update_updated_at_column, trg_sla_targets_updated
 
-### Community 542 - "public.generate_action_plan_from_opinion"
+### Community 538 - "public.generate_action_plan_from_opinion"
 Cohesion: 0.50
 Nodes (4): idx_action_plans_opinion_unique, public.generate_action_plan_from_opinion(), public.action_plans, public.opinions
 
-### Community 543 - "public.answer_lightning_question"
+### Community 539 - "public.answer_lightning_question"
 Cohesion: 0.40
 Nodes (4): public.answer_lightning_question(), public.lightning_quiz_answers, public.lightning_quiz_questions, public.lightning_quiz_sessions
 
-### Community 544 - "public.boss_win_rate_goals"
+### Community 540 - "public.boss_win_rate_goals"
 Cohesion: 0.60
 Nodes (4): boss_win_rate_goals_department_key, boss_win_rate_goals_global_key, public.boss_win_rate_goals, public.departments
 
-### Community 545 - "public.list_wager_questions"
+### Community 541 - "public.list_wager_questions"
 Cohesion: 0.60
 Nodes (4): public.list_wager_questions(), public.save_wager_question(), wager_entries, wager_questions
 
-### Community 546 - "20260728170048_6914a662-62a1-4083-8f9c-3acf7ec34b57.sql"
+### Community 542 - "20260728170048_6914a662-62a1-4083-8f9c-3acf7ec34b57.sql"
 Cohesion: 0.50
 Nodes (4): idx_wager_integrity_reviews_lookup, public.wager_integrity_reviews, public.update_updated_at_column, update_wager_integrity_reviews_updated_at
 
-### Community 547 - "public.board_trails"
+### Community 543 - "public.board_trails"
 Cohesion: 0.40
 Nodes (3): public.board_trails, public, public.departments
 
-### Community 548 - "public.close_expired_sales_campaigns"
+### Community 544 - "public.close_expired_sales_campaigns"
 Cohesion: 0.40
 Nodes (3): public.close_expired_sales_campaigns(), public.campaign_participants, public.sales_campaigns
 
-### Community 549 - "public.submit_sequence_attempt"
+### Community 545 - "public.submit_sequence_attempt"
 Cohesion: 0.40
 Nodes (4): public.submit_sequence_attempt(), public.sequence_attempts, public.sequence_procedures, public.sequence_steps
 
-### Community 550 - "public.list_tournaments"
+### Community 546 - "public.list_tournaments"
 Cohesion: 0.40
 Nodes (3): public.list_tournaments(), public.tournament_participants, public.tournaments
 
-### Community 551 - "20261114110500_fix_cron_campaigns_alert_check.sql"
+### Community 547 - "20261114110500_fix_cron_campaigns_alert_check.sql"
 Cohesion: 0.40
 Nodes (4): public.close_expired_sales_campaigns(), security_alerts_prediction_dedupe_idx, public.sales_campaigns, public.security_alerts
 
-### Community 553 - "public.approve_password_reset"
+### Community 549 - "public.approve_password_reset"
 Cohesion: 0.60
 Nodes (4): public.approve_password_reset(), public.reject_password_reset(), password_reset_requests, team_members
 
-### Community 554 - "public.send_engagement_reminders"
+### Community 550 - "public.send_engagement_reminders"
 Cohesion: 0.40
 Nodes (4): public.send_engagement_reminders(), public.engagement_cycles, public.engagement_question_assignments, public.profiles
 
-### Community 555 - "public.announcements"
+### Community 551 - "public.announcements"
 Cohesion: 0.40
 Nodes (5): idx_announcements_author_id, idx_announcements_department_id, idx_announcements_fts, idx_announcements_title_trgm, public.announcements
 
-### Community 556 - "public.security_alerts"
+### Community 552 - "public.security_alerts"
 Cohesion: 0.40
 Nodes (5): idx_security_alerts_acknowledged_by, idx_security_alerts_resolved_by, idx_security_alerts_type_date, idx_security_alerts_user_id, public.security_alerts
 
-### Community 557 - "20261229000000_janela_de_silencio_dos_avisos.sql"
+### Community 553 - "20261229000000_janela_de_silencio_dos_avisos.sql"
 Cohesion: 0.40
 Nodes (4): public.claim_push_outbox(), public.push_quiet_hours_until(), public.notification_preferences, public.push_outbox
 
-### Community 558 - "20261232010000_missao_e_kudos_no_servidor.sql"
+### Community 554 - "20261232010000_missao_e_kudos_no_servidor.sql"
 Cohesion: 0.40
 Nodes (4): public.claim_mission_reward(), public.give_kudos(), public.department_missions, public.kudos
 
-### Community 560 - "public.purchase_shop_reward"
+### Community 556 - "public.purchase_shop_reward"
 Cohesion: 0.50
 Nodes (4): public.purchase_shop_reward(), shop_purchases_user_request_id_key, public.profiles, public.shop_purchases
 
-### Community 561 - "public.ux_feedback"
+### Community 557 - "public.ux_feedback"
 Cohesion: 0.60
 Nodes (4): public.ux_feedback, auth.users, ux_feedback_autor_idx, ux_feedback_rota_idx
 
-### Community 562 - "Task Gifts V2 — convenções"
+### Community 558 - "Task Gifts V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Task Gifts V2 — convenções
 
-### Community 563 - "Task Gifts V2 — convenções"
+### Community 559 - "Task Gifts V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Commits, Código, Task Gifts V2 — convenções
 
-### Community 564 - "04-navegacao-rotas-sem-entrada-rota-fantasma.md"
+### Community 560 - "04-navegacao-rotas-sem-entrada-rota-fantasma.md"
 Cohesion: 0.50
 Nodes (3): Causa, Correcao, Evidence
 
-### Community 565 - "05-lockfiles-triplos-package-manager.md"
+### Community 561 - "05-lockfiles-triplos-package-manager.md"
 Cohesion: 0.50
 Nodes (3): Correcao (merges na main), Evidencia, Observacao
 
-### Community 566 - "public.demographic_values_panel"
+### Community 562 - "public.demographic_values_panel"
 Cohesion: 0.50
 Nodes (3): public.demographic_attributes, public.user_demographic_values, public.demographic_values_panel
 
-### Community 568 - "public.org_members"
+### Community 564 - "public.org_members"
 Cohesion: 0.50
 Nodes (4): public.org_members, idx_org_members_org_id, idx_org_members_org_user, idx_org_members_user_id
 
-### Community 570 - "isSrc"
+### Community 566 - "isSrc"
 Cohesion: 0.50
 Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 
-### Community 571 - "ai-context — contexto de código para agentes de IA"
-Cohesion: 0.50
-Nodes (3): ai-context — contexto de código para agentes de IA, Alcance dos alertas, Divergência do pacote original
-
-### Community 572 - "texts.ts"
+### Community 567 - "texts.ts"
 Cohesion: 0.50
 Nodes (3): COMMON_TEXTS, DASHBOARD_TEXTS, GAMIFICATION_TEXTS
 
-### Community 575 - "auctionService.test.ts"
+### Community 568 - "auctionService.test.ts"
 Cohesion: 0.67
 Nodes (3): db, ok(), Res
 
-### Community 578 - "manifestoRotas.test.ts"
-Cohesion: 0.50
-Nodes (3): app, raiz, registradas
-
-### Community 580 - "memoryGameService.test.ts"
+### Community 569 - "memoryGameService.test.ts"
 Cohesion: 0.67
 Nodes (3): db, ok(), Res
 
-### Community 582 - "20251212211147_160ba614-b593-4d97-9c37-2483c86d154b.sql"
+### Community 570 - "tradingCardsService.test.ts"
+Cohesion: 0.67
+Nodes (3): db, ok(), Res
+
+### Community 571 - "20251212211147_160ba614-b593-4d97-9c37-2483c86d154b.sql"
 Cohesion: 0.83
 Nodes (3): idx_notifications_created_at, idx_notifications_user_unread, public.notifications
 
-### Community 583 - "20251213121541_d4e0d11a-3b42-4c74-b9a0-eb2bb1556829.sql"
+### Community 572 - "20251213121541_d4e0d11a-3b42-4c74-b9a0-eb2bb1556829.sql"
 Cohesion: 0.50
 Nodes (3): public.onboarding_progress, public.update_updated_at_column, update_onboarding_progress_updated_at
 
-### Community 584 - "20251213142115_78a04989-63c1-4672-ac84-1006f00a1054.sql"
+### Community 573 - "20251213142115_78a04989-63c1-4672-ac84-1006f00a1054.sql"
 Cohesion: 0.50
 Nodes (3): public.weekly_challenges, public.update_updated_at_column, update_weekly_challenges_updated_at
 
-### Community 585 - "20251213145017_b70ac576-9959-4afc-a62a-60647f2f537c.sql"
+### Community 574 - "20251213145017_b70ac576-9959-4afc-a62a-60647f2f537c.sql"
 Cohesion: 0.83
 Nodes (3): public.seasonal_challenges, public.seasonal_events, public.user_seasonal_progress
 
-### Community 586 - "20251213152007_f4d34bf4-f12b-4fd0-b333-e680d6b8b9f0.sql"
+### Community 575 - "20251213152007_f4d34bf4-f12b-4fd0-b333-e680d6b8b9f0.sql"
 Cohesion: 0.50
 Nodes (3): public.direct_duels, public.update_updated_at_column, update_direct_duels_updated_at
 
-### Community 587 - "20251213171434_dabd207a-b167-48b9-a861-71fce112982e.sql"
+### Community 576 - "20251213171434_dabd207a-b167-48b9-a861-71fce112982e.sql"
 Cohesion: 0.83
 Nodes (3): idx_quiz_scores_played_at, idx_quiz_scores_user_date, public.quiz_scores
 
-### Community 588 - "20251213194157_c7493e99-9255-4fe1-a2a5-8d9f99756911.sql"
+### Community 577 - "20251213194157_c7493e99-9255-4fe1-a2a5-8d9f99756911.sql"
 Cohesion: 0.83
 Nodes (3): idx_ai_coach_messages_created_at, idx_ai_coach_messages_user_id, public.ai_coach_messages
 
-### Community 590 - "public.profiles"
+### Community 579 - "public.profiles"
 Cohesion: 0.50
 Nodes (4): public.announcements, public.celebrations, public.profiles, public.user_leagues
 
-### Community 591 - "20260323120633_269712f4-aec2-4211-877d-cfbab217dd68.sql"
+### Community 580 - "20260323120633_269712f4-aec2-4211-877d-cfbab217dd68.sql"
 Cohesion: 0.83
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 594 - "public.get_webhook_delivery_stats_1h"
+### Community 583 - "public.get_webhook_delivery_stats_1h"
 Cohesion: 0.50
 Nodes (3): public.get_webhook_delivery_stats_1h(), public.webhook_delivery_logs, public.webhook_subscriptions
 
-### Community 596 - "20260712214354_6b63ac45-5e2f-4e7d-bb4b-971d8333d889.sql"
+### Community 585 - "20260712214354_6b63ac45-5e2f-4e7d-bb4b-971d8333d889.sql"
 Cohesion: 0.67
 Nodes (3): idx_notifications_security_digest, public.get_security_digest_history(), public.notifications
 
-### Community 598 - "public.notify_admins_of_monthly_report"
+### Community 587 - "public.notify_admins_of_monthly_report"
 Cohesion: 0.50
 Nodes (3): public.notify_admins_of_monthly_report(), public.notification_preferences, public.user_roles
 
-### Community 599 - "public.close_expired_sales_campaigns"
+### Community 588 - "public.close_expired_sales_campaigns"
 Cohesion: 0.50
 Nodes (3): public.close_expired_sales_campaigns(), public.campaign_participants, public.sales_campaigns
 
-### Community 600 - "20260723152047_aaa00e2a-9036-4708-b6d2-731cd5c2eced.sql"
+### Community 589 - "20260723152047_aaa00e2a-9036-4708-b6d2-731cd5c2eced.sql"
 Cohesion: 0.67
 Nodes (3): public.user_wants_email_notification(), public.user_wants_push_notification(), public.notification_preferences
 
-### Community 602 - "public.get_engagement_nps_history"
+### Community 591 - "public.get_engagement_nps_history"
 Cohesion: 0.50
 Nodes (3): public.get_engagement_nps_history(), public.engagement_answers, public.engagement_question_pool
 
-### Community 603 - "20260726164804_1191d75a-41c4-4492-81bb-d9d591ed379e.sql"
+### Community 592 - "20260726164804_1191d75a-41c4-4492-81bb-d9d591ed379e.sql"
 Cohesion: 0.67
 Nodes (3): climate_benchmarks_scope_uidx, public.get_engagement_pillar_benchmark(), public.climate_benchmarks
 
-### Community 604 - "20260726165147_4f189d08-4bc8-4313-8980-d6934c6c07a5.sql"
+### Community 593 - "20260726165147_4f189d08-4bc8-4313-8980-d6934c6c07a5.sql"
 Cohesion: 0.67
 Nodes (3): idx_climate_benchmarks_segment, public.get_engagement_pillar_benchmark(), public.climate_benchmarks
 
-### Community 605 - "20260726170936_be4f9f46-f524-4b59-971b-dbccbcf1ab61.sql"
+### Community 594 - "20260726170936_be4f9f46-f524-4b59-971b-dbccbcf1ab61.sql"
 Cohesion: 0.67
 Nodes (3): public.revoke_push_device(), push_subscriptions_user_last_used_idx, public.push_subscriptions
 
-### Community 612 - "public.cleanup_old_security_logs"
+### Community 601 - "public.cleanup_old_security_logs"
 Cohesion: 0.50
 Nodes (3): public.cleanup_old_security_logs(), pg_namespace, pg_proc
 
-### Community 614 - "public.get_passkeys_by_email"
+### Community 603 - "public.get_passkeys_by_email"
 Cohesion: 0.50
 Nodes (3): public.get_passkeys_by_email(), public.profiles, public.webauthn_credentials
 
-### Community 615 - "20260728204549_157d9c62-d7e3-462a-b546-bd93b8a2e0a0.sql"
+### Community 604 - "20260728204549_157d9c62-d7e3-462a-b546-bd93b8a2e0a0.sql"
 Cohesion: 0.67
 Nodes (3): public.webhook_idempotency, webhook_idempotency_expires_at_idx, webhook_idempotency_provider_created_idx
 
-### Community 619 - "public.trigger_dispatch_critical_alert"
+### Community 608 - "public.trigger_dispatch_critical_alert"
 Cohesion: 0.67
 Nodes (3): _internal.dispatch_config, public.trigger_dispatch_critical_alert(), vault.decrypted_secrets
 
-### Community 621 - "public.departments"
+### Community 610 - "public.departments"
 Cohesion: 0.50
 Nodes (4): idx_departments_fts, idx_departments_name_btree, idx_departments_name_trgm, public.departments
 
-### Community 622 - "public.development_plans"
+### Community 611 - "public.development_plans"
 Cohesion: 0.50
 Nodes (4): idx_development_plans_created_by, idx_development_plans_linked_feedback_id, idx_development_plans_linked_nine_box_id, public.development_plans
 
-### Community 623 - "public.learning_trails"
+### Community 612 - "public.learning_trails"
 Cohesion: 0.50
 Nodes (4): idx_learning_trails_department_id, idx_learning_trails_fts, idx_learning_trails_title_trgm, public.learning_trails
 
-### Community 624 - "public.sales_campaigns"
+### Community 613 - "public.sales_campaigns"
 Cohesion: 0.50
 Nodes (4): idx_sales_campaigns_created_by, idx_sales_campaigns_department_id, idx_sales_campaigns_org_id, public.sales_campaigns
 
-### Community 625 - "public.board_player_states"
+### Community 614 - "public.board_player_states"
 Cohesion: 0.50
 Nodes (4): idx_board_player_states_blocked, idx_board_player_states_trail_rank, idx_board_player_states_user, public.board_player_states
 
-### Community 626 - "public.boss_battle_damage"
+### Community 615 - "public.boss_battle_damage"
 Cohesion: 0.50
 Nodes (4): idx_boss_battle_damage_battle_user, idx_boss_damage_battle_created, idx_boss_damage_battle_user, public.boss_battle_damage
 
-### Community 627 - "public.department_wars"
+### Community 616 - "public.department_wars"
 Cohesion: 0.50
 Nodes (4): idx_department_wars_running, idx_department_wars_status, idx_department_wars_status_ends_at, public.department_wars
 
-### Community 628 - "public.engagement_question_pool"
+### Community 617 - "public.engagement_question_pool"
 Cohesion: 0.50
 Nodes (4): idx_eqp_active, idx_eqp_factor, idx_eqp_pillar, public.engagement_question_pool
 
-### Community 629 - "public.prediction_stakes"
+### Community 618 - "public.prediction_stakes"
 Cohesion: 0.50
 Nodes (4): idx_prediction_stakes_dedupe, idx_prediction_stakes_market_created, idx_prediction_stakes_user, public.prediction_stakes
 
-### Community 630 - "public.sequence_attempts"
+### Community 619 - "public.sequence_attempts"
 Cohesion: 0.50
 Nodes (4): idx_sequence_attempts_leaderboard, idx_sequence_attempts_proc_user_date, idx_sequence_attempts_user_day, public.sequence_attempts
 
-### Community 631 - "public.campaign_team_split_entries"
+### Community 620 - "public.campaign_team_split_entries"
 Cohesion: 0.50
 Nodes (4): idx_team_split_entries_batch, idx_team_split_entries_campaign, idx_team_split_entries_user, public.campaign_team_split_entries
 
-### Community 632 - "public.department_war_contributions"
+### Community 621 - "public.department_war_contributions"
 Cohesion: 0.50
 Nodes (4): idx_war_contrib_feed, idx_war_contrib_user, idx_war_contrib_war_dept, public.department_war_contributions
 
-### Community 633 - "20261231100000_vigia_dos_jobs_do_cron.sql"
+### Community 622 - "20261231100000_vigia_dos_jobs_do_cron.sql"
 Cohesion: 0.50
 Nodes (3): public.check_stale_cron_jobs(), public.cron_job_watch_baseline, cron.job
 
-### Community 634 - "20261232070000_ux_events_navegacao.sql"
+### Community 623 - "20261232070000_ux_events_navegacao.sql"
 Cohesion: 0.83
 Nodes (3): idx_ux_events_occurred_at, idx_ux_events_rota, public.ux_events
 
-### Community 635 - "public.purchase_shop_reward"
+### Community 624 - "public.purchase_shop_reward"
 Cohesion: 0.50
 Nodes (3): public.purchase_shop_reward(), public.profiles, public.shop_purchases
 
-### Community 636 - "20261235070000_ux_flow_events.sql"
+### Community 625 - "20261235070000_ux_flow_events.sql"
 Cohesion: 0.83
 Nodes (3): idx_ux_flow_events_flow_quando, idx_ux_flow_events_sessao, public.ux_flow_events
 
-### Community 637 - "vercel.json"
+### Community 626 - "vercel.json"
 Cohesion: 0.50
 Nodes (3): headers, rewrites, $schema
 
-### Community 641 - "public.bitrix24_sync_mappings"
+### Community 631 - "public.bitrix24_sync_mappings"
 Cohesion: 0.67
 Nodes (3): public.bitrix24_sync_mappings, idx_bitrix24_sync_bitrix_id, idx_bitrix24_sync_status
 
-### Community 642 - "public.boss_battles"
+### Community 632 - "public.boss_battles"
 Cohesion: 0.67
 Nodes (3): public.boss_battles, idx_boss_battles_department, idx_boss_battles_status
 
-### Community 643 - "public.card_trades"
+### Community 633 - "public.card_trades"
 Cohesion: 0.67
 Nodes (3): public.card_trades, idx_card_trades_proposer, idx_card_trades_responder
 
-### Community 644 - "public.climate_question_answers"
+### Community 634 - "public.climate_question_answers"
 Cohesion: 0.67
 Nodes (3): public.climate_question_answers, idx_climate_question_answers_question_id, idx_climate_question_answers_response_id
 
-### Community 645 - "public.external_tasks"
+### Community 635 - "public.external_tasks"
 Cohesion: 0.67
 Nodes (3): public.external_tasks, idx_external_tasks_api_key_id, idx_external_tasks_status
 
-### Community 646 - "public.goal_updates"
+### Community 636 - "public.goal_updates"
 Cohesion: 0.67
 Nodes (3): public.goal_updates, idx_goal_updates_goal_id, idx_goal_updates_key_result_id
 
-### Community 647 - "public.development_plans"
+### Community 637 - "public.development_plans"
 Cohesion: 0.67
 Nodes (3): public.nine_box_evaluations, public.development_plans, public.feedback_responses
 
-### Community 648 - "public.position_competencies"
+### Community 638 - "public.position_competencies"
 Cohesion: 0.67
 Nodes (3): public.position_competencies, idx_position_competencies_competency_id, idx_position_competencies_position_id
 
-### Community 659 - "public.profiles"
+### Community 643 - "SetRewardsPanel"
+Cohesion: 0.67
+Nodes (3): milestoneState(), SetRewardsPanel(), setLabel()
+
+### Community 649 - "public.profiles"
 Cohesion: 0.67
 Nodes (3): public.announcements, public.celebrations, public.profiles
 
-### Community 660 - "public.profiles"
+### Community 650 - "public.profiles"
 Cohesion: 0.67
 Nodes (3): public.league_history, public.profiles, public.shop_purchases
 
-### Community 677 - "public.leagues"
+### Community 667 - "public.leagues"
 Cohesion: 0.67
 Nodes (3): public.league_history, public.leagues, public.user_leagues
 
-### Community 681 - "idx_achievements_fts"
+### Community 671 - "idx_achievements_fts"
 Cohesion: 0.67
 Nodes (3): idx_achievements_fts, idx_achievements_name_trgm, public.achievements
 
-### Community 682 - "idx_action_plans_department_id"
+### Community 672 - "idx_action_plans_department_id"
 Cohesion: 0.67
 Nodes (3): idx_action_plans_department_id, idx_action_plans_related_survey_id, public.action_plans
 
-### Community 683 - "idx_boss_battle_damage_battle"
+### Community 673 - "idx_boss_battle_damage_battle"
 Cohesion: 0.67
 Nodes (3): idx_boss_battle_damage_battle, idx_boss_battle_damage_user, public.boss_battle_damage
 
-### Community 684 - "idx_certifications_department_id"
+### Community 674 - "idx_certifications_department_id"
 Cohesion: 0.67
 Nodes (3): idx_certifications_department_id, idx_certifications_trail_id, public.certifications
 
-### Community 685 - "idx_enps_surveys_created_by"
+### Community 675 - "idx_enps_surveys_created_by"
 Cohesion: 0.67
 Nodes (3): idx_enps_surveys_created_by, idx_enps_surveys_department_id, public.enps_surveys
 
-### Community 686 - "idx_feedback_results_competency_id"
+### Community 676 - "idx_feedback_results_competency_id"
 Cohesion: 0.67
 Nodes (3): idx_feedback_results_competency_id, idx_feedback_results_cycle_id, public.feedback_results
 
-### Community 687 - "idx_push_outbox_status"
+### Community 677 - "idx_push_outbox_status"
 Cohesion: 0.67
 Nodes (3): idx_push_outbox_status, idx_push_outbox_user, public.push_outbox
 
-### Community 688 - "idx_shop_purchases_reward_id"
+### Community 678 - "idx_shop_purchases_reward_id"
 Cohesion: 0.67
 Nodes (3): idx_shop_purchases_reward_id, idx_shop_purchases_user_id, public.shop_purchases
 
-### Community 689 - "idx_user_competency_assessments_competency_id"
+### Community 679 - "idx_user_competency_assessments_competency_id"
 Cohesion: 0.67
 Nodes (3): idx_user_competency_assessments_competency_id, idx_user_competency_assessments_feedback_cycle_id, public.user_competency_assessments
 
-### Community 690 - "idx_webhook_subs_active"
+### Community 680 - "idx_webhook_subs_active"
 Cohesion: 0.67
 Nodes (3): idx_webhook_subs_active, idx_webhook_subscriptions_api_key_id, public.webhook_subscriptions
 
-### Community 691 - "climate_benchmarks_scope_uidx"
+### Community 681 - "climate_benchmarks_scope_uidx"
 Cohesion: 0.67
 Nodes (3): climate_benchmarks_scope_uidx, idx_climate_benchmarks_segment, public.climate_benchmarks
 
-### Community 692 - "idx_auction_bids_auction_amount"
+### Community 682 - "idx_auction_bids_auction_amount"
 Cohesion: 0.67
 Nodes (3): idx_auction_bids_auction_amount, idx_auction_bids_dedupe, public.auction_bids
 
-### Community 693 - "idx_auctions_reward"
+### Community 683 - "idx_auctions_reward"
 Cohesion: 0.67
 Nodes (3): idx_auctions_reward, idx_auctions_status_ends, public.auctions
 
-### Community 694 - "idx_board_moves_trail_challenge"
+### Community 684 - "idx_board_moves_trail_challenge"
 Cohesion: 0.67
 Nodes (3): idx_board_moves_trail_challenge, idx_board_moves_user_trail, public.board_moves
 
-### Community 695 - "idx_campaign_team_members_team"
+### Community 685 - "idx_campaign_team_members_team"
 Cohesion: 0.67
 Nodes (3): idx_campaign_team_members_team, idx_campaign_team_members_user, public.campaign_team_members
 
-### Community 696 - "idx_campaign_teams_campaign"
+### Community 686 - "idx_campaign_teams_campaign"
 Cohesion: 0.67
 Nodes (3): idx_campaign_teams_campaign, idx_campaign_teams_department, public.campaign_teams
 
-### Community 697 - "idx_eqa_pending"
+### Community 687 - "idx_eqa_pending"
 Cohesion: 0.67
 Nodes (3): idx_eqa_pending, idx_eqa_user_cycle, public.engagement_question_assignments
 
-### Community 698 - "idx_memory_sessions_leaderboard"
+### Community 688 - "idx_memory_sessions_leaderboard"
 Cohesion: 0.67
 Nodes (3): idx_memory_sessions_leaderboard, idx_memory_sessions_user_date, public.memory_sessions
 
-### Community 699 - "idx_nr1_map_category"
+### Community 689 - "idx_nr1_map_category"
 Cohesion: 0.67
 Nodes (3): idx_nr1_map_category, idx_nr1_map_factor, public.nr1_factor_mappings
 
-### Community 700 - "idx_playbooks_pillar"
+### Community 690 - "idx_playbooks_pillar"
 Cohesion: 0.67
 Nodes (3): idx_playbooks_pillar, public.engagement_action_playbooks, uq_playbooks_pillar_title
 
-### Community 701 - "idx_push_subscriptions_user_fingerprint"
+### Community 691 - "idx_push_subscriptions_user_fingerprint"
 Cohesion: 0.67
 Nodes (3): idx_push_subscriptions_user_fingerprint, push_subscriptions_user_last_used_idx, public.push_subscriptions
 
-### Community 702 - "idx_tournament_participants_tid"
+### Community 692 - "idx_tournament_participants_tid"
 Cohesion: 0.67
 Nodes (3): idx_tournament_participants_tid, idx_tournament_participants_user, public.tournament_participants
 
-### Community 703 - "idx_wager_entries_user_created"
+### Community 693 - "idx_wager_entries_user_created"
 Cohesion: 0.67
 Nodes (3): idx_wager_entries_user_created, idx_wager_entries_user_date, public.wager_entries
 
-### Community 704 - "lightning_answers_session_idx_uidx"
+### Community 694 - "lightning_answers_session_idx_uidx"
 Cohesion: 0.67
 Nodes (3): lightning_answers_session_idx_uidx, lightning_answers_user_idx, public.lightning_quiz_answers
 
-### Community 705 - "lightning_sessions_user_created_idx"
+### Community 695 - "lightning_sessions_user_created_idx"
 Cohesion: 0.67
 Nodes (3): lightning_sessions_user_created_idx, lightning_sessions_user_dedupe_uidx, public.lightning_quiz_sessions
 
-### Community 706 - "lucky_wheel_spins_dedupe_key_idx"
+### Community 696 - "lucky_wheel_spins_dedupe_key_idx"
 Cohesion: 0.67
 Nodes (3): lucky_wheel_spins_dedupe_key_idx, lucky_wheel_spins_user_created_idx, public.lucky_wheel_spins
 
-### Community 707 - "scratch_cards_user_dedupe_uidx"
+### Community 697 - "scratch_cards_user_dedupe_uidx"
 Cohesion: 0.67
 Nodes (3): scratch_cards_user_dedupe_uidx, scratch_cards_user_status_idx, public.scratch_cards
 
-### Community 708 - "public.webhook_idempotency"
+### Community 698 - "public.webhook_idempotency"
 Cohesion: 0.67
 Nodes (3): public.webhook_idempotency, webhook_idempotency_expires_at_idx, webhook_idempotency_provider_created_idx
 
 ## Knowledge Gaps
-- **3822 isolated node(s):** `session-start.sh script`, `PATH`, `config`, `preview`, `$schema` (+3817 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5759 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **340 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **3818 isolated node(s):** `session-start.sh script`, `PATH`, `config`, `preview`, `$schema` (+3813 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 5757 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **335 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `button.tsx`, `lucide-react`, `react`, `@testing-library/react`, `useAuth`, `client.ts`, `ref_node_fs`, `App.tsx`, `BIDashboard.tsx`, `Shop.tsx`, `useRBAC`, `PageShell.tsx`, `altoContrastePorTokens.test.ts`, `attendanceService.test.ts`, `trailsService.ts`, `climateSurveyService.test.ts`, `copyBotoes.test.ts`, `trackEventos.ts`, `enpsAtivoSemN1.test.ts`, `formatNumber`, `useProfiles.ts`, `profilesService.ts`, `GlobalSearch.tsx`, `NotificationCenter.tsx`, `pisoFonteLegivel.test.ts`, `AccessibilityProvider.tsx`, `queryKeysInvalidacao.test.ts`, `tituloUnico.test.tsx`, `useFuseSearchIndice.test.tsx`, `hooksDados178.test.tsx`, `Providers.tsx`, `opinionChannel.ts`, `package.json`, `showErrorToast`, `attendanceService.ts`, `useKudos.ts`, `useIsMobile`, `exportReports.ts`, `goalBetting.ts`, `nr1RiskService.ts`, `useAdminUsers.ts`, `CampaignNotificationPreferences.tsx`, `useKeyboardShortcuts.ts`, `DashboardHeader.tsx`, `demographicsService.ts`, `PredictionMarketRow`, `GlobalErrorBoundary.tsx`, `boardStats.ts`, `origemVoltarRegistrada.test.tsx`, `wagerIntegrityReviewService.test.ts`, `auctionService.test.ts`, `clientUpdatePayloads.test.ts`, `contrasteTokens.test.ts`, `goalsService.test.ts`, `manifestoRotas.test.ts`, `manifestPwa.test.ts`, `memoryGameService.test.ts`, `requestId.ts`, `toast`, `sonner.tsx`, `predictionAdmin.ts`, `Database`, `validations.ts`, `textoAvisoLegivel.test.ts`, `campaignImport.ts`, `sequenceProcedureStats.ts`, `NavigationGuardContext.tsx`, `validation.ts`, `climateBenchmark.ts`, `engagementDiagnosticsService.ts`, `luckyWheelPayout.ts`, `luckyWheelBudgetWhatIf.ts`, `AuditLogs.tsx`, `contracts/index.ts`, `bossReport.ts`, `predictionWatchdog.ts`, `luckyWheelPayoutHistory.ts`, `vocabularioUnico.test.ts`, `useScrollRestoration`, `webhook-dispatcher.ts`, `engagementInsights.ts`, `luckyWheelOdds.ts`, `ComboHistory.tsx`, `trailAuthoring.ts`, `useLuckyWheel.ts`, `LightningQuizPage.tsx`, `departmentWarConfig.ts`, `Auth.test.tsx`, `ActionPlans.tsx`, `quizQuestionsService.ts`, `bossHistory.ts`, `botoesAcaoReal.test.tsx`, `predictionMarketService.ts`, `Fase 6 — UX: estados, formulários e feedback`, `boardTrailAuthoring.ts`, `bossExecutiveSummary.ts`, `useClimateSurveys.ts`, `luckyWheelAudit.ts`, `goalBetFilter.ts`, `luckyWheelPayoutComparison.ts`, `QuestBuilder`, `SaudeDaEconomia.tsx`, `usePDIAlerts.ts`, `purchaseRisk.ts`, `Auth.tsx`, `bossDepartmentComparison.ts`, `tournamentBracket.ts`, `WagerIntegrityCard.tsx`, `wagerIntegrityExport.ts`, `cardSetRewards.ts`, `dailyWager.ts`, `transicaoDirecional.test.tsx`, `landmarkMainUnico.test.ts`, `deviceLabel.ts`, `landmarkPrincipalUnico.test.ts`, `behavioralBadges/index.ts`, `predictionOracle.ts`, `WarLeadershipAlert.tsx`, `registry.contract.spec.ts`, `useAttendance.ts`, `boardTrailService.ts`, `gestosDoApp.ts`, `wagerLeaderboard.ts`, `tradingCards.ts`, `feedbackService.ts`, `bossBattlePlanner.ts`, `continuousEngagementService.ts`, `highPotentialService.ts`, `bingoEngine.ts`, `cardPackTriggers.ts`, `pushDevices.ts`, `sequenceGame.ts`, `PersonalStatsCharts.tsx`, `ResetPassword.tsx`, `BossHistoryInput`, `NpsHistoryChart.tsx`, `OddsHistoryChart.tsx`, `useCampaignTeamsDashboard.ts`, `bossAutoHooks.ts`, `memoryGame.ts`, `useDevelopmentPlans.ts`, `webauthnService.ts`, `webVitals.ts`, `erroDeMutation.ts`, `wagerBulkImport.ts`, `BossContributorsCard.tsx`, `ScreenFeedback.tsx`, `flowService.ts`, `predictionMarket.ts`, `sequenceProcedureAuthoring.ts`, `mentorshipService.test.ts`, `campaignTeamHealth.ts`, `useChartColors.ts`, `auctionAdmin.ts`, `boardTrail.ts`, `departmentWar.ts`, `luckyWheelPayoutAlerts.simulation.test.ts`, `predictiveFeedbackService.ts`, `apiKeysService.ts`, `parseCampaignResultFile`, `slaTargets.ts`, `campaignTeamSplit.ts`, `wagerAdminService.ts`, `twoFactorService`, `ManagerDashboard`, `bingoRpc.simulation.test.ts`, `playerResume.ts`, `useOrganization.ts`, `memoryDeckAuthoring.ts`, `pushOutbox.ts`, `wagerIntegrity.ts`, `warAutoHooks.simulation.test.ts`, `contexto`, `Auditoria das RPCs do front contra o banco vivo`, `edgeErrors.ts`, `cardPackNotifications.ts`, `tradingCardsService.ts`, `warFeed.ts`, `campaignTeamsService.ts`, `pulseSurveysService.ts`, `luckyWheelComparisonAlerts.ts`, `wagerBudgetService.ts`, `redirecionamentoSeguro.ts`, `wagerMonthlyExposure.ts`, `wagerScheduleExport.ts`, `departmentWarService.ts`, `weeklyChallenge.test.tsx`, `checkinsService.ts`, `useDeviceDetection.ts`, `bossBattle.ts`, `pushFlow.simulation.test.ts`, `vite.config.ts`, `campaignImportService.test.ts`, `GoalBetCountdownBadge.tsx`, `auctionEngine.ts`, `bossAlerts.ts`, `useTwoFactor`, `certificatePdf.ts`, `useDestaqueDeNotificacao.ts`, `skipLinksCincoRotas.test.tsx`, `boardChallenge.ts`, `pushOutboxHealth.ts`, `OnboardingTourContext.tsx`, `NetworkStatusBar.tsx`, `coletaDeEventos.ts`, `saudeDaNavegacaoService.ts`, `pushRevocationBroadcast.simulation.test.ts`, `sus.ts`, `ipAccess.ts`, `PWAInstallPrompt.tsx`, `tournamentService.ts`, `moodTrackerService.ts`, `sequenceGameService.ts`, `integridadeRotaMenu188.test.ts`, `trailsService.test.ts`, `uxRegression.ts`, `useCompetencies.ts`, `auctionAdmin.simulation.test.ts`, `bingoService.ts`, `scratchCardService.ts`, `savedFiltersService.test.ts`, `goalBetStakePreview.ts`, `lightningQuizService.ts`, `salesCampaignsService.test.ts`, `useAtualizacao.ts`, `indicadorAtrasado.test.tsx`, `wagerReenvioFalhas154.test.tsx`, `churnPredictionService.ts`, `goalBetSearch.test.ts`, `trailsRecompensaConclusao.test.ts`, `containerUnicoA22.test.tsx`, `useNavigationGuard.ts`, `contrasteContornoCampo.test.ts`, `questsService.test.ts`, `useUnsavedChanges`, `pushSubscriptionService.test.ts`, `coresDeJogoSeguemTema.test.ts`, `rotasRegistradas.test.ts`?**
-  _High betweenness centrality (0.186) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `button.tsx`, `lucide-react`, `card.tsx`, `cn`, `@testing-library/react`, `select.tsx`, `useAuth`, `client.ts`, `ref_node_fs`, `App.tsx`, `Mentoria.tsx`, `BIDashboard.tsx`, `Shop.tsx`, `useRBAC`, `PageShell.tsx`, `trailsService.ts`, `progress.tsx`, `formatNumber`, `trackEventos.ts`, `NotificationCenter.tsx`, `useProfiles.ts`, `profilesService.ts`, `GlobalSearch.tsx`, `AccessibilityProvider.tsx`, `hooksDados178.test.tsx`, `Providers.tsx`, `package.json`, `showErrorToast`, `AdminTelemetria.tsx`, `attendanceService.ts`, `UsersManager.tsx`, `useKudos.ts`, `useIsMobile`, `mobile/index.ts`, `AdminPanel.tsx`, `useAdminUsers.ts`, `CampaignNotificationPreferences.tsx`, `useKeyboardShortcuts.ts`, `DashboardHeader.tsx`, `demographicsService.ts`, `GlobalErrorBoundary.tsx`, `PredictionMarketsPage.tsx`, `DashboardLeftColumn.tsx`, `OnboardingTourContext.tsx`, `clientUpdatePayloads.test.ts`, `coletaDeEventos.ts`, `useHaptics`, `origemVoltarRegistrada.test.tsx`, `requestId.ts`, `toast`, `Database`, `NavigationGuardContext.tsx`, `SearchResultsList.tsx`, `AuditLogs.tsx`, `useScrollRestoration`, `ComboHistory.tsx`, `useLuckyWheel.ts`, `LightningQuizPage.tsx`, `ActivityHeatmap.tsx`, `ActionPlans.tsx`, `QuestCard.tsx`, `botoesAcaoReal.test.tsx`, `Fase 6 — UX: estados, formulários e feedback`, `goalBetFilter.ts`, `QuestBuilder`, `Auth.tsx`, `WagerIntegrityCard.tsx`, `usePullToRefresh.ts`, `transicaoDirecional.test.tsx`, `useAttendance.ts`, `gestosDoApp.ts`, `highPotentialService.ts`, `MillionaireQuiz.tsx`, `PersonalStatsCharts.tsx`, `ResetPassword.tsx`, `BossHistoryInput`, `NpsHistoryChart.tsx`, `OddsHistoryChart.tsx`, `useCampaignTeamsDashboard.ts`, `webauthnService.ts`, `ProfileAvatarSection.tsx`, `ScreenFeedback.tsx`, `flowService.ts`, `BossBattlePage.tsx`, `useDepartmentWars.ts`, `Containers.stories.tsx`, `useOrganization.ts`, `oneOnOnePreparationService.ts`, `CampaignProgressChart.tsx`, `gamified-toast.tsx`, `weeklyChallenge.test.tsx`, `useDeviceDetection.ts`, `Accessibility.stories.tsx`, `close-button.tsx`, `GoalBetCountdownBadge.tsx`, `Postmortems.tsx`, `useDestaqueDeNotificacao.ts`, `PersonalStats.tsx`, `skipLinksCincoRotas.test.tsx`, `AnswerInput.tsx`, `NetworkStatusBar.tsx`, `ThemeInjector.tsx`, `PermissionModuleAccordion.tsx`, `ipAccess.ts`, `usePushDevice.ts`, `PWAInstallPrompt.tsx`, `useSecurityPushNotifications.ts`, `CardAlbumPage.tsx`, `FramerMotion.stories.tsx`, `useAtualizacao.ts`, `indicadorAtrasado.test.tsx`, `useNavigationGuard.ts`, `useUnsavedChanges`, `DashboardTabs.tsx`?**
+- **Why does `vitest` connect `vitest` to `Button`, `react-router-dom`, `client.ts`, `Mentoria.tsx`, `@tanstack/react-query`, `useAuth`, `toast`, `PageShell.tsx`, `requestId.ts`, `navigationGuard200.test.tsx`, `altoContrastePorTokens.test.ts`, `climateSurveyService.test.ts`, `copyBotoes.test.ts`, `AdminTelemetria.tsx`, `WagerIntegrityCard.tsx`, `StatsGrid.tsx`, `useShop.ts`, `profilesService.ts`, `button.tsx`, `useQuests.ts`, `ComboHistory.tsx`, `NotificationCenter.tsx`, `oneOnOnePreparationService.test.ts`, `PersonalStats.tsx`, `kudosDestinatarioEEnvio.test.tsx`, `package.json`, `predictionAdmin.ts`, `opinionChannel.ts`, `GlobalSearch.tsx`, `useTrails.ts`, `mobile/index.ts`, `exportReports.ts`, `CampaignNotificationPreferences.tsx`, `demographicsService.ts`, `BoardChallengeReport.tsx`, `engagementDiagnosticsService.ts`, `PredictionMarketRow`, `validation.ts`, `useKeyboardShortcuts.ts`, `tournamentBracket.ts`, `AuditLogs.tsx`, `validations.ts`, `apiKeysService.ts`, `auctionService.test.ts`, `LuckyWheelPayoutPanel.tsx`, `useDevelopmentPlans.ts`, `NavigationGuardContext.tsx`, `memoryGameService.test.ts`, `useNotifications.ts`, `predictionMarketService.ts`, `MobileBottomNav.tsx`, `useRBAC`, `GlobalErrorBoundary.tsx`, `tradingCardsService.test.ts`, `luckyWheelPayoutHistory.ts`, `MillionaireQuiz.tsx`, `QuestBuilder`, `menus.tsx`, `AvatarCustomizer.tsx`, `MyNineBoxWidget.tsx`, `OnboardingTourContext.tsx`, `campaignImport.ts`, `calculateRiskLevel`, `climateBenchmark.ts`, `luckyWheelBudgetWhatIf.ts`, `nr1RiskService.ts`, `Providers.tsx`, `trackEventos.ts`, `engagementInsights.ts`, `useLuckyWheel.ts`, `predictionWatchdog.ts`, `Auth.test.tsx`, `trailAuthoring.ts`, `departmentWarConfig.ts`, `webhook-dispatcher.ts`, `bossReport.ts`, `bossHistory.ts`, `useI18n.ts`, `sequenceProcedureStats.ts`, `Auth.tsx`, `boardTrailAuthoring.ts`, `Bloco 3 — Histórico de navegação e breadcrumbs`, `luckyWheelAudit.ts`, `luckyWheelOdds.ts`, `templateMetaDesfazer.test.tsx`, `boardTrail.ts`, `dailyWager.ts`, `BoardTrailPage.tsx`, `luckyWheelPayoutComparison.ts`, `tradingCards.ts`, `feedbackService.ts`, `useFuseSearchIndice.test.tsx`, `ResetPassword.tsx`, `bossDepartmentComparison.ts`, `continuousEngagementService.ts`, `ActionPlans.tsx`, `deviceLabel.ts`, `PredictionMarketsPage.tsx`, `acaoDestrutivaConfirma.test.tsx`, `behavioralBadges/index.ts`, `cargoDialogoTela.test.tsx`, `accessibility/index.ts`, `boardTrailService.ts`, `predictionOracle.ts`, `Fase 6 — UX: estados, formulários e feedback`, `flowService.ts`, `campaignImportService.ts`, `highPotentialService.ts`, `goalBetFilter.ts`, `bingoEngine.ts`, `bossAutoHooks.ts`, `cardPackTriggers.ts`, `cardSetRewards.ts`, `pushDevices.ts`, `sequenceGame.ts`, `twoFactorService`, `main.tsx`, `gestosDoApp.ts`, `ScreenFeedback.tsx`, `OddsHistoryChart.tsx`, `purchaseGovernanceService.ts`, `memoryGame.ts`, `wagerBulkImport.ts`, `bossBattlePlanner.ts`, `erroDeMutation.ts`, `useCampaignTeamsDashboard.ts`, `Bloco 9 — Otimização de fluxos complexos`, `useNavigationHelpers.ts`, `Containers.stories.tsx`, `coletaDeEventos.ts`, `predictionMarket.ts`, `sequenceProcedureAuthoring.ts`, `webVitals.ts`, `playerResume.ts`, `auctionAdmin.ts`, `departmentWar.ts`, `luckyWheelPayoutAlerts.simulation.test.ts`, `useAdminUsers.ts`, `useBossWinRateGoals.ts`, `npsHistory.ts`, `slaTargets.ts`, `goalBetSettlement.ts`, `bossBattle.ts`, `campaignTeamSplit.ts`, `wagerAuthoring.ts`, `transicaoDirecional.test.tsx`, `BossHistoryInput`, `sequenceGameService.ts`, `SoundSettingsContext.tsx`, `warLeadership.ts`, `luckyWheelComparisonAlerts.ts`, `memoryDeckAuthoring.ts`, `pushOutbox.ts`, `warAutoHooks.simulation.test.ts`, `predictiveFeedbackService.ts`, `edgeErrors.ts`, `bingoRpc.simulation.test.ts`, `bossLeaderboard.ts`, `campaignTeamHealth.ts`, `warFeed.ts`, `pulseSurveysService.ts`, `format.ts`, `lightningQuizScoring.ts`, `xpBalancingService.ts`, `redirecionamentoSeguro.ts`, `SaudeDaEconomia.tsx`, `positionsService.ts`, `q`, `pushFlow.simulation.test.ts`, `vite.config.ts`, `duelsService.ts`, `goalBetExposure.ts`, `wagerScheduleExport.ts`, `auctionEngine.ts`, `bossAlerts.ts`, `cardPackNotifications.ts`, `purchaseRisk.ts`, `wagerAdminService.ts`, `wagerMonthlyExposure.ts`, `bossHistoryTrend.ts`, `pushOutboxHealth.ts`, `weeklyChallenge.test.tsx`, `AuthFormContent.tsx`, `reauthAcoesSensiveis160.test.tsx`, `parseCampaignResultFile`, `barraDeProgressoReal.test.tsx`, `useDestaqueDeNotificacao.ts`, `contrasteEFrustracaoA6A15.test.tsx`, `campaignTeamSplitRevert.ts`, `saudeDaNavegacaoService.ts`, `departmentWarService.ts`, `pushRevocationBroadcast.simulation.test.ts`, `certificatePdf.ts`, `sus.ts`, `goalBetStakePreview.ts`, `PWAInstallPrompt.tsx`, `__tests__/useAuth.test.tsx`, `useShop.test.tsx`, `goalBetCountdown.ts`, `securityService.ts`, `integridadeRotaMenu188.test.ts`, `trailsService.test.ts`, `uxRegression.ts`, `auctionAdmin.simulation.test.ts`, `bingoService.ts`, `savedFiltersService.test.ts`, `mentorshipService.test.ts`, `salesCampaignsService.test.ts`, `indicadorAtrasado.test.tsx`, `bossBattleService.test.ts`, `paletaGraficos.test.ts`, `trailsRecompensaConclusao.test.ts`, `containerUnicoA22.test.tsx`, `buscaGlobalDestino.test.tsx`, `contrasteContornoCampo.test.ts`, `questsService.test.ts`, `copiarLinkTela.test.tsx`, `pushSubscriptionService.test.ts`, `test/useAuth.test.tsx`, `wagerReenvioFalhas154.test.tsx`?**
+  _High betweenness centrality (0.190) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `card.tsx`, `Button`, `cn`, `lucide-react`, `vitest`, `react-router-dom`, `client.ts`, `Mentoria.tsx`, `@tanstack/react-query`, `useAuth`, `PageShell.tsx`, `requestId.ts`, `App.tsx`, `profilesService.ts`, `WagerIntegrityCard.tsx`, `AdminPanel.tsx`, `AdminTelemetria.tsx`, `templateMetaDesfazer.test.tsx`, `StatsGrid.tsx`, `useShop.ts`, `button.tsx`, `useQuests.ts`, `ComboHistory.tsx`, `NotificationCenter.tsx`, `PersonalStats.tsx`, `kudosDestinatarioEEnvio.test.tsx`, `package.json`, `GlobalSearch.tsx`, `mobile/index.ts`, `CampaignNotificationPreferences.tsx`, `demographicsService.ts`, `useKeyboardShortcuts.ts`, `AuditLogs.tsx`, `useIsMobile`, `LuckyWheelPayoutPanel.tsx`, `useDevelopmentPlans.ts`, `NavigationGuardContext.tsx`, `useNotifications.ts`, `useRBAC`, `predictionMarketService.ts`, `MobileBottomNav.tsx`, `GlobalErrorBoundary.tsx`, `MillionaireQuiz.tsx`, `QuestBuilder`, `menus.tsx`, `AvatarCustomizer.tsx`, `OnboardingTourContext.tsx`, `SearchResultsList.tsx`, `Providers.tsx`, `trackEventos.ts`, `useI18n.ts`, `Auth.tsx`, `BoardTrailPage.tsx`, `ResetPassword.tsx`, `ActionPlans.tsx`, `PredictionMarketsPage.tsx`, `usePullToRefresh.ts`, `accessibility/index.ts`, `Fase 6 — UX: estados, formulários e feedback`, `flowService.ts`, `useHaptics`, `highPotentialService.ts`, `goalBetFilter.ts`, `main.tsx`, `gestosDoApp.ts`, `ScreenFeedback.tsx`, `OddsHistoryChart.tsx`, `micro-interactions.tsx`, `DepartmentWarPage.tsx`, `useCampaignTeamsDashboard.ts`, `Bloco 9 — Otimização de fluxos complexos`, `useNavigationHelpers.ts`, `Containers.stories.tsx`, `playerResume.ts`, `useAdminUsers.ts`, `useBossWinRateGoals.ts`, `LightningQuizPage.tsx`, `transicaoDirecional.test.tsx`, `useDuels.ts`, `SoundSettingsContext.tsx`, `oneOnOnePreparationService.ts`, `carousel.tsx`, `CampaignProgressChart.tsx`, `gamified-toast.tsx`, `Postmortems.tsx`, `ActivityHeatmap.tsx`, `ThemeInjector.tsx`, `ScrollToTopFAB.tsx`, `weeklyChallenge.test.tsx`, `AuthFormContent.tsx`, `reauthAcoesSensiveis160.test.tsx`, `barraDeProgressoReal.test.tsx`, `useDestaqueDeNotificacao.ts`, `usePushDevice.ts`, `contrasteEFrustracaoA6A15.test.tsx`, `toast.tsx`, `PWAInstallPrompt.tsx`, `__tests__/useAuth.test.tsx`, `useShop.test.tsx`, `useSecurityPushNotifications.ts`, `ExecutiveMonthlyReport.tsx`, `CardAlbumPage.tsx`, `FramerMotion.stories.tsx`, `luckywheel/index.ts`, `NetworkStatusBar.tsx`, `lucky-drop.tsx`, `indicadorAtrasado.test.tsx`, `copiarLinkTela.test.tsx`, `test/useAuth.test.tsx`?**
   _High betweenness centrality (0.095) - this node is a cross-community bridge._
-- **Why does `cn()` connect `cn` to `button.tsx`, `lucide-react`, `card.tsx`, `react`, `select.tsx`, `useAuth`, `Mentoria.tsx`, `BIDashboard.tsx`, `SequenceStepList.tsx`, `useRBAC`, `PageShell.tsx`, `Shop.tsx`, `progress.tsx`, `formatNumber`, `NotificationCenter.tsx`, `useProfiles.ts`, `GlobalSearch.tsx`, `hooksDados178.test.tsx`, `Providers.tsx`, `AdminTelemetria.tsx`, `UsersManager.tsx`, `useKudos.ts`, `useIsMobile`, `mobile/index.ts`, `nr1RiskService.ts`, `useKeyboardShortcuts.ts`, `DashboardHeader.tsx`, `PredictionMarketRow`, `GlobalErrorBoundary.tsx`, `boardStats.ts`, `PredictionMarketsPage.tsx`, `DashboardLeftColumn.tsx`, `OnboardingTourContext.tsx`, `useHaptics`, `toast`, `campaignImport.ts`, `climateBenchmark.ts`, `engagementDiagnosticsService.ts`, `luckyWheelBudgetWhatIf.ts`, `SearchResultsList.tsx`, `AuditLogs.tsx`, `bossReport.ts`, `predictionWatchdog.ts`, `useLuckyWheel.ts`, `LightningQuizPage.tsx`, `Auth.test.tsx`, `ActivityHeatmap.tsx`, `ActionPlans.tsx`, `QuestCard.tsx`, `bossHistory.ts`, `bossExecutiveSummary.ts`, `luckyWheelAudit.ts`, `goalBetFilter.ts`, `loading-state.tsx`, `QuestBuilder`, `bossDepartmentComparison.ts`, `tournamentBracket.ts`, `WagerIntegrityCard.tsx`, `wagerIntegrityExport.ts`, `dailyWager.ts`, `predictionOracle.ts`, `WarLeadershipAlert.tsx`, `Bloco 3 — Histórico de navegação e breadcrumbs`, `useAttendance.ts`, `boardTrailService.ts`, `gestosDoApp.ts`, `wagerLeaderboard.ts`, `bossBattlePlanner.ts`, `bingoEngine.ts`, `PersonalStatsCharts.tsx`, `ResetPassword.tsx`, `BossHistoryInput`, `NpsHistoryChart.tsx`, `useCampaignTeamsDashboard.ts`, `ProfileAvatarSection.tsx`, `BossContributorsCard.tsx`, `Anexo B — propostas descartadas na checagem`, `campaignTeamHealth.ts`, `BossBattlePage.tsx`, `useDepartmentWars.ts`, `ManagerDashboard`, `Containers.stories.tsx`, `PackList.tsx`, `warFeed.ts`, `CampaignProgressChart.tsx`, `gamified-toast.tsx`, `wagerMonthlyExposure.ts`, `useWagerAdmin.ts`, `Fase 9 — Responsividade e mobile`, `Accessibility.stories.tsx`, `useBoardTrail.ts`, `close-button.tsx`, `GoalBetCountdownBadge.tsx`, `useTwoFactor`, `useDestaqueDeNotificacao.ts`, `PersonalStats.tsx`, `skipLinksCincoRotas.test.tsx`, `AnswerInput.tsx`, `NetworkStatusBar.tsx`, `PermissionModuleAccordion.tsx`, `usePushDevice.ts`, `MemoryBoard.tsx`, `SetRewardsPanel.tsx`, `wagerReenvioFalhas154.test.tsx`, `DashboardTabs.tsx`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `cn()` connect `cn` to `card.tsx`, `Button`, `lucide-react`, `react`, `Mentoria.tsx`, `@tanstack/react-query`, `useAuth`, `toast`, `PageShell.tsx`, `requestId.ts`, `App.tsx`, `profilesService.ts`, `WagerIntegrityCard.tsx`, `AdminTelemetria.tsx`, `StatsGrid.tsx`, `useShop.ts`, `button.tsx`, `NotificationCenter.tsx`, `PersonalStats.tsx`, `GlobalSearch.tsx`, `useTrails.ts`, `mobile/index.ts`, `engagementDiagnosticsService.ts`, `PredictionMarketRow`, `useKeyboardShortcuts.ts`, `tournamentBracket.ts`, `AuditLogs.tsx`, `useIsMobile`, `LuckyWheelPayoutPanel.tsx`, `MobileBottomNav.tsx`, `GlobalErrorBoundary.tsx`, `QuestBuilder`, `AvatarCustomizer.tsx`, `OnboardingTourContext.tsx`, `campaignImport.ts`, `SearchResultsList.tsx`, `climateBenchmark.ts`, `luckyWheelBudgetWhatIf.ts`, `nr1RiskService.ts`, `Providers.tsx`, `predictionWatchdog.ts`, `Auth.test.tsx`, `bossReport.ts`, `bossHistory.ts`, `useI18n.ts`, `Bloco 3 — Histórico de navegação e breadcrumbs`, `luckyWheelAudit.ts`, `Fase 4 — Regras de negócio na UI`, `Anexo B — propostas descartadas na checagem`, `loading-state.tsx`, `dailyWager.ts`, `BoardTrailPage.tsx`, `ResetPassword.tsx`, `bossDepartmentComparison.ts`, `ActionPlans.tsx`, `SetRewardsPanel`, `accessibility/index.ts`, `boardTrailService.ts`, `useHaptics`, `goalBetFilter.ts`, `bingoEngine.ts`, `gestosDoApp.ts`, `purchaseGovernanceService.ts`, `micro-interactions.tsx`, `DepartmentWarPage.tsx`, `bossBattlePlanner.ts`, `useCampaignTeamsDashboard.ts`, `Containers.stories.tsx`, `useBossWinRateGoals.ts`, `npsHistory.ts`, `LightningQuizPage.tsx`, `sequenceGameService.ts`, `bossLeaderboard.ts`, `PackList.tsx`, `warFeed.ts`, `carousel.tsx`, `CampaignProgressChart.tsx`, `gamified-toast.tsx`, `Fase 9 — Responsividade e mobile`, `ActivityHeatmap.tsx`, `ScrollToTopFAB.tsx`, `reauthAcoesSensiveis160.test.tsx`, `useDestaqueDeNotificacao.ts`, `usePushDevice.ts`, `toast.tsx`, `SalesCampaignDetail`, `luckywheel/index.ts`, `MemoryBoard.tsx`, `NetworkStatusBar.tsx`, `WarLeadershipAlert.tsx`, `copiarLinkTela.test.tsx`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `cn()` (e.g. with `133. [P2] Limitar altura do DialogContent base e permitir scroll interno` and `B12. Dashboard: uma zona 'Hoje' com acao principal e secoes secundarias recolhidas`) actually correct?**
   _`cn()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `session-start.sh script`, `PATH`, `config` to the rest of the system?**
-  _3822 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `button.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.032257244534824606 - nodes in this community are weakly interconnected._
-- **Should `lucide-react` be split into smaller, more focused modules?**
-  _Cohesion score 0.022756972111553784 - nodes in this community are weakly interconnected._
+  _3818 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `card.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.01979487447152774 - nodes in this community are weakly interconnected._
+- **Should `Button` be split into smaller, more focused modules?**
+  _Cohesion score 0.031189457324732283 - nodes in this community are weakly interconnected._

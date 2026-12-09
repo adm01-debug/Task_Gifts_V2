@@ -6259,6 +6259,7 @@
    "src/lib/diaLocal.ts",
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
+   "src/services/bossBattleService.ts",
    "src/services/loggingService.ts",
    "src/services/missionsService.ts",
    "src/services/notificationsService.ts",
@@ -6536,7 +6537,8 @@
   "src/services/positionsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/lib/authSessao.ts"
+   "src/lib/authSessao.ts",
+   "src/services/bossBattleService.ts"
   ],
   "src/services/postmortemActionsService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6600,7 +6602,8 @@
   "src/services/quizService.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts",
-   "src/lib/diaLocal.ts"
+   "src/lib/diaLocal.ts",
+   "src/services/bossBattleService.ts"
   ],
   "src/services/quizStatsService.ts": [
    "src/integrations/supabase/client.ts",
@@ -6678,6 +6681,7 @@
    "src/integrations/supabase/types.ts",
    "src/services/achievementsService.ts",
    "src/services/auditService.ts",
+   "src/services/bossBattleService.ts",
    "src/services/certificationsService.ts",
    "src/services/loggingService.ts",
    "src/services/missionsService.ts",
