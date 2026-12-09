@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 559,
+ "total": 560,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -1976,13 +1976,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/campaigns/CampaignImportErrorsDialog.tsx",
+   "exports": [
+    "CampaignImportErrorsDialog",
+    "CampaignImportErrorsDialogProps"
+   ],
+   "export_default": null,
+   "linhas": 86,
+   "dominio": "components/campaigns",
+   "hooks_locais": [
+    "useCampaignImportRows"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/campaigns/CampaignImportHistory.tsx",
    "exports": [
     "CampaignImportHistory",
     "CampaignImportHistoryProps"
    ],
    "export_default": null,
-   "linhas": 87,
+   "linhas": 105,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignImports"
@@ -6712,7 +6729,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 83,
+   "usado_por": 84,
    "orfao": false
   },
   {
@@ -7408,7 +7425,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 59,
+   "usado_por": 60,
    "orfao": false
   },
   {

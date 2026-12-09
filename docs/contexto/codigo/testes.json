@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 555,
+ "total": 556,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 544
+  "unit": 545
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 528
+   "arquivos": 529
   },
   {
    "padrao": "outro",
@@ -1011,6 +1011,16 @@
     "src/lib/campaignImport.ts"
    ],
    "casos": 25
+  },
+  {
+   "arquivo": "src/test/campaignImportErros.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/components/campaigns/CampaignImportErrorsDialog.tsx",
+    "src/services/campaignImportService.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/campaignImportService.test.ts",
@@ -5192,6 +5202,7 @@
   "src/components/audit/AuditTable.tsx": 2,
   "src/components/auth/AuthFormContent.tsx": 3,
   "src/components/auth/TwoFactorSetup.tsx": 1,
+  "src/components/campaigns/CampaignImportErrorsDialog.tsx": 1,
   "src/components/checkins/CheckinHistoryPanel.tsx": 1,
   "src/components/climate/ClimateSurveyAnswerForm.tsx": 1,
   "src/components/climate/ClimateSurveyForm.tsx": 1,
@@ -5485,7 +5496,7 @@
   "src/services/boardTrailService.ts": 1,
   "src/services/bossBattleService.ts": 1,
   "src/services/bossWinRateGoalService.ts": 1,
-  "src/services/campaignImportService.ts": 1,
+  "src/services/campaignImportService.ts": 2,
   "src/services/campaignTeamsService.ts": 1,
   "src/services/celebrationsService.ts": 2,
   "src/services/certificationsService.ts": 1,

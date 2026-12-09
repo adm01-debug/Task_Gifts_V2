@@ -1715,8 +1715,15 @@
    "src/lib/utils.ts",
    "src/services/campaignImportService.ts"
   ],
+  "src/components/campaigns/CampaignImportErrorsDialog.tsx": [
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/hooks/useCampaignImports.ts",
+   "src/services/campaignImportService.ts"
+  ],
   "src/components/campaigns/CampaignImportHistory.tsx": [
    "src/components/ConfirmDialog.tsx",
+   "src/components/campaigns/CampaignImportErrorsDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b73070350ce058481e47d70781d3c3a481989af",
+  "commit": "bdf91f920be0ce5574134d314db036869ebc4ec1",
   "branch": "main",
-  "data_commit": "2026-12-09T02:36:23-03:00",
+  "data_commit": "2026-12-09T02:43:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bdf91f9",
+    "data": "2026-12-09",
+    "assunto": "feat(campanha): linhas recusadas na importação com motivo (#661)"
+   },
    {
     "sha": "8b73070",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "b52d9b2",
     "data": "2026-12-08",
     "assunto": "fix(drift): tabela de schema de ferramenta nao vira drift (#639)"
-   },
-   {
-    "sha": "9c9208e",
-    "data": "2026-12-08",
-    "assunto": "fix(drift): ledger aplica create/drop na ordem do texto da migration"
    }
   ],
-  "arquivos_mudados_7d": 2207,
+  "arquivos_mudados_7d": 2209,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -168,12 +168,12 @@
     "mudancas": 43
    },
    {
-    "pasta": "src/components/quiz",
+    "pasta": "src/components/campaigns",
     "mudancas": 41
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 39
+    "pasta": "src/components/quiz",
+    "mudancas": 41
    },
    {
     "pasta": "src/components/prediction",
@@ -206,12 +206,12 @@
     "mudancas": 25
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 21
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 21
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -238,16 +238,16 @@
     "mudancas": 14
    },
    {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/index.css",
     "mudancas": 13
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
     "mudancas": 13
-   },
-   {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 12
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2152,
-  "arquivos_codigo": 1684,
-  "linhas_codigo": 299285,
+  "arquivos_total": 2154,
+  "arquivos_codigo": 1686,
+  "linhas_codigo": 299486,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 559,
+  "componentes": 560,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 555,
+  "testes": 556,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 460
   },
   "src/components": {
-   "arquivos": 500,
-   "linhas": 87961
+   "arquivos": 501,
+   "linhas": 88065
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 153,
-   "linhas": 17525
+   "linhas": 17535
   },
   "src/i18n": {
    "arquivos": 2,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 527,
-   "linhas": 67789
+   "arquivos": 528,
+   "linhas": 67876
   },
   "src/types": {
    "arquivos": 2,

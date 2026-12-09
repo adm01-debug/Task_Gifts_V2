@@ -18141,6 +18141,7 @@
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
     "useCallback",
+    "useCampaignImportRows",
     "useCampaignImports",
     "useCampaignTeams",
     "useCanAccess",
@@ -18199,6 +18200,7 @@
     "useAuth",
     "useBreadcrumbLabel",
     "useBreadcrumbLabels",
+    "useCampaignImportRows",
     "useCampaignImports",
     "useCampaignTeams",
     "useCanAccess",
@@ -18303,7 +18305,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": false,

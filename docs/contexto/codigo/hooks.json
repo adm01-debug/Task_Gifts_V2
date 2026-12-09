@@ -1470,9 +1470,10 @@
   {
    "arquivo": "src/hooks/useCampaignImports.ts",
    "hooks_exportados": [
+    "useCampaignImportRows",
     "useCampaignImports"
    ],
-   "linhas": 57,
+   "linhas": 67,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1483,8 +1484,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/campaigns/CampaignImportErrorsDialog.tsx",
     "src/components/campaigns/CampaignImportHistory.tsx"
    ],
    "coberto_por_testes": 0
