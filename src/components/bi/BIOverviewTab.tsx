@@ -26,9 +26,10 @@ interface BIOverviewTabProps {
   trendsData: Array<Record<string, unknown>>;
   engagementData: Array<Record<string, unknown>>;
   deptData: Array<Record<string, unknown>>;
+  periodoLabel?: string;
 }
 
-export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOverviewTabProps) {
+export function BIOverviewTab({ trendsData, engagementData, deptData, periodoLabel = "6 meses" }: BIOverviewTabProps) {
   return (
     <div className="space-y-6">
       <div className="grid md:grid-cols-2 gap-6">
@@ -39,7 +40,7 @@ export function BIOverviewTab({ trendsData, engagementData, deptData }: BIOvervi
                 <TrendingUp className="h-5 w-5 text-primary" />
                 Evolução mensal
               </CardTitle>
-              <CardDescription>Tendência dos últimos 6 meses</CardDescription>
+              <CardDescription>Tendência dos últimos {periodoLabel}</CardDescription>
             </CardHeader>
             <CardContent>
               <ResponsiveContainer width="100%" height={300}>

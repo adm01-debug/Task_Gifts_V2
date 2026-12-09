@@ -1,5 +1,4 @@
 ﻿import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { 
   BarChart3, Users, Target, Award, Clock, Zap,
   RefreshCw, Download, Calendar, GraduationCap,
@@ -25,10 +24,20 @@ import { exportReport } from "@/lib/exportReports";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 
+/**
+ * O seletor de período filtra a evolução mensal. As granularidades de 7/30/90 dias
+ * não existem na fonte (`get_monthly_trends` agrega por mês), então o seletor fala
+ * em meses para não prometer um recorte que o dado não tem.
+ */
+const PERIODOS_TREND = {
+  "3m": { meses: 3, label: "últimos 3 meses" },
+  "6m": { meses: 6, label: "últimos 6 meses" },
+  "12m": { meses: 12, label: "últimos 12 meses" },
+} as const;
+
 export default function BIDashboard() {
-  const __navigate = useNavigate();
   const { user } = useAuth();
-  const [selectedPeriod, setSelectedPeriod] = useState("30d");
+  const [selectedPeriod, setSelectedPeriod] = useState<keyof typeof PERIODOS_TREND>("6m");
   const [isRefreshing, setIsRefreshing] = useState(false);
   
   const { data: metrics, isLoading: loadingMetrics, refetch: refetchMetrics } = useExecutiveMetrics();
@@ -51,7 +60,7 @@ export default function BIDashboard() {
     exportReport(
       {
         title: "Relatório de Business Intelligence",
-        subtitle: `${selectedPeriod} · ${deptData.length} departamentos · ${trendsData.length} meses`,
+        subtitle: `${periodoSelecionado.label} · ${deptData.length} departamentos · ${trendsData.length} meses`,
         generatedAt: new Date(),
         generatedBy: user?.email ?? "Business Intelligence",
         sections: [
@@ -94,10 +103,11 @@ export default function BIDashboard() {
 
   const isLoading = loadingMetrics || loadingTrends || loadingDepts;
 
-  const trendsData = trends?.map((t: TrendData) => ({
+  const periodoSelecionado = PERIODOS_TREND[selectedPeriod];
+  const trendsData = (trends || []).slice(-periodoSelecionado.meses).map((t: TrendData) => ({
     month: t.month, usuarios: t.totalUsers, xpTotal: Math.round((t.totalXp || 0) / 1000),
     pontualidade: t.punctualityRate, treinamento: t.trainingRate, adocao: t.adoption
-  })) || [];
+  }));
 
   const deptData = departments?.map((d: DepartmentData) => ({
     name: d.name?.substring(0, 12) || 'N/A', funcionarios: d.employeeCount || 0,
@@ -116,13 +126,22 @@ export default function BIDashboard() {
     { name: 'Nível 5+', atual: metrics?.level5PlusRate || 0, meta: 50, fill: CHART_COLORS[3] },
   ];
 
-  const radarData = deptData.slice(0, 5).map(d => ({
+  // Radar só com medidas que a fonte entrega: pontualidade e score em 0–100 e as
+  // duas médias por colaborador normalizadas pelo maior departamento (visão relativa,
+  // por isso o rótulo "relativo" na legenda).
+  const porColaborador = deptData.map(d => ({
+    ...d,
+    questsPorPessoa: d.funcionarios > 0 ? d.quests / d.funcionarios : 0,
+    xpPorPessoa: d.funcionarios > 0 ? d.xpTotal / d.funcionarios : 0,
+  }));
+  const maiorQuestsPorPessoa = Math.max(1, ...porColaborador.map(d => d.questsPorPessoa));
+  const maiorXpPorPessoa = Math.max(1, ...porColaborador.map(d => d.xpPorPessoa));
+  const radarData = porColaborador.slice(0, 5).map(d => ({
     departamento: d.name,
-    produtividade: Math.min(100, (d.xpTotal / 10) + 40),
-    engajamento: Math.min(100, d.pontualidade),
-    treinamento: Math.min(100, (d.quests * 5) + 30),
-    colaboracao: Math.min(100, (d.score / 10) + 20),
-    inovacao: Math.min(100, (d.nivelMedio * 10) + 10)
+    pontualidade: Math.min(100, Math.max(0, d.pontualidade)),
+    score: Math.min(100, Math.max(0, d.score)),
+    questsPorColaborador: Math.round((d.questsPorPessoa / maiorQuestsPorPessoa) * 100),
+    xpPorColaborador: Math.round((d.xpPorPessoa / maiorXpPorPessoa) * 100),
   }));
 
   const seo = useSEO();
@@ -147,12 +166,11 @@ export default function BIDashboard() {
           <div className="container mx-auto px-4 py-4">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div className="flex items-center gap-3">
-                <Select value={selectedPeriod} onValueChange={setSelectedPeriod}>
+                <Select value={selectedPeriod} onValueChange={(valor) => setSelectedPeriod(valor as keyof typeof PERIODOS_TREND)}>
                   <SelectTrigger className="w-full sm:w-[140px]"><Calendar className="h-4 w-4 mr-2" /><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="7d">Últimos 7 dias</SelectItem>
-                    <SelectItem value="30d">Últimos 30 dias</SelectItem>
-                    <SelectItem value="90d">Últimos 90 dias</SelectItem>
+                    <SelectItem value="3m">Últimos 3 meses</SelectItem>
+                    <SelectItem value="6m">Últimos 6 meses</SelectItem>
                     <SelectItem value="12m">Últimos 12 meses</SelectItem>
                   </SelectContent>
                 </Select>
@@ -196,7 +214,7 @@ export default function BIDashboard() {
               <TabsTrigger value="okrs" className="shrink-0">OKRs</TabsTrigger>
             </TabsList>
 
-            <TabsContent value="overview"><BIOverviewTab trendsData={trendsData} engagementData={engagementData} deptData={deptData} /></TabsContent>
+            <TabsContent value="overview"><BIOverviewTab trendsData={trendsData} engagementData={engagementData} deptData={deptData} periodoLabel={periodoSelecionado.label.replace("últimos ", "")} /></TabsContent>
             <TabsContent value="departments"><BIDepartmentsTab deptData={deptData} radarData={radarData} /></TabsContent>
             <TabsContent value="training"><BITrainingTab completionTrend={completionTrend} metrics={metrics} /></TabsContent>
             <TabsContent value="okrs"><BIOKRsTab okrData={okrData} /></TabsContent>

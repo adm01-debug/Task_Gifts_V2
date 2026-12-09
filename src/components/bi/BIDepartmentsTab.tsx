@@ -108,7 +108,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
               <Target className="h-5 w-5 text-chart-3" />
               Radar de competências
             </CardTitle>
-            <CardDescription>Análise multidimensional por departamento</CardDescription>
+            <CardDescription>Pontualidade e score em escala 0–100; médias por colaborador normalizadas pelo maior departamento</CardDescription>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={400}>
@@ -116,9 +116,10 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                 <PolarGrid stroke="hsl(var(--border))" />
                 <PolarAngleAxis dataKey="departamento" stroke="hsl(var(--muted-foreground))" />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} stroke="hsl(var(--muted-foreground))" />
-                <Radar name="Produtividade" dataKey="produtividade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
-                <Radar name="Engajamento" dataKey="engajamento" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
-                <Radar name="Treinamento" dataKey="treinamento" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
+                <Radar name="Pontualidade (%)" dataKey="pontualidade" stroke={CHART_COLORS[0]} fill={CHART_COLORS[0]} fillOpacity={0.3} />
+                <Radar name="Score" dataKey="score" stroke={CHART_COLORS[1]} fill={CHART_COLORS[1]} fillOpacity={0.3} />
+                <Radar name="Quests/colaborador (relativo)" dataKey="questsPorColaborador" stroke={CHART_COLORS[2]} fill={CHART_COLORS[2]} fillOpacity={0.3} />
+                <Radar name="XP/colaborador (relativo)" dataKey="xpPorColaborador" stroke={CHART_COLORS[3]} fill={CHART_COLORS[3]} fillOpacity={0.3} />
                 <Legend />
                 <Tooltip content={<CustomTooltip />} />
               </RadarChart>
