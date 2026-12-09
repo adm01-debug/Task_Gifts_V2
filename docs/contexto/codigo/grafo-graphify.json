@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
+ "commit_do_grafo": "c28eb5e008d2b699f94a2192a38cdf2d1fb6ec20",
  "grafo_atual": true,
  "nos": 14131,
- "arestas": 37771,
+ "arestas": 37773,
  "comunidades_total": 995,
  "relacoes": {
   "calls": 4424,
@@ -16,8 +16,8 @@
   "defines": 10,
   "dynamic_import": 199,
   "extends": 1,
-  "imports": 10512,
-  "imports_from": 9166,
+  "imports": 10513,
+  "imports_from": 9167,
   "indexes": 543,
   "indirect_call": 186,
   "inherits": 33,
@@ -29,7 +29,7 @@
   "triggers": 134
  },
  "origem": {
-  "EXTRACTED": 37192,
+  "EXTRACTED": 37194,
   "INFERRED": 579
  },
  "comunidades": [
@@ -2736,7 +2736,7 @@
   "src/components/ui/loading-state.tsx": "loading-state.tsx",
   "src/components/ui/lucky-drop.tsx": "Index.tsx",
   "src/components/ui/menubar.tsx": "cn",
-  "src/components/ui/micro-interactions.tsx": "useHaptics",
+  "src/components/ui/micro-interactions.tsx": "micro-interactions.tsx",
   "src/components/ui/micro-quest-card.tsx": "lucide-react",
   "src/components/ui/navigation-menu.tsx": "cn",
   "src/components/ui/pagination.tsx": "cn",

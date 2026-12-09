@@ -522,7 +522,7 @@
    "hooks_exportados": [
     "useRipple"
    ],
-   "linhas": 473,
+   "linhas": 467,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],
@@ -530,14 +530,13 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
-    "useHaptics",
-    "useMotionValue",
-    "useState",
-    "useTransform"
+    "useHaptics"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/LeagueCard.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {

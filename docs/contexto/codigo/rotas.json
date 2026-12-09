@@ -466,6 +466,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -1028,6 +1029,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -1602,7 +1604,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 910
+   "arquivos_puxados": 911
   },
   {
    "protegida": false,
@@ -2103,6 +2105,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -2642,6 +2645,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -3198,7 +3202,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -3640,6 +3644,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -4179,6 +4184,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -4735,7 +4741,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -5177,6 +5183,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -5716,6 +5723,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -6272,7 +6280,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -6993,6 +7001,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -7532,6 +7541,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -8088,7 +8098,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -9202,6 +9212,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -9741,6 +9752,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -10297,7 +10309,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -10739,6 +10751,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -11278,6 +11291,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -11834,7 +11848,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -12276,6 +12290,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -12815,6 +12830,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -13371,7 +13387,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -13813,6 +13829,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -14352,6 +14369,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -14908,7 +14926,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -15389,6 +15407,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -15928,6 +15947,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -16484,7 +16504,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -16926,6 +16946,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -17465,6 +17486,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -18021,7 +18043,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -19069,6 +19091,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -19608,6 +19631,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -20164,7 +20188,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -20606,6 +20630,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -21145,6 +21170,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -21701,7 +21727,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -22143,6 +22169,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -22682,6 +22709,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -23238,7 +23266,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -23680,6 +23708,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -24219,6 +24248,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -24775,7 +24805,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -25217,6 +25247,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -25756,6 +25787,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -26312,7 +26344,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -26754,6 +26786,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -27293,6 +27326,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -27849,7 +27883,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -28291,6 +28325,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -28830,6 +28865,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -29386,7 +29422,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -29828,6 +29864,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -30367,6 +30404,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -30923,7 +30961,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -31365,6 +31403,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -31904,6 +31943,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -32460,7 +32500,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -32902,6 +32942,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -33441,6 +33482,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -33997,7 +34039,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -34439,6 +34481,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -34978,6 +35021,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -35534,7 +35578,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -36079,6 +36123,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -36618,6 +36663,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -37174,7 +37220,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -37701,6 +37747,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -38240,6 +38287,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -38796,7 +38844,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -39277,6 +39325,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -39816,6 +39865,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -40372,7 +40422,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -40814,6 +40864,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -41353,6 +41404,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -41909,7 +41961,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -42351,6 +42403,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -42890,6 +42943,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -43446,7 +43500,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -43888,6 +43942,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -44427,6 +44482,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -44983,7 +45039,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -45425,6 +45481,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -45964,6 +46021,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -46520,7 +46578,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -46962,6 +47020,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -47501,6 +47560,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -48057,7 +48117,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -48499,6 +48559,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -49038,6 +49099,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -49594,7 +49656,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -50036,6 +50098,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -50575,6 +50638,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -51131,7 +51195,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -51573,6 +51637,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -52112,6 +52177,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -52668,7 +52734,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -53110,6 +53176,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -53649,6 +53716,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -54205,7 +54273,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -54647,6 +54715,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -55186,6 +55255,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -55742,7 +55812,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -56184,6 +56254,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -56723,6 +56794,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -57279,7 +57351,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -57721,6 +57793,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -58260,6 +58333,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -58816,7 +58890,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -59258,6 +59332,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -59797,6 +59872,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -60353,7 +60429,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -60795,6 +60871,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -61334,6 +61411,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -61890,7 +61968,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -62332,6 +62410,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -62871,6 +62950,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -63427,7 +63507,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -63869,6 +63949,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -64408,6 +64489,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -64964,7 +65046,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -65406,6 +65488,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -65945,6 +66028,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -66501,7 +66585,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -66943,6 +67027,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -67482,6 +67567,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -68038,7 +68124,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -68480,6 +68566,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -69019,6 +69106,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -69575,7 +69663,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -70017,6 +70105,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -70556,6 +70645,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -71112,7 +71202,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -71554,6 +71644,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -72093,6 +72184,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -72649,7 +72741,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -73091,6 +73183,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -73630,6 +73723,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -74186,7 +74280,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -74628,6 +74722,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -75167,6 +75262,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -75723,7 +75819,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -76165,6 +76261,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -76704,6 +76801,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -77260,7 +77358,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -77702,6 +77800,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -78241,6 +78340,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -78797,7 +78897,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -79239,6 +79339,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -79778,6 +79879,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -80334,7 +80436,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -80815,6 +80917,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -81354,6 +81457,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -81910,7 +82014,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -82352,6 +82456,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -82891,6 +82996,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -83447,7 +83553,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -84028,6 +84134,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -84567,6 +84674,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -85123,7 +85231,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -85565,6 +85673,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -86104,6 +86213,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -86660,7 +86770,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -87102,6 +87212,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -87641,6 +87752,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -88197,7 +88309,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -88639,6 +88751,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -89178,6 +89291,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -89734,7 +89848,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": true,
@@ -90176,6 +90290,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -90715,6 +90830,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -91271,7 +91387,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -91713,6 +91829,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -92252,6 +92369,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -92808,7 +92926,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -93250,6 +93368,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -93789,6 +93908,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -94345,7 +94465,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 842
+   "arquivos_puxados": 843
   },
   {
    "protegida": false,
@@ -94788,6 +94908,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -95327,6 +95448,7 @@
     "useRespondToOpinion",
     "useRevealScratchCard",
     "useReviewPurchase",
+    "useRipple",
     "useRotaSuspensa",
     "useRouteChain",
     "useRunBossWinRateAlerts",
@@ -95883,7 +96005,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 848
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,

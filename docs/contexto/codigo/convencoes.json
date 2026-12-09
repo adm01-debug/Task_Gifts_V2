@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)",
+   "chore(docs): marca o 403 do competency-alerts como resolvido (#681)",
    "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)",
    "fix(a11y): seis botões só-de-ícone ganham nome acessível (#677)",
-   "fix(bi): dashboards executivos sem metricas inventadas (#676)",
-   "fix(hipo): metricas de alta performance vem das fontes reais (#675)",
-   "feat(ranking): ranking departamental real por periodo (#674)"
+   "fix(bi): dashboards executivos sem metricas inventadas (#676)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

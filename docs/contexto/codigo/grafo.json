@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1140,
- "arestas": 5308,
+ "arestas": 5309,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -220,7 +220,6 @@
   "src/components/ui/daily-challenges.tsx",
   "src/components/ui/hover-card.tsx",
   "src/components/ui/menubar.tsx",
-  "src/components/ui/micro-interactions.tsx",
   "src/components/ui/micro-quest-card.tsx",
   "src/components/ui/navigation-menu.tsx",
   "src/components/ui/power-ups.tsx",

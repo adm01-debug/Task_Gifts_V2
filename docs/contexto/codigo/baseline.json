@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
+  "commit": "c28eb5e008d2b699f94a2192a38cdf2d1fb6ec20",
   "branch": "main",
-  "data_commit": "2026-12-09T08:39:00-03:00",
+  "data_commit": "2026-12-09T10:07:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c28eb5e",
+    "data": "2026-12-09",
+    "assunto": "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)"
+   },
+   {
+    "sha": "b922326",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): marca o 403 do competency-alerts como resolvido (#681)"
+   },
    {
     "sha": "66f144b",
     "data": "2026-12-09",
@@ -121,16 +131,6 @@
     "sha": "3fcfe9a",
     "data": "2026-12-09",
     "assunto": "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)"
-   },
-   {
-    "sha": "71abe08",
-    "data": "2026-12-09",
-    "assunto": "fix(duelos): placar em andamento alimentado pelo XP real (#654)"
-   },
-   {
-    "sha": "303b3a9",
-    "data": "2026-12-08",
-    "assunto": "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)"
    }
   ],
   "arquivos_mudados_7d": 2241,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 169
+    "mudancas": 170
    },
    {
     "pasta": "src/components/security",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -184,11 +184,11 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 33
+    "pasta": "src/components/rbac",
+    "mudancas": 32
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "src/components/sidebar",
     "mudancas": 32
    },
    {
@@ -211,7 +211,11 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 20
+    "mudancas": 19
+   },
+   {
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 18
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -220,10 +224,6 @@
    {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 18
-   },
-   {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 17
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2184,
   "arquivos_codigo": 1715,
-  "linhas_codigo": 302145,
+  "linhas_codigo": 302140,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88370
+   "linhas": 88365
   },
   "src/constants": {
    "arquivos": 1,
@@ -645,7 +645,6 @@
    "src/components/ui/daily-challenges.tsx",
    "src/components/ui/hover-card.tsx",
    "src/components/ui/menubar.tsx",
-   "src/components/ui/micro-interactions.tsx",
    "src/components/ui/micro-quest-card.tsx",
    "src/components/ui/navigation-menu.tsx",
    "src/components/ui/power-ups.tsx",

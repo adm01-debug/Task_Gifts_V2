@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
+  "sha": "c28eb5e008d2b699f94a2192a38cdf2d1fb6ec20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 11:47 UTC",
+  "generated_at": "2026-12-09 13:20 UTC",
   "files_total": 2195,
   "code_files": 2069,
-  "code_lines": 349811
+  "code_lines": 349806
  },
  "version": "1.3.2",
- "facts_hash": "20ca99fcf86d0ed4",
+ "facts_hash": "ecdf771d3e6e6584",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -50237,7 +50237,7 @@
      "purchase_shop_reward",
      "reveal_scratch_card"
     ],
-    "deps_count": 265
+    "deps_count": 266
    },
    {
     "path": "",
@@ -50254,7 +50254,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -56230,7 +56230,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88370,
+   "lines": 88365,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -149388,7 +149388,7 @@
   },
   "src/components/LeagueCard.tsx": {
    "path": "src/components/LeagueCard.tsx",
-   "lines": 363,
+   "lines": 364,
    "exports": [
     "const LeagueCard"
    ],
@@ -156497,7 +156497,7 @@
   },
   "src/components/ui/micro-interactions.tsx": {
    "path": "src/components/ui/micro-interactions.tsx",
-   "lines": 473,
+   "lines": 467,
    "exports": [
     "const Ripple",
     "const useRipple",
@@ -194210,10 +194210,31 @@
   }
  },
  "git": {
-  "sha": "66f144bfe3b9d15efef63608f933b39ef9fd6e43",
+  "sha": "c28eb5e008d2b699f94a2192a38cdf2d1fb6ec20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c28eb5e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "docs/estado/02-componentes.md",
+     "src/components/LeagueCard.tsx",
+     "src/components/ui/micro-interactions.tsx"
+    ]
+   },
+   {
+    "sha": "b922326",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): marca o 403 do competency-alerts como resolvido (#681)",
+    "files": [
+     "docs/estado/05-edge-functions.md"
+    ]
+   },
    {
     "sha": "66f144b",
     "date": "2026-12-09",
@@ -194639,30 +194660,6 @@
      "src/components/goals/GoalCard.tsx",
      "src/test/temaClaroGoalCard.test.ts"
     ]
-   },
-   {
-    "sha": "274a431",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/dashboard/DashboardFooter.tsx",
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/test/dadosReaisDashboard.test.tsx"
-    ]
-   },
-   {
-    "sha": "ce6133e",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/manager/SuccessionPanel.tsx",
-     "src/components/manager/TeamCompetencyDashboard.tsx",
-     "src/test/equipeRealGestor.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -194672,7 +194669,7 @@
    ],
    [
     "docs/estado/02-componentes.md",
-    15
+    14
    ],
    [
     "src/services/profilesService.ts",
@@ -194699,15 +194696,7 @@
     2
    ],
    [
-    "src/test/dadosReaisDashboard.test.tsx",
-    2
-   ],
-   [
     "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/components/manager/SuccessionPanel.tsx",
     2
    ],
    [
@@ -194723,6 +194712,22 @@
     2
    ],
    [
+    ".impeccable/hook.cache.json",
+    1
+   ],
+   [
+    "src/components/LeagueCard.tsx",
+    1
+   ],
+   [
+    "src/components/ui/micro-interactions.tsx",
+    1
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    1
+   ],
+   [
     "src/components/dashboard/DashboardLeftColumn.tsx",
     1
    ],
@@ -194736,14 +194741,6 @@
    ],
    [
     "src/components/ui/daily-login-bonus.tsx",
-    1
-   ],
-   [
-    "src/components/ui/micro-quest-card.tsx",
-    1
-   ],
-   [
-    "src/components/ui/power-ups.tsx",
     1
    ]
   ]

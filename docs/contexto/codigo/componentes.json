@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 563,
- "orfaos": 13,
+ "orfaos": 12,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
@@ -3512,7 +3512,7 @@
     "LeagueCard"
    ],
    "export_default": null,
-   "linhas": 363,
+   "linhas": 364,
    "dominio": "components",
    "hooks_locais": [
     "useLeagues",
@@ -7088,7 +7088,7 @@
     "StaggerItem"
    ],
    "export_default": null,
-   "linhas": 473,
+   "linhas": 467,
    "dominio": "components/ui",
    "hooks_locais": [
     "useHaptics",
@@ -7096,8 +7096,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/micro-quest-card.tsx",
