@@ -2305,6 +2305,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/progress.tsx",
    "src/lib/format.ts",
    "src/lib/levels.ts"
@@ -4926,9 +4927,11 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useEngagementReports.ts",
    "src/hooks/useExecutiveMetrics.ts",
    "src/hooks/useSEO.ts",
+   "src/lib/exportReports.ts",
    "src/types/charts.ts"
   ],
   "src/pages/BingoPage.tsx": [
@@ -5402,6 +5405,7 @@
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/skeleton.tsx",

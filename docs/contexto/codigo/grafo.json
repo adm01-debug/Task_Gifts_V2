@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1128,
- "arestas": 5198,
+ "arestas": 5202,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 120
+   "importado_por": 121
   },
   {
    "arquivo": "src/services/loggingService.ts",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 84
+   "importado_por": 86
   },
   {
    "arquivo": "src/components/navigation/index.ts",
@@ -133,16 +133,16 @@
    "importado_por": 28
   },
   {
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 27
+  },
+  {
    "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 27
   },
   {
    "arquivo": "src/lib/authSessao.ts",
    "importado_por": 27
-  },
-  {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 26
   },
   {
    "arquivo": "src/services/profilesService.ts",

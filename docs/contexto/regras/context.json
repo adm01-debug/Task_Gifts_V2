@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9e0b956cb2035c73b729cb56fdf3ed8ab092ad8d",
+  "sha": "048a76312812c72fcc277fd1a5ec491a5711e0fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-08 23:13 UTC",
-  "files_total": 2148,
-  "code_files": 2022,
-  "code_lines": 344943
+  "generated_at": "2026-12-09 00:06 UTC",
+  "files_total": 2149,
+  "code_files": 2023,
+  "code_lines": 345317
  },
  "version": "1.3.2",
- "facts_hash": "70534acc52f033e8",
+ "facts_hash": "d63b2d99900f1c63",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 853,
-   ".tsx": 786,
+   ".tsx": 787,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -49417,6 +49417,7 @@
      "custom_quests",
      "departments",
      "module_progress",
+     "new_device_alerts",
      "profiles",
      "quest_assignments",
      "role_permissions",
@@ -49424,6 +49425,7 @@
      "team_members",
      "trail_enrollments",
      "user_certifications",
+     "user_devices",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -49432,7 +49434,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 91
+    "deps_count": 102
    },
    {
     "path": "",
@@ -50162,7 +50164,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -55968,7 +55970,7 @@
   {
    "module": "src/components",
    "files": 497,
-   "lines": 87511,
+   "lines": 87553,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56580,7 +56582,7 @@
   {
    "module": "src/pages",
    "files": 89,
-   "lines": 26732,
+   "lines": 26877,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -57146,8 +57148,8 @@
   },
   {
    "module": "src/test",
-   "files": 515,
-   "lines": 66710,
+   "files": 516,
+   "lines": 66897,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57271,12 +57273,12 @@
     "src/test/botaoAtualizarA10.test.tsx",
     "src/test/botaoCarregando.test.tsx",
     "src/test/botaoFeedbackNeutro.test.tsx",
+    "src/test/botoesAcaoReal.test.tsx",
     "src/test/botoesDeIconeNomeados.test.tsx",
     "src/test/breadcrumbManifesto.test.tsx",
     "src/test/bundleHomeAdiada124.test.ts",
     "src/test/buscaGlobalDestino.test.tsx",
-    "src/test/buscaGlobalQuestDestacada.test.tsx",
-    "src/test/buscaMobileEstados172.test.tsx"
+    "src/test/buscaGlobalQuestDestacada.test.tsx"
    ]
   },
   {
@@ -65826,6 +65828,10 @@
    {
     "file": "src/pages/Auth.tsx",
     "msg": "Verificação expirada. Entre novamente."
+   },
+   {
+    "file": "src/pages/BIDashboard.tsx",
+    "msg": "Nenhum indicador carregado para exportar."
    },
    {
     "file": "src/pages/BingoPage.tsx",
@@ -85216,6 +85222,30 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/BIDashboard.tsx",
+    "field": "type",
+    "value": "summary",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/BIDashboard.tsx",
+    "field": "type",
+    "value": "table",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/BIDashboard.tsx",
+    "field": "type",
+    "value": "table",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/BIDashboard.tsx",
+    "field": "type",
+    "value": "table",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/BoardTrailAdminPage.tsx",
     "field": "status",
     "value": "draft",
@@ -94456,6 +94486,22 @@
    {
     "file": "src/test/botaoFeedbackNeutro.test.tsx",
     "name": "som explícito declarado por quem conhece o resultado continua valendo"
+   },
+   {
+    "file": "src/test/botoesAcaoReal.test.tsx",
+    "name": "Botoes com acao real"
+   },
+   {
+    "file": "src/test/botoesAcaoReal.test.tsx",
+    "name": "AtRiskAlert abre os detalhes do membro em risco"
+   },
+   {
+    "file": "src/test/botoesAcaoReal.test.tsx",
+    "name": "Analyze All Divisions abre a analise com a divisao e o placar"
+   },
+   {
+    "file": "src/test/botoesAcaoReal.test.tsx",
+    "name": "Exportar do BI gera o relatorio em CSV"
    },
    {
     "file": "src/test/botoesDeIconeNomeados.test.tsx",
@@ -128270,11 +128316,13 @@
      ],
      "table": [
       "escreve:src/lib/exportReports.ts",
+      "escreve:src/pages/BIDashboard.tsx",
       "escreve:src/pages/EngagementReports.tsx",
       "escreve:src/pages/ManagerDashboard.tsx"
      ],
      "summary": [
       "escreve:src/lib/exportReports.ts",
+      "escreve:src/pages/BIDashboard.tsx",
       "escreve:src/pages/EngagementReports.tsx",
       "escreve:src/pages/ManagerDashboard.tsx"
      ],
@@ -152329,7 +152377,7 @@
   },
   "src/components/manager/ManagerComponents.tsx": {
    "path": "src/components/manager/ManagerComponents.tsx",
-   "lines": 156,
+   "lines": 198,
    "exports": [
     "interface TeamMember",
     "const StatCard",
@@ -165766,9 +165814,34 @@
   },
   "src/pages/BIDashboard.tsx": {
    "path": "src/pages/BIDashboard.tsx",
-   "lines": 154,
+   "lines": 209,
    "exports": [
     "function BIDashboard"
+   ],
+   "errors": [
+    "Nenhum indicador carregado para exportar."
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "summary",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "table",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "table",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "table",
+     "kind": "escreve"
+    }
    ]
   },
   "src/pages/BingoPage.tsx": {
@@ -166586,7 +166659,7 @@
   },
   "src/pages/Leagues.tsx": {
    "path": "src/pages/Leagues.tsx",
-   "lines": 196,
+   "lines": 286,
    "percents": [
     "transition={{ delay: 0.4 + i * 0.1 }}"
    ]
@@ -178276,6 +178349,17 @@
     "som explícito declarado por quem conhece o resultado continua valendo"
    ]
   },
+  "src/test/botoesAcaoReal.test.tsx": {
+   "path": "src/test/botoesAcaoReal.test.tsx",
+   "lines": 185,
+   "is_test": true,
+   "tests": [
+    "Botoes com acao real",
+    "AtRiskAlert abre os detalhes do membro em risco",
+    "Analyze All Divisions abre a analise com a divisao e o placar",
+    "Exportar do BI gera o relatorio em CSV"
+   ]
+  },
   "src/test/botoesDeIconeNomeados.test.tsx": {
    "path": "src/test/botoesDeIconeNomeados.test.tsx",
    "lines": 81,
@@ -185257,7 +185341,7 @@
   },
   "src/test/telasDiarias177.test.tsx": {
    "path": "src/test/telasDiarias177.test.tsx",
-   "lines": 185,
+   "lines": 187,
    "is_test": true,
    "tests": [
     "Telas diárias renderizam com dados vazios (etapa 177)",
@@ -192458,10 +192542,25 @@
   }
  },
  "git": {
-  "sha": "9e0b956cb2035c73b729cb56fdf3ed8ab092ad8d",
+  "sha": "048a76312812c72fcc277fd1a5ec491a5711e0fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "048a763",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)",
+    "files": [
+     "docs/estado/01-paginas-e-rotas.md",
+     "docs/estado/02-componentes.md",
+     "src/components/manager/ManagerComponents.tsx",
+     "src/pages/BIDashboard.tsx",
+     "src/pages/Leagues.tsx",
+     "src/test/botoesAcaoReal.test.tsx",
+     "src/test/telasDiarias177.test.tsx"
+    ]
+   },
    {
     "sha": "9e0b956",
     "date": "2026-12-08",
@@ -192833,58 +192932,13 @@
      "src/test/confirmDialogTexto.test.tsx",
      "src/test/skeletonOrganizacao.test.tsx"
     ]
-   },
-   {
-    "sha": "55d369d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): cores de estado saem de tokens e ganham guarda de teste (etapa 91) (#624)",
-    "files": [
-     "src/components/AttendanceModule.tsx",
-     "src/components/CelebrationsBanner.tsx",
-     "src/components/DepartmentMissions.tsx",
-     "src/components/KudosRanking.tsx",
-     "src/components/LiveLeaderboard.tsx",
-     "src/components/MoodTrackerWidget.tsx",
-     "src/components/NotificationCenter.tsx",
-     "src/components/ProfileAvatarSection.tsx",
-     "src/components/ProfileKudosSection.tsx",
-     "src/components/RankingBadge.tsx",
-     "src/components/WeeklyPerformanceComparison.tsx",
-     "src/components/achievements/AchievementGrid.tsx",
-     "src/components/admin/AdminChangeHistory.tsx",
-     "src/components/analytics/MostActiveUsersCard.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/campaigns/MyCampaignBadgeCard.tsx",
-     "src/components/effects/AnimatedCoinsIndicator.tsx",
-     "src/components/effects/AnimatedTrophyIndicator.tsx",
-     "src/components/effects/WeeklyChallengeVictory.tsx",
-     "src/components/goals/GoalCard.tsx",
-     "src/components/lms/ModuleViewer.tsx",
-     "src/components/onboarding/OnboardingModal.tsx",
-     "src/components/quiz/HardestQuestionsRanking.tsx",
-     "src/components/quiz/MillionaireQuiz.tsx",
-     "src/components/ui/gamified-toast.tsx",
-     "src/components/ui/level-up-celebration.tsx",
-     "src/components/ui/lucky-drop.tsx",
-     "src/components/ui/micro-interactions.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/components/ui/weekly-goals-tracker.tsx",
-     "src/index.css",
-     "src/pages/Achievements.tsx",
-     "src/pages/CampaignTeamRanking.tsx",
-     "src/pages/CampaignTeamsDashboard.tsx",
-     "src/pages/SalesCampaignDetail.tsx",
-     "src/services/developmentPlanService.ts",
-     "src/services/shopService.ts",
-     "src/stories/animations/FramerMotion.stories.tsx",
-     "src/stories/foundations/Colors.stories.tsx",
-     "src/test/coresSemanticas91.test.ts",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/estado/01-paginas-e-rotas.md",
+    2
+   ],
    [
     ".impeccable/hook.cache.json",
     2
@@ -192927,10 +192981,6 @@
    ],
    [
     "scripts/db-audit/check-migration-drift.mjs",
-    2
-   ],
-   [
-    "src/services/shopService.ts",
     2
    ],
    [

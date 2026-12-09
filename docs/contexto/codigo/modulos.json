@@ -4191,7 +4191,7 @@
    "modulo": "components/manager",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 1900,
+   "linhas": 1942,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12397,7 +12397,7 @@
    "modulo": "pages",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 26545,
+   "linhas": 26690,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -15421,7 +15421,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 515,
+   "testes": 516,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

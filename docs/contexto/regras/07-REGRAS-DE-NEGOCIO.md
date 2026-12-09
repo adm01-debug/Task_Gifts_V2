@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e0b956cb2` · branch `main` · 2026-12-08 23:13 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `048a763128` · branch `main` · 2026-12-09 00:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1170,9 +1170,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
 | `type` | `success` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts`<br>`src/stories/feedback/Notifications.stories.tsx` |
 | `type` | `suggestion` | compara | `src/components/copilot/CopilotAlertSection.tsx` |
-| `type` | `summary` | escreve | `src/lib/exportReports.ts`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
+| `type` | `summary` | escreve | `src/lib/exportReports.ts`<br>`src/pages/BIDashboard.tsx`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
 | `type` | `suspicious_login` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
-| `type` | `table` | escreve | `src/lib/exportReports.ts`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
+| `type` | `table` | escreve | `src/lib/exportReports.ts`<br>`src/pages/BIDashboard.tsx`<br>`src/pages/EngagementReports.tsx`<br>`src/pages/ManagerDashboard.tsx` |
 | `type` | `tablet` | compara | `src/components/security/DevicesPanel.tsx` |
 | `type` | `task_score` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `team_split` | escreve | `src/components/campaigns/CreateCampaignDialog.tsx` |
@@ -3841,7 +3841,7 @@ _nenhum item encontrado_
 | ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
 | useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
 | Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
-| … +243 linhas — lista completa em `context.json` | |
+| … +244 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3912,7 +3912,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5662 testes em 526 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5666 testes em 527 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4216,7 +4216,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +226 linhas — lista completa em `context.json` | | |
+| … +227 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

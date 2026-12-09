@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 543,
+ "total": 544,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 532
+  "unit": 533
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 516
+   "arquivos": 517
   },
   {
    "padrao": "outro",
@@ -873,6 +873,21 @@
     "src/components/ui/button.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/botoesAcaoReal.test.tsx",
+   "tipo": "unit",
+   "linhas": 185,
+   "testa": [
+    "src/components/accessibility/AccessibilityProvider.tsx",
+    "src/components/manager/ManagerComponents.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/contexts/SoundSettingsContext.tsx",
+    "src/hooks/useTheme.tsx",
+    "src/pages/BIDashboard.tsx",
+    "src/pages/Leagues.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/botoesDeIconeNomeados.test.tsx",
@@ -4068,7 +4083,7 @@
   {
    "arquivo": "src/test/telasDiarias177.test.tsx",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 187,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/components/ui/tooltip.tsx",
@@ -5063,7 +5078,7 @@
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
-  "src/components/accessibility/AccessibilityProvider.tsx": 14,
+  "src/components/accessibility/AccessibilityProvider.tsx": 15,
   "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,
   "src/components/accessibility/SkipLinks.tsx": 1,
@@ -5090,7 +5105,7 @@
   "src/components/feedback/FeedbackRequestForm.tsx": 1,
   "src/components/feedback/FeedbackSummaryCard.tsx": 1,
   "src/components/lms/ModuleViewer.tsx": 2,
-  "src/components/manager/ManagerComponents.tsx": 1,
+  "src/components/manager/ManagerComponents.tsx": 2,
   "src/components/manager/QuestsList.tsx": 1,
   "src/components/mobile/MobileBottomNav.tsx": 7,
   "src/components/mobile/MobilePageLayout.tsx": 2,
@@ -5141,12 +5156,12 @@
   "src/components/ui/sheet.tsx": 1,
   "src/components/ui/sonner.tsx": 2,
   "src/components/ui/tabs.tsx": 1,
-  "src/components/ui/tooltip.tsx": 5,
+  "src/components/ui/tooltip.tsx": 6,
   "src/components/wager/WagerBulkImportDialog.tsx": 1,
   "src/contexts/BreadcrumbLabelContext.tsx": 5,
   "src/contexts/NavigationGuardContext.tsx": 4,
   "src/contexts/OnboardingTourContext.tsx": 2,
-  "src/contexts/SoundSettingsContext.tsx": 2,
+  "src/contexts/SoundSettingsContext.tsx": 3,
   "src/hooks/use-mobile.tsx": 2,
   "src/hooks/useAdminUsers.utils.ts": 1,
   "src/hooks/useAttendance.ts": 1,
@@ -5183,7 +5198,7 @@
   "src/hooks/useSwipeBack.ts": 1,
   "src/hooks/useSwipeNavigation.ts": 3,
   "src/hooks/useTempoEsgotado.ts": 1,
-  "src/hooks/useTheme.tsx": 1,
+  "src/hooks/useTheme.tsx": 2,
   "src/hooks/useTypePreferences.ts": 1,
   "src/hooks/useUnsavedChanges.ts": 1,
   "src/hooks/useUrlState.ts": 2,
@@ -5332,10 +5347,11 @@
   "src/pages/Attendance.tsx": 3,
   "src/pages/AuditLogs.tsx": 1,
   "src/pages/Auth.tsx": 3,
+  "src/pages/BIDashboard.tsx": 1,
   "src/pages/Checkins.tsx": 1,
   "src/pages/ClimateSurveys.tsx": 1,
   "src/pages/Index.tsx": 1,
-  "src/pages/Leagues.tsx": 1,
+  "src/pages/Leagues.tsx": 2,
   "src/pages/LearningTrails.tsx": 1,
   "src/pages/NotFound.tsx": 5,
   "src/pages/Profile.tsx": 2,
@@ -5471,7 +5487,6 @@
    "src/pages/Announcements.tsx",
    "src/pages/AuctionsAdmin.tsx",
    "src/pages/AuctionsPage.tsx",
-   "src/pages/BIDashboard.tsx",
    "src/pages/BingoPage.tsx",
    "src/pages/BoardTrailAdminPage.tsx",
    "src/pages/BoardTrailPage.tsx",

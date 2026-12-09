@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e0b956cb2035c73b729cb56fdf3ed8ab092ad8d",
+  "commit": "048a76312812c72fcc277fd1a5ec491a5711e0fd",
   "branch": "main",
-  "data_commit": "2026-12-08T20:01:06-03:00",
+  "data_commit": "2026-12-08T20:58:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "048a763",
+    "data": "2026-12-08",
+    "assunto": "fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)"
+   },
    {
     "sha": "9e0b956",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "6730fb3",
     "data": "2026-12-07",
     "assunto": "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)"
-   },
-   {
-    "sha": "03283f7",
-    "data": "2026-12-07",
-    "assunto": "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)"
    }
   ],
-  "arquivos_mudados_7d": 2192,
+  "arquivos_mudados_7d": 2193,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -286,15 +286,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/BIDashboard.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Duels.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/EngagementReports.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 11
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2137,
-  "arquivos_codigo": 1669,
-  "linhas_codigo": 297360,
+  "arquivos_total": 2138,
+  "arquivos_codigo": 1670,
+  "linhas_codigo": 297734,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 543,
+  "testes": 544,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 497,
-   "linhas": 87511
+   "linhas": 87553
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 89,
-   "linhas": 26732
+   "linhas": 26877
   },
   "src/services": {
    "arquivos": 108,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 515,
-   "linhas": 66710
+   "arquivos": 516,
+   "linhas": 66897
   },
   "src/types": {
    "arquivos": 2,

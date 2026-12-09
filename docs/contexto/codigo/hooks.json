@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 14
+   "coberto_por_testes": 15
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -750,7 +750,7 @@
     "src/components/SoundSettingsCard.tsx",
     "src/hooks/useFeedback.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -1205,7 +1205,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -4589,7 +4589,7 @@
     "src/components/Providers.tsx",
     "src/components/ThemeToggle.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useTournaments.ts",

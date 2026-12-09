@@ -3616,7 +3616,7 @@
     "TeamMemberRow"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 198,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -6658,7 +6658,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -7855,7 +7855,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "orfao": false
   },
   {
@@ -8095,9 +8095,10 @@
     "BIDashboard"
    ],
    "export_default": "BIDashboard",
-   "linhas": 154,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuth",
     "useCompletionTrend",
     "useDepartmentMetrics",
     "useExecutiveMetrics",
@@ -8679,7 +8680,7 @@
     "Leagues"
    ],
    "export_default": "Leagues",
-   "linhas": 196,
+   "linhas": 286,
    "dominio": "pages",
    "hooks_locais": [
     "useLeagues"
