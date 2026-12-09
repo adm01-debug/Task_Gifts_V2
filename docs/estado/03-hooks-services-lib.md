@@ -588,8 +588,8 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 
 `duelsService.completeDuel` (`:319`) ·
 `leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
-`auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) · `src/hooks/useAudit.ts:useAuditLogsByUser/useAuditLogsByAction/useAuditLogsByEntity` (hooks sem consumidor) ·
-`announcementsService.updateAnnouncement` (`:138`) · `campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`).
+`auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) · `src/hooks/useAudit.ts:useAuditLogsByUser/useAuditLogsByAction` (hooks sem consumidor) ·
+`campaignImportService.resolveParsed` (`:85`, duplicata de `resolveWithDirectory` — só o teste chama) · `campaignImportService.listRows` (`:195`).
 `aiCourseBuilderService.listMyJobs` **saiu** desta lista: virou o histórico de gerações do diálogo de trilha por IA.
 `checkinsService.getCheckinHistory` **saiu** desta lista: virou o histórico de 1:1 no detalhe do check-in.
 `departmentWarAdminService.buildDraftFrom` **saiu** desta lista: virou o molde de "Repetir guerra atual" na tela de guerra.
@@ -597,7 +597,9 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 
 ### Hooks mortos que ainda importam serviços do lote
 
-`src/hooks/useClimateSurveys.ts` — 0 consumidores.
+`src/hooks/useClimateSurveys.ts` — **não é mais órfão**: alimenta `src/pages/ClimateSurveys.tsx`,
+`src/pages/ClimateSurveyAdmin.tsx` e `src/components/climate/ClimateSurveyResults.tsx` (verificado em 09/12/2026;
+esta linha estava desatualizada).
 
 ---
 
@@ -651,6 +653,19 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   e `xp_reward`/`coin_reward` nunca são pagos por nenhum caminho do serviço. O placar em andamento
   foi resolvido: `updateDuelProgress` (`:298`) roda em `atualizarProgressoDoUsuario` (`:284`),
   disparada por `profilesService.addXp` (`:220`).
+- **Lista de órfãos corrigida**: duas entradas estavam desatualizadas e mandavam o próximo agente
+  "resgatar" código que já tinha dono. `announcementsService.updateAnnouncement` (`:138`) é chamado pelo
+  `AnnouncementPublisher` desde a PR #120 (botão Editar → `editingId` → `updateAnnouncement` em
+  `src/components/admin/AnnouncementPublisher.tsx:107`). `src/hooks/useClimateSurveys.ts` alimenta
+  `ClimateSurveys`, `ClimateSurveyAdmin` e `ClimateSurveyResults`. `campaignImportService.resolveParsed`
+  (`:85`) segue na lista, mas como duplicata de `resolveWithDirectory` (usado pela UI por trazer o
+  diretório junto), não como funcionalidade faltando.
+- **Histórico de uma entidade**: `useAuditLogsByEntity` (`src/hooks/useAudit.ts:29` → `getByEntity`) deixou de
+  ser órfão. A tabela de auditoria mostrava só o `entity_id` como texto e não havia como ver o resto da
+  vida daquele registro — o `entity_id` de quest/purchase/enrollment é o mesmo em vários eventos. Cada
+  linha com `entity_id` ganhou o botão "Ver" (coluna **Histórico**) que abre
+  `AuditEntityHistoryDialog` (`src/components/audit/AuditEntityHistoryDialog.tsx`) com todos os eventos
+  daquela entidade (data, ação e autor), com carregando, vazio explícito e erro com "Tentar novamente".
 - **Auditoria**: os dois métodos órfãos foram ligados. `getByDateRange` (`auditService.ts:129`) é
   consultado pela tela de auditoria quando `de` e `ate` estão preenchidos (`useAuditLogsByDateRange`
   em `src/hooks/useAudit.ts`), porque `getRecent(500)` só alcança os 500 últimos eventos e um período
