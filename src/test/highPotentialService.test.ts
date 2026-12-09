@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => {
   const state: any = { respostas: new Map<string, any[]>(), erro: null as any };
@@ -146,6 +146,49 @@ describe("highPotentialService", () => {
       const c = highPotentialService.generateRecommendation(40, completo(40), "low");
       expect(new Set([a, b, c]).size).toBe(3);
       expect(a).toContain("Alto potencial");
+    });
+  });
+
+  describe("métricas de quem foi identificado", () => {
+    const perfil = { id: "u1", display_name: "Ana", quests_completed: 3, streak: 4, best_streak: 9 };
+    const haSeteDias = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const haQuarentaDias = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString();
+
+    beforeEach(() => db.reset());
+
+    it("taxa de entrega no prazo usa as tarefas concluídas reais", async () => {
+      db.set("profiles", perfil);
+      db.set("task_scores", [{ is_late: false }, { is_late: false }, { is_late: true }, { is_late: false }]);
+
+      const metricas = await highPotentialService.getUserMetrics("u1");
+
+      expect(metricas.taskOnTimeRate).toBe(75);
+    });
+
+    it("sem tarefa concluída a taxa é 0, não um valor fixo", async () => {
+      db.set("profiles", perfil);
+      db.set("task_scores", []);
+
+      await expect(highPotentialService.getUserMetrics("u1")).resolves.toMatchObject({ taskOnTimeRate: 0 });
+    });
+
+    it("feedbacks enviados entram no engagement", async () => {
+      db.set("profiles", perfil);
+      db.set("feedback_requests", [{ id: "f1" }, { id: "f2" }]);
+
+      const metricas = await highPotentialService.getUserMetrics("u1");
+      const fatores = highPotentialService.calculateFactorScores(metricas);
+
+      expect(metricas.feedbacksGiven).toBe(2);
+      // (0 kudos * 5) + (0 * 3) + (2 * 5) + (0 * 5) + (avgMood 3/5 * 20) = 22
+      expect(fatores.engagement).toBe(22);
+    });
+
+    it("XP dos últimos 30 dias vem do extrato, ignorando o que é mais antigo", async () => {
+      db.set("profiles", perfil);
+      db.set("economy_grants", [{ amount: 40, created_at: haSeteDias }, { amount: 60, created_at: haQuarentaDias }]);
+
+      await expect(highPotentialService.getUserMetrics("u1")).resolves.toMatchObject({ xpGained30Days: 40 });
     });
   });
 
