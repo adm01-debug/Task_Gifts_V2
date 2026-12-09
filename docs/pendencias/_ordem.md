@@ -6,6 +6,11 @@
 4. **04-navegacao** — CONCLUIDO (PR #72 mergeada em 2026-11-20).
 5. **05-lockfiles-triplos** — DESCARTADO (nao bloqueia; bun e o lock efetivo, CI green).
 
-6. **06-secret-edge-allowlist-ausente** — REVALIDADO 2026-12-08: o Vercel NAO esta vazio (14 das 16 funcoes no bundle publicado); faltava a `ai-coach` e ela saiu invisivel do site. Piso `VERIFIED_DEPLOYED` cobre. Falta so criar o secret no repo.
+6. **06-secret-edge-allowlist-ausente** — CONCLUIDO em 2026-12-09: o secret `VITE_DEPLOYED_EDGE_FUNCTIONS` existe no repo com os 16 nomes e a `ai-coach` era coberta pelo piso `VERIFIED_DEPLOYED` (`src/lib/edgeAvailability.ts:44`), entao nunca ficou invisivel. So o item 1 (rotacao do token do Worker) segue aberto.
+
+Atualizacao 2026-12-09: o incidente `migrate-helper` (risco #0 da auditoria, separado do item 1)
+foi **fechado ao vivo** — a funcao foi apagada de producao e `?action=credentials` responde 404
+(ver `docs/incidente-migrate-helper.md`). A rotacao da `service_role` e da senha do Postgres,
+que ficaram expostas por ~11 dias, continua pendente de acao humana no painel do Supabase.
 
 Racional: seguranca/dados (1,2) antes de conveniencia (5). Os itens 3, 4, 5 e 6 estao fechados (o 6 pelo piso de funcoes deployadas + doc revalidado; criar o secret do repo e conveniencia, nao bloqueia nada). O 6 nasceu da revisao de A62 (2026-12-07): o guard de build foi aplicado na #544, mas criar o secret e conferir o Vercel continua sendo decisao de infra.
