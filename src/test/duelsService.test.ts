@@ -38,6 +38,46 @@ beforeEach(() => {
   db.state.calls.length = 0;
 });
 
+type ChamadaDb = { op: string; args: unknown[]; tabela: string };
+
+describe("duelsService — placar em andamento", () => {
+  it("leva o XP atual para todos os duelos ativos do usuário", async () => {
+    // Na ordem em que o serviço lê: a lista de ativos e depois cada duelo
+    // relido pelo updateDuelProgress (um select por id).
+    db.ler(
+      "direct_duels",
+      {
+        data: [
+          { id: "d1", challenger_id: "u1", opponent_id: "u2" },
+          { id: "d2", challenger_id: "u3", opponent_id: "u1" },
+        ],
+        error: null,
+      },
+      { data: { id: "d1", challenger_id: "u1", opponent_id: "u2", challenger_xp_start: 100, opponent_xp_start: 200 }, error: null },
+      { data: null, error: null },
+      { data: { id: "d2", challenger_id: "u3", opponent_id: "u1", challenger_xp_start: 50, opponent_xp_start: 100 }, error: null },
+      { data: null, error: null },
+    );
+
+    await duelsService.atualizarProgressoDoUsuario("u1", 130);
+
+    const updates = (db.daTabela("direct_duels") as ChamadaDb[]).filter((c) => c.op === "update");
+    expect(updates.map((c) => c.args[0])).toEqual([
+      { challenger_xp_gained: 30 },
+      { opponent_xp_gained: 30 },
+    ]);
+  });
+
+  it("sem duelo ativo não grava nada", async () => {
+    db.ler("direct_duels", { data: [], error: null });
+
+    await duelsService.atualizarProgressoDoUsuario("u1", 999);
+
+    expect((db.daTabela("direct_duels") as ChamadaDb[]).filter((c) => c.op === "update")).toHaveLength(0);
+    expect((db.daTabela("direct_duels") as ChamadaDb[]).some((c) => c.op === "eq" && c.args[0] === "status")).toBe(true);
+  });
+});
+
 describe("duelsService — leitura com perfis", () => {
   it("getUserDuels busca pelos dois lados e anexa os perfis", async () => {
     db.ler("direct_duels", {
