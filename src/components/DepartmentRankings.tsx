@@ -13,7 +13,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Progress } from "@/components/ui/progress";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
-import { useAllMissions } from "@/hooks/useMissions";
+import { useAllRankings, useDepartmentRankings } from "@/hooks/useMissions";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatNumber } from "@/lib/format";
@@ -58,6 +58,7 @@ const departmentMetrics: Record<string, RankingMetric[]> = {
   ],
 };
 
+/** Linha do ranking: XP acumulado na vida + XP ganho no período selecionado. */
 interface RankingUser {
   id: string;
   name: string;
@@ -158,20 +159,31 @@ export default function DepartmentRankings() {
   const { data: departments = [], isLoading: deptsLoading } = useDepartments();
   const { data: profiles = [], isLoading: profilesLoading } = useProfiles();
 
-  const isLoading = deptsLoading || profilesLoading;
+  // O ranking do período vem do servidor (XP ganho na semana/mês por equipe).
+  // Antes a lista era profiles ordenado por XP acumulado: trocar departamento ou
+  // semanal/mensal não mudava nada.
+  const rankingsGerais = useAllRankings(periodType);
+  const rankingDepartamento = useDepartmentRankings(selectedDepartment, periodType);
+  const consultaRanking = selectedDepartment === "all" ? rankingsGerais : rankingDepartamento;
 
-  // Use profiles as ranking data for now
-  const rankings = profiles
-    .sort((a, b) => b.xp - a.xp)
+  const isLoading = deptsLoading || profilesLoading || consultaRanking.isLoading;
+
+  const profilesPorId = new Map(profiles.map(p => [p.id, p]));
+  const rankings: RankingUser[] = (consultaRanking.data ?? [])
+    .slice()
+    .sort((a, b) => (a.rank_position ?? 0) - (b.rank_position ?? 0))
     .slice(0, 10)
-    .map((p, i) => ({
-      id: p.id,
-      name: p.display_name || "Usuário",
-      avatar: p.avatar_url as string | null,
-      score: Math.round(p.xp * 0.8 + p.quests_completed * 50 + p.streak * 10),
-      xp: p.xp,
-      metrics: { orders: 0, rate: 0, time: 0 },
-    }));
+    .map((linha) => {
+      const perfil = profilesPorId.get(linha.user_id);
+      return {
+        id: linha.user_id,
+        name: perfil?.display_name || "Usuário",
+        avatar: (perfil?.avatar_url as string | null) ?? null,
+        score: linha.total_score,
+        xp: perfil?.xp ?? 0,
+        metrics: { orders: 0, rate: 0, time: 0 },
+      };
+    });
 
   const maxScore = rankings[0]?.score || 1;
 
@@ -295,6 +307,11 @@ export default function DepartmentRankings() {
           <EmptyState
             icon={Users}
             title="Nenhum dado de ranking disponível"
+            description={
+              selectedDepartment === "all"
+                ? "Ninguém ganhou XP neste período ainda."
+                : "Esta equipe não pontuou neste período ainda."
+            }
             compact
           />
         ) : (

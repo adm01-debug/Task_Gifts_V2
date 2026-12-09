@@ -277,24 +277,55 @@ describe("missionsService", () => {
     await expect(missionsService.claimReward("u1", "p1")).rejects.toThrow("já foi resgatada ou a missão não está concluída");
   });
 
-  it("getDepartmentRankings filtra departamento, tipo e período", async () => {
-    db.ler("department_rankings", { data: null, error: null });
+  const chamadaRpc = () =>
+    db.state.calls.find((c: { op: string }) => c.op === "rpc") as {
+      args: [string, Record<string, unknown>];
+    };
+
+  it("getDepartmentRankings pede período e departamento à RPC", async () => {
+    db.state.rpcRes = { data: [], error: null };
 
     await expect(missionsService.getDepartmentRankings("d1", "monthly")).resolves.toEqual([]);
 
-    const eqs = db.state.calls.filter((c: any) => c.op === "eq").map((c: any) => c.args);
-    expect(eqs).toContainEqual(["department_id", "d1"]);
-    expect(eqs).toContainEqual(["period_type", "monthly"]);
-    expect(db.state.calls.find((c: any) => c.op === "order").args).toEqual(["rank_position"]);
+    const [nome, args] = chamadaRpc().args;
+    expect(nome).toBe("get_department_rankings");
+    expect(args).toEqual({ p_department_id: "d1", p_period_type: "monthly" });
   });
 
-  it("getAllRankings não filtra departamento", async () => {
-    db.ler("department_rankings", { data: [{}], error: null });
+  it("getDepartmentRankings mapeia a linha da RPC", async () => {
+    db.state.rpcRes = {
+      data: [
+        {
+          user_id: "u1",
+          department_id: "d1",
+          period_start: "2026-12-07",
+          period_end: "2026-12-13",
+          total_score: 120,
+          rank_position: 1,
+          metrics: { xp: 120 },
+        },
+      ],
+      error: null,
+    };
+
+    const [linha] = await missionsService.getDepartmentRankings("d1", "weekly");
+
+    expect(linha).toMatchObject({
+      user_id: "u1",
+      total_score: 120,
+      rank_position: 1,
+      metrics: { xp: 120 },
+      period_type: "weekly",
+    });
+  });
+
+  it("getAllRankings não passa departamento", async () => {
+    db.state.rpcRes = { data: [], error: null };
 
     await missionsService.getAllRankings();
 
-    expect(db.state.calls.some((c: any) => c.op === "eq" && c.args[0] === "department_id")).toBe(false);
-    expect(db.state.calls.some((c: any) => c.op === "eq" && c.args[1] === "weekly")).toBe(true);
+    const [, args] = chamadaRpc().args;
+    expect(args).toEqual({ p_department_id: null, p_period_type: "weekly" });
   });
 
   it("incrementByMetricKey ignora quando não há missão com a métrica", async () => {

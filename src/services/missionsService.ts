@@ -48,6 +48,17 @@ export interface DepartmentRanking {
   created_at: string;
 }
 
+/** Linha devolvida por get_department_rankings (XP do periodo, calculado na leitura). */
+interface RankingLinhaRpc {
+  user_id: string;
+  department_id: string;
+  period_start: string;
+  period_end: string;
+  total_score: number;
+  rank_position: number | null;
+  metrics: Record<string, number> | null;
+}
+
 // Helper to get period dates
 function getPeriodDates(frequency: "daily" | "weekly" | "monthly"): { start: Date; end: Date } {
   // Os limites do periodo sao dias de calendario em America/Sao_Paulo, mas as
@@ -271,37 +282,38 @@ export const missionsService = {
     return { xp: mission.xp_reward, coins: mission.coin_reward };
   },
 
-  // Get department rankings
+  // Ranking departamental do periodo corrente. Sai da RPC que agrega o extrato
+  // real de XP (economy_grants) por equipe — a tabela department_rankings nunca
+  // teve escritor, entao ler dela sempre devolvia vazio.
   async getDepartmentRankings(departmentId: string, periodType: "weekly" | "monthly" = "weekly"): Promise<DepartmentRanking[]> {
-    const { start } = getPeriodDates(periodType);
-    const periodStart = diaLocal(start);
-
-    const { data, error } = await supabase
-      .from("department_rankings")
-      .select("*")
-      .eq("department_id", departmentId)
-      .eq("period_type", periodType)
-      .eq("period_start", periodStart)
-      .order("rank_position");
-
-    if (error) throw error;
-    return (data || []) as DepartmentRanking[];
+    return this.getRankingsPorPeriodo(departmentId, periodType);
   },
 
   // Get all rankings for current period
   async getAllRankings(periodType: "weekly" | "monthly" = "weekly"): Promise<DepartmentRanking[]> {
-    const { start } = getPeriodDates(periodType);
-    const periodStart = diaLocal(start);
+    return this.getRankingsPorPeriodo(undefined, periodType);
+  },
 
-    const { data, error } = await supabase
-      .from("department_rankings")
-      .select("*")
-      .eq("period_type", periodType)
-      .eq("period_start", periodStart)
-      .order("rank_position");
+  async getRankingsPorPeriodo(departmentId: string | undefined, periodType: "weekly" | "monthly"): Promise<DepartmentRanking[]> {
+    const { data, error } = await supabase.rpc("get_department_rankings", {
+      p_department_id: departmentId ?? null,
+      p_period_type: periodType,
+    });
 
     if (error) throw error;
-    return (data || []) as DepartmentRanking[];
+
+    return ((data ?? []) as RankingLinhaRpc[]).map((linha) => ({
+      id: `${linha.department_id}:${linha.user_id}:${linha.period_start}`,
+      department_id: linha.department_id,
+      user_id: linha.user_id,
+      period_type: periodType,
+      period_start: linha.period_start,
+      period_end: linha.period_end,
+      metrics: linha.metrics ?? {},
+      total_score: linha.total_score ?? 0,
+      rank_position: linha.rank_position,
+      created_at: linha.period_start,
+    }));
   },
 
   // Increment progress for all missions matching a metric key
