@@ -164,7 +164,7 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "google/gemini-2.5-flash-lite",
         messages: [
           { role: "system", content: enhancedSystemPrompt },
           ...messages,
