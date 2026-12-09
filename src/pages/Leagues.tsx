@@ -5,7 +5,7 @@
  import { Badge } from "@/components/ui/badge";
  import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useLeagues } from "@/hooks/useLeagues";
-import { useNavigate } from "react-router-dom";
+
 import { LeagueCard } from "@/components/LeagueCard";
 import type { LeagueHistory } from "@/services/leaguesService";
  import { PageWrapper } from "@/components/PageWrapper";

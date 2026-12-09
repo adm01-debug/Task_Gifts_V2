@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+
 import { formatNumber } from "@/lib/format";
  import { Users, Target, Clock, Award, AlertTriangle, Download, Calendar, BarChart3, Activity, Building2, CheckCircle2, XCircle } from "lucide-react";
 import {

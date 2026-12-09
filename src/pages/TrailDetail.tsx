@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useParams, useSearchParams, useNavigate } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { BackLink } from "@/components/navigation/BackLink";
