@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bdf91f920be0ce5574134d314db036869ebc4ec1",
+  "commit": "9de05f97d49264a6393b5d52aefb6484d7cda0b2",
   "branch": "main",
-  "data_commit": "2026-12-09T02:43:16-03:00",
+  "data_commit": "2026-12-09T02:59:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9de05f9",
+    "data": "2026-12-09",
+    "assunto": "feat(auditoria): filtro por ação consulta o banco em vez dos 500 recentes (#664)"
+   },
    {
     "sha": "bdf91f9",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "0a2b2f2",
     "data": "2026-12-08",
     "assunto": "fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)"
-   },
-   {
-    "sha": "b52d9b2",
-    "data": "2026-12-08",
-    "assunto": "fix(drift): tabela de schema de ferramenta nao vira drift (#639)"
    }
   ],
-  "arquivos_mudados_7d": 2209,
+  "arquivos_mudados_7d": 2210,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 53
+    "mudancas": 52
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -234,12 +234,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 14
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 13
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/index.css",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2154,
-  "arquivos_codigo": 1686,
-  "linhas_codigo": 299486,
+  "arquivos_total": 2155,
+  "arquivos_codigo": 1687,
+  "linhas_codigo": 299570,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 556,
+  "testes": 557,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 153,
-   "linhas": 17535
+   "linhas": 17548
   },
   "src/i18n": {
    "arquivos": 2,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 89,
-   "linhas": 26920
+   "linhas": 26933
   },
   "src/services": {
    "arquivos": 108,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 528,
-   "linhas": 67876
+   "arquivos": 529,
+   "linhas": 67934
   },
   "src/types": {
    "arquivos": 2,

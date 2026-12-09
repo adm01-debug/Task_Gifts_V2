@@ -4934,6 +4934,7 @@
    "src/hooks/useAudit.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useUrlState.ts",
+   "src/services/auditService.ts",
    "src/services/savedFiltersService.ts"
   ],
   "src/pages/Auth.tsx": [

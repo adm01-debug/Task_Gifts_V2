@@ -8132,9 +8132,10 @@
     "AuditLogs"
    ],
    "export_default": "AuditLogs",
-   "linhas": 198,
+   "linhas": 211,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuditLogsByActionComAtualizacao",
     "useAuditLogsByDateRangeComAtualizacao",
     "usePaginaUrl",
     "useProfiles",

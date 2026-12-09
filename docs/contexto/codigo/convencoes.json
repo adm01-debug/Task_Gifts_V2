@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (529)",
+   "co-localizado (*.test) (530)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(auditoria): filtro por ação consulta o banco em vez dos 500 recentes (#664)",
    "feat(campanha): linhas recusadas na importação com motivo (#661)",
    "fix(perfil): atividade recente busca os eventos do proprio usuario (#662)",
    "feat(auditoria): historico completo de uma entidade na tabela de logs (#663)",
-   "feat(guerra): repetir guerra atual a partir do molde da anterior (#660)",
-   "feat(trilhas): histórico de gerações de trilha por IA no diálogo (#659)"
+   "feat(guerra): repetir guerra atual a partir do molde da anterior (#660)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 556,
+ "total": 557,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 545
+  "unit": 546
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 529
+   "arquivos": 530
   },
   {
    "padrao": "outro",
@@ -458,7 +458,7 @@
   {
    "arquivo": "src/test/auditLogsPaginacaoUrl.test.tsx",
    "tipo": "unit",
-   "linhas": 109,
+   "linhas": 112,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/pages/AuditLogs.tsx"
@@ -481,6 +481,15 @@
    "linhas": 74,
    "testa": [
     "src/components/audit/AuditTable.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/auditoriaFiltroAcao.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/hooks/useAudit.ts"
    ],
    "casos": 2
   },
@@ -5276,7 +5285,7 @@
   "src/hooks/use-mobile.tsx": 2,
   "src/hooks/useAdminUsers.utils.ts": 1,
   "src/hooks/useAttendance.ts": 1,
-  "src/hooks/useAudit.ts": 1,
+  "src/hooks/useAudit.ts": 2,
   "src/hooks/useAuth.tsx": 6,
   "src/hooks/useBadgeNaoLidas.ts": 1,
   "src/hooks/useChartColors.ts": 1,

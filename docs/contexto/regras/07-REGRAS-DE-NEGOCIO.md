@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bdf91f920b` · branch `main` · 2026-12-09 05:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9de05f97d4` · branch `main` · 2026-12-09 06:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3211,6 +3211,7 @@ _nenhum item encontrado_
 | `BOM` | `"\uFEFF"` | `src/pages/AdminTelemetria.tsx` |
 | `ENTITY_TYPE` | `"audit_logs"` | `src/pages/AuditLogs.tsx` |
 | `POR_PAGINA` | `25` | `src/pages/AuditLogs.tsx` |
+| `ACAO_DESLIGADA` | `"user_login"` | `src/pages/AuditLogs.tsx` |
 | `NEW_TRAIL` | `"__new__"` | `src/pages/BoardTrailAdminPage.tsx` |
 | `NO_DEPARTMENT` | `"__none__"` | `src/pages/BoardTrailAdminPage.tsx` |
 | `ALL_DEPARTMENTS` | `"all"` | `src/pages/ClimateDiagnostics.tsx` |
@@ -3248,8 +3249,7 @@ _nenhum item encontrado_
 | `OUTRO` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/_shared/campaignPush_test.ts` |
 | `VALIDATION_ERROR_STATUS` | `422` | `supabase/functions/_shared/validation.ts` |
 | `CHALLENGE` | `"Y2hhbGxlbmdlLWRlLXRlc3RlLTEyMzQ1Njc4OTA"` | `supabase/functions/_shared/webauthn_test.ts` |
-| `REPLAY_WINDOW_SECONDS` | `300` | `supabase/functions/_shared/webhookSecurity.ts` |
-| … +20 linhas — lista completa em `context.json` | | |
+| … +21 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3919,7 +3919,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5721 testes em 539 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5724 testes em 540 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +239 linhas — lista completa em `context.json` | | |
+| … +240 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
