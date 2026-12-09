@@ -55,6 +55,7 @@
    "automation:test": "node scripts/automation.mjs test",
    "automation:uninstall-hooks": "node scripts/automation.mjs uninstall-hooks",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
+   "build-storybook": "storybook build",
    "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
    "contexto:codigo": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:regras": "python3 scripts/regras_negocio/generate.py --repo . --out docs/contexto/regras --profile regras --index-path docs/contexto/00-INDEX.md --no-pointer",
@@ -71,6 +72,7 @@
    "maintenance:heal": "sh scripts/maintenance/run.sh heal --root . --ref origin/main",
    "prepare": "husky",
    "preview": "vite preview",
+   "storybook": "storybook dev -p 6006",
    "test": "vitest run",
    "test:ci": "vitest run --coverage --reporter=verbose",
    "test:contracts": "vitest run supabase/functions",
@@ -80,7 +82,7 @@
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json"
   },
   "dependencias": 63,
-  "dev_dependencias": 35,
+  "dev_dependencias": 36,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
    "@tanstack/react-query": "^5.108.5",

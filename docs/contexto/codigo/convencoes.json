@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(storybook): build volta a compilar e ganha scripts (#685)",
    "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)",
    "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)",
    "chore(docs): marca o 403 do competency-alerts como resolvido (#681)",
-   "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)",
-   "fix(a11y): seis botões só-de-ícone ganham nome acessível (#677)"
+   "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

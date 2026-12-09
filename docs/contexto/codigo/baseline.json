@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "247f80671171231ae7aedaa2d4f3f25e6e330696",
+  "commit": "747b4e02500c47d8629649de1c6c270cde22e9e1",
   "branch": "main",
-  "data_commit": "2026-12-09T10:42:30-03:00",
+  "data_commit": "2026-12-09T11:01:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "747b4e0",
+    "data": "2026-12-09",
+    "assunto": "fix(storybook): build volta a compilar e ganha scripts (#685)"
+   },
    {
     "sha": "247f806",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "6f9b9f0",
     "data": "2026-12-09",
     "assunto": "feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)"
-   },
-   {
-    "sha": "4f68474",
-    "data": "2026-12-09",
-    "assunto": "feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)"
    }
   ],
   "arquivos_mudados_7d": 2242,
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
@@ -258,6 +258,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/pages/Duels.tsx",
     "mudancas": 12
    },
@@ -268,10 +272,6 @@
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
