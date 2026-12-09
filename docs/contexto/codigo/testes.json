@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 580,
+ "total": 581,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 568
+  "unit": 569
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 553
+   "arquivos": 554
   },
   {
    "padrao": "outro",
@@ -4620,6 +4620,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/test/trailRecommendationsFonte.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/components/TrailRecommendations.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/trailsRecompensaConclusao.test.ts",
    "tipo": "unit",
    "linhas": 113,
@@ -5413,6 +5422,7 @@
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,
   "src/components/TeamCertificationsPanel.tsx": 1,
+  "src/components/TrailRecommendations.tsx": 1,
   "src/components/accessibility/AccessibilityProvider.tsx": 16,
   "src/components/accessibility/AccessibilitySettings.tsx": 1,
   "src/components/accessibility/MotionProvider.tsx": 1,

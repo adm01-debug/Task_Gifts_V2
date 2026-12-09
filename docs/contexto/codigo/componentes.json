@@ -6323,7 +6323,7 @@
     "TrailRecommendations"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 286,
    "dominio": "components",
    "hooks_locais": [
     "useAuth"

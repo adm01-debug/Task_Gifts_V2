@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796841635079,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1785958694074,
@@ -323,9 +323,9 @@
         "name": "ai-course-builder",
         "slug": "ai-course-builder",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796841643685,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1795376887800,
@@ -335,9 +335,9 @@
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796741715776,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 42
+        "version": 44
       },
       {
         "created_at": 1785958695900,
@@ -347,9 +347,9 @@
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796841637738,
         "verify_jwt": "[REDACTED]",
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1785958697631,
@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796835171190,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 72
+        "version": 74
       },
       {
         "created_at": 1795376894026,
@@ -395,9 +395,9 @@
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796741715776,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 40
+        "version": 42
       },
       {
         "created_at": 1794660085774,
@@ -407,21 +407,9 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796841646078,
         "verify_jwt": "[REDACTED]",
-        "version": 13
-      },
-      {
-        "created_at": 1794661257446,
-        "entrypoint_path": "file:///app/supabase/functions/migrate-helper/index.ts",
-        "import_map": null,
-        "import_map_path": null,
-        "name": "migrate-helper",
-        "slug": "migrate-helper",
-        "status": "ACTIVE",
-        "updated_at": 1795775067356,
-        "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 14
       },
       {
         "created_at": 1795514302582,
@@ -431,9 +419,9 @@
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1796741715776,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 10
+        "version": 12
       },
       {
         "created_at": 1785958701509,
@@ -455,9 +443,9 @@
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796741782908,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 49
+        "version": 51
       },
       {
         "created_at": 1785958699480,
@@ -467,9 +455,9 @@
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1796741715776,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 46
+        "version": 48
       },
       {
         "created_at": 1785958705268,
@@ -479,9 +467,9 @@
         "name": "reward-approval-review",
         "slug": "reward-approval-review",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796841640796,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1795373459835,
@@ -491,9 +479,9 @@
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1796741715776,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 40
+        "version": 42
       },
       {
         "created_at": 1794660101904,
@@ -515,9 +503,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796837343536,
+        "updated_at": 1796841648634,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1794660106179,
@@ -551,9 +539,9 @@
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796741715776,
+        "updated_at": 1796839353775,
         "verify_jwt": "[REDACTED]",
-        "version": 40
+        "version": 42
       },
       {
         "created_at": 1795365661833,

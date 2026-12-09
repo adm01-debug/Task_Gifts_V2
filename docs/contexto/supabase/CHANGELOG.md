@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 18:49 UTC
+
+- **edge functions** removido (1): `migrate-helper`
+- **edge functions** alterado (14): `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `trail-recommendations`, `webhook-health-monitor`
+
 ## 2026-12-09 17:31 UTC
 
 - **edge functions** alterado (1): `trail-recommendations`

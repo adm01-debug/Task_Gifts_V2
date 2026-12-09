@@ -4,7 +4,7 @@
 |---|---|
 | nome | burn-rate-monitor |
 | status | ACTIVE |
-| versão | 42 |
+| versão | 44 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/burn-rate-monitor/index.ts |
 | import_map |  |

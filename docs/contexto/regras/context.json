@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6aea4612c3a0f8aed6d035bdbfa57c08a2f89b0f",
+  "sha": "5d6b1844fa0d85191dab41e627e9fa43055ce8a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 17:35 UTC",
-  "files_total": 2208,
-  "code_files": 2082,
-  "code_lines": 351750
+  "generated_at": "2026-12-09 18:46 UTC",
+  "files_total": 2209,
+  "code_files": 2083,
+  "code_lines": 351806
  },
  "version": "1.3.2",
- "facts_hash": "5451bafb90009b15",
+ "facts_hash": "7cf58232f68c8b2c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 870,
-   ".tsx": 821,
+   ".tsx": 822,
    ".sql": 355,
    ".mjs": 28,
    ".py": 5,
@@ -56836,7 +56836,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88403,
+   "lines": 88415,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58015,8 +58015,8 @@
   },
   {
    "module": "src/test",
-   "files": 551,
-   "lines": 69694,
+   "files": 552,
+   "lines": 69738,
    "tables": [
     "enps_responses",
     "kudos",
@@ -112107,6 +112107,18 @@
     "name": "falha ao iniciar o modulo nao abre o viewer"
    },
    {
+    "file": "src/test/trailRecommendationsFonte.test.tsx",
+    "name": "fonte das recomendações de trilha"
+   },
+   {
+    "file": "src/test/trailRecommendationsFonte.test.tsx",
+    "name": "avisa o usuário quando a resposta veio da heurística"
+   },
+   {
+    "file": "src/test/trailRecommendationsFonte.test.tsx",
+    "name": "não avisa quando a resposta veio da IA"
+   },
+   {
     "file": "src/test/trailsRecompensaConclusao.test.ts",
     "name": "trailsService — recompensa ao concluir trilha"
    },
@@ -151278,7 +151290,7 @@
   },
   "src/components/TrailRecommendations.tsx": {
    "path": "src/components/TrailRecommendations.tsx",
-   "lines": 274,
+   "lines": 286,
    "exports": [
     "function TrailRecommendations"
    ],
@@ -188722,6 +188734,16 @@
     "falha ao iniciar o modulo nao abre o viewer"
    ]
   },
+  "src/test/trailRecommendationsFonte.test.tsx": {
+   "path": "src/test/trailRecommendationsFonte.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "fonte das recomendações de trilha",
+    "avisa o usuário quando a resposta veio da heurística",
+    "não avisa quando a resposta veio da IA"
+   ]
+  },
   "src/test/trailsRecompensaConclusao.test.ts": {
    "path": "src/test/trailsRecompensaConclusao.test.ts",
    "lines": 113,
@@ -195535,10 +195557,37 @@
   }
  },
  "git": {
-  "sha": "6aea4612c3a0f8aed6d035bdbfa57c08a2f89b0f",
+  "sha": "5d6b1844fa0d85191dab41e627e9fa43055ce8a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5d6b184",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(trilhas): modelo existente no catálogo e aviso de fallback na UI (#697)",
+    "files": [
+     "src/components/TrailRecommendations.tsx",
+     "src/test/trailRecommendationsFonte.test.tsx",
+     "supabase/functions/ai-coach/index.ts",
+     "supabase/functions/ai-course-builder/index.ts",
+     "supabase/functions/churn-prediction/index.ts",
+     "supabase/functions/generate-quiz-questions/index.ts",
+     "supabase/functions/reward-approval-review/index.ts",
+     "supabase/functions/trail-recommendations/index.ts"
+    ]
+   },
+   {
+    "sha": "ec88279",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(seguranca): fecha o incidente migrate-helper e o item 6 da ordem (#696)",
+    "files": [
+     "docs/incidente-migrate-helper.md",
+     "docs/pendencias/06-secret-edge-allowlist-ausente.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "6aea461",
     "date": "2026-12-09",
@@ -195920,51 +195969,16 @@
      "src/test/nineBoxRevisao.test.tsx",
      "src/test/nineBoxService.test.ts"
     ]
-   },
-   {
-    "sha": "3abf3f4",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)",
-    "files": [
-     "docs/estado/01-paginas-e-rotas.md",
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/App.tsx",
-     "src/components/manager/AtribuirQuestDialog.tsx",
-     "src/components/manager/QuestCard.tsx",
-     "src/components/manager/QuestStatsModal.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/hooks/useQuests.ts",
-     "src/lib/routeChunks.ts",
-     "src/lib/routes.ts",
-     "src/pages/MinhasMissoes.tsx",
-     "src/test/atribuirQuest.test.tsx",
-     "src/test/minhasMissoes.test.tsx"
-    ]
-   },
-   {
-    "sha": "5cd675c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(sucessao): plano do cargo carregado por useSuccessionPlan com cache e erro (#669)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/manager/SuccessionPanel.tsx",
-     "src/hooks/useSuccession.ts",
-     "src/test/sucessaoPlanoCarregado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    12
+    10
    ],
    [
     "docs/estado/02-componentes.md",
-    11
+    9
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -195972,14 +195986,14 @@
    ],
    [
     "supabase/functions/trail-recommendations/index.ts",
-    2
-   ],
-   [
-    "src/hooks/useDuels.ts",
-    2
+    3
    ],
    [
     "docs/pendencias/_ordem.md",
+    3
+   ],
+   [
+    "src/hooks/useDuels.ts",
     2
    ],
    [
@@ -195999,43 +196013,43 @@
     2
    ],
    [
-    "docs/estado/01-paginas-e-rotas.md",
-    2
+    "src/components/TrailRecommendations.tsx",
+    1
+   ],
+   [
+    "src/test/trailRecommendationsFonte.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/ai-coach/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-course-builder/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/churn-prediction/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/generate-quiz-questions/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/reward-approval-review/index.ts",
+    1
+   ],
+   [
+    "docs/incidente-migrate-helper.md",
+    1
+   ],
+   [
+    "docs/pendencias/06-secret-edge-allowlist-ausente.md",
+    1
    ],
    [
     "src/hooks/useActivityComments.ts",
-    1
-   ],
-   [
-    "src/hooks/useKudos.ts",
-    1
-   ],
-   [
-    "src/hooks/useLeagues.ts",
-    1
-   ],
-   [
-    "src/lib/realtimeStatus.ts",
-    1
-   ],
-   [
-    "src/test/realtimeStatusReconexao.test.ts",
-    1
-   ],
-   [
-    "vercel.json",
-    1
-   ],
-   [
-    "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
-    1
-   ],
-   [
-    "supabase/functions/trail-recommendations/recomendacoes.ts",
-    1
-   ],
-   [
-    "AGENTS.md",
     1
    ]
   ]

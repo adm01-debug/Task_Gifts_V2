@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6aea4612c3a0f8aed6d035bdbfa57c08a2f89b0f",
+  "commit": "5d6b1844fa0d85191dab41e627e9fa43055ce8a3",
   "branch": "main",
-  "data_commit": "2026-12-09T14:20:41-03:00",
+  "data_commit": "2026-12-09T15:20:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d6b184",
+    "data": "2026-12-09",
+    "assunto": "fix(trilhas): modelo existente no catálogo e aviso de fallback na UI (#697)"
+   },
+   {
+    "sha": "ec88279",
+    "data": "2026-12-09",
+    "assunto": "docs(seguranca): fecha o incidente migrate-helper e o item 6 da ordem (#696)"
+   },
    {
     "sha": "6aea461",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "1529fc9",
     "data": "2026-12-09",
     "assunto": "fix(bi): dashboards executivos sem metricas inventadas (#676)"
-   },
-   {
-    "sha": "3ba4826",
-    "data": "2026-12-09",
-    "assunto": "fix(hipo): metricas de alta performance vem das fontes reais (#675)"
-   },
-   {
-    "sha": "c6449b6",
-    "data": "2026-12-09",
-    "assunto": "feat(ranking): ranking departamental real por periodo (#674)"
    }
   ],
-  "arquivos_mudados_7d": 2254,
+  "arquivos_mudados_7d": 2255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,15 +156,15 @@
     "mudancas": 48
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 46
-   },
-   {
     "pasta": "src/components/engagement",
     "mudancas": 45
    },
    {
     "pasta": "src/components/mobile",
+    "mudancas": 45
+   },
+   {
+    "pasta": "src/components/navigation",
     "mudancas": 45
    },
    {
@@ -184,15 +184,15 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 31
-   },
-   {
     "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 30
    },
    {
     "pasta": "src/components/dashboard",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/rbac",
     "mudancas": 30
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 24
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 13
    },
    {
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 12
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2197,
-  "arquivos_codigo": 1721,
-  "linhas_codigo": 302936,
+  "arquivos_total": 2198,
+  "arquivos_codigo": 1722,
+  "linhas_codigo": 302992,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 245,
   "migrations": 341,
   "cron_jobs": 42,
-  "testes": 580,
+  "testes": 581,
   "workflows": 7,
   "scripts": 35,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88403
+   "linhas": 88415
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 551,
-   "linhas": 69694
+   "arquivos": 552,
+   "linhas": 69738
   },
   "src/types": {
    "arquivos": 2,
