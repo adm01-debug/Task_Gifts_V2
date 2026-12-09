@@ -1,24 +1,24 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1134,
- "arestas": 5266,
+ "nos": 1136,
+ "arestas": 5287,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 321
+   "importado_por": 323
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 306
+   "importado_por": 307
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 258
+   "importado_por": 260
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 224
+   "importado_por": 225
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -26,11 +26,11 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 187
+   "importado_por": 188
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 123
+   "importado_por": 122
   },
   {
    "arquivo": "src/services/loggingService.ts",
@@ -42,23 +42,23 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 102
+   "importado_por": 103
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 95
+   "importado_por": 96
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 95
+   "importado_por": 96
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 89
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 65
+   "importado_por": 66
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 58
+   "importado_por": 59
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -86,7 +86,7 @@
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
@@ -169,7 +169,7 @@
   "total": 4,
   "maiores": [
    {
-    "tamanho": 75,
+    "tamanho": 76,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",

@@ -4033,7 +4033,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 160,
+   "linhas": 161,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4069,7 +4069,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 300,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4606,7 +4606,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 224,
+   "usado_por": 225,
    "usado_por_modulos": [
     "components",
     "components/accessibility",
@@ -7850,7 +7850,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_modulos": [
     "components/manager",
     "hooks",

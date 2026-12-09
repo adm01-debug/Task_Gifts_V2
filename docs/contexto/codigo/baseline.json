@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5cd675c596ea8ac77ed904d54dd6f194c74c0b18",
+  "commit": "3abf3f4c4222b980921b90fcec81510b9217cad2",
   "branch": "main",
-  "data_commit": "2026-12-09T03:46:55-03:00",
+  "data_commit": "2026-12-09T04:27:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3abf3f4",
+    "data": "2026-12-09",
+    "assunto": "feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)"
+   },
    {
     "sha": "5cd675c",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "eb05463",
     "data": "2026-12-08",
     "assunto": "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)"
-   },
-   {
-    "sha": "848f64b",
-    "data": "2026-12-08",
-    "assunto": "docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)"
    }
   ],
-  "arquivos_mudados_7d": 2218,
+  "arquivos_mudados_7d": 2222,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -148,12 +148,12 @@
     "mudancas": 72
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 60
+    "pasta": "src/components/manager",
+    "mudancas": 61
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 57
+    "pasta": "src/components/navigation",
+    "mudancas": 59
    },
    {
     "pasta": "src/components/mobile",
@@ -192,14 +192,14 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/auth",
+    "pasta": "src/App.tsx",
     "mudancas": 30
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -210,12 +210,12 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 20
    },
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 19
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 20
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -234,10 +234,6 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 14
    },
@@ -246,12 +242,20 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/lib/routes.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/lib/routes.ts",
-    "mudancas": 12
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 11
    },
    {
     "arquivo": "package.json",
@@ -267,10 +271,6 @@
    },
    {
     "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 11
    },
    {
@@ -290,12 +290,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/SocialFeed.tsx",
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/TrailDetail.tsx",
-    "mudancas": 11
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2163,
-  "arquivos_codigo": 1695,
-  "linhas_codigo": 300426,
-  "rotas": 91,
+  "arquivos_total": 2167,
+  "arquivos_codigo": 1699,
+  "linhas_codigo": 300915,
+  "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 562,
+  "componentes": 564,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 563,
+  "testes": 565,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -384,11 +384,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 460
+   "linhas": 462
   },
   "src/components": {
-   "arquivos": 503,
-   "linhas": 88462
+   "arquivos": 504,
+   "linhas": 88597
   },
   "src/constants": {
    "arquivos": 1,
@@ -412,15 +412,15 @@
   },
   "src/lib": {
    "arquivos": 145,
-   "linhas": 25205
+   "linhas": 25207
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 174
   },
   "src/pages": {
-   "arquivos": 89,
-   "linhas": 26937
+   "arquivos": 90,
+   "linhas": 27137
   },
   "src/services": {
    "arquivos": 108,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 535,
-   "linhas": 68384
+   "arquivos": 537,
+   "linhas": 68534
   },
   "src/types": {
    "arquivos": 2,

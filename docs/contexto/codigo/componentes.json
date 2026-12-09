@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 562,
+ "total": 564,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -32,7 +32,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 460,
+   "linhas": 462,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -3663,6 +3663,25 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/manager/AtribuirQuestDialog.tsx",
+   "exports": [
+    "AtribuirQuestDialog"
+   ],
+   "export_default": null,
+   "linhas": 121,
+   "dominio": "components/manager",
+   "hooks_locais": [
+    "useAssignQuest",
+    "useProfiles",
+    "useProfilesPublic",
+    "useQuestAssignments"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/manager/CompetencyRecommendationsDialog.tsx",
    "exports": [
     "CompetencyRecommendationsDialog"
@@ -3737,7 +3756,7 @@
     "QuestCard"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 153,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3751,10 +3770,13 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 150,
+   "linhas": 151,
    "dominio": "components/manager",
    "hooks_locais": [
-    "useAuth"
+    "useActivateQuest",
+    "useArchiveQuest",
+    "useDeleteQuest",
+    "useMyQuests"
    ],
    "tabelas": [],
    "edges": [],
@@ -3767,9 +3789,11 @@
     "QuestStatsModal"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 117,
    "dominio": "components/manager",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useQuestStats"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6511,7 +6535,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -6548,7 +6572,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 318,
+   "usado_por": 320,
    "orfao": false
   },
   {
@@ -6583,7 +6607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 306,
+   "usado_por": 307,
    "orfao": false
   },
   {
@@ -6770,7 +6794,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 85,
+   "usado_por": 86,
    "orfao": false
   },
   {
@@ -6838,7 +6862,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -6951,7 +6975,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 95,
+   "usado_por": 96,
    "orfao": false
   },
   {
@@ -7176,7 +7200,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 94,
    "orfao": false
   },
   {
@@ -7268,7 +7292,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -7368,7 +7392,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 187,
+   "usado_por": 188,
    "orfao": false
   },
   {
@@ -7968,7 +7992,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -8981,6 +9005,26 @@
     "useSentMentorshipRequests",
     "useSetMentorshipMissionActive",
     "useUnsavedChanges"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MinhasMissoes.tsx",
+   "exports": [
+    "MinhasMissoes"
+   ],
+   "export_default": "MinhasMissoes",
+   "linhas": 200,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCompleteQuest",
+    "useMyAssignments",
+    "useQuest",
+    "useQuestSteps",
+    "useUpdateQuestProgress"
    ],
    "tabelas": [],
    "edges": [],

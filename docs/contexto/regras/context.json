@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5cd675c596ea8ac77ed904d54dd6f194c74c0b18",
+  "sha": "3abf3f4c4222b980921b90fcec81510b9217cad2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 06:57 UTC",
-  "files_total": 2174,
-  "code_files": 2048,
-  "code_lines": 348009
+  "generated_at": "2026-12-09 07:35 UTC",
+  "files_total": 2178,
+  "code_files": 2052,
+  "code_lines": 348498
  },
  "version": "1.3.2",
- "facts_hash": "650f0a97964cd0bf",
+ "facts_hash": "c1bc6b188f992057",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 810,
+   ".tsx": 814,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -50404,7 +50404,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 169
+    "deps_count": 170
    },
    {
     "path": "",
@@ -50484,6 +50484,48 @@
      "increment_streak"
     ],
     "deps_count": 111
+   },
+   {
+    "path": "",
+    "file": "src/pages/MinhasMissoes.tsx",
+    "component": "MinhasMissoes",
+    "tables_transitive": [
+     "achievements",
+     "audit_logs",
+     "custom_quests",
+     "department_missions",
+     "department_rankings",
+     "direct_duels",
+     "kudos",
+     "league_history",
+     "leagues",
+     "new_device_alerts",
+     "notifications",
+     "profiles",
+     "profiles_public",
+     "quest_assignments",
+     "quest_steps",
+     "role_permissions",
+     "roles",
+     "trail_enrollments",
+     "user_achievements",
+     "user_devices",
+     "user_leagues",
+     "user_mission_progress",
+     "user_roles"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "add_coins",
+     "add_xp",
+     "claim_mission_reward",
+     "claim_seasonal_reward",
+     "complete_quest_assignment",
+     "get_my_profile_private",
+     "increment_quests_completed",
+     "increment_streak"
+    ],
+    "deps_count": 94
    },
    {
     "path": "",
@@ -53106,6 +53148,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/minhas-missoes",
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/notificacoes",
     "component": "RotaProtegida",
     "guard": "",
@@ -53495,7 +53544,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 509,
+  "components_count": 510,
   "hooks": [
    {
     "name": "useContacts",
@@ -56079,7 +56128,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 639,
+   "lines": 641,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -56112,8 +56161,8 @@
   },
   {
    "module": "src/components",
-   "files": 503,
-   "lines": 88462,
+   "files": 504,
+   "lines": 88597,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56566,7 +56615,7 @@
   {
    "module": "src/lib",
    "files": 145,
-   "lines": 25205,
+   "lines": 25207,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -56724,8 +56773,8 @@
   },
   {
    "module": "src/pages",
-   "files": 89,
-   "lines": 26937,
+   "files": 90,
+   "lines": 27137,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -56863,6 +56912,7 @@
     "src/pages/MemoryDeckAdminPage.tsx",
     "src/pages/MemoryGamePage.tsx",
     "src/pages/Mentoria.tsx",
+    "src/pages/MinhasMissoes.tsx",
     "src/pages/NotFound.tsx",
     "src/pages/Notifications.tsx",
     "src/pages/Nr1Risks.tsx",
@@ -56890,8 +56940,7 @@
     "src/pages/SequenceGamePage.tsx",
     "src/pages/SequenceProcedureAdminPage.tsx",
     "src/pages/Shop.tsx",
-    "src/pages/ShopAdmin.tsx",
-    "src/pages/SocialFeed.tsx"
+    "src/pages/ShopAdmin.tsx"
    ]
   },
   {
@@ -57291,8 +57340,8 @@
   },
   {
    "module": "src/test",
-   "files": 535,
-   "lines": 68384,
+   "files": 537,
+   "lines": 68534,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57365,6 +57414,7 @@
     "src/test/atalhoCtrlKUnico.test.tsx",
     "src/test/atalhosPorPapelA18.test.tsx",
     "src/test/atalhosVoltar.test.tsx",
+    "src/test/atribuirQuest.test.tsx",
     "src/test/attendanceService.test.ts",
     "src/test/atualizacaoDoApp.test.tsx",
     "src/test/auction.simulation.test.ts",
@@ -57420,8 +57470,7 @@
     "src/test/bossWinRateGoals.simulation.test.ts",
     "src/test/botaoAtualizarA10.test.tsx",
     "src/test/botaoCarregando.test.tsx",
-    "src/test/botaoFeedbackNeutro.test.tsx",
-    "src/test/botoesAcaoReal.test.tsx"
+    "src/test/botaoFeedbackNeutro.test.tsx"
    ]
   },
   {
@@ -83108,6 +83157,12 @@
    {
     "file": "src/components/manager/QuestCard.tsx",
     "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/manager/QuestCard.tsx",
+    "field": "status",
     "value": "draft",
     "kind": "compara"
    },
@@ -83115,30 +83170,6 @@
     "file": "src/components/manager/QuestCard.tsx",
     "field": "status",
     "value": "archived",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/manager/QuestsList.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/manager/QuestsList.tsx",
-    "field": "status",
-    "value": "archived",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/manager/QuestsList.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/manager/QuestsList.tsx",
-    "field": "status",
-    "value": "active",
     "kind": "compara"
    },
    {
@@ -92218,6 +92249,14 @@
    {
     "file": "src/test/atalhosVoltar.test.tsx",
     "name": "Esc fecha a ajuda quando ela esta aberta"
+   },
+   {
+    "file": "src/test/atribuirQuest.test.tsx",
+    "name": "Atribuir quest a participante"
+   },
+   {
+    "file": "src/test/atribuirQuest.test.tsx",
+    "name": "atribui a missao ao colaborador escolhido e mostra quem ja participa"
    },
    {
     "file": "src/test/attendanceService.test.ts",
@@ -103110,6 +103149,18 @@
    {
     "file": "src/test/mercadoConfirmaAcao.test.tsx",
     "name": "cancelar o dialogo nao chama a mutation"
+   },
+   {
+    "file": "src/test/minhasMissoes.test.tsx",
+    "name": "Minhas missoes"
+   },
+   {
+    "file": "src/test/minhasMissoes.test.tsx",
+    "name": "avanca uma etapa por vez e conclui a missao na ultima"
+   },
+   {
+    "file": "src/test/minhasMissoes.test.tsx",
+    "name": "mostra estado vazio quando nada foi atribuido"
    },
    {
     "file": "src/test/missionClaimRpc.test.ts",
@@ -129169,7 +129220,6 @@
       "compara:src/services/certificationsService.ts",
       "escreve:src/components/admin/enps/ENPSSubComponents.tsx",
       "escreve:src/components/admin/pdi/CreatePlanForm.tsx",
-      "escreve:src/components/manager/QuestsList.tsx",
       "escreve:src/hooks/usePulseSurveys.ts",
       "escreve:src/lib/auctionEngine.ts",
       "escreve:src/pages/Pdi.tsx",
@@ -129395,7 +129445,6 @@
      ],
      "archived": [
       "compara:src/components/manager/QuestCard.tsx",
-      "escreve:src/components/manager/QuestsList.tsx",
       "escreve:src/services/questsService.ts"
      ],
      "open": [
@@ -147322,7 +147371,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 460,
+   "lines": 462,
    "exports": [
     "default App"
    ],
@@ -147626,6 +147675,12 @@
     },
     {
      "path": "/goals",
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/minhas-missoes",
      "component": "RotaProtegida",
      "guard": "",
      "roles": []
@@ -152949,6 +153004,13 @@
     }
    ]
   },
+  "src/components/manager/AtribuirQuestDialog.tsx": {
+   "path": "src/components/manager/AtribuirQuestDialog.tsx",
+   "lines": 121,
+   "exports": [
+    "function AtribuirQuestDialog"
+   ]
+  },
   "src/components/manager/CompetencyRecommendationsDialog.tsx": {
    "path": "src/components/manager/CompetencyRecommendationsDialog.tsx",
    "lines": 164,
@@ -153023,7 +153085,7 @@
   },
   "src/components/manager/QuestCard.tsx": {
    "path": "src/components/manager/QuestCard.tsx",
-   "lines": 146,
+   "lines": 153,
    "exports": [
     "const difficultyConfig",
     "const statusConfig",
@@ -153050,6 +153112,11 @@
     },
     {
      "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "draft",
      "kind": "compara"
     },
@@ -153065,14 +153132,14 @@
   },
   "src/components/manager/QuestStatsModal.tsx": {
    "path": "src/components/manager/QuestStatsModal.tsx",
-   "lines": 111,
+   "lines": 117,
    "exports": [
     "function QuestStatsModal"
    ]
   },
   "src/components/manager/QuestsList.tsx": {
    "path": "src/components/manager/QuestsList.tsx",
-   "lines": 150,
+   "lines": 151,
    "exports": [
     "function QuestsList"
    ],
@@ -153080,26 +153147,6 @@
     "/quest-builder"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "archived",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    },
     {
      "field": "status",
      "value": "active",
@@ -164951,7 +164998,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 160,
+   "lines": 161,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -164967,7 +165014,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 299,
+   "lines": 300,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -167557,6 +167604,13 @@
    ],
    "role_checks": [
     "mentor"
+   ]
+  },
+  "src/pages/MinhasMissoes.tsx": {
+   "path": "src/pages/MinhasMissoes.tsx",
+   "lines": 200,
+   "exports": [
+    "function MinhasMissoes"
    ]
   },
   "src/pages/NotFound.tsx": {
@@ -177892,6 +177946,15 @@
     "Esc fecha a ajuda quando ela esta aberta"
    ]
   },
+  "src/test/atribuirQuest.test.tsx": {
+   "path": "src/test/atribuirQuest.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "Atribuir quest a participante",
+    "atribui a missao ao colaborador escolhido e mostra quem ja participa"
+   ]
+  },
   "src/test/attendanceService.test.ts": {
    "path": "src/test/attendanceService.test.ts",
    "lines": 144,
@@ -182753,6 +182816,16 @@
     "mercado de predicao confirma antes de travar e anular",
     "travar mostra nome, apostas e pote e so executa na confirmacao",
     "cancelar o dialogo nao chama a mutation"
+   ]
+  },
+  "src/test/minhasMissoes.test.tsx": {
+   "path": "src/test/minhasMissoes.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "Minhas missoes",
+    "avanca uma etapa por vez e conclui a missao na ultima",
+    "mostra estado vazio quando nada foi atribuido"
    ]
   },
   "src/test/missionClaimRpc.test.ts": {
@@ -193442,10 +193515,32 @@
   }
  },
  "git": {
-  "sha": "5cd675c596ea8ac77ed904d54dd6f194c74c0b18",
+  "sha": "3abf3f4c4222b980921b90fcec81510b9217cad2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3abf3f4",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)",
+    "files": [
+     "docs/estado/01-paginas-e-rotas.md",
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/App.tsx",
+     "src/components/manager/AtribuirQuestDialog.tsx",
+     "src/components/manager/QuestCard.tsx",
+     "src/components/manager/QuestStatsModal.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/hooks/useQuests.ts",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/pages/MinhasMissoes.tsx",
+     "src/test/atribuirQuest.test.tsx",
+     "src/test/minhasMissoes.test.tsx"
+    ]
+   },
    {
     "sha": "5cd675c",
     "date": "2026-12-09",
@@ -193807,27 +193902,20 @@
     "files": [
      ".github/workflows/contexto.yml"
     ]
-   },
-   {
-    "sha": "0a2b2f2",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "src/test/rpcAccess.test.ts",
-     "src/test/setup.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    18
+    19
    ],
    [
     "docs/estado/02-componentes.md",
-    9
+    10
+   ],
+   [
+    "docs/estado/01-paginas-e-rotas.md",
+    3
    ],
    [
     "src/services/profilesService.ts",
@@ -193858,47 +193946,43 @@
     2
    ],
    [
-    "docs/estado/01-paginas-e-rotas.md",
-    2
-   ],
-   [
     ".github/workflows/contexto.yml",
     2
    ],
    [
-    "src/hooks/useSuccession.ts",
+    "src/App.tsx",
     1
    ],
    [
-    "src/test/sucessaoPlanoCarregado.test.tsx",
+    "src/components/manager/AtribuirQuestDialog.tsx",
     1
    ],
    [
-    "src/components/engagement/opinions/OpinionTreatmentDialog.tsx",
+    "src/components/manager/QuestCard.tsx",
     1
    ],
    [
-    "src/test/opiniaoMudaSituacao.test.tsx",
+    "src/components/manager/QuestStatsModal.tsx",
     1
    ],
    [
-    "src/components/CertificationsPanel.tsx",
+    "src/components/manager/QuestsList.tsx",
     1
    ],
    [
-    "src/components/TeamCertificationsPanel.tsx",
+    "src/hooks/useQuests.ts",
     1
    ],
    [
-    "src/components/certifications/EmitirCertificacaoDialog.tsx",
+    "src/lib/routeChunks.ts",
     1
    ],
    [
-    "src/hooks/useCertifications.ts",
+    "src/lib/routes.ts",
     1
    ],
    [
-    "src/test/avisosVencimentoCertificado.test.tsx",
+    "src/pages/MinhasMissoes.tsx",
     1
    ]
   ]

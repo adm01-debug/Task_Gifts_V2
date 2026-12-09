@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 15
+   "coberto_por_testes": 16
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -328,7 +328,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -1212,7 +1212,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 117,
+   "usado_por": 116,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -3632,7 +3632,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3659,11 +3659,11 @@
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
+    "src/components/manager/AtribuirQuestDialog.tsx",
     "src/components/manager/ManagerConsolidatedDashboard.tsx",
     "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/components/prediction/OracleLeaderboard.tsx",
-    "src/components/profile/MyCelebrationDatesCard.tsx",
-    "src/components/sidebar/SidebarUserStats.tsx"
+    "src/components/profile/MyCelebrationDatesCard.tsx"
    ],
    "coberto_por_testes": 3
   },
@@ -3880,10 +3880,14 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/GlobalSearch.tsx",
+    "src/components/manager/AtribuirQuestDialog.tsx",
+    "src/components/manager/QuestStatsModal.tsx",
+    "src/components/manager/QuestsList.tsx",
     "src/pages/ManagerDashboard.tsx",
+    "src/pages/MinhasMissoes.tsx",
     "src/pages/QuestBuilder.tsx"
    ],
    "coberto_por_testes": 2

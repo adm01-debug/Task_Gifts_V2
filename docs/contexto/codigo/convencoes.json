@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (80)",
+   "src/pages (81)",
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (465)",
-   "src/pages (88)",
+   "src/components (466)",
+   "src/pages (89)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (536)",
+   "co-localizado (*.test) (538)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (562)"
+  ".tsx (564)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)",
    "feat(sucessao): plano do cargo carregado por useSuccessionPlan com cache e erro (#669)",
    "feat(opinioes): mover situacao da manifestacao sem escrever resposta (#668)",
    "feat(certificacoes): emissao pelo painel do time e aviso diario de vencimento (#667)",
-   "feat(ponto): card do ponto do time para gestores (#666)",
-   "feat(perfil): aba de reconhecimentos enviados com exclusao confirmada (#665)"
+   "feat(ponto): card do ponto do time para gestores (#666)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
