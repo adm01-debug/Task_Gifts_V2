@@ -29,6 +29,33 @@ const montarHook = (onRefresh: () => Promise<void> | void) => {
 };
 
 describe("PullToRefresh mostra o resultado (etapa 57)", () => {
+  it("o indicador gira enquanto a atualização está em andamento", async () => {
+    let liberar: () => void = () => {};
+    const onRefresh = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          liberar = resolve;
+        }),
+    );
+    const { result } = montarHook(onRefresh);
+
+    expect(result.current.atualizando).toBe(false);
+
+    let emAndamento: Promise<void> = Promise.resolve();
+    await act(async () => {
+      emAndamento = result.current.atualizar();
+    });
+
+    expect(result.current.atualizando).toBe(true);
+
+    await act(async () => {
+      liberar();
+      await emAndamento;
+    });
+
+    expect(result.current.atualizando).toBe(false);
+  });
+
   it("falha na atualização aparece com opção de tentar de novo", async () => {
     const onRefresh = vi.fn().mockRejectedValue(new Error("Sem conexão"));
     const { result } = montarHook(onRefresh);
