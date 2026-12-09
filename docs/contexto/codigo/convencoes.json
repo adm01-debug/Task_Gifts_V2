@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (552)",
+   "co-localizado (*.test) (553)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(duelos): encerra e paga o premio no servidor (#650)",
-   "fix(db-audit): sai a pendencia de lucky_drop_claims, tabela ja existe no banco (#688)",
-   "fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)",
-   "fix(ligas): credita XP semanal pelo servidor (#683)",
-   "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)"
+   "fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)",
+   "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)",
+   "chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)",
+   "docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)",
+   "feat(duelos): encerra e paga o premio no servidor (#650)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -707,8 +707,8 @@
   {
    "nome": "trail-recommendations",
    "entrada": "supabase/functions/trail-recommendations/index.ts",
-   "arquivos": 1,
-   "linhas": 303,
+   "arquivos": 2,
+   "linhas": 437,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -736,6 +736,7 @@
    "usa_shared": [
     "rate-limiter.ts",
     "security.ts",
+    "sentry.ts",
     "trail-recommendations.ts",
     "validation.ts"
    ],
@@ -746,7 +747,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "verify-ip",

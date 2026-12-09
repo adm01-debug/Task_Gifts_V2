@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b132498f6163644c8450c36ba5fc68a1aba5d4f1",
+  "commit": "876e0c429c98b8d10ba87abe05558652363cb654",
   "branch": "main",
-  "data_commit": "2026-12-09T12:56:07-03:00",
+  "data_commit": "2026-12-09T13:52:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "876e0c4",
+    "data": "2026-12-09",
+    "assunto": "fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)"
+   },
+   {
+    "sha": "74b9b80",
+    "data": "2026-12-09",
+    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)"
+   },
+   {
+    "sha": "1c9c4ef",
+    "data": "2026-12-09",
+    "assunto": "chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)"
+   },
+   {
+    "sha": "eb23d27",
+    "data": "2026-12-09",
+    "assunto": "docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)"
+   },
    {
     "sha": "b132498",
     "data": "2026-12-09",
@@ -111,29 +131,9 @@
     "sha": "168e841",
     "data": "2026-12-09",
     "assunto": "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)"
-   },
-   {
-    "sha": "3abf3f4",
-    "data": "2026-12-09",
-    "assunto": "feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)"
-   },
-   {
-    "sha": "5cd675c",
-    "data": "2026-12-09",
-    "assunto": "feat(sucessao): plano do cargo carregado por useSuccessionPlan com cache e erro (#669)"
-   },
-   {
-    "sha": "3c2ce1a",
-    "data": "2026-12-09",
-    "assunto": "feat(opinioes): mover situacao da manifestacao sem escrever resposta (#668)"
-   },
-   {
-    "sha": "ec80f0a",
-    "data": "2026-12-09",
-    "assunto": "feat(certificacoes): emissao pelo painel do time e aviso diario de vencimento (#667)"
    }
   ],
-  "arquivos_mudados_7d": 2252,
+  "arquivos_mudados_7d": 2254,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -152,16 +152,16 @@
     "mudancas": 60
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 49
-   },
-   {
     "pasta": "src/components/navigation",
     "mudancas": 48
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 48
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 47
    },
    {
     "pasta": "src/components/engagement",
@@ -184,15 +184,15 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 32
-   },
-   {
     "pasta": "src/components/rbac",
     "mudancas": 31
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/auth",
     "mudancas": 30
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -214,15 +214,15 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 18
-   },
-   {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 18
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 16
    },
    {
@@ -282,10 +282,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/lib/routes.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 11
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2195,
-  "arquivos_codigo": 1719,
-  "linhas_codigo": 302681,
+  "arquivos_total": 2197,
+  "arquivos_codigo": 1721,
+  "linhas_codigo": 302894,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 245,
   "migrations": 341,
   "cron_jobs": 42,
-  "testes": 579,
+  "testes": 580,
   "workflows": 7,
   "scripts": 35,
   "docs_md": 67
@@ -443,8 +443,8 @@
    "linhas": 152
   },
   "supabase/functions": {
-   "arquivos": 71,
-   "linhas": 9654
+   "arquivos": 73,
+   "linhas": 9867
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -167,7 +167,7 @@
   {
    "arquivo": "scripts/db-audit/consultas.sql",
    "descricao": null,
-   "linhas": 367,
+   "linhas": 383,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

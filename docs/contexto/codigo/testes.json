@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 579,
+ "total": 580,
  "por_tipo": {
-  "contrato": 3,
+  "contrato": 4,
   "e2e": 4,
   "pytest": 2,
   "unit": 568
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 552
+   "arquivos": 553
   },
   {
    "padrao": "outro",
@@ -5333,6 +5333,16 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+   "tipo": "contrato",
+   "linhas": 79,
+   "testa": [
+    "supabase/functions/_shared/contracts/trail-recommendations.ts",
+    "supabase/functions/trail-recommendations/recomendacoes.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "tests/auth-flow.spec.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -5823,9 +5833,11 @@
   "supabase/functions/_shared/contracts/_testkit.ts": 3,
   "supabase/functions/_shared/contracts/index.ts": 1,
   "supabase/functions/_shared/contracts/send-campaign-push.ts": 1,
+  "supabase/functions/_shared/contracts/trail-recommendations.ts": 1,
   "supabase/functions/_shared/contracts/webhook-dispatcher.ts": 1,
   "supabase/functions/_shared/validation.ts": 2,
-  "supabase/functions/admin-alerts/uxRegression.ts": 1
+  "supabase/functions/admin-alerts/uxRegression.ts": 1,
+  "supabase/functions/trail-recommendations/recomendacoes.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -6041,7 +6053,6 @@
    "reward-approval-review",
    "security-weekly-digest",
    "send-campaign-push",
-   "trail-recommendations",
    "verify-ip",
    "webhook-dispatcher",
    "webhook-health-monitor",

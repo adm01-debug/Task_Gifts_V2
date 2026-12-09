@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b132498f6163644c8450c36ba5fc68a1aba5d4f1",
+  "sha": "876e0c429c98b8d10ba87abe05558652363cb654",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 16:05 UTC",
-  "files_total": 2206,
-  "code_files": 2080,
-  "code_lines": 351479
+  "generated_at": "2026-12-09 17:01 UTC",
+  "files_total": 2208,
+  "code_files": 2082,
+  "code_lines": 351708
  },
  "version": "1.3.2",
- "facts_hash": "a573973b8710a0c7",
+ "facts_hash": "f36e09e3b7ccce6b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 868,
+   ".ts": 870,
    ".tsx": 821,
    ".sql": 355,
    ".mjs": 28,
@@ -52733,14 +52733,10 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [
-     "AI gateway error",
-     "No content in AI response",
      "OPENROUTER_API_KEY is not configured"
     ],
     "side_effects": [],
@@ -56674,7 +56670,7 @@
   {
    "module": "scripts",
    "files": 45,
-   "lines": 18197,
+   "lines": 18213,
    "tables": [
     "a",
     "contacts",
@@ -58198,8 +58194,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 71,
-   "lines": 9654,
+   "files": 73,
+   "lines": 9867,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -58363,6 +58359,8 @@
     "supabase/functions/security-weekly-digest/index.ts",
     "supabase/functions/send-campaign-push/index.ts",
     "supabase/functions/trail-recommendations/index.ts",
+    "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "supabase/functions/trail-recommendations/recomendacoes.ts",
     "supabase/functions/verify-ip/index.ts",
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/webhook-health-monitor/index.ts",
@@ -62658,8 +62656,7 @@
     "supabase/functions/ai-course-builder/index.ts",
     "supabase/functions/churn-prediction/index.ts",
     "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/reward-approval-review/index.ts",
-    "supabase/functions/trail-recommendations/index.ts"
+    "supabase/functions/reward-approval-review/index.ts"
    ]
   },
   "dynamic_from": [
@@ -67616,14 +67613,6 @@
    {
     "file": "supabase/functions/error-budget-monitor/index.ts",
     "msg": ";\n    const serviceRole = Deno.env.get("
-   },
-   {
-    "file": "supabase/functions/trail-recommendations/index.ts",
-    "msg": "AI gateway error"
-   },
-   {
-    "file": "supabase/functions/trail-recommendations/index.ts",
-    "msg": "No content in AI response"
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
@@ -89255,6 +89244,18 @@
     "file": "supabase/functions/trail-recommendations/index.ts",
     "field": "role",
     "value": "system",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/index.ts",
+    "field": "role",
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/index.ts",
+    "field": "role",
+    "value": "assistant",
     "kind": "escreve"
    },
    {
@@ -115258,6 +115259,50 @@
     "name": "envelope para v2 é aditivo: id/occurred_at/metadata só quando informados"
    },
    {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "trail-recommendations — parsing da resposta do modelo"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "extrai o JSON de um bloco markdown"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "devolve o texto puro quando nao ha bloco"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "trail-recommendations — normalizacao para o contrato"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "corrige prioridade sem acento para o enum do contrato"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "preenche skillGap ausente e mantem a resposta valida no contrato"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "nao mexe em resposta que nao tem lista de recomendacoes"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "trail-recommendations — reserva heuristica quando a IA falha"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "coloca a trilha do departamento primeiro, com prioridade alta"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "respeita o teto de 5 recomendacoes"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "a reserva atende ao contrato — o front nunca recebe formato invalido"
+   },
+   {
     "file": "tests/auth-flow.spec.ts",
     "name": "Autenticação e Proteção de Rotas 10/10"
    },
@@ -130448,7 +130493,8 @@
       "compara:src/components/AICoachDialog.tsx",
       "compara:src/hooks/useAICoach.ts",
       "escreve:src/hooks/useAICoach.ts",
-      "escreve:supabase/functions/_shared/contracts/_fixtures/index.ts"
+      "escreve:supabase/functions/_shared/contracts/_fixtures/index.ts",
+      "escreve:supabase/functions/trail-recommendations/index.ts"
      ],
      "user": [
       "compara:src/components/AICoachDialog.tsx",
@@ -148489,7 +148535,7 @@
   },
   "scripts/db-audit/consultas.sql": {
    "path": "scripts/db-audit/consultas.sql",
-   "lines": 367,
+   "lines": 383,
    "temporal": [
     "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,"
    ]
@@ -193331,7 +193377,7 @@
   },
   "supabase/functions/trail-recommendations/index.ts": {
    "path": "supabase/functions/trail-recommendations/index.ts",
-   "lines": 303,
+   "lines": 341,
    "tables": [
     {
      "table": "user_roles",
@@ -193402,23 +193448,28 @@
      "xp_reward"
     ]
    },
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
     "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "AI gateway error",
-    "No content in AI response",
     "OPENROUTER_API_KEY is not configured"
    ],
    "status_values": [
     {
      "field": "role",
      "value": "system",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "assistant",
      "kind": "escreve"
     },
     {
@@ -193437,6 +193488,35 @@
     "manager"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts": {
+   "path": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "trail-recommendations — parsing da resposta do modelo",
+    "extrai o JSON de um bloco markdown",
+    "devolve o texto puro quando nao ha bloco",
+    "trail-recommendations — normalizacao para o contrato",
+    "corrige prioridade sem acento para o enum do contrato",
+    "preenche skillGap ausente e mantem a resposta valida no contrato",
+    "nao mexe em resposta que nao tem lista de recomendacoes",
+    "trail-recommendations — reserva heuristica quando a IA falha",
+    "coloca a trilha do departamento primeiro, com prioridade alta",
+    "respeita o teto de 5 recomendacoes",
+    "a reserva atende ao contrato — o front nunca recebe formato invalido"
+   ]
+  },
+  "supabase/functions/trail-recommendations/recomendacoes.ts": {
+   "path": "supabase/functions/trail-recommendations/recomendacoes.ts",
+   "lines": 96,
+   "exports": [
+    "interface TrilhaDisponivel",
+    "function extrairJson",
+    "function normalizarRespostaModelo",
+    "function montarRecomendacoesHeuristicas"
+   ],
+   "doc": "Lógica pura da trail-recommendations: parsing da resposta do modelo, normalização para o contrato e recomendação heurística de reserva. Fora do index.ts para poder ser testada sem subir o servidor HTTP."
   },
   "supabase/functions/verify-ip/index.ts": {
    "path": "supabase/functions/verify-ip/index.ts",
@@ -195438,10 +195518,49 @@
   }
  },
  "git": {
-  "sha": "b132498f6163644c8450c36ba5fc68a1aba5d4f1",
+  "sha": "876e0c429c98b8d10ba87abe05558652363cb654",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "876e0c4",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)",
+    "files": [
+     "supabase/functions/trail-recommendations/index.ts",
+     "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+     "supabase/functions/trail-recommendations/recomendacoes.ts"
+    ]
+   },
+   {
+    "sha": "74b9b80",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/vercel-deploy.md"
+    ]
+   },
+   {
+    "sha": "1c9c4ef",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)",
+    "files": [
+     "scripts/db-audit/consultas.sql"
+    ]
+   },
+   {
+    "sha": "eb23d27",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "b132498",
     "date": "2026-12-09",
@@ -195832,69 +195951,24 @@
      "src/test/skipLinksCincoRotas.test.tsx",
      "src/test/telasDiarias177.test.tsx"
     ]
-   },
-   {
-    "sha": "496ba9e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(perfil): aba de reconhecimentos enviados com exclusao confirmada (#665)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/ProfileKudosSection.tsx",
-     "src/test/perfilKudosEnviados.test.tsx"
-    ]
-   },
-   {
-    "sha": "9de05f9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(auditoria): filtro por ação consulta o banco em vez dos 500 recentes (#664)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/hooks/useAudit.ts",
-     "src/pages/AuditLogs.tsx",
-     "src/test/auditLogsPaginacaoUrl.test.tsx",
-     "src/test/auditoriaFiltroAcao.test.tsx"
-    ]
-   },
-   {
-    "sha": "bdf91f9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(campanha): linhas recusadas na importação com motivo (#661)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-     "src/components/campaigns/CampaignImportHistory.tsx",
-     "src/hooks/useCampaignImports.ts",
-     "src/test/campaignImportErros.test.tsx"
-    ]
-   },
-   {
-    "sha": "8b73070",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(perfil): atividade recente busca os eventos do proprio usuario (#662)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/profile/ProfileActivityTimeline.tsx",
-     "src/test/perfilAtividadeUsuario.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    19
+    15
    ],
    [
     "docs/estado/02-componentes.md",
-    15
+    14
    ],
    [
     "src/integrations/supabase/types.ts",
     6
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    2
    ],
    [
     "src/pages/Duels.tsx",
@@ -195921,6 +195995,30 @@
     2
    ],
    [
+    "supabase/functions/trail-recommendations/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    1
+   ],
+   [
+    "supabase/functions/trail-recommendations/recomendacoes.ts",
+    1
+   ],
+   [
+    "AGENTS.md",
+    1
+   ],
+   [
+    "docs/agentes/vercel-deploy.md",
+    1
+   ],
+   [
+    "scripts/db-audit/consultas.sql",
+    1
+   ],
+   [
     "src/components/duels/DuelCard.tsx",
     1
    ],
@@ -195934,34 +196032,6 @@
    ],
    [
     "src/test/duelsService.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edge-functions.yml",
-    1
-   ],
-   [
-    "src/services/leaguesService.ts",
-    1
-   ],
-   [
-    "src/test/leaguesService.test.ts",
-    1
-   ],
-   [
-    "src/test/profilesServiceEconomyKind.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/leagues.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
     1
    ]
   ]
