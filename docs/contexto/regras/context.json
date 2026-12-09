@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "274a4319d19e763b0fca4a47f83a04e3cb1bb352",
+  "sha": "e841d9254860bedd82a884992dc4cb515e46e5b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 00:48 UTC",
-  "files_total": 2151,
-  "code_files": 2025,
-  "code_lines": 345384
+  "generated_at": "2026-12-09 01:15 UTC",
+  "files_total": 2152,
+  "code_files": 2026,
+  "code_lines": 345414
  },
  "version": "1.3.2",
- "facts_hash": "cf131d90f15c6cca",
+ "facts_hash": "7de2ab644a645dd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -201,7 +201,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 854,
+   ".ts": 855,
    ".tsx": 788,
    ".sql": 347,
    ".mjs": 28,
@@ -55970,7 +55970,7 @@
   {
    "module": "src/components",
    "files": 497,
-   "lines": 87568,
+   "lines": 87571,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57148,8 +57148,8 @@
   },
   {
    "module": "src/test",
-   "files": 518,
-   "lines": 66949,
+   "files": 519,
+   "lines": 66976,
    "tables": [
     "enps_responses",
     "kudos",
@@ -109961,6 +109961,26 @@
     "name": "severity=${sev} + time=${time} filter works"
    },
    {
+    "file": "src/test/temaClaroGoalCard.test.ts",
+    "name": "GoalCard usa tokens de tema, não paleta dark-only"
+   },
+   {
+    "file": "src/test/temaClaroGoalCard.test.ts",
+    "name": "não usa cores de texto fixas do tema escuro"
+   },
+   {
+    "file": "src/test/temaClaroGoalCard.test.ts",
+    "name": "não usa cor de fundo fixa nem branco translúcido"
+   },
+   {
+    "file": "src/test/temaClaroGoalCard.test.ts",
+    "name": "EngagementCharts rotula as recomendações estáticas"
+   },
+   {
+    "file": "src/test/temaClaroGoalCard.test.ts",
+    "name": "avisa que as recomendações não são análise deste relatório"
+   },
+   {
     "file": "src/test/templateMetaDesfazer.test.tsx",
     "name": "exclusao de template com desfazer (etapa 71)"
    },
@@ -151877,7 +151897,7 @@
   },
   "src/components/engagement/EngagementCharts.tsx": {
    "path": "src/components/engagement/EngagementCharts.tsx",
-   "lines": 154,
+   "lines": 157,
    "exports": [
     "const StatCard",
     "const ChartCard",
@@ -185544,6 +185564,18 @@
     "severity=${sev} + time=${time} filter works"
    ]
   },
+  "src/test/temaClaroGoalCard.test.ts": {
+   "path": "src/test/temaClaroGoalCard.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "GoalCard usa tokens de tema, não paleta dark-only",
+    "não usa cores de texto fixas do tema escuro",
+    "não usa cor de fundo fixa nem branco translúcido",
+    "EngagementCharts rotula as recomendações estáticas",
+    "avisa que as recomendações não são análise deste relatório"
+   ]
+  },
   "src/test/templateMetaDesfazer.test.tsx": {
    "path": "src/test/templateMetaDesfazer.test.tsx",
    "lines": 107,
@@ -192590,10 +192622,22 @@
   }
  },
  "git": {
-  "sha": "274a4319d19e763b0fca4a47f83a04e3cb1bb352",
+  "sha": "e841d9254860bedd82a884992dc4cb515e46e5b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e841d92",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/engagement/EngagementCharts.tsx",
+     "src/components/goals/GoalCard.tsx",
+     "src/test/temaClaroGoalCard.test.ts"
+    ]
+   },
    {
     "sha": "274a431",
     "date": "2026-12-08",
@@ -192964,22 +193008,12 @@
      "src/components/navigation/PageShell.tsx",
      "src/test/botaoAtualizarA10.test.tsx"
     ]
-   },
-   {
-    "sha": "d107073",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): rodape do formulario fixo na base dos dialogos (etapa 162) (#613)",
-    "files": [
-     "src/components/ui/dialog.tsx",
-     "src/test/rodapeFixoFormulario162.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    3
+    4
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -193054,7 +193088,7 @@
     2
    ],
    [
-    "src/components/dashboard/DashboardFooter.tsx",
+    "src/components/engagement/EngagementCharts.tsx",
     1
    ]
   ]

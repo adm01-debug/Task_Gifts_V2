@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "274a4319d19e763b0fca4a47f83a04e3cb1bb352",
+  "commit": "e841d9254860bedd82a884992dc4cb515e46e5b7",
   "branch": "main",
-  "data_commit": "2026-12-08T21:43:45-03:00",
+  "data_commit": "2026-12-08T22:04:17-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e841d92",
+    "data": "2026-12-08",
+    "assunto": "fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)"
+   },
    {
     "sha": "274a431",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "2067fb4",
     "data": "2026-12-07",
     "assunto": "feat(ux): dados atualizados ao voltar do segundo plano (etapa 171) (#628)"
-   },
-   {
-    "sha": "9570a9f",
-    "data": "2026-12-07",
-    "assunto": "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)"
    }
   ],
-  "arquivos_mudados_7d": 2195,
+  "arquivos_mudados_7d": 2196,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/quiz",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2140,
-  "arquivos_codigo": 1672,
-  "linhas_codigo": 297801,
+  "arquivos_total": 2141,
+  "arquivos_codigo": 1673,
+  "linhas_codigo": 297831,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 546,
+  "testes": 547,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 497,
-   "linhas": 87568
+   "linhas": 87571
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 518,
-   "linhas": 66949
+   "arquivos": 519,
+   "linhas": 66976
   },
   "src/types": {
    "arquivos": 2,
