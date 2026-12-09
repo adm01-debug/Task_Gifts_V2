@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
 const h = vi.hoisted(() => {
-  const state: any = { rpc: new Map(), rpcArgs: [], error: null };
+  const state: any = { rpc: new Map(), rpcArgs: [], error: null, batalha: null, erroBatalha: null };
   return { state };
 });
 
@@ -12,7 +12,16 @@ vi.mock("@/integrations/supabase/client", () => ({
       return Promise.resolve({ data: h.state.rpc.get(n) ?? null, error: h.state.error });
     },
     from: () => {
-      const b: any = { select() { return b; }, eq() { return b; }, order() { return b; }, then(f: any) { return Promise.resolve({ data: [], error: null }).then(f); } };
+      const b: any = {
+        select() { return b; },
+        eq() { return b; },
+        lte() { return b; },
+        gte() { return b; },
+        order() { return b; },
+        limit() { return b; },
+        maybeSingle() { return Promise.resolve({ data: h.state.batalha, error: h.state.erroBatalha }); },
+        then(f: any) { return Promise.resolve({ data: [], error: null }).then(f); },
+      };
       return b;
     },
   },
@@ -25,6 +34,8 @@ describe("bossBattleService.dealDamage", () => {
     h.state.rpc.clear();
     h.state.rpcArgs.length = 0;
     h.state.error = null;
+    h.state.batalha = null;
+    h.state.erroBatalha = null;
     svc = (await import("@/services/bossBattleService")).bossBattleService;
   });
 
@@ -81,6 +92,8 @@ describe("bossBattleService.settle", () => {
     h.state.rpc.clear();
     h.state.rpcArgs.length = 0;
     h.state.error = null;
+    h.state.batalha = null;
+    h.state.erroBatalha = null;
     svc = (await import("@/services/bossBattleService")).bossBattleService;
   });
 
@@ -107,6 +120,8 @@ describe("bossBattleService.leaderboard", () => {
     h.state.rpc.clear();
     h.state.rpcArgs.length = 0;
     h.state.error = null;
+    h.state.batalha = null;
+    h.state.erroBatalha = null;
     svc = (await import("@/services/bossBattleService")).bossBattleService;
   });
 
@@ -129,5 +144,45 @@ describe("bossBattleService.leaderboard", () => {
   it("erro propaga para a tela poder avisar", async () => {
     h.state.error = { message: "sem permissão" };
     await expect(svc.leaderboard("b1")).rejects.toBeTruthy();
+  });
+});
+
+describe("registrarDanoNoChefao", () => {
+  let registrar: typeof import("@/services/bossBattleService").registrarDanoNoChefao;
+  beforeEach(async () => {
+    h.state.rpc.clear();
+    h.state.rpcArgs.length = 0;
+    h.state.error = null;
+    h.state.batalha = null;
+    h.state.erroBatalha = null;
+    registrar = (await import("@/services/bossBattleService")).registrarDanoNoChefao;
+  });
+
+  it("acha a batalha em andamento e golpeia com dedupe do evento", async () => {
+    h.state.batalha = { id: "b1" };
+    h.state.rpc.set("deal_boss_damage", { applied: 25, wasted: 0, defeated: false, duplicate: false });
+
+    const r = await registrar({ source: "trail_completion", sourceId: "m1" });
+
+    expect(r?.applied).toBe(25);
+    expect(h.state.rpcArgs[0].args).toMatchObject({
+      _battle_id: "b1",
+      _source: "trail_completion",
+      _dedupe_key: "trail_completion:m1",
+      _source_id: "m1",
+    });
+  });
+
+  it("sem batalha em andamento não chama a RPC", async () => {
+    const r = await registrar({ source: "quiz", sourceId: "q1" });
+
+    expect(r).toBeNull();
+    expect(h.state.rpcArgs).toHaveLength(0);
+  });
+
+  it("falha do chefe não derruba a conclusão que gerou o golpe", async () => {
+    h.state.erroBatalha = { message: "offline" };
+
+    await expect(registrar({ source: "attendance", sourceId: "a1" })).resolves.toBeNull();
   });
 });

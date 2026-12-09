@@ -101,6 +101,43 @@ export interface BossBattleDraftPayload {
   status: Extract<BossBattleStatus, "draft" | "running">;
 }
 
+/**
+ * Liga os eventos reais do app (trilha, tarefa, presenca, quiz) ao dano do
+ * chefao. A RPC `deal_boss_damage` nasceu junto com o modulo, mas nada a
+ * chamava: a barra de HP nunca descia. Best-effort — falha aqui nunca derruba
+ * a conclusao que gerou o golpe.
+ */
+export async function registrarDanoNoChefao(params: {
+  source: Exclude<BossDamageSource, "manual">;
+  sourceId: string;
+  multiplier?: number;
+  dedupeKey?: string;
+}): Promise<DealDamageResult | null> {
+  try {
+    const agora = new Date().toISOString();
+    const { data, error } = await supabase
+      .from("boss_battles")
+      .select("id")
+      .eq("status", "running")
+      .lte("starts_at", agora)
+      .gte("ends_at", agora)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (error || !data?.id) return null;
+    return await bossBattleService.dealDamage({
+      battleId: String(data.id),
+      source: params.source,
+      sourceId: params.sourceId,
+      multiplier: params.multiplier,
+      dedupeKey: params.dedupeKey ?? `${params.source}:${params.sourceId}`,
+    });
+  } catch (erro) {
+    logger.warn("Chefao indisponivel ao aplicar dano", String(erro));
+    return null;
+  }
+}
+
 export const bossBattleService = {
   async list(): Promise<BossBattle[]> {
     const { data, error } = await supabase

@@ -48,7 +48,7 @@ vi.mock("@/integrations/supabase/client", () => {
 });
 vi.mock("@/services/auditService", () => ({ auditService: { log: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/notificationsService", () => ({ notificationsService: { create: vi.fn().mockResolvedValue(undefined) } }));
-vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn() } }));
+vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn(), error: vi.fn(), warn: vi.fn() } }));
 vi.mock("@/services/profilesService", () => ({ profilesService: { addXp: vi.fn().mockResolvedValue({ earned: 15, already: false }) } }));
 vi.mock("@/services/missionsService", () => ({ missionsService: { incrementByMetricKey: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/achievementsService", () => ({ achievementsService: { checkStreakAchievements: vi.fn() } }));

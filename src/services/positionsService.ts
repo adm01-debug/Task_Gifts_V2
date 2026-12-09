@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { usuarioDaSessao } from "@/lib/authSessao";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 type PositionInsert = Database["public"]["Tables"]["positions"]["Insert"];
 type TaskTemplateInsert = Database["public"]["Tables"]["position_task_templates"]["Insert"];
@@ -328,6 +329,11 @@ export const positionsService = {
     });
     
     if (error) throw error;
+    // Chefao departamental: tarefa entregue e uma das fontes de dano; recusa
+    // e retrabalho nao golpeiam o chefe.
+    if (status === 'on_time' || status === 'late') {
+      void registrarDanoNoChefao({ source: 'task_score', sourceId: taskScoreId });
+    }
      return data as unknown as { success: boolean; xp_earned?: number; coins_earned?: number; xp_penalty?: number };
   },
 

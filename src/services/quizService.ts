@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
 import { usuarioDaSessao } from "@/lib/authSessao";
+import { registrarDanoNoChefao } from "./bossBattleService";
 
 export interface QuizScore {
   id: string;
@@ -57,6 +58,9 @@ export const quizService = {
     if (error) {
       throw error;
     }
+
+    // Chefao departamental: quiz respondido e uma das fontes de dano.
+    void registrarDanoNoChefao({ source: 'quiz', sourceId: String(score.id) });
 
     return score;
   },

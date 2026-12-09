@@ -513,7 +513,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | behavioralBadgesService | ✅ | `src/hooks/useBehavioralBadges.ts` → `src/components/BehavioralBadgesWidget.tsx` | (barrel) | `src/services/behavioralBadgesService.ts:1-3` | Arquivo é só `export *` de `src/services/behavioralBadges/{types,badges,index}.ts` (fora deste lote) |
 | bingoService | ✅ | `src/hooks/useBingo.ts` | T: bingo_marks; RPC: get_or_create_bingo_card, sync_bingo_card | `src/services/bingoService.ts:68,79,89` | — |
 | boardTrailService | ✅ | `src/hooks/useBoardTrail.ts` | T: board_trails, board_player_states, quiz_questions (+quiz_options); RPC: advance_board_trail, resolve_board_challenge, get_board_trail_leaderboard, get_board_challenge_stats, save_board_trail, delete_board_trail, list_stuck_board_players, unblock_board_players | `src/services/boardTrailService.ts:102,117,145,171,188,225,240,254,267,299,319,331,349` | Gabarito não trafega (`:190` seleciona `quiz_options(id,text,order_index)` sem `is_correct`) — correto |
-| bossBattleService | 🟨 | `src/pages/BossBattlePage.tsx`, `src/hooks/useBossBattles.ts` | T: boss_battles, boss_battle_damage; RPC: deal_boss_damage, settle_boss_battle, get_boss_battle_leaderboard | `src/services/bossBattleService.ts:107,124,154,167,179,201,224,242` | **`dealDamage` (`:193`) não tem nenhum chamador em `src/`** — a mecânica central de dano nunca é acionada pela aplicação; a RPC existe mas está órfã |
+| bossBattleService | ✅ | `src/components/boss/BossDamageSourcesCard.tsx`, `src/hooks/useBossBattles.ts`, `src/pages/BossBattlePage.tsx`, `src/services/attendanceService.ts`, `src/services/positionsService.ts`, `src/services/quizService.ts`, `src/services/trailsService.ts` | T: boss_battles, boss_battle_damage; RPC: deal_boss_damage, settle_boss_battle, get_boss_battle_leaderboard | `src/services/bossBattleService.ts:110,142,159,189,202,214,230,260,278` | Dano ligado aos eventos reais: `registrarDanoNoChefao` (`:110`) acha a batalha `running` e chama `deal_boss_damage` com dedupe por evento, acionado por módulo de trilha concluído, tarefa entregue, ponto batido e quiz gravado. Best-effort: falha do chefe nao derruba a conclusao que gerou o golpe |
 | bossWinRateGoalService | ✅ | `src/hooks/useBossWinRateGoals.ts` | T: boss_win_rate_goals; RPC: run_boss_win_rate_alerts | `src/services/bossWinRateGoalService.ts:57,83,89,90,93,111,127` | `save` faz select-then-insert/update para o caso global (`:82-95`) — corrida pode duplicar |
 | campaignImportService | 🟨 | `src/pages/CampaignTeamRanking.tsx`, `src/hooks/useCampaignImports.ts`, 2 componentes | T: campaign_result_imports, campaign_result_rows; RPC: admin_profile_directory, apply_campaign_import, revert_campaign_import | `src/services/campaignImportService.ts:61,66,79,119,155,167,174,181,222` | `const db = supabase as any` (`:61`) desliga a tipagem do PostgREST em todo o arquivo. `:190` e `:259` engolem erro e devolvem `[]` (importação parece vazia em vez de falhar). `resolveParsed` (`:85`) e `listRows` (`:195`) sem chamador |
 | campaignTeamsService | 🟨 | `src/hooks/useCampaignTeams.ts`, `useCampaignTeamsDashboard.ts`, `CampaignTeamSplitTrail.tsx` | T: campaign_teams, campaign_team_members, campaign_team_split_batches, campaign_team_split_entries; V: profiles_public; RPC: recalc_campaign_teams, award_campaign_team_split, revert_campaign_team_split | `src/services/campaignTeamsService.ts:108,114,135,157,175,184,203,213,224,241,250,261,270,278,295,314` | `const db = supabase as any` (`:108`). 5 catches devolvem `[]`/Map vazio (`:122,142,167,196,287,304`) — erro de RLS vira "sem equipes". `listMembers` (`:184`) ignora erro do fetch de perfis |
@@ -583,7 +583,6 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 |---|---|---|
 | `src/services/feedback360Service.ts` | 213 | `grep -rn "feedback360" src tests` (excluindo o próprio arquivo) → **0 resultados**. Todas as 10 funções mortas | **REMOVIDO nesta rodada** — duplicata morta, não funcionalidade pendente: o 360 em produção é `feedbackService.ts` (schema A: `feedback_cycles`/`feedback_requests`/`feedback_responses`) servindo a rota `/feedback`. As tabelas do schema B (`feedback_questions`/`feedback_evaluations`/`feedback_results`) ficam **sem nenhum consumidor** e com `WITH CHECK (true)` nos INSERTs de `feedback_evaluations`/`feedback_results` → candidatas a DROP (DDL, regra 8, aguarda o dono). |
 | `src/services/climateSurveyService.ts` (objeto de runtime) | 274 | Vivo: `src/hooks/useClimateSurveys.ts` (157L, 12 hooks) consome todos os métodos e é usado por `src/pages/ClimateSurveys.tsx:109` e `src/pages/ClimateSurveyAdmin.tsx:42`. `PILLAR_LABELS` (`:55`) e o type `ClimatePillar` (`:5`) continuam importados por 6 componentes + 3 serviços |
-| `src/services/bossBattleService.ts::dealDamage` | (método) | `grep -rn "dealDamage" src` fora do serviço → **0**. O núcleo do Boss Battle nunca é invocado |
 
 ### Métodos mortos confirmados (0 chamadores internos e externos)
 
@@ -644,9 +643,10 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
 
 ### 4. Mecânicas inteiras construídas e nunca conectadas
 
-- **Boss Battle**: `bossBattleService.dealDamage` (`src/services/bossBattleService.ts:193`) — RPC
-  `deal_boss_damage` existe na migration, o serviço existe, a página `BossBattlePage.tsx` existe, mas
-  **nenhum arquivo em `src/` chama `dealDamage`**. Nunca se causa dano.
+- **Boss Battle**: resolvido — `registrarDanoNoChefao` (`src/services/bossBattleService.ts:110`) liga
+  os eventos reais ao dano: `trailsService.completeModule`, `positionsService.completeTaskScore`,
+  `attendanceService.checkIn` e `quizService.saveScore`; cada um golpeia com dedupe por evento
+  (`fonte:sourceId`), então repetir o evento não soma dano de novo.
 - **Duelos**: `duelsService.completeDuel` (`:247`) e `updateDuelProgress` (`:226`) sem chamador —
   duelos ficam eternamente `active`, e `xp_reward`/`coin_reward` (`:16-17`) nunca são pagos por
   nenhum caminho do serviço.
