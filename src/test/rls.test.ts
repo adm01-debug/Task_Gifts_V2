@@ -6,21 +6,38 @@ import { createClient } from '@supabase/supabase-js';
 // Here we demonstrate the structure of RLS testing for different roles
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || '';
-const hasEnv = !!(supabaseUrl && supabaseAnonKey);
+const supabaseAnonKey =
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
+
+// O setup global troca a env por valores de placeholder quando não há env real
+// (ver rpcAccess.test.ts): "URL presente" não significa "banco real".
+const ehMock =
+  !supabaseUrl ||
+  !supabaseAnonKey ||
+  supabaseUrl.includes('test.supabase.co') ||
+  supabaseUrl.includes('placeholder.supabase.co') ||
+  supabaseAnonKey === 'test-anon-key' ||
+  supabaseAnonKey.includes('placeholder');
+const hasEnv = !ehMock;
 
 // Lazy initialization to avoid "supabaseKey is required" during module load
 const getAnonClient = () => {
-  if (!hasEnv) throw new Error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY');
+  if (!hasEnv) throw new Error('Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY');
   return createClient(supabaseUrl, supabaseAnonKey);
 };
 
 // Etapa 170: quando o ambiente não tem as chaves, o teste é pulado — mas o
 // pulo precisa ser visível, senão uma policy aberta para anon passa batido no
-// log do CI.
+// log do CI. `RLS_TESTS_REQUIRED=1` (step de RLS do ci.yml) transforma o pulo
+// em falha: sem isso o step ficava verde sem testar nada.
 if (!hasEnv) {
+  if (process.env.RLS_TESTS_REQUIRED === '1') {
+    throw new Error(
+      '[rls.test] RLS_TESTS_REQUIRED=1 mas o ambiente real falta (VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY) — este teste não pode ser pulado em silêncio',
+    );
+  }
   console.warn(
-    '[rls.test] pulado: VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY ausentes no ambiente',
+    '[rls.test] pulado: VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY ausentes no ambiente',
   );
 }
 

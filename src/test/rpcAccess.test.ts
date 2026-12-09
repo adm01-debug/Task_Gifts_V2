@@ -33,6 +33,11 @@ const getAnonClient = () => {
 
 // Etapa 170: o pulo tem que aparecer no log do CI.
 if (!hasEnv) {
+  if (process.env.RLS_TESTS_REQUIRED === '1') {
+    throw new Error(
+      '[rpcAccess.test] RLS_TESTS_REQUIRED=1 mas o ambiente real falta (VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY) — este teste não pode ser pulado em silêncio',
+    );
+  }
   console.warn(
     '[rpcAccess.test] pulado: VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY ausentes no ambiente',
   );
