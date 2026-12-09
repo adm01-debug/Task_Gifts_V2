@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5d6b1844fa0d85191dab41e627e9fa43055ce8a3",
+  "commit": "4a5be404ff309606cdb04c9e2cb069e94ad66061",
   "branch": "main",
-  "data_commit": "2026-12-09T15:20:52-03:00",
+  "data_commit": "2026-12-09T16:30:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a5be40",
+    "data": "2026-12-09",
+    "assunto": "test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)"
+   },
+   {
+    "sha": "8e60067",
+    "data": "2026-12-09",
+    "assunto": "docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)"
+   },
    {
     "sha": "5d6b184",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "66f144b",
     "data": "2026-12-09",
     "assunto": "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)"
-   },
-   {
-    "sha": "7b5ba9b",
-    "data": "2026-12-09",
-    "assunto": "fix(a11y): seis botões só-de-ícone ganham nome acessível (#677)"
-   },
-   {
-    "sha": "1529fc9",
-    "data": "2026-12-09",
-    "assunto": "fix(bi): dashboards executivos sem metricas inventadas (#676)"
    }
   ],
-  "arquivos_mudados_7d": 2255,
+  "arquivos_mudados_7d": 2256,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 45
+    "mudancas": 43
    },
    {
     "pasta": "src/components/campaigns",
@@ -202,15 +202,15 @@
     "mudancas": 30
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 22
-   },
-   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 22
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 20
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 20
    },
    {
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2198,
+  "arquivos_total": 2199,
   "arquivos_codigo": 1722,
-  "linhas_codigo": 302992,
+  "linhas_codigo": 303007,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -327,7 +327,7 @@
   "testes": 581,
   "workflows": 7,
   "scripts": 35,
-  "docs_md": 67
+  "docs_md": 68
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 552,
-   "linhas": 69738
+   "linhas": 69753
   },
   "src/types": {
    "arquivos": 2,

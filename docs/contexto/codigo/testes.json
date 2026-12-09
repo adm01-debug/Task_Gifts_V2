@@ -4388,12 +4388,13 @@
   {
    "arquivo": "src/test/telasDiarias177.test.tsx",
    "tipo": "unit",
-   "linhas": 190,
+   "linhas": 205,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/components/ui/tooltip.tsx",
     "src/contexts/SoundSettingsContext.tsx",
     "src/hooks/useTheme.tsx",
+    "src/lib/ipAccess.ts",
     "src/pages/Attendance.tsx",
     "src/pages/Auth.tsx",
     "src/pages/Checkins.tsx",
@@ -5636,7 +5637,7 @@
   "src/lib/goalBetStakePreview.ts": 1,
   "src/lib/goalBetUrlState.ts": 1,
   "src/lib/goalBetting.ts": 2,
-  "src/lib/ipAccess.ts": 1,
+  "src/lib/ipAccess.ts": 2,
   "src/lib/larguraDaPagina.ts": 1,
   "src/lib/lazyWithRetry.ts": 1,
   "src/lib/levels.ts": 1,

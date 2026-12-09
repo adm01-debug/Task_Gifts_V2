@@ -4,7 +4,7 @@
 |---|---|
 | nome | verify-ip |
 | status | ACTIVE |
-| versão | 10 |
+| versão | 11 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/verify-ip/index.ts |
 | import_map |  |

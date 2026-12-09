@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1796841635079,
+        "updated_at": 1796843852412,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1785958694074,
@@ -335,9 +335,9 @@
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 44
+        "version": 46
       },
       {
         "created_at": 1785958695900,
@@ -371,9 +371,9 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796843852412,
         "verify_jwt": "[REDACTED]",
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1795376892642,
@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 74
+        "version": 76
       },
       {
         "created_at": 1795376894026,
@@ -395,9 +395,9 @@
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 42
+        "version": 44
       },
       {
         "created_at": 1794660085774,
@@ -419,9 +419,9 @@
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 12
+        "version": 14
       },
       {
         "created_at": 1785958701509,
@@ -443,9 +443,9 @@
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 51
+        "version": 53
       },
       {
         "created_at": 1785958699480,
@@ -455,9 +455,9 @@
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 48
+        "version": 50
       },
       {
         "created_at": 1785958705268,
@@ -479,9 +479,9 @@
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 42
+        "version": 44
       },
       {
         "created_at": 1794660101904,
@@ -503,9 +503,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796841648634,
+        "updated_at": 1796843852412,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1794660106179,
@@ -515,9 +515,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796843852412,
         "verify_jwt": "[REDACTED]",
-        "version": 10
+        "version": 11
       },
       {
         "created_at": 1794660109565,
@@ -527,9 +527,9 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796843852412,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1795376906295,
@@ -539,9 +539,9 @@
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796839353775,
+        "updated_at": 1796844470005,
         "verify_jwt": "[REDACTED]",
-        "version": 42
+        "version": 44
       },
       {
         "created_at": 1795365661833,

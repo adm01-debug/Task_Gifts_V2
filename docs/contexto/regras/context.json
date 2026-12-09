@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d6b1844fa0d85191dab41e627e9fa43055ce8a3",
+  "sha": "4a5be404ff309606cdb04c9e2cb069e94ad66061",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 18:46 UTC",
-  "files_total": 2209,
+  "generated_at": "2026-12-09 19:52 UTC",
+  "files_total": 2210,
   "code_files": 2083,
-  "code_lines": 351806
+  "code_lines": 351821
  },
  "version": "1.3.2",
- "facts_hash": "7cf58232f68c8b2c",
+ "facts_hash": "c1b57de12ff0d112",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58016,7 +58016,7 @@
   {
    "module": "src/test",
    "files": 552,
-   "lines": 69738,
+   "lines": 69753,
    "tables": [
     "enps_responses",
     "kudos",
@@ -188255,7 +188255,7 @@
   },
   "src/test/telasDiarias177.test.tsx": {
    "path": "src/test/telasDiarias177.test.tsx",
-   "lines": 190,
+   "lines": 205,
    "is_test": true,
    "tests": [
     "Telas diárias renderizam com dados vazios (etapa 177)",
@@ -195557,10 +195557,29 @@
   }
  },
  "git": {
-  "sha": "5d6b1844fa0d85191dab41e627e9fa43055ce8a3",
+  "sha": "4a5be404ff309606cdb04c9e2cb069e94ad66061",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4a5be40",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)",
+    "files": [
+     "src/test/telasDiarias177.test.tsx"
+    ]
+   },
+   {
+    "sha": "8e60067",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)",
+    "files": [
+     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "5d6b184",
     "date": "2026-12-09",
@@ -195938,58 +195957,27 @@
      "src/hooks/useTrails.ts",
      "src/test/raspadinhaConclusaoModulo.test.tsx"
     ]
-   },
-   {
-    "sha": "07ae1dd",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/admin/ENPSTrendChart.tsx",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/test/enpsAcoesPesquisa.test.tsx"
-    ]
-   },
-   {
-    "sha": "168e841",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/admin/NineBoxMatrix.tsx",
-     "src/components/admin/ninebox/BoxDetailView.tsx",
-     "src/components/admin/ninebox/EditEvaluationDialog.tsx",
-     "src/services/nineBoxService.ts",
-     "src/test/nineBoxDistribuicao.test.tsx",
-     "src/test/nineBoxFiltroDepartamento.test.ts",
-     "src/test/nineBoxRevisao.test.tsx",
-     "src/test/nineBoxService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    10
+    8
    ],
    [
     "docs/estado/02-componentes.md",
-    9
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
     6
    ],
    [
-    "supabase/functions/trail-recommendations/index.ts",
-    3
+    "docs/pendencias/_ordem.md",
+    4
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "supabase/functions/trail-recommendations/index.ts",
     3
    ],
    [
@@ -196011,6 +195999,14 @@
    [
     "docs/estado/07-infra-ci-testes.md",
     2
+   ],
+   [
+    "src/test/telasDiarias177.test.tsx",
+    1
+   ],
+   [
+    "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
+    1
    ],
    [
     "src/components/TrailRecommendations.tsx",
@@ -196042,14 +196038,6 @@
    ],
    [
     "docs/incidente-migrate-helper.md",
-    1
-   ],
-   [
-    "docs/pendencias/06-secret-edge-allowlist-ausente.md",
-    1
-   ],
-   [
-    "src/hooks/useActivityComments.ts",
     1
    ]
   ]
