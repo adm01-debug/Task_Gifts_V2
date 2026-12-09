@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import { useQuestStats } from "@/hooks/useQuests";
 import { type Quest } from "@/services/questsService";
 
 interface QuestStatsModalProps {
@@ -18,11 +19,16 @@ interface QuestStatsModalProps {
 }
 
 export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) {
+  // Contagem do servidor (`useQuestStats`): o objeto da lista vem com as
+  // atribuicoes do momento em que a tela carregou e ficava velho depois de
+  // alguem concluir a missao.
+  const { data: stats } = useQuestStats(quest?.id ?? "");
+
   if (!quest) return null;
 
-  const totalAssignments = quest.quest_assignments?.length || 0;
-  const completedAssignments = quest.quest_assignments?.filter(a => a.completed_at)?.length || 0;
-  const completionRate = totalAssignments > 0 ? Math.round((completedAssignments / totalAssignments) * 100) : 0;
+  const totalAssignments = stats?.totalAssigned ?? quest.quest_assignments?.length ?? 0;
+  const completedAssignments = stats?.completed ?? quest.quest_assignments?.filter(a => a.completed_at)?.length ?? 0;
+  const completionRate = stats ? Math.round(stats.completionRate) : totalAssignments > 0 ? Math.round((completedAssignments / totalAssignments) * 100) : 0;
   const stepsCount = quest.quest_steps?.length || 0;
 
   return (

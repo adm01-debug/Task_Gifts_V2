@@ -157,7 +157,7 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 (`src/components/rbac/ProtectedRoute.tsx:40-129`) — sem `user` → `Navigate` para `/auth`
 (`ProtectedRoute.tsx:64-67`); com `requiredRole` → checa via `useRBAC().canAccess`
 (`ProtectedRoute.tsx:103`) e renderiza tela "Acesso Negado" (`ProtectedRoute.tsx:105-126`).
-**83 rotas declaradas · 82 componentes distintos · todos existem em `src/pages/`.**
+**84 rotas declaradas · 83 componentes distintos · todos existem em `src/pages/`.**
 
 | Rota | Componente | Guard | Existe? |
 |---|---|---|---|
@@ -210,6 +210,7 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 | `/admin` | AdminPanel | ProtectedRoute+admin | ✅ |
 | `/bi` | BIDashboard | ProtectedRoute+manager | ✅ |
 | `/goals` | Goals | ProtectedRoute (auth) | ✅ |
+| `/minhas-missoes` | MinhasMissoes | ProtectedRoute (auth) | ✅ `src/pages/MinhasMissoes.tsx` |
 | `/engajamento` | ContinuousEngagement | ProtectedRoute (auth) | ✅ |
 | `/engajamento/diagnostico` | ClimateDiagnostics | ProtectedRoute+manager | ✅ |
 | `/engajamento/opinioes` | OpinionChannel | ProtectedRoute (auth) | ✅ |
@@ -257,7 +258,7 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 - **Públicas (6 rotas / 5 componentes):** `/auth`, `/forgot-password`, `/reset-password`
   (as três com redirect para `/` se já logado, `App.tsx:219-221`), `/verificar`, `/verificar/:code`
   (sem qualquer guard, por design — comentário `App.tsx:222`), e o catch-all `*` → NotFound.
-- **Só autenticação (`ProtectedRoute` sem role): 39 rotas.**
+- **Só autenticação (`ProtectedRoute` sem role): 40 rotas.**
 - **`requiredRole="manager"`: 9 rotas** — `/manager`, `/quest-builder`, `/reports`, `/quiz/admin`,
   `/bi`, `/engajamento/diagnostico`, `/planos-acao`, `/engajamento/nr1`, `/checkins`.
 - **`requiredRole="admin"`: 29 rotas.**
@@ -314,6 +315,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | SequenceGamePage | `/sequencia` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12-17` procedimentos/histórico/submit | `get_sequence_play_set`, `submit_sequence_attempt` (existem) | — |
 | SequenceProcedureAdminPage | `/sequencia/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | `:32-37` CRUD; stats `:30` | `save_sequence_procedure`, `get_sequence_procedure_stats` (existem) | — |
 | Shop | `/loja` (auth) | ✅ IMPLEMENTADO_TOTAL | `:10` rewards+compra, `:11` saldo, `:15` service | hook→`useShop` (15 refs) | "TODOS" `:143` é rótulo de filtro, não TODO; import morto `Skeleton` `:22` |
+| MinhasMissoes | `/minhas-missoes` (auth) | ✅ IMPLEMENTADO_TOTAL | `:11-15` hooks de quests (`useMyAssignments`, `useQuestSteps`, `useUpdateQuestProgress`, `useCompleteQuest`); `:20-23` leitura; estados loading/erro/vazio | `custom_quests`, `quest_assignments`, `quest_steps`; RPC `complete_quest_assignment` | Conclusao de etapa exige todos os passos anteriores; XP/coins creditados no servidor |
 | ShopAdmin | `/loja/admin` (admin) | ✅ IMPLEMENTADO_TOTAL | casca de 56 linhas, mas delega a 3 managers reais `:4-6` / `:42`,`:46`,`:50` — RewardsManager 216 ln/9 refs, PurchasesManager 182 ln/4, PromotionsManager 221 ln/11 | via componentes | — |
 | SocialFeed | `/feed` (auth) | ✅ IMPLEMENTADO_TOTAL | `:77` feed real (100 itens), filtros por tipo/período/data `:101-131` | hook→`useSocialFeed` | imports mortos `SectionErrorBoundary` `:43`, `MobilePageLayout` `:44`, `CalendarComponent` `:42` |
 | Surveys | `/surveys` (auth) | ✅ IMPLEMENTADO_TOTAL | casca de 41 linhas `:10-41` delegando a `PulseSurveyWidget` (242 linhas, com acesso a dados) `:23` | via componente | Página em si é só layout — risco baixo, mas nenhuma lógica própria |

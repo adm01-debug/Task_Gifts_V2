@@ -1,23 +1,22 @@
 import { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Target, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { toast } from "@/components/ui/sonner";
-import { useAuth } from "@/hooks/useAuth";
-import { questsService, type Quest } from "@/services/questsService";
+import type { Quest } from "@/services/questsService";
+import { useActivateQuest, useArchiveQuest, useDeleteQuest, useMyQuests } from "@/hooks/useQuests";
 import { QuestStatsModal } from "./QuestStatsModal";
 import { QuestCard } from "./QuestCard";
+import { AtribuirQuestDialog } from "./AtribuirQuestDialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 export function QuestsList() {
   const navigate = useNavigate();
-  const { user } = useAuth();
-  const queryClient = useQueryClient();
   const [statsQuest, setStatsQuest] = useState<Quest | null>(null);
+  const [atribuirEm, setAtribuirEm] = useState<Quest | null>(null);
   const [statusFilter, setStatusFilter] = useState<"all" | "active" | "draft" | "archived">("all");
   // Busca global abre /manager?quest=<id>: a quest escolhida precisa aparecer
   // (mesmo se o filtro de status a esconderia) e ficar destacada.
@@ -25,31 +24,10 @@ export function QuestsList() {
   const questDestacada = searchParams.get("quest");
   const destacadaRef = useRef<HTMLDivElement>(null);
 
-  const { data: quests, isLoading } = useQuery({
-    queryKey: ["manager-quests", user?.id],
-    queryFn: async () => {
-      if (!user) return [];
-      return questsService.getByCreator(user.id);
-    },
-    enabled: !!user,
-  });
-
-  const updateStatusMutation = useMutation({
-    mutationFn: async ({ questId, status }: { questId: string; status: "active" | "archived" }) => {
-      if (status === "active") return questsService.activate(questId);
-      return questsService.archive(questId);
-    },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["manager-quests"] }); toast({ title: "Status atualizado!" }); },
-    onError: (error: Error) => { toast({ title: "Erro", description: error.message, variant: "destructive" }); },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: async (questId: string) => {
-      return questsService.delete(questId);
-    },
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["manager-quests"] }); toast({ title: "Quest excluída!" }); },
-    onError: (error: Error) => { toast({ title: "Erro", description: error.message, variant: "destructive" }); },
-  });
+  const { data: quests, isLoading } = useMyQuests();
+  const ativarQuest = useActivateQuest();
+  const arquivarQuest = useArchiveQuest();
+  const deleteMutation = useDeleteQuest();
 
   const filteredQuests = useMemo(
     () =>
@@ -66,8 +44,22 @@ export function QuestsList() {
   const activeCount = useMemo(() => quests?.filter(q => q.status === "active").length || 0, [quests]);
   const draftCount = useMemo(() => quests?.filter(q => q.status === "draft").length || 0, [quests]);
 
-  const handleArchive = useCallback((q: Quest) => updateStatusMutation.mutate({ questId: q.id, status: "archived" }), [updateStatusMutation]);
-  const handleActivate = useCallback((q: Quest) => updateStatusMutation.mutate({ questId: q.id, status: "active" }), [updateStatusMutation]);
+  const handleArchive = useCallback(
+    (q: Quest) =>
+      arquivarQuest.mutate(q.id, {
+        onSuccess: () => toast({ title: "Status atualizado!" }),
+        onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
+      }),
+    [arquivarQuest],
+  );
+  const handleActivate = useCallback(
+    (q: Quest) =>
+      ativarQuest.mutate(q.id, {
+        onSuccess: () => toast({ title: "Status atualizado!" }),
+        onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
+      }),
+    [ativarQuest],
+  );
   const [excluirQuest, setExcluirQuest] = useState<Quest | null>(null);
   const handleDelete = useCallback((q: Quest) => setExcluirQuest(q), []);
 
@@ -118,10 +110,10 @@ export function QuestsList() {
                   ref={destacadaRef}
                   className="rounded-xl ring-2 ring-primary/60 ring-offset-2 ring-offset-background"
                 >
-                  <QuestCard quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} />
+                  <QuestCard quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} onAssign={setAtribuirEm} />
                 </div>
               ) : (
-                <QuestCard key={quest.id} quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} />
+                <QuestCard key={quest.id} quest={quest} index={index} onViewStats={setStatsQuest} onArchive={handleArchive} onActivate={handleActivate} onDelete={handleDelete} onAssign={setAtribuirEm} />
               ),
             )}
           </AnimatePresence>
@@ -129,6 +121,11 @@ export function QuestsList() {
       )}
 
       <QuestStatsModal quest={statsQuest} open={!!statsQuest} onClose={() => setStatsQuest(null)} />
+      <AtribuirQuestDialog
+        quest={atribuirEm}
+        open={!!atribuirEm}
+        onOpenChange={(aberto) => { if (!aberto) setAtribuirEm(null); }}
+      />
       <ConfirmDialog
         open={!!excluirQuest}
         onOpenChange={(aberto) => { if (!aberto) setExcluirQuest(null); }}
@@ -141,7 +138,11 @@ export function QuestsList() {
         loadingText="Excluindo…"
         onConfirm={() => {
           if (!excluirQuest) return;
-          deleteMutation.mutate(excluirQuest.id, { onSettled: () => setExcluirQuest(null) });
+          deleteMutation.mutate(excluirQuest.id, {
+            onSuccess: () => toast({ title: "Quest excluída!" }),
+            onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
+            onSettled: () => setExcluirQuest(null),
+          });
         }}
         onCancel={() => setExcluirQuest(null)}
       />
