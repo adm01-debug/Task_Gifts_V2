@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c28eb5e008d2b699f94a2192a38cdf2d1fb6ec20",
+  "commit": "247f80671171231ae7aedaa2d4f3f25e6e330696",
   "branch": "main",
-  "data_commit": "2026-12-09T10:07:04-03:00",
+  "data_commit": "2026-12-09T10:42:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "247f806",
+    "data": "2026-12-09",
+    "assunto": "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)"
+   },
    {
     "sha": "c28eb5e",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "4f68474",
     "data": "2026-12-09",
     "assunto": "feat(auditoria): periodo no banco e trilha de alteracao de perfil (#655)"
-   },
-   {
-    "sha": "3fcfe9a",
-    "data": "2026-12-09",
-    "assunto": "fix(celebracoes): tipos reais no CelebrationManager e icone via servico (#656)"
    }
   ],
-  "arquivos_mudados_7d": 2241,
+  "arquivos_mudados_7d": 2242,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/shop-admin",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/rbac",
@@ -210,12 +210,12 @@
     "mudancas": 24
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "docs/estado/02-componentes.md",
     "mudancas": 19
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 18
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 19
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2184,
-  "arquivos_codigo": 1715,
-  "linhas_codigo": 302140,
+  "arquivos_total": 2185,
+  "arquivos_codigo": 1716,
+  "linhas_codigo": 302213,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 336,
   "cron_jobs": 41,
-  "testes": 577,
+  "testes": 578,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88365
+   "linhas": 88375
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 549,
-   "linhas": 69465
+   "arquivos": 550,
+   "linhas": 69528
   },
   "src/types": {
    "arquivos": 2,

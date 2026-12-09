@@ -5933,7 +5933,7 @@
     "RewardFormDialog"
    ],
    "export_default": null,
-   "linhas": 265,
+   "linhas": 275,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useFormTelemetry"
