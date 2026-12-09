@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)",
    "fix(ligas): credita XP semanal pelo servidor (#683)",
    "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)",
    "feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)",
-   "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)",
-   "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)"
+   "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

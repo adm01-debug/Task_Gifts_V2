@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 15:48 UTC
+
+- **edge functions** alterado (1): `dispatch-critical-alert`
+
 ## 2026-12-09 15:42 UTC
 
 - **functions** alterado (6): `public.add_league_weekly_xp(p_user_id uuid, p_xp integer)`, `public.fechar_ciclo_ligas(p_week date)`, `public.has_role(_user_id uuid, _role app_role)`, `public.initialize_avatar_defaults()`, `public.spend_coins(p_user_id uuid, p_amount integer)`, `public.unlock_avatar_item(p_item_id uuid)`

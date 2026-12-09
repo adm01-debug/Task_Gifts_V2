@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4e1cca7f45538192d9a4379b854f3a0de49d253d",
+  "commit": "1eec1c688262d9155208d022a74a5bc84f7ba146",
   "branch": "main",
-  "data_commit": "2026-12-09T12:19:46-03:00",
+  "data_commit": "2026-12-09T12:45:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1eec1c6",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)"
+   },
    {
     "sha": "4e1cca7",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "496ba9e",
     "data": "2026-12-09",
     "assunto": "feat(perfil): aba de reconhecimentos enviados com exclusao confirmada (#665)"
-   },
-   {
-    "sha": "9de05f9",
-    "data": "2026-12-09",
-    "assunto": "feat(auditoria): filtro por ação consulta o banco em vez dos 500 recentes (#664)"
    }
   ],
   "arquivos_mudados_7d": 2251,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": "src/components/mobile",
@@ -226,16 +226,16 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
    {
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 15
+   },
+   {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",

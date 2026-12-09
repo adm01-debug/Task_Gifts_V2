@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4e1cca7f45538192d9a4379b854f3a0de49d253d` (2026-12-09T12:19:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1eec1c688262d9155208d022a74a5bc84f7ba146` (2026-12-09T12:45:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -301,7 +301,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14183 nós · 37853 arestas · 1049 comunidades · grafo do commit `4e1cca7f`
+- 14183 nós · 37853 arestas · 1049 comunidades · grafo do commit `1eec1c68`
 - comunidades maiores: card.tsx (347), select.tsx (289), lucide-react (251), react (208), @tanstack/react-query (197), vitest (123), MobileBottomNav.tsx (122), cn (120), AdminPanel.tsx (112), App.tsx (108), useIsMobile (104), PageShell.tsx (104)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -314,9 +314,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/mobile/MobileBottomNav.tsx (18)
 - src/pages/Checkins.tsx (18)
 - src/components/navigation/PageShell.tsx (17)
-- src/components/GlobalSearch.tsx (16)
 - src/components/MobileDrawer.tsx (16)
-- src/pages/Profile.tsx (16)
+- src/components/GlobalSearch.tsx (15)
+- src/pages/Profile.tsx (15)
 - src/components/admin/enps/ENPSSubComponents.tsx (13)
 - src/index.css (13)
 - src/pages/IncidentMetrics.tsx (13)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `1eec1c6` fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)
 - 2026-12-09 `4e1cca7` fix(ligas): credita XP semanal pelo servidor (#683)
 - 2026-12-09 `8796ebf` fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)
 - 2026-12-09 `e467eee` feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `7b5ba9b` fix(a11y): seis botões só-de-ícone ganham nome acessível (#677)
 - 2026-12-09 `1529fc9` fix(bi): dashboards executivos sem metricas inventadas (#676)
 - 2026-12-09 `3ba4826` fix(hipo): metricas de alta performance vem das fontes reais (#675)
-- 2026-12-09 `c6449b6` feat(ranking): ranking departamental real por periodo (#674)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

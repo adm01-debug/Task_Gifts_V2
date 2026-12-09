@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "4e1cca7f45538192d9a4379b854f3a0de49d253d",
+  "sha": "1eec1c688262d9155208d022a74a5bc84f7ba146",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 15:42 UTC",
+  "generated_at": "2026-12-09 15:50 UTC",
   "files_total": 2205,
   "code_files": 2079,
   "code_lines": 351023
@@ -195119,10 +195119,19 @@
   }
  },
  "git": {
-  "sha": "4e1cca7f45538192d9a4379b854f3a0de49d253d",
+  "sha": "1eec1c688262d9155208d022a74a5bc84f7ba146",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1eec1c6",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
    {
     "sha": "4e1cca7",
     "date": "2026-12-09",
@@ -195555,23 +195564,12 @@
      "src/test/departmentWarAdminService.test.ts",
      "src/test/warDuplicar.test.tsx"
     ]
-   },
-   {
-    "sha": "1be07d3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(trilhas): histórico de gerações de trilha por IA no diálogo (#659)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/trails/AICourseBuilderDialog.tsx",
-     "src/test/aiCourseBuilderHistorico.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    21
+    20
    ],
    [
     "docs/estado/02-componentes.md",
@@ -195596,6 +195594,10 @@
    [
     "src/pages/Attendance.tsx",
     2
+   ],
+   [
+    ".github/workflows/deploy-edge-functions.yml",
+    1
    ],
    [
     "src/services/leaguesService.ts",
@@ -195643,10 +195645,6 @@
    ],
    [
     "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-liga.sql",
     1
    ]
   ]
