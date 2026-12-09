@@ -64,8 +64,11 @@ export function ComboHistory() {
   });
 
   // Calculate stats
-  const maxMultiplier = Math.max(...chartData.map((d) => d.multiplier));
-  const avgMultiplier = chartData.reduce((acc, d) => acc + d.multiplier, 0) / chartData.length;
+  const maxMultiplier = chartData.reduce((maior, d) => Math.max(maior, d.multiplier), 1.0);
+  const avgMultiplier =
+    chartData.length > 0
+      ? chartData.reduce((acc, d) => acc + d.multiplier, 0) / chartData.length
+      : 1.0;
   const totalBonusXp = chartData.reduce((acc, d) => acc + d.bonusXp, 0);
   const daysWithCombo = chartData.filter((d) => d.multiplier > 1).length;
 

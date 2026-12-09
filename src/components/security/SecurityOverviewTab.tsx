@@ -6,6 +6,7 @@ import {
   ShieldCheck, ShieldAlert, AlertTriangle, Smartphone, Monitor, Key, Users, CheckCircle, TrendingUp, Fingerprint,
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { PESOS_DA_PONTUACAO } from "@/lib/pontuacaoSeguranca";
 import { ptBR } from "date-fns/locale";
 
 interface SecurityOverviewTabProps {
@@ -44,6 +45,10 @@ export function SecurityOverviewTab({
               </div>
             </div>
             <Badge variant="outline" className={`${getScoreColor(securityScore)} border-current`}>{getScoreLabel(securityScore)}</Badge>
+            <p className="text-xs text-muted-foreground text-center">
+              MFA +{PESOS_DA_PONTUACAO.mfa}, passkeys +{PESOS_DA_PONTUACAO.passkeys}, dispositivo confiável até{" "}
+              +{PESOS_DA_PONTUACAO.dispositivosConfiadosMaximo}, sem alertas +{PESOS_DA_PONTUACAO.semAlertasAbertos}, sem falhas de login +{PESOS_DA_PONTUACAO.semFalhasDeLogin}
+            </p>
           </CardContent>
         </Card>
 
