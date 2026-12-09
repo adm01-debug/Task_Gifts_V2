@@ -5,7 +5,7 @@ const db = vi.hoisted(() => {
   const state: any = {
     filas: new Map<string, any[]>(),
     calls: [] as any[],
-    respostaRpc: null as any,
+    respostaRpc: null as { data: unknown; error: unknown } | null,
   };
   const proxima = (tabela: string) => {
     const f = state.filas.get(tabela);
@@ -25,14 +25,14 @@ const db = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
-    rpc: (nome: string, args: any) => {
+    rpc: (nome: string, args: unknown) => {
       state.calls.push({ op: "rpc", args: [nome, args], tabela: "rpc" });
       return Promise.resolve(state.respostaRpc ?? { data: null, error: null });
     },
-    responderRpc: (r: any) => { state.respostaRpc = r; },
+    responderRpc: (r: { data: unknown; error: unknown }) => { state.respostaRpc = r; },
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
     daTabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
-    rpcs: () => state.calls.filter((c: any) => c.op === "rpc") as Array<{ args: any[] }>,
+    rpcs: () => state.calls.filter((c: any) => c.op === "rpc") as Array<{ args: unknown[] }>,
   };
 });
 
