@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "46b49c215279f2e2acb845e21b7f205b8e838dbf",
+  "sha": "062a6d19ae78fdfcc0f98e14cb0c225f1c7768f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 20:10 UTC",
-  "files_total": 2210,
-  "code_files": 2083,
-  "code_lines": 351843
+  "generated_at": "2026-12-09 20:37 UTC",
+  "files_total": 2211,
+  "code_files": 2084,
+  "code_lines": 351917
  },
  "version": "1.3.2",
- "facts_hash": "e778b5e674aa5cab",
+ "facts_hash": "a23ac4031785221f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 870,
-   ".tsx": 822,
+   ".tsx": 823,
    ".sql": 355,
    ".mjs": 28,
    ".py": 5,
@@ -56836,7 +56836,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88415,
+   "lines": 88443,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58015,8 +58015,8 @@
   },
   {
    "module": "src/test",
-   "files": 552,
-   "lines": 69775,
+   "files": 553,
+   "lines": 69815,
    "tables": [
     "enps_responses",
     "kudos",
@@ -58195,7 +58195,7 @@
   {
    "module": "supabase/functions",
    "files": 73,
-   "lines": 9871,
+   "lines": 9877,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -63731,7 +63731,7 @@
     "file": "supabase/functions/_shared/contracts/trail-recommendations.ts",
     "name": "TrailRecommendationsResponseSchema",
     "kind": "object",
-    "body": "{ recommendations: z.array(TrailRecommendationSchema), analysis: z.object({ strengths: z.array(z.string()), gaps: z.array(z.string()), nextSteps: z.string(), }).partial().optional(), }",
+    "body": "{ /** * Origem da lista: \"ia\" quando o modelo respondeu, \"heuristica\" quando o provedor * falhou e a edge caiu na reserva local. A tela precisa mostrar essa diferença * (src/components/TrailRecommendations.tsx e CompetencyRecommendationsDialog.tsx). */ source: z.enum([\"ia\", \"heuristica\"]).optional(), recommendations: z.array(TrailRecommendationSchema), analysis: z.object({ strengths: z.array(z.string()), gaps: z.array(z.string()), nextSteps: z.string(), }).partial().optional(), }",
     "refines": [],
     "chain": []
    },
@@ -97810,6 +97810,18 @@
    {
     "file": "src/test/comboService.test.ts",
     "name": "registrar ação apenas devolve o estado do dia, sem gravar"
+   },
+   {
+    "file": "src/test/competencyRecommendationsFonte.test.tsx",
+    "name": "CompetencyRecommendationsDialog — aviso de fonte"
+   },
+   {
+    "file": "src/test/competencyRecommendationsFonte.test.tsx",
+    "name": "avisa o gestor quando a resposta veio da heuristica"
+   },
+   {
+    "file": "src/test/competencyRecommendationsFonte.test.tsx",
+    "name": "nao avisa quando a resposta veio da IA"
    },
    {
     "file": "src/test/competencyService.test.ts",
@@ -151295,7 +151307,7 @@
   },
   "src/components/TrailRecommendations.tsx": {
    "path": "src/components/TrailRecommendations.tsx",
-   "lines": 286,
+   "lines": 293,
    "exports": [
     "function TrailRecommendations"
    ],
@@ -154704,7 +154716,7 @@
   },
   "src/components/manager/CompetencyRecommendationsDialog.tsx": {
    "path": "src/components/manager/CompetencyRecommendationsDialog.tsx",
-   "lines": 164,
+   "lines": 177,
    "exports": [
     "function CompetencyRecommendationsDialog"
    ]
@@ -154874,7 +154886,7 @@
   },
   "src/components/manager/TeamCompetencyDashboard.tsx": {
    "path": "src/components/manager/TeamCompetencyDashboard.tsx",
-   "lines": 211,
+   "lines": 219,
    "exports": [
     "function TeamCompetencyDashboard"
    ],
@@ -181860,6 +181872,16 @@
     "registrar ação apenas devolve o estado do dia, sem gravar"
    ]
   },
+  "src/test/competencyRecommendationsFonte.test.tsx": {
+   "path": "src/test/competencyRecommendationsFonte.test.tsx",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "CompetencyRecommendationsDialog — aviso de fonte",
+    "avisa o gestor quando a resposta veio da heuristica",
+    "nao avisa quando a resposta veio da IA"
+   ]
+  },
   "src/test/competencyService.test.ts": {
    "path": "src/test/competencyService.test.ts",
    "lines": 127,
@@ -191293,7 +191315,7 @@
   },
   "supabase/functions/_shared/contracts/trail-recommendations.ts": {
    "path": "supabase/functions/_shared/contracts/trail-recommendations.ts",
-   "lines": 37,
+   "lines": 43,
    "exports": [
     "const TrailRecommendationsRequestSchema",
     "const TrailRecommendationSchema",
@@ -191318,7 +191340,7 @@
     {
      "name": "TrailRecommendationsResponseSchema",
      "kind": "object",
-     "body": "{ recommendations: z.array(TrailRecommendationSchema), analysis: z.object({ strengths: z.array(z.string()), gaps: z.array(z.string()), nextSteps: z.string(), }).partial().optional(), }",
+     "body": "{ /** * Origem da lista: \"ia\" quando o modelo respondeu, \"heuristica\" quando o provedor * falhou e a edge caiu na reserva local. A tela precisa mostrar essa diferença * (src/components/TrailRecommendations.tsx e CompetencyRecommendationsDialog.tsx). */ source: z.enum([\"ia\", \"heuristica\"]).optional(), recommendations: z.array(TrailRecommendationSchema), analysis: z.object({ strengths: z.array(z.string()), gaps: z.array(z.string()), nextSteps: z.string(), }).partial().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -195567,10 +195589,24 @@
   }
  },
  "git": {
-  "sha": "46b49c215279f2e2acb845e21b7f205b8e838dbf",
+  "sha": "062a6d19ae78fdfcc0f98e14cb0c225f1c7768f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "062a6d1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(trilhas): gestor tambem ve quando a recomendacao saiu da heuristica (#703)",
+    "files": [
+     "src/components/TrailRecommendations.tsx",
+     "src/components/manager/CompetencyRecommendationsDialog.tsx",
+     "src/components/manager/TeamCompetencyDashboard.tsx",
+     "src/test/competencyRecommendationsFonte.test.tsx",
+     "src/test/trailRecommendationsFonte.test.tsx",
+     "supabase/functions/_shared/contracts/trail-recommendations.ts"
+    ]
+   },
    {
     "sha": "46b49c2",
     "date": "2026-12-09",
@@ -195950,36 +195986,20 @@
      "src/services/highPotentialService.ts",
      "src/test/highPotentialService.test.ts"
     ]
-   },
-   {
-    "sha": "c6449b6",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(ranking): ranking departamental real por periodo (#674)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/DepartmentRankings.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/services/missionsService.ts",
-     "src/test/missionsService.test.ts",
-     "src/test/rankingDepartamentalPorPeriodo.test.tsx",
-     "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    7
+    6
    ],
    [
     "docs/estado/02-componentes.md",
-    7
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -195988,6 +196008,14 @@
    [
     "supabase/functions/trail-recommendations/index.ts",
     3
+   ],
+   [
+    "src/components/TrailRecommendations.tsx",
+    2
+   ],
+   [
+    "src/test/trailRecommendationsFonte.test.tsx",
+    2
    ],
    [
     "src/hooks/useDuels.ts",
@@ -196010,6 +196038,22 @@
     2
    ],
    [
+    "src/components/manager/CompetencyRecommendationsDialog.tsx",
+    1
+   ],
+   [
+    "src/components/manager/TeamCompetencyDashboard.tsx",
+    1
+   ],
+   [
+    "src/test/competencyRecommendationsFonte.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts/trail-recommendations.ts",
+    1
+   ],
+   [
     "src/test/rls.test.ts",
     1
    ],
@@ -196023,30 +196067,6 @@
    ],
    [
     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-    1
-   ],
-   [
-    "src/components/TrailRecommendations.tsx",
-    1
-   ],
-   [
-    "src/test/trailRecommendationsFonte.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/ai-coach/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-course-builder/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/churn-prediction/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-quiz-questions/index.ts",
     1
    ]
   ]

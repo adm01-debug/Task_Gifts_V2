@@ -3698,7 +3698,7 @@
     "CompetencyRecommendationsDialog"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 177,
    "dominio": "components/manager",
    "hooks_locais": [],
    "tabelas": [],
@@ -3834,7 +3834,7 @@
     "TeamCompetencyDashboard"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 219,
    "dominio": "components/manager",
    "hooks_locais": [
     "useAllTeamMembers",
@@ -6323,7 +6323,7 @@
     "TrailRecommendations"
    ],
    "export_default": null,
-   "linhas": 286,
+   "linhas": 293,
    "dominio": "components",
    "hooks_locais": [
     "useAuth"

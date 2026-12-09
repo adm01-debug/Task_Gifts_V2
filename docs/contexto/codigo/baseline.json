@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46b49c215279f2e2acb845e21b7f205b8e838dbf",
+  "commit": "062a6d19ae78fdfcc0f98e14cb0c225f1c7768f9",
   "branch": "main",
-  "data_commit": "2026-12-09T17:06:37-03:00",
+  "data_commit": "2026-12-09T17:22:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "062a6d1",
+    "data": "2026-12-09",
+    "assunto": "fix(trilhas): gestor tambem ve quando a recomendacao saiu da heuristica (#703)"
+   },
    {
     "sha": "46b49c2",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "c28eb5e",
     "data": "2026-12-09",
     "assunto": "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)"
-   },
-   {
-    "sha": "b922326",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): marca o 403 do competency-alerts como resolvido (#681)"
    }
   ],
-  "arquivos_mudados_7d": 2255,
+  "arquivos_mudados_7d": 2256,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 60
+    "mudancas": 62
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/engagement",
@@ -234,10 +234,6 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 13
    },
@@ -250,15 +246,15 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 13
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 12
    },
    {
@@ -282,7 +278,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/BIDashboard.tsx",
+    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 11
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/admin/ENPSDashboard.tsx",
     "mudancas": 10
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2199,
-  "arquivos_codigo": 1722,
-  "linhas_codigo": 303029,
+  "arquivos_total": 2200,
+  "arquivos_codigo": 1723,
+  "linhas_codigo": 303103,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 245,
   "migrations": 341,
   "cron_jobs": 42,
-  "testes": 581,
+  "testes": 582,
   "workflows": 7,
   "scripts": 35,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88415
+   "linhas": 88443
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 552,
-   "linhas": 69775
+   "arquivos": 553,
+   "linhas": 69815
   },
   "src/types": {
    "arquivos": 2,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 73,
-   "linhas": 9871
+   "linhas": 9877
   },
   "tailwind.config.ts": {
    "arquivos": 1,

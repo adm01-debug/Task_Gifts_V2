@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `46b49c2152` · branch `main` · 2026-12-09 20:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `062a6d19ae` · branch `main` · 2026-12-09 20:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1884,7 +1884,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **TrailRecommendationsResponseSchema** (`supabase/functions/_shared/contracts/trail-recommendations.ts`, z.object):
   ```ts
-  { recommendations: z.array(TrailRecommendationSchema), analysis: z.object({ strengths: z.array(z.string()), gaps: z.array(z.string()), nextSteps: z.string(), }).partial().optional(), }
+  { /** * Origem da lista: "ia" quando o modelo respondeu, "heuristica" quando o provedor * falhou e a edge caiu na reserva local. A tela precisa mostrar essa diferença * (src/components/TrailRecommendations.tsx e CompetencyRecommendationsDialog.tsx). */ source: z.enum(["ia", "heuristica"]).optional(), recommendations: z.array(TrailRecommendationSchema), analysis: z.object({ strengths: z.array(z.string()), gaps: z.array(z.string()), nextSteps: z.string(), }).partial().optional(), }
   ```
 - **VerifyIpResponseSchema** (`supabase/functions/_shared/contracts/verify-ip.ts`, z.object):
   ```ts
@@ -3943,7 +3943,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5829 testes em 564 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5832 testes em 565 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4247,7 +4247,7 @@ _nenhum item encontrado_
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
 | `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
-| … +264 linhas — lista completa em `context.json` | | |
+| … +265 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
