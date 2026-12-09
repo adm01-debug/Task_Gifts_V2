@@ -1,6 +1,6 @@
 # 06 — Secret `VITE_DEPLOYED_EDGE_FUNCTIONS` nao existe no repositorio
 
-**Status:** ABERTO em parte — so falta criar o secret (decisao de infra + segredo, regra 8).
+**Status:** CONCLUIDO em 2026-12-09 — o secret `VITE_DEPLOYED_EDGE_FUNCTIONS` foi criado no repositorio com os 16 nomes.
 **Descoberto em:** 2026-12-07, ao revisar o achado A62.
 **Revalidado em:** 2026-12-08, contra `gh secret list` e o bundle publicado.
 
@@ -65,7 +65,13 @@ Mergeada. O item "aprovar o merge da #544" que estava aqui **saiu**.
 
 ## O que falta (decisao do dono)
 
-1. Criar o secret `VITE_DEPLOYED_EDGE_FUNCTIONS` no repositorio com a lista de
-   `.env.example` (16 nomes). Sem isso o CI continua com `ci-sem-edge`.
+Nada bloqueante. Fechado em 2026-12-09:
+
+1. ~~Criar o secret `VITE_DEPLOYED_EDGE_FUNCTIONS` no repositorio~~ — **criado**
+   (`gh secret set`, 2026-12-09T17:50Z) com os 16 nomes de `.env.example`,
+   incluindo `ai-coach` e `passkey-auth`. O CI deixa de cair em `ci-sem-edge`.
 2. Opcional, no painel do Vercel: incluir `ai-coach` na variavel de Production
-   para o bundle parar de depender do piso. O piso ja resolve hoje.
+   para o bundle parar de depender do piso. **O piso ja resolve hoje** —
+   `src/lib/edgeAvailability.ts:44` tem `VERIFIED_DEPLOYED = ["passkey-auth", "ai-coach"]`,
+   aplicado em `getDeployedAllowlist()`, entao `useAICoach` chega a chamar a funcao
+   no site publicado. Nao e funcionalidade invisivel; e redundancia de config.

@@ -1,11 +1,11 @@
 # Incidente: `migrate-helper` vaza credenciais administrativas
 
-**Status: ABERTO** — medido em 2026-11-28 21:10Z. O sistema **está exposto agora**.
+**Status: FECHADO em 2026-12-09 17:47Z** — a funcao foi apagada de producao; `?action=credentials` responde **404**. Ver "Fechamento" no fim do documento. A rotacao das chaves que vazaram (passo 1 e 3) continua pendente e e a acao humana restante.
 
 ## O que está vazando
 
 `GET https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/migrate-helper?action=credentials`
-com o header `x-access-key: 590672c4f3b42aaed8ab51681b59023cd9a266c9c96db25d` (chave que **esteve commitada no Git**, então é pública) devolve **HTTP 200** com tres campos:
+com o header `x-access-key: <32 hex removidos deste doc em 2026-12-09>` (chave que **esteve commitada no Git**, entao e publica) devolvia **HTTP 200** com tres campos:
 
 | Campo | Conteudo | Gravidade |
 |---|---|---|
@@ -79,3 +79,20 @@ Os passos 1 e 3 sao os que realmente encerram a exposicao; 4 e 5 impedem a recor
 | 29/11 00:05Z | PR #257 mergeada: `contexto.yml` fixa IPv4 do banco e a CI do `main` voltou a verde (888 artefatos publicados) |
 | 29/11 00:20Z | **Vazamento reconfirmado ao vivo** (`credentials` -> 200, `service_role` 41 chars, `db_url` host `db.eidsaqymojyuhprobfpn.supabase.co`); `?action=ping` sem chave -> 401 |
 | 29/11 00:40Z | #249 substituido: funcao e contrato **removidos** em vez de corrigidos (nao ha chamador em `src/`; o `?action=sql` do #249 era pior) |
+
+## Fechamento (2026-12-09 17:47Z)
+
+Prova antes/depois, com a mesma chave que estava versionada neste doc:
+
+| Chamada | Antes | Depois |
+|---|---|---|
+| `GET /functions/v1/migrate-helper?action=credentials` com `x-access-key` | **200** com `['url','service_role','db_url']` (223 bytes) | **404** |
+| `GET /functions/v1/migrate-helper` sem chave | 401 | **404** |
+
+Executado por `DELETE /v1/projects/eidsaqymojyuhprobfpn/functions/migrate-helper` na Management API (`200`), sem depender do deploy da CI. `GET /v1/projects/<ref>/functions` passou de 23 para 22 funcoes e `migrate-helper` nao esta mais listada. O codigo ja tinha saido do repo na #258.
+
+Pendente humano (as chaves vazaram por ~11 dias, entao nao basta apagar a rota):
+
+1. `Settings -> API -> JWT Settings -> Rotate keys` — a `service_role` que esteve exposta continua valida.
+2. `Database -> Settings -> Reset database password` — a senha do `db_url` continua valida.
+3. Depois de rotacionar, atualizar os secrets do GitHub (`VITE_SUPABASE_PUBLISHABLE_KEY`, `VITE_SUPABASE_ANON_KEY`) e as env do Vercel.
