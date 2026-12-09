@@ -12,7 +12,15 @@ TESTE="${2:?informe o arquivo de teste}"
 ESQUEMA="${3:-esquema-minimo.sql}"
 PGDATA="${PGDATA:-/var/tmp/pgtest-$$}"
 PORTA="${PGPORT:-55432}"
-BIN="$(ls -d /usr/lib/postgresql/*/bin | tail -1)"
+# Precisa de servidor, nao so clientes: em algumas maquinas a versao mais nova de
+# /usr/lib/postgresql/*/bin traz psql sem initdb/pg_ctl.
+BIN="$(for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V); do
+         if [ -x "$d/initdb" ] && [ -x "$d/pg_ctl" ]; then echo "$d"; fi
+       done | tail -1)"
+if [ -z "$BIN" ]; then
+  echo "nenhuma instalacao do Postgres com servidor (initdb/pg_ctl) em /usr/lib/postgresql/*/bin" >&2
+  exit 1
+fi
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 
 limpar() { su postgres -c "$BIN/pg_ctl -D $PGDATA stop -m immediate" >/dev/null 2>&1 || true; rm -rf "$PGDATA"; }
