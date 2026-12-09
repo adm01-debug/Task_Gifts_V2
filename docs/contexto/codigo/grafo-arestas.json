@@ -1370,7 +1370,9 @@
    "src/components/admin/users/UserDialogs.tsx"
   ],
   "src/components/analytics/ActivityByTypeCard.tsx": [
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/lib/barrasProporcionais.ts"
   ],
   "src/components/analytics/AnalyticsChartTabs.tsx": [
    "src/components/ui/card.tsx",
@@ -2017,9 +2019,6 @@
    "src/components/ui/daily-challenges.tsx",
    "src/components/ui/streak-tracker.tsx",
    "src/components/ui/weekly-goals-tracker.tsx"
-  ],
-  "src/components/dashboard/DashboardTabs.tsx": [
-   "src/lib/utils.ts"
   ],
   "src/components/dashboard/LazyWidget.tsx": [
    "src/components/ui/skeleton.tsx",
@@ -3238,9 +3237,11 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
-   "src/components/ui/skeleton.tsx"
+   "src/components/ui/skeleton.tsx",
+   "src/lib/pontuacaoSeguranca.ts"
   ],
   "src/components/security/SessionsPanel.tsx": [
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3430,11 +3431,6 @@
   ],
   "src/components/sidebar/sidebarNavigation.tsx": [
    "src/lib/motionPreference.ts"
-  ],
-  "src/components/social/ActivityItem.tsx": [
-   "src/components/ui/avatar.tsx",
-   "src/components/ui/badge.tsx",
-   "src/lib/utils.ts"
   ],
   "src/components/social/FeedFilters.tsx": [
    "src/components/ui/badge.tsx",
@@ -4639,6 +4635,9 @@
   "src/lib/ligaBarra.ts": [
    "src/services/leaguesService.ts"
   ],
+  "src/lib/ligaPerks.ts": [
+   "src/services/leaguesService.ts"
+  ],
   "src/lib/luckyWheelAudit.ts": [
    "src/lib/luckyWheelOdds.ts"
   ],
@@ -5506,6 +5505,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useLeagues.ts",
    "src/lib/ligaBarra.ts",
+   "src/lib/ligaPerks.ts",
    "src/services/leaguesService.ts"
   ],
   "src/pages/LearningTrails.tsx": [
@@ -6075,6 +6075,7 @@
    "src/hooks/useTwoFactor.ts",
    "src/hooks/useWebAuthn.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/pontuacaoSeguranca.ts",
    "src/services/userDevicesService.ts"
   ],
   "src/pages/SecurityDigests.tsx": [

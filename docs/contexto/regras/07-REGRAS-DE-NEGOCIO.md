@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ba48266b7` · branch `main` · 2026-12-09 08:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1529fc9ff2` · branch `main` · 2026-12-09 10:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1166,7 +1166,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `security_weekly_digest` | escreve, filtra | `supabase/functions/security-weekly-digest/index.ts` |
 | `type` | `select` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/accessibility/AccessibilitySettings.tsx`<br>`src/services/pulseSurveysService.ts` |
 | `type` | `selection` | compara, escreve | `src/components/mobile/GestureHandler.tsx`<br>`src/components/mobile/HapticWrapper.tsx` |
-| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +28 |
+| `type` | `spring` | escreve | `src/components/AchievementSystem.tsx`<br>`src/components/ActivityHeatmap.tsx`<br>`src/components/ENPSSurveyWidget.tsx`<br>`src/components/LeagueCard.tsx`<br>`src/components/LiveLeaderboard.tsx`<br>… +26 |
 | `type` | `start` | compara, escreve | `src/lib/boardTrailAuthoring.ts` |
 | `type` | `streak` | compara, escreve | `src/components/effects/MiniConfetti.tsx`<br>`src/hooks/useFirstTimeIndicator.ts`<br>`src/services/autoChallengesService.ts` |
 | `type` | `string` | compara, escreve | `src/components/security/SecurityAlertsPanel.tsx`<br>`supabase/functions/_shared/webauthn.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
@@ -2380,6 +2380,10 @@ _nenhum item encontrado_
   ```
   const errors: string[] = []; const source = draft ?? {}; const content = sanitizeOpinionText(source.content, OPINION_CONTENT_MAX); if (content.length < OPINION_CONTENT_MIN) { errors.push(`Escreva ao menos ${OPINION_CONTENT_MIN} caracteres.`); } const subjectRaw = sanitizeOpinionText(source.subject, OPINION_SUBJECT_MAX); const subject = subjectRaw.length > 0 ? subjectRaw : null; const category = OPINION_CATEGORIES.includes(source.category as OpinionCategory) ? (source.category as OpinionCategory) …
   ```
+- **calcularPontuacaoSeguranca({ is2FAEnabled, hasPasskeys, trustedDevices, unresolvedAlerts, failedLogins, }: DadosDaConta)** — `src/lib/pontuacaoSeguranca.ts`
+  ```
+  let pontos = PESOS_DA_PONTUACAO.base; if (is2FAEnabled) pontos += PESOS_DA_PONTUACAO.mfa; if (hasPasskeys) pontos += PESOS_DA_PONTUACAO.passkeys; pontos += Math.min( Math.max(trustedDevices, 0) * PESOS_DA_PONTUACAO.dispositivosConfiados, PESOS_DA_PONTUACAO.dispositivosConfiadosMaximo, ); if (unresolvedAlerts === 0) pontos += PESOS_DA_PONTUACAO.semAlertasAbertos; if (failedLogins === 0) pontos += PESOS_DA_PONTUACAO.semFalhasDeLogin; return Math.max(0, Math.min(pontos, 100));
+  ```
 - **validatePredictionDraft(draft: PredictionDraft, now: number)** — `src/lib/predictionAdmin.ts`
   ```
   const issues: DraftIssue[] = []; const title = draft.title.trim(); if (title.length < MIN_TITLE_LENGTH) { issues.push({ field: "title", level: "error", message: `Informe uma pergunta com ao menos ${MIN_TITLE_LENGTH} caracteres.` }); } if (title.length > MAX_TITLE_LENGTH) { issues.push({ field: "title", level: "error", message: `A pergunta deve ter no máximo ${MAX_TITLE_LENGTH} caracteres.` }); } if ((draft.description ?? "").length > MAX_DESCRIPTION_LENGTH) { issues.push({ field: "description", …
@@ -2488,9 +2492,9 @@ _nenhum item encontrado_
   ```
   if (position === 1) return "🥇"; if (position === 2) return "🥈"; if (position === 3) return "🥉"; return null;
   ```
-- **calculateFinancialMetrics(metrics: ExecutiveMetricsData | undefined)** — `src/pages/ExecutiveDashboard.tsx`
+- **calculateFinancialMetrics()** — `src/pages/ExecutiveDashboard.tsx`
   ```
-  const engagementScore = metrics ? (metrics.totalXpEarned / 100) + (metrics.totalQuestsCompleted * 5) + (metrics.totalKudos * 2) : 0; const baseROI = metrics ? Math.min(300, 100 + engagementScore) : 0; const trainingSavings = metrics ? Math.round((metrics.trainingCompletionRate || 0) * 500) : 0; const retentionSavings = metrics ? Math.round((metrics.punctualityRate || 0) * 300) : 0; return { roiGamification: { value: Math.round(baseROI), target: 200, trend: metrics ? Math.round((baseROI - 100) / …
+  roiGamification: { value: null as number | null, target: 200, trend: null as number | null }, costPerHire: { value: null as number | null, target: 1200, trend: null as number | null }, turnoverCostSaved: { value: null as number | null, target: 50000, trend: null as number | null },
   ```
 - **calculatePeopleMetrics(metrics: ExecutiveMetricsData | undefined)** — `src/pages/ExecutiveDashboard.tsx`
   ```
@@ -2843,7 +2847,6 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/PromotionsManager.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/PurchasesManager.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/shop-admin/RewardsManager.tsx` |
-| `transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}` | `src/components/social/ActivityItem.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/components/social/FeedStatsBar.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/ui/daily-login-bonus.tsx` |
 | `transition={{ duration: 1, delay: i * 0.02 }}` | `src/components/ui/daily-login-bonus.tsx` |
@@ -2919,9 +2922,8 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |
 | `const technicalValue = Math.min(100, (moduleProgress?.length \|\| 0) * 10 + avgScore * 0.5);` | `src/services/competencyService.ts` |
 | `(avgCompletionRate * 0.4) + (activityRate * 0.4) + (Math.min(totalTrainingHours, 100) * 0.2)` | `src/services/engagementReportsService.ts` |
-| `abandoned: Math.round(abandoned * 0.3), // Estimate 30% of incomplete as truly abandoned` | `src/services/engagementReportsService.ts` |
-| `const hours = Math.round(totalActivities * 0.25 * 10) / 10;` | `src/services/engagementReportsService.ts` |
-| `const totalTrainingHours = Math.round((moduleCompletions \|\| 0) * 0.25);` | `src/services/engagementReportsService.ts` |
+| `// era multiplicado por 0,3 — um "abandono real" de 30% inventado.` | `src/services/engagementReportsService.ts` |
+| `// estrela) em vez da fórmula `3.5 + conclusões/10*0.5` que fabricava` | `src/services/engagementReportsService.ts` |
 | `(goalsRate * 0.5) +` | `src/services/highPotentialService.ts` |
 | `(metrics.attendanceRate * 0.5) +` | `src/services/highPotentialService.ts` |
 | `(metrics.pdiProgress * 0.3) +` | `src/services/highPotentialService.ts` |
@@ -3232,6 +3234,7 @@ _nenhum item encontrado_
 | `PREFER_NOT_ANSWER` | `"__prefer_not_answer__"` | `src/services/demographicsService.ts` |
 | `JANELA_DESFAZER_DUELO_MS` | `15000` | `src/services/duelsService.ts` |
 | `MIN_RESPONDENTS` | `5` | `src/services/engagementDiagnosticsService.ts` |
+| `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
 | `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
 | `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
@@ -3249,8 +3252,7 @@ _nenhum item encontrado_
 | `USER` | `"11111111-1111-4111-8111-111111111111"` | `supabase/functions/_shared/campaignPush_test.ts` |
 | `OUTRO` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/_shared/campaignPush_test.ts` |
 | `VALIDATION_ERROR_STATUS` | `422` | `supabase/functions/_shared/validation.ts` |
-| `CHALLENGE` | `"Y2hhbGxlbmdlLWRlLXRlc3RlLTEyMzQ1Njc4OTA"` | `supabase/functions/_shared/webauthn_test.ts` |
-| … +21 linhas — lista completa em `context.json` | | |
+| … +22 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3920,7 +3922,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5773 testes em 554 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5804 testes em 560 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3936,7 +3938,7 @@ _nenhum item encontrado_
 | `src/test/avatarService.test.ts` | 41 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
 | `src/test/duelsService.test.ts` | 41 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
-| `src/test/engagementReportsService.test.ts` | 40 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono é 30% das tarefas não concluídas, arredondado · nunca reporta abandono negativo … |
+| `src/test/engagementReportsService.test.ts` | 40 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
 | `src/test/positionsService.test.ts` | 39 | positionsService — cargos · lista cargos ordenados por nome · lista vazia vira [] · cargos ativos filtram por is_active … |
@@ -4104,6 +4106,7 @@ _nenhum item encontrado_
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |
 | `src/test/competencyService.test.ts` | 10 | competencyService.getUserCompetencies · usuário sem histórico recebe as 6 áreas zeradas · conhecimento técnico soma aulas concluídas e nota média · nunca passa de 100 mesmo com muito histórico … |
+| `src/test/dadosReaisDashboard.test.tsx` | 10 | dashboard sem telemetria fabricada · o rodapé não inventa latência, segurança nem versão · o cabeçalho usa o streak do perfil atual · dashboard executivo sem números financeiros inventados … |
 | `src/test/diaLocal.test.ts` | 10 | dia local em America/Sao_Paulo · às 22h locais o dia ainda é o dia corrente, não o dia UTC seguinte · à meia-noite e meia local o dia já virou · dia seguinte e anterior cruzam a virada de mês … |
 | `src/test/goalBetSettlement.test.ts` | 10 | goalBetSettlement · S1: sem ninguém batendo a meta, vence a opção “ninguém” · S1b: sem opção “ninguém”, sugere reembolso · aponta o líder que bateu a meta … |
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
@@ -4223,8 +4226,7 @@ _nenhum item encontrado_
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
-| `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +254 linhas — lista completa em `context.json` | | |
+| … +260 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

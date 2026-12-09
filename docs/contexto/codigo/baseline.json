@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ba48266b7d773f627cc8fccbdf557ce1d5f88a5",
+  "commit": "1529fc9ff2de679e0a53303ed31f72c9332f2953",
   "branch": "main",
-  "data_commit": "2026-12-09T05:53:28-03:00",
+  "data_commit": "2026-12-09T07:18:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1529fc9",
+    "data": "2026-12-09",
+    "assunto": "fix(bi): dashboards executivos sem metricas inventadas (#676)"
+   },
    {
     "sha": "3ba4826",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "528d85a",
     "data": "2026-12-08",
     "assunto": "feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)"
-   },
-   {
-    "sha": "e841d92",
-    "data": "2026-12-08",
-    "assunto": "fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)"
    }
   ],
-  "arquivos_mudados_7d": 2230,
+  "arquivos_mudados_7d": 2239,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 72
+    "mudancas": 74
    },
    {
     "pasta": "src/components/manager",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/components/campaigns",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
@@ -230,12 +230,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "docs/estado/02-componentes.md",
     "mudancas": 15
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 14
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
@@ -258,6 +258,18 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/pages/Duels.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/EngagementReports.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "mudancas": 12
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
@@ -274,15 +286,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/EngagementReports.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 11
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2175,
-  "arquivos_codigo": 1706,
-  "linhas_codigo": 301888,
+  "arquivos_total": 2182,
+  "arquivos_codigo": 1713,
+  "linhas_codigo": 302191,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 565,
-  "hooks": 180,
+  "componentes": 563,
+  "hooks": 179,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 336,
   "cron_jobs": 41,
-  "testes": 571,
+  "testes": 577,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 462
   },
   "src/components": {
-   "arquivos": 505,
-   "linhas": 88830
+   "arquivos": 503,
+   "linhas": 88623
   },
   "src/constants": {
    "arquivos": 1,
@@ -411,8 +411,8 @@
    "linhas": 13336
   },
   "src/lib": {
-   "arquivos": 145,
-   "linhas": 25207
+   "arquivos": 148,
+   "linhas": 25319
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27137
+   "linhas": 27164
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 24093
+   "linhas": 24147
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 543,
-   "linhas": 69148
+   "arquivos": 549,
+   "linhas": 69465
   },
   "src/types": {
    "arquivos": 2,
@@ -546,7 +546,7 @@
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
-   "linhas": 631
+   "linhas": 630
   },
   {
    "arquivo": "src/pages/QuestBuilder.tsx",
@@ -640,8 +640,6 @@
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
-   "src/components/dashboard/DashboardTabs.tsx",
-   "src/components/social/ActivityItem.tsx",
    "src/components/ui/carousel.tsx",
    "src/components/ui/context-menu.tsx",
    "src/components/ui/hover-card.tsx",

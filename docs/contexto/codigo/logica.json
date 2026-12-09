@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 262,
+ "total": 265,
  "por_camada": {
   "integrations": 3,
-  "lib": 145,
+  "lib": 148,
   "python": 3,
   "services": 108,
   "utils": 3
@@ -512,6 +512,30 @@
     "pages"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/barrasProporcionais.ts",
+   "camada": "lib",
+   "exports": [
+    "larguraDaBarra",
+    "maiorContagem"
+   ],
+   "export_default": null,
+   "linhas": 9,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/analytics"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2713,6 +2737,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/ligaPerks.ts",
+   "camada": "lib",
+   "exports": [
+    "PerkPaDivisao",
+    "perksDaDivisao",
+    "proximaDivisao"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/lightningQuizScoring.ts",
    "camada": "lib",
    "exports": [
@@ -3528,6 +3577,31 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "components/lms"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/pontuacaoSeguranca.ts",
+   "camada": "lib",
+   "exports": [
+    "PESOS_DA_PONTUACAO",
+    "calcularPontuacaoSeguranca"
+   ],
+   "export_default": null,
+   "linhas": 44,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/security",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -4606,7 +4680,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 225,
+   "usado_por": 223,
    "usado_por_modulos": [
     "components",
     "components/accessibility",
@@ -6502,14 +6576,16 @@
     "CompletionTrendData",
     "DepartmentPerformanceData",
     "EngagementMetrics",
+    "MINUTOS_PADRAO_POR_MODULO",
     "QuestDifficultyData",
     "StrugglingAreaData",
     "TopQuestData",
     "WeeklyEngagementData",
-    "engagementReportsService"
+    "engagementReportsService",
+    "somarMinutosDeTreinamento"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 455,
    "tabelas": [
     "attendance_records",
     "custom_quests",
@@ -6519,6 +6595,7 @@
     "quest_assignments",
     "team_members",
     "trail_enrollments",
+    "trail_modules",
     "user_certifications"
    ],
    "rpcs": [],
@@ -6534,7 +6611,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -6844,7 +6921,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/admin",
     "hooks",
@@ -6852,7 +6929,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

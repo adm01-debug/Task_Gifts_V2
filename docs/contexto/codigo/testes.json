@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 571,
+ "total": 577,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 560
+  "unit": 566
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 544
+   "arquivos": 550
   },
   {
    "padrao": "outro",
@@ -389,6 +389,16 @@
    "linhas": 75,
    "testa": [
     "src/hooks/useKeyboardShortcuts.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/atividadePorCategoria.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/analytics/ActivityByTypeCard.tsx",
+    "src/lib/barrasProporcionais.ts"
    ],
    "casos": 3
   },
@@ -1474,9 +1484,9 @@
   {
    "arquivo": "src/test/dadosReaisDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 27,
+   "linhas": 62,
    "testa": [],
-   "casos": 2
+   "casos": 6
   },
   {
    "arquivo": "src/test/dailyWager.test.ts",
@@ -1713,7 +1723,7 @@
   {
    "arquivo": "src/test/engagementReportsService.test.ts",
    "tipo": "unit",
-   "linhas": 441,
+   "linhas": 448,
    "testa": [
     "src/services/engagementReportsService.ts"
    ],
@@ -2173,6 +2183,15 @@
     "src/hooks/useQuests.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/test/horasDeTreinamentoReais.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/services/engagementReportsService.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/test/i18n.test.ts",
@@ -3180,6 +3199,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/perksDasLigas.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/ligaPerks.ts",
+    "src/services/leaguesService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/permissionsService.test.ts",
    "tipo": "unit",
    "linhas": 277,
@@ -3254,6 +3283,15 @@
    "linhas": 91,
    "testa": [
     "src/components/attendance/TeamAttendanceCard.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/test/pontuacaoSeguranca.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/lib/pontuacaoSeguranca.ts"
    ],
    "casos": 3
   },
@@ -3764,6 +3802,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/relatoriosSemNumerosInventados.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "src/services/engagementReportsService.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/test/resgateComprovante.test.tsx",
    "tipo": "unit",
    "linhas": 94,
@@ -4083,6 +4130,15 @@
     "src/lib/sequenceProcedureStatsExport.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/test/sequenciaDasMissoesDiarias.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/DailyQuests.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/setup.ts",
@@ -5310,6 +5366,7 @@
   "src/components/AtualizacaoDoApp.tsx": 1,
   "src/components/CommandPalette.tsx": 1,
   "src/components/ConfirmDialog.tsx": 1,
+  "src/components/DailyQuests.tsx": 1,
   "src/components/DepartmentRankings.tsx": 1,
   "src/components/ErrorBoundary.tsx": 1,
   "src/components/GlobalErrorBoundary.tsx": 2,
@@ -5346,6 +5403,7 @@
   "src/components/admin/enps/ENPSSubComponents.tsx": 1,
   "src/components/admin/ninebox/BoxDetailView.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
+  "src/components/analytics/ActivityByTypeCard.tsx": 1,
   "src/components/attendance/TeamAttendanceCard.tsx": 1,
   "src/components/auction/AuctionAdminForm.tsx": 1,
   "src/components/audit/AuditTable.tsx": 2,
@@ -5478,6 +5536,7 @@
   "src/lib/auctionEngine.ts": 1,
   "src/lib/authSessao.ts": 1,
   "src/lib/authValidations.ts": 2,
+  "src/lib/barrasProporcionais.ts": 1,
   "src/lib/bingoEngine.ts": 1,
   "src/lib/boardChallenge.ts": 1,
   "src/lib/boardStats.ts": 3,
@@ -5543,6 +5602,7 @@
   "src/lib/lazyWithRetry.ts": 1,
   "src/lib/levels.ts": 1,
   "src/lib/ligaBarra.ts": 1,
+  "src/lib/ligaPerks.ts": 1,
   "src/lib/lightningQuizScoring.ts": 1,
   "src/lib/logoutCleanup.ts": 1,
   "src/lib/luckyWheelAudit.ts": 1,
@@ -5565,6 +5625,7 @@
   "src/lib/opinionChannel.ts": 2,
   "src/lib/pendingTwoFactor.ts": 2,
   "src/lib/playerResume.ts": 1,
+  "src/lib/pontuacaoSeguranca.ts": 1,
   "src/lib/predictionAdmin.ts": 3,
   "src/lib/predictionMarket.ts": 1,
   "src/lib/predictionOddsHistory.ts": 1,
@@ -5670,7 +5731,7 @@
   "src/services/developmentPlanService.ts": 2,
   "src/services/duelsService.ts": 2,
   "src/services/engagementDiagnosticsService.ts": 2,
-  "src/services/engagementReportsService.ts": 1,
+  "src/services/engagementReportsService.ts": 3,
   "src/services/enpsService.ts": 2,
   "src/services/executiveService.ts": 1,
   "src/services/feedbackService.ts": 3,
@@ -5679,7 +5740,7 @@
   "src/services/highPotentialService.ts": 1,
   "src/services/ipWhitelistService.ts": 1,
   "src/services/kudosService.ts": 2,
-  "src/services/leaguesService.ts": 3,
+  "src/services/leaguesService.ts": 4,
   "src/services/lightningQuizService.ts": 1,
   "src/services/loggingService.ts": 5,
   "src/services/luckyWheelService.ts": 1,
@@ -5818,7 +5879,6 @@
   "hooks": [
    "src/components/AchievementSystem.tsx",
    "src/components/ActivityHeatmap.tsx",
-   "src/components/dashboard/DashboardTabs.tsx",
    "src/components/GlobalMessageProvider.tsx",
    "src/components/mobile/GestureHandler.tsx",
    "src/components/mobile/HapticWrapper.tsx",

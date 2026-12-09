@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19551,
+   "linhas": 19564,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -2182,19 +2182,26 @@
    "modulo": "components/analytics",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 299,
+   "linhas": 310,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 4,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAccessibility",
+    "useAccessibilityOpcoes",
+    "useSoundFeedback",
+    "useSoundSettings"
+   ],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
-   "env": [],
+   "env": [
+    "NODE_ENV"
+   ],
    "flags": [],
    "papeis": [],
    "diretos": {
@@ -2600,7 +2607,7 @@
    "modulo": "components/bi",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 593,
+   "linhas": 594,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3375,13 +3382,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 8,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 977,
+   "linhas": 813,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 7,
+   "componentes": 6,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -3549,9 +3556,7 @@
     "useUserStreak",
     "useWeeklyChallenge"
    ],
-   "hooks_definidos": [
-    "useDashboardTabs"
-   ],
+   "hooks_definidos": [],
    "edges": [
     "ai-coach",
     "competency-alerts",
@@ -3677,7 +3682,6 @@
     "menuitem",
     "option",
     "status",
-    "tab",
     "user"
    ],
    "diretos": {
@@ -3809,7 +3813,7 @@
    "modulo": "components/engagement",
    "arquivos": 19,
    "testes": 0,
-   "linhas": 2248,
+   "linhas": 2253,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7542,7 +7546,7 @@
    "modulo": "components/security",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 3429,
+   "linhas": 3470,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8963,13 +8967,13 @@
   },
   {
    "modulo": "components/social",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 271,
+   "linhas": 157,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 2,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
@@ -9000,7 +9004,6 @@
     "lib"
    ],
    "pacotes_externos": [
-    "date-fns",
     "framer-motion",
     "lucide-react"
    ]
@@ -11632,9 +11635,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 145,
+   "arquivos": 148,
    "testes": 0,
-   "linhas": 25207,
+   "linhas": 25319,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12690,7 +12693,7 @@
    "modulo": "pages",
    "arquivos": 89,
    "testes": 0,
-   "linhas": 26950,
+   "linhas": 26977,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13935,7 +13938,7 @@
    "modulo": "services",
    "arquivos": 105,
    "testes": 0,
-   "linhas": 23523,
+   "linhas": 23577,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15729,7 +15732,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 543,
+   "testes": 549,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

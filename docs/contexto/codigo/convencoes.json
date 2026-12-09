@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (467)",
+   "src/components (465)",
    "src/pages (89)",
    "src/contexts (6)"
   ],
   "hooks": [
    "src/hooks (151)",
-   "src/components (23)",
+   "src/components (22)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (145)",
+   "src/lib (148)",
    "src/services (108)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (544)",
+   "co-localizado (*.test) (550)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (565)"
+  ".tsx (563)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(bi): dashboards executivos sem metricas inventadas (#676)",
    "fix(hipo): metricas de alta performance vem das fontes reais (#675)",
    "feat(ranking): ranking departamental real por periodo (#674)",
    "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)",
-   "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)",
-   "feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)"
+   "feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

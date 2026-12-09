@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1137,
- "arestas": 5299,
+ "nos": 1138,
+ "arestas": 5302,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 260
+   "importado_por": 259
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 225
+   "importado_por": 223
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -65,12 +65,12 @@
    "importado_por": 62
   },
   {
-   "arquivo": "src/components/ui/spinner.tsx",
+   "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 60
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 59
+   "arquivo": "src/components/ui/spinner.tsx",
+   "importado_por": 60
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
-   "importado_por": 43
+   "importado_por": 42
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -212,10 +212,8 @@
  },
  "orfaos": [
   "public/push-handlers.js",
-  "src/components/dashboard/DashboardTabs.tsx",
   "src/components/security/index.ts",
   "src/components/shop-admin/index.ts",
-  "src/components/social/ActivityItem.tsx",
   "src/components/ui/aspect-ratio.tsx",
   "src/components/ui/carousel.tsx",
   "src/components/ui/context-menu.tsx",
