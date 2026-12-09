@@ -11541,6 +11541,20 @@ export type Database = {
           xp: number
         }[]
       }
+      settle_duel: {
+        Args: {
+          p_duel_id: string
+        }
+        Returns: {
+          id: string
+          status: string
+          winner_id: string | null
+          challenger_xp_gained: number
+          opponent_xp_gained: number
+          xp_pago: number
+          coins_pago: number
+        }[]
+      }
       complete_quest_assignment: {
         Args: { p_assignment_id: string }
         Returns: {

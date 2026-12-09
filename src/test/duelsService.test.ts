@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { duelsService, JANELA_DESFAZER_DUELO_MS } from "@/services/duelsService";
 
 const db = vi.hoisted(() => {
-  const state: any = { filas: new Map<string, any[]>(), calls: [] as any[] };
+  const state: any = {
+    filas: new Map<string, any[]>(),
+    calls: [] as any[],
+    respostaRpc: null as any,
+  };
   const proxima = (tabela: string) => {
     const f = state.filas.get(tabela);
     if (f && f.length > 0) return f.shift();
@@ -21,12 +25,18 @@ const db = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
+    rpc: (nome: string, args: any) => {
+      state.calls.push({ op: "rpc", args: [nome, args], tabela: "rpc" });
+      return Promise.resolve(state.respostaRpc ?? { data: null, error: null });
+    },
+    responderRpc: (r: any) => { state.respostaRpc = r; },
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
     daTabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
+    rpcs: () => state.calls.filter((c: any) => c.op === "rpc") as Array<{ args: any[] }>,
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
 
 const perfis = [
   { id: "u1", display_name: "Ana", avatar_url: null, level: 2, xp: 100 },
@@ -354,46 +364,84 @@ describe("duelsService — progresso e conclusão", () => {
     expect(db.daTabela("direct_duels").some((c: any) => c.op === "update")).toBe(false);
   });
 
-  it("completeDuel declara o desafiante vencedor", async () => {
-    db.ler("direct_duels",
-      { data: { challenger_id: "u1", opponent_id: "u2", challenger_xp_start: 100, opponent_xp_start: 200 }, error: null },
-      { data: { id: "d1", status: "completed" }, error: null },
-    );
-    db.ler("profiles", { data: [{ id: "u1", xp: 300 }, { id: "u2", xp: 250 }], error: null });
+  it("completeDuel encerra e paga no servidor e relê o duelo", async () => {
+    db.responderRpc({
+      data: [{ id: "d1", status: "completed", winner_id: "u1", xp_pago: 150, coins_pago: 75 }],
+      error: null,
+    });
+    db.ler("direct_duels", {
+      data: { id: "d1", status: "completed", winner_id: "u1", xp_reward: 150, coin_reward: 75 },
+      error: null,
+    });
 
-    await duelsService.completeDuel("d1");
+    const r = await duelsService.completeDuel("d1");
 
-    const upd = db.daTabela("direct_duels").filter((c: any) => c.op === "update")[0].args[0];
-    expect(upd).toMatchObject({ status: "completed", winner_id: "u1", challenger_xp_gained: 200, opponent_xp_gained: 50 });
+    expect(db.rpcs()[0].args).toEqual(["settle_duel", { p_duel_id: "d1" }]);
+    expect(r.winner_id).toBe("u1");
+    expect(r.status).toBe("completed");
+    expect(r.xp_reward).toBe(150);
   });
 
-  it("completeDuel declara o oponente vencedor", async () => {
-    db.ler("direct_duels",
-      { data: { challenger_id: "u1", opponent_id: "u2", challenger_xp_start: 100, opponent_xp_start: 200 }, error: null },
-      { data: { id: "d1", status: "completed" }, error: null },
-    );
-    db.ler("profiles", { data: [{ id: "u1", xp: 110 }, { id: "u2", xp: 900 }], error: null });
+  it("completeDuel propaga o erro do servidor sem reler o duelo", async () => {
+    db.responderRpc({ data: null, error: new Error("duelo nao encontrado") });
 
-    await duelsService.completeDuel("d1");
-
-    expect(db.daTabela("direct_duels").filter((c: any) => c.op === "update")[0].args[0].winner_id).toBe("u2");
+    await expect(duelsService.completeDuel("d1")).rejects.toThrow("duelo nao encontrado");
+    expect(db.daTabela("direct_duels")).toHaveLength(0);
   });
 
-  it("completeDuel empata com ganhos iguais", async () => {
+  it("settleDueDuels encerra os vencidos e alimenta o progresso dos que estão em prazo", async () => {
+    const emPrazo = {
+      id: "novo",
+      status: "active",
+      challenger_id: "u1",
+      opponent_id: "u2",
+      challenger_xp_start: 100,
+      opponent_xp_start: 200,
+      ends_at: new Date(Date.now() + 3_600_000).toISOString(),
+    };
+
     db.ler("direct_duels",
-      { data: { challenger_id: "u1", opponent_id: "u2", challenger_xp_start: 100, opponent_xp_start: 200 }, error: null },
-      { data: { id: "d1", status: "completed" }, error: null },
+      {
+        data: [
+          {
+            id: "velho",
+            status: "active",
+            challenger_id: "u1",
+            opponent_id: "u2",
+            ends_at: new Date(Date.now() - 60_000).toISOString(),
+          },
+          emPrazo,
+        ],
+        error: null,
+      },
+      { data: emPrazo, error: null },  // updateDuelProgress: lê o duelo
+      { data: null, error: null },     // updateDuelProgress: grava o ganho
     );
-    db.ler("profiles", { data: [{ id: "u1", xp: 150 }, { id: "u2", xp: 250 }], error: null });
+    db.responderRpc({
+      data: [{ id: "velho", status: "completed", winner_id: "u1", xp_pago: 150, coins_pago: 75 }],
+      error: null,
+    });
 
-    await duelsService.completeDuel("d1");
+    const encerrados = await duelsService.settleDueDuels("u1", 250);
 
-    expect(db.daTabela("direct_duels").filter((c: any) => c.op === "update")[0].args[0].winner_id).toBeNull();
+    expect(db.rpcs()).toHaveLength(1);
+    expect(db.rpcs()[0].args).toEqual(["settle_duel", { p_duel_id: "velho" }]);
+    expect(encerrados).toEqual([expect.objectContaining({ id: "velho", status: "completed", xp_pago: 150 })]);
+    expect(db.daTabela("direct_duels").find((c: any) => c.op === "update").args[0])
+      .toEqual({ challenger_xp_gained: 150 });
   });
 
-  it("completeDuel recusa duelo inexistente", async () => {
+  it("settleDueDuels não faz nada sem duelo ativo", async () => {
     db.ler("direct_duels", { data: null, error: null });
-    await expect(duelsService.completeDuel("d1")).rejects.toThrow("Duelo não encontrado.");
+
+    await expect(duelsService.settleDueDuels("u1", 10)).resolves.toEqual([]);
+    expect(db.rpcs()).toHaveLength(0);
+  });
+
+  it("settleDueDuels propaga o erro da leitura", async () => {
+    db.ler("direct_duels", { data: null, error: new Error("rls") });
+
+    await expect(duelsService.settleDueDuels("u1", 10)).rejects.toThrow("rls");
   });
 
   it("getPotentialOpponents exclui o próprio usuário e limita a 20", async () => {
