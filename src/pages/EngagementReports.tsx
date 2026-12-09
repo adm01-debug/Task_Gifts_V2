@@ -24,7 +24,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 
 import { CHART_COLORS } from "@/hooks/useChartColors";
 export default function EngagementReports() {
-  const __navigate = useNavigate();
   const { user } = useAuth();
   const [period, setPeriod] = useState("6m");
   const [exportFormat, setExportFormat] = useState<"csv" | "excel" | "pdf">("csv");

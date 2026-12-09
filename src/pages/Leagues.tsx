@@ -26,7 +26,6 @@ const CLASSES_DOS_PERKS = [
 ] as const;
  
  export default function Leagues() {
-   const __navigate = useNavigate();
     const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
    const [analiseAberta, setAnaliseAberta] = useState(false);
  

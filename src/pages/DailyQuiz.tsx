@@ -65,7 +65,6 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export default function DailyQuiz() {
   const seoConfig = useSEO();
-  const __navigate = useNavigate();
   const [activeQuiz, setActiveQuiz] = useState<"magic" | "millionaire" | null>(null);
   const saveScore = useSaveQuizScore();
   const { data: todayScores } = useUserTodayScores();

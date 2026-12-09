@@ -20,7 +20,6 @@ import {
 import { useNavigate } from "react-router-dom";
 
 export default function PermissionsAdmin() {
-  const __navigate = useNavigate();
   const { permissions, roles, isLoading } = usePermissions();
 
   // Get user counts per role

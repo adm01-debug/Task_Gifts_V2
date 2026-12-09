@@ -23,7 +23,6 @@ import { cn } from "@/lib/utils";
 
 export default function Goals() {
   const seoConfig = useSEO();
-  const __navigate = useNavigate();
   const __isMobile = useIsMobile();
   const { goals, teamGoals, companyGoals, isLoading, createGoal, updateGoal, createKeyResult, deleteGoal, isCreating } = useGoals();
   const [isDialogOpen, setIsDialogOpen] = useState(false);

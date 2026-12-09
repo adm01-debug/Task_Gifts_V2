@@ -39,7 +39,6 @@ interface Profile {
 }
 
 export default function Checkins() {
-  const __navigate = useNavigate();
   const isMobile = useIsMobile();
   const { isOffline } = useOnlineStatus();
   const { templates, checkins, upcomingCheckins, isLoading, isError, refetch, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();

@@ -152,7 +152,6 @@ export default function TrailDetail() {
   // Modulo aberto e estado da URL (?modulo=id): Voltar do sistema fecha o
   // viewer, recarregar reabre o mesmo modulo e links de "continuar" funcionam.
   const [searchParams, setSearchParams] = useSearchParams();
-  const __navigate = useNavigate();
   const moduloNaUrl = searchParams.get("modulo");
   const [activeModuleId, setActiveModuleId] = useState<string | null>(moduloNaUrl);
   const [abrindoModuloId, setAbrindoModuloId] = useState<string | null>(null);
