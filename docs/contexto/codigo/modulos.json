@@ -2307,6 +2307,8 @@
     "auction_bids",
     "auctions",
     "audit_logs",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
@@ -2314,7 +2316,8 @@
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -2810,6 +2813,8 @@
     "campaign_team_split_entries",
     "campaign_teams",
     "departments",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notification_preferences",
     "notifications",
@@ -2820,7 +2825,8 @@
     "profiles_public",
     "sales_campaigns",
     "team_members",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -3008,6 +3014,8 @@
    "tabelas": [
     "audit_logs",
     "certifications",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "org_members",
@@ -3017,7 +3025,8 @@
     "profiles_public",
     "team_members",
     "user_certifications",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -3091,11 +3100,14 @@
     "development_plans",
     "goals",
     "kudos",
+    "league_history",
+    "leagues",
     "mood_entries",
     "nine_box_evaluations",
     "notifications",
     "profiles",
-    "profiles_public"
+    "profiles_public",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -3868,11 +3880,14 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
     "profiles_public",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -4047,6 +4062,8 @@
     "department_missions",
     "department_rankings",
     "kudos",
+    "league_history",
+    "leagues",
     "learning_trails",
     "module_progress",
     "new_device_alerts",
@@ -4060,6 +4077,7 @@
     "user_achievements",
     "user_certifications",
     "user_devices",
+    "user_leagues",
     "user_mission_progress"
    ],
    "rpcs": [
@@ -4306,6 +4324,8 @@
     "goals",
     "key_results",
     "kudos",
+    "league_history",
+    "leagues",
     "mentorship_pairs",
     "module_progress",
     "mood_entries",
@@ -4324,6 +4344,7 @@
     "user_achievements",
     "user_certifications",
     "user_devices",
+    "user_leagues",
     "user_mission_progress",
     "user_positions",
     "user_roles"
@@ -6576,12 +6597,15 @@
    ],
    "tabelas": [
     "audit_logs",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "onboarding_progress",
     "profiles",
     "profiles_public",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -6727,6 +6751,8 @@
     "audit_logs",
     "campaign_participants",
     "campaign_progress_events",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notification_preferences",
     "notifications",
@@ -6737,7 +6763,8 @@
     "profiles_public",
     "sales_campaigns",
     "team_members",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -6845,6 +6872,8 @@
     "demographic_attributes",
     "demographic_values_panel",
     "kudos",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
@@ -6852,7 +6881,8 @@
     "trail_enrollments",
     "user_achievements",
     "user_demographic_values",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -7076,6 +7106,8 @@
     "department_missions",
     "department_rankings",
     "kudos",
+    "league_history",
+    "leagues",
     "learning_trails",
     "module_progress",
     "new_device_alerts",
@@ -7093,6 +7125,7 @@
     "user_achievements",
     "user_certifications",
     "user_devices",
+    "user_leagues",
     "user_mission_progress"
    ],
    "rpcs": [
@@ -7586,6 +7619,8 @@
    ],
    "tabelas": [
     "audit_logs",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
@@ -7593,7 +7628,8 @@
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -7698,6 +7734,8 @@
    ],
    "tabelas": [
     "audit_logs",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
@@ -7706,7 +7744,8 @@
     "shop_promotions",
     "shop_purchases",
     "shop_rewards",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -8858,6 +8897,8 @@
     "development_plans",
     "goals",
     "kudos",
+    "league_history",
+    "leagues",
     "mentorship_pairs",
     "mood_entries",
     "nine_box_evaluations",
@@ -8868,6 +8909,7 @@
     "team_members",
     "trail_enrollments",
     "user_certifications",
+    "user_leagues",
     "user_positions"
    ],
    "rpcs": [
@@ -9084,6 +9126,8 @@
     "department_rankings",
     "departments",
     "kudos",
+    "league_history",
+    "leagues",
     "learning_trails",
     "module_progress",
     "new_device_alerts",
@@ -9099,6 +9143,7 @@
     "user_achievements",
     "user_certifications",
     "user_devices",
+    "user_leagues",
     "user_mission_progress",
     "user_roles"
    ],
@@ -9641,11 +9686,14 @@
    ],
    "tabelas": [
     "audit_logs",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
     "profiles_public",
-    "user_devices"
+    "user_devices",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -13673,7 +13721,7 @@
    "modulo": "services",
    "arquivos": 105,
    "testes": 0,
-   "linhas": 23409,
+   "linhas": 23424,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

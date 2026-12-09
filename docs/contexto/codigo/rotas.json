@@ -18008,6 +18008,8 @@
     "campaign_participants",
     "campaign_progress_events",
     "departments",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notification_preferences",
     "notifications",
@@ -18018,6 +18020,7 @@
     "sales_campaigns",
     "team_members",
     "user_devices",
+    "user_leagues",
     "user_roles"
    ],
    "rpcs": [
@@ -18042,7 +18045,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -18175,6 +18178,8 @@
     "campaign_team_split_batches",
     "campaign_team_split_entries",
     "campaign_teams",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notification_preferences",
     "notifications",
@@ -18188,6 +18193,7 @@
     "sales_campaigns",
     "team_members",
     "user_devices",
+    "user_leagues",
     "user_roles"
    ],
    "rpcs": [
@@ -18229,7 +18235,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 119
   },
   {
    "protegida": false,
@@ -18304,12 +18310,15 @@
     "campaign_team_split_batches",
     "campaign_team_split_entries",
     "campaign_teams",
+    "league_history",
+    "leagues",
     "notification_preferences",
     "notifications",
     "profiles",
     "profiles_public",
     "sales_campaigns",
-    "team_members"
+    "team_members",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -18339,7 +18348,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 46
   },
   {
    "protegida": false,
@@ -18400,12 +18409,15 @@
     "campaign_team_split_batches",
     "campaign_team_split_entries",
     "campaign_teams",
+    "league_history",
+    "leagues",
     "notification_preferences",
     "notifications",
     "profiles",
     "profiles_public",
     "sales_campaigns",
-    "team_members"
+    "team_members",
+    "user_leagues"
    ],
    "rpcs": [
     "add_coins",
@@ -18432,7 +18444,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 38
   },
   {
    "protegida": false,
@@ -35381,6 +35393,8 @@
    ],
    "tabelas": [
     "audit_logs",
+    "league_history",
+    "leagues",
     "new_device_alerts",
     "notifications",
     "profiles",
@@ -35388,6 +35402,7 @@
     "seasonal_challenges",
     "seasonal_events",
     "user_devices",
+    "user_leagues",
     "user_seasonal_progress"
    ],
    "rpcs": [
@@ -35413,7 +35428,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 41
   },
   {
    "protegida": false,

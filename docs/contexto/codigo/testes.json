@@ -2201,11 +2201,12 @@
   {
    "arquivo": "src/test/leaguesService.test.ts",
    "tipo": "unit",
-   "linhas": 260,
+   "linhas": 283,
    "testa": [
+    "src/lib/semanaLiga.ts",
     "src/services/leaguesService.ts"
    ],
-   "casos": 26
+   "casos": 28
   },
   {
    "arquivo": "src/test/levels.test.ts",
@@ -3183,7 +3184,7 @@
   {
    "arquivo": "src/test/profilesService.test.ts",
    "tipo": "unit",
-   "linhas": 428,
+   "linhas": 434,
    "testa": [
     "src/services/profilesService.ts"
    ],
@@ -5337,7 +5338,7 @@
   "src/lib/routeChunks.ts": 1,
   "src/lib/routes.ts": 6,
   "src/lib/runbooks.ts": 1,
-  "src/lib/semanaLiga.ts": 1,
+  "src/lib/semanaLiga.ts": 2,
   "src/lib/sentryPrivacidade.ts": 1,
   "src/lib/sequenceGame.ts": 1,
   "src/lib/sequenceProcedureAuthoring.ts": 1,

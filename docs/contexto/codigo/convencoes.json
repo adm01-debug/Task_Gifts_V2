@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)",
    "feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)",
    "fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)",
    "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)",
-   "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)",
-   "fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)"
+   "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

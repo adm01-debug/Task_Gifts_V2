@@ -6453,6 +6453,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts",
    "src/lib/diaLocal.ts",
+   "src/lib/semanaLiga.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/lightningQuizService.ts": [
@@ -6557,6 +6558,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/services/auditService.ts",
+   "src/services/leaguesService.ts",
    "src/services/loggingService.ts",
    "src/services/notificationsService.ts"
   ],

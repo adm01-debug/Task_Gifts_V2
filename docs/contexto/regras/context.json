@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "528d85a5711c2fa6775c4326cbb66a77eaf280eb",
+  "sha": "256bd8bfeb7ace1aa5457b6e6cd0f453d900cb29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 02:15 UTC",
+  "generated_at": "2026-12-09 02:41 UTC",
   "files_total": 2152,
   "code_files": 2026,
-  "code_lines": 345524
+  "code_lines": 345568
  },
  "version": "1.3.2",
- "facts_hash": "181ad9e9e22ce739",
+ "facts_hash": "884cd3def80d6bac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49285,6 +49285,8 @@
      "department_missions",
      "department_rankings",
      "kudos",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -49294,6 +49296,7 @@
      "trail_enrollments",
      "user_achievements",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles"
     ],
@@ -49313,7 +49316,7 @@
      "increment_streak",
      "settle_boss_battle"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -49579,12 +49582,15 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
+     "league_history",
+     "leagues",
      "notification_preferences",
      "notifications",
      "profiles",
      "profiles_public",
      "sales_campaigns",
-     "team_members"
+     "team_members",
+     "user_leagues"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49604,7 +49610,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -49618,12 +49624,15 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
+     "league_history",
+     "leagues",
      "notification_preferences",
      "notifications",
      "profiles",
      "profiles_public",
      "sales_campaigns",
-     "team_members"
+     "team_members",
+     "user_leagues"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
@@ -49640,7 +49649,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -49696,6 +49705,8 @@
      "development_plans",
      "goals",
      "kudos",
+     "league_history",
+     "leagues",
      "mood_entries",
      "new_device_alerts",
      "nine_box_evaluations",
@@ -49705,6 +49716,7 @@
      "role_permissions",
      "roles",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -49717,7 +49729,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 113
+    "deps_count": 116
    },
    {
     "path": "",
@@ -49905,6 +49917,8 @@
      "audit_logs",
      "demographic_attributes",
      "demographic_values_panel",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "permissions",
@@ -49914,6 +49928,7 @@
      "roles",
      "user_demographic_values",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -49926,7 +49941,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -50039,6 +50054,8 @@
      "feedback_cycles",
      "feedback_requests",
      "feedback_responses",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -50046,6 +50063,7 @@
      "role_permissions",
      "roles",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50058,7 +50076,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -50115,6 +50133,8 @@
      "departments",
      "kudos",
      "kudos_badges",
+     "league_history",
+     "leagues",
      "learning_trails",
      "module_progress",
      "mood_entries",
@@ -50138,6 +50158,7 @@
      "trail_prerequisites",
      "user_combos",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles",
      "user_seasonal_progress"
@@ -50157,7 +50178,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 263
+    "deps_count": 264
    },
    {
     "path": "",
@@ -50191,6 +50212,8 @@
      "department_rankings",
      "departments",
      "kudos",
+     "league_history",
+     "leagues",
      "learning_trails",
      "module_progress",
      "new_device_alerts",
@@ -50206,6 +50229,7 @@
      "user_achievements",
      "user_certifications",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles"
     ],
@@ -50224,7 +50248,7 @@
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 117
+    "deps_count": 119
    },
    {
     "path": "",
@@ -50323,6 +50347,8 @@
      "key_results",
      "kudos",
      "kudos_badges",
+     "league_history",
+     "leagues",
      "mentorship_pairs",
      "module_progress",
      "mood_entries",
@@ -50345,6 +50371,7 @@
      "user_achievements",
      "user_certifications",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_positions",
      "user_roles"
@@ -50368,7 +50395,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 164
+    "deps_count": 166
    },
    {
     "path": "",
@@ -50420,6 +50447,8 @@
     "component": "Mentoria",
     "tables_transitive": [
      "audit_logs",
+     "league_history",
+     "leagues",
      "mentorship_mission_progress",
      "mentorship_missions",
      "mentorship_pairs",
@@ -50431,6 +50460,7 @@
      "role_permissions",
      "roles",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50443,7 +50473,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 106
+    "deps_count": 110
    },
    {
     "path": "",
@@ -50526,6 +50556,8 @@
      "competencies",
      "development_plan_actions",
      "development_plans",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "pdi_checkins",
@@ -50536,6 +50568,7 @@
      "role_permissions",
      "roles",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50548,7 +50581,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 99
+    "deps_count": 103
    },
    {
     "path": "",
@@ -50581,6 +50614,8 @@
      "department_missions",
      "department_rankings",
      "kudos",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -50593,6 +50628,7 @@
      "user_achievements",
      "user_combos",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles"
     ],
@@ -50612,7 +50648,7 @@
      "increment_streak",
      "settle_boss_battle"
     ],
-    "deps_count": 134
+    "deps_count": 137
    },
    {
     "path": "",
@@ -50673,6 +50709,8 @@
      "audit_logs",
      "campaign_participants",
      "campaign_progress_events",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notification_preferences",
      "notifications",
@@ -50686,6 +50724,7 @@
      "sales_campaigns",
      "team_members",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50706,7 +50745,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 147
+    "deps_count": 150
    },
    {
     "path": "",
@@ -50728,6 +50767,8 @@
      "development_plans",
      "kudos",
      "kudos_badges",
+     "league_history",
+     "leagues",
      "module_progress",
      "new_device_alerts",
      "nine_box_evaluations",
@@ -50752,6 +50793,7 @@
      "user_certifications",
      "user_demographic_values",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles",
      "user_two_factor",
@@ -50777,7 +50819,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 190
+    "deps_count": 193
    },
    {
     "path": "",
@@ -50842,6 +50884,8 @@
     "component": "RealTimeAnalytics",
     "tables_transitive": [
      "audit_logs",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -50849,6 +50893,7 @@
      "role_permissions",
      "roles",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50861,7 +50906,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 101
+    "deps_count": 105
    },
    {
     "path": "",
@@ -50895,6 +50940,8 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notification_preferences",
      "notifications",
@@ -50908,6 +50955,7 @@
      "sales_campaigns",
      "team_members",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50934,7 +50982,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -50945,6 +50993,8 @@
      "campaign_participants",
      "campaign_progress_events",
      "departments",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notification_preferences",
      "notifications",
@@ -50955,6 +51005,7 @@
      "sales_campaigns",
      "team_members",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -50969,7 +51020,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 46
+    "deps_count": 49
    },
    {
     "path": "",
@@ -51100,6 +51151,8 @@
     "component": "Shop",
     "tables_transitive": [
      "audit_logs",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -51110,6 +51163,7 @@
      "shop_purchases",
      "shop_rewards",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -51124,7 +51178,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 109
+    "deps_count": 113
    },
    {
     "path": "",
@@ -51132,6 +51186,8 @@
     "component": "ShopAdmin",
     "tables_transitive": [
      "audit_logs",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -51143,6 +51199,7 @@
      "shop_purchases",
      "shop_rewards",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -51158,7 +51215,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -51228,6 +51285,8 @@
      "department_missions",
      "department_rankings",
      "kudos",
+     "league_history",
+     "leagues",
      "learning_trails",
      "module_progress",
      "new_device_alerts",
@@ -51243,6 +51302,7 @@
      "user_achievements",
      "user_certifications",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles"
     ],
@@ -51261,7 +51321,7 @@
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 113
+    "deps_count": 116
    },
    {
     "path": "",
@@ -51346,6 +51406,8 @@
     "component": "AuditLogs",
     "tables_transitive": [
      "audit_logs",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -51354,6 +51416,7 @@
      "roles",
      "saved_filters",
      "user_devices",
+     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -51366,7 +51429,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 108
+    "deps_count": 111
    },
    {
     "path": "/eventos/:eventId",
@@ -51374,6 +51437,8 @@
     "component": "SeasonalEventDetail",
     "tables_transitive": [
      "audit_logs",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -51381,6 +51446,7 @@
      "seasonal_challenges",
      "seasonal_events",
      "user_devices",
+     "user_leagues",
      "user_seasonal_progress"
     ],
     "invokes_transitive": [],
@@ -51393,7 +51459,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "/quest-builder",
@@ -51406,6 +51472,8 @@
      "department_missions",
      "department_rankings",
      "kudos",
+     "league_history",
+     "leagues",
      "new_device_alerts",
      "notifications",
      "profiles",
@@ -51417,6 +51485,7 @@
      "trail_enrollments",
      "user_achievements",
      "user_devices",
+     "user_leagues",
      "user_mission_progress",
      "user_roles"
     ],
@@ -51431,7 +51500,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "/reset-password",
@@ -56784,7 +56853,7 @@
   {
    "module": "src/services",
    "files": 108,
-   "lines": 23979,
+   "lines": 23994,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57179,7 +57248,7 @@
   {
    "module": "src/test",
    "files": 519,
-   "lines": 67031,
+   "lines": 67060,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60634,6 +60703,7 @@
    "user_leagues": [
     "league_id",
     "user_id",
+    "week_start",
     "weekly_xp"
    ],
    "user_mission_progress": [
@@ -68353,6 +68423,10 @@
    {
     "file": "src/services/leaguesService.ts",
     "text": "Log initial placement only if this is the first time (no history row yet)."
+   },
+   {
+    "file": "src/services/leaguesService.ts",
+    "text": "O ranking da liga é do ciclo semanal: XP de semanas anteriores não pode"
    },
    {
     "file": "src/services/loggingService.ts",
@@ -101117,6 +101191,14 @@
    {
     "file": "src/test/leaguesService.test.ts",
     "name": "addWeeklyXP trata weekly_xp nulo como zero"
+   },
+   {
+    "file": "src/test/leaguesService.test.ts",
+    "name": "addWeeklyXP recomeça o contador quando o ciclo virou semana"
+   },
+   {
+    "file": "src/test/leaguesService.test.ts",
+    "name": "addWeeklyXP mantém a soma dentro do mesmo ciclo"
    },
    {
     "file": "src/test/leaguesService.test.ts",
@@ -171773,7 +171855,7 @@
   },
   "src/services/leaguesService.ts": {
    "path": "src/services/leaguesService.ts",
-   "lines": 336,
+   "lines": 346,
    "exports": [
     "interface League",
     "interface UserLeague",
@@ -171862,6 +171944,7 @@
     "user_leagues": [
      "league_id",
      "user_id",
+     "week_start",
      "weekly_xp"
     ],
     "leagues": [
@@ -171880,7 +171963,8 @@
     "Liga Bronze não encontrada."
    ],
    "rule_comments": [
-    "Log initial placement only if this is the first time (no history row yet)."
+    "Log initial placement only if this is the first time (no history row yet).",
+    "O ranking da liga é do ciclo semanal: XP de semanas anteriores não pode"
    ],
    "pagination": [
     "1"
@@ -173710,7 +173794,7 @@
   },
   "src/services/profilesService.ts": {
    "path": "src/services/profilesService.ts",
-   "lines": 304,
+   "lines": 309,
    "exports": [
     "type Profile",
     "type ProfileInsert",
@@ -181355,8 +181439,11 @@
   },
   "src/test/leaguesService.test.ts": {
    "path": "src/test/leaguesService.test.ts",
-   "lines": 260,
+   "lines": 283,
    "is_test": true,
+   "temporal": [
+    "const semanaPassada = semanaLocal(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));"
+   ],
    "tests": [
     "leaguesService",
     "getAllLeagues ordena por tier",
@@ -181375,6 +181462,8 @@
     "getMyLeagueHistory usa o limite recebido",
     "addWeeklyXP soma ao total existente",
     "addWeeklyXP trata weekly_xp nulo como zero",
+    "addWeeklyXP recomeça o contador quando o ciclo virou semana",
+    "addWeeklyXP mantém a soma dentro do mesmo ciclo",
     "addWeeklyXP inicializa a liga e reaplica quando não há vínculo",
     "getPromotionZone limita pelos slots de promoção",
     "getPromotionZone devolve [] quando a liga não existe",
@@ -183603,7 +183692,7 @@
   },
   "src/test/profilesService.test.ts": {
    "path": "src/test/profilesService.test.ts",
-   "lines": 428,
+   "lines": 434,
    "is_test": true,
    "tests": [
     "profilesService.update — 0 linhas nao e erro generico (etapa 36)",
@@ -192720,10 +192809,23 @@
   }
  },
  "git": {
-  "sha": "528d85a5711c2fa6775c4326cbb66a77eaf280eb",
+  "sha": "256bd8bfeb7ace1aa5457b6e6cd0f453d900cb29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "256bd8b",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/services/leaguesService.ts",
+     "src/services/profilesService.ts",
+     "src/test/leaguesService.test.ts",
+     "src/test/profilesService.test.ts"
+    ]
+   },
    {
     "sha": "528d85a",
     "date": "2026-12-08",
@@ -193095,28 +193197,20 @@
      "src/test/reconexaoA19.test.ts",
      "src/test/tourSpotlightAcessivel.test.tsx"
     ]
-   },
-   {
-    "sha": "03283f7",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ux): contraste sobre gradiente claro e deteccao de frustracao (Anexo A6/A15) (#610)",
-    "files": [
-     "src/components/FlashSalesBanner.tsx",
-     "src/components/LiveLeaderboard.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/shop-admin/PromotionsManager.tsx",
-     "src/components/ui/level-up-celebration.tsx",
-     "src/hooks/useDeteccaoDeFrustracao.ts",
-     "src/lib/trackEventos.ts",
-     "src/test/contrasteEFrustracaoA6A15.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
     4
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
+    2
+   ],
+   [
+    "src/services/leaguesService.ts",
+    2
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -193175,10 +193269,6 @@
     2
    ],
    [
-    "src/lib/trackEventos.ts",
-    2
-   ],
-   [
     "index.html",
     2
    ],
@@ -193187,11 +193277,7 @@
     2
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    1
-   ],
-   [
-    "src/services/attendanceService.ts",
+    "src/services/profilesService.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "528d85a5711c2fa6775c4326cbb66a77eaf280eb",
+  "commit": "256bd8bfeb7ace1aa5457b6e6cd0f453d900cb29",
   "branch": "main",
-  "data_commit": "2026-12-08T23:12:25-03:00",
+  "data_commit": "2026-12-08T23:29:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "256bd8b",
+    "data": "2026-12-08",
+    "assunto": "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)"
+   },
    {
     "sha": "528d85a",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "d607a6c",
     "data": "2026-12-08",
     "assunto": "feat: retoma o tour do passo onde a pessoa pulou (#633)"
-   },
-   {
-    "sha": "6b6f656",
-    "data": "2026-12-08",
-    "assunto": "fix: liga formulario de cargo e acoes de copiar/tentar de novo do AI coach (#632)"
    }
   ],
   "arquivos_mudados_7d": 2196,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2141,
   "arquivos_codigo": 1673,
-  "linhas_codigo": 297941,
+  "linhas_codigo": 297985,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 23979
+   "linhas": 23994
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 519,
-   "linhas": 67031
+   "linhas": 67060
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1462,
+  "any": 1461,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,
