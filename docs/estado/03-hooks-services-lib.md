@@ -128,7 +128,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useOnboarding.ts` (4h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 5 · `src/components/onboarding/OnboardingModal.tsx:14` | **T**: onboarding_progress, profiles | `src/hooks/useOnboarding.ts` · 2 módulos importam | — |
 | `useOneOnOnePreparation.ts` (2h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 1 · `src/pages/Checkins.tsx:20` | **T**: checkins, development_plan_actions, development_plans, goals, kudos, mood_entries, nine_box_evaluations, profiles | `src/hooks/useOneOnOnePreparation.ts` · 1 módulos importam | useOneOnOnePreparation:5 morto; so a variante manual e usada. |
 | `useOnlineStatus.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/OfflineIndicator.tsx:3` | — (sem I/O direto) | `src/hooks/useOnlineStatus.ts` · 1 módulos importam | — |
-| `useOpinions.ts` (7h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 6 · `src/pages/OpinionChannel.tsx:17` | **T**: opinion_responses, opinions<br>**RPC**: generate_action_plan_from_opinion, get_opinion_feed, respond_to_opinion, set_opinion_status, toggle_opinion_support | `src/hooks/useOpinions.ts` · 3 módulos importam | useSetOpinionStatus:75 morto (RPC set_opinion_status sem consumidor). |
+| `useOpinions.ts` (8h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 7 · `src/pages/OpinionChannel.tsx:17` | **T**: opinion_responses, opinions<br>**RPC**: generate_action_plan_from_opinion, get_opinion_feed, respond_to_opinion, set_opinion_status, toggle_opinion_support | `src/hooks/useOpinions.ts` · 3 módulos importam | — (7/7 hooks usados: `useSetOpinionStatus` no seletor **Mover situação agora (sem responder)** do `OpinionTreatmentDialog`, autorização pelo `can_handle_opinion` dentro da RPC) |
 | `useOrganization.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 4 · `src/components/admin/OrganizationSettings.tsx:10` | **T**: org_members, org_theme_history, organizations<br>**STG**: org-assets | `src/hooks/useOrganization.ts` · 4 módulos importam | — |
 | `usePasswordResetRealtime.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/admin/PasswordResetApprovalPanel.tsx:46` | **T**: password_reset_requests | `src/hooks/usePasswordResetRealtime.ts` · 1 módulos importam | — |
 | `usePDI.ts` (1h/1⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/pages/Pdi.tsx:72` | **T**: development_plan_actions, pdi_checkins, pdi_mentors, pdi_templates | `src/hooks/usePDI.ts` · 1 módulo importa | Deixou de ser órfão: a tela `/pdi` consome o hook (templates, mentores, check-ins). Escritas limitadas por RLS: `pdi_templates` só tem SELECT (criação de template não é exposta), `pdi_mentors` INSERT/DELETE exige gestor/admin, `pdi_checkins` INSERT é do próprio autor. |
@@ -243,7 +243,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useUpdateNineBoxEvaluation` | src/hooks/useNineBox.ts:55 |
 | `useSendNotification` | src/hooks/useNotifications.ts:217 |
 | `useOneOnOnePreparation` | src/hooks/useOneOnOnePreparation.ts:5 |
-| `useSetOpinionStatus` | src/hooks/useOpinions.ts:75 |
 | `usePDIAlertCounts` | src/hooks/usePDIAlerts.ts:269 |
 | `useActivePositions` | src/hooks/usePositions.ts:13 |
 | `useTaskScores` | src/hooks/usePositions.ts:160 |
@@ -455,7 +454,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 | `get_engagement_cycle_progress` | `src/services/continuousEngagementService.ts:120` | `useContinuousEngagement.ts:28` (`useEngagementProgress:25`) |
 | `get_nine_box_distribution` | `src/services/nineBoxService.ts:108` | `useNineBox.ts:16` (`useNineBoxDistribution:13`) |
 | `grant_scratch_card` | `src/services/scratchCardService.ts:59` | `useScratchCards.ts:35` (`useGrantScratchCard:31`) |
-| `set_opinion_status` | `src/services/opinionsService.ts:115` | `useOpinions.ts:79` (`useSetOpinionStatus:75`) |
+| `set_opinion_status` | `src/services/opinionsService.ts:115` | `useOpinions.ts:79` (`useSetOpinionStatus:75`) → `OpinionTreatmentDialog` (seletor de situação) |
 | `complete_task_score` | `src/services/positionsService.ts:322` | `usePositions.ts:179` (`useCompleteTaskScore:174`) |
 | `apply_task_penalty` | `src/services/positionsService.ts:358` | `usePositions.ts:214` (`useApplyPenalty:203`) |
 
