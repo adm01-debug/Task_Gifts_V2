@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9de05f97d4` · branch `main` · 2026-12-09 06:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `496ba9e47c` · branch `main` · 2026-12-09 06:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3603,6 +3603,7 @@ _nenhum item encontrado_
 |            aria-live= | `src/components/OfflineIndicator.tsx` |
 | A conexão ainda está fora do ar | `src/components/OfflineIndicator.tsx` |
 |  className= | `src/components/PeerRecognition.tsx` |
+| Não foi possível excluir o reconhecimento. | `src/components/ProfileKudosSection.tsx` |
 |              className= | `src/components/PushNotificationGlobalToggle.tsx` |
 | Nao foi possivel salvar a preferencia | `src/components/PushNotificationGlobalToggle.tsx` |
 | Resposta inválida do serviço de recomendações. | `src/components/TrailRecommendations.tsx` |
@@ -3847,8 +3848,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| … +248 linhas — lista completa em `context.json` | |
+| … +249 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3919,7 +3919,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5724 testes em 540 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5727 testes em 541 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4223,7 +4223,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +240 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -114,9 +114,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
+    "src/components/ProfileKudosSection.tsx",
     "src/components/admin/AnnouncementPublisher.tsx",
     "src/components/admin/DevelopmentPlanManager.tsx",
     "src/components/admin/ENPSDashboard.tsx",
@@ -1210,7 +1211,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1225,6 +1226,7 @@
     "src/components/MyNineBoxWidget.tsx",
     "src/components/NotificationQuietHoursCard.tsx",
     "src/components/PeerRecognition.tsx",
+    "src/components/ProfileKudosSection.tsx",
     "src/components/Providers.tsx",
     "src/components/PushNotificationGlobalToggle.tsx",
     "src/components/TeamChallenges.tsx",
@@ -1240,8 +1242,7 @@
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/feedback/FeedbackSummaryCard.tsx",
-    "src/components/lms/ModuleViewer.tsx",
-    "src/components/manager/QuestsList.tsx"
+    "src/components/lms/ModuleViewer.tsx"
    ],
    "coberto_por_testes": 6
   },

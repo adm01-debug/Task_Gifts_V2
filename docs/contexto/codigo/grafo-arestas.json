@@ -560,11 +560,14 @@
    "src/lib/utils.ts"
   ],
   "src/components/ProfileKudosSection.tsx": [
+   "src/components/ConfirmDialog.tsx",
    "src/components/ui/all-select-item.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/components/ui/sonner.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useKudos.ts",
    "src/hooks/useProfiles.ts",
    "src/lib/utils.ts"

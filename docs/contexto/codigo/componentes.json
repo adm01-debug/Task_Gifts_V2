@@ -2471,7 +2471,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -4912,11 +4912,14 @@
     "ProfileKudosSection"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 366,
    "dominio": "components",
    "hooks_locais": [
+    "useAuth",
+    "useDeleteKudos",
     "useKudosBadges",
     "useKudosCount",
+    "useKudosGiven",
     "useKudosReceived",
     "useProfiles"
    ],
@@ -7410,7 +7413,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {
@@ -7927,7 +7930,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {

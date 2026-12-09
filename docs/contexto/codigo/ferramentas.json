@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1655)",
+   "TypeScript (1656)",
    "SQL (347)",
    "Markdown (67)",
    "JavaScript (28)",
@@ -909,6 +909,14 @@
     "ocorrencias": 3
    },
    {
+    "papel": "tab",
+    "ocorrencias": 3
+   },
+   {
+    "papel": "tablist",
+    "ocorrencias": 3
+   },
+   {
     "papel": "tooltip",
     "ocorrencias": 3
    },
@@ -926,14 +934,6 @@
    },
    {
     "papel": "slider",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "tab",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "tablist",
     "ocorrencias": 2
    },
    {

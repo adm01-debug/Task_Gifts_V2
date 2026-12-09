@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 557,
+ "total": 558,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 546
+  "unit": 547
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 530
+   "arquivos": 531
   },
   {
    "padrao": "outro",
@@ -3085,6 +3085,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/test/perfilKudosEnviados.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/components/ProfileKudosSection.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/permissionsService.test.ts",
    "tipo": "unit",
    "linhas": 277,
@@ -5188,6 +5197,7 @@
   "src/components/OfflineIndicator.tsx": 3,
   "src/components/PWAInstallPrompt.tsx": 1,
   "src/components/PeerRecognition.tsx": 1,
+  "src/components/ProfileKudosSection.tsx": 1,
   "src/components/PushNotificationGlobalToggle.tsx": 1,
   "src/components/StatsGrid.tsx": 1,
   "src/components/SurveyNotificationPreferences.tsx": 1,

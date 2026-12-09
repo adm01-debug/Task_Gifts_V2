@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9de05f97d49264a6393b5d52aefb6484d7cda0b2",
+  "sha": "496ba9e47c63f28d25c40325836a743ec962774e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 06:04 UTC",
-  "files_total": 2166,
-  "code_files": 2040,
-  "code_lines": 347153
+  "generated_at": "2026-12-09 06:13 UTC",
+  "files_total": 2167,
+  "code_files": 2041,
+  "code_lines": 347306
  },
  "version": "1.3.2",
- "facts_hash": "4db9d9e9235cf31d",
+ "facts_hash": "984d40b98b12a486",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 802,
+   ".tsx": 803,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -56113,7 +56113,7 @@
   {
    "module": "src/components",
    "files": 501,
-   "lines": 88065,
+   "lines": 88143,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57291,8 +57291,8 @@
   },
   {
    "module": "src/test",
-   "files": 529,
-   "lines": 67934,
+   "files": 530,
+   "lines": 68009,
    "tables": [
     "enps_responses",
     "kudos",
@@ -64905,6 +64905,10 @@
    {
     "file": "src/components/PeerRecognition.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/components/ProfileKudosSection.tsx",
+    "msg": "Não foi possível excluir o reconhecimento."
    },
    {
     "file": "src/components/PushNotificationGlobalToggle.tsx",
@@ -105250,6 +105254,18 @@
    {
     "file": "src/test/perfilAtividadeUsuario.test.tsx",
     "name": "administrador abre a auditoria já filtrada pelo usuário; demais não veem o atalho"
+   },
+   {
+    "file": "src/test/perfilKudosEnviados.test.tsx",
+    "name": "reconhecimentos enviados no perfil"
+   },
+   {
+    "file": "src/test/perfilKudosEnviados.test.tsx",
+    "name": "mostra quem recebeu e apaga o envio depois de confirmar"
+   },
+   {
+    "file": "src/test/perfilKudosEnviados.test.tsx",
+    "name": "sem envios a aba explica o vazio em vez de repetir a mensagem de recebidos"
    },
    {
     "file": "src/test/permissionsService.test.ts",
@@ -149126,9 +149142,12 @@
   },
   "src/components/ProfileKudosSection.tsx": {
    "path": "src/components/ProfileKudosSection.tsx",
-   "lines": 288,
+   "lines": 366,
    "exports": [
     "const ProfileKudosSection"
+   ],
+   "errors": [
+    "Não foi possível excluir o reconhecimento."
    ],
    "temporal": [
     "cutoffDate = subDays(now, 7);",
@@ -183719,6 +183738,16 @@
     "administrador abre a auditoria já filtrada pelo usuário; demais não veem o atalho"
    ]
   },
+  "src/test/perfilKudosEnviados.test.tsx": {
+   "path": "src/test/perfilKudosEnviados.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "reconhecimentos enviados no perfil",
+    "mostra quem recebeu e apaga o envio depois de confirmar",
+    "sem envios a aba explica o vazio em vez de repetir a mensagem de recebidos"
+   ]
+  },
   "src/test/permissionsService.test.ts": {
    "path": "src/test/permissionsService.test.ts",
    "lines": 277,
@@ -193287,10 +193316,22 @@
   }
  },
  "git": {
-  "sha": "9de05f97d49264a6393b5d52aefb6484d7cda0b2",
+  "sha": "496ba9e47c63f28d25c40325836a743ec962774e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "496ba9e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(perfil): aba de reconhecimentos enviados com exclusao confirmada (#665)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/ProfileKudosSection.tsx",
+     "src/test/perfilKudosEnviados.test.tsx"
+    ]
+   },
    {
     "sha": "9de05f9",
     "date": "2026-12-09",
@@ -193635,25 +193676,16 @@
      "src/test/shopPurchaseRpc.test.ts",
      "supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql"
     ]
-   },
-   {
-    "sha": "12f1168",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    13
+    14
    ],
    [
     "docs/estado/02-componentes.md",
-    4
+    5
    ],
    [
     "src/services/profilesService.ts",
@@ -193696,6 +193728,14 @@
     2
    ],
    [
+    "src/components/ProfileKudosSection.tsx",
+    1
+   ],
+   [
+    "src/test/perfilKudosEnviados.test.tsx",
+    1
+   ],
+   [
     "src/test/auditoriaFiltroAcao.test.tsx",
     1
    ],
@@ -193717,14 +193757,6 @@
    ],
    [
     "src/components/profile/ProfileActivityTimeline.tsx",
-    1
-   ],
-   [
-    "src/test/perfilAtividadeUsuario.test.tsx",
-    1
-   ],
-   [
-    "src/components/audit/AuditEntityHistoryDialog.tsx",
     1
    ]
   ]
