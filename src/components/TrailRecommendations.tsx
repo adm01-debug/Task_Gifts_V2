@@ -28,6 +28,8 @@ interface AnalysisResult {
 interface RecommendationsResponse {
   recommendations: TrailRecommendation[];
   analysis: AnalysisResult;
+  /** "heuristica" = o provedor de IA falhou e a resposta saiu das regras locais. */
+  source?: "ia" | "heuristica";
 }
 
 const priorityConfig = {
@@ -174,6 +176,11 @@ export function TrailRecommendations() {
                 <div className="flex items-center gap-2">
                   <Lightbulb className="w-5 h-5 text-warning-strong" />
                   <CardTitle className="text-lg">Análise do perfil</CardTitle>
+                  {recommendations.source === "heuristica" && (
+                    <Badge variant="outline" className="text-xs font-normal text-muted-foreground">
+                      por regras
+                    </Badge>
+                  )}
                 </div>
                 <Button
                   variant="ghost"
@@ -228,6 +235,11 @@ export function TrailRecommendations() {
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
+          {recommendations?.source === "heuristica" && (
+            <p className="text-xs text-muted-foreground">
+              A IA está indisponível no momento: estas sugestões saíram das regras de competência do seu perfil.
+            </p>
+          )}
           <AnimatePresence>
             {recommendations?.recommendations.map((rec, index) => {
               const priority = priorityConfig[rec.priority] || priorityConfig.média;
