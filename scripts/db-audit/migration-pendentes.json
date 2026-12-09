@@ -2,5 +2,7 @@
   "_aviso": "Tabelas DECLARADAS em migration e ainda NAO aplicadas no banco vivo. A guarda de drift (check-migration-drift.mjs --snapshot) ignora estas chaves, mas cobra prova de vida: cada chave aqui precisa continuar ausente do banco E declarada em migration; quando a tabela aparecer no snapshot, a guarda FALHA mandando remover a linha. Portanto a lista so pode encolher, nunca virar desculpa permanente.",
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
-  "tabelas": {}
+  "tabelas": {
+    "public.lucky_drop_claims": "criada por 20261237060000_lucky_drop_no_servidor.sql (PR #679); merge aguarda aprovacao da DDL (regra 8). Sai deste arquivo na PR que aplicar a migration."
+  }
 }
