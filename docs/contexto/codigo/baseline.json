@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "303b3a92fc5bcc6d5c1c2985527064f683d783cd",
+  "commit": "71abe084e905c03ae71dd8d977f2688bcbc55b4e",
   "branch": "main",
-  "data_commit": "2026-12-08T23:58:06-03:00",
+  "data_commit": "2026-12-09T00:15:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "71abe08",
+    "data": "2026-12-09",
+    "assunto": "fix(duelos): placar em andamento alimentado pelo XP real (#654)"
+   },
    {
     "sha": "303b3a9",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "3823aa2",
     "data": "2026-12-08",
     "assunto": "feat(ux): resgata lote I (A14 i18n do login, A31 sessao nas ligas, A43 lockout, A51/A73) e aplica a pendencia 06 (#602)"
-   },
-   {
-    "sha": "e084fa9",
-    "data": "2026-12-08",
-    "assunto": "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)"
    }
   ],
   "arquivos_mudados_7d": 2198,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 65
+    "mudancas": 64
    },
    {
     "pasta": "src/components/manager",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -203,23 +203,15 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 23
+    "mudancas": 26
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 22
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 17
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 22
    },
    {
     "arquivo": "src/pages/QuestBuilder.tsx",
@@ -227,6 +219,14 @@
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 16
    },
    {
@@ -250,19 +250,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/lib/routes.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/PersonalStats.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/SocialFeed.tsx",
     "mudancas": 12
    },
    {
@@ -282,6 +270,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/shop/RewardCard.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 11
    },
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/NotFound.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 11
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2143,
   "arquivos_codigo": 1675,
-  "linhas_codigo": 298196,
+  "linhas_codigo": 298268,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 23994
+   "linhas": 24019
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 520,
-   "linhas": 67144
+   "linhas": 67191
   },
   "src/types": {
    "arquivos": 2,

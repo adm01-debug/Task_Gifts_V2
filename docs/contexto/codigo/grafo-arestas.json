@@ -6570,6 +6570,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/services/auditService.ts",
+   "src/services/duelsService.ts",
    "src/services/leaguesService.ts",
    "src/services/loggingService.ts",
    "src/services/notificationsService.ts"

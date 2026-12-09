@@ -1556,11 +1556,11 @@
   {
    "arquivo": "src/test/duelsService.test.ts",
    "tipo": "unit",
-   "linhas": 378,
+   "linhas": 418,
    "testa": [
     "src/services/duelsService.ts"
    ],
-   "casos": 33
+   "casos": 35
   },
   {
    "arquivo": "src/test/edgeAvailability.test.ts",
@@ -3193,7 +3193,7 @@
   {
    "arquivo": "src/test/profilesService.test.ts",
    "tipo": "unit",
-   "linhas": 434,
+   "linhas": 441,
    "testa": [
     "src/services/profilesService.ts"
    ],

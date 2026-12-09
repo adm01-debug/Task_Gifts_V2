@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "303b3a92fc5bcc6d5c1c2985527064f683d783cd",
+  "sha": "71abe084e905c03ae71dd8d977f2688bcbc55b4e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 03:07 UTC",
+  "generated_at": "2026-12-09 03:23 UTC",
   "files_total": 2154,
   "code_files": 2028,
-  "code_lines": 345779
+  "code_lines": 345851
  },
  "version": "1.3.2",
- "facts_hash": "5a36bb9deb0e51cf",
+ "facts_hash": "e3b0d2413ea4bb90",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -49284,6 +49284,7 @@
      "boss_battles",
      "department_missions",
      "department_rankings",
+     "direct_duels",
      "kudos",
      "league_history",
      "leagues",
@@ -49316,7 +49317,7 @@
      "increment_streak",
      "settle_boss_battle"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -49582,6 +49583,7 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
+     "direct_duels",
      "league_history",
      "leagues",
      "notification_preferences",
@@ -49610,7 +49612,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -49624,6 +49626,7 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
+     "direct_duels",
      "league_history",
      "leagues",
      "notification_preferences",
@@ -49649,7 +49652,7 @@
      "revert_campaign_team_split",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 36
+    "deps_count": 37
    },
    {
     "path": "",
@@ -49703,6 +49706,7 @@
      "checkins",
      "development_plan_actions",
      "development_plans",
+     "direct_duels",
      "goals",
      "kudos",
      "league_history",
@@ -49729,7 +49733,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -49917,6 +49921,7 @@
      "audit_logs",
      "demographic_attributes",
      "demographic_values_panel",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -49941,7 +49946,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -50051,6 +50056,7 @@
     "component": "Feedback",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "feedback_cycles",
      "feedback_requests",
      "feedback_responses",
@@ -50076,7 +50082,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -50131,6 +50137,7 @@
      "department_missions",
      "department_rankings",
      "departments",
+     "direct_duels",
      "kudos",
      "kudos_badges",
      "league_history",
@@ -50178,7 +50185,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 264
+    "deps_count": 265
    },
    {
     "path": "",
@@ -50211,6 +50218,7 @@
      "department_missions",
      "department_rankings",
      "departments",
+     "direct_duels",
      "kudos",
      "league_history",
      "leagues",
@@ -50248,7 +50256,7 @@
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -50342,6 +50350,7 @@
      "departments",
      "development_plan_actions",
      "development_plans",
+     "direct_duels",
      "goal_updates",
      "goals",
      "key_results",
@@ -50395,7 +50404,7 @@
      "request_password_reset",
      "verify_certificate"
     ],
-    "deps_count": 166
+    "deps_count": 167
    },
    {
     "path": "",
@@ -50447,6 +50456,7 @@
     "component": "Mentoria",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "league_history",
      "leagues",
      "mentorship_mission_progress",
@@ -50473,7 +50483,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -50556,6 +50566,7 @@
      "competencies",
      "development_plan_actions",
      "development_plans",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -50581,7 +50592,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -50613,6 +50624,7 @@
      "custom_quests",
      "department_missions",
      "department_rankings",
+     "direct_duels",
      "kudos",
      "league_history",
      "leagues",
@@ -50648,7 +50660,7 @@
      "increment_streak",
      "settle_boss_battle"
     ],
-    "deps_count": 137
+    "deps_count": 138
    },
    {
     "path": "",
@@ -50709,6 +50721,7 @@
      "audit_logs",
      "campaign_participants",
      "campaign_progress_events",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -50745,7 +50758,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 150
+    "deps_count": 151
    },
    {
     "path": "",
@@ -50766,6 +50779,7 @@
      "department_rankings",
      "development_plan_actions",
      "development_plans",
+     "direct_duels",
      "kudos",
      "kudos_badges",
      "league_history",
@@ -50820,7 +50834,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 195
+    "deps_count": 196
    },
    {
     "path": "",
@@ -50885,6 +50899,7 @@
     "component": "RealTimeAnalytics",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -50907,7 +50922,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -50941,6 +50956,7 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -50983,7 +50999,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -50994,6 +51010,7 @@
      "campaign_participants",
      "campaign_progress_events",
      "departments",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -51021,7 +51038,7 @@
      "recalc_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "",
@@ -51152,6 +51169,7 @@
     "component": "Shop",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -51179,7 +51197,7 @@
      "increment_streak",
      "purchase_shop_reward"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -51187,6 +51205,7 @@
     "component": "ShopAdmin",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -51216,7 +51235,7 @@
      "purchase_shop_reward",
      "review_purchase"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -51285,6 +51304,7 @@
      "certifications",
      "department_missions",
      "department_rankings",
+     "direct_duels",
      "kudos",
      "league_history",
      "leagues",
@@ -51322,7 +51342,7 @@
      "settle_boss_battle",
      "verify_certificate"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -51407,6 +51427,7 @@
     "component": "AuditLogs",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -51430,7 +51451,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "/eventos/:eventId",
@@ -51438,6 +51459,7 @@
     "component": "SeasonalEventDetail",
     "tables_transitive": [
      "audit_logs",
+     "direct_duels",
      "league_history",
      "leagues",
      "new_device_alerts",
@@ -51460,7 +51482,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 38
+    "deps_count": 39
    },
    {
     "path": "/quest-builder",
@@ -51472,6 +51494,7 @@
      "custom_quests",
      "department_missions",
      "department_rankings",
+     "direct_duels",
      "kudos",
      "league_history",
      "leagues",
@@ -51501,7 +51524,7 @@
      "increment_quests_completed",
      "increment_streak"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "/reset-password",
@@ -56854,7 +56877,7 @@
   {
    "module": "src/services",
    "files": 108,
-   "lines": 23994,
+   "lines": 24019,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57249,7 +57272,7 @@
   {
    "module": "src/test",
    "files": 520,
-   "lines": 67144,
+   "lines": 67191,
    "tables": [
     "enps_responses",
     "kudos",
@@ -86520,6 +86543,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/services/duelsService.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/engagementReportsService.ts",
     "field": "status",
     "value": "active",
@@ -98258,6 +98287,18 @@
    {
     "file": "src/test/dueloDesfazer.test.ts",
     "name": "recusa quando o usuário não participa do duelo"
+   },
+   {
+    "file": "src/test/duelsService.test.ts",
+    "name": "duelsService — placar em andamento"
+   },
+   {
+    "file": "src/test/duelsService.test.ts",
+    "name": "leva o XP atual para todos os duelos ativos do usuário"
+   },
+   {
+    "file": "src/test/duelsService.test.ts",
+    "name": "sem duelo ativo não grava nada"
    },
    {
     "file": "src/test/duelsService.test.ts",
@@ -170719,7 +170760,7 @@
   },
   "src/services/duelsService.ts": {
    "path": "src/services/duelsService.ts",
-   "lines": 361,
+   "lines": 382,
    "exports": [
     "interface DirectDuel",
     "const JANELA_DESFAZER_DUELO_MS",
@@ -170787,6 +170828,10 @@
     {
      "table": "direct_duels",
      "op": "select,update"
+    },
+    {
+     "table": "direct_duels",
+     "op": "select"
     },
     {
      "table": "direct_duels",
@@ -170886,6 +170931,11 @@
     {
      "field": "status",
      "value": "pending",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "active",
      "kind": "filtra"
     },
     {
@@ -173864,7 +173914,7 @@
   },
   "src/services/profilesService.ts": {
    "path": "src/services/profilesService.ts",
-   "lines": 309,
+   "lines": 313,
    "exports": [
     "type Profile",
     "type ProfileInsert",
@@ -180166,12 +180216,15 @@
   },
   "src/test/duelsService.test.ts": {
    "path": "src/test/duelsService.test.ts",
-   "lines": 378,
+   "lines": 418,
    "is_test": true,
    "temporal": [
     "expect(diff).toBe(2 * 60 * 60 * 1000);"
    ],
    "tests": [
+    "duelsService — placar em andamento",
+    "leva o XP atual para todos os duelos ativos do usuário",
+    "sem duelo ativo não grava nada",
     "duelsService — leitura com perfis",
     "getUserDuels busca pelos dois lados e anexa os perfis",
     "getUserDuels deduplica os ids ao pedir perfis",
@@ -183774,7 +183827,7 @@
   },
   "src/test/profilesService.test.ts": {
    "path": "src/test/profilesService.test.ts",
-   "lines": 434,
+   "lines": 441,
    "is_test": true,
    "tests": [
     "profilesService.update — 0 linhas nao e erro generico (etapa 36)",
@@ -192891,10 +192944,23 @@
   }
  },
  "git": {
-  "sha": "303b3a92fc5bcc6d5c1c2985527064f683d783cd",
+  "sha": "71abe084e905c03ae71dd8d977f2688bcbc55b4e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "71abe08",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(duelos): placar em andamento alimentado pelo XP real (#654)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/services/duelsService.ts",
+     "src/services/profilesService.ts",
+     "src/test/duelsService.test.ts",
+     "src/test/profilesService.test.ts"
+    ]
+   },
    {
     "sha": "303b3a9",
     "date": "2026-12-08",
@@ -193270,26 +193336,24 @@
      "src/test/questsService.test.ts",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "31531fd",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/estado/03-hooks-services-lib.md",
+    4
+   ],
    [
     "docs/estado/02-componentes.md",
     4
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    3
+    "src/services/profilesService.ts",
+    2
+   ],
+   [
+    "src/test/profilesService.test.ts",
+    2
    ],
    [
     "src/services/leaguesService.ts",
@@ -193313,14 +193377,6 @@
    ],
    [
     "AGENTS.md",
-    2
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -193356,11 +193412,11 @@
     2
    ],
    [
-    "src/components/profile/MyCelebrationDatesCard.tsx",
+    "src/services/duelsService.ts",
     1
    ],
    [
-    "src/hooks/useCelebrations.ts",
+    "src/test/duelsService.test.ts",
     1
    ]
   ]

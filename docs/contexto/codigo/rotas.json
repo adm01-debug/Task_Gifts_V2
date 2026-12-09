@@ -18008,6 +18008,7 @@
     "campaign_participants",
     "campaign_progress_events",
     "departments",
+    "direct_duels",
     "league_history",
     "leagues",
     "new_device_alerts",
@@ -18045,7 +18046,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -18178,6 +18179,7 @@
     "campaign_team_split_batches",
     "campaign_team_split_entries",
     "campaign_teams",
+    "direct_duels",
     "league_history",
     "leagues",
     "new_device_alerts",
@@ -18235,7 +18237,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 119
+   "arquivos_puxados": 120
   },
   {
    "protegida": false,
@@ -18310,6 +18312,7 @@
     "campaign_team_split_batches",
     "campaign_team_split_entries",
     "campaign_teams",
+    "direct_duels",
     "league_history",
     "leagues",
     "notification_preferences",
@@ -18348,7 +18351,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,
@@ -18409,6 +18412,7 @@
     "campaign_team_split_batches",
     "campaign_team_split_entries",
     "campaign_teams",
+    "direct_duels",
     "league_history",
     "leagues",
     "notification_preferences",
@@ -18444,7 +18448,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -35393,6 +35397,7 @@
    ],
    "tabelas": [
     "audit_logs",
+    "direct_duels",
     "league_history",
     "leagues",
     "new_device_alerts",
@@ -35428,7 +35433,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,

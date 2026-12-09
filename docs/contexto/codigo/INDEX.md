@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `303b3a92fc5bcc6d5c1c2985527064f683d783cd` (2026-12-08T23:58:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `71abe084e905c03ae71dd8d977f2688bcbc55b4e` (2026-12-09T00:15:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2143 |
 | arquivos_codigo | 1675 |
-| linhas_codigo | 298196 |
+| linhas_codigo | 298268 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -72,31 +72,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components | 1 | 1 | 84 | 543 | 15 | 182 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
 | components/admin | 0 | 0 | 50 | 526 | 14 | 180 |
-| components/auction | 0 | 0 | 7 | 45 | 2 | 15 |
+| components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 5 |
 | components/bi | 0 | 0 | 5 | 5 | 0 | 0 |
 | components/board | 0 | 0 | 6 | 18 | 0 | 3 |
 | components/boss | 0 | 0 | 9 | 32 | 1 | 10 |
-| components/campaigns | 0 | 0 | 11 | 47 | 3 | 24 |
+| components/campaigns | 0 | 0 | 11 | 47 | 3 | 25 |
 | components/cards | 0 | 0 | 6 | 15 | 1 | 6 |
 | components/dashboard | 0 | 0 | 8 | 162 | 3 | 59 |
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
 | components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
-| components/manager | 0 | 0 | 10 | 73 | 4 | 40 |
+| components/manager | 0 | 0 | 10 | 73 | 4 | 41 |
 | components/mobile | 0 | 0 | 16 | 526 | 14 | 180 |
 | components/navigation | 0 | 7 | 14 | 526 | 14 | 180 |
-| components/onboarding | 0 | 0 | 6 | 30 | 2 | 10 |
-| components/prediction | 0 | 0 | 17 | 35 | 3 | 17 |
-| components/profile | 0 | 0 | 5 | 39 | 2 | 17 |
-| components/quiz | 0 | 0 | 9 | 42 | 3 | 29 |
+| components/onboarding | 0 | 0 | 6 | 30 | 2 | 11 |
+| components/prediction | 0 | 0 | 17 | 35 | 3 | 18 |
+| components/profile | 0 | 0 | 5 | 39 | 2 | 18 |
+| components/quiz | 0 | 0 | 9 | 42 | 3 | 30 |
 | components/rbac | 0 | 0 | 9 | 25 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 15 |
-| components/shop-admin | 0 | 0 | 7 | 40 | 3 | 13 |
+| components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
 | components/sidebar | 0 | 0 | 8 | 526 | 14 | 180 |
-| components/trails | 0 | 0 | 6 | 42 | 3 | 30 |
+| components/trails | 0 | 0 | 6 | 42 | 3 | 31 |
 | components/ui | 0 | 0 | 71 | 14 | 0 | 0 |
-| contexts | 0 | 0 | 6 | 29 | 2 | 9 |
+| contexts | 0 | 0 | 6 | 29 | 2 | 10 |
 | hooks | 0 | 0 | 151 | 538 | 10 | 162 |
 | lib | 0 | 0 | 145 | 526 | 15 | 180 |
 | pages | 12 | 80 | 88 | 549 | 15 | 183 |
@@ -299,27 +299,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13950 nós · 37140 arestas · 985 comunidades · grafo do commit `303b3a92`
-- comunidades maiores: lucide-react (382), react-router-dom (224), dialog.tsx (205), vitest (184), react (154), cn (132), date-fns (131), profilesService.ts (129), Button (125), useAuth (107), App.tsx (96), requestId.ts (94)
+- 13951 nós · 37143 arestas · 960 comunidades · grafo do commit `71abe084`
+- comunidades maiores: button.tsx (288), lucide-react (268), badge.tsx (241), client.ts (236), react (176), vitest (166), ref_node_fs (162), cn (137), date-fns (129), Mentoria.tsx (120), useAuth (111), App.tsx (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - src/App.tsx (31)
-- src/pages/Shop.tsx (27)
-- src/components/navigation/PageShell.tsx (23)
+- src/pages/Shop.tsx (26)
 - src/components/mobile/MobileBottomNav.tsx (22)
-- src/pages/Checkins.tsx (17)
-- src/pages/Profile.tsx (17)
+- src/components/navigation/PageShell.tsx (22)
 - src/pages/QuestBuilder.tsx (17)
 - src/components/MobileDrawer.tsx (16)
+- src/pages/Checkins.tsx (16)
+- src/pages/Profile.tsx (16)
 - src/components/GlobalSearch.tsx (15)
 - src/pages/IncidentMetrics.tsx (14)
 - src/index.css (13)
 - src/pages/TrailDetail.tsx (13)
 - src/components/admin/enps/ENPSSubComponents.tsx (12)
-- src/components/shop/RewardCard.tsx (12)
 - src/lib/routes.ts (12)
+- src/pages/WebhookSubscriptionDetail.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -390,6 +390,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `71abe08` fix(duelos): placar em andamento alimentado pelo XP real (#654)
 - 2026-12-08 `303b3a9` feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)
 - 2026-12-08 `256bd8b` feat(ligas): alimentar o XP semanal da liga com o credito real (#652)
 - 2026-12-08 `528d85a` feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)
@@ -404,7 +405,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `7fe4afc` chore(deps): bump the dependencies group across 1 directory with 43 updates (#640)
 - 2026-12-08 `432bc75` chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)
 - 2026-12-08 `57f711e` chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)
-- 2026-12-08 `0a2b2f2` fix(ci): testes de RLS rodam de verdade, bun pinado e workflow sem poder de escrita (etapas 170, 171, 173) (#601)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

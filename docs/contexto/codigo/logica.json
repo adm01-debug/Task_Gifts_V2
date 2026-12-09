@@ -6424,7 +6424,7 @@
     "duelsService"
    ],
    "export_default": null,
-   "linhas": 361,
+   "linhas": 382,
    "tabelas": [
     "direct_duels",
     "profiles"
@@ -6436,10 +6436,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/duels",
-    "hooks"
+    "hooks",
+    "services"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -7655,7 +7656,7 @@
     "profilesService"
    ],
    "export_default": null,
-   "linhas": 309,
+   "linhas": 313,
    "tabelas": [
     "profiles",
     "profiles_public"
