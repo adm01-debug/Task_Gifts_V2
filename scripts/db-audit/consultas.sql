@@ -365,3 +365,18 @@ FROM public.push_outbox o
 WHERE o.type = 'cron_job_parado'
 ORDER BY o.created_at DESC
 LIMIT 20
+
+-- nome: rpcs_do_servidor
+-- Catalogo das funcoes public que o cliente autenticado consegue executar. Serve para provar que
+-- toda RPC chamada pelo front (grep por rpc") existe no banco vivo e que o EXECUTE foi concedido:
+-- nome ausente aqui e chamada que estoura em producao com 404 do PostgREST; nome sem EXECUTE e
+-- feature que so falha quando o usuario comum tenta usar.
+SELECT (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'public' AND p.prokind = 'f') AS total_public,
+  (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+   WHERE n.nspname = 'public' AND p.prokind = 'f'
+     AND has_function_privilege('authenticated', p.oid, 'EXECUTE')) AS total_authenticated,
+  (SELECT string_agg(p.proname, ' ' ORDER BY p.proname) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+   WHERE n.nspname = 'public' AND p.prokind = 'f'
+     AND has_function_privilege('authenticated', p.oid, 'EXECUTE')) AS nomes_authenticated;
+
