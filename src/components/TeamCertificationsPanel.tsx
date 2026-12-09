@@ -1,15 +1,21 @@
 import { motion } from 'framer-motion';
-import { Award, AlertTriangle, CheckCircle, Users, Shield, Clock, TrendingDown } from 'lucide-react';
+import { useState } from 'react';
+import { Award, AlertTriangle, CheckCircle, Users, Shield, Clock, TrendingDown, Plus } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useTeamCertificationStatus, useMandatoryCertifications } from '@/hooks/useCertifications';
+import { useRBAC } from '@/hooks/useRBAC';
+import { EmitirCertificacaoDialog } from '@/components/certifications/EmitirCertificacaoDialog';
 
 export function TeamCertificationsPanel() {
   const { data: teamStatus, isLoading } = useTeamCertificationStatus();
   const { data: mandatoryCerts } = useMandatoryCertifications();
+  const { isAdmin } = useRBAC();
+  const [emitindo, setEmitindo] = useState<{ aberto: boolean; membro?: string }>({ aberto: false });
 
   if (isLoading) {
     return (
@@ -44,12 +50,20 @@ export function TeamCertificationsPanel() {
             Certificações da equipe
           </CardTitle>
           
-          {criticalMembers.length > 0 && (
-            <Badge className="bg-destructive/10 text-destructive border-destructive/40">
-              <AlertTriangle className="w-3 h-3 mr-1" />
-              {criticalMembers.length} não conformes
-            </Badge>
-          )}
+          <div className="flex items-center gap-2">
+            {criticalMembers.length > 0 && (
+              <Badge className="bg-destructive/10 text-destructive border-destructive/40">
+                <AlertTriangle className="w-3 h-3 mr-1" />
+                {criticalMembers.length} não conformes
+              </Badge>
+            )}
+            {isAdmin && teamSize > 0 && (
+              <Button size="sm" variant="outline" onClick={() => setEmitindo({ aberto: true })}>
+                <Plus className="w-4 h-4 mr-1" />
+                Emitir certificação
+              </Button>
+            )}
+          </div>
         </div>
       </CardHeader>
 
@@ -162,6 +176,16 @@ export function TeamCertificationsPanel() {
                   </div>
                   
                   <div className="flex items-center gap-2">
+                    {isAdmin && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setEmitindo({ aberto: true, membro: member.userId })}
+                      >
+                        <Plus className="w-4 h-4 mr-1" />
+                        Emitir
+                      </Button>
+                    )}
                     {member.mandatoryMissing > 0 && (
                       <TooltipProvider>
                         <Tooltip>
@@ -264,6 +288,13 @@ export function TeamCertificationsPanel() {
           </div>
         )}
       </CardContent>
+
+      <EmitirCertificacaoDialog
+        key={emitindo.membro ?? 'livre'}
+        open={emitindo.aberto}
+        onOpenChange={(aberto) => setEmitindo((atual) => ({ ...atual, aberto }))}
+        membroInicial={emitindo.membro}
+      />
     </Card>
   );
 }
