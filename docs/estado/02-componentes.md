@@ -663,7 +663,7 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 | Matriz de risco NR-1 + RiskLevelBadge | 🟨 | `pages/Nr1Risks.tsx`, `hooks/useNr1Risk.ts` | rpc `get_nr1_risk_matrix`, `get_nr1_summary`, `generate_action_plan_from_nr1_category` | Não (deriva de `engagement_answers`=0) | `engagement/nr1/Nr1RiskMatrix.tsx:24-98`; migration `20260726161512…sql:66` | Compliance NR-1 completo em UI, sem nenhum dado de origem |
 | Planos de ação 5W2H (card + lista) | 🟨 | `pages/ActionPlans.tsx` | `action_plans`(**0**), `action_plan_items`(0), `action_plan_updates`(0) | Não | `engagement/plans/ActionPlanCard.tsx:21-76`; `plans/ActionPlanItemList.tsx:36-123` | Nenhum plano criado, apesar de 3 gatilhos de geração no código (fator, NR-1, opinião) |
 | Canal de opiniões (composer/card/tratativa) | 🟨 | `pages/OpinionChannel.tsx` | `opinions`(0), `opinion_responses`(0), `opinion_supports`(0); `sla_targets`(8) tem dado | Não | `engagement/opinions/OpinionComposer.tsx:35-65`; `opinions/OpinionTreatmentDialog.tsx:42-64` | SLA configurado (8 linhas) mas nenhuma manifestação enviada |
-| EngagementCharts (StatCard/ChartCard/StrugglingAreas) | 🟨 | `pages/EngagementReports.tsx` | props do page | Parcial | `engagement/EngagementCharts.tsx:75` (`Math.random()` no skeleton), `:137-147` (4 recomendações **hardcoded**) | Bloco "Recomendações de Melhoria" é texto fixo, não derivado de dado |
+| EngagementCharts (StatCard/ChartCard/StrugglingAreas) | 🟨 | `pages/EngagementReports.tsx` | props do page | Parcial | `engagement/EngagementCharts.tsx:75` (`Math.random()` no skeleton) | O bloco "Recomendações de Melhoria" é texto fixo por natureza; agora traz o rótulo explícito de que são sugestões de boas práticas, não análise deste relatório |
 | **CAMPAIGNS** |
 | CampaignCard + CreateCampaignDialog | ✅ | `pages/SalesCampaigns.tsx` | `sales_campaigns`(**5**), `departments`(4) | **Sim** | `campaigns/CampaignCard.tsx:33-106`; `CreateCampaignDialog.tsx:16-54` | — |
 | CampaignProgressChart | 🟨 | `pages/SalesCampaignDetail.tsx` | `campaign_progress_events`(**0**) | Não | `campaigns/CampaignProgressChart.tsx:60-67` | 5 campanhas existem mas nenhum evento de progresso foi registrado |
@@ -696,7 +696,7 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 | **PDI** |
 | Tela de PDI (templates, mentores, check-ins) | ✅ | `pages/Pdi.tsx` (rota `/pdi`), `components/MyDevelopmentPlanWidget.tsx` (atalho) | `pdi_templates`, `pdi_mentors`, `pdi_checkins`, `development_plans`, `development_plan_actions` | **Sim** | `pages/Pdi.tsx` consome `hooks/usePDI.ts` → `services/pdiService.ts`; criar template exige policy de INSERT em `pdi_templates` (hoje só SELECT), e remover mentor exige a policy de DELETE da migration `20261221000000_pdi_mentors_delete_policy.sql`. |
 | **GOALS** |
-| GoalCard (OKR + Key Results) | ✅ | `pages/Goals.tsx` | `goals`(**3**), `key_results`(**10**) | **Sim** | `goals/GoalCard.tsx:75-282` | Funciona, mas paleta **hardcoded dark-only**: `bg-[#0A0C10]`, `text-white`, `text-slate-400/500/700` (`:88,115,124,137,158`) → ilegível no tema claro |
+| GoalCard (OKR + Key Results) | ✅ | `pages/Goals.tsx` | `goals`(**3**), `key_results`(**10**) | **Sim** | `goals/GoalCard.tsx:75-282` | Paleta migrada para tokens do tema (`bg-card`, `border-border`, `text-muted-foreground`, `bg-muted`, `shadow-glow-success`) — legível no claro e no escuro; guarda em `src/test/temaClaroGoalCard.test.ts` |
 | **SUCCESSION / POSITIONS / CERTIFICATIONS / ATTENDANCE** |
 | PositionsList / SuccessionPlanDetails | 🟨 | `manager/SuccessionPanel.tsx:104-124` | `positions`(0), `user_positions`(0) | Não | `succession/PositionsList.tsx:15-22`; `SuccessionPlanDetails.tsx:74-83` | Empty states são o único caminho executável hoje |
 | PositionFormDialog / TaskTemplateFormDialog | 🟨 | `components/admin/PositionsManager.tsx` | `positions`(**0**) | Não | `positions/PositionFormDialog.tsx:28`; `TaskTemplateFormDialog.tsx:35-73` | CRUD pronto (inclusive penalidades de XP) e nenhum cargo cadastrado |
@@ -786,9 +786,11 @@ fabricado~~ — as métricas inventadas saíram: o rodapé mostra conexão real 
 listeners de `online`/`offline`) e a versão real do build (`import.meta.env.VITE_APP_VERSION`).
 ~~`dashboard/DashboardHeader.tsx:195` — `streak={7}` hardcoded~~ — usa `perfilAtual?.streak`
 (`useCurrentProfile()`).
-`goals/GoalCard.tsx:88-158` — paleta dark-only com hex e `text-slate-*` fixos, quebrando o tema claro
-(**continua aberto**); `engagement/EngagementCharts.tsx:137-147` — as 4 "Recomendações de Melhoria" são
-texto fixo apresentado como análise (**continua aberto**).
+~~`goals/GoalCard.tsx:88-158` — paleta dark-only com hex e `text-slate-*` fixos, quebrando o tema claro~~ —
+tudo virou token do tema (`bg-card`, `border-border/50`, `text-muted-foreground`, `bg-muted/20`, `bg-muted/50`,
+`shadow-glow-success`), então funciona nos dois temas. ~~`engagement/EngagementCharts.tsx:137-147` — as 4
+"Recomendações de Melhoria" são texto fixo apresentado como análise~~ — o bloco continua fixo (por
+desenho), mas agora diz isso ao usuário no subtítulo.
 
 ---
 

@@ -85,8 +85,8 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
       className="group"
     >
       <Card className={cn(
-        "relative overflow-hidden border border-white/5 bg-[#0A0C10] transition-all duration-500",
-        isCompleted ? "shadow-[0_0_30px_rgba(16,185,129,0.15)] ring-1 ring-success/20" : "shadow-2xl ring-1 ring-white/5",
+        "relative overflow-hidden border border-border/60 bg-card transition-all duration-500",
+        isCompleted ? "glow-success ring-1 ring-success/20" : "shadow-2xl ring-1 ring-border/60",
         priority.glow
       )}>
         {/* Animated Scanline Effect */}
@@ -94,7 +94,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
           <motion.div 
             animate={{ y: ["0%", "200%"] }}
             transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-            className="w-full h-1/2 bg-gradient-to-b from-transparent via-white/5 to-transparent"
+            className="w-full h-1/2 bg-gradient-to-b from-transparent via-foreground/5 to-transparent"
           />
         </div>
 
@@ -121,7 +121,7 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             </Badge>
           </div>
           {goal.description && (
-            <p className="text-caption text-slate-400 font-medium leading-relaxed mt-2 line-clamp-2 uppercase tracking-wide">
+            <p className="text-caption text-muted-foreground font-medium leading-relaxed mt-2 line-clamp-2 uppercase tracking-wide">
               {goal.description}
             </p>
           )}
@@ -131,12 +131,12 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
           {/* Tactical Progress Bar */}
           <div className="space-y-3">
             <div className="flex justify-between items-end">
-              <span className="text-caption font-black uppercase tracking-[0.2em] text-slate-500 flex items-center gap-1.5">
+              <span className="text-caption font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-1.5">
                 <Layers className="w-3 h-3" /> Sincronização
               </span>
               <span className="text-lg font-black italic tracking-tighter text-white">{goal.progress_percent}%</span>
             </div>
-            <div className="relative h-2 w-full bg-white/5 rounded-full overflow-hidden">
+            <div className="relative h-2 w-full bg-muted/50 rounded-full overflow-hidden">
               <motion.div 
                 initial={{ width: 0 }}
                 animate={{ width: `${goal.progress_percent}%` }}
@@ -146,24 +146,24 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                   isCompleted ? "bg-success/10 shadow-[0_0_10px_rgba(16,185,129,0.5)]" : "bg-primary"
                 )}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/10 to-transparent animate-shimmer" />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             {goal.due_date && (
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
                 <Calendar className="h-4 w-4 text-primary" />
                 <div className="flex flex-col">
-                  <span className="text-caption font-black text-slate-500 uppercase tracking-widest">Protocolo prazo</span>
+                  <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Protocolo prazo</span>
                   <span className="text-caption font-bold text-white uppercase">{format(new Date(goal.due_date), "dd MMM yyyy", { locale: ptBR })}</span>
                 </div>
               </div>
             )}
-            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+            <div className="flex items-center gap-2.5 p-3 rounded-xl bg-muted/20 border border-border/50">
               <TrendingUp className="h-4 w-4 text-warning-strong" />
               <div className="flex flex-col">
-                <span className="text-caption font-black text-slate-500 uppercase tracking-widest">Incentivos</span>
+                <span className="text-caption font-black text-muted-foreground uppercase tracking-widest">Incentivos</span>
                 <span className="text-caption font-bold text-white uppercase flex items-center gap-1">
                   +{goal.xp_reward} <span className="text-primary">XP</span> | +{goal.coin_reward} <span className="text-warning-strong">TOKENS</span>
                 </span>
@@ -171,48 +171,48 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
             </div>
           </div>
 
-          <div className="pt-4 border-t border-white/5 space-y-4">
+          <div className="pt-4 border-t border-border/50 space-y-4">
             <div className="flex items-center justify-between">
-              <h4 className="text-caption font-black uppercase tracking-[0.3em] text-slate-500 flex items-center gap-2">
+              <h4 className="text-caption font-black uppercase tracking-[0.3em] text-muted-foreground flex items-center gap-2">
                 <Target className="w-3 h-3" /> Key results
               </h4>
               <Dialog open={selectedGoal === goal.id} onOpenChange={(open) => setSelectedGoal(open ? goal.id : null)}>
                 <DialogTrigger asChild>
-                  <Button variant="ghost" size="sm" className="h-7 text-caption font-black uppercase tracking-widest hover:bg-white/5 text-primary">
+                  <Button variant="ghost" size="sm" className="h-7 text-caption font-black uppercase tracking-widest hover:bg-muted/50 text-primary">
                     <Plus className="h-3 w-3 mr-1" /> Anexar KR
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="bg-[#0A0C10] border-white/10 rounded-2xl">
+                <DialogContent className="bg-card border-border/60 rounded-2xl">
                   <DialogHeader>
                     <DialogTitle className="text-2xl font-black italic uppercase tracking-tighter text-white">Novo Key Result</DialogTitle>
                   </DialogHeader>
                   <div className="space-y-4 pt-4">
                     <div className="space-y-2">
-                      <Label htmlFor="goal-card-1" className="text-caption font-black uppercase tracking-widest text-slate-500">Objetivo mensurável</Label>
+                      <Label htmlFor="goal-card-1" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Objetivo mensurável</Label>
                       <Input id="goal-card-1" 
                         value={newKeyResult.title} 
                         onChange={(e) => setNewKeyResult({ ...newKeyResult, title: e.target.value } as typeof newKeyResult)} 
                         placeholder="Ex: Aumentar eficiência em 20%" 
-                        className="bg-white/5 border-white/10 rounded-xl"
+                        className="bg-muted/50 border-border rounded-xl"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="goal-card-2" className="text-caption font-black uppercase tracking-widest text-slate-500">Meta</Label>
+                        <Label htmlFor="goal-card-2" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Meta</Label>
                         <Input id="goal-card-2" 
                           type="number" 
                           value={newKeyResult.target_value} 
                           onChange={(e) => setNewKeyResult({ ...newKeyResult, target_value: Number(e.target.value) } as typeof newKeyResult)} 
-                          className="bg-white/5 border-white/10 rounded-xl"
+                          className="bg-muted/50 border-border rounded-xl"
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="goal-card-3" className="text-caption font-black uppercase tracking-widest text-slate-500">Unidade</Label>
+                        <Label htmlFor="goal-card-3" className="text-caption font-black uppercase tracking-widest text-muted-foreground">Unidade</Label>
                         <Input id="goal-card-3" 
                           value={newKeyResult.unit} 
                           onChange={(e) => setNewKeyResult({ ...newKeyResult, unit: e.target.value } as typeof newKeyResult)} 
                           placeholder="%" 
-                          className="bg-white/5 border-white/10 rounded-xl"
+                          className="bg-muted/50 border-border rounded-xl"
                         />
                       </div>
                     </div>
@@ -229,16 +229,16 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 {goal.key_results.map((kr: KeyResult) => {
                   const krProgress = (kr.current_value / kr.target_value) * 100;
                   return (
-                    <div key={kr.id} className="p-3 rounded-xl bg-white/[0.02] border border-white/5 group/kr">
+                    <div key={kr.id} className="p-3 rounded-xl bg-muted/20 border border-border/50 group/kr">
                       <div className="flex justify-between items-start gap-3 mb-2">
                         <span className="text-caption font-bold text-white uppercase tracking-tight group-hover/kr:text-primary transition-colors truncate">
                           {kr.title}
                         </span>
-                        <span className="text-caption font-black italic text-slate-400 whitespace-nowrap">
-                          {kr.current_value}<span className="text-caption mx-0.5 text-slate-600">/</span>{kr.target_value} {kr.unit}
+                        <span className="text-caption font-black italic text-muted-foreground whitespace-nowrap">
+                          {kr.current_value}<span className="text-caption mx-0.5 text-muted-foreground">/</span>{kr.target_value} {kr.unit}
                         </span>
                       </div>
-                      <div className="relative h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                      <div className="relative h-1 w-full bg-muted/50 rounded-full overflow-hidden">
                         <motion.div 
                           initial={{ width: 0 }}
                           animate={{ width: `${krProgress}%` }}
@@ -250,14 +250,14 @@ export function GoalCard({ goal, selectedGoal, setSelectedGoal, newKeyResult, se
                 })}
               </div>
             ) : (
-              <div className="py-6 flex flex-col items-center justify-center border-2 border-dashed border-white/5 rounded-2xl">
-                <Target className="w-8 h-8 text-slate-700 mb-2 opacity-30" />
-                <p className="text-caption font-black text-slate-500 uppercase tracking-widest">Nenhum key result vinculado</p>
+              <div className="py-6 flex flex-col items-center justify-center border-2 border-dashed border-border/50 rounded-2xl">
+                <Target className="w-8 h-8 text-muted-foreground mb-2 opacity-30" />
+                <p className="text-caption font-black text-muted-foreground uppercase tracking-widest">Nenhum key result vinculado</p>
               </div>
             )}
           </div>
 
-          <div className="flex gap-3 pt-4 border-t border-white/5">
+          <div className="flex gap-3 pt-4 border-t border-border/50">
             {!isCompleted && (
               <Button 
                 variant="outline" 

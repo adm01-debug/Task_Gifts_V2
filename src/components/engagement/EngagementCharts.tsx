@@ -133,7 +133,10 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
       </ChartCard>
 
       <Card className="p-6 bg-gradient-to-br from-primary/5 to-accent/5 border-border/50">
-        <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Recomendações de melhoria</h3>
+        <h3 className="font-semibold text-foreground mb-1 flex items-center gap-2"><Target className="w-5 h-5 text-primary" />Recomendações de melhoria</h3>
+        <p className="text-sm text-muted-foreground mb-4">
+          Sugestões fixas de boas práticas — não são uma análise dos dados deste relatório.
+        </p>
         <div className="grid md:grid-cols-2 gap-4">
           {[
             { icon: "📚", title: "Conteúdo", text: "Divida quests longas em módulos de 15-20 minutos para melhorar retenção." },
