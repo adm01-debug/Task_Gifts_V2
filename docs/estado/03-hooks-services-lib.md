@@ -163,7 +163,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useShop.ts` (15h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 18 · `src/components/RewardsShop.tsx:4` | **T**: profiles, shop_promotions, shop_purchases, shop_rewards | `src/hooks/useShop.ts` · 11 módulos importam | useUpdatePurchaseStatus:135 e useShopRewardsByCategory:33 mortos. Aprovacao/mudanca de status de compra pela loja passa por usePurchaseGovernance/reward-approval-review. |
 | `useSocialFeed.ts` (2h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 2 · `src/components/SocialFeed.tsx:8` | **T**: audit_logs, profiles | `src/hooks/useSocialFeed.ts` · 2 módulos importam | useUserFeed:52 morto (feed por usuario não tem tela). |
 | `useSoundEffects.tsx` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 17 · `src/components/SoundSettingsCard.tsx:9` | — (sem I/O direto) | `src/hooks/useSoundEffects.tsx` · 17 módulos importam | 705 linhas, maior hook do repo. Usa Math.random() nas linhas 271, 368, 436, 539, 613, 678 — legitimo (variacao de frequencia do WebAudio), não e dado falso. |
-| `useSuccession.ts` (4h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 3 · `src/components/manager/SuccessionPanel.tsx:7` | **T**: departments, positions, profiles, user_positions | `src/hooks/useSuccession.ts` · 1 módulos importam | useSuccessionPlan:13 morto. |
+| `useSuccession.ts` (4h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/components/manager/SuccessionPanel.tsx:7` | **T**: departments, positions, profiles, user_positions | `src/hooks/useSuccession.ts` · 1 módulos importam | — (3/3 hooks usados: `useSuccessionPlan` no diálogo do painel, com cache por cargo e "Tentar novamente"; `useSuccessionManual` foi removido por carregar o plano em estado local fora do react-query) |
 | `useSwipeBack.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/mobile/MobilePageLayout.tsx:8` | — (sem I/O direto) | `src/hooks/useSwipeBack.ts` · 2 módulos importam | — |
 | `useSwipeNavigation.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/App.tsx:19` | — (sem I/O direto) | `src/hooks/useSwipeNavigation.ts` · 1 módulos importam | — |
 | `useTheme.tsx` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/CommandPalette.tsx:21` | — (sem I/O direto) | `src/hooks/useTheme.tsx` · 3 módulos importam | — |
@@ -279,7 +279,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useShopRewardsByCategory` | src/hooks/useShop.ts:33 |
 | `useUpdatePurchaseStatus` | src/hooks/useShop.ts:135 |
 | `useUserFeed` | src/hooks/useSocialFeed.ts:52 |
-| `useSuccessionPlan` | src/hooks/useSuccession.ts:13 |
 | `useTrailsByDepartment` | src/hooks/useTrails.ts:24 |
 | `useCreateTrail` | src/hooks/useTrails.ts:133 |
 | `useUpdateTrail` | src/hooks/useTrails.ts:206 |

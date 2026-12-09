@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { successionService, CriticalPosition, SuccessionPlan } from "@/services/successionService";
+import { successionService } from "@/services/successionService";
 
 export function useCriticalPositions() {
   return useQuery({
@@ -25,35 +24,4 @@ export function useSuccessionHealth() {
     queryFn: () => successionService.getOverallSuccessionHealth(),
     staleTime: 10 * 60 * 1000,
   });
-}
-
-export function useSuccessionManual() {
-  const [selectedPosition, setSelectedPosition] = useState<CriticalPosition | null>(null);
-  const [plan, setPlan] = useState<SuccessionPlan | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const loadPlan = async (positionId: string) => {
-    setIsLoading(true);
-    try {
-      const result = await successionService.getSuccessionPlan(positionId);
-      setPlan(result);
-      setSelectedPosition(result.position);
-      return result;
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const clear = () => {
-    setSelectedPosition(null);
-    setPlan(null);
-  };
-
-  return {
-    selectedPosition,
-    plan,
-    isLoading,
-    loadPlan,
-    clear,
-  };
 }
