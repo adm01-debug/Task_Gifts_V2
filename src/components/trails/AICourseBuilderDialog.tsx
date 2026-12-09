@@ -16,12 +16,19 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { aiCourseBuilderService, type AICourseJob } from "@/services/aiCourseBuilderService";
 import { Spinner } from "@/components/ui/spinner";
 
 const ACCEPT = ".pdf,.txt,.md";
 const MAX_SIZE = 10 * 1024 * 1024; // 10 MB
+
+const rotuloDoJob: Record<AICourseJob["status"], string> = {
+  pending: "na fila",
+  processing: "processando",
+  succeeded: "concluida",
+  failed: "falhou",
+};
 
 export function AICourseBuilderDialog() {
   const navigate = useNavigate();
@@ -32,6 +39,27 @@ export function AICourseBuilderDialog() {
   const [job, setJob] = useState<AICourseJob | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const pollRef = useRef<number | null>(null);
+
+  // `listMyJobs` existia sem chamador: quem fechava o dialogo perdia o
+  // resultado da geracao e nao tinha como reabrir a trilha criada.
+  const jobsQuery = useQuery({
+    queryKey: ["ai-course-jobs"],
+    queryFn: () => aiCourseBuilderService.listMyJobs(5),
+    enabled: open,
+    staleTime: 0,
+  });
+  const jobsRecentes = jobsQuery.data ?? [];
+  // Durante o envio/processamento o quadro ja mostra o job em andamento.
+  const historico = job ? jobsRecentes.filter((j) => j.id !== job.id) : jobsRecentes;
+  const abrirDaLista = (j: AICourseJob) => {
+    if (j.status === "succeeded" || j.status === "failed") {
+      setJob(j);
+      return;
+    }
+    // A edge pode ter morrido sem gravar o status final: volta a acompanhar.
+    setJob(j);
+    startPolling(j.id);
+  };
 
   useEffect(() => {
     return () => {
@@ -59,6 +87,7 @@ export function AICourseBuilderDialog() {
           if (pollRef.current) window.clearInterval(pollRef.current);
           pollRef.current = null;
           queryClient.invalidateQueries({ queryKey: ["trails"] });
+          queryClient.invalidateQueries({ queryKey: ["ai-course-jobs"] });
           if (fresh.status === "succeeded") {
             toast.success("Trilha gerada com IA!", {
               description: `${fresh.modules_created} módulos e ${fresh.questions_created} perguntas criados.`,
@@ -86,6 +115,7 @@ export function AICourseBuilderDialog() {
     try {
       const created = await aiCourseBuilderService.uploadAndCreateJob(file, hint.trim() || null);
       setJob(created);
+      queryClient.invalidateQueries({ queryKey: ["ai-course-jobs"] });
       startPolling(created.id);
       // Fire-and-forget: the edge function processes asynchronously; polling picks up the result.
       aiCourseBuilderService.triggerBuild(created.id).catch((err) => {
@@ -198,6 +228,32 @@ export function AICourseBuilderDialog() {
             )}
             {job.status === "failed" && job.error_message && (
               <p className="text-sm text-destructive">{job.error_message}</p>
+            )}
+          </div>
+        )}
+
+        {!job && (
+          <div className="space-y-2 border-t pt-3">
+            <p className="text-sm font-medium">Geracoes anteriores</p>
+            {jobsQuery.isLoading ? (
+              <p className="text-xs text-muted-foreground">Carregando…</p>
+            ) : jobsQuery.isError ? (
+              <p className="text-xs text-destructive">Nao foi possivel carregar as geracoes anteriores.</p>
+            ) : historico.length === 0 ? (
+              <p className="text-xs text-muted-foreground">Nenhuma outra geracao de trilha por IA.</p>
+            ) : (
+              <ul className="space-y-1">
+                {historico.map((j) => (
+                  <li key={j.id} className="flex items-center justify-between gap-2 text-xs">
+                    <span className="truncate text-muted-foreground">
+                      {j.source_file_name} — {rotuloDoJob[j.status]}
+                    </span>
+                    <Button size="sm" variant="ghost" onClick={() => abrirDaLista(j)} aria-label={`Abrir geracao ${j.source_file_name}`}>
+                      Abrir
+                    </Button>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         )}

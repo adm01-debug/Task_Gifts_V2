@@ -502,7 +502,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | activityReactionsService | ✅ | `src/components/ActivityReactions.tsx`, `src/hooks/useActivityReactions.ts` | T: activity_reactions | `src/services/activityReactionsService.ts:28,75,85,93` | `toggleReaction` é check-then-act (`:74-97`), sem unique constraint client-side |
 | adminService | ✅ | `src/components/admin/AdminMetricsDashboard.tsx` | T: attendance_records, quiz_scores, trail_enrollments, profiles | `src/services/adminService.ts:9,25,41,56` | Sem `limit` nas 4 queries — cresce sem teto |
 | aiCoachService | 🟨 | `src/hooks/useAICoach.ts` | T: ai_coach_messages | `src/services/aiCoachService.ts:17,35,51` | Serviço só persiste histórico; a chamada de IA está fora dele, por `fetch` cru em `src/hooks/useAICoach.ts:15,54,133` (`${VITE_SUPABASE_URL}/functions/v1/ai-coach`) sem passar por `invokeEdgeSafe`. `clearHistory` engole o erro e devolve `false` (`:55-57`) |
-| aiCourseBuilderService | ✅ | `src/components/trails/AICourseBuilderDialog.tsx` | T: ai_course_jobs; Storage bucket `course-uploads`; Edge: **ai-course-builder** | `src/services/aiCourseBuilderService.ts:24,35,42,57` | `listMyJobs` (`:78`) sem chamador |
+| aiCourseBuilderService | ✅ | `src/components/trails/AICourseBuilderDialog.tsx` | T: ai_course_jobs; Storage bucket `course-uploads`; Edge: **ai-course-builder** | `src/services/aiCourseBuilderService.ts:24,35,42,57,91` | `listMyJobs` (`:91`) deixou de ser órfão: o diálogo lista as 5 gerações anteriores ao abrir, com status e motivo da falha |
 | announcementsService | ✅ | `src/components/AnnouncementsBoard.tsx`, `src/hooks/useAnnouncements.ts` | T: announcements, announcement_reads, announcement_reactions, profiles; RPC: increment_announcement_views | `src/services/announcementsService.ts:56,72,81,167,177` | `updateAnnouncement` (`:138`) sem chamador. `markAsRead` (`:166-179`) ignora erro do upsert e da RPC |
 | apiKeysService | ✅ | `src/pages/ApiKeysAdmin.tsx`, `CreateApiKeyDialog.tsx`, `IssuedCredentialDialog.tsx` | RPC: list_external_api_keys, create_external_api_key, rotate_external_api_secret, set_external_api_key_active, delete_external_api_key | `src/services/apiKeysService.ts:48,59,73,81,86` | Segredo só trafega na emissão; nada a apontar |
 | attendanceService | 🟨 | `src/components/AttendanceCalendar.tsx`, `src/hooks/useAttendance.ts` | T: attendance_settings, attendance_streaks, attendance_records | `src/services/attendanceService.ts:57,88,116,160,208,264,324,347` | `checkIn` (`:143-299`) orquestra 8 escritas em tabelas diferentes sem transação: falha no meio deixa registro sem XP/streak. Settings padrão hardcoded quando não há linha (`:71-82`) |
@@ -589,9 +589,10 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 `duelsService.completeDuel` (`:319`) ·
 `leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
 `auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) · `src/hooks/useAudit.ts:useAuditLogsByUser/useAuditLogsByAction/useAuditLogsByEntity` (hooks sem consumidor) ·
-`announcementsService.updateAnnouncement` (`:138`) · `aiCourseBuilderService.listMyJobs` (`:78`) ·
-`campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`) ·
+`announcementsService.updateAnnouncement` (`:138`) · `campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`) ·
 `departmentWarAdminService.buildDraftFrom` (`:194`).
+`aiCourseBuilderService.listMyJobs` **saiu** desta lista: virou o histórico de gerações do diálogo de trilha por IA.
+`checkinsService.getCheckinHistory` **saiu** desta lista: virou o histórico de 1:1 no detalhe do check-in.
 `feedbackService.getFeedbackResponse` (`:424`) **saiu** desta lista na PR #132: virou o guard de idempotência do `submitFeedback`.
 
 ### Hooks mortos que ainda importam serviços do lote
@@ -673,6 +674,12 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   (`src/hooks/useCheckins.ts`) e o `CheckinHistoryPanel` dentro do detalhe do check-in em `/checkins`:
   lista os 1:1 concluídos do colaborador (data, humor com nome para leitor de tela e nota), exclui o
   próprio check-in aberto, tem estado de carregando, vazio e erro com "Tentar novamente".
+- **Gerações anteriores de trilha por IA**: `aiCourseBuilderService.listMyJobs` (`:91`) existia sem
+  chamador — quem fechava o diálogo perdia o resultado e não tinha como reabrir a trilha criada. O
+  diálogo `AICourseBuilderDialog` passou a listar as 5 gerações anteriores ao abrir (arquivo + status
+  `na fila | processando | concluida | falhou`), com "Abrir" que reabre o job: `failed` mostra o motivo
+  gravado, `pending`/`processing` voltam a ser acompanhados pelo polling. A lista é invalidada quando um
+  job termina.
 
 ### 5. N+1 em escala de produção nos painéis de gestão
 
