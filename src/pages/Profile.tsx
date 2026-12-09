@@ -21,6 +21,7 @@ import { PushNotificationToggle } from "@/components/PushNotificationToggle";
 import { PushNotificationGlobalToggle } from "@/components/PushNotificationGlobalToggle";
 import { NotificationQuietHoursCard } from "@/components/NotificationQuietHoursCard";
 import { MyDemographicValuesCard } from "@/components/profile/MyDemographicValuesCard";
+import { MyCelebrationDatesCard } from "@/components/profile/MyCelebrationDatesCard";
 import { PushNotificationHistory } from "@/components/PushNotificationHistory";
 import { PushSyncHistory } from "@/components/push/PushSyncHistory";
 import { PushDeviceList } from "@/components/push/PushDeviceList";
@@ -307,6 +308,7 @@ const Profile = () => {
         <PushNotificationToggle />
                 <SectionErrorBoundary sectionName="Push global"><PushNotificationGlobalToggle /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Perfil demográfico"><MyDemographicValuesCard /></SectionErrorBoundary>
+        <SectionErrorBoundary sectionName="Celebrações"><MyCelebrationDatesCard /></SectionErrorBoundary>
         <SectionErrorBoundary sectionName="Horario de silencio"><NotificationQuietHoursCard /></SectionErrorBoundary>
         <div id="dispositivos" className="scroll-mt-24">
           <SectionErrorBoundary sectionName="Dispositivos"><PushDeviceList /></SectionErrorBoundary>
