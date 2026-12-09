@@ -86,7 +86,15 @@ export function TeamCompetencyDashboard() {
       if (!data) throw new Error("A IA não devolveu recomendações.");
       return data;
     },
-    onSuccess: (data) => { setRecommendations(data); setShowRecommendations(true); },
+    onSuccess: (data) => {
+      setRecommendations(data);
+      setShowRecommendations(true);
+      // A edge devolve 200 com a reserva heuristica quando o provedor de IA falha;
+      // sem o aviso o gestor le a lista como se fosse analise do modelo.
+      if (data.source === "heuristica") {
+        toast.info("A IA está indisponível: sugestões geradas pelas regras locais.");
+      }
+    },
     onError: (error) => { toast.error(error instanceof Error ? error.message : "Erro ao buscar recomendações"); },
   });
 
