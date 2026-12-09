@@ -5,6 +5,7 @@ import { semanaLocal } from "@/lib/semanaLiga";
 const db = vi.hoisted(() => {
   const state: any = {
     filas: new Map<string, any[]>(),
+    rpcFilas: [] as any[],
     calls: [] as any[],
     user: { id: "u1", email: "ana@promo.com" } as any,
   };
@@ -26,12 +27,17 @@ const db = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
+    rpc: (nome: string, args: any) => {
+      state.calls.push({ op: "rpc", args: [nome, args], tabela: nome });
+      return Promise.resolve(state.rpcFilas.length > 0 ? state.rpcFilas.shift() : { data: null, error: null });
+    },
     auth: { getUser: async () => ({ data: { user: state.user } }) },
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
+    lerRpc: (...rs: any[]) => { state.rpcFilas = rs; },
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, auth: db.auth } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc, auth: db.auth } }));
 
 const bronze = { id: "L1", name: "Bronze", tier: 1, promotion_slots: 10, demotion_slots: 0 };
 const userLeague = { id: "ul1", user_id: "u1", league_id: "L1", weekly_xp: 0 };
@@ -158,61 +164,40 @@ describe("leaguesService", () => {
     expect(db.state.calls.find((c: any) => c.op === "limit").args[0]).toBe(3);
   });
 
-  it("addWeeklyXP soma ao total existente", async () => {
-    db.ler("user_leagues",
-      { data: { weekly_xp: 40 }, error: null },
-      { data: null, error: null });
-
-    await leaguesService.addWeeklyXP("u1", 15);
-
-    const upd = db.state.calls.find((c: any) => c.op === "update");
-    expect(upd.args[0]).toEqual({ weekly_xp: 55 });
-  });
-
-  it("addWeeklyXP trata weekly_xp nulo como zero", async () => {
-    db.ler("user_leagues", { data: { weekly_xp: null }, error: null }, { data: null, error: null });
-
-    await leaguesService.addWeeklyXP("u1", 7);
-
-    expect(db.state.calls.find((c: { op: string; args: unknown[] }) => c.op === "update").args[0]).toEqual({ weekly_xp: 7 });
-  });
-
-  it("addWeeklyXP recomeça o contador quando o ciclo virou semana", async () => {
-    const semanaPassada = semanaLocal(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
-    db.ler("user_leagues",
-      { data: { weekly_xp: 400, week_start: semanaPassada }, error: null },
-      { data: null, error: null });
-
-    await leaguesService.addWeeklyXP("u1", 25);
-
-    expect(db.state.calls.find((c: { op: string; args: unknown[] }) => c.op === "update").args[0])
-      .toEqual({ weekly_xp: 25, week_start: semanaLocal() });
-  });
-
-  it("addWeeklyXP mantém a soma dentro do mesmo ciclo", async () => {
-    db.ler("user_leagues",
-      { data: { weekly_xp: 40, week_start: semanaLocal() }, error: null },
-      { data: null, error: null });
+  it("addWeeklyXP credita pela RPC e nao escreve em user_leagues", async () => {
+    db.lerRpc({ data: [{ weekly_xp: 50, week_start: semanaLocal() }], error: null });
 
     await leaguesService.addWeeklyXP("u1", 10);
 
-    expect(db.state.calls.find((c: { op: string; args: unknown[] }) => c.op === "update").args[0]).toEqual({ weekly_xp: 50 });
+    const rpc = db.state.calls.find((c: any) => c.op === "rpc");
+    expect(rpc.args).toEqual(["add_league_weekly_xp", { p_user_id: "u1", p_xp: 10 }]);
+    // A RLS de user_leagues nao tem policy de UPDATE: o update antigo era
+    // negado em silencio e o ranking semanal ficava em zero.
+    expect(db.state.calls.some((c: any) => c.op === "update" && c.tabela === "user_leagues")).toBe(false);
   });
 
-  it("addWeeklyXP inicializa a liga e reaplica quando não há vínculo", async () => {
+  it("addWeeklyXP inicializa a liga e credita de novo quando não há vínculo", async () => {
+    db.lerRpc(
+      { data: [], error: null },                                  // sem linha: usuario sem liga
+      { data: [{ weekly_xp: 5, week_start: semanaLocal() }], error: null });
     db.ler("user_leagues",
       { data: null, error: null },                                 // leitura
       { data: null, error: null },                                 // insert do initialize
-      { data: { ...userLeague, league: bronze }, error: null },    // read back
-      { data: { weekly_xp: 0 }, error: null },                     // leitura do retry
-      { data: null, error: null });                                // update
+      { data: { ...userLeague, league: bronze }, error: null });   // read back
     db.ler("leagues", { data: bronze, error: null });
     db.ler("league_history", { data: { id: "h1" }, error: null });
 
     await leaguesService.addWeeklyXP("u1", 5);
 
-    const upd = db.state.calls.find((c: any) => c.op === "update" && c.tabela === "user_leagues");
-    expect(upd.args[0]).toEqual({ weekly_xp: 5 });
+    const rpcs = db.state.calls.filter((c: any) => c.op === "rpc");
+    expect(rpcs).toHaveLength(2);
+    expect(rpcs[1].args).toEqual(["add_league_weekly_xp", { p_user_id: "u1", p_xp: 5 }]);
+  });
+
+  it("addWeeklyXP propaga o erro da RPC em vez de engolir", async () => {
+    db.lerRpc({ data: null, error: { message: "add_league_weekly_xp: p_xp deve ser positivo" } });
+
+    await expect(leaguesService.addWeeklyXP("u1", 0)).rejects.toBeTruthy();
   });
 
   it("getPromotionZone limita pelos slots de promoção", async () => {

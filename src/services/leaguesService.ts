@@ -1,7 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
 import { usuarioDaSessao } from "@/lib/authSessao";
-import { semanaLocal } from "@/lib/semanaLiga";
 import { logger } from "@/services/loggingService";
 
 export interface League {
@@ -234,32 +233,24 @@ export const leaguesService = {
   },
 
   async addWeeklyXP(userId: string, xpAmount: number): Promise<void> {
-    const { data: userLeague } = await supabase
-      .from("user_leagues")
-      .select("weekly_xp, week_start")
-      .eq("user_id", userId)
-      .maybeSingle();
+    // O credito e' atomico no servidor. O read-modify-write anterior nao podia
+    // funcionar: `user_leagues` nao tem policy de UPDATE nem GRANT UPDATE para
+    // authenticated, entao o PostgREST devolvia 0 linhas sem erro e o ranking
+    // semanal ficava em zero para todo mundo (medido em producao em 2026-12-09:
+    // 2 linhas, nenhuma com weekly_xp > 0).
+    const creditar = () =>
+      supabase.rpc("add_league_weekly_xp", { p_user_id: userId, p_xp: xpAmount });
 
-    if (!userLeague) {
+    const { data, error } = await creditar();
+    if (error) throw error;
+
+    // Nenhuma linha = usuario ainda sem vinculo de liga: entra no tier de
+    // entrada e credita de novo.
+    if (!Array.isArray(data) || data.length === 0) {
       await this.initializeUserLeague(userId);
-      return this.addWeeklyXP(userId, xpAmount);
+      const retry = await creditar();
+      if (retry.error) throw retry.error;
     }
-
-    // O ranking da liga é do ciclo semanal: XP de semanas anteriores não pode
-    // somar no total atual. Ao virar a semana, o contador recomeça no valor
-    // deste crédito; `week_start` nulo (linha antiga) mantém a soma simples.
-    const semanaAtual = semanaLocal();
-    const virouSemana =
-      typeof userLeague.week_start === "string" && userLeague.week_start.slice(0, 10) < semanaAtual;
-
-    await supabase
-      .from("user_leagues")
-      .update(
-        virouSemana
-          ? { weekly_xp: xpAmount, week_start: semanaAtual }
-          : { weekly_xp: (userLeague.weekly_xp || 0) + xpAmount },
-      )
-      .eq("user_id", userId);
   },
 
   async getPromotionZone(leagueId: string): Promise<UserLeague[]> {
