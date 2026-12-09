@@ -1905,9 +1905,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components",
+    "components/profile",
     "hooks",
     "lib",
     "services"
@@ -5957,8 +5958,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/profile",
     "hooks"
    ],
    "coberto_por_testes": 2,
@@ -6901,7 +6903,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_modulos": [
     "components",
     "components/admin",

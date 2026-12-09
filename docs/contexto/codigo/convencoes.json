@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (459)",
+   "src/components (460)",
    "src/pages (88)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (520)",
+   "co-localizado (*.test) (521)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (556)"
+  ".tsx (557)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)",
    "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)",
    "feat(chefao): ligar dano do chefe aos eventos reais (ponto, trilha, tarefa, quiz) (#651)",
    "fix: GoalCard legivel no tema claro e rotulo nas recomendacoes estaticas (#649)",
-   "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)",
-   "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)"
+   "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

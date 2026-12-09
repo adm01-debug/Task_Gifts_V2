@@ -1206,7 +1206,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1535,15 +1535,18 @@
    "hooks_exportados": [
     "useCelebrations"
    ],
-   "linhas": 43,
+   "linhas": 65,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuth",
+    "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef"
    ],
    "canais_realtime": [],
    "usado_por": 2,
@@ -3615,7 +3618,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3645,8 +3648,8 @@
     "src/components/manager/ManagerConsolidatedDashboard.tsx",
     "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/components/prediction/OracleLeaderboard.tsx",
-    "src/components/sidebar/SidebarUserStats.tsx",
-    "src/hooks/useAICoach.ts"
+    "src/components/profile/MyCelebrationDatesCard.tsx",
+    "src/components/sidebar/SidebarUserStats.tsx"
    ],
    "coberto_por_testes": 3
   },

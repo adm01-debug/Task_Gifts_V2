@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 556,
+ "total": 557,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -4758,6 +4758,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/profile/MyCelebrationDatesCard.tsx",
+   "exports": [
+    "MyCelebrationDatesCard"
+   ],
+   "export_default": null,
+   "linhas": 103,
+   "dominio": "components/profile",
+   "hooks_locais": [
+    "useCurrentProfile"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/profile/MyDemographicValuesCard.tsx",
    "exports": [
     "MyDemographicValuesCard"
@@ -6440,7 +6456,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 310,
+   "usado_por": 311,
    "orfao": false
   },
   {
@@ -6475,7 +6491,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 304,
+   "usado_por": 305,
    "orfao": false
   },
   {
@@ -6829,7 +6845,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -6843,7 +6859,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 93,
+   "usado_por": 94,
    "orfao": false
   },
   {
@@ -7859,7 +7875,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -9072,7 +9088,7 @@
     "Profile"
    ],
    "export_default": "Profile",
-   "linhas": 328,
+   "linhas": 330,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

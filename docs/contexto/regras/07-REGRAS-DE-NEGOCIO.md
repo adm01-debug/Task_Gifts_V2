@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `256bd8bfeb` · branch `main` · 2026-12-09 02:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `303b3a92fc` · branch `main` · 2026-12-09 03:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1989,6 +1989,8 @@ _nenhum item encontrado_
 | `goal-bet-min` | min, min | `src/components/prediction/GoalBetDialog.tsx` |
 | `goal-bet-max` | max, max | `src/components/prediction/GoalBetDialog.tsx` |
 | `goal-bet-locks` | type=datetime-local | `src/components/prediction/GoalBetDialog.tsx` |
+| `celebration-birth-date` | type=date, max=diaLocal() | `src/components/profile/MyCelebrationDatesCard.tsx` |
+| `celebration-hire-date` | type=date, max=diaLocal() | `src/components/profile/MyCelebrationDatesCard.tsx` |
 | `xp` | type=number, min=0 | `src/components/quest-builder/QuestFormSections.tsx` |
 | `coins` | type=number, min=0 | `src/components/quest-builder/QuestFormSections.tsx` |
 | `question-form-dialog-5` | type=number | `src/components/quiz/QuestionFormDialog.tsx` |
@@ -3687,6 +3689,10 @@ _nenhum item encontrado_
 | Não conseguimos aplicar a ação. Nada mudou. | `src/components/prediction/PredictionAdminRow.tsx` |
 | Erro inesperado ao apurar o mercado. | `src/components/prediction/SettleMarketDialog.tsx` |
 | Erro inesperado ao registrar o aporte. Tente novamente. | `src/components/prediction/StakeDialog.tsx` |
+| A data de admissão não pode estar no futuro | `src/components/profile/MyCelebrationDatesCard.tsx` |
+| A data de nascimento não pode estar no futuro | `src/components/profile/MyCelebrationDatesCard.tsx` |
+| Erro ao salvar as datas | `src/components/profile/MyCelebrationDatesCard.tsx` |
+| Informe ao menos uma data | `src/components/profile/MyCelebrationDatesCard.tsx` |
 |              className= | `src/components/profile/MyDemographicValuesCard.tsx` |
 | Não foi possível remover a resposta | `src/components/profile/MyDemographicValuesCard.tsx` |
 | Não foi possível salvar suas respostas | `src/components/profile/MyDemographicValuesCard.tsx` |
@@ -3838,11 +3844,7 @@ _nenhum item encontrado_
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
 | Erro ao coletar recompensa | `src/hooks/useSeasonalEvents.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useSeasonalEvents.ts` |
-| ,          alertId: alert.id,         url:  | `src/hooks/useSecurityPushNotifications.ts` |
-| useTheme must be used within a ThemeProvider | `src/hooks/useTheme.tsx` |
-| Erro ao adicionar pré-requisito | `src/hooks/useTrails.ts` |
-| … +244 linhas — lista completa em `context.json` | |
+| … +248 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3913,7 +3915,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5683 testes em 530 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5688 testes em 531 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4217,7 +4219,7 @@ _nenhum item encontrado_
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
 | `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
 | `src/test/sentryNomeDeRota186.test.ts` | 6 | etapa 186 - nome de transacao por padrao de rota · App usa o wrapper do Sentry nas Routes · uuid de rota real do App cai no padrao /trails/:id · rota aninhada real do App usa o padrao com dois parametros … |
-| … +230 linhas — lista completa em `context.json` | | |
+| … +231 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

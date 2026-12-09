@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "256bd8bfeb7ace1aa5457b6e6cd0f453d900cb29",
+  "sha": "303b3a92fc5bcc6d5c1c2985527064f683d783cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 02:41 UTC",
-  "files_total": 2152,
-  "code_files": 2026,
-  "code_lines": 345568
+  "generated_at": "2026-12-09 03:07 UTC",
+  "files_total": 2154,
+  "code_files": 2028,
+  "code_lines": 345779
  },
  "version": "1.3.2",
- "facts_hash": "884cd3def80d6bac",
+ "facts_hash": "5a36bb9deb0e51cf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 788,
+   ".tsx": 790,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -50757,6 +50757,7 @@
      "audit_logs",
      "avatar_items",
      "campaign_participants",
+     "celebrations",
      "certifications",
      "competencies",
      "demographic_attributes",
@@ -50819,7 +50820,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 193
+    "deps_count": 195
    },
    {
     "path": "",
@@ -53471,7 +53472,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 503,
+  "components_count": 504,
   "hooks": [
    {
     "name": "useContacts",
@@ -56068,8 +56069,8 @@
   },
   {
    "module": "src/components",
-   "files": 497,
-   "lines": 87571,
+   "files": 498,
+   "lines": 87674,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56309,7 +56310,7 @@
   {
    "module": "src/hooks",
    "files": 153,
-   "lines": 17455,
+   "lines": 17477,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56681,7 +56682,7 @@
   {
    "module": "src/pages",
    "files": 89,
-   "lines": 26877,
+   "lines": 26879,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -57247,8 +57248,8 @@
   },
   {
    "module": "src/test",
-   "files": 519,
-   "lines": 67060,
+   "files": 520,
+   "lines": 67144,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63459,6 +63460,16 @@
     "rules": "type=datetime-local"
    },
    {
+    "file": "src/components/profile/MyCelebrationDatesCard.tsx",
+    "field": "celebration-birth-date",
+    "rules": "type=date, max=diaLocal()"
+   },
+   {
+    "file": "src/components/profile/MyCelebrationDatesCard.tsx",
+    "field": "celebration-hire-date",
+    "rules": "type=date, max=diaLocal()"
+   },
+   {
     "file": "src/components/quest-builder/QuestFormSections.tsx",
     "field": "xp",
     "rules": "type=number, min=0"
@@ -65211,6 +65222,22 @@
    {
     "file": "src/components/prediction/StakeDialog.tsx",
     "msg": "Erro inesperado ao registrar o aporte. Tente novamente."
+   },
+   {
+    "file": "src/components/profile/MyCelebrationDatesCard.tsx",
+    "msg": "A data de admissão não pode estar no futuro"
+   },
+   {
+    "file": "src/components/profile/MyCelebrationDatesCard.tsx",
+    "msg": "A data de nascimento não pode estar no futuro"
+   },
+   {
+    "file": "src/components/profile/MyCelebrationDatesCard.tsx",
+    "msg": "Erro ao salvar as datas"
+   },
+   {
+    "file": "src/components/profile/MyCelebrationDatesCard.tsx",
+    "msg": "Informe ao menos uma data"
    },
    {
     "file": "src/components/profile/MyDemographicValuesCard.tsx",
@@ -97383,6 +97410,26 @@
    {
     "file": "src/test/dailyWagerService.test.ts",
     "name": "registra o log e propaga o erro"
+   },
+   {
+    "file": "src/test/datasDeCelebracao.test.tsx",
+    "name": "Card de datas de celebração"
+   },
+   {
+    "file": "src/test/datasDeCelebracao.test.tsx",
+    "name": "grava as duas datas e recalcula as celebrações do ano"
+   },
+   {
+    "file": "src/test/datasDeCelebracao.test.tsx",
+    "name": "mostra as datas já salvas no perfil"
+   },
+   {
+    "file": "src/test/datasDeCelebracao.test.tsx",
+    "name": "recusa data no futuro sem tocar no banco"
+   },
+   {
+    "file": "src/test/datasDeCelebracao.test.tsx",
+    "name": "exige ao menos uma data"
    },
    {
     "file": "src/test/deepLinkHash.test.ts",
@@ -153618,6 +153665,29 @@
    "path": "src/components/prediction/index.ts",
    "lines": 17
   },
+  "src/components/profile/MyCelebrationDatesCard.tsx": {
+   "path": "src/components/profile/MyCelebrationDatesCard.tsx",
+   "lines": 103,
+   "exports": [
+    "function MyCelebrationDatesCard"
+   ],
+   "errors": [
+    "A data de admissão não pode estar no futuro",
+    "A data de nascimento não pode estar no futuro",
+    "Erro ao salvar as datas",
+    "Informe ao menos uma data"
+   ],
+   "html_constraints": [
+    {
+     "field": "celebration-birth-date",
+     "rules": "type=date, max=diaLocal()"
+    },
+    {
+     "field": "celebration-hire-date",
+     "rules": "type=date, max=diaLocal()"
+    }
+   ]
+  },
   "src/components/profile/MyDemographicValuesCard.tsx": {
    "path": "src/components/profile/MyDemographicValuesCard.tsx",
    "lines": 460,
@@ -156990,7 +157060,7 @@
   },
   "src/hooks/useCelebrations.ts": {
    "path": "src/hooks/useCelebrations.ts",
-   "lines": 43,
+   "lines": 65,
    "exports": [
     "function useCelebrations"
    ],
@@ -167378,7 +167448,7 @@
   },
   "src/pages/Profile.tsx": {
    "path": "src/pages/Profile.tsx",
-   "lines": 328,
+   "lines": 330,
    "exports": [
     "default Profile"
    ],
@@ -179739,6 +179809,18 @@
     "limita entre 1 e 100 e usa a janela informada",
     "sanea as linhas do ranking",
     "registra o log e propaga o erro"
+   ]
+  },
+  "src/test/datasDeCelebracao.test.tsx": {
+   "path": "src/test/datasDeCelebracao.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "Card de datas de celebração",
+    "grava as duas datas e recalcula as celebrações do ano",
+    "mostra as datas já salvas no perfil",
+    "recusa data no futuro sem tocar no banco",
+    "exige ao menos uma data"
    ]
   },
   "src/test/deepLinkHash.test.ts": {
@@ -192809,10 +192891,23 @@
   }
  },
  "git": {
-  "sha": "256bd8bfeb7ace1aa5457b6e6cd0f453d900cb29",
+  "sha": "303b3a92fc5bcc6d5c1c2985527064f683d783cd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "303b3a9",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/profile/MyCelebrationDatesCard.tsx",
+     "src/hooks/useCelebrations.ts",
+     "src/pages/Profile.tsx",
+     "src/test/datasDeCelebracao.test.tsx"
+    ]
+   },
    {
     "sha": "256bd8b",
     "date": "2026-12-08",
@@ -193185,18 +193280,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "6730fb3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ux): voltar online refaz o fetch das queries abertas (A19) (#627)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/lib/conexaoOnline.ts",
-     "src/test/reconexaoA19.test.ts",
-     "src/test/tourSpotlightAcessivel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -193206,7 +193289,7 @@
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    2
+    3
    ],
    [
     "src/services/leaguesService.ts",
@@ -193273,11 +193356,11 @@
     2
    ],
    [
-    "src/components/Providers.tsx",
-    2
+    "src/components/profile/MyCelebrationDatesCard.tsx",
+    1
    ],
    [
-    "src/services/profilesService.ts",
+    "src/hooks/useCelebrations.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "256bd8bfeb7ace1aa5457b6e6cd0f453d900cb29",
+  "commit": "303b3a92fc5bcc6d5c1c2985527064f683d783cd",
   "branch": "main",
-  "data_commit": "2026-12-08T23:29:05-03:00",
+  "data_commit": "2026-12-08T23:58:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "303b3a9",
+    "data": "2026-12-08",
+    "assunto": "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)"
+   },
    {
     "sha": "256bd8b",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "e084fa9",
     "data": "2026-12-08",
     "assunto": "test: religa os dois testes do Voltar no celular que a #399 provou verdes (#634)"
-   },
-   {
-    "sha": "d607a6c",
-    "data": "2026-12-08",
-    "assunto": "feat: retoma o tour do passo onde a pessoa pulou (#633)"
    }
   ],
-  "arquivos_mudados_7d": 2196,
+  "arquivos_mudados_7d": 2198,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 167
+    "mudancas": 163
    },
    {
     "pasta": "src/components/security",
@@ -152,11 +152,11 @@
     "mudancas": 65
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 57
+    "pasta": "src/components/manager",
+    "mudancas": 56
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "src/components/mobile",
     "mudancas": 56
    },
    {
@@ -172,16 +172,12 @@
     "mudancas": 41
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 40
-   },
-   {
     "pasta": "src/components/campaigns",
     "mudancas": 39
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 33
+    "pasta": "src/components/prediction",
+    "mudancas": 39
    },
    {
     "pasta": "src/components/shop-admin",
@@ -190,6 +186,10 @@
    {
     "pasta": "src/components/sidebar",
     "mudancas": 33
+   },
+   {
+    "pasta": "src/components/rbac",
+    "mudancas": 32
    },
    {
     "pasta": "src/App.tsx",
@@ -206,15 +206,19 @@
     "mudancas": 27
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 23
-   },
-   {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 23
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 22
+   },
+   {
     "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 17
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 17
    },
    {
@@ -226,20 +230,16 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 14
+    "arquivo": "src/index.css",
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/TrailDetail.tsx",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2141,
-  "arquivos_codigo": 1673,
-  "linhas_codigo": 297985,
+  "arquivos_total": 2143,
+  "arquivos_codigo": 1675,
+  "linhas_codigo": 298196,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 556,
+  "componentes": 557,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 547,
+  "testes": 548,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 460
   },
   "src/components": {
-   "arquivos": 497,
-   "linhas": 87571
+   "arquivos": 498,
+   "linhas": 87674
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 153,
-   "linhas": 17455
+   "linhas": 17477
   },
   "src/i18n": {
    "arquivos": 2,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 89,
-   "linhas": 26877
+   "linhas": 26879
   },
   "src/services": {
    "arquivos": 108,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 519,
-   "linhas": 67060
+   "arquivos": 520,
+   "linhas": 67144
   },
   "src/types": {
    "arquivos": 2,

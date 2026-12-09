@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1128,
- "arestas": 5210,
+ "nos": 1129,
+ "arestas": 5220,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 313
+   "importado_por": 314
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 304
+   "importado_por": 305
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -30,15 +30,15 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "src/services/loggingService.ts",
-   "importado_por": 119
+   "importado_por": 120
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 101
+   "importado_por": 102
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 93
+   "importado_por": 94
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -81,12 +81,12 @@
    "importado_por": 46
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 45
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
-   "importado_por": 44
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/avatar.tsx",
