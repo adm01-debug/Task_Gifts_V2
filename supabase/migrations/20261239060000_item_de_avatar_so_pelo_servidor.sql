@@ -136,6 +136,39 @@ $$;
 REVOKE ALL ON FUNCTION public.unlock_avatar_item(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.unlock_avatar_item(uuid) TO authenticated;
 
+-- Item padrao deixa de ser liberado pelo cliente: sem isto o INSERT em user_avatar_items
+-- abaixo (revogado) faria o usuario novo nunca receber os itens 'default' do catalogo.
+CREATE OR REPLACE FUNCTION public.initialize_avatar_defaults()
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_user uuid := auth.uid();
+  v_qtd integer;
+BEGIN
+  IF v_user IS NULL THEN
+    RAISE EXCEPTION 'nao autenticado';
+  END IF;
+
+  WITH inseridos AS (
+    INSERT INTO public.user_avatar_items (user_id, item_id)
+    SELECT v_user, ai.id
+      FROM public.avatar_items ai
+     WHERE ai.unlock_type = 'default'
+    ON CONFLICT DO NOTHING
+    RETURNING 1
+  )
+  SELECT count(*) INTO v_qtd FROM inseridos;
+
+  RETURN COALESCE(v_qtd, 0);
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.initialize_avatar_defaults() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.initialize_avatar_defaults() TO authenticated;
+
 -- O cliente nao escreve mais na colecao: quem libera item e a funcao acima.
 DROP POLICY IF EXISTS "Users can insert own avatar items" ON public.user_avatar_items;
 REVOKE INSERT, UPDATE, DELETE ON public.user_avatar_items FROM authenticated, anon;

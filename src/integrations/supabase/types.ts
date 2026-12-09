@@ -12899,6 +12899,7 @@ export type Database = {
         Args: { p_action: string; p_market_id: string }
         Returns: Json
       }
+      initialize_avatar_defaults: { Args: never; Returns: number }
       unblock_board_players: {
         Args: { p_max_hours?: number; p_trail_id?: string }
         Returns: {

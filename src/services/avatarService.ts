@@ -195,30 +195,10 @@ export const avatarService = {
     }
   },
 
-  async initializeDefaultItems(userId: string): Promise<void> {
-    // Get all default items
-    const { data: defaultItems } = await supabase
-      .from("avatar_items")
-      .select("id")
-      .eq("unlock_type", "default");
-
-    if (!defaultItems || defaultItems.length === 0) return;
-
-    // Check which ones user already has
-    const { data: ownedItems } = await supabase
-      .from("user_avatar_items")
-      .select("item_id")
-      .eq("user_id", userId);
-
-    const ownedIds = new Set(ownedItems?.map(i => i.item_id) || []);
-    const itemsToAdd = defaultItems.filter(i => !ownedIds.has(i.id));
-
-    if (itemsToAdd.length === 0) return;
-
-    // Add default items
-    const { error } = await supabase
-      .from("user_avatar_items")
-      .insert(itemsToAdd.map(i => ({ user_id: userId, item_id: i.id })));
+  async initializeDefaultItems(_userId: string): Promise<void> {
+    // A colecao nao aceita mais escrita do cliente: os itens 'default' sao
+    // concedidos por `initialize_avatar_defaults`, que e idempotente.
+    const { error } = await supabase.rpc("initialize_avatar_defaults");
 
     if (error) logger.warn('Error initializing default items', error instanceof Error ? error.message : String(error));
   },

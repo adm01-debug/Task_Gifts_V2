@@ -287,36 +287,15 @@ describe("avatarService.updateConfig", () => {
 });
 
 describe("avatarService.initializeDefaultItems", () => {
-  it("libera os itens padrão que o usuário ainda não tem", async () => {
-    h.ler("avatar_items", { data: [{ id: "a" }, { id: "b" }] });
-    h.ler("user_avatar_items", { data: [{ item_id: "a" }] }, { error: null });
-
+  it("delega ao servidor e não escreve na coleção pelo cliente", async () => {
     await avatarService.initializeDefaultItems("u1");
 
-    expect(h.tabela("avatar_items").find((x: any) => x.op === "eq").args).toEqual(["unlock_type", "default"]);
-    expect(h.tabela("user_avatar_items").find((x: any) => x.op === "insert").args[0]).toEqual([{ user_id: "u1", item_id: "b" }]);
-  });
-
-  it("não faz nada quando não há itens padrão", async () => {
-    h.ler("avatar_items", { data: [] });
-
-    await avatarService.initializeDefaultItems("u1");
-
+    expect(h.state.rpcCalls).toEqual([{ nome: "initialize_avatar_defaults", args: undefined }]);
     expect(h.tabela("user_avatar_items").find((x: any) => x.op === "insert")).toBeUndefined();
   });
 
-  it("não faz nada quando já possui todos", async () => {
-    h.ler("avatar_items", { data: [{ id: "a" }] });
-    h.ler("user_avatar_items", { data: [{ item_id: "a" }] });
-
-    await avatarService.initializeDefaultItems("u1");
-
-    expect(h.tabela("user_avatar_items").find((x: any) => x.op === "insert")).toBeUndefined();
-  });
-
-  it("falha ao liberar apenas registra aviso, sem quebrar o fluxo", async () => {
-    h.ler("avatar_items", { data: [{ id: "a" }] });
-    h.ler("user_avatar_items", { data: [] }, { error: { message: "duplicado" } });
+  it("erro do servidor apenas registra aviso, sem quebrar o fluxo", async () => {
+    h.state.rpcResp = { error: { message: "nao autenticado" } };
 
     await expect(avatarService.initializeDefaultItems("u1")).resolves.toBeUndefined();
     expect(h.state.warns).toHaveLength(1);
