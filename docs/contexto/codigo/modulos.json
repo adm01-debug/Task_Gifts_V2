@@ -9502,7 +9502,7 @@
    "modulo": "components/war",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 683,
+   "linhas": 729,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9576,7 +9576,8 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks",
-    "lib"
+    "lib",
+    "services"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -11488,7 +11489,7 @@
    "modulo": "lib",
    "arquivos": 145,
    "testes": 0,
-   "linhas": 25183,
+   "linhas": 25205,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12542,7 +12543,7 @@
    "modulo": "pages",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 26708,
+   "linhas": 26733,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13783,7 +13784,7 @@
    "modulo": "services",
    "arquivos": 105,
    "testes": 0,
-   "linhas": 23466,
+   "linhas": 23470,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14488,6 +14489,7 @@
     "components/tournament",
     "components/trails",
     "components/wager",
+    "components/war",
     "hooks",
     "lib",
     "pages",
@@ -15572,7 +15574,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 524,
+   "testes": 525,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

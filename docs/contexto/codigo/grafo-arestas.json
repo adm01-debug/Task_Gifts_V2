@@ -3803,7 +3803,9 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useDepartmentWars.ts",
    "src/lib/departmentWarConfig.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/services/departmentWarAdminService.ts",
+   "src/services/departmentWarService.ts"
   ],
   "src/components/war/WarLeadershipAlert.tsx": [
    "src/components/ui/card.tsx",

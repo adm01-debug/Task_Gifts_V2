@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1be07d37a58e0b55783bc70590b8d7f21162322a",
+  "commit": "8eba4e326a30ee94c369379fa73a17cf8dcfb105",
   "branch": "main",
-  "data_commit": "2026-12-09T01:47:39-03:00",
+  "data_commit": "2026-12-09T02:02:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8eba4e3",
+    "data": "2026-12-09",
+    "assunto": "feat(guerra): repetir guerra atual a partir do molde da anterior (#660)"
+   },
    {
     "sha": "1be07d3",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "15a579a",
     "data": "2026-12-08",
     "assunto": "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)"
-   },
-   {
-    "sha": "12f1168",
-    "data": "2026-12-08",
-    "assunto": "chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)"
    }
   ],
-  "arquivos_mudados_7d": 2203,
+  "arquivos_mudados_7d": 2204,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/components/manager",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2148,
-  "arquivos_codigo": 1680,
-  "linhas_codigo": 298781,
+  "arquivos_total": 2149,
+  "arquivos_codigo": 1681,
+  "linhas_codigo": 299006,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 552,
+  "testes": 553,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 499,
-   "linhas": 87791
+   "linhas": 87837
   },
   "src/constants": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 145,
-   "linhas": 25183
+   "linhas": 25205
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 89,
-   "linhas": 26895
+   "linhas": 26920
   },
   "src/services": {
    "arquivos": 108,
-   "linhas": 24036
+   "linhas": 24040
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 524,
-   "linhas": 67506
+   "arquivos": 525,
+   "linhas": 67634
   },
   "src/types": {
    "arquivos": 2,
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 33
+  "arquivos_acima_500_linhas": 34
  },
  "todos": [
   {

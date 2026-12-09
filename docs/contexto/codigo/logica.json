@@ -1777,10 +1777,11 @@
     "emptyWarDraft",
     "normalizeWarDraft",
     "projectWarCost",
+    "renewWarWindow",
     "reviewWarDraft"
    ],
    "export_default": null,
-   "linhas": 422,
+   "linhas": 444,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6334,8 +6335,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/war",
     "hooks"
    ],
    "coberto_por_testes": 1,
@@ -6353,7 +6355,7 @@
     "departmentWarService"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 232,
    "tabelas": [
     "department_war_contributions",
     "department_war_metrics",
@@ -6371,8 +6373,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
+    "components/war",
     "hooks",
     "pages",
     "services"

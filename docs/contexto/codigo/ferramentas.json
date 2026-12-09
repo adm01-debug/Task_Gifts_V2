@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1648)",
+   "TypeScript (1649)",
    "SQL (347)",
    "Markdown (67)",
    "JavaScript (28)",
@@ -942,6 +942,10 @@
    },
    {
     "papel": "banner",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "checkbox",
     "ocorrencias": 1
    },
    {

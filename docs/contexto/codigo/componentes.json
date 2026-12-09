@@ -7660,10 +7660,11 @@
     "DepartmentWarConfigDialogProps"
    ],
    "export_default": null,
-   "linhas": 490,
+   "linhas": 536,
    "dominio": "components/war",
    "hooks_locais": [
     "useCreateDepartmentWar",
+    "useDepartmentWars",
     "useWarDepartmentOptions"
    ],
    "tabelas": [],
@@ -8509,7 +8510,7 @@
     "DepartmentWarPage"
    ],
    "export_default": "DepartmentWarPage",
-   "linhas": 433,
+   "linhas": 458,
    "dominio": "pages",
    "hooks_locais": [
     "useDepartmentWarBoard",
