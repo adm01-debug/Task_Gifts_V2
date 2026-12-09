@@ -141,5 +141,10 @@ DROP POLICY IF EXISTS "Users can insert own avatar items" ON public.user_avatar_
 REVOKE INSERT, UPDATE, DELETE ON public.user_avatar_items FROM authenticated, anon;
 GRANT SELECT ON public.user_avatar_items TO authenticated, anon;
 
+-- Com loja (purchase_reward) e avatar (unlock_avatar_item) decidindo preco no servidor,
+-- spend_coins ficou sem nenhum chamador legitimo: aceitar p_amount do cliente era o
+-- ultimo caminho de debitar moedas por valor escolhido no browser.
+REVOKE EXECUTE ON FUNCTION public.spend_coins(uuid, integer) FROM authenticated;
+
 COMMENT ON FUNCTION public.unlock_avatar_item(uuid) IS
   'Libera um item de avatar aplicando a regra de desbloqueio no servidor e debitando o preco real quando for item de compra.';
