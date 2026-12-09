@@ -3977,6 +3977,37 @@ export type Database = {
           },
         ]
       }
+      lucky_drop_claims: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          rarity: string
+          request_id: string | null
+          reward_type: string
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          rarity: string
+          request_id?: string | null
+          reward_type: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          rarity?: string
+          request_id?: string | null
+          reward_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+
       economy_grants: {
         Row: {
           amount: number
@@ -11457,6 +11488,35 @@ export type Database = {
         Returns: {
           coins: number
           id: string
+        }[]
+      }
+      open_lucky_drop: {
+        Args: {
+          p_request_id?: string
+        }
+        Returns: {
+          claim_id: string | null
+          reward_type: string | null
+          amount: number
+          rarity: string | null
+          coins: number
+          xp: number
+          level: number
+          daily_limit_hit: boolean
+          already_processed: boolean
+        }
+      }
+      lucky_drop_limite_diario: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      lucky_drop_rewards: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          reward_type: string
+          amount: number
+          rarity: string
+          weight: number
         }[]
       }
       add_xp: {
