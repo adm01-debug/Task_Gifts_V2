@@ -24,6 +24,7 @@ de outro agente) ou **registrar como superado** (o autor já substituiu). Nada f
 | `components/weekly/WeeklyMetricCards.tsx` | `components/WeeklyPerformanceComparison.tsx` | contém `calculateChange` idêntico e o mesmo cartão ("anterior:"); usado em `dashboard/DashboardRightColumn.tsx:122` e `pages/PersonalStats.tsx:201` |
 | `components/admin/telemetry/TelemetryTable.tsx` → `TopOffenders` | `components/admin/telemetry/TopOffendersCard.tsx` | mesma grade e mesmos textos; o vivo usa `CardHeader`/`CardTitle`. A tabela do mesmo arquivo **foi ligada**; só `TopOffenders` ficou sem uso |
 | `components/MobilePullToRefresh.tsx` | `components/mobile/PullToRefresh.tsx` | o vivo já é usado em `navigation/PageShell.tsx:224` e `mobile/MobilePageLayout.tsx:175` |
+| `hooks/usePullToRefresh.ts` | `components/mobile/PullToRefresh.tsx` | revalidado em 12/12/2026: o componente vivo faz o gesto completo (resistência, haptics, estado de falha com "tentar de novo"); o hook, que só era importado pelo `MobilePullToRefresh.tsx` já removido, tem **0 importadores** hoje (`git grep -n usePullToRefresh origin/main -- src` só acha o próprio arquivo) |
 
 ## Pendentes de decisão de produto (não ligar sem o dono)
 
