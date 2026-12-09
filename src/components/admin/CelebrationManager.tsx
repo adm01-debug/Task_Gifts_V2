@@ -24,6 +24,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useCelebrations } from "@/hooks/useCelebrations";
+import { celebrationsService } from "@/services/celebrationsService";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -85,28 +86,22 @@ export function CelebrationManager() {
     });
   };
 
+  // Os tipos reais da tabela `celebrations` sao birthday | work_anniversary |
+  // milestone | custom; os mapas antigos usavam chaves que nunca existem no
+  // banco (anniversary/achievement/promotion) e deixavam o cartao sem cor,
+  // sem rotulo e sem emoji.
   const typeColors: Record<string, string> = {
     birthday: "bg-pink-500/10 text-pink-500",
-    anniversary: "bg-purple-500/10 text-purple-500",
-    achievement: "bg-warning/10 text-warning-strong",
-    promotion: "bg-success/10 text-success",
+    work_anniversary: "bg-purple-500/10 text-purple-500",
+    milestone: "bg-warning/10 text-warning-strong",
     custom: "bg-blue-500/10 text-blue-500",
   };
 
   const typeLabels: Record<string, string> = {
     birthday: "Aniversário",
-    anniversary: "Tempo de Casa",
-    achievement: "Conquista",
-    promotion: "Promoção",
+    work_anniversary: "Tempo de Casa",
+    milestone: "Marco",
     custom: "Personalizado",
-  };
-
-  const typeIcons: Record<string, string> = {
-    birthday: "🎂",
-    anniversary: "🎉",
-    achievement: "🏆",
-    promotion: "⭐",
-    custom: "🎊",
   };
 
   if (isLoading) {
@@ -240,12 +235,12 @@ export function CelebrationManager() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {["birthday", "anniversary", "achievement", "promotion"].map((type) => {
+        {(["birthday", "work_anniversary", "milestone", "custom"] as const).map((type) => {
           const count = celebrations.filter((c) => c.celebration_type === type).length;
           return (
             <Card key={type} className="border-border/50">
               <CardContent className="p-4 text-center">
-                <div className="text-2xl mb-1">{typeIcons[type]}</div>
+                <div className="text-2xl mb-1">{celebrationsService.getCelebrationIcon(type)}</div>
                 <p className="text-2xl font-bold">{count}</p>
                 <p className="text-xs text-muted-foreground">{typeLabels[type]}</p>
               </CardContent>
@@ -279,7 +274,7 @@ export function CelebrationManager() {
                 <CardHeader className="pb-2">
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="text-2xl">{typeIcons[celebration.celebration_type]}</div>
+                      <div className="text-2xl">{celebrationsService.getCelebrationIcon(celebration.celebration_type)}</div>
                       <div>
                         <CardTitle className="text-base">{celebration.title}</CardTitle>
                         <div className="flex gap-1 mt-1">
