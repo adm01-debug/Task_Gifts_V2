@@ -120,8 +120,8 @@ Valores em reais e percentual de ROI apresentados a diretoria sem qualquer input
 - `src/pages/ResetPassword.tsx` aceita `?token=` e chama `rpc("reset_password_with_token")`, que grava a senha em `auth.users` e conclui o pedido.
 - O caminho por e-mail (`supabase.auth.resetPasswordForEmail`) e a aba interna `forgot-password` de `/auth` foram removidos — eram o artefato do fluxo antigo, sem entrega.
 
-### 8. Trava diária do Quiz existe só na memória do browser
-`src/pages/DailyQuiz.tsx:71,102,116` — `completedToday` é `useState` local. O selo "✓ Concluído hoje" desaparece a cada reload e a página não consulta o servidor para saber se o quiz do dia já foi jogado.
+### 8. Trava diária do Quiz (resolvido)
+~~`src/pages/DailyQuiz.tsx:71,102,116` — `completedToday` é `useState` local.~~ Hoje `completedToday` deriva de `useUserTodayScores()` (`quiz_scores` do dia): o selo "✓ Concluído hoje" sobrevive ao reload e o resultado é gravado por `useSaveQuizScore`.
 
 ### 9. Classes Tailwind dinâmicas que nunca são geradas
 `src/pages/Attendance.tsx:130-131` — `` className={`text-3xl font-bold text-${stat.color}`} `` e `` text-${stat.color}/20 ``. Tailwind não faz varredura de string interpolada; os 4 KPIs (Taxa Pontualidade, Dias Pontuais, Dias Atrasados, XP Ganho) ficam sem a cor pretendida.
@@ -173,7 +173,7 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 | `/quest-builder` | QuestBuilder | ProtectedRoute+manager | ✅ |
 | `/reports` | EngagementReports | ProtectedRoute+manager | ✅ |
 | `/audit` | AuditLogs | ProtectedRoute+admin | ✅ |
-| `/analytics` | RealTimeAnalytics | **ProtectedRoute (auth) — sem role** (`App.tsx:231`) | ✅ |
+| `/analytics` | RealTimeAnalytics | ProtectedRoute+admin (`App.tsx:272`) | ✅ |
 | `/trails` | LearningTrails | ProtectedRoute (auth) | ✅ |
 | `/trails/:id` | TrailDetail | ProtectedRoute (auth) | ✅ |
 | `/ponto` | Attendance | ProtectedRoute (auth) | ✅ |
@@ -221,7 +221,7 @@ Fonte única: `src/App.tsx:218-301`. Guard universal: `ProtectedRoute`
 | `/surveys` | Surveys | ProtectedRoute (auth) | ✅ |
 | `/feedback` | Feedback | ProtectedRoute (auth) | ✅ |
 | `/announcements` | Announcements | ProtectedRoute (auth) | ✅ |
-| `/security-dashboard` | SecurityDashboard | **ProtectedRoute (auth) — sem role** (`App.tsx:278`) | ✅ |
+| `/security-dashboard` | SecurityDashboard | redireciona para `/security` (`App.tsx:327`), que é ProtectedRoute+admin (`:266`) | ✅ |
 | `/admin/permissions` | PermissionsAdmin | ProtectedRoute+admin | ✅ |
 | `/admin/api-keys` | ApiKeysAdmin | ProtectedRoute+admin | ✅ |
 | `/admin/telemetria` | AdminTelemetria | ProtectedRoute+admin | ✅ |
@@ -301,7 +301,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | QuestBuilder | `/quest-builder` (manager) | ✅ IMPLEMENTADO_TOTAL | insert quest `:55-60` + steps `:64-66`; validação `:49-51`; erro tratado `:73-76` | `custom_quests`, `quest_steps` | — |
 | QuizAdmin | `/quiz/admin` (manager) | ✅ IMPLEMENTADO_TOTAL | `QuizAdmin.tsx:26-29` CRUD completo + toggle; stats `:9-11` | hook→`useQuizQuestions` (8 refs); `get_quiz_category_stats` (existe) | — |
 | RateLimitDashboard | `/security` (admin) | ✅ IMPLEMENTADO_TOTAL | `:63` stats, `:72` cleanup; 5 painéis reais `:277-293` | `get_security_stats`, `cleanup_old_security_logs` (existem, com `_require_admin()`) | 8 imports mortos (`:4`, `:8`, `:9`) — sobra de refatoração |
-| RealTimeAnalytics | `/analytics` (**auth, sem role**) | 🟨 IMPLEMENTADO_PARCIAL | dados reais `:44-45`; realtime channel `:49-50`; mas rota sem role e `backFallback="/admin"` `:110` | `audit_logs` (RLS: admin vê tudo, manager vê time, user só o próprio — verificado no banco) | Guard `requiredRole="admin"`; hoje um usuário comum vê "Monitoramento do sistema"/"Usuários mais ativos" com só os próprios logs — número enganoso, não vazamento |
+| RealTimeAnalytics | `/analytics` (admin, `App.tsx:272`) | ✅ IMPLEMENTADO | dados reais `:44-45`; realtime channel `:49-50`; rota com `requiredRole="admin"` | `audit_logs` (RLS: admin vê tudo, manager vê time, user só o próprio — verificado no banco) | Guard aplicado em 2026-12-11: só admin chega à página, então o rótulo "Monitoramento do sistema" corresponde ao dado retornado |
 | ReliabilitySLO | `/admin/reliability` (admin) | ✅ IMPLEMENTADO_TOTAL | `:49` `get_reliability_slo`, `:61` `get_reliability_timeline`; export CSV `:129` | ambas RPCs **existem no banco** | Casts `(supabase.rpc as any)` `:49`, `:61` — tipos não gerados |
 | ResetPassword | `/reset-password` (pública) | ✅ IMPLEMENTADO_TOTAL | sessão `:43`/`:72`, `setSession` `:91`, `updateUser` `:120`, `signOut` `:140`; zod+react-hook-form `:4-6` | `supabase.auth` | imports mortos `Input` `:9`, `FormField` `:11` |
 | Runbook | `/admin/runbook/:type` (admin) | ✅ IMPLEMENTADO_TOTAL | conteúdo estático `getRunbook` `:94` (`src/lib/runbooks.ts`, 261 linhas — documentação, por design); execução real: timeline `:102-106`, `log_runbook_step` `:120-122`, notas `:152` | `runbook_executions`, `log_runbook_step` (existe) | import morto `Textarea` `:10`; conteúdo do runbook não editável por UI |
@@ -309,7 +309,7 @@ verificado como tendo acesso a dados; `edge` = `invokeEdgeSafe`.
 | SalesCampaigns | `/campanhas` (auth) | ✅ IMPLEMENTADO_TOTAL | `:25` lista real, filtro depto `:34-38`, gate criação `:28` | hook→`useSalesCampaigns` | — |
 | ScratchCardPage | `/raspadinha` (auth) | ✅ IMPLEMENTADO_TOTAL | `:40-41`; reveal real `:51`, trata `no_prizes` `:55` | `reveal_scratch_card`, `grant_scratch_card` (existem) | — |
 | SeasonalEventDetail | `/eventos/:eventId` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12` detalhe + claim de recompensa | hook→`useSeasonalEvents` (5 refs) | imports mortos `CardHeader`/`CardTitle` `:8` |
-| SecurityDashboard | `/security-dashboard` (**auth, sem role**) | 🟨 IMPLEMENTADO_PARCIAL | `:57` `get_security_stats` (RPC exige admin no servidor), aba "Avançado" `:151-153` sem gate cliente; 3 imports não usados `:18`, `:20`, `:21` — os painéis **são renderizados** dentro de `SecurityAdminTab.tsx:59-62` (revalidado em 2026-12-08) | `get_security_stats`, `cleanup_old_security_logs`, `user_devices`, `new_device_alerts` | Guard admin na rota ou gate por aba; remover/renderizar painéis órfãos; `securityScore` `:98-106` é fórmula heurística local (não é dado de servidor) |
+| SecurityDashboard | `/security` (admin, `App.tsx:266`; `/security-dashboard` redireciona em `:327`) | 🟨 IMPLEMENTADO_PARCIAL | `:57` `get_security_stats` (RPC exige admin no servidor), aba "Avançado" `:151-153` sem gate cliente; 3 imports não usados `:18`, `:20`, `:21` — os painéis **são renderizados** dentro de `SecurityAdminTab.tsx:59-62` (revalidado em 2026-12-08) | `get_security_stats`, `cleanup_old_security_logs`, `user_devices`, `new_device_alerts` | Guard admin na rota ou gate por aba; remover/renderizar painéis órfãos; `securityScore` `:98-106` é fórmula heurística local (não é dado de servidor) |
 | SecurityDigests | `/admin/security-digests` (admin) | ✅ IMPLEMENTADO_TOTAL | leitura `:47`; mutation `:57` chama `acknowledge_security_digest` (cast `as any` em `:56`), **RPC revalidada em 2026-12-08: existe** — `supabase/migrations/20261122140000_acknowledge_security_digest.sql:8` `CREATE OR REPLACE FUNCTION public.acknowledge_security_digest(p_week_key text)` + `REVOKE` `:41` / `GRANT` `:42`, e listada no snapshot do banco | `get_security_digest_history` ✅ existe / `acknowledge_security_digest` ✅ existe | Remover o cast `as any` e regenerar os tipos (`types.ts` ainda não lista a função) |
 | SecurityRunbook | `/admin/security-runbook` (admin) | ✅ IMPLEMENTADO_TOTAL | `:262` MTTR por tipo, `:285` `sla_targets`; heatmap `:9`; export CSV `:12` | `get_alert_mttr_by_type_7d` (existe), `sla_targets` | import morto `Input` `:8`; `SlaTargetEditor` **renderizado** `:473` — revalidado em 2026-12-08 |
 | SequenceGamePage | `/sequencia` (auth) | ✅ IMPLEMENTADO_TOTAL | `:12-17` procedimentos/histórico/submit | `get_sequence_play_set`, `submit_sequence_attempt` (existem) | — |
@@ -333,10 +333,12 @@ Varredura ativa de smells no lote inteiro (41 arquivos, 11 909 linhas):
 `Math.random()` → **0 ocorrências**. `TODO`/`FIXME`/`HACK`/`XXX` reais → **0**
 (único match, `SalesCampaignDetail.tsx:279`, é a palavra "TODOS" em texto de confirmação).
 `mock`/`dummy`/`fake`/`stub`/`WIP`/"em desenvolvimento" → **0**.
-`onClick={() => {}}` → **0**. "em breve" → **2**: `Profile.tsx:147` (placeholder real) e
-`PredictionMarketsPage.tsx:143` (empty state legítimo). Botões sem handler → **2**
-(`ManagerDashboard.tsx:119-120`); todos os demais candidatos estavam dentro de
-`<Link>`/`<PopoverTrigger>`/`<CollapsibleTrigger>` e foram descartados após inspeção.
+`onClick={() => {}}` → **0**. "em breve" → **3**, todas empty states legítimos
+(`PredictionMarketsPage.tsx:143`, `AuctionsPage.tsx:55`, `TeamCertificationsPanel.tsx:120`); o
+placeholder de `Profile.tsx:147` não existe mais e o ícone de engrenagem do cabeçalho já navega para
+`/security` (`Profile.tsx:222-224`). Botões sem handler → **0** na revalidação de 2026-12-11:
+"Enviar reconhecimento" (`ManagerDashboard.tsx:254`) abre o diálogo de kudos via
+`DialogTrigger asChild`, e `avgCompletionLabel` é usado em `:138`, `:147` e `:219` — não é cálculo morto.
 
 ---
 
@@ -376,8 +378,8 @@ mapa (`:89-91`). `department` vem de `departmentNameByUserId` (`:55-63`, join `t
 exportar tem handler (`handleExport`, `:129-176`) com CSV/Excel/PDF. Os deltas fixos `+5%` e `+2` também não existem mais no arquivo (grep vazio), e os
 botões de ação rápida que restaram têm handler.
 
-**5. `/analytics` promete visão de sistema e entrega escopo pessoal para não-admin.**
-`src/App.tsx:231` protege `RealTimeAnalytics` só por autenticação, embora a própria página se declare
+**5. `/analytics` promete visão de sistema e entrega escopo pessoal para não-admin (resolvido em 2026-12-11).**
+~~`src/App.tsx:231` protege `RealTimeAnalytics` só por autenticação,~~ embora a própria página se declare
 subordinada ao admin (`backFallback="/admin"`, `RealTimeAnalytics.tsx:110`) e se intitule
 "Monitoramento de atividade do sistema" (`:124`) com card "Usuários mais ativos" (`:139`). A RLS de
 `audit_logs` (verificada no banco: policies `Admins can view all` / `Managers can view team` /
