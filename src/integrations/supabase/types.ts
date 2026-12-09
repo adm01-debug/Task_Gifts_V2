@@ -12959,6 +12959,7 @@ export type Database = {
         Args: { p_action: string; p_market_id: string }
         Returns: Json
       }
+      initialize_avatar_defaults: { Args: never; Returns: number }
       unblock_board_players: {
         Args: { p_max_hours?: number; p_trail_id?: string }
         Returns: {
@@ -12968,6 +12969,15 @@ export type Database = {
           trail_id: string
           trail_title: string
           user_id: string
+        }[]
+      }
+      unlock_avatar_item: {
+        Args: { p_item_id: string }
+        Returns: {
+          item_id: string
+          price_paid: number
+          coins_restantes: number
+          already_owned: boolean
         }[]
       }
       update_certification_statuses: { Args: never; Returns: undefined }
