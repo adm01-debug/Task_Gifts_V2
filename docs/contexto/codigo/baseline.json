@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "747b4e02500c47d8629649de1c6c270cde22e9e1",
+  "commit": "ba0778c13376734f86911e55a8c18cd51d1c6865",
   "branch": "main",
-  "data_commit": "2026-12-09T11:01:03-03:00",
+  "data_commit": "2026-12-09T11:33:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ba0778c",
+    "data": "2026-12-09",
+    "assunto": "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)"
+   },
+   {
+    "sha": "f17f6e3",
+    "data": "2026-12-09",
+    "assunto": "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)"
+   },
    {
     "sha": "747b4e0",
     "data": "2026-12-09",
@@ -121,16 +131,6 @@
     "sha": "8eba4e3",
     "data": "2026-12-09",
     "assunto": "feat(guerra): repetir guerra atual a partir do molde da anterior (#660)"
-   },
-   {
-    "sha": "1be07d3",
-    "data": "2026-12-09",
-    "assunto": "feat(trilhas): histórico de gerações de trilha por IA no diálogo (#659)"
-   },
-   {
-    "sha": "6f9b9f0",
-    "data": "2026-12-09",
-    "assunto": "feat(checkins): historico dos 1:1 concluidos no detalhe do check-in (#658)"
    }
   ],
   "arquivos_mudados_7d": 2242,
@@ -152,11 +152,11 @@
     "mudancas": 61
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 53
+    "pasta": "src/components/mobile",
+    "mudancas": 50
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/navigation",
     "mudancas": 50
    },
    {
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -218,12 +218,12 @@
     "mudancas": 19
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 18
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -236,10 +236,6 @@
    {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 16
-   },
-   {
-    "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 14
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 13
    },
    {

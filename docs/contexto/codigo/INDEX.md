@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `747b4e02500c47d8629649de1c6c270cde22e9e1` (2026-12-09T11:01:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ba0778c13376734f86911e55a8c18cd51d1c6865` (2026-12-09T11:33:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -300,27 +300,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14138 nós · 37785 arestas · 996 comunidades · grafo do commit `747b4e02`
+- 14138 nós · 37785 arestas · 996 comunidades · grafo do commit `ba0778c1`
 - comunidades maiores: card.tsx (340), button.tsx (273), badge.tsx (208), vitest (169), @tanstack/react-query (168), cn (140), useRBAC (133), empty-state.tsx (127), react (126), lucide-react (116), trackEventos.ts (113), Shop.tsx (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (29)
-- docs/estado/03-hooks-services-lib.md (26)
+- src/App.tsx (28)
+- docs/estado/03-hooks-services-lib.md (27)
 - src/pages/Shop.tsx (23)
 - docs/estado/02-componentes.md (19)
 - src/components/mobile/MobileBottomNav.tsx (19)
-- src/components/navigation/PageShell.tsx (18)
 - src/pages/Checkins.tsx (18)
+- src/components/navigation/PageShell.tsx (17)
 - src/components/GlobalSearch.tsx (16)
 - src/components/MobileDrawer.tsx (16)
 - src/pages/Profile.tsx (16)
-- src/pages/QuestBuilder.tsx (14)
 - src/components/admin/enps/ENPSSubComponents.tsx (13)
 - src/index.css (13)
 - src/lib/routes.ts (13)
 - src/pages/IncidentMetrics.tsx (13)
+- src/pages/QuestBuilder.tsx (13)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -393,6 +393,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `ba0778c` docs(estado): dois hooks sem importador saem de "implementado total" (#687)
+- 2026-12-09 `f17f6e3` docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)
 - 2026-12-09 `747b4e0` fix(storybook): build volta a compilar e ganha scripts (#685)
 - 2026-12-09 `247f806` fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)
 - 2026-12-09 `c28eb5e` feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)
@@ -406,8 +408,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `07ae1dd` feat(enps): acoes de status da pesquisa e detalhe com titulo real (#672)
 - 2026-12-09 `168e841` feat(nine-box): ligar distribuicao, revisao de avaliacao e filtro por departamento (#671)
 - 2026-12-09 `3abf3f4` feat(quests): ligar os 15 hooks de quests no app (atribuir + minhas missoes) (#670)
-- 2026-12-09 `5cd675c` feat(sucessao): plano do cargo carregado por useSuccessionPlan com cache e erro (#669)
-- 2026-12-09 `3c2ce1a` feat(opinioes): mover situacao da manifestacao sem escrever resposta (#668)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

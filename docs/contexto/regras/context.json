@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "747b4e02500c47d8629649de1c6c270cde22e9e1",
+  "sha": "ba0778c13376734f86911e55a8c18cd51d1c6865",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 14:08 UTC",
+  "generated_at": "2026-12-09 14:44 UTC",
   "files_total": 2196,
   "code_files": 2070,
   "code_lines": 349882
@@ -194239,10 +194239,29 @@
   }
  },
  "git": {
-  "sha": "747b4e02500c47d8629649de1c6c270cde22e9e1",
+  "sha": "ba0778c13376734f86911e55a8c18cd51d1c6865",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ba0778c",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md"
+    ]
+   },
+   {
+    "sha": "f17f6e3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)",
+    "files": [
+     "docs/estado/07-infra-ci-testes.md"
+    ]
+   },
    {
     "sha": "747b4e0",
     "date": "2026-12-09",
@@ -194659,50 +194678,24 @@
      "src/test/duelsService.test.ts",
      "src/test/profilesService.test.ts"
     ]
-   },
-   {
-    "sha": "303b3a9",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(celebracoes): datas de aniversario e admissao com geracao anual no app (#653)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/profile/MyCelebrationDatesCard.tsx",
-     "src/hooks/useCelebrations.ts",
-     "src/pages/Profile.tsx",
-     "src/test/datasDeCelebracao.test.tsx"
-    ]
-   },
-   {
-    "sha": "256bd8b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(ligas): alimentar o XP semanal da liga com o credito real (#652)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/services/leaguesService.ts",
-     "src/services/profilesService.ts",
-     "src/test/leaguesService.test.ts",
-     "src/test/profilesService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    24
+    23
    ],
    [
     "docs/estado/02-componentes.md",
     14
    ],
    [
-    "src/services/profilesService.ts",
-    3
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    2
    ],
    [
-    "src/test/profilesService.test.ts",
-    3
+    "docs/estado/07-infra-ci-testes.md",
+    2
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -194733,6 +194726,14 @@
     2
    ],
    [
+    "src/services/profilesService.ts",
+    2
+   ],
+   [
+    "src/test/profilesService.test.ts",
+    2
+   ],
+   [
     ".gitignore",
     1
    ],
@@ -194742,10 +194743,6 @@
    ],
    [
     "bun.lock",
-    1
-   ],
-   [
-    "docs/estado/07-infra-ci-testes.md",
     1
    ],
    [
@@ -194762,10 +194759,6 @@
    ],
    [
     ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "src/components/LeagueCard.tsx",
     1
    ]
   ]
