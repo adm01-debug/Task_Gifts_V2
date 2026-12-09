@@ -16,7 +16,7 @@ import { useCheckins } from "@/hooks/useCheckins";
 import { toast } from "@/components/ui/sonner";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useNavigate } from "react-router-dom";
+
 import { useProfiles } from "@/hooks/useProfiles";
 import { useOneOnOnePreparationManual } from "@/hooks/useOneOnOnePreparation";
 import { OneOnOnePreparationPanel } from "@/components/checkins/OneOnOnePreparationPanel";
@@ -39,7 +39,6 @@ interface Profile {
 }
 
 export default function Checkins() {
-  const __navigate = useNavigate();
   const isMobile = useIsMobile();
   const { isOffline } = useOnlineStatus();
   const { templates, checkins, upcomingCheckins, isLoading, isError, refetch, createCheckin, completeCheckin, addActionItem, toggleActionItem, isCreating } = useCheckins();

@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Activity } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
+import { larguraDaBarra, maiorContagem } from "@/lib/barrasProporcionais";
 
 interface ActivityItem {
   category: string;
@@ -14,7 +16,8 @@ interface ActivityByTypeCardProps {
 }
 
 export function ActivityByTypeCard({ activityByType }: ActivityByTypeCardProps) {
-  const maxCount = Math.max(...activityByType.map((a) => a.count));
+  // `Math.max(...[])` devolve -Infinity e `0 / 0` vira NaN% (barra invisivel).
+  const maxCount = maiorContagem(activityByType);
 
   return (
     <motion.div
@@ -30,6 +33,14 @@ export function ActivityByTypeCard({ activityByType }: ActivityByTypeCardProps) 
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
+          {activityByType.length === 0 && (
+            <EmptyState
+              icon={Activity}
+              title="Sem atividade registrada"
+              description="Nenhum evento no período selecionado."
+              compact
+            />
+          )}
           {activityByType.map((item, index) => (
             <motion.div
               key={item.category}
@@ -52,7 +63,7 @@ export function ActivityByTypeCard({ activityByType }: ActivityByTypeCardProps) 
                     className="h-full rounded-full"
                     style={{ backgroundColor: item.color }}
                     initial={{ width: 0 }}
-                    animate={{ width: `${(item.count / maxCount) * 100}%` }}
+                    animate={{ width: larguraDaBarra(item.count, maxCount) }}
                     transition={{ delay: 0.5 + index * 0.05, duration: 0.5 }}
                   />
                 </div>

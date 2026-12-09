@@ -161,7 +161,6 @@ function AbaCarregando() {
 }
 
 function AdminPanelContent() {
-  const __navigate = useNavigate();
   // Aba na URL (?tab=seguranca): o Voltar de uma subpagina volta para a
   // mesma aba e o link fica compartilhavel com o suporte.
   const [activeTab, setActiveTab] = useUrlState("tab", "overview", ABAS_ADMIN);

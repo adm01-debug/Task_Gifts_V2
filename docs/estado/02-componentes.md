@@ -45,7 +45,7 @@ Todas as linhas citadas foram verificadas. Nenhum arquivo foi editado.
 | CommandPalette | 🟨 PARCIAL | `src/App.tsx:12,322` | Array estático de comandos (:104-146) + `useAuth`/`useTheme` | **2 comandos mortos**: `:137` `querySelector('[data-search-trigger]')?.click()` e `:138` `'[data-notifications-trigger]'` — grep no repo: esses atributos existem em **0 lugares fora dessas 2 linhas** → `?.click()` é no-op silencioso | Adicionar os `data-*` nos gatilhos reais ou remover os 2 itens de menu |
 | CompetencyRadar | ✅ TOTAL | `src/pages/Profile.tsx:14,221` | `useCompetencies(targetUserId)` (:32,154) | Toggle radar/barras funcional (:214); gaps/strengths derivados (:176,177) | — |
 | ConfirmDialog | 🟨 PARCIAL | `src/components/trails/TrailModuleEditor.tsx:24,365`; `src/pages/Duels.tsx:8,72` | Props puras | O componente é usado. Mas `useConfirm` (:121-157) tem **0 consumidores** (grep: única ocorrência é a própria definição) | Código morto: hook `useConfirm` + a Promise/`resolver` que nunca resolvem para ninguém |
-| DailyQuests | 🟨 PARCIAL | `src/components/dashboard/DashboardLeftColumn.tsx:4` (via `DailyQuestsLazy`, export em `:238-239`) | `useAllMissions` + `useClaimMissionReward` (:5) | Missões e claim reais. Mas o rodapé `:230` exibe **`ACTIVE_OPS_STREAK: 7D` hardcoded** e `:232` `V4.0_DELTA` fixo | Ligar o streak ao dado real do perfil |
+| DailyQuests | ✅ TOTAL | `src/components/dashboard/DashboardLeftColumn.tsx:4` (via `DailyQuestsLazy`, export em `:240-241`) | `useAllMissions` + `useClaimMissionReward` + `useCurrentProfile` (:5-6) | Missões e claim reais. O rodapé agora mostra a sequência de `profiles.streak` e `completas/total` do dia — antes era `ACTIVE_OPS_STREAK: 7D` e `V4.0_DELTA` fixos (teste `sequenciaDasMissoesDiarias.test.tsx`) | — |
 | DepartmentMissions | ✅ TOTAL | `src/components/dashboard/DashboardLeftColumn.tsx:3` (via `DepartmentMissionsLazy`, `:263-264`) | `useDepartmentMissions(deptId)` + `useDepartments` + `useClaimMissionReward` (:16,17) | Filtro por departamento realmente re-consulta (:120-122); claim real (:127-138) | Rodapé `SYSTEM_OPERATIONAL`/`V4.0.0_STABLE` (:255,257) é decorativo/fixo |
 | DepartmentRankings | 🟨 PARCIAL | `src/components/dashboard/DashboardRightColumn.tsx:7,138` | `useDepartments` + `useProfiles` (:14,15) + `useAllRankings`/`useDepartmentRankings` (:17) | Ranking vem da RPC `get_department_rankings` (XP do período por equipe); `<Select>` de departamento e Tabs Semanal/Mensal agora chegam à consulta. Restam decorativos os 20 cards de `departmentMetrics` (:27-58): ícone + label sem valor | Painel de KPIs por área (`departmentMetrics`) ainda não mostra número nenhum; `metrics:{orders,rate,time}` continua zerado porque a RPC só expõe XP |
 | ENPSSurveyWidget | ✅ TOTAL | `src/components/dashboard/DashboardRightColumn.tsx:15,89` | `useActiveSurveyForUser` + `useSubmitENPSResponse` (:16) | Submit real (:34-45); esconde-se sem survey ativa (:91) | — |
@@ -78,7 +78,7 @@ Menores, mas reais:
 - `Index.tsx:141` monta um segundo `<AchievementContainer>` alimentado por `useAchievements()` local (`:59`) cujo `showAchievement`/`triggerLevelUp` nunca são chamados em lugar nenhum — UI permanentemente vazia duplicando o Provider de `Providers.tsx:48`.
 - **Dois sistemas de Level Up coexistem**: `AchievementSystem.tsx:200` (`LevelUpCelebration`, renderizado em `:372` via o container morto do `Index`) e `src/components/ui/level-up-celebration.tsx:21` (renderizado por `src/contexts/GamificationContext.tsx:130`). Só o segundo está no caminho vivo.
 - `AttendanceModule.tsx:45-46,122`: relógio grande sem `setInterval`, congela no timestamp do render.
-- `DailyQuests.tsx:230`: `ACTIVE_OPS_STREAK: 7D` hardcoded fingindo métrica.
+
 - `GlobalErrorBoundary.tsx:73-75`: `onReset` vazio, sem telemetria (o `ErrorBoundary` irmão loga em `:30`).
 - `ConfirmDialog.tsx:121-157`: hook `useConfirm` exportado com 0 consumidores.
 - `AICoachDialog.tsx`: copiar/retry/expandir/abas e `aiCoachMessageSchema` declarados e nunca usados (cada símbolo aparece 1x no arquivo).
@@ -185,7 +185,7 @@ não retornou nenhum dos órfãos listados).
 | search/searchUtils | ✅ | `src/components/GlobalSearch.tsx:21-23,53,68,78,129` | `localStorage` (`global-search-history`) | `src/components/search/searchUtils.ts:9,12-38` | — |
 | profile/ProfileAchievements | ✅ | `src/pages/Profile.tsx:30,220` | `useAllAchievements`, `useUserAchievements` | `src/components/profile/ProfileAchievements.tsx:38-39` | Exibe só as 18 primeiras conquistas (`:90`) enquanto o contador usa o total (`:61`) |
 | profile/ProfileActivityTimeline | 🟨 | `src/pages/Profile.tsx:29,226` | hook `useRecentAuditLogs(10)` | `src/components/profile/ProfileActivityTimeline.tsx:32-33` | Filtro quebrado: busca os **10 logs mais recentes globais** e só depois filtra por `log.user_id === userId` (`:33`). `src/hooks/useAudit.ts:35-39` não recebe filtro de usuário e o `queryKey` (`auditKeys.recent()`) ignora o `limit`. Resultado: a timeline fica vazia para quase todo usuário. Botão "Expandir Log Completo" **sem onClick** — `:168-174` |
-| social/ActivityItem | ⬛ | **0 importadores** (as ocorrências em `analytics/AnalyticsBottomSection.tsx:7` e `analytics/ActivityByTypeCard.tsx:5` são uma `interface` homônima, não este componente) | props | `src/components/social/ActivityItem.tsx:27` | Órfão, mas os botões comentar (`:85`) e destaque (`:95`) têm `onClick` (revalidado em 2026-12-08) |
+| ~~social/ActivityItem~~ | ⬛ | removido em 2026-12-10: `src/pages/SocialFeed.tsx` já renderiza cada atividade inline com reações persistidas (`ActivityReactions`), comentários (`ActivityComments`), realce por `?highlight=kudos:<id>` e badge de XP — itens que o componente não tinha | props | — | Código superado, não órfão pendente |
 | social/FeedFilters | ⬛ | **0 importadores**; `grep -rn "components/social" src` → nenhum resultado | props | `src/components/social/FeedFilters.tsx:42` | `src/pages/SocialFeed.tsx` **reimplementa** `activityTypeConfig` (`:55`) e `periodConfig` (`:66`) inline em vez de importar daqui |
 | social/FeedStatsBar | ⬛ | **0 importadores** | props (`stats`) | `src/components/social/FeedStatsBar.tsx:22` | — |
 | notifications/BulkChannelActions | ✅ | `src/components/CampaignNotificationPreferences.tsx:6,83`; `src/components/GameNotificationPreferences.tsx:6,112` | props | `src/components/notifications/BulkChannelActions.tsx:23-27` | — |
@@ -214,11 +214,11 @@ não retornou nenhum dos órfãos listados).
    react-query. O comentário em `:40-41` assume isso explicitamente. Além disso é montada duas vezes em
    toda página que usa PageShell: `src/App.tsx:319` e `src/components/navigation/PageShell.tsx:83`.
 
-4. **Diretório `src/components/social/` inteiro é órfão, com lógica duplicada na página que deveria
-   consumi-lo** — `ActivityItem.tsx`, `FeedFilters.tsx` e `FeedStatsBar.tsx` somam 243 linhas e
-   `grep -rn "components/social" src` não retorna **nenhum** import. Pior: `src/pages/SocialFeed.tsx`
-   redeclara `activityTypeConfig` (`:55`) e `periodConfig` (`:66`) — exatamente os mapas exportados em
-   `src/components/social/FeedFilters.tsx:13,24`. A refatoração foi extraída e nunca conectada.
+4. **`src/components/social/`** — `FeedFilters.tsx` e `FeedStatsBar.tsx` **são consumidos** por
+   `src/pages/SocialFeed.tsx:54-60`, então o diretório não é órfão. `ActivityItem.tsx` foi removido em
+   2026-12-10 por estar superado: a página monta cada item inline com reações persistidas, comentários e
+   realce. `SocialFeed.tsx:55,66` ainda redeclara `activityTypeConfig`/`periodConfig`, hoje importados de
+   `FeedFilters.tsx:13,24` — duplicação de constantes que não muda comportamento.
 
 5. **Dados fabricados apresentados como reais na UI** —
    - `src/components/MobileDrawer.tsx:44` (`badge: 3` em "Quests") e `:47` (`badge: 2` em "Loja"):
@@ -263,7 +263,7 @@ não retornou nenhum dos órfãos listados).
 | `src/components/MobilePullToRefresh.tsx` | 60 | `grep -rn "MobilePullToRefresh" src` → só o próprio arquivo (`:7,14,19`) | Duplicado por `src/components/mobile/PullToRefresh`, usado em `navigation/PageShell.tsx:11,143` |
 | `src/components/OfflineIndicator.tsx` | 115 | Único hit fora do arquivo é o import em `src/App.tsx:7`; **nenhum** `<OfflineIndicator />` no repo | Importado sem ser montado — funcionalidade offline inexistente |
 | `src/components/PageTransition.tsx` | 146 | `grep -rn '"@/components/PageTransition"' src` → vazio; App e PageShell usam `navigation/PageTransition` | Versão superior (reduced-motion, mobile variants, focus mgmt) abandonada |
-| `src/components/social/ActivityItem.tsx` | 89 | `grep -rn "components/social" src` → vazio | Hits de `ActivityItem` em `analytics/*` são `interface` homônima |
+| ~~`src/components/social/ActivityItem.tsx`~~ | 113 | removido em 2026-12-10 (superado por `src/pages/SocialFeed.tsx`) | Reações/comentários/realce/XP vivem na página |
 | `src/components/social/FeedFilters.tsx` | 114 | idem | Lógica reimplementada inline em `src/pages/SocialFeed.tsx:55,66` |
 | `src/components/social/FeedStatsBar.tsx` | 40 | idem | — |
 
@@ -711,13 +711,13 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 | SequenceProcedureStatsCard (+ CSV/PDF) | 🟨 | `pages/SequenceProcedureAdminPage.tsx` | `sequence_attempts` (não medido) via `useSequenceProcedureStats` | Indeterminado | `sequence/SequenceProcedureStatsCard.tsx:76,198` (branch `attempts === 0`) | Sem contagem de tentativas |
 | **COPILOT** |
 | CopilotAlertSection (Urgent/Compact) + CopilotSuggestions | 🟨 | `manager/AICopilotDashboard.tsx:19-22` | fontes vazias (ver AICopilot) | Não | `copilot/CopilotAlertSection.tsx:59,118`; `CopilotSuggestions.tsx:20-21` | — |
-| CopilotAlertCard.tsx | ⬛ | **nenhum** | — | — | `copilot/CopilotAlertCard.tsx:50`; duplica `CopilotAlertSection.tsx:24-52` (`getAlertStyle`/`getAlertIconColor`/`CopilotAlert` idênticos) | 115 linhas duplicadas e órfãs |
+| ~~CopilotAlertCard.tsx~~ | 🗑️ | **nenhum** | — | — | Removido: duplicava `CopilotAlertSection.tsx:24-52` (`getAlertStyle`/`getAlertIconColor`/`CopilotAlert` idênticos) — 115 linhas órfãs |
 | **DASHBOARD** |
 | DashboardHeader | ✅ | `pages/Index.tsx` | `profiles`, `useUserRank` | Sim | `dashboard/DashboardHeader.tsx:40-49` | **`<MiniStreakTracker streak={7} />` hardcoded** (`:195`) — streak falso no header desktop |
 | DashboardLeftColumn / DashboardRightColumn | ✅ | `pages/Index.tsx` | orquestradores (~35 widgets) | Sim | `dashboard/DashboardLeftColumn.tsx:21`; `DashboardRightColumn.tsx:30` | Muitos widgets filhos apontam para tabelas vazias (`kudos`, `mood_entries`, `celebrations`, `enps_surveys`) |
 | DashboardFooter | 🟨 | `pages/Index.tsx` | **nenhuma** | Não | `dashboard/DashboardFooter.tsx:30,35,40,57` — "Systems Online", "Security: Max", "Latency: 12ms", "Engine v4.2.0" | Telemetria 100% fictícia exibida como status real |
 | LazyWidget | ✅ | `pages/Index.tsx`, colunas | — | Sim | `dashboard/LazyWidget.tsx:18-52` | — |
-| DashboardTabs + useDashboardTabs | ⬛ | **nenhum** (nem em `dashboard/index.ts`) | — | Não | `dashboard/DashboardTabs.tsx:33,142`; `dashboard/index.ts:1-5` não o exporta | 163 linhas mortas; ainda contém `useState(() => {…})` usado como `useEffect` (`:152-157`) |
+| ~~DashboardTabs + useDashboardTabs~~ | — | — | — | — | removido em 2026-12-11 | Órfão sem consumidor e sem conteúdo próprio: as 8 abas repetem o menu lateral e a barra inferior, e cada seção já tem rota (`/goals`, `/conquistas`, `/trails`, `/feed`, `/minhas-missoes`, `/estatisticas`, `/loja`). Nenhuma query ou regra de negócio vivia ali — só o seletor visual |
 | **STATS / PUSH** |
 | PersonalStatsCharts | 🟨 | `pages/PersonalStats.tsx` | `user_achievements`/`quest_assignments` (não medidos) | Indeterminado | `stats/PersonalStatsCharts.tsx:43-51` | Sem contagem dessas tabelas |
 | PushDeviceList | 🟨 | `pages/Profile.tsx`, `pages/SecurityDashboard.tsx` | `push_subscriptions`/devices (não medidos) | Indeterminado | `push/PushDeviceList.tsx:61-62` | Sem contagem |
@@ -775,10 +775,8 @@ da organização, sem filtro) e entrou `useAllTeamMembers()` cruzado com `usePro
 (`:43-51`) — a lista agora são os `team_members` de fato cadastrados, com os perfis já em cache pelo
 `ManagerDashboard`. `src/test/equipeRealGestor.test.ts` guarda a regressão.
 
-**5. ~373 linhas mortas em 3 arquivos, um deles duplicando lógica ativa.**
-- `dashboard/DashboardTabs.tsx` (163 linhas): zero consumidores, nem sequer exportado por `dashboard/index.ts`; contém `useState(() => { … setActiveTab(saved) })` (`:152-157`) usado como se fosse `useEffect` — set-state dentro do inicializador.
-- `copilot/CopilotAlertCard.tsx` (115 linhas): órfão e cópia literal de `copilot/CopilotAlertSection.tsx:24-52` (mesmo tipo `CopilotAlert`, mesmos `getAlertStyle`/`getAlertIconColor`). Duas fontes da verdade para o mesmo estilo de alerta.
-- `checkins/CheckinDetailDialog.tsx` (95 linhas): órfão, enquanto `pages/Checkins.tsx` importa `Dialog`, `Checkbox` e `moodEmojis` (`:7,13,25`) e reimplementa o mesmo diálogo inline.
+**5. Arquivos mortos já removidos neste diretório.**
+- ~~`dashboard/DashboardTabs.tsx`~~ (163 linhas): **removido em 2026-12-11**. Antes de remover, o bug de set-state dentro do inicializador foi corrigido (`lerAbaSalva`) e coberto por teste; nada além do seletor visual ficou de fora — as 8 abas não carregam conteúdo próprio, todas caem em seções que já têm rota e entrada no menu lateral/barra inferior. Montar exigiria transformar o `Index.tsx` em abas (decisão de layout) ou duplicar a navegação existente.
 
 **Menções honrosas — revalidadas em 2026-12-08:**
 ~~`manager/ManagerComponents.tsx:106` — botão "Ver Detalhes" sem `onClick`~~ — ligado (abre o diálogo

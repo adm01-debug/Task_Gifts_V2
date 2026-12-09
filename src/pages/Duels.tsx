@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { Swords, Trophy, Target, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -17,7 +17,6 @@ import { CreateDuelDialog } from "@/components/duels/CreateDuelDialog";
 import { SkeletonDuelList } from "@/components/ui/skeleton";
 
 const Duels = () => {
-  const __navigate = useNavigate();
   const { user, loading } = useAuth();
   // `?novo=1&oponente=<id>`: o link "desafiar" abre o dialogo de duelo ja' com
   // a pessoa escolhida, em vez de cair na pagina vazia.

@@ -160,17 +160,19 @@ const Attendance = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Taxa pontualidade", value: `${monthlyStats.punctualityRate.toFixed(0)}%`, icon: Target, color: "success" },
-            { label: "Dias pontuais", value: monthlyStats.punctual, icon: CheckCircle2, color: "primary" },
-            { label: "Dias atrasados", value: monthlyStats.late, icon: Timer, color: "warning" },
-            { label: "XP ganho", value: `+${monthlyStats.punctual * (settings?.xp_punctual_checkin || 15)}`, icon: Award, color: "xp" },
+            { label: "Taxa pontualidade", value: `${monthlyStats.punctualityRate.toFixed(0)}%`, icon: Target, text: "text-success", iconText: "text-success/20" },
+            { label: "Dias pontuais", value: monthlyStats.punctual, icon: CheckCircle2, text: "text-primary", iconText: "text-primary/20" },
+            { label: "Dias atrasados", value: monthlyStats.late, icon: Timer, text: "text-warning", iconText: "text-warning/20" },
+            { label: "XP ganho", value: `+${monthlyStats.punctual * (settings?.xp_punctual_checkin || 15)}`, icon: Award, text: "text-xp", iconText: "text-xp/20" },
           ].map((stat, i) => (
             <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }}>
               <Card className="border-border/50 bg-card/50">
                 <CardContent className="pt-6">
                   <div className="flex items-center justify-between">
-                    <div><p className="text-sm text-muted-foreground">{stat.label}</p><p className={`text-3xl font-bold text-${stat.color}`}>{stat.value}</p></div>
-                    <stat.icon className={`w-10 h-10 text-${stat.color}/20`} />
+                    {/* Tailwind não gera classe interpolada (`text-${cor}`): as
+                        cores dos quatro KPIs nunca apareciam. */}
+                    <div><p className="text-sm text-muted-foreground">{stat.label}</p><p className={`text-3xl font-bold ${stat.text}`}>{stat.value}</p></div>
+                    <stat.icon className={`w-10 h-10 ${stat.iconText}`} />
                   </div>
                 </CardContent>
               </Card>

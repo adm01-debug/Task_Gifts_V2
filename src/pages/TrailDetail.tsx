@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { useParams, useSearchParams, useNavigate } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useBreadcrumbLabel } from "@/contexts/BreadcrumbLabelContext";
 import { BackLink } from "@/components/navigation/BackLink";
@@ -152,7 +152,6 @@ export default function TrailDetail() {
   // Modulo aberto e estado da URL (?modulo=id): Voltar do sistema fecha o
   // viewer, recarregar reabre o mesmo modulo e links de "continuar" funcionam.
   const [searchParams, setSearchParams] = useSearchParams();
-  const __navigate = useNavigate();
   const moduloNaUrl = searchParams.get("modulo");
   const [activeModuleId, setActiveModuleId] = useState<string | null>(moduloNaUrl);
   const [abrindoModuloId, setAbrindoModuloId] = useState<string | null>(null);

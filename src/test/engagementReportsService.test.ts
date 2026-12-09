@@ -60,14 +60,14 @@ describe("engagementReportsService.getCompletionTrend", () => {
     expect(r[2]).toMatchObject({ completed: 4, started: 10 });
   });
 
-  it("abandono é 30% das tarefas não concluídas, arredondado", async () => {
+  it("abandono são as tarefas iniciadas e não concluídas no mês", async () => {
     db.ler("trail_enrollments", { count: 1 }, { count: 1 });
     db.ler("quest_assignments", { count: 10 }, { count: 6 });
 
     const [ponto] = await engagementReportsService.getCompletionTrend(1);
 
-    // (10 - 6) * 0.3 = 1.2 → 1
-    expect(ponto.abandoned).toBe(1);
+    // Sem fator arbitrário: 10 iniciadas - 6 concluídas = 4.
+    expect(ponto.abandoned).toBe(4);
   });
 
   it("nunca reporta abandono negativo", async () => {
@@ -143,7 +143,7 @@ describe("engagementReportsService.getDepartmentPerformance", () => {
     expect(r.avgTime).toBe(3);
   });
 
-  it("sem módulos concluídos usa a estimativa de 2,5 h", async () => {
+  it("sem módulos concluídos o tempo médio é zero", async () => {
     db.ler("departments", { data: [{ id: "d1", name: "RH" }] });
     db.ler("team_members", { data: [{ user_id: "u1" }] });
     db.ler("trail_enrollments", { count: 2 }, { count: 1 });
@@ -152,7 +152,7 @@ describe("engagementReportsService.getDepartmentPerformance", () => {
 
     const [r] = await engagementReportsService.getDepartmentPerformance();
 
-    expect(r.avgTime).toBe(2.5);
+    expect(r.avgTime).toBe(0);
     expect(r.engagement).toBe(0);
   });
 
@@ -165,7 +165,7 @@ describe("engagementReportsService.getDepartmentPerformance", () => {
 
     const [r] = await engagementReportsService.getDepartmentPerformance();
 
-    expect(r.avgTime).toBe(2.5);
+    expect(r.avgTime).toBe(0);
   });
 
   it("sem inscrições a taxa de conclusão é zero", async () => {
@@ -235,13 +235,18 @@ describe("engagementReportsService.getWeeklyEngagement", () => {
     expect(r).toHaveLength(7);
   });
 
-  it("estima 15 minutos por atividade concluída", async () => {
+  it("horas do dia vêm da duração cadastrada do módulo, não de estimativa", async () => {
     db.ler("quest_assignments", { count: 4 }, ...Array(6).fill({ count: 0 }));
-    db.ler("module_progress", { count: 4 }, ...Array(6).fill({ count: 0 }));
+    db.ler(
+      "module_progress",
+      { count: 1 },
+      { data: [{ module_id: "m1", trail_modules: { duration_minutes: 90 } }] },
+      ...Array(12).fill({ count: 0, data: [] }),
+    );
 
     const [domingo] = await engagementReportsService.getWeeklyEngagement();
 
-    expect(domingo.hours).toBe(2);
+    expect(domingo.hours).toBe(1.5);
     expect(domingo.quests).toBe(4);
   });
 
@@ -388,7 +393,7 @@ describe("engagementReportsService.getStrugglingAreas", () => {
 });
 
 describe("engagementReportsService.getEngagementMetrics", () => {
-  it("converte módulos concluídos em horas (15 min cada)", async () => {
+  it("módulo sem duração cadastrada não inventa horas", async () => {
     db.ler("module_progress", { count: 20 });
     db.ler("trail_enrollments", { count: 10 }, { count: 5 });
     db.ler("user_certifications", { count: 3 });
@@ -397,12 +402,12 @@ describe("engagementReportsService.getEngagementMetrics", () => {
 
     const r = await engagementReportsService.getEngagementMetrics();
 
-    expect(r.totalTrainingHours).toBe(5);
+    expect(r.totalTrainingHours).toBe(0);
     expect(r.avgCompletionRate).toBe(50);
     expect(r.totalCertifications).toBe(3);
   });
 
-  it("pontuação mínima é 10", async () => {
+  it("sem adesão a pontuação é zero, sem piso artificial", async () => {
     db.ler("module_progress", { count: 0 });
     db.ler("trail_enrollments", { count: 0 }, { count: 0 });
     db.ler("user_certifications", { count: 0 });
@@ -411,7 +416,7 @@ describe("engagementReportsService.getEngagementMetrics", () => {
 
     const r = await engagementReportsService.getEngagementMetrics();
 
-    expect(r.engagementScore).toBe(10);
+    expect(r.engagementScore).toBe(0);
   });
 
   it("pontuação nunca passa de 100", async () => {
@@ -423,7 +428,9 @@ describe("engagementReportsService.getEngagementMetrics", () => {
 
     const r = await engagementReportsService.getEngagementMetrics();
 
-    expect(r.engagementScore).toBe(100);
+    // 100% de conclusão (40) + 100% de atividade (40) + 0 h de treinamento (0).
+    expect(r.engagementScore).toBe(80);
+    expect(r.engagementScore).toBeLessThanOrEqual(100);
   });
 
   it("sem usuários a taxa de atividade é zero", async () => {

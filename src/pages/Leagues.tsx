@@ -1,11 +1,11 @@
- import { Shield, History, Star, Zap, Crown, Award, ChevronRight, Trophy } from "lucide-react";
+ import { Shield, History, Zap, Crown, Award, ChevronRight, Trophy } from "lucide-react";
  import { motion } from "framer-motion";
  import { useState } from "react";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Badge } from "@/components/ui/badge";
  import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useLeagues } from "@/hooks/useLeagues";
-import { useNavigate } from "react-router-dom";
+
 import { LeagueCard } from "@/components/LeagueCard";
 import type { LeagueHistory } from "@/services/leaguesService";
  import { PageWrapper } from "@/components/PageWrapper";
@@ -15,9 +15,17 @@ import type { LeagueHistory } from "@/services/leaguesService";
    import { Skeleton } from "@/components/ui/skeleton";
    import { Progress } from "@/components/ui/progress";
 import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
+import { perksDaDivisao } from "@/lib/ligaPerks";
+
+const ICONES_DOS_PERKS = [Zap, Crown, Award] as const;
+// Classes literais: Tailwind JIT nao gera `bg-${cor}`.
+const CLASSES_DOS_PERKS = [
+  ["bg-primary/20", "border-primary/30", "text-primary"],
+  ["bg-warning/20", "border-warning/30", "text-warning"],
+  ["bg-chart-4/20", "border-chart-4/30", "text-chart-4"],
+] as const;
  
  export default function Leagues() {
-   const __navigate = useNavigate();
     const { leagues, myLeague, leaderboard, history, isLoading, error } = useLeagues();
    const [analiseAberta, setAnaliseAberta] = useState(false);
  
@@ -74,32 +82,33 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 px-2">
                         <Shield className="w-5 h-5 text-primary" />
-                        <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">Divisional perks</h3>
+                        <h3 className="text-sm font-black uppercase tracking-[0.3em] text-foreground">Perks da divisão</h3>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {[
-                          { icon: Zap, title: "XP multiplier", desc: "Protocolo de aceleração de crescimento. Ganhe até 20% mais XP em todas as atividades.", color: "primary" },
-                          { icon: Crown, title: "Elite badges", desc: "Reconhecimento visual de alto escalão. Insígnias holográficas exclusivas no perfil.", color: "amber-500" },
-                          { icon: Award, title: "Store discounts", desc: "Mercado negro corporativo. Receba descontos em itens raros na Loja.", color: "purple-500" }
-                        ].map((benefit, i) => (
-                          <motion.div 
-                            key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.4 + i * 0.1 }}
-                            whileHover={{ y: -8, scale: 1.02 }}
-                            className="p-8 rounded-[2rem] bg-white/5 backdrop-blur-2xl border border-white/5 flex flex-col items-center text-center space-y-5 hover:border-primary/40 hover:bg-white/[0.08] transition-all shadow-2xl group relative overflow-hidden"
-                          >
-                            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                              <benefit.icon className="w-16 h-16" />
-                            </div>
-                            <div className={`w-16 h-16 rounded-2xl bg-${benefit.color}/20 flex items-center justify-center shadow-glow-sm transform group-hover:rotate-6 transition-transform border border-${benefit.color}/30`}>
-                              <benefit.icon className={`w-8 h-8 text-${benefit.color}`} />
-                            </div>
-                            <h4 className="font-black uppercase text-xs tracking-[0.25em] text-foreground group-hover:text-primary transition-colors">{benefit.title}</h4>
-                            <p className="text-caption text-muted-foreground leading-relaxed font-medium uppercase tracking-wider">{benefit.desc}</p>
-                          </motion.div>
-                        ))}
+                        {perksDaDivisao(myLeague?.league, leagues).map((benefit, i) => {
+                          const Icone = ICONES_DOS_PERKS[i];
+                          const [caixa, borda, icone] = CLASSES_DOS_PERKS[i];
+                          return (
+                            <motion.div
+                              key={benefit.titulo}
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.4 + i * 0.1 }}
+                              whileHover={{ y: -8, scale: 1.02 }}
+                              className="p-8 rounded-[2rem] bg-white/5 backdrop-blur-2xl border border-white/5 flex flex-col items-center text-center space-y-4 hover:border-primary/40 hover:bg-white/[0.08] transition-all shadow-2xl group relative overflow-hidden"
+                            >
+                              <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                                <Icone className="w-16 h-16" />
+                              </div>
+                              <div className={`w-16 h-16 rounded-2xl ${caixa} flex items-center justify-center shadow-glow-sm transform group-hover:rotate-6 transition-transform border ${borda}`}>
+                                <Icone className={`w-8 h-8 ${icone}`} />
+                              </div>
+                              <h4 className="font-black uppercase text-xs tracking-[0.25em] text-foreground group-hover:text-primary transition-colors">{benefit.titulo}</h4>
+                              <p className="text-2xl font-black text-foreground">{benefit.valor}</p>
+                              <p className="text-caption text-muted-foreground leading-relaxed font-medium uppercase tracking-wider">{benefit.descricao}</p>
+                            </motion.div>
+                          );
+                        })}
                       </div>
                     </div>
                  </div>
@@ -163,22 +172,28 @@ import { metaDoCiclo, percentoDoCiclo } from "@/lib/ligaBarra";
                       <CardContent className="p-8 space-y-6">
                         <div className="flex items-center gap-4">
                           <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-glow">
-                            <Star className="w-6 h-6 text-white fill-white" />
+                            <Crown className="w-6 h-6 text-white" />
                          </div>
                           <div className="space-y-1">
-                            <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Premium status</h4>
-                            <p className="text-caption text-primary/70 font-black uppercase tracking-widest">Active protocols</p>
+                            <h4 className="font-black uppercase text-sm tracking-[0.2em] text-foreground">Sua divisão</h4>
+                            <p className="text-caption text-primary/70 font-black uppercase tracking-widest">
+                              {myLeague?.league?.name ?? "Sem divisão ativa"}
+                            </p>
                          </div>
                        </div>
                         <div className="space-y-3">
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
-                            <span className="text-caption font-black uppercase tracking-widest">Daily XP yield</span>
-                           <Badge className="bg-success/10 font-black">+10%</Badge>
-                         </div>
+                            <span className="text-caption font-black uppercase tracking-widest">Bônus de XP</span>
+                            <Badge className="bg-success/10 font-black">
+                              {myLeague?.league ? `+${myLeague.league.xp_bonus_percent}%` : "—"}
+                            </Badge>
+                          </div>
                           <div className="flex items-center justify-between p-4 rounded-2xl bg-black/20 border border-white/10 backdrop-blur-md">
-                            <span className="text-caption font-black uppercase tracking-widest">Tournament fee</span>
-                           <Badge className="bg-primary font-black">GRÁTIS</Badge>
-                         </div>
+                            <span className="text-caption font-black uppercase tracking-widest">Vagas de promoção</span>
+                            <Badge className="bg-primary font-black">
+                              {myLeague?.league ? myLeague.league.promotion_slots : "—"}
+                            </Badge>
+                          </div>
                        </div>
                         <Dialog open={analiseAberta} onOpenChange={setAnaliseAberta}>
                           <DialogTrigger asChild>

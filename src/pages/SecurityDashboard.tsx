@@ -31,6 +31,7 @@ import { useSecurityPushNotifications } from "@/hooks/useSecurityPushNotificatio
 import { SecurityOverviewTab } from "@/components/security/SecurityOverviewTab";
 import { SecurityAdminTab } from "@/components/security/SecurityAdminTab";
 import { userDevicesService } from "@/services/userDevicesService";
+import { calcularPontuacaoSeguranca } from "@/lib/pontuacaoSeguranca";
 
 interface SecurityStats {
   rate_limit_violations: number;
@@ -88,15 +89,15 @@ export default function SecurityDashboard() {
     onError: () => toast.error("Erro ao executar limpeza"),
   });
 
-  let securityScore = 40;
-  if (is2FAEnabled) securityScore += 20;
-  if (hasPasskeys) securityScore += 15;
   const trustedDevices = devices?.filter(d => d.is_trusted)?.length || 0;
-  securityScore += Math.min(trustedDevices * 5, 15);
-  if (!stats?.unresolved_alerts) securityScore += 10;
-  if (stats?.failed_logins === 0) securityScore += 10;
-  else if ((stats?.failed_logins || 0) < 5) securityScore += 5;
-  securityScore = Math.min(securityScore, 100);
+  const securityScore = calcularPontuacaoSeguranca({
+    is2FAEnabled,
+    hasPasskeys,
+    trustedDevices,
+    // Stat ausente nao pontua: antes ela contava como "sem alertas" e ganhava 10 pontos.
+    unresolvedAlerts: stats?.unresolved_alerts ?? null,
+    failedLogins: stats?.failed_logins ?? null,
+  });
 
   return (
     <div>

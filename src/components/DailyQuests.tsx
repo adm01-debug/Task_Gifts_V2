@@ -13,6 +13,7 @@ import { tempoAteViradaDoDia } from "@/lib/diaLocal";
 const DailyQuestsComponent = () => {
   const [claimingIds, setClaimingIds] = useState<Set<string>>(new Set());
   const { data: missions = [], isLoading } = useAllMissions();
+  const { data: profile } = useCurrentProfile();
   const claimMutation = useClaimMissionReward();
 
   const dailyMissions = useMemo(() => 
@@ -226,12 +227,21 @@ const DailyQuestsComponent = () => {
         </div>
       </div>
       
+      {/* O rodape mostrava "ACTIVE_OPS_STREAK: 7D" e "V4.0_DELTA" fixos: uma
+          sequencia de 7 dias que nao vinha de lugar nenhum. Agora sai do perfil
+          e do progresso real das missoes do dia. */}
       <div className="p-4 bg-black/20 border-t border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Flame className="w-3 h-3 text-warning" />
-          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">ACTIVE_OPS_STREAK: 7D</span>
+          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">
+            {profile ? `SEQUENCIA: ${profile.streak ?? 0}D` : "SEQUENCIA: —"}
+          </span>
         </div>
-        <span className="text-caption font-black text-primary tracking-tighter italic">V4.0_DELTA</span>
+        <span className="text-caption font-black text-primary tracking-tighter italic">
+          {dailyMissions.length > 0
+            ? `${completedCount}/${dailyMissions.length} DO DIA`
+            : "SEM MISSOES"}
+        </span>
       </div>
     </motion.div>
   );

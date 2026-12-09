@@ -33,6 +33,7 @@ export interface TopQuestData {
   name: string;
   completions: number;
   avgTime: string;
+  /** Nota da quest. Sem fonte: nenhuma tabela guarda avaliação de quest. */
   rating: number | null;
 }
 
@@ -48,6 +49,24 @@ export interface EngagementMetrics {
   avgCompletionRate: number;
   totalCertifications: number;
   engagementScore: number;
+}
+
+/** Minutos por módulo quando o catálogo não traz `duration_minutes`. */
+export const MINUTOS_PADRAO_POR_MODULO = 15;
+
+/**
+ * Soma o tempo de treinamento com a duração REAL de cada módulo concluído.
+ * Antes era `conclusões × 0,25 h`, ou seja, 15 min por módulo para qualquer
+ * módulo — um curso de 2 h e um quiz de 5 min contavam igual.
+ */
+export function somarMinutosDeTreinamento(
+  modulosConcluidos: ReadonlyArray<{ module_id: string }>,
+  duracaoPorModulo: ReadonlyMap<string, number | null | undefined>,
+): number {
+  return modulosConcluidos.reduce(
+    (total, m) => total + (duracaoPorModulo.get(m.module_id) ?? MINUTOS_PADRAO_POR_MODULO),
+    0,
+  );
 }
 
 const difficultyColors: Record<string, string> = {
@@ -111,7 +130,9 @@ export const engagementReportsService = {
         month: format(date, "MMM", { locale: ptBR }),
         completed: completed || 0,
         started: started || 0,
-        abandoned: Math.round(abandoned * 0.3), // Estimate 30% of incomplete as truly abandoned
+        // Iniciadas no mês que não foram concluídas no mês. Antes o resultado
+        // era multiplicado por 0,3 — um "abandono real" de 30% inventado.
+        abandoned,
       });
     }
 
@@ -182,7 +203,8 @@ export const engagementReportsService = {
       result.push({
         name: dept.name,
         completion: completionRate,
-        avgTime: Math.round(avgTimeHours * 10) / 10 || 2.5,
+        // Sem módulo concluído a média é 0h — antes o `|| 2.5` inventava 2,5h.
+        avgTime: moduleProgress?.length ? Math.round(avgTimeHours * 10) / 10 : 0,
         engagement: engagementRate,
       });
     }
@@ -241,9 +263,25 @@ export const engagementReportsService = {
         .lte("completed_at", dayEnd.toISOString())
         .not("completed_at", "is", null);
 
-      // Estimate hours (15 min per activity)
-      const totalActivities = (questCount || 0) + (moduleCount || 0);
-      const hours = Math.round(totalActivities * 0.25 * 10) / 10;
+      // Horas por duração real de cada módulo concluído. Antes: 15 min por
+      // atividade, tratando quiz e curso longo como a mesma coisa.
+      const { data: modulosDoDia } = await supabase
+        .from("module_progress")
+        .select("module_id, trail_modules(duration_minutes)")
+        .gte("completed_at", dayStart.toISOString())
+        .lte("completed_at", dayEnd.toISOString())
+        .not("completed_at", "is", null);
+
+      const duracaoPorModulo = new Map<string, number | null>();
+      const idsDoDia: { module_id: string }[] = [];
+      (modulosDoDia ?? []).forEach((m) => {
+        idsDoDia.push({ module_id: m.module_id });
+        duracaoPorModulo.set(
+          m.module_id,
+          (m.trail_modules as { duration_minutes: number | null } | null)?.duration_minutes ?? null,
+        );
+      });
+      const hours = Math.round((somarMinutosDeTreinamento(idsDoDia, duracaoPorModulo) / 60) * 10) / 10;
 
       result.push({
         day: weekDays[i],
@@ -303,6 +341,10 @@ export const engagementReportsService = {
         name: quest?.title || "Quest Desconhecida",
         completions: stats.completions,
         avgTime: avgTimeHours > 0 ? `${avgTimeHours.toFixed(1)}h` : "N/A",
+        // Não existe nota de quest no banco: nem `custom_quests` nem
+        // `quest_assignments` guardam avaliação. Fica null (a UI não mostra a
+        // estrela) em vez da fórmula `3.5 + conclusões/10*0.5` que fabricava
+        // uma nota a partir do contador de conclusões.
         rating: null,
       };
     });
@@ -348,13 +390,24 @@ export const engagementReportsService = {
 
   // Get overall engagement metrics
   async getEngagementMetrics(): Promise<EngagementMetrics> {
-    // Total module completions * estimated 15 min each
-    const { count: moduleCompletions } = await supabase
+    // Horas de treinamento vêm da duração cadastrada de cada módulo concluído.
+    const { data: modulosConcluidos } = await supabase
       .from("module_progress")
-      .select("*", { count: "exact", head: true })
+      .select("module_id")
       .not("completed_at", "is", null);
 
-    const totalTrainingHours = Math.round((moduleCompletions || 0) * 0.25);
+    const idsDosModulos = [...new Set((modulosConcluidos ?? []).map((m) => m.module_id))];
+    const duracaoPorModulo = new Map<string, number | null>();
+    if (idsDosModulos.length > 0) {
+      const { data: modulos } = await supabase
+        .from("trail_modules")
+        .select("id, duration_minutes")
+        .in("id", idsDosModulos);
+      (modulos ?? []).forEach((m) => duracaoPorModulo.set(m.id, m.duration_minutes));
+    }
+
+    const minutosTotais = somarMinutosDeTreinamento(modulosConcluidos ?? [], duracaoPorModulo);
+    const totalTrainingHours = Math.round((minutosTotais / 60) * 10) / 10;
 
     // Completion rate
     const { count: totalEnrollments } = await supabase
@@ -394,7 +447,8 @@ export const engagementReportsService = {
       totalTrainingHours,
       avgCompletionRate,
       totalCertifications: totalCertifications || 0,
-      engagementScore: Math.max(engagementScore, 10), // Minimum 10
+      // Sem piso artificial: um mês sem adesão tem de mostrar 0, não 10.
+      engagementScore,
     };
   },
 };

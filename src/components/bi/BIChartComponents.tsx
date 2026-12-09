@@ -11,10 +11,9 @@ interface KPICardProps {
   trend?: number;
   target?: number;
   current?: number;
-  color?: string;
 }
 
-export const KPICard = ({ title, value, subtitle, icon, trend, target, current, color = "primary" }: KPICardProps) => {
+export const KPICard = ({ title, value, subtitle, icon, trend, target, current }: KPICardProps) => {
   const progress = target && current ? (current / target) * 100 : undefined;
   
   return (
@@ -26,7 +25,7 @@ export const KPICard = ({ title, value, subtitle, icon, trend, target, current, 
       <Card className="card-interactive h-full">
         <CardContent className="p-4">
           <div className="flex items-start justify-between mb-3">
-            <div className={`p-2.5 rounded-xl bg-${color}/10`}>
+            <div className="p-2.5 rounded-xl bg-primary/10">
               {icon}
             </div>
             {trend !== undefined && (

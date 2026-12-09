@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,17 @@ import { ptBR } from "date-fns/locale";
 import { useAuth } from "@/hooks/useAuth";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
 import { Spinner } from "@/components/ui/spinner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface SessionLog {
   id: string;
@@ -145,22 +156,47 @@ export function SessionsPanel() {
                 className="pl-10"
               />
             </div>
-            <Button
-              variant="destructive"
-              onClick={() => terminateAllMutation.mutate()}
-              disabled={terminateAllMutation.isPending || activeSessions.length <= 1}
-            >
-              {terminateAllMutation.isPending ? (
-                <Spinner className="w-4 h-4" />
-              ) : (
-                <LogOut className="w-4 h-4 mr-2" />
-              )}
-              Encerrar Todas
-            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="destructive"
+                  disabled={terminateAllMutation.isPending || activeSessions.length <= 1}
+                >
+                  {terminateAllMutation.isPending ? (
+                    <Spinner className="w-4 h-4" />
+                  ) : (
+                    <LogOut className="w-4 h-4 mr-2" />
+                  )}
+                  Encerrar Todas
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Encerrar as sessões ativas dos outros usuários?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Isso encerra {activeSessions.filter((s) => s.user_id !== user?.id).length}{" "}
+                    {activeSessions.filter((s) => s.user_id !== user?.id).length === 1
+                      ? "sessão registrada"
+                      : "sessões registradas"}{" "}
+                    de outros usuários. A sua própria sessão é mantida.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogAction onClick={() => terminateAllMutation.mutate()}>
+                    Encerrar
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </div>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="space-y-3">
+        <p className="text-xs text-muted-foreground">
+          Encerrar aqui marca a sessão como encerrada no registro de sessões. É auditoria: o token
+          já emitido ao usuário continua válido até expirar.
+        </p>
         {isLoading ? (
           <div className="space-y-2">
             {[...Array(5)].map((_, i) => (
