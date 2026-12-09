@@ -33,7 +33,12 @@ const entrada: OpinionFeedEntry = {
   responseCount: 0,
   viewerSupported: false,
   createdAt: new Date().toISOString(),
-  sla: { label: "Vence em 2 dias", dueAt: null, isOverdue: false } as OpinionFeedEntry["sla"],
+  sla: {
+    state: "on_track",
+    dueAt: new Date(Date.now() + 48 * 3600_000).toISOString(),
+    hoursRemaining: 48,
+    label: "Vence em 2 dias",
+  },
 };
 
 beforeAll(() => {
