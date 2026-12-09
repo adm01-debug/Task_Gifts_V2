@@ -31,6 +31,7 @@ import {
   useGenerateOpinionActionPlan,
   useOpinionResponses,
   useRespondToOpinion,
+  useSetOpinionStatus,
 } from "@/hooks/useOpinions";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -46,6 +47,7 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
   const [isInternal, setIsInternal] = useState(false);
   const [status, setStatus] = useState<OpinionStatus>("in_progress");
   const respond = useRespondToOpinion();
+  const changeStatus = useSetOpinionStatus();
   const generatePlan = useGenerateOpinionActionPlan();
   const responses = useOpinionResponses(entry?.id ?? null);
 
@@ -64,6 +66,18 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
     );
   };
 
+  const handleStatus = (value: string) => {
+    if (!entry || value === entry.status) return;
+    const novo = value as OpinionStatus;
+    changeStatus.mutate(
+      { opinionId: entry.id, status: novo },
+      {
+        // A lista é recarregada pelo invalidador do hook; aqui só acompanha a escolha.
+        onSuccess: () => setStatus(novo),
+      },
+    );
+  };
+
   return (
     <Dialog open={entry !== null} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
@@ -72,6 +86,13 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
           <DialogDescription>
             {entry?.authorName} · {entry?.categoryLabel} · {entry?.sla.label}
           </DialogDescription>
+          {entry && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Badge variant="secondary" className="text-caption">
+                Situação atual: {entry.statusLabel}
+              </Badge>
+            </div>
+          )}
         </DialogHeader>
 
         {entry && (
@@ -116,6 +137,29 @@ export function OpinionTreatmentDialog({ entry, onClose }: OpinionTreatmentDialo
                 Nota interna (não visível ao autor)
               </Label>
               <Switch id="opinion-internal" checked={isInternal} onCheckedChange={setIsInternal} />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="opinion-move">Mover situação agora (sem responder)</Label>
+              <Select
+                value={entry.status}
+                onValueChange={handleStatus}
+                disabled={changeStatus.isPending}
+              >
+                <SelectTrigger id="opinion-move" className="min-h-11" aria-label="Nova situação da manifestação">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {OPINION_STATUSES.map((key) => (
+                    <SelectItem key={key} value={key}>
+                      {STATUS_LABELS[key]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">
+                Use para reconhecer o recebimento ou colocar em espera antes de escrever a resposta.
+              </p>
             </div>
 
             <div className="space-y-2">
