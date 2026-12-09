@@ -1101,7 +1101,7 @@
     "useTodayAttendance",
     "useUserStreak"
    ],
-   "linhas": 167,
+   "linhas": 168,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1113,9 +1113,10 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/AttendanceModule.tsx",
+    "src/components/attendance/TeamAttendanceCard.tsx",
     "src/pages/Attendance.tsx",
     "src/pages/PersonalStats.tsx"
    ],
@@ -3993,7 +3994,7 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -4006,6 +4007,7 @@
     "src/components/admin/users/BulkActionsBar.tsx",
     "src/components/admin/users/UserDialogs.tsx",
     "src/components/admin/users/UserRow.tsx",
+    "src/components/attendance/TeamAttendanceCard.tsx",
     "src/components/boss/BossExecutiveSummaryCard.tsx",
     "src/components/boss/BossWinRateGoalsCard.tsx",
     "src/components/mobile/MobileBottomNav.tsx",
@@ -4023,8 +4025,7 @@
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/ClimateSurveyAdmin.tsx",
     "src/pages/ClimateSurveys.tsx",
-    "src/pages/ContinuousEngagement.tsx",
-    "src/pages/DepartmentWarPage.tsx"
+    "src/pages/ContinuousEngagement.tsx"
    ],
    "coberto_por_testes": 3
   },

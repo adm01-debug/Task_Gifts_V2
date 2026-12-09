@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1132,
- "arestas": 5248,
+ "nos": 1133,
+ "arestas": 5257,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 317
+   "importado_por": 318
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 305
+   "importado_por": 306
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 257
+   "importado_por": 258
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 186
+   "importado_por": 187
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 102
+   "importado_por": 103
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -77,11 +77,11 @@
    "importado_por": 49
   },
   {
-   "arquivo": "src/components/SEOHead.tsx",
-   "importado_por": 46
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 47
   },
   {
-   "arquivo": "src/hooks/useRBAC.ts",
+   "arquivo": "src/components/SEOHead.tsx",
    "importado_por": 46
   },
   {
@@ -161,7 +161,7 @@
    "importado_por": 24
   },
   {
-   "arquivo": "src/hooks/useSEO.ts",
+   "arquivo": "src/components/ui/table.tsx",
    "importado_por": 22
   }
  ],
@@ -244,14 +244,14 @@
  ],
  "modulos_mais_acoplados": [
   {
+   "modulo": "hooks",
+   "depende_de": 11,
+   "importado_por": 49
+  },
+  {
    "modulo": "components/ui",
    "depende_de": 2,
    "importado_por": 57
-  },
-  {
-   "modulo": "hooks",
-   "depende_de": 11,
-   "importado_por": 48
   },
   {
    "modulo": "pages",

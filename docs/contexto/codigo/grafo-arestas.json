@@ -1373,6 +1373,16 @@
   "src/components/attendance/AttendanceCharts.tsx": [
    "src/components/ui/card.tsx"
   ],
+  "src/components/attendance/TeamAttendanceCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useAttendance.ts",
+   "src/hooks/useRBAC.ts"
+  ],
   "src/components/auction/AuctionAdminForm.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
@@ -4895,6 +4905,7 @@
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/attendance/AttendanceCharts.tsx",
+   "src/components/attendance/TeamAttendanceCard.tsx",
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 560,
+ "total": 561,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -1205,6 +1205,23 @@
    "linhas": 69,
    "dominio": "components/attendance",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/attendance/TeamAttendanceCard.tsx",
+   "exports": [
+    "TeamAttendanceCard"
+   ],
+   "export_default": null,
+   "linhas": 104,
+   "dominio": "components/attendance",
+   "hooks_locais": [
+    "useRBAC",
+    "useTeamAttendance"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6473,7 +6490,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 257,
    "orfao": false
   },
   {
@@ -6510,7 +6527,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 314,
+   "usado_por": 315,
    "orfao": false
   },
   {
@@ -6545,7 +6562,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 305,
+   "usado_por": 306,
    "orfao": false
   },
   {
@@ -6899,7 +6916,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -7330,7 +7347,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 186,
+   "usado_por": 187,
    "orfao": false
   },
   {
@@ -7478,7 +7495,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -8077,7 +8094,7 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 226,
+   "linhas": 230,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",

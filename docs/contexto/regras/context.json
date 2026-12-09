@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "496ba9e47c63f28d25c40325836a743ec962774e",
+  "sha": "3c064b1f5c21aa6b32e9f422a49ec1cc324d6cfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 06:13 UTC",
-  "files_total": 2167,
-  "code_files": 2041,
-  "code_lines": 347306
+  "generated_at": "2026-12-09 06:23 UTC",
+  "files_total": 2169,
+  "code_files": 2043,
+  "code_lines": 347512
  },
  "version": "1.3.2",
- "facts_hash": "984d40b98b12a486",
+ "facts_hash": "4b328897b834911c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 855,
-   ".tsx": 803,
+   ".tsx": 805,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -49317,7 +49317,7 @@
      "increment_streak",
      "settle_boss_battle"
     ],
-    "deps_count": 114
+    "deps_count": 116
    },
    {
     "path": "",
@@ -53495,7 +53495,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 507,
+  "components_count": 508,
   "hooks": [
    {
     "name": "useContacts",
@@ -56112,8 +56112,8 @@
   },
   {
    "module": "src/components",
-   "files": 501,
-   "lines": 88143,
+   "files": 502,
+   "lines": 88247,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56353,7 +56353,7 @@
   {
    "module": "src/hooks",
    "files": 153,
-   "lines": 17548,
+   "lines": 17549,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56725,7 +56725,7 @@
   {
    "module": "src/pages",
    "files": 89,
-   "lines": 26933,
+   "lines": 26937,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -57291,8 +57291,8 @@
   },
   {
    "module": "src/test",
-   "files": 530,
-   "lines": 68009,
+   "files": 531,
+   "lines": 68106,
    "tables": [
     "enps_responses",
     "kudos",
@@ -105540,6 +105540,22 @@
     "name": "com conexão o botão volta ao normal e grava"
    },
    {
+    "file": "src/test/pontoTimeEquipe.test.tsx",
+    "name": "ponto do time"
+   },
+   {
+    "file": "src/test/pontoTimeEquipe.test.tsx",
+    "name": "gestor ve quem registrou, atraso e taxa de pontualidade"
+   },
+   {
+    "file": "src/test/pontoTimeEquipe.test.tsx",
+    "name": "colaborador comum nao ve o bloco do time"
+   },
+   {
+    "file": "src/test/pontoTimeEquipe.test.tsx",
+    "name": "dia sem registro explica o vazio"
+   },
+   {
     "file": "src/test/positionsService.test.ts",
     "name": "positionsService — cargos"
    },
@@ -150717,6 +150733,13 @@
     "function AttendanceCharts"
    ]
   },
+  "src/components/attendance/TeamAttendanceCard.tsx": {
+   "path": "src/components/attendance/TeamAttendanceCard.tsx",
+   "lines": 104,
+   "exports": [
+    "const TeamAttendanceCard"
+   ]
+  },
   "src/components/auction/AuctionAdminForm.tsx": {
    "path": "src/components/auction/AuctionAdminForm.tsx",
    "lines": 280,
@@ -157016,7 +157039,7 @@
   },
   "src/hooks/useAttendance.ts": {
    "path": "src/hooks/useAttendance.ts",
-   "lines": 167,
+   "lines": 168,
    "exports": [
     "const attendanceKeys",
     "function useAttendanceSettings",
@@ -166294,7 +166317,7 @@
   },
   "src/pages/Attendance.tsx": {
    "path": "src/pages/Attendance.tsx",
-   "lines": 226,
+   "lines": 230,
    "exports": [
     "default Attendance"
    ],
@@ -183873,12 +183896,23 @@
   },
   "src/test/pontoOffline163.test.tsx": {
    "path": "src/test/pontoOffline163.test.tsx",
-   "lines": 77,
+   "lines": 79,
    "is_test": true,
    "tests": [
     "ponto avisa que está offline em vez de falhar em silêncio (etapa 163)",
     "offline: botão do ponto fica travado, diz o motivo e não tenta gravar",
     "com conexão o botão volta ao normal e grava"
+   ]
+  },
+  "src/test/pontoTimeEquipe.test.tsx": {
+   "path": "src/test/pontoTimeEquipe.test.tsx",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "ponto do time",
+    "gestor ve quem registrou, atraso e taxa de pontualidade",
+    "colaborador comum nao ve o bloco do time",
+    "dia sem registro explica o vazio"
    ]
   },
   "src/test/positionsService.test.ts": {
@@ -185862,7 +185896,7 @@
   },
   "src/test/skipLinksCincoRotas.test.tsx": {
    "path": "src/test/skipLinksCincoRotas.test.tsx",
-   "lines": 101,
+   "lines": 102,
    "is_test": true,
    "tests": [
     "skip link leva ao conteudo nas 5 rotas do aceite",
@@ -186087,7 +186121,7 @@
   },
   "src/test/telasDiarias177.test.tsx": {
    "path": "src/test/telasDiarias177.test.tsx",
-   "lines": 187,
+   "lines": 190,
    "is_test": true,
    "tests": [
     "Telas diárias renderizam com dados vazios (etapa 177)",
@@ -193316,10 +193350,27 @@
   }
  },
  "git": {
-  "sha": "496ba9e47c63f28d25c40325836a743ec962774e",
+  "sha": "3c064b1f5c21aa6b32e9f422a49ec1cc324d6cfe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3c064b1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): card do ponto do time para gestores (#666)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/attendance/TeamAttendanceCard.tsx",
+     "src/hooks/useAttendance.ts",
+     "src/pages/Attendance.tsx",
+     "src/test/pontoOffline163.test.tsx",
+     "src/test/pontoTimeEquipe.test.tsx",
+     "src/test/skipLinksCincoRotas.test.tsx",
+     "src/test/telasDiarias177.test.tsx"
+    ]
+   },
    {
     "sha": "496ba9e",
     "date": "2026-12-09",
@@ -193665,27 +193716,16 @@
      "AGENTS.md",
      "docs/agentes/edge-functions.md"
     ]
-   },
-   {
-    "sha": "15a579a",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)",
-    "files": [
-     "src/services/shopService.ts",
-     "src/test/shopPurchaseRpc.test.ts",
-     "supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    14
+    15
    ],
    [
     "docs/estado/02-componentes.md",
-    5
+    6
    ],
    [
     "src/services/profilesService.ts",
@@ -193694,6 +193734,10 @@
    [
     "src/test/profilesService.test.ts",
     3
+   ],
+   [
+    "src/test/telasDiarias177.test.tsx",
+    2
    ],
    [
     "src/hooks/useAudit.ts",
@@ -193728,35 +193772,31 @@
     2
    ],
    [
+    "src/components/attendance/TeamAttendanceCard.tsx",
+    1
+   ],
+   [
+    "src/hooks/useAttendance.ts",
+    1
+   ],
+   [
+    "src/pages/Attendance.tsx",
+    1
+   ],
+   [
+    "src/test/pontoOffline163.test.tsx",
+    1
+   ],
+   [
+    "src/test/pontoTimeEquipe.test.tsx",
+    1
+   ],
+   [
+    "src/test/skipLinksCincoRotas.test.tsx",
+    1
+   ],
+   [
     "src/components/ProfileKudosSection.tsx",
-    1
-   ],
-   [
-    "src/test/perfilKudosEnviados.test.tsx",
-    1
-   ],
-   [
-    "src/test/auditoriaFiltroAcao.test.tsx",
-    1
-   ],
-   [
-    "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-    1
-   ],
-   [
-    "src/components/campaigns/CampaignImportHistory.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCampaignImports.ts",
-    1
-   ],
-   [
-    "src/test/campaignImportErros.test.tsx",
-    1
-   ],
-   [
-    "src/components/profile/ProfileActivityTimeline.tsx",
     1
    ]
   ]

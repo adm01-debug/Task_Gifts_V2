@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "496ba9e47c63f28d25c40325836a743ec962774e",
+  "commit": "3c064b1f5c21aa6b32e9f422a49ec1cc324d6cfe",
   "branch": "main",
-  "data_commit": "2026-12-09T03:11:10-03:00",
+  "data_commit": "2026-12-09T03:11:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3c064b1",
+    "data": "2026-12-09",
+    "assunto": "feat(ponto): card do ponto do time para gestores (#666)"
+   },
    {
     "sha": "496ba9e",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "432bc75",
     "data": "2026-12-08",
     "assunto": "chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#522)"
-   },
-   {
-    "sha": "57f711e",
-    "data": "2026-12-08",
-    "assunto": "chore(ci): cadencia real do contexto.yml nos comentarios do workflow (#603)"
    }
   ],
-  "arquivos_mudados_7d": 2211,
+  "arquivos_mudados_7d": 2213,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -218,6 +218,10 @@
     "mudancas": 17
    },
    {
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 16
+   },
+   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 16
    },
@@ -226,15 +230,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 15
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2156,
-  "arquivos_codigo": 1688,
-  "linhas_codigo": 299723,
+  "arquivos_total": 2158,
+  "arquivos_codigo": 1690,
+  "linhas_codigo": 299929,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 74,
-  "componentes": 560,
+  "componentes": 561,
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 558,
+  "testes": 559,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -387,8 +387,8 @@
    "linhas": 460
   },
   "src/components": {
-   "arquivos": 501,
-   "linhas": 88143
+   "arquivos": 502,
+   "linhas": 88247
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 153,
-   "linhas": 17548
+   "linhas": 17549
   },
   "src/i18n": {
    "arquivos": 2,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 89,
-   "linhas": 26933
+   "linhas": 26937
   },
   "src/services": {
    "arquivos": 108,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 530,
-   "linhas": 68009
+   "arquivos": 531,
+   "linhas": 68106
   },
   "src/types": {
    "arquivos": 2,
