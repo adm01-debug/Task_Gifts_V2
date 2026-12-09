@@ -30,7 +30,10 @@ export function useKudosBadges() {
  * e o mesmo INSERT chegava N vezes (N toasts).
  */
 type OuvinteKudos = { invalidar: () => void; avisar: () => void };
-const assinantesKudos = new Map<string, { canal: ReturnType<typeof supabase.channel>; ouvintes: Set<OuvinteKudos> }>();
+const assinantesKudos = new Map<
+  string,
+  { canal: ReturnType<typeof supabase.channel>; ouvintes: Set<OuvinteKudos>; estado: { descartado: boolean } }
+>();
 
 function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => void): () => void {
   const ouvinte: OuvinteKudos = { invalidar, avisar };
@@ -38,6 +41,7 @@ function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => 
 
   if (!registro) {
     const ouvintes = new Set<OuvinteKudos>();
+    const estado = { descartado: false };
     const canal = supabase
       .channel(`kudos:${userId}`)
       // Sem filtro: o feed precisa saber de qualquer kudos novo para atualizar.
@@ -55,8 +59,8 @@ function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => 
       )
       // Canal é compartilhado entre montagens: ao reconectar, todos os
       // ouvintes revalidam (etapa 37).
-      .subscribe(tratarStatusRealtime("kudos", () => ouvintes.forEach((o) => o.invalidar())));
-    registro = { canal, ouvintes };
+      .subscribe(tratarStatusRealtime("kudos", () => ouvintes.forEach((o) => o.invalidar()), () => !estado.descartado));
+    registro = { canal, ouvintes, estado };
     assinantesKudos.set(userId, registro);
   }
 
@@ -67,6 +71,7 @@ function assinaturaDeKudos(userId: string, invalidar: () => void, avisar: () => 
     if (!atual) return;
     atual.ouvintes.delete(ouvinte);
     if (atual.ouvintes.size === 0) {
+      atual.estado.descartado = true;
       supabase.removeChannel(atual.canal);
       assinantesKudos.delete(userId);
     }

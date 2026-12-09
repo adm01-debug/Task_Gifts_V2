@@ -31,6 +31,7 @@ export function useUserDuels(userId: string | undefined) {
     // queries à toa. O padrão de dois .on (desafiante e desafiado) é o mesmo já
     // usado em useWeeklyChallenge.ts:145. O nome do canal leva o usuário para
     // duas telas abertas não compartilharem assinatura.
+    let ativo = true;
     const channel = supabase
       .channel(`duels:${userId}`)
       .on(
@@ -43,9 +44,10 @@ export function useUserDuels(userId: string | undefined) {
         { event: "*", schema: "public", table: "direct_duels", filter: `opponent_id=eq.${userId}` },
         invalidar,
       )
-      .subscribe(tratarStatusRealtime("duels", invalidar));
+      .subscribe(tratarStatusRealtime("duels", invalidar, () => ativo));
 
     return () => {
+      ativo = false;
       supabase.removeChannel(channel);
     };
   }, [userId, queryClient]);

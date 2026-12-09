@@ -8,11 +8,18 @@ import { logger } from "@/services/loggingService";
  * refetchOnWindowFocus está desligado (Providers.tsx:38). Ao receber status de
  * erro/fechamento, revalidamos as queries do hook.
  */
-export function tratarStatusRealtime(rotulo: string, revalidar: () => void) {
+export function tratarStatusRealtime(
+  rotulo: string,
+  revalidar: () => void,
+  // O mesmo status CLOSED chega quando o proprio cleanup do efeito chama
+  // removeChannel: nesse caso o canal nao "caiu", foi descartado de proposito e
+  // revalidar so gasta rede de um componente que ja saiu da tela.
+  canalAtivo: () => boolean = () => true,
+) {
   return (status: string) => {
-    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-      logger.warn(`Canal realtime ${rotulo} caiu (${status}); revalidando queries`, "realtime");
-      revalidar();
-    }
+    if (status !== "CHANNEL_ERROR" && status !== "TIMED_OUT" && status !== "CLOSED") return;
+    if (!canalAtivo()) return;
+    logger.warn(`Canal realtime ${rotulo} caiu (${status}); revalidando queries`, "realtime");
+    revalidar();
   };
 }
