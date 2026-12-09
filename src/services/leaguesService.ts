@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { diaLocal } from "@/lib/diaLocal";
 import { usuarioDaSessao } from "@/lib/authSessao";
+import { semanaLocal } from "@/lib/semanaLiga";
 import { logger } from "@/services/loggingService";
 
 export interface League {
@@ -235,7 +236,7 @@ export const leaguesService = {
   async addWeeklyXP(userId: string, xpAmount: number): Promise<void> {
     const { data: userLeague } = await supabase
       .from("user_leagues")
-      .select("weekly_xp")
+      .select("weekly_xp, week_start")
       .eq("user_id", userId)
       .maybeSingle();
 
@@ -244,11 +245,20 @@ export const leaguesService = {
       return this.addWeeklyXP(userId, xpAmount);
     }
 
+    // O ranking da liga é do ciclo semanal: XP de semanas anteriores não pode
+    // somar no total atual. Ao virar a semana, o contador recomeça no valor
+    // deste crédito; `week_start` nulo (linha antiga) mantém a soma simples.
+    const semanaAtual = semanaLocal();
+    const virouSemana =
+      typeof userLeague.week_start === "string" && userLeague.week_start.slice(0, 10) < semanaAtual;
+
     await supabase
       .from("user_leagues")
-      .update({ 
-        weekly_xp: (userLeague.weekly_xp || 0) + xpAmount 
-      })
+      .update(
+        virouSemana
+          ? { weekly_xp: xpAmount, week_start: semanaAtual }
+          : { weekly_xp: (userLeague.weekly_xp || 0) + xpAmount },
+      )
       .eq("user_id", userId);
   },
 

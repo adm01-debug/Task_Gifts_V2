@@ -541,7 +541,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | highPotentialService | 🟨 | `src/components/manager/HighPotentialsPanel.tsx`, `src/hooks/useHighPotentials.ts` | T: profiles, goals, trail_enrollments, development_plans, development_plan_actions, user_certifications, kudos, attendance_records, mood_entries, checkins, nine_box_evaluations, mentorship_pairs | `src/services/highPotentialService.ts:213,222,235,237,238,415` | **5 métricas hardcoded**: `taskOnTimeRate: 85` (`:213`), `feedbacksGiven: 0` (`:222`), `teamChallengesParticipated: 0` (`:235`), `xpGained30Days: 0` (`:237`), `levelUpsLast90Days: 0` (`:238`) — todas entram no score final com peso. **N+1 catastrófico**: `:415` itera 50 perfis × ~12 queries em `getUserMetrics` = até ~600 round-trips por chamada. Filtro por departamento é feito em memória depois de buscar todos os perfis (`:397-411`) |
 | ipWhitelistService | ✅ | `src/hooks/useIpWhitelist.ts` | T: ip_whitelist, ip_access_logs; RPC: is_ip_whitelisted, log_ip_access | `src/services/ipWhitelistService.ts:40,52,69,82,95,106,121` | Regex IPv6 é reconhecidamente simplificada (`:141`) |
 | kudosService | 🟨 | `src/components/PeerRecognition.tsx`, `src/hooks/useKudos.ts` | T: kudos, kudos_badges, profiles | `src/services/kudosService.ts:56,66,79,101,121,137,154,159,174,271` | **7 blocos `try/catch` que só logam** (`:200,208,223,246,254,262`): se XP, notificação, auditoria, missão ou conquista falharem, o kudos é dado do mesmo jeito e ninguém sabe. XP creditado via `profilesService.addXp` no cliente (`:222`). `getKudosReceived`/`getKudosGiven` (`:127-148`) devolvem `from_profile/to_profile/badge` sempre `null` — campos do tipo nunca preenchidos |
-| leaguesService | 🟨 | `src/pages/Leagues.tsx`, `src/components/admin/LeaguesManager.tsx`, `src/hooks/useLeagues.ts` | T: leagues, user_leagues, league_history, profiles | `src/services/leaguesService.ts:51,64,95,125,139,153,165,174,195,214,230,241,251,258,273,281,295,306,318` | **`addWeeklyXP` (`:228`) só é chamado por si mesmo (recursão `:237`) e por teste** — o XP semanal de liga nunca é alimentado pelo app; e é read-modify-write (`:229-245`), sujeito a corrida. `getPromotionZone` (`:248`) e `getDemotionZone` (`:271`) sem chamador. `console.warn` cru (`:108`) em vez do `logger`. `getDemotionZone` ignora o erro (`:280`) |
+| leaguesService | 🟨 | `src/pages/Leagues.tsx`, `src/components/admin/LeaguesManager.tsx`, `src/hooks/useLeagues.ts`, `src/lib/ligaBarra.ts`, `src/services/profilesService.ts` | T: leagues, user_leagues, league_history, profiles | `src/services/leaguesService.ts:53,63,87,116,197,217,236,265,290,314,325,337` | `addWeeklyXP` (`:236`) agora é alimentado pelo XP realmente creditado em `profilesService.addXp`, com reset do contador quando `week_start` vira semana; segue read-modify-write (`:249-259`), sujeito a corrida. `getPromotionZone` (`:265`) e `getDemotionZone` (`:290`) sem chamador. `getDemotionZone` ignora o erro (`:299`) |
 | lightningQuizService | ✅ | `src/pages/LightningQuizPage.tsx`, `src/hooks/useLightningQuiz.ts` | T: lightning_quiz_sessions; RPC: start_lightning_round, answer_lightning_question, finish_lightning_round | `src/services/lightningQuizService.ts:78,87,100,110` | Gabarito e crédito 100% server-side — padrão correto |
 | loggingService | 🟨 | 57 arquivos (`logger`, 478 referências) | nenhum | `src/services/loggingService.ts:80-81` | **Sink externo nunca implementado**: `// In production, you could send errors to an external service here`. O repo já tem `@sentry/react` em uso (`src/lib/requestId.ts:19`), mas o `logger` não o alimenta — erros de produção morrem no `console` e num array em memória de 100 itens (`:20,34-36`) |
 | luckyWheelService | ✅ | `src/pages/LuckyWheelPage.tsx`, `LuckyWheelAdmin.tsx`, `src/hooks/useLuckyWheel.ts`, `LuckyWheel.tsx` | T: lucky_wheel_prizes, lucky_wheel_spins, lucky_wheel_prize_audit, lucky_wheel_payout_snapshots; V: profiles_public; RPC: get_lucky_wheel_prizes_display, get_lucky_wheel_status, spin_lucky_wheel | `src/services/luckyWheelService.ts:63,73,87,100,137,151,164,183,202,226,266,283` | Sorteio/crédito em RPC com `dedupeKey`, `weight` omitido do tipo exposto ao jogador (`:28`) — padrão correto |
@@ -587,8 +587,8 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 ### Métodos mortos confirmados (0 chamadores internos e externos)
 
 `duelsService.completeDuel` (`:247`) · `duelsService.updateDuelProgress` (`:226`) ·
-`leaguesService.addWeeklyXP` (`:228`, só recursão + teste) · `leaguesService.getPromotionZone` (`:248`) ·
-`leaguesService.getDemotionZone` (`:271`) · `celebrationsService.generateAnnualCelebrations` (`:117`) ·
+`leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
+`celebrationsService.generateAnnualCelebrations` (`:117`) ·
 `celebrationsService.updateProfileDates` (`:99`) · `celebrationsService.getCelebrationIcon` (`:181`) ·
 `auditService.getByDateRange` (`:124`) · `auditService.logProfileUpdate` (`:199`) ·
 `announcementsService.updateAnnouncement` (`:138`) · `aiCourseBuilderService.listMyJobs` (`:78`) ·
@@ -631,7 +631,8 @@ sem `CHECK` de saldo no update — o oposto do padrão correto que `auctionServi
 - `src/services/achievementsService.ts:95-109` — `update xp: profile.xp + reward`.
 - `src/services/comboService.ts:90-134` — `registerAction` incrementa `actions_count` a partir de um
   valor lido antes; sob concorrência o multiplicador de combo (até 3,0×) é aplicado duas vezes.
-- `src/services/leaguesService.ts:228-246` — `addWeeklyXP` (que, ironicamente, ninguém chama).
+- `src/services/leaguesService.ts:249-259` — `addWeeklyXP` (agora chamado por `profilesService.addXp`) lê
+  `weekly_xp` e regrava `lido + xpAmount`; dois créditos simultâneos do mesmo usuário perdem uma soma.
 
 ### 3. Auditoria falha em silêncio absoluto
 
@@ -683,7 +684,6 @@ Três serviços fazem loops de queries que crescem com a base de usuários e nã
   estão escritos como código normal, **sem nenhuma marcação** — não seriam encontrados por busca de TODO.
 - `supabase as any` desliga a tipagem em 2 arquivos: `campaignImportService.ts:61` e
   `campaignTeamsService.ts:108`.
-- `console.warn` cru contornando o `logger`: `src/services/leaguesService.ts:108`.
 - Interpolação de string em filtros PostgREST `.or()`: `checkinsService.ts:76,94`,
   `duelsService.ts:45,76`, `highPotentialService.ts:195` (valores de `auth.getUser()`, risco baixo) e
   `developmentPlanService.ts:212` (valor vindo do chamador — sem sanitização).

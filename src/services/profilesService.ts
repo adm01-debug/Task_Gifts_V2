@@ -3,6 +3,7 @@ import { logger } from "./loggingService";
 import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
+import { leaguesService } from "./leaguesService";
 
 export type Profile = Tables<"profiles">;
 export type ProfileInsert = TablesInsert<"profiles">;
@@ -209,6 +210,10 @@ export const profilesService = {
     if (earned > 0) {
       auditService.logXpGain(id, earned, source || "atividade").catch(() => {});
       notificationsService.notifyXpGain(id, earned, source || "atividade").catch(() => {});
+      // O XP realmente creditado também alimenta o ciclo semanal da liga.
+      // Sem isso `user_leagues.weekly_xp` ficava em 0 e o ranking de ligas
+      // nunca refletia a atividade da semana.
+      leaguesService.addWeeklyXP(id, earned).catch(() => {});
     }
 
     if (leveledUp) {
