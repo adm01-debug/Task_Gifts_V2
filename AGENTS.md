@@ -116,7 +116,7 @@ Repo `adm01-debug/Task_Gifts_V2`, branch `main`, **público**. Produção: https
   o que torna webhook externo (Bitrix24, `external-*`) inalcançável. O front só chama função listada em
   `VITE_DEPLOYED_EDGE_FUNCTIONS` (`src/lib/edgeAvailability.ts`).
 - **Vercel** — ler `docs/agentes/vercel-deploy.md` ao confirmar deploy ou mexer em env/domínio. Projeto
-  `task-gifts-v2`, team `juca` (`tipromos-projects`). Merge em `main` = deploy do front. SPA pura (`vercel.json` reescreve
+  `task-gifts-v2`, team `juca` (`promo-brindes-2027`). Merge em `main` = deploy do front. SPA pura (`vercel.json` reescreve
   tudo para `/index.html`): **não há serverless**, logo nenhum segredo de servidor deveria existir lá —
   e existem (ver o doc). `VITE_*` entra no bundle e é público.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou
