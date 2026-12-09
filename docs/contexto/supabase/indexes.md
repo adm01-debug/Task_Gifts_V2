@@ -385,6 +385,9 @@ Uso e tamanho em `stats.md`.
 | public.login_attempts | idx_login_attempts_ip | btree | ip_address | não | sim |  |
 | public.login_attempts | idx_login_attempts_ip_created | btree | ip_address, created_at | não | sim |  |
 | public.login_attempts | login_attempts_pkey | btree | id | sim | sim |  |
+| public.lucky_drop_claims | lucky_drop_claims_pkey | btree | id | sim | sim |  |
+| public.lucky_drop_claims | lucky_drop_claims_user_created_idx | btree | user_id, created_at | não | sim |  |
+| public.lucky_drop_claims | lucky_drop_claims_user_request_id_key | btree | user_id, request_id | sim | sim | `(request_id IS NOT NULL)` |
 | public.lucky_wheel_payout_snapshots | lucky_wheel_payout_snapshots_pkey | btree | id | sim | sim |  |
 | public.lucky_wheel_payout_snapshots | lucky_wheel_payout_snapshots_snapshot_date_key | btree | snapshot_date | sim | sim |  |
 | public.lucky_wheel_prize_audit | idx_lucky_wheel_prize_audit_prize | btree | prize_id, changed_at | não | sim |  |

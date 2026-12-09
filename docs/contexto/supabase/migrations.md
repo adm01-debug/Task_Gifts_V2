@@ -340,3 +340,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261234070000 | [ux_events_todos_os_eventos](migrations/20261234070000_ux_events_todos_os_eventos.sql) | 0 |
 | 20261235070000 | [ux_flow_events](migrations/20261235070000_ux_flow_events.sql) | 0 |
 | 20261236070000 | [ranking_departamental_por_periodo](migrations/20261236070000_ranking_departamental_por_periodo.sql) | 3 |
+| 20261237060000 | [lucky_drop_no_servidor](migrations/20261237060000_lucky_drop_no_servidor.sql) | 18 |
+| 20261237070000 | [fechamento_semanal_de_ligas](migrations/20261237070000_fechamento_semanal_de_ligas.sql) | 4 |
+| 20261239060000 | [item_de_avatar_so_pelo_servidor](migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql) | 11 |
+| 20261241060000 | [ligas_xp_semanal_no_servidor](migrations/20261241060000_ligas_xp_semanal_no_servidor.sql) | 4 |

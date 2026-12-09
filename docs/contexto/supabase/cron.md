@@ -39,3 +39,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 36 | climate-survey-reminders | `0 12 * * *` | sim | postgres | postgres | `SELECT public.send_climate_survey_reminders();` |
 | 65 | engagement-reminders | `0 11 * * 1` | sim | postgres | postgres | `SELECT public.send_engagement_reminders();` |
 | 66 | cron-jobs-parados | `20 */6 * * *` | sim | postgres | postgres | `SELECT * FROM public.check_stale_cron_jobs()` |
+| 67 | liga-fechamento-semanal | `0 7 * * 1` | sim | postgres | postgres | `SELECT public.fechar_ciclo_ligas();` |

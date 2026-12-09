@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796748008281,
+        "updated_at": 1796829626942,
         "verify_jwt": "[REDACTED]",
-        "version": 64
+        "version": 66
       },
       {
         "created_at": 1795376894026,
@@ -18549,6 +18549,97 @@
         "position": 7,
         "schema": "public",
         "table": "login_attempts",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reward_type",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "amount",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rarity",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "lucky_drop_claims",
         "type": "timestamp with time zone"
       },
       {
@@ -44060,6 +44151,74 @@
       },
       {
         "columns": [
+          "amount"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (amount > 0)",
+        "name": "lucky_drop_claims_amount_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "lucky_drop_claims_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "rarity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (rarity = ANY (ARRAY['common'::text, 'rare'::text, 'epic'::text, 'legendary'::text]))",
+        "name": "lucky_drop_claims_rarity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "reward_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (reward_type = ANY (ARRAY['xp'::text, 'coins'::text]))",
+        "name": "lucky_drop_claims_reward_type_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -52172,6 +52331,15 @@
           "jobname": "cron-jobs-parados",
           "schedule": "20 */6 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.fechar_ciclo_ligas();",
+          "database": "postgres",
+          "jobid": 67,
+          "jobname": "liga-fechamento-semanal",
+          "schedule": "0 7 * * 1",
+          "username": "postgres"
         }
       ]
     },
@@ -52730,6 +52898,36 @@
         "name": "add_coins",
         "owner": "postgres",
         "returns": "TABLE(id uuid, coins integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_xp integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Credita XP no ciclo semanal da liga de forma atomica. Substitui o read-modify-write do cliente em user_leagues, que a RLS negava em silencio.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cdba0ac628a3bbcb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "add_league_weekly_xp",
+        "owner": "postgres",
+        "returns": "TABLE(weekly_xp integer, week_start date)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -55776,6 +55974,38 @@
         "name": "expire_climate_surveys",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_week date",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "67:liga-fechamento-semanal"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Fecha o ciclo semanal de ligas: aplica promotion_slots/demotion_slots, grava league_history, preenche promoted_at/demoted_at/rank_in_league e zera weekly_xp. Idempotente por week_start. Job cron liga-fechamento-semanal.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "4d5ea19829cba8d2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fechar_ciclo_ligas",
+        "owner": "postgres",
+        "returns": "TABLE(promovidos integer, rebaixados integer, semana date)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -59103,6 +59333,7 @@
             "public._require_manager_or_admin",
             "public.acknowledge_security_alert",
             "public.acknowledge_security_digest",
+            "public.add_league_weekly_xp",
             "public.apply_campaign_import",
             "public.approve_password_reset",
             "public.auto_promote_expired_webhook_secrets",
@@ -59121,6 +59352,7 @@
             "public.create_prediction_market",
             "public.deal_boss_damage",
             "public.delete_board_trail",
+            "public.fechar_ciclo_ligas",
             "public.generate_action_plan_from_factor",
             "public.generate_action_plan_from_nr1_category",
             "public.generate_executive_monthly_report",
@@ -59431,6 +59663,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "ingest_war_event",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e2de7925be13c7f1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "initialize_avatar_defaults",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -60236,6 +60498,80 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.open_lucky_drop"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f20ee1d184e0f7a6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "lucky_drop_limite_diario",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.open_lucky_drop"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "8cbdbd2597e28abd",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "lucky_drop_rewards",
+        "owner": "postgres",
+        "returns": "TABLE(reward_type text, amount integer, rarity text, weight integer)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql",
               "hits": 1
             }
@@ -60335,6 +60671,45 @@
         "name": "open_card_pack",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_request_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/luckyDropService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "66f692ab52a44b8f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "open_lucky_drop",
+        "owner": "postgres",
+        "returns": "TABLE(claim_id uuid, reward_type text, amount integer, rarity text, coins integer, xp integer, level integer, daily_limit_hit boolean, already_processed boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -62393,7 +62768,7 @@
         ],
         "definition": null,
         "definition_sha": "4a7dc91c56b0e6e6",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -63108,6 +63483,36 @@
         "name": "unblock_board_players",
         "owner": "postgres",
         "returns": "TABLE(trail_id uuid, trail_title text, user_id uuid, display_name text, \"position\" integer, blocked_hours numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_item_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Libera um item de avatar aplicando a regra de desbloqueio no servidor e debitando o preco real quando for item de compra.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cc4d454ae4c590ff",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "unlock_avatar_item",
+        "owner": "postgres",
+        "returns": "TABLE(item_id uuid, price_paid integer, coins_restantes integer, already_owned boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -66038,6 +66443,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "lucky_drop_claims"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "lucky_drop_claims"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "lucky_wheel_payout_snapshots"
         },
         {
@@ -67248,7 +67665,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "REFERENCES, SELECT, TRIGGER, TRUNCATE",
           "schema": "public",
           "table": "user_avatar_items"
         },
@@ -73226,6 +73643,50 @@
         "predicate": null,
         "schema": "public",
         "table": "login_attempts"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lucky_drop_claims_pkey ON public.lucky_drop_claims USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lucky_drop_claims_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "lucky_drop_claims"
+      },
+      {
+        "columns": [
+          "user_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX lucky_drop_claims_user_created_idx ON public.lucky_drop_claims USING btree (user_id, created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lucky_drop_claims_user_created_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "lucky_drop_claims"
+      },
+      {
+        "columns": [
+          "user_id",
+          "request_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX lucky_drop_claims_user_request_id_key ON public.lucky_drop_claims USING btree (user_id, request_id) WHERE (request_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "lucky_drop_claims_user_request_id_key",
+        "predicate": "(request_id IS NOT NULL)",
+        "schema": "public",
+        "table": "lucky_drop_claims"
       },
       {
         "columns": [
@@ -80605,6 +81066,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.lucky_drop_claims.lucky_drop_claims_select_own",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.lucky_wheel_payout_snapshots.lucky_wheel_payout_snapshots_admin_all",
         "severity": "BAIXA"
       },
@@ -81704,12 +82171,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_avatar_config.Users can update own avatar config",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_avatar_items.Users can insert own avatar items",
         "severity": "BAIXA"
       },
       {
@@ -83956,6 +84417,30 @@
         "statements": 3,
         "statements_sha": "0c0459498515e034",
         "version": "20261236070000"
+      },
+      {
+        "name": "lucky_drop_no_servidor",
+        "statements": 18,
+        "statements_sha": "0521d5649d41381f",
+        "version": "20261237060000"
+      },
+      {
+        "name": "fechamento_semanal_de_ligas",
+        "statements": 4,
+        "statements_sha": "6640e09bcd930d27",
+        "version": "20261237070000"
+      },
+      {
+        "name": "item_de_avatar_so_pelo_servidor",
+        "statements": 11,
+        "statements_sha": "4c4aeb8cd5a2e154",
+        "version": "20261239060000"
+      },
+      {
+        "name": "ligas_xp_semanal_no_servidor",
+        "statements": 4,
+        "statements_sha": "4a72eff22cae8b61",
+        "version": "20261241060000"
       }
     ],
     "policies": [
@@ -87224,6 +87709,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "lucky_drop_claims_select_own",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "lucky_drop_claims",
+        "using": "(auth.uid() = user_id)",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "lucky_wheel_payout_snapshots_admin_all",
         "permissive": "PERMISSIVE",
@@ -89706,18 +90203,6 @@
         "table": "user_avatar_config",
         "using": "true",
         "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Users can insert own avatar items",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_avatar_items",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
       },
       {
         "cmd": "SELECT",
@@ -92797,6 +93282,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "login_attempts",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "lucky_drop_claims",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

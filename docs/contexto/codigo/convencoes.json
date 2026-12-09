@@ -12,17 +12,17 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (152)",
-   "src/components (22)",
+   "src/hooks (153)",
+   "src/components (21)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (149)",
-   "src/services (108)",
+   "src/services (109)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (551)",
+   "co-localizado (*.test) (552)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)",
    "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)",
    "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)",
    "fix(storybook): build volta a compilar e ganha scripts (#685)",
-   "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)",
-   "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)"
+   "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

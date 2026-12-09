@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 266,
+ "total": 267,
  "por_camada": {
   "integrations": 3,
   "lib": 149,
   "python": 3,
-  "services": 108,
+  "services": 109,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13280,
+   "linhas": 13340,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7022,7 +7022,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -7041,6 +7041,39 @@
     "services/behavioralBadges"
    ],
    "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/luckyDropService.ts",
+   "camada": "services",
+   "exports": [
+    "LUCKY_DROP_ABERTURAS_POR_DIA",
+    "LuckyDropRarity",
+    "LuckyDropResult",
+    "LuckyDropRewardType",
+    "contarAberturasDoDia",
+    "openLuckyDrop"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [
+    "lucky_drop_claims"
+   ],
+   "rpcs": [
+    "open_lucky_drop"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

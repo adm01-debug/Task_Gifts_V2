@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ba0778c133` · branch `main` · 2026-12-09 14:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0fd2b7ea0` · branch `main` · 2026-12-09 15:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| … +269 linhas — lista completa em `context.json` | | | | | | |
+| … +270 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1878 linhas — lista completa em `context.json` | | |
+| … +1884 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -981,6 +981,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `purchase_shop_reward` | coins insuficientes | `supabase/migrations/20261232090000_promocao_esgotada_nao_cobra_cheio.sql` |
 | `get_department_rankings` | Ranking exige usuario autenticado | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
 | `get_department_rankings` | Periodo invalido: % | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
+| `open_lucky_drop` | sessao expirada | `supabase/migrations/20261237060000_lucky_drop_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1081,10 +1082,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `array` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts` |
 | `type` | `attendance` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `authentication` | escreve, filtra | `supabase/functions/passkey-auth/index.ts` |
-| `type` | `badge` | compara, escreve | `src/components/ui/lucky-drop.tsx` |
 | `type` | `bonus` | compara, escreve | `src/lib/boardTrail.ts`<br>`src/lib/boardTrailAuthoring.ts` |
 | `type` | `boolean` | escreve | `supabase/functions/ai-course-builder/index.ts` |
-| `type` | `boost` | compara, escreve | `src/components/ui/lucky-drop.tsx` |
 | `type` | `broken_streaks` | escreve | `supabase/functions/admin-alerts/index.ts` |
 | `type` | `brute_force` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
 | `type` | `button` | escreve | `src/components/mobile/HapticWrapper.tsx` |
@@ -1097,7 +1096,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `checkin` | escreve | `src/services/autoChallengesService.ts` |
 | `type` | `checkpoint` | compara, escreve | `src/lib/boardTrail.ts`<br>`src/lib/boardTrailAuthoring.ts` |
 | `type` | `click` | compara | `src/hooks/useFeedback.ts` |
-| `type` | `coins` | compara, escreve | `src/components/ui/lucky-drop.tsx`<br>`src/lib/luckyWheelPayout.ts`<br>`src/pages/ScratchCardPage.tsx` |
+| `type` | `coins` | compara | `src/lib/luckyWheelPayout.ts`<br>`src/pages/ScratchCardPage.tsx` |
 | `type` | `collaborative` | compara, escreve | `src/components/ui/team-challenges.tsx` |
 | `type` | `competency_celebration` | escreve, filtra | `supabase/functions/competency-alerts/index.ts` |
 | `type` | `competency_gap` | escreve, filtra | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
@@ -1192,7 +1191,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `warning` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/components/copilot/CopilotAlertSection.tsx`<br>`src/components/manager/AICopilotDashboard.tsx`<br>`src/services/certificationsService.ts` |
 | `type` | `webhook_sla_below_threshold` | compara | `src/components/security/SecurityAlertsPanel.tsx` |
 | `type` | `window` | escreve | `public/push-handlers.js` |
-| `type` | `xp` | compara, escreve | `src/components/ui/lucky-drop.tsx`<br>`src/components/ui/micro-interactions.tsx`<br>`src/lib/luckyWheelPayout.ts`<br>`src/services/notificationsService.ts` |
+| `type` | `xp` | compara, escreve | `src/components/ui/micro-interactions.tsx`<br>`src/lib/luckyWheelPayout.ts`<br>`src/services/notificationsService.ts` |
 | `type` | `xp_gained` | compara, escreve | `src/pages/SocialFeed.tsx`<br>`src/services/socialFeedService.ts` |
 | `type` | `zero_engagement` | escreve | `supabase/functions/admin-alerts/index.ts` |
 | `role` | `admin` | compara, filtra | `src/components/rbac/UserRolesTab.tsx`<br>`src/pages/DemographicAttributesAdmin.tsx`<br>`supabase/functions/dispatch-critical-alert/index.ts`<br>`supabase/functions/reward-approval-review/index.ts`<br>`supabase/functions/security-weekly-digest/index.ts` |
@@ -1326,18 +1325,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `estado` | `perguntando` | compara | `src/components/navigation/ScreenFeedback.tsx` |
 | `estado` | `sucesso` | compara | `src/components/mobile/PullToRefresh.tsx` |
 | `step` | `password` | compara | `src/components/security/ReauthProvider.tsx` |
+| `fase` | `erro` | compara | `src/components/ui/lucky-drop.tsx` |
+| `fase` | `intro` | compara | `src/components/ui/lucky-drop.tsx` |
+| `fase` | `limite` | compara | `src/components/ui/lucky-drop.tsx` |
+| `fase` | `opening` | compara | `src/components/ui/lucky-drop.tsx` |
+| `fase` | `reveal` | compara | `src/components/ui/lucky-drop.tsx` |
 | `phase` | `diagnose` | escreve | `src/pages/Runbook.tsx` |
 | `phase` | `flow_done` | compara, escreve | `src/hooks/useFlow.ts`<br>`src/services/flowService.ts` |
 | `phase` | `flow_error` | compara, escreve | `src/hooks/useFlow.ts`<br>`src/services/flowService.ts` |
 | `phase` | `flow_start` | compara, escreve | `src/hooks/useFlow.ts`<br>`src/services/flowService.ts` |
 | `phase` | `flow_step` | escreve | `src/hooks/useFlow.ts` |
 | `phase` | `idle` | compara | `src/pages/LightningQuizPage.tsx` |
-| `phase` | `intro` | compara | `src/components/ui/lucky-drop.tsx` |
 | `phase` | `note` | escreve | `src/pages/Runbook.tsx` |
-| `phase` | `opening` | compara | `src/components/ui/lucky-drop.tsx` |
 | `phase` | `playing` | compara | `src/pages/LightningQuizPage.tsx` |
 | `phase` | `result` | compara | `src/pages/LightningQuizPage.tsx` |
-| `phase` | `reveal` | compara | `src/components/ui/lucky-drop.tsx` |
 | `engagement_cycle_status` | `scheduled` | escreve | `src/integrations/supabase/types.ts` |
 | `opinion_status` | `new` | escreve | `src/integrations/supabase/types.ts` |
 | `purchase_status` | `pending` | escreve | `src/integrations/supabase/types.ts` |
@@ -1511,6 +1512,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FaseDeFluxo | flow_start \| flow_step \| flow_done \| flow_error | `src/services/flowService.ts` |
 | FLUXOS | "resgate", "ponto", "kudos", "trilha_modulo", "missao_criar" | `src/services/flowService.ts` |
 | LightningDifficulty | easy \| medium \| hard | `src/services/lightningQuizService.ts` |
+| LuckyDropRarity | common \| rare \| epic \| legendary | `src/services/luckyDropService.ts` |
+| LuckyDropRewardType | xp \| coins | `src/services/luckyDropService.ts` |
 | LuckyWheelPrizeType | coins \| xp \| achievement \| nothing | `src/services/luckyWheelService.ts` |
 | LuckyWheelRarity | common \| rare \| epic \| legendary | `src/services/luckyWheelService.ts` |
 | MentorshipRequestType | find_mentor \| find_apprentice \| specific | `src/services/mentorshipService.ts` |
@@ -3239,6 +3242,7 @@ _nenhum item encontrado_
 | `MINUTOS_PADRAO_POR_MODULO` | `15` | `src/services/engagementReportsService.ts` |
 | `MINIMO_PARA_FUNIL` | `5` | `src/services/flowService.ts` |
 | `CHAVE_DA_SESSAO` | `"ux:flow:session"` | `src/services/flowService.ts` |
+| `LUCKY_DROP_ABERTURAS_POR_DIA` | `3` | `src/services/luckyDropService.ts` |
 | `DECK_COLUMNS` | `"id, title, description, department_id, is_active"` | `src/services/memoryGameService.ts` |
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
 | `DURACAO_DA_ASSINATURA` | `60` | `src/services/organizationService.ts` |
@@ -3250,8 +3254,7 @@ _nenhum item encontrado_
 | `CHAVE_ULTIMO_PROMPT` | `"ux_feedback:ultimo_prompt"` | `src/services/uxFeedbackService.ts` |
 | `MAX_BUDGET` | `10` | `src/services/wagerBudgetService.ts` |
 | `MAX_PLAYERS` | `100` | `src/services/wagerBudgetService.ts` |
-| `MAX_CAMPAIGN_DEDUPE_BASE` | `150` | `supabase/functions/_shared/campaignPush.ts` |
-| … +25 linhas — lista completa em `context.json` | | |
+| … +26 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3848,7 +3851,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +250 linhas — lista completa em `context.json` | |
+| … +251 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3919,7 +3922,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5808 testes em 561 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5817 testes em 562 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4125,6 +4128,7 @@ _nenhum item encontrado_
 | `src/test/goalBetExposure.test.ts` | 9 | computeGoalBetExposure · sem aportes não há exposição · ignora mercados já apurados ou anulados · classifica exposição segura … |
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
+| `src/test/luckyDropService.test.ts` | 9 | luckyDropService — abertura no servidor · envia uma chave de operacao e mapeia o premio decidido pelo banco · sinaliza limite diario sem premio · rejeita quando o banco nao confirma a abertura … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
 | `src/test/questBuilderEdicao.test.tsx` | 9 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
@@ -4222,8 +4226,7 @@ _nenhum item encontrado_
 | `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
 | `src/test/rpcAccess.test.ts` | 6 | anon deve receber 42501 ao chamar ${fn} · anon deve receber erro ao chamar get_leaderboard_api · anon deve receber erro ao chamar get_user_stats_api · anon deve receber erro ao chamar get_2fa_status de outro usuário … |
 | `src/test/saudeDaNavegacao197.test.ts` | 6 | resumirNavegacao (etapa 197) · conta views, 404 e voltas rapidas por rota · abandono de formulario aparece por rota com o denominador de inicio · rankeia as problematicas com peso maior para 404 e limita em 10 … |
-| `src/test/savedFiltersService.test.ts` | 6 | savedFiltersService · salva usando o usuario da sessao e conflito unico por usuario+entidade+nome · recusa salvar sem sessao · ao tornar padrao, faz uma unica escrita — o gatilho do banco desmarca o anterior … |
-| … +261 linhas — lista completa em `context.json` | | |
+| … +262 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4582,4 +4585,4 @@ _nenhum item encontrado_
 | Sessoes sem interacao do usuario nao contam (regra do CLS). | `src/lib/webVitals.ts` |
 | Código errado: a sessão reaberta acima não pode sobreviver, senão o | `src/pages/Auth.tsx` |
 | Aposta inicial sugerida: 25% do teto (ou o mínimo possível). | `src/pages/DailyWagerPage.tsx` |
-| … +135 linhas — lista completa em `context.json` | |
+| … +136 linhas — lista completa em `context.json` | |

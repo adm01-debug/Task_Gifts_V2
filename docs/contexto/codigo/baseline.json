@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba0778c13376734f86911e55a8c18cd51d1c6865",
+  "commit": "f0fd2b7ea0d82b592cc46f64c65319bd117ed0c7",
   "branch": "main",
-  "data_commit": "2026-12-09T11:33:53-03:00",
+  "data_commit": "2026-12-09T12:17:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f0fd2b7",
+    "data": "2026-12-09",
+    "assunto": "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)"
+   },
    {
     "sha": "ba0778c",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "f828624",
     "data": "2026-12-09",
     "assunto": "feat(auditoria): historico completo de uma entidade na tabela de logs (#663)"
-   },
-   {
-    "sha": "8eba4e3",
-    "data": "2026-12-09",
-    "assunto": "feat(guerra): repetir guerra atual a partir do molde da anterior (#660)"
    }
   ],
-  "arquivos_mudados_7d": 2242,
+  "arquivos_mudados_7d": 2246,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 170
+    "mudancas": 171
    },
    {
     "pasta": "src/components/security",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2185,
-  "arquivos_codigo": 1716,
-  "linhas_codigo": 302213,
+  "arquivos_total": 2189,
+  "arquivos_codigo": 1719,
+  "linhas_codigo": 302541,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -321,10 +321,10 @@
   "componentes": 563,
   "hooks": 180,
   "edge_functions": 22,
-  "tabelas": 244,
-  "migrations": 336,
+  "tabelas": 245,
+  "migrations": 337,
   "cron_jobs": 41,
-  "testes": 578,
+  "testes": 579,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88375
+   "linhas": 88390
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 154,
-   "linhas": 17688
+   "arquivos": 155,
+   "linhas": 17721
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13336
+   "linhas": 13396
   },
   "src/lib": {
    "arquivos": 149,
@@ -423,16 +423,16 @@
    "linhas": 27169
   },
   "src/services": {
-   "arquivos": 108,
-   "linhas": 24147
+   "arquivos": 109,
+   "linhas": 24231
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 550,
-   "linhas": 69528
+   "arquivos": 551,
+   "linhas": 69664
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13280
+   "linhas": 13340
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1455,
+  "any": 1459,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,

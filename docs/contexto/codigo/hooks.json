@@ -497,27 +497,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/ui/lucky-drop.tsx",
-   "hooks_exportados": [
-    "useLuckyDrop"
-   ],
-   "linhas": 325,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useEffect",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/dashboard/DashboardLeftColumn.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/components/ui/micro-interactions.tsx",
    "hooks_exportados": [
     "useRipple"
@@ -2878,6 +2857,29 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useLuckyDrop.ts",
+   "hooks_exportados": [
+    "useAberturasDoLuckyDropHoje",
+    "useAbrirLuckyDrop"
+   ],
+   "linhas": 33,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/ui/lucky-drop.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useLuckyWheel.ts",
    "hooks_exportados": [
     "useCreateLuckyWheelPrize",
@@ -3614,7 +3616,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "usado_por_arquivos": [
     "src/components/AnalyticsWidget.tsx",
     "src/components/AttendanceModule.tsx",

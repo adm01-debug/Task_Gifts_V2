@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1140,
- "arestas": 5309,
+ "nos": 1142,
+ "arestas": 5315,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 189
+   "importado_por": 190
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/services/loggingService.ts",
-   "importado_por": 120
+   "importado_por": 121
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -81,11 +81,11 @@
    "importado_por": 48
   },
   {
-   "arquivo": "src/components/SEOHead.tsx",
-   "importado_por": 46
+   "arquivo": "src/hooks/useProfiles.ts",
+   "importado_por": 47
   },
   {
-   "arquivo": "src/hooks/useProfiles.ts",
+   "arquivo": "src/components/SEOHead.tsx",
    "importado_por": 46
   },
   {
@@ -251,7 +251,7 @@
   },
   {
    "modulo": "components/ui",
-   "depende_de": 2,
+   "depende_de": 3,
    "importado_por": 57
   },
   {
@@ -267,7 +267,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 38
+   "importado_por": 39
   },
   {
    "modulo": "components",

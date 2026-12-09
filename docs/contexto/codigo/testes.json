@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 578,
+ "total": 579,
  "por_tipo": {
   "contrato": 3,
   "e2e": 4,
   "pytest": 2,
-  "unit": 567
+  "unit": 568
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 551
+   "arquivos": 552
   },
   {
    "padrao": "outro",
@@ -2462,6 +2462,15 @@
     "src/hooks/useAdminUsers.utils.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/luckyDropService.test.ts",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "src/services/luckyDropService.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/test/luckyWheelAudit.simulation.test.ts",
@@ -5753,6 +5762,7 @@
   "src/services/leaguesService.ts": 4,
   "src/services/lightningQuizService.ts": 1,
   "src/services/loggingService.ts": 5,
+  "src/services/luckyDropService.ts": 1,
   "src/services/luckyWheelService.ts": 1,
   "src/services/memoryGameService.ts": 1,
   "src/services/mentorshipService.ts": 1,
@@ -5899,7 +5909,6 @@
    "src/components/security/index.ts",
    "src/components/ui/form.tsx",
    "src/components/ui/level-up-celebration.tsx",
-   "src/components/ui/lucky-drop.tsx",
    "src/components/ui/micro-interactions.tsx",
    "src/components/ui/sidebar.tsx",
    "src/contexts/AchievementNotificationContext.tsx",
@@ -5959,6 +5968,7 @@
    "src/hooks/useLightningQuiz.ts",
    "src/hooks/useListenToRankChanges.ts",
    "src/hooks/useLoginLockout.ts",
+   "src/hooks/useLuckyDrop.ts",
    "src/hooks/useLuckyWheel.ts",
    "src/hooks/useMemoryGame.ts",
    "src/hooks/useMentorship.ts",

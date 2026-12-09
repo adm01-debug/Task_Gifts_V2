@@ -7033,10 +7033,11 @@
     "LuckyDropTrigger"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 340,
    "dominio": "components/ui",
    "hooks_locais": [
-    "useLuckyDrop"
+    "useAberturasDoLuckyDropHoje",
+    "useAbrirLuckyDrop"
    ],
    "tabelas": [],
    "edges": [],

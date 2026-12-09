@@ -2,6 +2,24 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 15:24 UTC
+
+- **colunas** adicionado (7): `public.lucky_drop_claims.amount`, `public.lucky_drop_claims.created_at`, `public.lucky_drop_claims.id`, `public.lucky_drop_claims.rarity`, `public.lucky_drop_claims.request_id`, `public.lucky_drop_claims.reward_type`, `public.lucky_drop_claims.user_id`
+- **constraints** adicionado (4): `public.lucky_drop_claims.lucky_drop_claims_amount_check`, `public.lucky_drop_claims.lucky_drop_claims_pkey`, `public.lucky_drop_claims.lucky_drop_claims_rarity_check`, `public.lucky_drop_claims.lucky_drop_claims_reward_type_check`
+- **cron jobs** adicionado (1): `67:liga-fechamento-semanal`
+- **edge functions** alterado (1): `dispatch-critical-alert`
+- **functions** adicionado (7): `public.add_league_weekly_xp(p_user_id uuid, p_xp integer)`, `public.fechar_ciclo_ligas(p_week date)`, `public.initialize_avatar_defaults()`, `public.lucky_drop_limite_diario()`, `public.lucky_drop_rewards()`, `public.open_lucky_drop(p_request_id uuid)`, `public.unlock_avatar_item(p_item_id uuid)`
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.spend_coins(p_user_id uuid, p_amount integer)`
+- **grants** adicionado (2): `public.lucky_drop_claims:authenticated`, `public.lucky_drop_claims:service_role`
+- **grants** alterado (1): `public.user_avatar_items:authenticated`
+- **indexes** adicionado (3): `public.lucky_drop_claims_pkey`, `public.lucky_drop_claims_user_created_idx`, `public.lucky_drop_claims_user_request_id_key`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.lucky_drop_claims.lucky_drop_claims_select_own`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.user_avatar_items.Users can insert own avatar items`
+- **migrations** adicionado (4): `20261237060000_lucky_drop_no_servidor`, `20261237070000_fechamento_semanal_de_ligas`, `20261239060000_item_de_avatar_so_pelo_servidor`, `20261241060000_ligas_xp_semanal_no_servidor`
+- **policies (RLS)** adicionado (1): `public.lucky_drop_claims.lucky_drop_claims_select_own`
+- **policies (RLS)** removido (1): `public.user_avatar_items.Users can insert own avatar items`
+- **tabelas** adicionado (1): `public.lucky_drop_claims`
+
 ## 2026-12-09 08:31 UTC
 
 - **functions** alterado (1): `public.get_department_rankings(p_department_id uuid, p_period_type text)`

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ba0778c133` · branch `main` · 2026-12-09 14:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f0fd2b7ea0` · branch `main` · 2026-12-09 15:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -126,6 +126,7 @@
 | `lightning_quiz_questions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `lightning_quiz_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `lucky_drop_claims` | Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente. | 7 colunas | migration |
 | `lucky_wheel_payout_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `lucky_wheel_prize_audit` | Trilha imutavel de calibracao da Roleta da Sorte. Escrita apenas por trigger SECURITY DEFINER. | 7 colunas | migration |
 | `lucky_wheel_prizes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
@@ -306,8 +307,7 @@
 | `PlanLevel` (TS) | error \| warning |  | `src/lib/bossBattlePlanner.ts` |
 | `BOSS_COMPARISON_CSV_HEADERS` (TS) | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", |  | `src/lib/bossDepartmentComparisonExport.ts` |
 | `ExecutiveAlertLevel` (TS) | critical \| warning \| info |  | `src/lib/bossExecutiveSummary.ts` |
-| `ExecutiveAlertKind` (TS) | win_rate_drop \| below_target \| awaiting_settlement \| no_activity |  | `src/lib/bossExecutiveSummary.ts` |
-| … +138 linhas — lista completa em `context.json` | | | |
+| … +141 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -350,9 +350,11 @@ _nenhum item encontrado_
 | status | valor `fechado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |
 | status | valor `agradecendo` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |
 | status | valor `perguntando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |
-| status | valor `intro` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
-| status | valor `opening` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
-| status | valor `reveal` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
+| status | valor `intro` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
+| status | valor `opening` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
+| status | valor `reveal` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
+| status | valor `limite` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
+| status | valor `erro` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `playing` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
 | status | valor `result` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -430,7 +432,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 239/245 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 239/246 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

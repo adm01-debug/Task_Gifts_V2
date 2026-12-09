@@ -123,6 +123,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.lightning_quiz_questions](tables/public/lightning_quiz_questions.md) | table | sim | 2 | 9 | não |  |
 | [public.lightning_quiz_sessions](tables/public/lightning_quiz_sessions.md) | table | sim | 2 | 17 | não |  |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 1 | 7 | não | Log de tentativas de login — usado para lockout automatico e deteccao de forca bruta. |
+| [public.lucky_drop_claims](tables/public/lucky_drop_claims.md) | table | sim | 1 | 7 | não | Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente. |
 | [public.lucky_wheel_payout_snapshots](tables/public/lucky_wheel_payout_snapshots.md) | table | sim | 1 | 14 | não |  |
 | [public.lucky_wheel_prize_audit](tables/public/lucky_wheel_prize_audit.md) | table | sim | 1 | 7 | não |  |
 | [public.lucky_wheel_prizes](tables/public/lucky_wheel_prizes.md) | table | sim | 2 | 12 | não |  |
@@ -217,7 +218,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.trail_prerequisites](tables/public/trail_prerequisites.md) | table | sim | 2 | 4 | não |  |
 | [public.user_achievements](tables/public/user_achievements.md) | table | sim | 3 | 4 | não | Registro de conquistas desbloqueadas por usuario. Tabela de relacionamento com timestamp de unlock. |
 | [public.user_avatar_config](tables/public/user_avatar_config.md) | table | sim | 3 | 8 | não |  |
-| [public.user_avatar_items](tables/public/user_avatar_items.md) | table | sim | 3 | 4 | não |  |
+| [public.user_avatar_items](tables/public/user_avatar_items.md) | table | sim | 2 | 4 | não |  |
 | [public.user_cards](tables/public/user_cards.md) | table | sim | 2 | 7 | não |  |
 | [public.user_certifications](tables/public/user_certifications.md) | table | sim | 4 | 14 | não |  |
 | [public.user_challenges](tables/public/user_challenges.md) | table | sim | 3 | 16 | não |  |

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 336,
+ "migrations": 337,
  "seeds": [],
  "avisos": [
   "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -368,9 +368,12 @@
   "log_purchase_requested",
   "log_runbook_step",
   "log_wager_integrity_review_event",
+  "lucky_drop_limite_diario",
+  "lucky_drop_rewards",
   "notify_admins_of_monthly_report",
   "onboarding_step_rewards",
   "open_card_pack",
+  "open_lucky_drop",
   "place_auction_bid",
   "place_prediction_stake",
   "process_external_task",
@@ -17781,6 +17784,100 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "lucky_drop_claims": {
+   "colunas": {
+    "amount": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "rarity": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reward_type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "lucky_drop_claims_select_own",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "lucky_drop_claims_user_created_idx",
+     "colunas": "user_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "lucky_drop_claims_user_request_id_key",
+     "colunas": "user_id, request_id",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261237060000_lucky_drop_no_servidor.sql",
+   "colunas_types": {
+    "amount": "number",
+    "created_at": "string",
+    "id": "string",
+    "rarity": "string",
+    "request_id": "string | null",
+    "reward_type": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "lucky_wheel_payout_snapshots": {
    "colunas": {
     "chi_square": {
@@ -34440,6 +34537,11 @@
   },
   {
    "nome": "open_card_pack",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "open_lucky_drop",
    "definida": true,
    "usada_em": 1
   },

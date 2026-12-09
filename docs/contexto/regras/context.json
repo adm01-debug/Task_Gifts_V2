@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ba0778c13376734f86911e55a8c18cd51d1c6865",
+  "sha": "f0fd2b7ea0d82b592cc46f64c65319bd117ed0c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 14:44 UTC",
-  "files_total": 2196,
-  "code_files": 2070,
-  "code_lines": 349882
+  "generated_at": "2026-12-09 15:23 UTC",
+  "files_total": 2200,
+  "code_files": 2074,
+  "code_lines": 350404
  },
  "version": "1.3.2",
- "facts_hash": "915afb8082820806",
+ "facts_hash": "6d3fb5436c0b2a2c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 865,
+   ".ts": 868,
    ".tsx": 821,
-   ".sql": 348,
+   ".sql": 349,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -20400,6 +20400,63 @@
     "comment": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente.",
     "origin": "migration"
    },
+   "lucky_drop_claims": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     },
+     {
+      "name": "request_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     },
+     {
+      "name": "reward_type",
+      "type": "text NOT NULL CHECK (reward_type IN ('xp', 'coins'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     },
+     {
+      "name": "amount",
+      "type": "integer NOT NULL CHECK (amount > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     },
+     {
+      "name": "rarity",
+      "type": "text NOT NULL CHECK (rarity IN ('common', 'rare', 'epic', 'legendary'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "comment": "Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente.",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -26347,6 +26404,16 @@
     "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "lucky_drop_claims_select_own",
+    "table": "lucky_drop_claims",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id",
+    "check": "",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -32472,6 +32539,50 @@
      "v_hoje"
     ]
    },
+   "lucky_drop_rewards": {
+    "args": "",
+    "returns": "TABLE (reward_type text, amount integer, rarity text, weight integer)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT * FROM (VALUES ('xp', 50, 'common', 50), ('coins', 25, 'common', 50), ('xp', 100, 'rare', 30), ('coins', 75, 'rare', 30), ('xp', 250, 'epic', 15), ('coins', 150, 'epic', 15), ('coins', 200, 'legendary', 5) ) AS t(reward_type, amount, rarity, weight);",
+    "raises": [],
+    "tables": []
+   },
+   "lucky_drop_limite_diario": {
+    "args": "",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT 3;",
+    "raises": [],
+    "tables": []
+   },
+   "open_lucky_drop": {
+    "args": "p_request_id uuid DEFAULT NULL",
+    "returns": "TABLE (\n  claim_id uuid,\n  reward_type text,\n  amount integer,\n  rarity text,\n  coins integer,\n  xp integer,\n  level integer,\n  daily_limit_hit boolean,\n  already_processed boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_hoje integer; v_limite integer; v_peso_total integer; v_sorte integer; v_acumulado integer := 0; v_premio record; v_claim public.lucky_drop_claims%ROWTYPE; v_coins integer; v_xp integer; v_level integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao expirada'; END IF; IF p_request_id IS NOT NULL THEN SELECT * INTO v_claim FROM public.lucky_drop_claims c WHERE c.user_id = v_user AND c.request_id = p_request_id; IF FOUND THEN RETURN QUERY SELECT v_claim.id, v_claim.reward_type, v_claim.amount, v_claim.rarity, pr.coins, pr.xp, pr.level, FALSE, TRUE FROM public.profiles pr WHERE pr.id = v_user; RETURN; END IF; END IF; v_limite := public.lucky_drop_limi …",
+    "raises": [
+     "sessao expirada"
+    ],
+    "tables": [
+     "economy_grants",
+     "lucky_drop_claims",
+     "lucky_drop_rewards",
+     "profiles",
+     "v_claim",
+     "v_coins",
+     "v_hoje",
+     "v_peso_total"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -37268,6 +37379,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
+   },
+   {
+    "name": "lucky_drop_claims_user_created_idx",
+    "table": "lucky_drop_claims",
+    "columns": "user_id, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "name": "lucky_drop_claims_user_request_id_key",
+    "table": "lucky_drop_claims",
+    "columns": "user_id, request_id",
+    "unique": true,
+    "where": "WHERE request_id IS NOT NULL",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
    }
   ],
   "cron_jobs": [
@@ -37833,6 +37960,7 @@
    "supabase/migrations/20261234070000_ux_events_todos_os_eventos.sql",
    "supabase/migrations/20261235070000_ux_flow_events.sql",
    "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
+   "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -38077,7 +38205,8 @@
    "cron_job_watch_baseline": "enabled",
    "ux_events": "enabled",
    "ux_feedback": "enabled",
-   "ux_flow_events": "enabled"
+   "ux_flow_events": "enabled",
+   "lucky_drop_claims": "enabled"
   },
   "grants": [
    {
@@ -48025,6 +48154,70 @@
     "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lucky_drop_claims",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lucky_drop_claims",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "open_lucky_drop",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "open_lucky_drop",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -49143,6 +49336,11 @@
     "function": "get_department_rankings",
     "msg": "Periodo invalido: %",
     "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
+    "function": "open_lucky_drop",
+    "msg": "sessao expirada",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -49162,7 +49360,8 @@
    "column:ux_events.nav_type": "PUSH, POP ou REPLACE, direto do useNavigationType.",
    "column:ux_events.viewport": "m abaixo de 768 px, d a partir disso. Relatorio nunca mistura os dois.",
    "column:profiles.tour_completed": "Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu.",
-   "table:ux_flow_events": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente."
+   "table:ux_flow_events": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente.",
+   "table:lucky_drop_claims": "Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -50193,6 +50392,7 @@
      "league_history",
      "leagues",
      "learning_trails",
+     "lucky_drop_claims",
      "module_progress",
      "mood_entries",
      "new_device_alerts",
@@ -50236,10 +50436,11 @@
      "increment_announcement_views",
      "increment_quests_completed",
      "increment_streak",
+     "open_lucky_drop",
      "purchase_shop_reward",
      "reveal_scratch_card"
     ],
-    "deps_count": 266
+    "deps_count": 268
    },
    {
     "path": "",
@@ -53685,10 +53886,6 @@
     "file": "src/components/ui/level-up-celebration.tsx"
    },
    {
-    "name": "useLuckyDrop",
-    "file": "src/components/ui/lucky-drop.tsx"
-   },
-   {
     "name": "useRipple",
     "file": "src/components/ui/micro-interactions.tsx"
    },
@@ -54787,6 +54984,14 @@
    {
     "name": "useLoginLockout",
     "file": "src/hooks/useLoginLockout.ts"
+   },
+   {
+    "name": "useAberturasDoLuckyDropHoje",
+    "file": "src/hooks/useLuckyDrop.ts"
+   },
+   {
+    "name": "useAbrirLuckyDrop",
+    "file": "src/hooks/useLuckyDrop.ts"
    },
    {
     "name": "useLuckyWheelPrizes",
@@ -56232,7 +56437,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88375,
+   "lines": 88390,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -56471,8 +56676,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 154,
-   "lines": 17688,
+   "files": 155,
+   "lines": 17721,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -56631,10 +56836,10 @@
     "src/hooks/useLightningQuiz.ts",
     "src/hooks/useListenToRankChanges.ts",
     "src/hooks/useLoginLockout.ts",
+    "src/hooks/useLuckyDrop.ts",
     "src/hooks/useLuckyWheel.ts",
     "src/hooks/useMemoryGame.ts",
-    "src/hooks/useMentorship.ts",
-    "src/hooks/useMinimoVisivel.ts"
+    "src/hooks/useMentorship.ts"
    ]
   },
   {
@@ -56660,7 +56865,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13336,
+   "lines": 13396,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57015,8 +57220,8 @@
   },
   {
    "module": "src/services",
-   "files": 108,
-   "lines": 24147,
+   "files": 109,
+   "lines": 24231,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -57093,6 +57298,7 @@
     "leagues",
     "learning_trails",
     "lightning_quiz_sessions",
+    "lucky_drop_claims",
     "lucky_wheel_payout_snapshots",
     "lucky_wheel_prize_audit",
     "lucky_wheel_prizes",
@@ -57294,6 +57500,7 @@
     "src/services/leaguesService.ts",
     "src/services/lightningQuizService.ts",
     "src/services/loggingService.ts",
+    "src/services/luckyDropService.ts",
     "src/services/luckyWheelService.ts",
     "src/services/memoryGameService.ts",
     "src/services/mentorshipService.ts",
@@ -57321,8 +57528,7 @@
     "src/services/pushSubscriptionService.ts",
     "src/services/questsService.ts",
     "src/services/quizQuestionsService.ts",
-    "src/services/quizService.ts",
-    "src/services/quizStatsService.ts"
+    "src/services/quizService.ts"
    ]
   },
   {
@@ -57410,8 +57616,8 @@
   },
   {
    "module": "src/test",
-   "files": 550,
-   "lines": 69528,
+   "files": 551,
+   "lines": 69664,
    "tables": [
     "enps_responses",
     "kudos",
@@ -57762,8 +57968,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 336,
-   "lines": 44610,
+   "files": 337,
+   "lines": 44804,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58690,6 +58896,11 @@
    "login_attempts": {
     "select": [
      "src/components/security/LoginAttemptsPanel.tsx"
+    ]
+   },
+   "lucky_drop_claims": {
+    "select": [
+     "src/services/luckyDropService.ts"
     ]
    },
    "lucky_wheel_payout_snapshots": {
@@ -60329,6 +60540,10 @@
     "wrong_count",
     "xp_awarded"
    ],
+   "lucky_drop_claims": [
+    "created_at",
+    "id"
+   ],
    "lucky_wheel_payout_snapshots": [
     "chi_square",
     "coins_paid",
@@ -61736,6 +61951,9 @@
    ],
    "open_card_pack": [
     "src/services/tradingCardsService.ts"
+   ],
+   "open_lucky_drop": [
+    "src/services/luckyDropService.ts"
    ],
    "place_auction_bid": [
     "src/services/auctionService.ts"
@@ -64664,6 +64882,16 @@
     "values": "easy | medium | hard"
    },
    {
+    "file": "src/services/luckyDropService.ts",
+    "name": "LuckyDropRarity",
+    "values": "common | rare | epic | legendary"
+   },
+   {
+    "file": "src/services/luckyDropService.ts",
+    "name": "LuckyDropRewardType",
+    "values": "xp | coins"
+   },
+   {
     "file": "src/services/luckyWheelService.ts",
     "name": "LuckyWheelPrizeType",
     "values": "coins | xp | achievement | nothing"
@@ -66664,6 +66892,10 @@
     "msg": "Liga Bronze não encontrada."
    },
    {
+    "file": "src/services/luckyDropService.ts",
+    "msg": "O lucky drop nao retornou resultado"
+   },
+   {
     "file": "src/services/mentorshipService.ts",
     "msg": "Escolha a pessoa para quem enviar a solicitação."
    },
@@ -68658,6 +68890,10 @@
    {
     "file": "src/services/loggingService.ts",
     "text": "não pode guardar e-mail nem token do usuário."
+   },
+   {
+    "file": "src/services/luckyDropService.ts",
+    "text": "* Abre o lucky drop no servidor: o premio, o valor e o limite diario sao"
    },
    {
     "file": "src/services/luckyWheelService.ts",
@@ -79828,6 +80064,36 @@
     "rule": "CONSTRAINT ux_flow_events_viewport_check CHECK (viewport IN ('m', 'd'))"
    },
    {
+    "table": "lucky_drop_claims",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "lucky_drop_claims",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "lucky_drop_claims",
+    "column": "reward_type",
+    "rule": "obrigatório; CHECK reward_type IN ('xp', 'coins')"
+   },
+   {
+    "table": "lucky_drop_claims",
+    "column": "amount",
+    "rule": "obrigatório; CHECK amount > 0"
+   },
+   {
+    "table": "lucky_drop_claims",
+    "column": "rarity",
+    "rule": "obrigatório; CHECK rarity IN ('common', 'rare', 'epic', 'legendary')"
+   },
+   {
+    "table": "lucky_drop_claims",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -81348,6 +81614,11 @@
     "file": "src/services/flowService.ts",
     "name": "CHAVE_DA_SESSAO",
     "value": "\"ux:flow:session\""
+   },
+   {
+    "file": "src/services/luckyDropService.ts",
+    "name": "LUCKY_DROP_ABERTURAS_POR_DIA",
+    "value": "3"
    },
    {
     "file": "src/services/memoryGameService.ts",
@@ -84011,103 +84282,37 @@
    {
     "file": "src/components/ui/lucky-drop.tsx",
     "field": "type",
-    "value": "xp",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "xp",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "xp",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "xp",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "coins",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "coins",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "coins",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "boost",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "badge",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
     "value": "spring",
     "kind": "escreve"
    },
    {
     "file": "src/components/ui/lucky-drop.tsx",
-    "field": "phase",
+    "field": "fase",
     "value": "intro",
     "kind": "compara"
    },
    {
     "file": "src/components/ui/lucky-drop.tsx",
-    "field": "phase",
+    "field": "fase",
     "value": "opening",
     "kind": "compara"
    },
    {
     "file": "src/components/ui/lucky-drop.tsx",
-    "field": "phase",
+    "field": "fase",
     "value": "reveal",
     "kind": "compara"
    },
    {
     "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "xp",
+    "field": "fase",
+    "value": "limite",
     "kind": "compara"
    },
    {
     "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "coins",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "boost",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/lucky-drop.tsx",
-    "field": "type",
-    "value": "badge",
+    "field": "fase",
+    "value": "erro",
     "kind": "compara"
    },
    {
@@ -102241,6 +102446,42 @@
    {
     "file": "src/test/loteUsuarios152.test.tsx",
     "name": "separa sucesso, ignorado e falha com motivo"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "luckyDropService — abertura no servidor"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "envia uma chave de operacao e mapeia o premio decidido pelo banco"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "sinaliza limite diario sem premio"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "rejeita quando o banco nao confirma a abertura"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "rejeita quando a funcao nao devolve linha"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "luckyDropService — contagem do dia"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "conta as aberturas desde o inicio do dia local"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "zero aberturas quando o banco nao devolve contagem"
+   },
+   {
+    "file": "src/test/luckyDropService.test.ts",
+    "name": "mantem o limite diario alinhado com a funcao do banco"
    },
    {
     "file": "src/test/luckyWheelAudit.simulation.test.ts",
@@ -120399,6 +120640,16 @@
     "src": "supabase/migrations/20261235070000_ux_flow_events.sql"
    },
    {
+    "name": "lucky_drop_claims_select_own",
+    "table": "lucky_drop_claims",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "auth.uid() = user_id",
+    "check": "",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -126522,6 +126773,50 @@
      "v_hoje"
     ]
    },
+   "lucky_drop_rewards": {
+    "args": "",
+    "returns": "TABLE (reward_type text, amount integer, rarity text, weight integer)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT * FROM (VALUES ('xp', 50, 'common', 50), ('coins', 25, 'common', 50), ('xp', 100, 'rare', 30), ('coins', 75, 'rare', 30), ('xp', 250, 'epic', 15), ('coins', 150, 'epic', 15), ('coins', 200, 'legendary', 5) ) AS t(reward_type, amount, rarity, weight);",
+    "raises": [],
+    "tables": []
+   },
+   "lucky_drop_limite_diario": {
+    "args": "",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT 3;",
+    "raises": [],
+    "tables": []
+   },
+   "open_lucky_drop": {
+    "args": "p_request_id uuid DEFAULT NULL",
+    "returns": "TABLE (\n  claim_id uuid,\n  reward_type text,\n  amount integer,\n  rarity text,\n  coins integer,\n  xp integer,\n  level integer,\n  daily_limit_hit boolean,\n  already_processed boolean\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_hoje integer; v_limite integer; v_peso_total integer; v_sorte integer; v_acumulado integer := 0; v_premio record; v_claim public.lucky_drop_claims%ROWTYPE; v_coins integer; v_xp integer; v_level integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao expirada'; END IF; IF p_request_id IS NOT NULL THEN SELECT * INTO v_claim FROM public.lucky_drop_claims c WHERE c.user_id = v_user AND c.request_id = p_request_id; IF FOUND THEN RETURN QUERY SELECT v_claim.id, v_claim.reward_type, v_claim.amount, v_claim.rarity, pr.coins, pr.xp, pr.level, FALSE, TRUE FROM public.profiles pr WHERE pr.id = v_user; RETURN; END IF; END IF; v_limite := public.lucky_drop_limi …",
+    "raises": [
+     "sessao expirada"
+    ],
+    "tables": [
+     "economy_grants",
+     "lucky_drop_claims",
+     "lucky_drop_rewards",
+     "profiles",
+     "v_claim",
+     "v_coins",
+     "v_hoje",
+     "v_peso_total"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -127948,6 +128243,11 @@
     "function": "get_department_rankings",
     "msg": "Periodo invalido: %",
     "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
+   },
+   {
+    "function": "open_lucky_drop",
+    "msg": "sessao expirada",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -129220,25 +129520,9 @@
       "escreve:src/hooks/useSecurityPushNotifications.ts"
      ],
      "xp": [
-      "compara:src/components/ui/lucky-drop.tsx",
       "compara:src/lib/luckyWheelPayout.ts",
-      "escreve:src/components/ui/lucky-drop.tsx",
       "escreve:src/components/ui/micro-interactions.tsx",
       "escreve:src/services/notificationsService.ts"
-     ],
-     "coins": [
-      "compara:src/components/ui/lucky-drop.tsx",
-      "compara:src/lib/luckyWheelPayout.ts",
-      "compara:src/pages/ScratchCardPage.tsx",
-      "escreve:src/components/ui/lucky-drop.tsx"
-     ],
-     "boost": [
-      "compara:src/components/ui/lucky-drop.tsx",
-      "escreve:src/components/ui/lucky-drop.tsx"
-     ],
-     "badge": [
-      "compara:src/components/ui/lucky-drop.tsx",
-      "escreve:src/components/ui/lucky-drop.tsx"
      ],
      "collaborative": [
       "compara:src/components/ui/team-challenges.tsx",
@@ -129321,6 +129605,10 @@
       "escreve:src/pages/BIDashboard.tsx",
       "escreve:src/pages/EngagementReports.tsx",
       "escreve:src/pages/ManagerDashboard.tsx"
+     ],
+     "coins": [
+      "compara:src/lib/luckyWheelPayout.ts",
+      "compara:src/pages/ScratchCardPage.tsx"
      ],
      "executive_report": [
       "compara:src/lib/notificationUrl.ts"
@@ -130244,7 +130532,7 @@
       "compara:src/components/security/ReauthProvider.tsx"
      ]
     },
-    "phase": {
+    "fase": {
      "intro": [
       "compara:src/components/ui/lucky-drop.tsx"
      ],
@@ -130254,6 +130542,14 @@
      "reveal": [
       "compara:src/components/ui/lucky-drop.tsx"
      ],
+     "limite": [
+      "compara:src/components/ui/lucky-drop.tsx"
+     ],
+     "erro": [
+      "compara:src/components/ui/lucky-drop.tsx"
+     ]
+    },
+    "phase": {
      "flow_start": [
       "compara:src/services/flowService.ts",
       "escreve:src/hooks/useFlow.ts"
@@ -132131,6 +132427,15 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "lucky_drop_claims": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: auth.uid() = user_id"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -134222,7 +134527,8 @@
    "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
    "supabase/migrations/20261231100000_vigia_dos_jobs_do_cron.sql",
    "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
-   "supabase/migrations/20261233070000_ux_feedback_tela.sql"
+   "supabase/migrations/20261233070000_ux_feedback_tela.sql",
+   "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -134410,6 +134716,7 @@
    "log_wager_integrity_review_event",
    "notify_admins_of_monthly_report",
    "open_card_pack",
+   "open_lucky_drop",
    "place_auction_bid",
    "place_prediction_stake",
    "process_external_task",
@@ -144450,6 +144757,70 @@
     "src": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lucky_drop_claims",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "lucky_drop_claims",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "open_lucky_drop",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "open_lucky_drop",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -145576,6 +145947,9 @@
    "ux_flow_events": [
     "created_at"
    ],
+   "lucky_drop_claims": [
+    "created_at"
+   ],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -145797,6 +146171,11 @@
     "economy_grants",
     "amount",
     "INTEGER"
+   ],
+   [
+    "lucky_drop_claims",
+    "amount",
+    "integer"
    ],
    [
     "lucky_wheel_prizes",
@@ -146035,21 +146414,35 @@
    },
    {
     "kind": "status",
-    "msg": "valor `intro` para `phase` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `intro` para `fase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/lucky-drop.tsx"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `opening` para `phase` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `opening` para `fase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/lucky-drop.tsx"
     ]
    },
    {
     "kind": "status",
-    "msg": "valor `reveal` para `phase` usado no código não existe em nenhum enum do banco/TS",
+    "msg": "valor `reveal` para `fase` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/ui/lucky-drop.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `limite` para `fase` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/ui/lucky-drop.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `erro` para `fase` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/ui/lucky-drop.tsx"
     ]
@@ -146445,7 +146838,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "239/245 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "239/246 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -156412,101 +156805,42 @@
   },
   "src/components/ui/lucky-drop.tsx": {
    "path": "src/components/ui/lucky-drop.tsx",
-   "lines": 325,
+   "lines": 340,
    "exports": [
     "function LuckyDrop",
-    "function useLuckyDrop",
     "function LuckyDropTrigger"
    ],
    "status_values": [
-    {
-     "field": "type",
-     "value": "xp",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "xp",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "xp",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "xp",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "coins",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "coins",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "coins",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "boost",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "badge",
-     "kind": "escreve"
-    },
     {
      "field": "type",
      "value": "spring",
      "kind": "escreve"
     },
     {
-     "field": "phase",
+     "field": "fase",
      "value": "intro",
      "kind": "compara"
     },
     {
-     "field": "phase",
+     "field": "fase",
      "value": "opening",
      "kind": "compara"
     },
     {
-     "field": "phase",
+     "field": "fase",
      "value": "reveal",
      "kind": "compara"
     },
     {
-     "field": "type",
-     "value": "xp",
+     "field": "fase",
+     "value": "limite",
      "kind": "compara"
     },
     {
-     "field": "type",
-     "value": "coins",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "boost",
-     "kind": "compara"
-    },
-    {
-     "field": "type",
-     "value": "badge",
+     "field": "fase",
+     "value": "erro",
      "kind": "compara"
     }
-   ],
-   "hooks": [
-    "useLuckyDrop"
    ]
   },
   "src/components/ui/menubar.tsx": {
@@ -159060,6 +159394,19 @@
     "useLoginLockout"
    ]
   },
+  "src/hooks/useLuckyDrop.ts": {
+   "path": "src/hooks/useLuckyDrop.ts",
+   "lines": 33,
+   "exports": [
+    "const luckyDropKeys",
+    "function useAberturasDoLuckyDropHoje",
+    "function useAbrirLuckyDrop"
+   ],
+   "hooks": [
+    "useAberturasDoLuckyDropHoje",
+    "useAbrirLuckyDrop"
+   ]
+  },
   "src/hooks/useLuckyWheel.ts": {
    "path": "src/hooks/useLuckyWheel.ts",
    "lines": 151,
@@ -160879,7 +161226,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13280,
+   "lines": 13340,
    "exports": [
     "type Json",
     "type Database",
@@ -173117,6 +173464,55 @@
    ],
    "doc": "Centralized Logging Service Provides consistent error handling and logging across the application"
   },
+  "src/services/luckyDropService.ts": {
+   "path": "src/services/luckyDropService.ts",
+   "lines": 84,
+   "exports": [
+    "type LuckyDropRarity",
+    "type LuckyDropRewardType",
+    "interface LuckyDropResult",
+    "const LUCKY_DROP_ABERTURAS_POR_DIA",
+    "function openLuckyDrop",
+    "function contarAberturasDoDia"
+   ],
+   "tables": [
+    {
+     "table": "lucky_drop_claims",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "lucky_drop_claims": [
+     "created_at",
+     "id"
+    ]
+   },
+   "rpc": [
+    "open_lucky_drop"
+   ],
+   "errors": [
+    "O lucky drop nao retornou resultado"
+   ],
+   "enums": [
+    {
+     "name": "LuckyDropRarity",
+     "values": "common | rare | epic | legendary"
+    },
+    {
+     "name": "LuckyDropRewardType",
+     "values": "xp | coins"
+    }
+   ],
+   "params": [
+    {
+     "name": "LUCKY_DROP_ABERTURAS_POR_DIA",
+     "value": "3"
+    }
+   ],
+   "rule_comments": [
+    "* Abre o lucky drop no servidor: o premio, o valor e o limite diario sao"
+   ]
+  },
   "src/services/luckyWheelService.ts": {
    "path": "src/services/luckyWheelService.ts",
    "lines": 308,
@@ -182935,6 +183331,22 @@
     "falha parcial mantém só os ids que falharam selecionados",
     "resumirLote (etapa 153)",
     "separa sucesso, ignorado e falha com motivo"
+   ]
+  },
+  "src/test/luckyDropService.test.ts": {
+   "path": "src/test/luckyDropService.test.ts",
+   "lines": 136,
+   "is_test": true,
+   "tests": [
+    "luckyDropService — abertura no servidor",
+    "envia uma chave de operacao e mapeia o premio decidido pelo banco",
+    "sinaliza limite diario sem premio",
+    "rejeita quando o banco nao confirma a abertura",
+    "rejeita quando a funcao nao devolve linha",
+    "luckyDropService — contagem do dia",
+    "conta as aberturas desde o inicio do dia local",
+    "zero aberturas quando o banco nao devolve contagem",
+    "mantem o limite diario alinhado com a funcao do banco"
    ]
   },
   "src/test/luckyWheelAudit.simulation.test.ts": {
@@ -194122,6 +194534,11 @@
    "path": "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
    "lines": 83
   },
+  "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql": {
+   "path": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+   "lines": 194,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -194239,10 +194656,26 @@
   }
  },
  "git": {
-  "sha": "ba0778c13376734f86911e55a8c18cd51d1c6865",
+  "sha": "f0fd2b7ea0d82b592cc46f64c65319bd117ed0c7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f0fd2b7",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/components/ui/lucky-drop.tsx",
+     "src/hooks/useLuckyDrop.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/luckyDropService.ts",
+     "src/test/luckyDropService.test.ts",
+     "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+    ]
+   },
    {
     "sha": "ba0778c",
     "date": "2026-12-09",
@@ -194665,29 +195098,20 @@
      "src/components/admin/CelebrationManager.tsx",
      "src/test/celebracoesTiposReais.test.tsx"
     ]
-   },
-   {
-    "sha": "71abe08",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(duelos): placar em andamento alimentado pelo XP real (#654)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/services/duelsService.ts",
-     "src/services/profilesService.ts",
-     "src/test/duelsService.test.ts",
-     "src/test/profilesService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    23
+    22
    ],
    [
     "docs/estado/02-componentes.md",
-    14
+    15
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -194710,10 +195134,6 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
     "src/hooks/useAudit.ts",
     2
    ],
@@ -194726,12 +195146,28 @@
     2
    ],
    [
-    "src/services/profilesService.ts",
-    2
+    "scripts/db-audit/migration-pendentes.json",
+    1
    ],
    [
-    "src/test/profilesService.test.ts",
-    2
+    "src/components/ui/lucky-drop.tsx",
+    1
+   ],
+   [
+    "src/hooks/useLuckyDrop.ts",
+    1
+   ],
+   [
+    "src/services/luckyDropService.ts",
+    1
+   ],
+   [
+    "src/test/luckyDropService.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+    1
    ],
    [
     ".gitignore",
@@ -194743,22 +195179,6 @@
    ],
    [
     "bun.lock",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "src/components/shop-admin/RewardFormDialog.tsx",
-    1
-   ],
-   [
-    "src/test/rewardFormDialogEdicao181.test.tsx",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
     1
    ]
   ]

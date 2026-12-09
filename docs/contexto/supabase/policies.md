@@ -277,6 +277,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.lightning_quiz_sessions | lightning_quiz_sessions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.lightning_quiz_sessions | lightning_quiz_sessions_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
 | public.login_attempts | Admins can view login attempts | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.lucky_drop_claims | lucky_drop_claims_select_own | SELECT | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.lucky_wheel_payout_snapshots | lucky_wheel_payout_snapshots_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.lucky_wheel_prize_audit | lucky_wheel_prize_audit_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.lucky_wheel_prizes | lucky_wheel_prizes_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -484,7 +485,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_avatar_config | Users can insert own avatar config | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.user_avatar_config | Users can update own avatar config | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_avatar_config | Users can view any avatar config | SELECT | PERMISSIVE | public | `true` |  |
-| public.user_avatar_items | Users can insert own avatar items | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.user_avatar_items | Users can view others avatar items for display | SELECT | PERMISSIVE | public | `true` |  |
 | public.user_avatar_items | Users can view own avatar items | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_cards | user_cards_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |

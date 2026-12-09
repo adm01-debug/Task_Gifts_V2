@@ -3662,7 +3662,9 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/lucky-drop.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/hooks/useLuckyDrop.ts",
+   "src/services/luckyDropService.ts"
   ],
   "src/components/ui/menubar.tsx": [
    "src/lib/utils.ts"
@@ -4210,6 +4212,10 @@
   "src/hooks/useLoginLockout.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/hooks/useLuckyDrop.ts": [
+   "src/hooks/useProfiles.ts",
+   "src/services/luckyDropService.ts"
   ],
   "src/hooks/useLuckyWheel.ts": [
    "src/hooks/useAuth.tsx",
@@ -6575,6 +6581,10 @@
    "src/services/loggingService.ts"
   ],
   "src/services/lightningQuizService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/loggingService.ts"
+  ],
+  "src/services/luckyDropService.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"
   ],

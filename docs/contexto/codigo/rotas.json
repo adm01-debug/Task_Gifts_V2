@@ -25,6 +25,8 @@
    "redireciona": null,
    "hooks": [
     "useAICoach",
+    "useAberturasDoLuckyDropHoje",
+    "useAbrirLuckyDrop",
     "useAcceptDuel",
     "useAccessibility",
     "useAccessibilityOpcoes",
@@ -328,7 +330,6 @@
     "useLightningHistory",
     "useListenToRankChanges",
     "useLocation",
-    "useLuckyDrop",
     "useLuckyWheelAdminPrizes",
     "useLuckyWheelAudit",
     "useLuckyWheelHistory",
@@ -624,6 +625,8 @@
    ],
    "hooks_locais": [
     "useAICoach",
+    "useAberturasDoLuckyDropHoje",
+    "useAbrirLuckyDrop",
     "useAcceptDuel",
     "useAccessibility",
     "useAccessibilityOpcoes",
@@ -902,7 +905,6 @@
     "useLeagues",
     "useLightningHistory",
     "useListenToRankChanges",
-    "useLuckyDrop",
     "useLuckyWheelAdminPrizes",
     "useLuckyWheelAudit",
     "useLuckyWheelHistory",
@@ -1257,6 +1259,7 @@
     "learning_trails",
     "lightning_quiz_sessions",
     "login_attempts",
+    "lucky_drop_claims",
     "lucky_wheel_payout_snapshots",
     "lucky_wheel_prize_audit",
     "lucky_wheel_prizes",
@@ -1473,6 +1476,7 @@
     "log_ip_access",
     "log_runbook_step",
     "open_card_pack",
+    "open_lucky_drop",
     "place_auction_bid",
     "place_prediction_stake",
     "promote_webhook_secret",
@@ -1604,7 +1608,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 911
+   "arquivos_puxados": 913
   },
   {
    "protegida": false,

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -42,16 +42,6 @@
 
 ## Policies (RLS)
 
-### `Users can insert own avatar items`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING |  |
-| WITH CHECK | `(auth.uid() = user_id)` |
-
 ### `Users can view others avatar items for display`
 
 | campo | valor |
@@ -83,5 +73,5 @@ _nenhum_
 | role | privilégios |
 |---|---|
 | anon | SELECT |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | REFERENCES, SELECT, TRIGGER, TRUNCATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
