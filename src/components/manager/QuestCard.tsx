@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MoreHorizontal, Edit3, BarChart2, Users, Target, Eye, Trash2, Play, Pause, Sparkles } from "lucide-react";
+import { MoreHorizontal, Edit3, BarChart2, Users, Target, Eye, Trash2, Play, Pause, Sparkles, UserPlus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -33,9 +33,10 @@ interface QuestCardProps {
   onArchive: (quest: Quest) => void;
   onActivate: (quest: Quest) => void;
   onDelete: (quest: Quest) => void;
+  onAssign?: (quest: Quest) => void;
 }
 
-export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, onDelete }: QuestCardProps) {
+export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, onDelete, onAssign }: QuestCardProps) {
   const navigate = useNavigate();
   const diffConfig = difficultyConfig[quest.difficulty as keyof typeof difficultyConfig] || difficultyConfig.medium;
   const statConfig = statusConfig[quest.status as keyof typeof statusConfig] || statusConfig.draft;
@@ -87,6 +88,12 @@ export function QuestCard({ quest, index, onViewStats, onArchive, onActivate, on
                       <Edit3 className="mr-2 h-4 w-4" />
                       Editar quest
                     </DropdownMenuItem>
+                    {quest.status === "active" && onAssign && (
+                      <DropdownMenuItem onClick={() => onAssign(quest)}>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        Atribuir a participante
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     {quest.status === "active" ? (
                       <DropdownMenuItem onClick={() => onArchive(quest)}>

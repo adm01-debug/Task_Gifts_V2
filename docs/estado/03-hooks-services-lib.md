@@ -146,7 +146,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `usePushNotifications.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/hooks/useSecurityPushNotifications.ts:4` | — (sem I/O direto) | `src/hooks/usePushNotifications.ts` · 1 módulos importam | — |
 | `usePushSubscription.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/PushNotificationToggle.tsx:9` | **T**: notifications, push_subscriptions, push_sync_events<br>**RPC**: get_account_devices, revoke_device_by_fingerprint, revoke_push_device<br>**EDGE**: push-device-revoked, push-public-key | `src/hooks/usePushSubscription.ts` · 1 módulos importam | — |
 | `usePWAInstall.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/PWAInstallPrompt.tsx:5` | — (sem I/O direto) | `src/hooks/usePWAInstall.ts` · 1 módulos importam | — |
-| `useQuests.ts` (15h/14⬛) | 🟨 IMPLEMENTADO_PARCIAL | 1 · `src/components/GlobalSearch.tsx:12` | **T**: custom_quests, quest_assignments, quest_steps | `src/hooks/useQuests.ts` · 1 módulos importam | 14/15 mortos (so `useQuests` e usado, por GlobalSearch.tsx:12). Toda a CRUD de quests (create/update/delete/assign/complete) esta morta; QuestBuilder.tsx:55 escreve direto em `custom_quests` com supabase, e QuestsList.tsx chama questsService direto. `useQuestStats` foi reimplementado localmente em src/pages/PersonalStats.tsx:59. |
+| `useQuests.ts` (15h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 5 · `src/components/manager/QuestsList.tsx:9,27-30`, `src/pages/MinhasMissoes.tsx:11-15,20-23`, `src/components/manager/AtribuirQuestDialog.tsx:16,32-33`, `src/components/manager/QuestStatsModal.tsx:12,25`, `src/pages/QuestBuilder.tsx:12,87-89` | **T**: custom_quests, quest_assignments, quest_steps | `src/hooks/useQuests.ts` · 6 módulos importam | 15/15 vivos: QuestsList (listar/ativar/arquivar/excluir), AtribuirQuestDialog (atribuir a participante), MinhasMissoes (avancar etapa/concluir pela RPC `complete_quest_assignment`), QuestStatsModal (contagem do servidor), QuestBuilder (criar/editar), GlobalSearch (`useQuests`). |
 | `useQuizQuestions.ts` (8h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 10 · `src/pages/DailyQuiz.tsx:12` | **T**: quiz_options, quiz_questions<br>**RPC**: get_quiz_lifeline, get_quiz_play_set, grade_quiz_answer, quiz_fifty_fifty | `src/hooks/useQuizQuestions.ts` · 5 módulos importam | useQuizQuestionsWithOptions:35 morto. |
 | `useQuizScores.ts` (3h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 2 · `src/components/quiz/QuizDailyRanking.tsx:6` | **T**: profiles, quiz_scores | `src/hooks/useQuizScores.ts` · 2 módulos importam | useUserTodayScores:46 morto. |
 | `useQuizStats.ts` (4h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 5 · `src/components/quiz/QuizCategoryStats.tsx:1` | **T**: quiz_answers, quiz_questions<br>**RPC**: get_quiz_category_stats | `src/hooks/useQuizStats.ts` · 5 módulos importam | — |
@@ -252,20 +252,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useAddXp` | src/hooks/useProfiles.ts:80 |
 | `useAddCoins` | src/hooks/useProfiles.ts:108 |
 | `useIncrementStreak` | src/hooks/useProfiles.ts:124 |
-| `useQuest` | src/hooks/useQuests.ts:27 |
-| `useMyQuests` | src/hooks/useQuests.ts:35 |
-| `useQuestSteps` | src/hooks/useQuests.ts:45 |
-| `useQuestAssignments` | src/hooks/useQuests.ts:53 |
-| `useMyAssignments` | src/hooks/useQuests.ts:61 |
-| `useQuestStats` | src/hooks/useQuests.ts:71 |
-| `useCreateQuest` | src/hooks/useQuests.ts:80 |
-| `useUpdateQuest` | src/hooks/useQuests.ts:111 |
-| `useDeleteQuest` | src/hooks/useQuests.ts:149 |
-| `useArchiveQuest` | src/hooks/useQuests.ts:160 |
-| `useActivateQuest` | src/hooks/useQuests.ts:172 |
-| `useAssignQuest` | src/hooks/useQuests.ts:184 |
-| `useUpdateQuestProgress` | src/hooks/useQuests.ts:198 |
-| `useCompleteQuest` | src/hooks/useQuests.ts:211 |
 | `useQuizQuestionsWithOptions` | src/hooks/useQuizQuestions.ts:35 |
 | `useUserTodayScores` | src/hooks/useQuizScores.ts:46 |
 | `useHasPermission` | src/hooks/useRBAC.ts:277 |
@@ -419,7 +405,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 ### 2. ⬛ CRUD de pesquisa de clima e de quests estão mortas, e os dados entram por caminhos paralelos não-tipados
 
 - `src/hooks/useClimateSurveys.ts` (157L, 12 hooks) **passou a ter consumidores**: `src/pages/ClimateSurveys.tsx:109` (`useClimateSurveys("active")`) e `src/pages/ClimateSurveyAdmin.tsx:42` (`useClimateSurveys()`), rotas em `src/App.tsx`. Os 6 componentes de `engagement/diagnostics` continuam importando só `PILLAR_LABELS` (ex.: `src/components/engagement/diagnostics/PillarHeatmap.tsx:2`). O `ClimateDiagnostics.tsx` lê `get_engagement_*` sobre tabelas `climate_*`; a ingestão de clima é a RPC atômica `climate_submit_response` (`src/services/climateSurveyService.ts:199`).
-- `src/hooks/useQuests.ts`: **14 de 15 hooks mortos**. `useCreateQuest:80`, `useUpdateQuest:111`, `useDeleteQuest:149`, `useAssignQuest:184`, `useCompleteQuest:211` — nada disso é chamado. Em vez disso, `src/pages/QuestBuilder.tsx:55` escreve **direto** `supabase.from("custom_quests").insert(...)` e `QuestBuilder.tsx:64` em `quest_steps`, ignorando toda a camada de hooks/serviço (sem invalidação de cache, sem as regras de XP de `questsService.ts:250`).
+- `src/hooks/useQuests.ts`: **os 15 hooks passaram a ter consumidor de producao** — QuestsList (`useMyQuests/useActivateQuest/useArchiveQuest/useDeleteQuest`), AtribuirQuestDialog (`useAssignQuest`), MinhasMissoes (`useMyAssignments/useQuestSteps/useUpdateQuestProgress/useCompleteQuest`), QuestStatsModal (`useQuestStats`), QuestBuilder (`useQuest/useCreateQuest/useUpdateQuest`) e GlobalSearch (`useQuests`). A atribuicao notifica o colaborador via `notificationsService.notifyQuestAssigned` (`questsService.ts`) e o XP/coins sao creditados no servidor pela RPC `complete_quest_assignment`.
 
 ### 3. 🟨 Duas implementações concorrentes de RBAC, e quatro colisões de nome de hook
 
@@ -428,7 +414,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
   - `useLeaderboard` → `useLeaderboard.ts:60` (morto) vs `useProfiles.ts:54` (vivo).
   - `useCompetencies` → `useCompetencies.ts:9` (usado por `CompetencyRadar.tsx:32`) vs `useDevelopmentPlans.ts:123` (usado por `PlanDetailView.tsx:22`) — **implementações diferentes, ambas vivas**.
   - `useENPS` → `useClimateSurveys.ts:36` (morto) vs o módulo `useENPS.ts` (vivo). Esta colisão mascarava o óbito do arquivo inteiro numa busca por substring.
-  - `useQuestStats` → `useQuests.ts:71` (morto) vs cópia local em `src/pages/PersonalStats.tsx:59`.
+  - `useQuestStats` → `useQuests.ts:71` (vivo em `manager/QuestStatsModal.tsx:25`) vs cópia local em `src/pages/PersonalStats.tsx:59` — a cópia local do painel pessoal continua recalculando a mesma contagem.
 
 ### 4. 🟨 Escritas críticas expostas por hooks que ninguém chama — a lógica migrou para os services e os hooks viraram carcaça
 

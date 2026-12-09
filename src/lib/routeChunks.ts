@@ -64,6 +64,7 @@ export const carregadoresPorRota: Record<string, CarregadorDeRota> = {
   "/loja/admin": () => import("../pages/ShopAdmin"),
   "/manager": () => import("../pages/ManagerDashboard"),
   "/memoria": () => import("../pages/MemoryGamePage"),
+  "/minhas-missoes": () => import("../pages/MinhasMissoes"),
   "/memoria/admin": () => import("../pages/MemoryDeckAdminPage"),
   "/mentoria": () => import("../pages/Mentoria"),
   "/pdi": () => import("../pages/Pdi"),

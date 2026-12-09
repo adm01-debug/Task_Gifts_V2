@@ -1,0 +1,199 @@
+import { ArrowRight, CheckCircle2, Target } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Skeleton } from "@/components/ui/skeleton";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageShell } from "@/components/navigation";
+import { cn } from "@/lib/utils";
+import {
+  useCompleteQuest,
+  useMyAssignments,
+  useQuest,
+  useQuestSteps,
+  useUpdateQuestProgress,
+} from "@/hooks/useQuests";
+import type { QuestAssignment } from "@/services/questsService";
+
+function CartaoDaMissao({ atribuicao }: { atribuicao: QuestAssignment }) {
+  const { data: quest } = useQuest(atribuicao.quest_id);
+  const { data: etapas = [] } = useQuestSteps(atribuicao.quest_id);
+  const avancar = useUpdateQuestProgress();
+  const concluir = useCompleteQuest();
+
+  const total = etapas.length;
+  const concluida = !!atribuicao.completed_at;
+  const feitas = concluida ? total : Math.min(atribuicao.current_step, total);
+  const naUltimaEtapa = total > 0 && atribuicao.current_step >= total - 1;
+
+  return (
+    <Card className="glass-card">
+      <CardHeader className="pb-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <span className="text-2xl" aria-hidden>
+              {quest?.icon ?? "📚"}
+            </span>
+            <div className="space-y-1">
+              <CardTitle className="text-base">{quest?.title ?? "Missão indisponível"}</CardTitle>
+              <CardDescription>
+                {quest?.description ?? "Esta missão saiu do ar — fale com quem a atribuiu."}
+              </CardDescription>
+            </div>
+          </div>
+          {concluida ? (
+            <Badge className="shrink-0 bg-success/15 text-success">Concluída</Badge>
+          ) : (
+            <Badge variant="outline" className="shrink-0">
+              +{quest?.xp_reward ?? 0} XP
+            </Badge>
+          )}
+        </div>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="space-y-1">
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <span>
+              {concluida
+                ? "Missão finalizada"
+                : `Etapa ${Math.min(atribuicao.current_step + 1, total || 1)} de ${total || 1}`}
+            </span>
+            <span>{Math.round((feitas / (total || 1)) * 100)}%</span>
+          </div>
+          <Progress
+            aria-label="Progresso da missão"
+            value={(feitas / (total || 1)) * 100}
+            className="h-2"
+          />
+        </div>
+
+        {total > 0 && (
+          <ol className="space-y-2">
+            {etapas.map((etapa, indice) => {
+              const feita = concluida || indice < atribuicao.current_step;
+              const atual = !concluida && indice === atribuicao.current_step;
+              return (
+                <li key={etapa.id} className="flex items-start gap-2 text-sm">
+                  <CheckCircle2
+                    aria-hidden
+                    className={cn(
+                      "mt-0.5 h-4 w-4 shrink-0",
+                      feita ? "text-success" : atual ? "text-primary" : "text-muted-foreground/40",
+                    )}
+                  />
+                  <span className={cn(feita && "line-through text-muted-foreground", atual && "font-medium text-foreground")}>
+                    {etapa.title}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+
+        {!concluida && total > 0 && (
+          naUltimaEtapa ? (
+            <Button
+              className="w-full gap-2"
+              onClick={() => concluir.mutate(atribuicao.id)}
+              disabled={concluir.isPending}
+            >
+              <Target className="h-4 w-4" aria-hidden />
+              {concluir.isPending ? "Concluindo…" : "Concluir missão"}
+            </Button>
+          ) : (
+            <Button
+              variant="outline"
+              className="w-full gap-2"
+              onClick={() =>
+                avancar.mutate({
+                  assignmentId: atribuicao.id,
+                  currentStep: atribuicao.current_step + 1,
+                })
+              }
+              disabled={avancar.isPending}
+            >
+              {avancar.isPending ? "Salvando…" : "Concluir esta etapa"}
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Button>
+          )
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+/**
+ * Lado do colaborador das quests: `useMyAssignments`, `useUpdateQuestProgress` e
+ * `useCompleteQuest` estavam prontos (inclusive o crédito de XP pela RPC
+ * `complete_quest_assignment`) e nenhuma tela os chamava, então a missão
+ * atribuída pelo gestor nunca aparecia nem podia ser concluída.
+ */
+export default function MinhasMissoes() {
+  const { data: atribuicoes = [], isLoading, isError, refetch } = useMyAssignments();
+  const pendentes = atribuicoes.filter((a) => !a.completed_at);
+  const concluidas = atribuicoes.filter((a) => a.completed_at);
+
+  const conteudo = isLoading ? (
+    <div className="grid gap-4 md:grid-cols-2">
+      {[1, 2].map((i) => (
+        <Skeleton key={i} className="h-48 rounded-xl" />
+      ))}
+    </div>
+  ) : isError ? (
+    <Card>
+      <EmptyState
+        variant="error"
+        title="Não foi possível carregar suas missões"
+        description="Tente de novo em alguns instantes."
+        action={{ label: "Tentar novamente", onClick: () => void refetch() }}
+      />
+    </Card>
+  ) : atribuicoes.length === 0 ? (
+    <Card>
+      <EmptyState
+        icon={Target}
+        title="Nenhuma missão atribuída"
+        description="Quando um gestor atribuir uma quest a você, ela aparece aqui com as etapas."
+      />
+    </Card>
+  ) : (
+    <div className="space-y-6">
+      {pendentes.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Em andamento ({pendentes.length})
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {pendentes.map((atribuicao) => (
+              <CartaoDaMissao key={atribuicao.id} atribuicao={atribuicao} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {concluidas.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            Concluídas ({concluidas.length})
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {concluidas.map((atribuicao) => (
+              <CartaoDaMissao key={atribuicao.id} atribuicao={atribuicao} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+
+  return (
+    <PageShell
+      title="Minhas missões"
+      subtitle="Missões que o gestor atribuiu a você"
+      icon={<Target className="h-6 w-6" />}
+    >
+      {conteudo}
+    </PageShell>
+  );
+}

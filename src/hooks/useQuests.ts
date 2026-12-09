@@ -176,7 +176,7 @@ export function useDeleteQuest() {
   return useMutation({
     mutationFn: (id: string) => questsService.delete(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: questKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: questKeys.all });
     },
   });
 }
@@ -188,7 +188,7 @@ export function useArchiveQuest() {
     mutationFn: (id: string) => questsService.archive(id),
     onSuccess: (data) => {
       queryClient.setQueryData(questKeys.detail(data.id), data);
-      queryClient.invalidateQueries({ queryKey: questKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: questKeys.all });
     },
   });
 }
@@ -200,7 +200,7 @@ export function useActivateQuest() {
     mutationFn: (id: string) => questsService.activate(id),
     onSuccess: (data) => {
       queryClient.setQueryData(questKeys.detail(data.id), data);
-      queryClient.invalidateQueries({ queryKey: questKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: questKeys.all });
     },
   });
 }
