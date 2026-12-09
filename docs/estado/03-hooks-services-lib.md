@@ -153,7 +153,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useRBAC.ts` (3h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 21 · `src/components/ExecutiveReportPreferenceToggle.tsx:2` | **T**: role_permissions, roles, user_roles | `src/hooks/useRBAC.ts` · 28 módulos importam | useHasPermission:277 e useCanAccess:282 mortos. Convive com usePermissions.ts (outra implementacao de RBAC, 3 consumidores) — duas fontes de verdade para permissao. |
 | `useReducedMotion.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/PageTransition.tsx:5` | — (sem I/O direto) | `src/hooks/useReducedMotion.ts` · 1 módulos importam | — |
 | `useSalesCampaigns.ts` (2h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 5 · `src/components/prediction/GoalBetDialog.tsx:26` | **T**: campaign_participants, campaign_progress_events, notification_preferences, notifications, profiles_public, sales_campaigns, team_members<br>**RPC**: recalc_campaign_progress, user_wants_in_app_notification<br>**EDGE**: send-campaign-push | `src/hooks/useSalesCampaigns.ts` · 5 módulos importam | — |
-| `useScratchCards.ts` (3h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 2 · `src/pages/ScratchCardPage.tsx:13` | **T**: scratch_cards<br>**RPC**: grant_scratch_card, reveal_scratch_card | `src/hooks/useScratchCards.ts` · 1 módulos importam | useGrantScratchCard:31 morto (RPC grant_scratch_card sem consumidor na UI). |
+| `useScratchCards.ts` (3h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/pages/ScratchCardPage.tsx:13`, `src/hooks/useTrails.ts:5` | **T**: scratch_cards<br>**RPC**: grant_scratch_card, reveal_scratch_card | `src/hooks/useScratchCards.ts` · 2 módulos importam | `useGrantScratchCard:31` agora tem consumidor real: `useCompleteModule` (`useTrails.ts`) concede `training` com `sourceRef = moduleId` na primeira conclusão do módulo, com dedupe no servidor e falha que não desfaz a conclusão. |
 | `useScrollDirection.ts` (2h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/components/mobile/MobileHidingHeader.tsx:4` | — (sem I/O direto) | `src/hooks/useScrollDirection.ts` · 3 módulos importam | — |
 | `useScrollHeader.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 5 · `src/components/mobile/MobilePageLayout.tsx:7` | — (sem I/O direto) | `src/hooks/useScrollHeader.ts` · 5 módulos importam | — |
 | `useSeasonalEvents.ts` (3h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 3 · `src/components/SeasonalEventBanner.tsx:8` | **T**: profiles, seasonal_challenges, seasonal_events, user_seasonal_progress | `src/hooks/useSeasonalEvents.ts` · 2 módulos importam | — |
@@ -253,7 +253,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useUserTodayScores` | src/hooks/useQuizScores.ts:46 |
 | `useHasPermission` | src/hooks/useRBAC.ts:277 |
 | `useCanAccess` | src/hooks/useRBAC.ts:282 |
-| `useGrantScratchCard` | src/hooks/useScratchCards.ts:31 |
+
 | `useCanonicalUrl` | src/hooks/useSEO.ts:143 |
 | `useShouldIndex` | src/hooks/useSEO.ts:151 |
 | `useShopRewardsByCategory` | src/hooks/useShop.ts:33 |
@@ -432,7 +432,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 | `get_auction_summary` | `src/services/auctionService.ts:172` (`summary`) | `useAuctions.ts:42` (`useAuctionSummary:38`) |
 | `get_engagement_cycle_progress` | `src/services/continuousEngagementService.ts:120` | `useContinuousEngagement.ts:28` (`useEngagementProgress:25`) |
 | `get_nine_box_distribution` | `src/services/nineBoxService.ts:108` | `useNineBox.ts:16` (`useNineBoxDistribution:13`) |
-| `grant_scratch_card` | `src/services/scratchCardService.ts:59` | `useScratchCards.ts:35` (`useGrantScratchCard:31`) |
+| `grant_scratch_card` | `src/services/scratchCardService.ts:59` | `hooks/useTrails.ts` (`useCompleteModule` → `training`/`moduleId`), `useScratchCards.ts:35` (`useGrantScratchCard:31`) |
 | `set_opinion_status` | `src/services/opinionsService.ts:115` | `useOpinions.ts:79` (`useSetOpinionStatus:75`) → `OpinionTreatmentDialog` (seletor de situação) |
 | `complete_task_score` | `src/services/positionsService.ts:322` | `usePositions.ts:179` (`useCompleteTaskScore:174`) |
 | `apply_task_penalty` | `src/services/positionsService.ts:358` | `usePositions.ts:214` (`useApplyPenalty:203`) |
