@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4a5be404ff309606cdb04c9e2cb069e94ad66061` (2026-12-09T16:30:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46b49c215279f2e2acb845e21b7f205b8e838dbf` (2026-12-09T17:06:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2199 |
 | arquivos_codigo | 1722 |
-| linhas_codigo | 303007 |
+| linhas_codigo | 303029 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -296,12 +296,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 12 — ex.: src/components/ui/carousel.tsx, src/components/ui/context-menu.tsx, src/components/ui/daily-challenges.tsx
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SidebarFooter, SkeletonList
 - scripts_orfaos: 3 — ex.: scripts/db-tests/esquema-liga.sql, scripts/db-tests/esquema-ponto-no-servidor.sql, scripts/db-tests/ponto-no-servidor.sql
-- env_usadas_nao_declaradas: 3 — ex.: DEV, MODE, NODE_ENV
+- env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14211 nós · 37918 arestas · 1012 comunidades · grafo do commit `4a5be404`
+- 14211 nós · 37918 arestas · 1012 comunidades · grafo do commit `46b49c21`
 - comunidades maiores: card.tsx (297), button.tsx (278), vitest (188), client.ts (180), ManagerDashboard.tsx (148), routeChunks.ts (146), react-router-dom (134), date-fns (125), cn (125), MobileBottomNav.tsx (121), useAuth (119), Mentoria.tsx (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-09 `46b49c2` fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)
 - 2026-12-09 `4a5be40` test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)
 - 2026-12-09 `8e60067` docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)
 - 2026-12-09 `5d6b184` fix(trilhas): modelo existente no catálogo e aviso de fallback na UI (#697)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `b132498` feat(duelos): encerra e paga o premio no servidor (#650)
 - 2026-12-09 `d27a770` fix(db-audit): sai a pendencia de lucky_drop_claims, tabela ja existe no banco (#688)
 - 2026-12-09 `1eec1c6` fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)
-- 2026-12-09 `4e1cca7` fix(ligas): credita XP semanal pelo servidor (#683)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

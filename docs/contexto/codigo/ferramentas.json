@@ -511,6 +511,7 @@
    "DEV",
    "MODE",
    "NODE_ENV",
+   "RLS_TESTS_REQUIRED",
    "VITE_APP_VERSION",
    "VITE_DEPLOYED_EDGE_FUNCTIONS",
    "VITE_ENABLE_ANALYTICS",
@@ -565,7 +566,8 @@
   "usadas_mas_nao_declaradas": [
    "DEV",
    "MODE",
-   "NODE_ENV"
+   "NODE_ENV",
+   "RLS_TESTS_REQUIRED"
   ],
   "secrets_em_workflows": [
    "E2E_EMAIL",

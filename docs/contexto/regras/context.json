@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4a5be404ff309606cdb04c9e2cb069e94ad66061",
+  "sha": "46b49c215279f2e2acb845e21b7f205b8e838dbf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 19:52 UTC",
+  "generated_at": "2026-12-09 20:10 UTC",
   "files_total": 2210,
   "code_files": 2083,
-  "code_lines": 351821
+  "code_lines": 351843
  },
  "version": "1.3.2",
- "facts_hash": "c1b57de12ff0d112",
+ "facts_hash": "e778b5e674aa5cab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58016,7 +58016,7 @@
   {
    "module": "src/test",
    "files": 552,
-   "lines": 69753,
+   "lines": 69775,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61739,6 +61739,10 @@
     "scripts/ai-context/gerar.unit.mjs",
     "supabase/functions/detect-new-device/index.ts"
    ],
+   "RLS_TESTS_REQUIRED": [
+    "src/test/rls.test.ts",
+    "src/test/rpcAccess.test.ts"
+   ],
    "SCRIPT_ONLY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -61914,6 +61918,7 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "src/integrations/supabase/client.ts",
     "src/lib/coletaDeEventos.ts",
+    "src/test/rls.test.ts",
     "src/test/rpcAccess.test.ts",
     "src/test/setup.ts"
    ],
@@ -187332,7 +187337,7 @@
   },
   "src/test/rls.test.ts": {
    "path": "src/test/rls.test.ts",
-   "lines": 77,
+   "lines": 94,
    "is_test": true,
    "tables": [
     {
@@ -187355,11 +187360,14 @@
     ]
    },
    "env": [
+    "RLS_TESTS_REQUIRED",
     "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
-    "Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY"
+    "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY",
+    "[rls.test] RLS_TESTS_REQUIRED=1 mas o ambiente real falta (VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY) — este teste não pode ser pulado em silêncio"
    ],
    "rule_comments": [
     "Lazy initialization to avoid \"supabaseKey is required\" during module load"
@@ -187465,7 +187473,7 @@
   },
   "src/test/rpcAccess.test.ts": {
    "path": "src/test/rpcAccess.test.ts",
-   "lines": 119,
+   "lines": 124,
    "is_test": true,
    "rpc": [
     "get_2fa_status",
@@ -187474,12 +187482,14 @@
     "validate_reset_token"
    ],
    "env": [
+    "RLS_TESTS_REQUIRED",
     "VITE_SUPABASE_ANON_KEY",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
-    "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY"
+    "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY",
+    "[rpcAccess.test] RLS_TESTS_REQUIRED=1 mas o ambiente real falta (VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY) — este teste não pode ser pulado em silêncio"
    ],
    "rule_comments": [
     "Lazy initialization to avoid \"supabaseKey is required\" during module load"
@@ -195557,10 +195567,20 @@
   }
  },
  "git": {
-  "sha": "4a5be404ff309606cdb04c9e2cb069e94ad66061",
+  "sha": "46b49c215279f2e2acb845e21b7f205b8e838dbf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "46b49c2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)",
+    "files": [
+     "src/test/rls.test.ts",
+     "src/test/rpcAccess.test.ts"
+    ]
+   },
    {
     "sha": "4a5be40",
     "date": "2026-12-09",
@@ -195946,23 +195966,12 @@
      "src/test/rankingDepartamentalPorPeriodo.test.tsx",
      "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql"
     ]
-   },
-   {
-    "sha": "2a7b606",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(trilhas): conceder raspadinha na conclusão do módulo (#673)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/hooks/useTrails.ts",
-     "src/test/raspadinhaConclusaoModulo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    8
+    7
    ],
    [
     "docs/estado/02-componentes.md",
@@ -196001,6 +196010,14 @@
     2
    ],
    [
+    "src/test/rls.test.ts",
+    1
+   ],
+   [
+    "src/test/rpcAccess.test.ts",
+    1
+   ],
+   [
     "src/test/telasDiarias177.test.tsx",
     1
    ],
@@ -196030,14 +196047,6 @@
    ],
    [
     "supabase/functions/generate-quiz-questions/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/reward-approval-review/index.ts",
-    1
-   ],
-   [
-    "docs/incidente-migrate-helper.md",
     1
    ]
   ]

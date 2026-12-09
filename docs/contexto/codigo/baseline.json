@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a5be404ff309606cdb04c9e2cb069e94ad66061",
+  "commit": "46b49c215279f2e2acb845e21b7f205b8e838dbf",
   "branch": "main",
-  "data_commit": "2026-12-09T16:30:16-03:00",
+  "data_commit": "2026-12-09T17:06:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "46b49c2",
+    "data": "2026-12-09",
+    "assunto": "fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)"
+   },
    {
     "sha": "4a5be40",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "b922326",
     "data": "2026-12-09",
     "assunto": "chore(docs): marca o 403 do competency-alerts como resolvido (#681)"
-   },
-   {
-    "sha": "66f144b",
-    "data": "2026-12-09",
-    "assunto": "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)"
    }
   ],
-  "arquivos_mudados_7d": 2256,
+  "arquivos_mudados_7d": 2255,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2199,
   "arquivos_codigo": 1722,
-  "linhas_codigo": 303007,
+  "linhas_codigo": 303029,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 552,
-   "linhas": 69753
+   "linhas": 69775
   },
   "src/types": {
    "arquivos": 2,
@@ -668,7 +668,8 @@
   "env_usadas_nao_declaradas": [
    "DEV",
    "MODE",
-   "NODE_ENV"
+   "NODE_ENV",
+   "RLS_TESTS_REQUIRED"
   ],
   "ciclos_de_import": 4,
   "possiveis_segredos_no_codigo": []
