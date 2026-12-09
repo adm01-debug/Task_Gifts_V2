@@ -11474,6 +11474,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Tables"]["attendance_records"]["Row"]
       }
+      achievement_condition_met: {
+        Args: { p_user_id: string; p_key: string }
+        Returns: boolean
+      }
+      unlock_achievement_secure: {
+        Args: { p_key: string }
+        Returns: Json
+      }
       claim_mission_reward: {
         Args: { p_progress_id: string }
         Returns: {

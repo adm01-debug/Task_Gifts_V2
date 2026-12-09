@@ -60,76 +60,37 @@ export const achievementsService = {
     userId: string,
     achievementKey: string
   ): Promise<{ success: boolean; achievement?: Achievement; alreadyUnlocked?: boolean }> {
-    // Check if already unlocked
-    const hasIt = await this.hasAchievement(userId, achievementKey);
-    if (hasIt) {
+    // Quem decide se a conquista foi merecida e o banco (`unlock_achievement_secure`
+    // recalcula a condicao e insere o fato + credito numa transacao). Este servico
+    // so apresenta o resultado. Pendencia 07 de docs/pendencias/_ordem.md.
+    const { data, error } = await supabase.rpc("unlock_achievement_secure", {
+      p_key: achievementKey,
+    });
+
+    if (error) {
+      logger.apiError("Error unlocking achievement", error, "achievementsService");
+      return { success: false };
+    }
+
+    const result = (data ?? {}) as {
+      success?: boolean;
+      reason?: string;
+      alreadyUnlocked?: boolean;
+      achievement?: Achievement;
+    };
+
+    if (result.success && result.achievement) {
+      return { success: true, achievement: result.achievement };
+    }
+
+    if (result.alreadyUnlocked) {
       return { success: false, alreadyUnlocked: true };
     }
 
-    // Get achievement details
-    const { data: achievement, error: achError } = await supabase
-      .from("achievements")
-      .select("*")
-      .eq("key", achievementKey)
-      .maybeSingle();
-
-    if (achError || !achievement) {
-      logger.warn(`Achievement not found: ${achievementKey}`, "achievementsService");
-      return { success: false };
+    if (result.reason === "condition_not_met") {
+      logger.warn(`Condicao nao atingida no servidor: ${achievementKey}`, "achievementsService");
     }
-
-    // Insert user achievement
-    const { error: insertError } = await supabase
-      .from("user_achievements")
-      .insert({
-        user_id: userId,
-        achievement_id: achievement.id,
-      });
-
-    if (insertError) {
-      logger.apiError("Error unlocking achievement", insertError, "achievementsService");
-      return { success: false };
-    }
-
-    // Award XP and coins via RPCs (SECURITY DEFINER) - UPDATE direto em
-    // colunas economicas e bloqueado pela REVOKE table-level da pendencia 02.
-    const xp = achievement.xp_reward ?? 0;
-    const coins = achievement.coin_reward ?? 0;
-
-    if (xp > 0) {
-      const { error: xpError } = await supabase.rpc("add_xp", {
-        p_user_id: userId,
-        p_kind: "achiev",
-        p_source_id: achievementKey,
-      });
-      if (xpError) {
-        logger.apiError("Error awarding achievement XP", xpError, "achievementsService");
-        return { success: false };
-      }
-    }
-
-    if (coins > 0) {
-      const { error: coinsError } = await supabase.rpc("add_coins", {
-        p_user_id: userId,
-        p_kind: "achiev",
-        p_source_id: achievementKey,
-      });
-      if (coinsError) {
-        logger.apiError("Error awarding achievement coins", coinsError, "achievementsService");
-        return { success: false };
-      }
-    }
-
-    // Create notification
-    await supabase.from("notifications").insert({
-      user_id: userId,
-      title: "🏆 Conquista desbloqueada!",
-      message: `Você desbloqueou "${achievement.name}"! +${achievement.xp_reward} XP, +${achievement.coin_reward} moedas`,
-      type: "achievement_unlocked",
-      data: { achievementKey, achievementName: achievement.name },
-    });
-
-    return { success: true, achievement };
+    return { success: false };
   },
 
   async checkComboAchievements(userId: string, multiplier: number): Promise<Achievement | null> {
