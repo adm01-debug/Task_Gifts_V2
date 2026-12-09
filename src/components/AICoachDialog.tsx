@@ -26,11 +26,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
 import { useAICoach } from "@/hooks/useAICoach";
 import { usePublishedTrails } from "@/hooks/useTrails";
-import { useCurrentProfile } from "@/hooks/useProfiles";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -105,8 +102,6 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [activeTab, setActiveTab] = useState<"chat" | "stats">("chat");
   const {
     messages,
     suggestions,
@@ -118,7 +113,6 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
   const { vibrate } = useHaptics();
   const { playClickSound, playXPSound } = useSoundEffects();
   const { data: trails } = usePublishedTrails();
-  const { data: profile } = useCurrentProfile();
   const navigate = useNavigate();
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -153,7 +147,15 @@ export function AICoachDialog({ trigger }: AICoachDialogProps = {}) {
       telemetria.iniciar("mensagem");
       vibrate("light");
       playClickSound();
-      if (await sendMessage(input)) {
+      // O schema aplica o limite de 2000 caracteres e a sanetização antes de
+      // gastar uma chamada à edge function.
+      const validada = aiCoachMessageSchema.safeParse(input);
+      if (!validada.success) {
+        toast.error(validada.error.issues[0]?.message ?? "Mensagem inválida");
+        telemetria.falhou("mensagem");
+        return;
+      }
+      if (await sendMessage(validada.data)) {
         telemetria.enviado();
         setInput("");
       } else {
