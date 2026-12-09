@@ -38,15 +38,15 @@ beforeEach(() => {
 
 describe("auditoria filtrada por acao", () => {
   it("consulta a acao no banco quando uma acao esta escolhida", async () => {
-    const { result } = renderHook(() => useAuditLogsByAction("kudos_sent", 500), { wrapper: envolver() });
+    const { result } = renderHook(() => useAuditLogsByAction("kudos_given", 500), { wrapper: envolver() });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(dep.getByAction).toHaveBeenCalledWith("kudos_sent", 500);
+    expect(dep.getByAction).toHaveBeenCalledWith("kudos_given", 500);
     expect(dep.getRecent).not.toHaveBeenCalled();
   });
 
   it("sem acao escolhida nao consulta nada", () => {
-    const { result } = renderHook(() => useAuditLogsByAction("kudos_sent", 500, false), { wrapper: envolver() });
+    const { result } = renderHook(() => useAuditLogsByAction("kudos_given", 500, false), { wrapper: envolver() });
 
     expect(result.current.fetchStatus).toBe("idle");
     expect(dep.getByAction).not.toHaveBeenCalled();
