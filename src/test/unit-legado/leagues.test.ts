@@ -8,6 +8,7 @@ const mockEq = vi.fn().mockReturnThis();
 const mockSelect = vi.fn().mockReturnThis();
 const mockInsert = vi.fn().mockReturnThis();
 const mockUpdate = vi.fn().mockReturnThis();
+const mockRpc = vi.fn();
 
 vi.mock('../../integrations/supabase/client', () => ({
   supabase: {
@@ -40,6 +41,7 @@ vi.mock('../../integrations/supabase/client', () => ({
         }
       }
     })),
+    rpc: (...args: any[]) => mockRpc(...args),
     auth: {
       getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } }, error: null }),
     },
@@ -52,13 +54,15 @@ describe('leaguesService', () => {
   });
 
   describe('addWeeklyXP', () => {
-    it('should update weekly XP if user league exists', async () => {
-      mockMaybeSingle.mockResolvedValueOnce({ data: { weekly_xp: 100 }, error: null });
-      mockUpdate.mockResolvedValueOnce({ error: null });
+    it('credita pelo servidor em vez de escrever weekly_xp no cliente', async () => {
+      // user_leagues nao tem policy nem GRANT de UPDATE: o read-modify-write
+      // antigo devolvia 0 linhas sem erro e o XP semanal ficava em zero.
+      mockRpc.mockResolvedValueOnce({ data: [{ weekly_xp: 150 }], error: null });
 
       await leaguesService.addWeeklyXP('u1', 50);
-      
-      expect(mockUpdate).toHaveBeenCalledWith({ weekly_xp: 150 });
+
+      expect(mockRpc).toHaveBeenCalledWith('add_league_weekly_xp', { p_user_id: 'u1', p_xp: 50 });
+      expect(mockUpdate).not.toHaveBeenCalled();
     });
   });
 });

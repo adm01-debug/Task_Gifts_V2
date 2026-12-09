@@ -11483,6 +11483,13 @@ export type Database = {
           coin_reward: number
         }[]
       }
+      add_league_weekly_xp: {
+        Args: { p_user_id: string; p_xp: number }
+        Returns: {
+          weekly_xp: number
+          week_start: string
+        }[]
+      }
       add_coins: {
         Args: { p_kind: string; p_source_id: string; p_user_id: string }
         Returns: {

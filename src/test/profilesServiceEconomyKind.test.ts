@@ -12,7 +12,8 @@ const calls: Array<{ fn: string; args: Record<string, unknown> }> = [];
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     rpc: (fn: string, args: Record<string, unknown>) => {
-      calls.push({ fn, args });
+      // addWeeklyXP/duelos usam outras RPCs no mesmo caminho; aqui so as de economia contam.
+      if (fn === "add_xp" || fn === "add_coins") calls.push({ fn, args });
       const row = fn === "add_coins" ? { id: "u1", coins: 10 } : { id: "u1", xp: 10, level: 1 };
       return Promise.resolve({ data: [row], error: null });
     },
