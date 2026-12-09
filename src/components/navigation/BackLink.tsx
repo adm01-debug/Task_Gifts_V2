@@ -1,5 +1,5 @@
 import { memo, type MouseEvent, type ReactNode } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useHapticFeedback } from "@/hooks/useHaptics";
@@ -7,6 +7,7 @@ import { useBreadcrumbLabels } from "@/contexts/BreadcrumbLabelContext";
 import { encontrarRota } from "@/lib/routes";
 import { destinoRegistrado } from "@/lib/voltarPara";
 import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
+import { useViewTransition } from "@/hooks/useViewTransition";
 
 interface BackLinkProps {
   /** Destino do Voltar. Sem ele, usa o pai da tela no manifesto de rotas. */
@@ -34,7 +35,8 @@ export const BackLink = memo(function BackLink({ to, label, children, compacto =
   const { registrados } = useBreadcrumbLabels() ?? {};
   const haptic = useHapticFeedback();
   const { tentarSaida } = useNavigationGuardContext();
-  const navigate = useNavigate();
+  // Voltar entre telas usa a View Transitions API (fallback: navegacao normal).
+  const navigate = useViewTransition();
 
   const rota = encontrarRota(location.pathname)?.rota;
   // `to` explicito da pagina vence; depois a origem registrada ao navegar.
