@@ -2494,7 +2494,7 @@
     "DashboardFooter"
    ],
    "export_default": null,
-   "linhas": 70,
+   "linhas": 75,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -2508,10 +2508,11 @@
     "DashboardHeader"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 320,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAuth",
+    "useCurrentProfile",
     "useHiddenHeader",
     "useIsMobile",
     "useScrollHeader",

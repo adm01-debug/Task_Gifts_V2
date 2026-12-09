@@ -1909,6 +1909,7 @@
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useClickOutside.ts",
+   "src/hooks/useProfiles.ts",
    "src/hooks/useScrollDirection.ts",
    "src/hooks/useScrollHeader.ts",
    "src/hooks/useUserRank.ts",

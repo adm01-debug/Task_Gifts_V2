@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81",
+  "sha": "274a4319d19e763b0fca4a47f83a04e3cb1bb352",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 00:31 UTC",
-  "files_total": 2150,
-  "code_files": 2024,
-  "code_lines": 345350
+  "generated_at": "2026-12-09 00:48 UTC",
+  "files_total": 2151,
+  "code_files": 2025,
+  "code_lines": 345384
  },
  "version": "1.3.2",
- "facts_hash": "bbcc36f9ecc989af",
+ "facts_hash": "cf131d90f15c6cca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -202,7 +202,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 854,
-   ".tsx": 787,
+   ".tsx": 788,
    ".sql": 347,
    ".mjs": 28,
    ".py": 5,
@@ -55970,7 +55970,7 @@
   {
    "module": "src/components",
    "files": 497,
-   "lines": 87561,
+   "lines": 87568,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57148,8 +57148,8 @@
   },
   {
    "module": "src/test",
-   "files": 517,
-   "lines": 66922,
+   "files": 518,
+   "lines": 66949,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61007,6 +61007,7 @@
    ],
    "VITE_APP_VERSION": [
     "src/App.tsx",
+    "src/components/dashboard/DashboardFooter.tsx",
     "src/components/navigation/ScreenFeedback.tsx",
     "src/main.tsx",
     "vite.config.ts"
@@ -97078,6 +97079,18 @@
    {
     "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
     "name": "fecha o painel normalmente quando ele e quem esta aberto"
+   },
+   {
+    "file": "src/test/dadosReaisDashboard.test.tsx",
+    "name": "dashboard sem telemetria fabricada"
+   },
+   {
+    "file": "src/test/dadosReaisDashboard.test.tsx",
+    "name": "o rodapé não inventa latência, segurança nem versão"
+   },
+   {
+    "file": "src/test/dadosReaisDashboard.test.tsx",
+    "name": "o cabeçalho usa o streak do perfil atual"
    },
    {
     "file": "src/test/dailyWager.test.ts",
@@ -151456,14 +151469,17 @@
   },
   "src/components/dashboard/DashboardFooter.tsx": {
    "path": "src/components/dashboard/DashboardFooter.tsx",
-   "lines": 70,
+   "lines": 75,
    "exports": [
     "const DashboardFooter"
+   ],
+   "env": [
+    "VITE_APP_VERSION"
    ]
   },
   "src/components/dashboard/DashboardHeader.tsx": {
    "path": "src/components/dashboard/DashboardHeader.tsx",
-   "lines": 318,
+   "lines": 320,
    "exports": [
     "const DashboardHeader"
    ],
@@ -179461,6 +179477,16 @@
     "fecha o painel normalmente quando ele e quem esta aberto"
    ]
   },
+  "src/test/dadosReaisDashboard.test.tsx": {
+   "path": "src/test/dadosReaisDashboard.test.tsx",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "dashboard sem telemetria fabricada",
+    "o rodapé não inventa latência, segurança nem versão",
+    "o cabeçalho usa o streak do perfil atual"
+   ]
+  },
   "src/test/dailyWager.test.ts": {
    "path": "src/test/dailyWager.test.ts",
    "lines": 212,
@@ -192564,10 +192590,22 @@
   }
  },
  "git": {
-  "sha": "ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81",
+  "sha": "274a4319d19e763b0fca4a47f83a04e3cb1bb352",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "274a431",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/dashboard/DashboardFooter.tsx",
+     "src/components/dashboard/DashboardHeader.tsx",
+     "src/test/dadosReaisDashboard.test.tsx"
+    ]
+   },
    {
     "sha": "ce6133e",
     "date": "2026-12-08",
@@ -192936,21 +192974,12 @@
      "src/components/ui/dialog.tsx",
      "src/test/rodapeFixoFormulario162.test.tsx"
     ]
-   },
-   {
-    "sha": "96e07fe",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(test): timeout realista no teste de movimento reduzido (#626)",
-    "files": [
-     "src/test/movimentoReduzido.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    2
+    3
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -193025,7 +193054,7 @@
     2
    ],
    [
-    "src/components/manager/SuccessionPanel.tsx",
+    "src/components/dashboard/DashboardFooter.tsx",
     1
    ]
   ]

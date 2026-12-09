@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81` (2026-12-08T21:27:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `274a4319d19e763b0fca4a47f83a04e3cb1bb352` (2026-12-08T21:43:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1639), SQL (347), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1640), SQL (347), Markdown (67), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2139 |
-| arquivos_codigo | 1671 |
-| linhas_codigo | 297767 |
+| arquivos_total | 2140 |
+| arquivos_codigo | 1672 |
+| linhas_codigo | 297801 |
 | rotas | 91 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 244 |
 | migrations | 335 |
 | cron_jobs | 41 |
-| testes | 545 |
+| testes | 546 |
 | workflows | 7 |
 | scripts | 33 |
 | docs_md | 67 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (459), src/pages (88), src/contexts (6)
 - hooks: src/hooks (151), src/components (23), src/contexts (6)
 - servicos_logica: src/lib (145), src/services (108), src/integrations (3)
-- testes: co-localizado (*.test) (518), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (519), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (10), scripts/ci (7), scripts/db-audit (4)
@@ -298,20 +298,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13936 nós · 37063 arestas · 1001 comunidades · grafo do commit `ce6133ef`
-- comunidades maiores: lucide-react (332), button.tsx (278), react (277), react-router-dom (236), badge.tsx (144), profilesService.ts (134), vitest (119), @testing-library/react (109), AdminPanel.tsx (109), cn (98), App.tsx (96), contracts/index.ts (93)
+- 13938 nós · 37071 arestas · 964 comunidades · grafo do commit `274a4319`
+- comunidades maiores: lucide-react (368), button.tsx (307), Mentoria.tsx (210), vitest (203), react (188), date-fns (157), useRBAC (140), cn (136), ref_node_fs (133), react-router-dom (131), App.tsx (117), Shop.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- src/App.tsx (32)
+- src/App.tsx (31)
 - src/pages/Shop.tsx (27)
 - src/components/mobile/MobileBottomNav.tsx (23)
 - src/components/navigation/PageShell.tsx (23)
 - src/pages/Checkins.tsx (17)
-- src/pages/Profile.tsx (17)
 - src/pages/QuestBuilder.tsx (17)
 - src/components/MobileDrawer.tsx (16)
+- src/pages/Profile.tsx (16)
 - src/components/GlobalSearch.tsx (15)
 - src/index.css (14)
 - src/pages/IncidentMetrics.tsx (14)
@@ -389,6 +389,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-08 `274a431` fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)
 - 2026-12-08 `ce6133e` fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)
 - 2026-12-08 `048a763` fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)
 - 2026-12-08 `9e0b956` fix(manager): exibir travessao em vez de null% na conclusao media (#645)
@@ -403,7 +404,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `9c9208e` fix(drift): ledger aplica create/drop na ordem do texto da migration
 - 2026-12-08 `f7437fd` ci(deploy): deploy de edge functions so depois de deno e CI verdes (etapa 176) (#604)
 - 2026-12-08 `15a579a` fix(loja): promocao esgotada nao cobra preco cheio em silencio (etapa 1) (#561)
-- 2026-12-08 `12f1168` chore(db): tira ux_events, ux_feedback e ux_flow_events das migrations pendentes (#637)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

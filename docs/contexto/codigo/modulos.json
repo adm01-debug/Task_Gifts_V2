@@ -3261,7 +3261,7 @@
    "modulo": "components/dashboard",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 970,
+   "linhas": 977,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3528,6 +3528,7 @@
    "env": [
     "DEV",
     "NODE_ENV",
+    "VITE_APP_VERSION",
     "VITE_DEPLOYED_EDGE_FUNCTIONS",
     "VITE_ENABLE_ANALYTICS",
     "VITE_SENTRY_DSN",
@@ -15438,7 +15439,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 517,
+   "testes": 518,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

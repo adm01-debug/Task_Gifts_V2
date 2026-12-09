@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ce6133ef6b8344fcdbe3a4d6a10ef79059f90c81",
+  "commit": "274a4319d19e763b0fca4a47f83a04e3cb1bb352",
   "branch": "main",
-  "data_commit": "2026-12-08T21:27:37-03:00",
+  "data_commit": "2026-12-08T21:43:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "274a431",
+    "data": "2026-12-08",
+    "assunto": "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)"
+   },
    {
     "sha": "ce6133e",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "9570a9f",
     "data": "2026-12-07",
     "assunto": "feat: resgata o lote G do anexo A (pre-commit, SEO, X do toast, chunk por pacote) (#630)"
-   },
-   {
-    "sha": "31531fd",
-    "data": "2026-12-07",
-    "assunto": "fix(deps): unzipper 0.12.5 fecha o Zip Slip que derrubou a CI (#629)"
    }
   ],
-  "arquivos_mudados_7d": 2194,
+  "arquivos_mudados_7d": 2195,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 66
+    "mudancas": 65
    },
    {
     "pasta": "src/components/mobile",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/App.tsx",
-    "mudancas": 32
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "src/pages/Shop.tsx",
@@ -218,15 +218,15 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 17
-   },
-   {
     "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 17
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 16
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 16
    },
    {
@@ -282,10 +282,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 11
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/EngagementReports.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/ExecutiveDashboard.tsx",
     "mudancas": 11
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2139,
-  "arquivos_codigo": 1671,
-  "linhas_codigo": 297767,
+  "arquivos_total": 2140,
+  "arquivos_codigo": 1672,
+  "linhas_codigo": 297801,
   "rotas": 91,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 244,
   "migrations": 335,
   "cron_jobs": 41,
-  "testes": 545,
+  "testes": 546,
   "workflows": 7,
   "scripts": 33,
   "docs_md": 67
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 497,
-   "linhas": 87561
+   "linhas": 87568
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 517,
-   "linhas": 66922
+   "arquivos": 518,
+   "linhas": 66949
   },
   "src/types": {
    "arquivos": 2,

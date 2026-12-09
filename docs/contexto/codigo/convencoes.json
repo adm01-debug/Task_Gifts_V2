@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (518)",
+   "co-localizado (*.test) (519)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dashboard): remover telemetria fabricada do rodape e usar o streak real no cabecalho (#648)",
    "fix(gestor): cards de sucessao sem cor e competencias sobre a organizacao inteira (#647)",
    "fix(ui): ligar os tres botoes sem handler (BI exportar, ligas analisar, risco ver detalhes) (#646)",
    "fix(manager): exibir travessao em vez de null% na conclusao media (#645)",
-   "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)",
-   "docs(estado): storybook build quebrado verificado (10.6.9 e 11.0.3) (#642)"
+   "fix(edge): ai-coach no piso de funcoes deployadas (recurso invisivel em producao) (#644)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

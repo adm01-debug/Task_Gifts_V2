@@ -3615,7 +3615,7 @@
     "useSoundEffects"
    ],
    "canais_realtime": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "usado_por_arquivos": [
     "src/components/AICoachDialog.tsx",
     "src/components/AnalyticsWidget.tsx",
@@ -3639,14 +3639,14 @@
     "src/components/admin/PositionsManager.tsx",
     "src/components/admin/UsersManager.tsx",
     "src/components/certifications/CertificateActions.tsx",
+    "src/components/dashboard/DashboardHeader.tsx",
     "src/components/feedback/FeedbackRequestForm.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
     "src/components/manager/ManagerConsolidatedDashboard.tsx",
     "src/components/manager/TeamCompetencyDashboard.tsx",
     "src/components/prediction/OracleLeaderboard.tsx",
     "src/components/sidebar/SidebarUserStats.tsx",
-    "src/hooks/useAICoach.ts",
-    "src/hooks/useShop.ts"
+    "src/hooks/useAICoach.ts"
    ],
    "coberto_por_testes": 3
   },
