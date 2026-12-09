@@ -54,3 +54,13 @@ export function useCampaignImports(campaignId: string | undefined) {
     isReverting: revertMut.isPending,
   };
 }
+
+/** Linhas de um lote — usado para mostrar o que foi recusado e por quê. */
+export function useCampaignImportRows(importId: string | null, onlyErrors = true) {
+  return useQuery({
+    queryKey: ["campaign-import-rows", importId, onlyErrors],
+    queryFn: () => campaignImportService.listRows(importId!, onlyErrors),
+    enabled: !!importId,
+    staleTime: 1000 * 60,
+  });
+}

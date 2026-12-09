@@ -1,13 +1,14 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { History, RotateCcw } from "lucide-react";
+import { AlertTriangle, History, RotateCcw } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useCampaignImports } from "@/hooks/useCampaignImports";
 import { useState } from "react";
 import type { CampaignImport } from "@/services/campaignImportService";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { CampaignImportErrorsDialog } from "@/components/campaigns/CampaignImportErrorsDialog";
 
 const STATUS_LABEL: Record<CampaignImport["status"], { label: string; variant: "default" | "secondary" | "destructive" | "outline" }> = {
   pending: { label: "Pendente", variant: "outline" },
@@ -25,6 +26,7 @@ export interface CampaignImportHistoryProps {
 export function CampaignImportHistory({ campaignId, canManage }: CampaignImportHistoryProps) {
   const { imports, isLoading, revert, isReverting } = useCampaignImports(campaignId);
   const [reverterLote, setReverterLote] = useState<CampaignImport | null>(null);
+  const [loteComErros, setLoteComErros] = useState<CampaignImport | null>(null);
 
   if (isLoading || imports.length === 0) return null;
 
@@ -50,6 +52,17 @@ export function CampaignImportHistory({ campaignId, canManage }: CampaignImportH
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant={status.variant}>{status.label}</Badge>
+                  {imp.error_rows > 0 && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="gap-2"
+                      onClick={() => setLoteComErros(imp)}
+                    >
+                      <AlertTriangle className="h-4 w-4 text-warning-strong" aria-hidden="true" />
+                      Ver erros
+                    </Button>
+                  )}
                   {canManage && imp.status === "applied" && (
                     <Button
                       variant="ghost"
@@ -81,6 +94,11 @@ export function CampaignImportHistory({ campaignId, canManage }: CampaignImportH
           onCancel={() => setReverterLote(null)}
           loading={isReverting}
         />
+
+      <CampaignImportErrorsDialog
+        lote={loteComErros}
+        onOpenChange={(aberto) => { if (!aberto) setLoteComErros(null); }}
+      />
   </>
   );
 }
