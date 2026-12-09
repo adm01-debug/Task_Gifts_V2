@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1143,
- "arestas": 5318,
+ "nos": 1142,
+ "arestas": 5320,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -230,8 +230,6 @@
   "src/components/ui/weekly-goals-tracker.tsx",
   "src/constants/texts.ts",
   "src/hooks/useMinimoVisivel.ts",
-  "src/hooks/usePullToRefresh.ts",
-  "src/hooks/useViewTransition.ts",
   "src/lib/auctionEngine.ts",
   "src/lib/bossAlerts.ts",
   "src/lib/bossAutoHooks.ts",

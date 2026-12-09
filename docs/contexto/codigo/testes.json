@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 582,
+ "total": 583,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 570
+  "unit": 571
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 555
+   "arquivos": 556
   },
   {
    "padrao": "outro",
@@ -5053,6 +5053,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/viewTransitionNavegacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/hooks/useViewTransition.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/test/vocabularioUnico.test.ts",
    "tipo": "unit",
    "linhas": 51,
@@ -5577,6 +5586,7 @@
   "src/hooks/useTypePreferences.ts": 1,
   "src/hooks/useUnsavedChanges.ts": 1,
   "src/hooks/useUrlState.ts": 2,
+  "src/hooks/useViewTransition.ts": 1,
   "src/hooks/useWeeklyChallenge.ts": 1,
   "src/i18n/rotasDoMenu.ts": 1,
   "src/i18n/translations.ts": 3,
@@ -6021,7 +6031,6 @@
    "src/hooks/usePermissions.ts",
    "src/hooks/usePositions.ts",
    "src/hooks/usePredictionMarkets.ts",
-   "src/hooks/usePullToRefresh.ts",
    "src/hooks/usePulseSurveys.ts",
    "src/hooks/usePurchaseGovernance.ts",
    "src/hooks/usePushDevice.ts",
@@ -6049,7 +6058,6 @@
    "src/hooks/useTradingCards.ts",
    "src/hooks/useTwoFactor.ts",
    "src/hooks/useUserRank.ts",
-   "src/hooks/useViewTransition.ts",
    "src/hooks/useWagerAdmin.ts",
    "src/hooks/useWagerIntegrityReviews.ts",
    "src/hooks/useWarLeadership.ts",

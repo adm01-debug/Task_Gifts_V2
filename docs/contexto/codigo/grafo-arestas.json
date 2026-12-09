@@ -362,6 +362,7 @@
    "src/hooks/useRBAC.ts",
    "src/hooks/useShop.ts",
    "src/hooks/useTrails.ts",
+   "src/hooks/useViewTransition.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts"
   ],
@@ -2558,6 +2559,7 @@
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useHaptics.ts",
+   "src/hooks/useViewTransition.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts",
    "src/lib/voltarPara.ts"

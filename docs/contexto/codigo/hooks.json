@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 180,
+ "total": 179,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -3654,27 +3654,6 @@
    "coberto_por_testes": 3
   },
   {
-   "arquivo": "src/hooks/usePullToRefresh.ts",
-   "hooks_exportados": [
-    "usePullToRefresh"
-   ],
-   "linhas": 83,
-   "dominio": "hooks",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useRef",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/usePulseSurveys.ts",
    "hooks_exportados": [
     "usePulseSurveys"
@@ -4868,7 +4847,7 @@
    "hooks_exportados": [
     "useViewTransition"
    ],
-   "linhas": 25,
+   "linhas": 34,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4877,9 +4856,12 @@
     "useNavigate"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/GlobalSearch.tsx",
+    "src/components/navigation/BackLink.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useWagerAdmin.ts",

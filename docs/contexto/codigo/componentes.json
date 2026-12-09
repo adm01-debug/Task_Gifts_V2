@@ -3360,7 +3360,7 @@
     "GlobalSearch"
    ],
    "export_default": null,
-   "linhas": 385,
+   "linhas": 386,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
@@ -3372,7 +3372,8 @@
     "usePublishedTrails",
     "useQuests",
     "useRBAC",
-    "useShopRewards"
+    "useShopRewards",
+    "useViewTransition"
    ],
    "tabelas": [],
    "edges": [],
@@ -4208,12 +4209,13 @@
     "BackLink"
    ],
    "export_default": null,
-   "linhas": 105,
+   "linhas": 107,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useBreadcrumbLabels",
     "useHapticFeedback",
-    "useNavigationGuardContext"
+    "useNavigationGuardContext",
+    "useViewTransition"
    ],
    "tabelas": [],
    "edges": [],

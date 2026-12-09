@@ -613,6 +613,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -1173,6 +1174,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -1615,7 +1617,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 913
+   "arquivos_puxados": 914
   },
   {
    "protegida": false,
@@ -2257,6 +2259,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -2793,6 +2796,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -3220,7 +3224,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -3803,6 +3807,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -4339,6 +4344,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -4766,7 +4772,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -5349,6 +5355,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -5885,6 +5892,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -6312,7 +6320,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -6353,7 +6361,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -6363,7 +6372,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "security_alerts"
@@ -6382,7 +6392,7 @@
     "long",
     "short"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": false,
@@ -6421,7 +6431,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -6431,7 +6442,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [],
    "rpcs": [],
@@ -6443,7 +6455,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -6485,7 +6497,8 @@
     "useSearchParams",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -6495,7 +6508,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "executive_monthly_reports",
@@ -6513,7 +6527,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -6560,7 +6574,8 @@
     "useSearchParams",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -6575,7 +6590,8 @@
     "useNavigationGuardContext",
     "useOverlayHistory",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "sla_targets"
@@ -6591,7 +6607,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -7174,6 +7190,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -7710,6 +7727,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -8137,7 +8155,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -8181,7 +8199,8 @@
     "useSearchParams",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8193,7 +8212,8 @@
     "useNavigationGuardContext",
     "useOverlayHistory",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "postmortem_actions",
@@ -8208,7 +8228,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -8247,7 +8267,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8257,7 +8278,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [],
    "rpcs": [],
@@ -8269,7 +8291,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -8312,7 +8334,8 @@
     "useSearchParams",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8322,7 +8345,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "runbook_executions"
@@ -8339,7 +8363,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -8419,7 +8443,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8429,7 +8454,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [],
    "rpcs": [
@@ -8443,7 +8469,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -8644,7 +8670,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8656,7 +8683,8 @@
     "useNavigationGuardContext",
     "useOverlayHistory",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "security_alerts",
@@ -8673,7 +8701,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -8712,7 +8740,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8722,7 +8751,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [],
    "rpcs": [
@@ -8736,7 +8766,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -8779,7 +8809,8 @@
     "useSoundFeedback",
     "useSoundSettings",
     "useState",
-    "useTelemetriaDeVoltarDoNavegador"
+    "useTelemetriaDeVoltarDoNavegador",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -8793,7 +8824,8 @@
     "useSmartBack",
     "useSoundFeedback",
     "useSoundSettings",
-    "useTelemetriaDeVoltarDoNavegador"
+    "useTelemetriaDeVoltarDoNavegador",
+    "useViewTransition"
    ],
    "tabelas": [
     "webhook_subscriptions"
@@ -8809,7 +8841,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -9392,6 +9424,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -9928,6 +9961,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -10355,7 +10389,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -10938,6 +10972,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -11474,6 +11509,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -11901,7 +11937,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -12484,6 +12520,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -13020,6 +13057,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -13447,7 +13485,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -14030,6 +14068,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -14566,6 +14605,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -14993,7 +15033,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -15615,6 +15655,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -16151,6 +16192,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -16578,7 +16620,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -17161,6 +17203,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -17697,6 +17740,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -18124,7 +18168,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -18331,7 +18375,8 @@
     "useState",
     "useTheme",
     "useTransitionPredictionMarket",
-    "useUpdateProfile"
+    "useUpdateProfile",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -18377,7 +18422,8 @@
     "useSoundSettings",
     "useTheme",
     "useTransitionPredictionMarket",
-    "useUpdateProfile"
+    "useUpdateProfile",
+    "useViewTransition"
    ],
    "tabelas": [
     "audit_logs",
@@ -18449,7 +18495,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 121
   },
   {
    "protegida": false,
@@ -18496,7 +18542,8 @@
     "useSoundFeedback",
     "useSoundSettings",
     "useState",
-    "useTheme"
+    "useTheme",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -18512,7 +18559,8 @@
     "useSoundEffects",
     "useSoundFeedback",
     "useSoundSettings",
-    "useTheme"
+    "useTheme",
+    "useViewTransition"
    ],
    "tabelas": [
     "audit_logs",
@@ -18565,7 +18613,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,
@@ -18605,7 +18653,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -18616,7 +18665,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "audit_logs",
@@ -18664,7 +18714,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -18707,7 +18757,8 @@
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -18720,7 +18771,8 @@
     "useHapticFeedback",
     "useNavigationGuardContext",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "campaign_participants",
@@ -18738,7 +18790,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": false,
@@ -19321,6 +19373,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -19857,6 +19910,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -20284,7 +20338,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -20867,6 +20921,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -21403,6 +21458,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -21830,7 +21886,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -22413,6 +22469,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -22949,6 +23006,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -23376,7 +23434,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -23959,6 +24017,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -24495,6 +24554,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -24922,7 +24982,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -25505,6 +25565,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -26041,6 +26102,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -26468,7 +26530,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -27051,6 +27113,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -27587,6 +27650,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -28014,7 +28078,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -28597,6 +28661,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -29133,6 +29198,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -29560,7 +29626,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -30143,6 +30209,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -30679,6 +30746,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -31106,7 +31174,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -31689,6 +31757,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -32225,6 +32294,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -32652,7 +32722,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -33235,6 +33305,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -33771,6 +33842,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -34198,7 +34270,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -34781,6 +34853,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -35317,6 +35390,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -35744,7 +35818,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -35791,7 +35865,8 @@
     "useSeasonalEventDetail",
     "useSoundFeedback",
     "useSoundSettings",
-    "useState"
+    "useState",
+    "useViewTransition"
    ],
    "hooks_locais": [
     "useAccessibility",
@@ -35807,7 +35882,8 @@
     "useNavigationGuardContext",
     "useSeasonalEventDetail",
     "useSoundFeedback",
-    "useSoundSettings"
+    "useSoundSettings",
+    "useViewTransition"
    ],
    "tabelas": [
     "audit_logs",
@@ -35849,7 +35925,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,
@@ -36432,6 +36508,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -36968,6 +37045,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -37395,7 +37473,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -38063,6 +38141,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -38599,6 +38678,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -39026,7 +39106,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -39648,6 +39728,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -40184,6 +40265,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -40611,7 +40693,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -41194,6 +41276,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -41730,6 +41813,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -42157,7 +42241,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -42740,6 +42824,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -43276,6 +43361,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -43703,7 +43789,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -44286,6 +44372,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -44822,6 +44909,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -45249,7 +45337,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -45832,6 +45920,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -46368,6 +46457,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -46795,7 +46885,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -47378,6 +47468,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -47914,6 +48005,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -48341,7 +48433,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -48924,6 +49016,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -49460,6 +49553,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -49887,7 +49981,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -50470,6 +50564,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -51006,6 +51101,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -51433,7 +51529,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -52016,6 +52112,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -52552,6 +52649,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -52979,7 +53077,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -53562,6 +53660,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -54098,6 +54197,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -54525,7 +54625,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -55108,6 +55208,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -55644,6 +55745,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -56071,7 +56173,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -56654,6 +56756,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -57190,6 +57293,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -57617,7 +57721,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -58200,6 +58304,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -58736,6 +58841,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -59163,7 +59269,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -59746,6 +59852,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -60282,6 +60389,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -60709,7 +60817,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -61292,6 +61400,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -61828,6 +61937,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -62255,7 +62365,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -62838,6 +62948,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -63374,6 +63485,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -63801,7 +63913,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -64384,6 +64496,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -64920,6 +65033,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -65347,7 +65461,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -65930,6 +66044,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -66466,6 +66581,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -66893,7 +67009,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -67476,6 +67592,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -68012,6 +68129,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -68439,7 +68557,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -69022,6 +69140,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -69558,6 +69677,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -69985,7 +70105,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -70568,6 +70688,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -71104,6 +71225,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -71531,7 +71653,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -72114,6 +72236,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -72650,6 +72773,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -73077,7 +73201,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -73660,6 +73784,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -74196,6 +74321,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -74623,7 +74749,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -75206,6 +75332,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -75742,6 +75869,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -76169,7 +76297,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -76752,6 +76880,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -77288,6 +77417,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -77715,7 +77845,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -78298,6 +78428,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -78834,6 +78965,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -79261,7 +79393,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -79844,6 +79976,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -80380,6 +80513,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -80807,7 +80941,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -81429,6 +81563,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -81965,6 +82100,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -82392,7 +82528,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -82975,6 +83111,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -83511,6 +83648,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -83938,7 +84076,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -84660,6 +84798,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -85196,6 +85335,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -85623,7 +85763,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -86206,6 +86346,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -86742,6 +86883,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -87169,7 +87311,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -87752,6 +87894,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -88288,6 +88431,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -88715,7 +88859,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -89298,6 +89442,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -89834,6 +89979,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -90261,7 +90407,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": true,
@@ -90844,6 +90990,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -91380,6 +91527,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -91807,7 +91955,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -92390,6 +92538,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -92926,6 +93075,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -93353,7 +93503,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -93936,6 +94086,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -94472,6 +94623,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -94899,7 +95051,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 843
+   "arquivos_puxados": 844
   },
   {
    "protegida": false,
@@ -95483,6 +95635,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -96019,6 +96172,7 @@
     "useUserStreak",
     "useUserTaskStats",
     "useUserTodayScores",
+    "useViewTransition",
     "useWagerBudgetSettings",
     "useWagerHistory",
     "useWagerIntegrityReviewEvents",
@@ -96446,7 +96600,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,

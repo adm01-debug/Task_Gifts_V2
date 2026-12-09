@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1796843852412,
+        "updated_at": 1796848838775,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785958694074,
@@ -335,9 +335,9 @@
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 46
+        "version": 48
       },
       {
         "created_at": 1785958695900,
@@ -371,9 +371,9 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1796843852412,
+        "updated_at": 1796848838775,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1795376892642,
@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796847820138,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 77
+        "version": 79
       },
       {
         "created_at": 1795376894026,
@@ -395,9 +395,9 @@
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 44
+        "version": 46
       },
       {
         "created_at": 1794660085774,
@@ -419,9 +419,9 @@
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 16
       },
       {
         "created_at": 1785958701509,
@@ -443,9 +443,9 @@
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 53
+        "version": 55
       },
       {
         "created_at": 1785958699480,
@@ -455,9 +455,9 @@
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 50
+        "version": 52
       },
       {
         "created_at": 1785958705268,
@@ -479,9 +479,9 @@
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 44
+        "version": 46
       },
       {
         "created_at": 1794660101904,
@@ -503,9 +503,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796843852412,
+        "updated_at": 1796848838775,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1794660106179,
@@ -527,9 +527,9 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796843852412,
+        "updated_at": 1796848838775,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1795376906295,
@@ -539,9 +539,9 @@
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796844470005,
+        "updated_at": 1796849671123,
         "verify_jwt": "[REDACTED]",
-        "version": 44
+        "version": 46
       },
       {
         "created_at": 1795365661833,

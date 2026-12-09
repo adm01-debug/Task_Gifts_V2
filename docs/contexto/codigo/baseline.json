@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "062a6d19ae78fdfcc0f98e14cb0c225f1c7768f9",
+  "commit": "30c494a616b7145947ab8ad7c984b4a65c0cd465",
   "branch": "main",
-  "data_commit": "2026-12-09T17:22:58-03:00",
+  "data_commit": "2026-12-09T17:53:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "30c494a",
+    "data": "2026-12-09",
+    "assunto": "feat(ux): liga a View Transitions no Voltar e na busca (#704)"
+   },
    {
     "sha": "062a6d1",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "247f806",
     "data": "2026-12-09",
     "assunto": "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)"
-   },
-   {
-    "sha": "c28eb5e",
-    "data": "2026-12-09",
-    "assunto": "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)"
    }
   ],
-  "arquivos_mudados_7d": 2256,
+  "arquivos_mudados_7d": 2257,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/components/campaigns",
@@ -211,22 +211,22 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 16
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
    },
    {
@@ -234,11 +234,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
-    "mudancas": 13
+    "arquivo": "src/index.css",
+    "mudancas": 14
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 13
    },
    {
@@ -312,19 +312,19 @@
  "contagens": {
   "arquivos_total": 2200,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303103,
+  "linhas_codigo": 303099,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
   "componentes": 563,
-  "hooks": 180,
+  "hooks": 179,
   "edge_functions": 22,
   "tabelas": 245,
   "migrations": 341,
   "cron_jobs": 42,
-  "testes": 582,
+  "testes": 583,
   "workflows": 7,
   "scripts": 35,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88443
+   "linhas": 88446
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 155,
-   "linhas": 17810
+   "arquivos": 154,
+   "linhas": 17736
   },
   "src/i18n": {
    "arquivos": 2,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 553,
-   "linhas": 69815
+   "arquivos": 554,
+   "linhas": 69882
   },
   "src/types": {
    "arquivos": 2,
