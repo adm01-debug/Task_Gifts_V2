@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Activity, FileText } from "lucide-react";
+import { Activity, FileText, History } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -11,6 +12,8 @@ import { Pagination, PaginationContent, PaginationItem, PaginationNext, Paginati
 import { useLocation, useSearchParams } from "react-router-dom";
 import { AuditAction } from "@/hooks/useAudit";
 import { EmptyState } from "@/components/ui/empty-state";
+import { Button } from "@/components/ui/button";
+import { AuditEntityHistoryDialog, type EntidadeDaAuditoria } from "@/components/audit/AuditEntityHistoryDialog";
 
 const actionLabels: Record<AuditAction, string> = {
   user_signup: "Cadastro", user_login: "Login", profile_update: "Atualização de Perfil",
@@ -139,6 +142,7 @@ interface AuditTableProps {
 }
 
 export function AuditTable({ logs, isLoading, atualizando = false, getUserName }: AuditTableProps) {
+  const [alvoDoHistorico, setAlvoDoHistorico] = useState<EntidadeDaAuditoria | null>(null);
   if (isLoading) {
     return (
       <Card className="border-border/50">
@@ -188,6 +192,7 @@ export function AuditTable({ logs, isLoading, atualizando = false, getUserName }
                   <TableHead className="w-[180px]">Ação</TableHead>
                   <TableHead className="w-[120px]">Entidade</TableHead>
                   <TableHead>Detalhes</TableHead>
+                  <TableHead className="w-[110px]">Histórico</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -198,6 +203,21 @@ export function AuditTable({ logs, isLoading, atualizando = false, getUserName }
                     <TableCell><Badge variant="outline" className={`text-xs ${actionColors[log.action] || ""}`}>{actionLabels[log.action] || log.action}</Badge></TableCell>
                     <TableCell><span className="text-sm text-muted-foreground">{log.entity_type}</span></TableCell>
                     <TableCell className="text-xs text-muted-foreground max-w-[200px] truncate">{log.entity_id || "-"}</TableCell>
+                    <TableCell>
+                      {log.entity_id ? (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-7 gap-1 px-2 text-xs"
+                          onClick={() => setAlvoDoHistorico({ entityType: log.entity_type, entityId: log.entity_id as string })}
+                        >
+                          <History className="h-3.5 w-3.5" />
+                          Ver
+                        </Button>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">-</span>
+                      )}
+                    </TableCell>
                   </motion.tr>
                 ))}
               </TableBody>
@@ -205,6 +225,13 @@ export function AuditTable({ logs, isLoading, atualizando = false, getUserName }
           </ScrollArea>
         )}
       </CardContent>
+      {alvoDoHistorico && (
+        <AuditEntityHistoryDialog
+          alvo={alvoDoHistorico}
+          onOpenChange={(aberto) => { if (!aberto) setAlvoDoHistorico(null); }}
+          getUserName={getUserName}
+        />
+      )}
     </Card>
   );
 }
