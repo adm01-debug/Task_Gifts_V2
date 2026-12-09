@@ -139,22 +139,23 @@ export const DashboardTabs = memo(function DashboardTabs({
   );
 });
 
+const TAB_INICIAL = "overview";
+
+/** A aba salva é lida no inicializador do estado — antes o `setActiveTab` rodava
+ * dentro de um `useState(() => …)` usado como `useEffect`, atualizando estado
+ * durante a renderização. */
+const lerAbaSalva = () => {
+  const salva = localStorage.getItem("dashboard_active_tab");
+  return salva && tabs.some(t => t.id === salva) ? salva : TAB_INICIAL;
+};
+
 export const useDashboardTabs = () => {
-  const [activeTab, setActiveTab] = useState("overview");
-  
+  const [activeTab, setActiveTab] = useState(lerAbaSalva);
+
   const handleTabChange = useCallback((tabId: string) => {
     setActiveTab(tabId);
-    // Salvar preferência
     localStorage.setItem("dashboard_active_tab", tabId);
   }, []);
-
-  // Carregar preferência salva
-  useState(() => {
-    const saved = localStorage.getItem("dashboard_active_tab");
-    if (saved && tabs.some(t => t.id === saved)) {
-      setActiveTab(saved);
-    }
-  });
 
   return { activeTab, handleTabChange, tabs };
 };
