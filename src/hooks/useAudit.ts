@@ -19,11 +19,24 @@ export function useAuditLogsByUser(userId: string, limit = 50) {
   });
 }
 
-export function useAuditLogsByAction(action: AuditAction, limit = 50) {
+export function useAuditLogsByAction(action: AuditAction, limit = 50, enabled = true) {
   return useQuery({
     queryKey: auditKeys.byAction(action),
     queryFn: () => auditService.getByAction(action, limit),
+    enabled,
+    // Mesma semantica de `useRecentAuditLogs` (etapa 66): trocar de filtro
+    // mantem as linhas antigas esmaecidas ate a nova consulta chegar.
+    placeholderData: keepPreviousData,
   });
+}
+
+/** `atualizando` da consulta por acao: igual ao das versoes de recentes/periodo. */
+export function useAuditLogsByActionComAtualizacao(action: AuditAction, limit = 500, enabled = true) {
+  const consulta = useAuditLogsByAction(action, limit, enabled);
+  return {
+    ...consulta,
+    atualizando: consulta.isFetching && consulta.isPlaceholderData,
+  };
 }
 
 export function useAuditLogsByEntity(entityType: string, entityId: string, limit = 50) {
