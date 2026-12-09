@@ -64,7 +64,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useAnnouncements.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 2 · `src/components/AnnouncementsBoard.tsx:13` | **T**: announcement_reactions, announcement_reads, announcements<br>**RPC**: increment_announcement_views | `src/hooks/useAnnouncements.ts` · 2 módulos importam | — |
 | `useAttendance.ts` (8h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 13 · `src/components/AttendanceModule.tsx:18` | **T**: attendance_records, attendance_settings, attendance_streaks | `src/hooks/useAttendance.ts` · 2 módulos importam | useTeamAttendance:120 morto. |
 | `useAuctions.ts` (10h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 9 · `src/pages/AuctionsPage.tsx:8` | **T**: auction_admin_events, auction_bids, auctions<br>**RPC**: cancel_auction, close_auction, create_auction_draft, get_auction_summary, place_auction_bid, publish_auction | `src/hooks/useAuctions.ts` · 6 módulos importam | useAuctionSummary:38 morto (RPC get_auction_summary sem consumidor). |
-| `useAudit.ts` (4h/3⬛) | 🟨 IMPLEMENTADO_PARCIAL | 3 · `src/components/profile/ProfileActivityTimeline.tsx:5` | **T**: audit_logs | `src/hooks/useAudit.ts` · 5 módulos importam | 3/4 mortos: useAuditLogsByUser:12, useAuditLogsByAction:20, useAuditLogsByEntity:27. Filtros de auditoria por usuario/acao/entidade não chegam a ser usados apesar de AuditFilters.tsx existir. |
+| `useAudit.ts` (4h/2⬛) | 🟨 IMPLEMENTADO_PARCIAL | 4 · `src/components/profile/ProfileActivityTimeline.tsx:5` | **T**: audit_logs | `src/hooks/useAudit.ts` · 5 módulos importam | 2/4 mortos: useAuditLogsByAction:20, useAuditLogsByEntity:27. useAuditLogsByUser:12 alimenta a atividade recente do perfil; filtro por ação passa pelo `getRecent` da tela de auditoria. |
 | `useAuth.tsx` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 96 · `src/App.tsx:22` | — (sem I/O direto) | `src/hooks/useAuth.tsx` · 97 módulos importam | — |
 | `useAutoChallenges.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/AutoChallengesWidget.tsx:18` | **T**: profiles, profiles_public, user_challenges<br>**RPC**: get_my_profile_private | `src/hooks/useAutoChallenges.ts` · 1 módulos importam | — |
 | `useAvatar.ts` (5h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 9 · `src/components/ProfileAvatarSection.tsx:6` | **T**: avatar_items, profiles, user_avatar_config, user_avatar_items | `src/hooks/useAvatar.ts` · 4 módulos importam | — |
@@ -588,7 +588,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 
 `duelsService.completeDuel` (`:319`) ·
 `leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
-`auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) · `src/hooks/useAudit.ts:useAuditLogsByUser/useAuditLogsByAction` (hooks sem consumidor) ·
+`auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) ·
 `campaignImportService.resolveParsed` (`:85`, duplicata de `resolveWithDirectory` — só o teste chama) · `campaignImportService.listRows` (`:195`).
 `aiCourseBuilderService.listMyJobs` **saiu** desta lista: virou o histórico de gerações do diálogo de trilha por IA.
 `checkinsService.getCheckinHistory` **saiu** desta lista: virou o histórico de 1:1 no detalhe do check-in.
@@ -666,12 +666,17 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   linha com `entity_id` ganhou o botão "Ver" (coluna **Histórico**) que abre
   `AuditEntityHistoryDialog` (`src/components/audit/AuditEntityHistoryDialog.tsx`) com todos os eventos
   daquela entidade (data, ação e autor), com carregando, vazio explícito e erro com "Tentar novamente".
+- **Atividade recente do perfil**: `useAuditLogsByUser` (`src/hooks/useAudit.ts:12` → `getByUserId`) deixou de
+  ser órfão. A timeline lia `useRecentAuditLogs(10)` — os 10 eventos mais recentes do sistema inteiro — e
+  filtrava por usuário no cliente, então quase sempre mostrava "Sem registros detectados". Agora pede ao
+  servidor os 20 últimos eventos do próprio usuário e o "Expandir log completo" (só admin) abre
+  `/audit?usuario=<id>`, já coberto pelo filtro `usuario` que a tela lê da URL.
 - **Auditoria**: os dois métodos órfãos foram ligados. `getByDateRange` (`auditService.ts:129`) é
   consultado pela tela de auditoria quando `de` e `ate` estão preenchidos (`useAuditLogsByDateRange`
   em `src/hooks/useAudit.ts`), porque `getRecent(500)` só alcança os 500 últimos eventos e um período
   antigo aparecia vazio. `logProfileUpdate` (`:221`) roda em `profilesService.update` (`:181`), que lê
-  o perfil antes e registra apenas os campos que mudaram. Restam os hooks `useAuditLogsByUser`,
-  `useAuditLogsByAction` e `useAuditLogsByEntity` sem consumidor.
+  o perfil antes e registra apenas os campos que mudaram. Restam os hooks `useAuditLogsByAction` e
+  `useAuditLogsByEntity` sem consumidor (`useAuditLogsByUser` foi ligado, ver "Atividade recente do perfil").
 - **Feedback 360**: resolvido — `feedback360Service.ts` **removido** (0 importadores; o 360 real é
   `feedbackService.ts` → `/feedback`). Restam as tabelas `feedback_evaluations`,
   `feedback_questions` e `feedback_results` (schema B), **sem nenhum consumidor** e com

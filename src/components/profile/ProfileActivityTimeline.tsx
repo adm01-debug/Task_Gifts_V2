@@ -2,7 +2,9 @@ import { motion } from "framer-motion";
 import { Zap, TrendingUp, Target, Trophy, Heart, Flame, Star, ChevronRight, Activity, Shield, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useRecentAuditLogs } from "@/hooks/useAudit";
+import { useAuditLogsByUser } from "@/hooks/useAudit";
+import { useRBAC } from "@/hooks/useRBAC";
+import { useNavigate } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { cn } from "@/lib/utils";
@@ -29,8 +31,11 @@ const colorClasses: Record<string, string> = {
 };
 
 export function ProfileActivityTimeline({ userId }: { userId?: string }) {
-  const { data: auditLogs = [], isLoading } = useRecentAuditLogs(10);
-  const userLogs = auditLogs.filter(log => log.user_id === userId);
+  // Antes buscava os 10 eventos mais recentes do sistema inteiro e filtrava
+  // pelo usuário aqui: o log de atividade quase sempre aparecia vazio.
+  const { data: userLogs = [], isLoading } = useAuditLogsByUser(userId ?? "", 20);
+  const { isAdmin } = useRBAC();
+  const navigate = useNavigate();
 
   const ContentWrapper = ({ children, title }: { children: React.ReactNode, title: string }) => (
     <motion.div 
@@ -165,13 +170,16 @@ export function ProfileActivityTimeline({ userId }: { userId?: string }) {
         })}
       </div>
       
-      <motion.button 
-        whileHover={{ x: 5 }}
-        className="mt-8 flex items-center gap-2 text-caption font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors duration-300 group"
-      >
-        Expandir log completo
-        <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-      </motion.button>
+      {isAdmin && userId ? (
+        <motion.button
+          whileHover={{ x: 5 }}
+          onClick={() => navigate(`/audit?usuario=${encodeURIComponent(userId)}`)}
+          className="mt-8 flex items-center gap-2 text-caption font-black uppercase tracking-[0.3em] text-muted-foreground hover:text-primary transition-colors duration-300 group"
+        >
+          Expandir log completo
+          <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+        </motion.button>
+      ) : null}
     </ContentWrapper>
   );
 }
