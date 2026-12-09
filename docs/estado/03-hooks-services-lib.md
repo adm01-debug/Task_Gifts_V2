@@ -519,7 +519,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | campaignTeamsService | 🟨 | `src/hooks/useCampaignTeams.ts`, `useCampaignTeamsDashboard.ts`, `CampaignTeamSplitTrail.tsx` | T: campaign_teams, campaign_team_members, campaign_team_split_batches, campaign_team_split_entries; V: profiles_public; RPC: recalc_campaign_teams, award_campaign_team_split, revert_campaign_team_split | `src/services/campaignTeamsService.ts:108,114,135,157,175,184,203,213,224,241,250,261,270,278,295,314` | `const db = supabase as any` (`:108`). 5 catches devolvem `[]`/Map vazio (`:122,142,167,196,287,304`) — erro de RLS vira "sem equipes". `listMembers` (`:184`) ignora erro do fetch de perfis |
 | celebrationsService | 🟨 | `src/hooks/useCelebrations.ts` | T: celebrations, profiles | `src/services/celebrationsService.ts:35,54,73,87,109,119,173` | `updateProfileDates` (`:102`) e `generateAnnualCelebrations` (`:120`) agora têm gatilho: `src/components/profile/MyCelebrationDatesCard.tsx` (card de datas no perfil) e `useCelebrations` (gera o ano corrente uma vez por sessão). `getCelebrationIcon` (`:189`) agora tem chamador: `src/components/admin/CelebrationManager.tsx` (cartões de estatística `:243` e cartão individual `:277`) |
 | certificationsService | 🟨 | `src/pages/CertificateVerify.tsx`, `src/components/CertificationsPanel.tsx`, `CertificateActions.tsx`, `src/hooks/useCertifications.ts` | T: certifications, user_certifications, team_members; RPC: verify_certificate | `src/services/certificationsService.ts:52,64,75,84,102,129,158,171,203,220,294,297,308,317,327,357` | **N+1 severo**: `getTeamCertificationStatus` (`:315-332`) faz 2 queries por membro e **rebusca a lista de certificações obrigatórias dentro do loop** (`:326`). Subquery `await` dentro do `.eq()` (`:296-303`). `validity_months * 30 dias` (`:167`) aproxima mês como 30 dias |
-| checkinsService | ✅ | `src/pages/Checkins.tsx`, `src/hooks/useCheckins.ts`, `CheckinCard.tsx`, `CheckinDetailDialog.tsx` | T: checkin_templates, checkins | `src/services/checkinsService.ts:58,74,92,113,131,156,177,195` | `.or()` com interpolação de string (`:76,94`) — valor vem de `auth.getUser()`, risco baixo. `getCheckinHistory` (`:193`) sem chamador |
+| checkinsService | ✅ | `src/pages/Checkins.tsx`, `src/hooks/useCheckins.ts`, `CheckinCard.tsx`, `CheckinDetailDialog.tsx` | T: checkin_templates, checkins | `src/services/checkinsService.ts:58,74,92,113,131,156,177,195` | `.or()` com interpolação de string (`:76,94`) — valor vem de `auth.getUser()`, risco baixo. `getCheckinHistory` (`:193`) deixou de ser órfão: `useCheckinHistory` (novo) alimenta `CheckinHistoryPanel`, que o detalhe do check-in em `/checkins` renderiza com os 1:1 concluídos daquela pessoa |
 | churnPredictionService | ✅ | `src/components/ChurnPredictionPanel.tsx`, `src/hooks/useChurnPrediction.ts` | Edge: **churn-prediction** (→ `https://openrouter.ai/api/v1/chat/completions`) | `src/services/churnPredictionService.ts:34` | Sem fallback/mock — falha propaga corretamente |
 | climateSurveyService | 🟩 | **CRUD vivo**: consumido por `src/hooks/useClimateSurveys.ts` (157L, 12 hooks), que serve `src/pages/ClimateSurveys.tsx:109` e `src/pages/ClimateSurveyAdmin.tsx:42` | T: climate_surveys, climate_survey_questions, climate_survey_responses, climate_question_answers, climate_pillar_scores | `src/services/climateSurveyService.ts:81,99,113,127,142,156,180,213,239`; hook: `src/hooks/useClimateSurveys.ts:6,13,21,29,37,45,61,78,94,110,131,138` | `submitResponse` (`:192`) agora chama a RPC atômica `climate_submit_response` (`:199`) — não há mais resposta órfã em 2 passos. `getPillarScores` (`:239`) descarta linhas com `response_count = 0` |
 | comboService | 🟨 | `src/components/ComboIndicator.tsx`, `ComboHistory.tsx`, `src/hooks/useCombo.ts`, `attendanceService`, `kudosService` | T: user_combos | `src/services/comboService.ts:29,47,115,141` | **`registerAction` (`:90-134`) é read-modify-write** no cliente: duas ações concorrentes leem o mesmo `actions_count` e o multiplicador/bônus de XP é contado duas vezes. `:122` `new Date().toISOString() || ""` — `\|\|` inútil |
@@ -591,7 +591,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 `auditService.log` (`:53`, usado por `attendanceService` e `kudosService`) · `src/hooks/useAudit.ts:useAuditLogsByUser/useAuditLogsByAction/useAuditLogsByEntity` (hooks sem consumidor) ·
 `announcementsService.updateAnnouncement` (`:138`) · `aiCourseBuilderService.listMyJobs` (`:78`) ·
 `campaignImportService.resolveParsed` (`:85`) · `campaignImportService.listRows` (`:195`) ·
-`checkinsService.getCheckinHistory` (`:193`) · `departmentWarAdminService.buildDraftFrom` (`:194`).
+`departmentWarAdminService.buildDraftFrom` (`:194`).
 `feedbackService.getFeedbackResponse` (`:424`) **saiu** desta lista na PR #132: virou o guard de idempotência do `submitFeedback`.
 
 ### Hooks mortos que ainda importam serviços do lote
@@ -667,6 +667,12 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   `achievement`, `promotion`) nos mapas de cor/rótulo e nos cartões de estatística, então `work_anniversary`
   aparecia sem rótulo/cor/ícone e os cartões nunca contavam nada. Corrigido para os 4 tipos reais
   (`birthday | work_anniversary | milestone | custom`), com ícone vindo de `celebrationsService.getCelebrationIcon`.
+
+- **Histórico de 1:1**: `checkinsService.getCheckinHistory` (`:193`) existia sem chamador — o gestor
+  abria o check-in e não via nada do histórico da pessoa. Passou a alimentar `useCheckinHistory`
+  (`src/hooks/useCheckins.ts`) e o `CheckinHistoryPanel` dentro do detalhe do check-in em `/checkins`:
+  lista os 1:1 concluídos do colaborador (data, humor com nome para leitor de tela e nota), exclui o
+  próprio check-in aberto, tem estado de carregando, vazio e erro com "Tentar novamente".
 
 ### 5. N+1 em escala de produção nos painéis de gestão
 

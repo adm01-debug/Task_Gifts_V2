@@ -24,6 +24,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { MobilePageLayout } from "@/components/mobile";
  import { PageShell } from "@/components/navigation";
 import { CheckinCard, getStatusBadge, moodEmojis } from "@/components/checkins/CheckinCard";
+import { CheckinHistoryPanel } from "@/components/checkins/CheckinHistoryPanel";
 
 /** Nome de cada nivel de humor, na mesma ordem de `moodEmojis`. */
 const nomesDeHumor = ["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"];
@@ -202,6 +203,7 @@ export default function Checkins() {
                 <div className="flex gap-2"><Input id="checkins-5" placeholder="Nova ação..." value={newActionItem} onChange={(e) => setNewActionItem(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleAddActionItem()} /><Button onClick={handleAddActionItem} size="icon" aria-label="Adicionar item de ação"><Plus className="h-4 w-4" /></Button></div>
               </div>
               {selectedCheckin.notes && <div><span className="text-sm font-medium leading-none">Notas</span><p className="text-sm text-muted-foreground mt-1">{selectedCheckin.notes}</p></div>}
+              <CheckinHistoryPanel employeeId={selectedCheckin.employee_id} excludeId={selectedCheckin.id} />
               {selectedCheckin.status !== "completed" && (
                 <div className="space-y-2">
                   {isOffline && <p className="text-xs font-bold text-warning">Sem conexão: conclua quando a internet voltar.</p>}
