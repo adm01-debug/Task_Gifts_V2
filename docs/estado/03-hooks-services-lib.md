@@ -594,20 +594,22 @@ sem nenhuma marcação de estimativa:
 
 ### 2. Economia de XP/moedas mutada no cliente por read-modify-write
 
-Quatro serviços do lote debitam/creditam saldo lendo e reescrevendo pelo PostgREST, sem RPC atômica e
-sem `CHECK` de saldo no update — o oposto do padrão correto que `auctionService`, `luckyWheelService`,
-`boardTrailService`, `dailyWagerService` e `lightningQuizService` já adotam (RPC `SECURITY DEFINER` +
-`dedupeKey`):
+Três dos quatro serviços do lote foram migrados para RPC atômica. Resta **um** read-modify-write, no
+mesmo padrão que `auctionService`, `luckyWheelService`, `boardTrailService`, `dailyWagerService` e
+`lightningQuizService` já adotam (RPC `SECURITY DEFINER` + `dedupeKey`):
 
-- `src/services/avatarService.ts` — **resolvido**: `purchaseItem`/`unlockItem` agora só chamam a RPC
+- `src/services/avatarService.ts` — **resolvido**: `purchaseItem`/`unlockItem` só chamam a RPC
   `unlock_avatar_item`, que aplica o desbloqueio, cobra o `price_coins` real e grava a coleção na mesma
   transação (`supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql`); a policy de
-  INSERT livre em `user_avatar_items` foi removida. Os três abaixo seguem abertos.
-- `src/services/achievementsService.ts:95-109` — `update xp: profile.xp + reward`.
-- `src/services/comboService.ts:90-134` — `registerAction` incrementa `actions_count` a partir de um
-  valor lido antes; sob concorrência o multiplicador de combo (até 3,0×) é aplicado duas vezes.
-- `src/services/leaguesService.ts:249-259` — `addWeeklyXP` (agora chamado por `profilesService.addXp`) lê
+  INSERT livre em `user_avatar_items` foi removida e `spend_coins` foi revogado de `authenticated`.
+- `src/services/achievementsService.ts` — **resolvido**: `unlockAchievement` não regrava `profiles.xp`;
+  credita por `add_xp`/`add_coins` com `kind: "achiev"` e `source_id: achievementKey`.
+- `src/services/comboService.ts` — **resolvido**: `registerAction` não grava mais em `user_combos`; o
+  contador e o multiplicador são decididos dentro de `economy_credit` (20261232060000) e o serviço só
+  devolve o estado do dia para a UI.
+- `src/services/leaguesService.ts:236-263` — `addWeeklyXP` (chamado por `profilesService.addXp`) lê
   `weekly_xp` e regrava `lido + xpAmount`; dois créditos simultâneos do mesmo usuário perdem uma soma.
+  Único read-modify-write de economia que restou.
 
 ### 3. Auditoria falha em silêncio absoluto
 
