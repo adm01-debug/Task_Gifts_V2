@@ -40,6 +40,7 @@ const dep = vi.hoisted(() => ({
   notifyXpGain: vi.fn(() => Promise.resolve()),
   notifyLevelUp: vi.fn(() => Promise.resolve()),
   addWeeklyXP: vi.fn(() => Promise.resolve()),
+  atualizarProgressoDoUsuario: vi.fn(() => Promise.resolve()),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
@@ -52,6 +53,9 @@ vi.mock("@/services/notificationsService", () => ({
 }));
 vi.mock("@/services/leaguesService", () => ({
   leaguesService: { addWeeklyXP: dep.addWeeklyXP },
+}));
+vi.mock("@/services/duelsService", () => ({
+  duelsService: { atualizarProgressoDoUsuario: dep.atualizarProgressoDoUsuario },
 }));
 
 beforeEach(() => {
@@ -203,6 +207,8 @@ describe("profilesService — XP", () => {
     }]);
     expect(dep.logXpGain).toHaveBeenCalledWith("u1", 30, "checkin");
     expect(dep.addWeeklyXP).toHaveBeenCalledWith("u1", 30);
+    // O placar do duelo usa o XP total já creditado, não o delta.
+    expect(dep.atualizarProgressoDoUsuario).toHaveBeenCalledWith("u1", 130);
     expect(dep.notifyXpGain).toHaveBeenCalled();
     expect(dep.logLevelUp).toHaveBeenCalledWith("u1", 2, 3);
     expect(dep.notifyLevelUp).toHaveBeenCalledWith("u1", 3);
@@ -229,6 +235,7 @@ describe("profilesService — XP", () => {
     expect(r.earned).toBe(0);
     expect(dep.notifyXpGain).not.toHaveBeenCalled();
     expect(dep.addWeeklyXP).not.toHaveBeenCalled();
+    expect(dep.atualizarProgressoDoUsuario).not.toHaveBeenCalled();
   });
 
   it("addXp usa kind quest e 'sem_evento' por padrão", async () => {

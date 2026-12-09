@@ -4,6 +4,7 @@ import type { Tables, TablesInsert, TablesUpdate } from "@/integrations/supabase
 import { notificationsService } from "./notificationsService";
 import { auditService } from "./auditService";
 import { leaguesService } from "./leaguesService";
+import { duelsService } from "./duelsService";
 
 export type Profile = Tables<"profiles">;
 export type ProfileInsert = TablesInsert<"profiles">;
@@ -214,6 +215,9 @@ export const profilesService = {
       // Sem isso `user_leagues.weekly_xp` ficava em 0 e o ranking de ligas
       // nunca refletia a atividade da semana.
       leaguesService.addWeeklyXP(id, earned).catch(() => {});
+      // E alimenta o placar dos duelos em andamento do usuário (row.xp é o
+      // total já creditado). Sem isso o duelo ficava 0 × 0 até o encerramento.
+      duelsService.atualizarProgressoDoUsuario(id, row.xp).catch(() => {});
     }
 
     if (leveledUp) {

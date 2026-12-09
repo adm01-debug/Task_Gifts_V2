@@ -274,6 +274,27 @@ export const duelsService = {
     return { ...data, status: data.status as DirectDuel["status"] };
   },
 
+  /**
+   * Leva o XP atual para TODOS os duelos em andamento do usuário.
+   *
+   * Sem este gatilho `challenger_xp_gained`/`opponent_xp_gained` nunca saíam de
+   * zero: o card mostrava 0 × 0 e a barra ficava em 50/50 durante todo o duelo.
+   * Chamado a cada crédito de XP (best-effort: falha aqui não derruba o crédito).
+   */
+  async atualizarProgressoDoUsuario(userId: string, currentXp: number): Promise<void> {
+    const { data, error } = await supabase
+      .from("direct_duels")
+      .select("id, challenger_id, opponent_id")
+      .eq("status", "active")
+      .or(`challenger_id.eq.${userId},opponent_id.eq.${userId}`);
+
+    if (error) throw error;
+
+    for (const duelo of data ?? []) {
+      await this.updateDuelProgress(duelo.id, userId, currentXp);
+    }
+  },
+
   async updateDuelProgress(duelId: string, userId: string, currentXp: number): Promise<void> {
     const { data: duel } = await supabase
       .from("direct_duels")

@@ -530,7 +530,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | departmentWarService | ✅ | `src/pages/DepartmentWarPage.tsx`, `src/hooks/useDepartmentWars.ts` | T: department_wars, department_war_metrics, department_war_contributions; RPC: get_department_war_standings, get_department_war_feed, settle_department_war, sync_department_war_headcount | `src/services/departmentWarService.ts:103,119,139,161,179,200,215` | — |
 | departmentsService | ✅ | `src/components/admin/DepartmentsManager.tsx`, `DepartmentDialogs.tsx`, `src/hooks/useDepartments.ts` | T: departments, team_members | `src/services/departmentsService.ts:16,26,37,48,59,71,81,91,106,116` | — |
 | developmentPlanService | 🟨 | `src/components/MyDevelopmentPlanWidget.tsx`, `DevelopmentPlanManager.tsx`, `PlanDetailView.tsx`, `src/hooks/useDevelopmentPlans.ts` | T: development_plans, development_plan_actions, competencies | `src/services/developmentPlanService.ts:79,97,106,126,137,149,167,185,197,207,228` | `PRIORITY_COLORS` (`:69-74`) usa cores Tailwind cruas (`bg-gray-100`…), contrariando o padrão de token semântico adotado em `actionPlansService.ts:67-73`. `:212` `.or()` com interpolação de `departmentId` vindo do chamador — sem sanitização |
-| duelsService | 🟨 | `src/components/duels/DuelCard.tsx`, `src/hooks/useDuels.ts` | T: direct_duels, profiles | `src/services/duelsService.ts:43,58,74,86,103,117,139,147,167,176,186,204,216,228,238,249,258,277,300` | **`completeDuel` (`:247`) e `updateDuelProgress` (`:226`) não têm nenhum chamador** → duelos são criados/aceitos mas **nunca são resolvidos**; `xp_reward`/`coin_reward` nunca são creditados (não há nenhum crédito no serviço). Toda a lógica de vencedor roda no cliente com `update` direto (`:276-287`) — qualquer participante pode se declarar vencedor |
+| duelsService | 🟨 | `src/components/duels/DuelCard.tsx`, `src/hooks/useDuels.ts` | T: direct_duels, profiles | `src/services/duelsService.ts:52,83,112,142,175,213,225,237,284,298,319,364` | **`updateDuelProgress` (`:298`) roda dentro de `atualizarProgressoDoUsuario` (`:284`), chamada por `profilesService.addXp` (`:220`)** → o placar `challenger_xp_gained`/`opponent_xp_gained` andava zerado e o `DuelCard` ficava em 50/50 até o fim. **`completeDuel` (`:319`) segue sem chamador** — o encerramento com pagamento passou para a RPC `settle_duel` (PR #650); a lógica de vencedor no cliente (`:276-287` antes da mudança) continua sendo o caminho ativo até a migration entrar |
 | engagementDiagnosticsService | ✅ | `src/pages/ClimateDiagnostics.tsx`, `src/hooks/useEngagementDiagnostics.ts`, `useNr1Risk.ts`, `nr1RiskService`, 6 componentes | RPC: get_engagement_overview, get_engagement_pillar_scores, get_engagement_factor_scores, get_engagement_nps, get_engagement_nps_history, get_engagement_pillar_correlations, get_engagement_pillar_benchmark | `src/services/engagementDiagnosticsService.ts:104,113,122,131,146,159,175` | Anonimato imposto no banco (`MIN_RESPONDENTS` `:12` é só rótulo de UI) |
 | engagementReportsService | 🟨 | `src/hooks/useEngagementReports.ts` | T: trail_enrollments, quest_assignments, departments, team_members, attendance_records, module_progress, custom_quests, user_certifications, profiles | `src/services/engagementReportsService.ts:114,185,246,306,357,397` | **Números inventados** (detalhe em "Achados graves"): `rating` fabricado por fórmula (`:306`), abandono = 30% arbitrário (`:114`), 15 min por atividade (`:246,357`), fallback `2.5h` (`:185`), piso artificial de 10 no score (`:397`). Além disso: 4 queries × N meses (`:80-106`), 4 queries por departamento (`:132-178`), 2 queries × 7 dias (`:229-242`), 1 query por quest (`:323-327`) |
 | enpsService | 🟨 | `src/hooks/useENPS.ts` | T: enps_surveys, enps_responses, engagement_snapshots; RPC: calculate_enps_score, generate_engagement_snapshot | `src/services/enpsService.ts:69,86,91,107,132,143,155,164,180,191,203,233,251,262` | **N+1**: `getSurveys` (`:84-100`) dispara 1 count + 1 RPC por pesquisa; `getActiveSurveyForUser` (`:272-277`) faz 1 query por pesquisa dentro do loop. Duas fontes concorrentes de eNPS: RPC `calculate_enps_score` (`:92`) e cálculo local (`:215`) — podem divergir. `hasResponded` só uso interno |
@@ -586,7 +586,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 
 ### Métodos mortos confirmados (0 chamadores internos e externos)
 
-`duelsService.completeDuel` (`:247`) · `duelsService.updateDuelProgress` (`:226`) ·
+`duelsService.completeDuel` (`:319`) ·
 `leaguesService.getPromotionZone` (`:265`) · `leaguesService.getDemotionZone` (`:290`) ·
 `celebrationsService.getCelebrationIcon` (`:189`) ·
 `auditService.getByDateRange` (`:124`) · `auditService.logProfileUpdate` (`:199`) ·
@@ -647,9 +647,10 @@ auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanc
   os eventos reais ao dano: `trailsService.completeModule`, `positionsService.completeTaskScore`,
   `attendanceService.checkIn` e `quizService.saveScore`; cada um golpeia com dedupe por evento
   (`fonte:sourceId`), então repetir o evento não soma dano de novo.
-- **Duelos**: `duelsService.completeDuel` (`:247`) e `updateDuelProgress` (`:226`) sem chamador —
-  duelos ficam eternamente `active`, e `xp_reward`/`coin_reward` (`:16-17`) nunca são pagos por
-  nenhum caminho do serviço.
+- **Duelos**: `duelsService.completeDuel` (`:319`) sem chamador — duelos ficam eternamente `active`,
+  e `xp_reward`/`coin_reward` nunca são pagos por nenhum caminho do serviço. O placar em andamento
+  foi resolvido: `updateDuelProgress` (`:298`) roda em `atualizarProgressoDoUsuario` (`:284`),
+  disparada por `profilesService.addXp` (`:220`).
 - **Feedback 360**: resolvido — `feedback360Service.ts` **removido** (0 importadores; o 360 real é
   `feedbackService.ts` → `/feedback`). Restam as tabelas `feedback_evaluations`,
   `feedback_questions` e `feedback_results` (schema B), **sem nenhum consumidor** e com
