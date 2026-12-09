@@ -95,7 +95,7 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useDuels.ts` (8h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 8 · `src/pages/Duels.tsx:18` | **T**: direct_duels, profiles | `src/hooks/useDuels.ts` · 3 módulos importam | — |
 | `useEngagementDiagnostics.ts` (7h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 7 · `src/pages/ClimateDiagnostics.tsx:22` | **RPC**: get_engagement_factor_scores, get_engagement_nps, get_engagement_nps_history, get_engagement_overview, get_engagement_pillar_benchmark, get_engagement_pillar_correlations, get_engagement_pillar_scores | `src/hooks/useEngagementDiagnostics.ts` · 1 módulos importam | — |
 | `useEngagementReports.ts` (7h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 9 · `src/pages/EngagementReports.tsx:16` | **T**: attendance_records, custom_quests, departments, module_progress, profiles, quest_assignments, team_members, trail_enrollments, user_certifications | `src/hooks/useEngagementReports.ts` · 2 módulos importam | — |
-| `useENPS.ts` (11h/1⬛) | 🟨 IMPLEMENTADO_PARCIAL | 12 · `src/components/admin/ENPSDashboard.tsx:30` | **T**: engagement_snapshots, enps_responses, enps_surveys<br>**RPC**: calculate_enps_score, generate_engagement_snapshot | `src/hooks/useENPS.ts` · 4 módulos importam | useENPSSurvey:13 morto. |
+| `useENPS.ts` (11h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 12 · `src/components/admin/ENPSDashboard.tsx:30` | **T**: engagement_snapshots, enps_responses, enps_surveys<br>**RPC**: calculate_enps_score, generate_engagement_snapshot | `src/hooks/useENPS.ts` · 4 módulos importam | `useENPSSurvey:13` chega ao detalhe da pesquisa (`SurveyDetailView`, título e período) e `useUpdateENPSSurvey:67` às ações de status do card (publicar/encerrar/reabrir/arquivar) em `admin/enps/ENPSSubComponents.tsx`. |
 | `useExecutiveMetrics.ts` (3h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 6 · `src/pages/ExecutiveDashboard.tsx:21` | **RPC**: get_department_metrics, get_executive_metrics, get_monthly_trends | `src/hooks/useExecutiveMetrics.ts` · 2 módulos importam | — |
 | `useFeedback.ts` (1h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 1 · `src/components/ui/button.tsx:7` | — (sem I/O direto) | `src/hooks/useFeedback.ts` · 1 módulos importam | — |
 | `useFeedback360.ts` (2h/0⬛) | ✅ IMPLEMENTADO_TOTAL | 4 · `src/components/admin/FeedbackCycleManager.tsx:24` | **T**: feedback_cycles, feedback_requests, feedback_responses | `src/hooks/useFeedback360.ts` · 4 módulos importam | `useFeedbackSummary:132` (novo) alimenta o resumo do avaliado em `pages/Feedback.tsx`; o `createRequestMutation:41` agora tem `onError` com toast — antes uma criação de pedido recusada pela RLS falhava em silêncio — e propaga o retorno `FeedbackRequest \| null` do serviço (a linha inserida pode ser invisível pela policy de SELECT sem ser erro), enquanto o form só oferece as relações compatíveis com o `cycle_type` do ciclo. |
@@ -225,7 +225,6 @@ Legenda da 1ª coluna: `(Nh/M⬛)` = N hooks exportados, M deles sem chamador.
 | `useSetManager` | src/hooks/useDepartments.ts:114 |
 | `useUpdateDepartmentWar` | src/hooks/useDepartmentWars.ts:145 |
 | `useCreateCompetency` | src/hooks/useDevelopmentPlans.ts:130 |
-| `useENPSSurvey` | src/hooks/useENPS.ts:13 |
 | `useHighPotentials` | src/hooks/useHighPotentials.ts:5 |
 | `useTopHighPotentials` | src/hooks/useHighPotentials.ts:13 |
 | `useI18nContext` | src/hooks/useI18n.ts:152 |

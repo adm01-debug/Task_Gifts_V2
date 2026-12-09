@@ -2,7 +2,16 @@ import { useState } from "react";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { format, differenceInDays, addDays } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ThumbsUp, ThumbsDown, Minus, Eye, Trash2 } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Minus, Eye, Trash2, MoreHorizontal, Send, Lock, Archive, RotateCcw } from "lucide-react";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,9 +33,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
+  useENPSSurvey,
   useENPSSurveyStats,
   useENPSResponses,
   useCreateENPSSurvey,
+  useUpdateENPSSurvey,
 } from "@/hooks/useENPS";
 import {
   PieChart,
@@ -121,10 +132,10 @@ export function CreateSurveyForm({
         </div>
         <div className="space-y-2">
           <Label htmlFor="e-n-p-s-sub-components-3">Departamento (opcional)</Label>
-          <Select value={departmentId} onValueChange={setDepartmentId}>
+          <Select value={departmentId || "todos"} onValueChange={(v) => setDepartmentId(v === "todos" ? "" : v)}>
             <SelectTrigger id="e-n-p-s-sub-components-3"><SelectValue placeholder="Todos os departamentos" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="">Todos</SelectItem>
+              <SelectItem value="todos">Todos</SelectItem>
               {departments.map((dept) => (
                 <SelectItem key={dept.id} value={dept.id}>{dept.name}</SelectItem>
               ))}
@@ -175,6 +186,12 @@ export function SurveyCard({
 }) {
   const daysLeft = differenceInDays(new Date(survey.ends_at), new Date());
   const isActive = survey.status === "active";
+  const updateSurvey = useUpdateENPSSurvey();
+  const [confirmarStatus, setConfirmarStatus] = useState<"closed" | "archived" | null>(null);
+
+  const mudarStatus = (status: "active" | "closed" | "archived") =>
+    updateSurvey.mutate({ id: survey.id, status });
+  const pedirConfirmacao = (status: "closed" | "archived") => setConfirmarStatus(status);
 
   return (
     <Card className="border-border/50 hover:border-primary/30 transition-colors">
@@ -198,11 +215,61 @@ export function SurveyCard({
             </div>
             <div className="flex gap-1">
               <Button variant="ghost" size="icon" onClick={onView} aria-label="Ver pesquisa"><Eye className="w-4 h-4" /></Button>
+              {survey.status !== "archived" && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="Acoes da pesquisa" disabled={updateSurvey.isPending}><MoreHorizontal className="w-4 h-4" /></Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel>{STATUS_LABELS[survey.status] ?? survey.status}</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    {survey.status === "draft" && (
+                      <DropdownMenuItem onClick={() => mudarStatus("active")}>
+                        <Send className="w-4 h-4 mr-2" />Publicar pesquisa
+                      </DropdownMenuItem>
+                    )}
+                    {survey.status === "active" && (
+                      <DropdownMenuItem onClick={() => pedirConfirmacao("closed")}>
+                        <Lock className="w-4 h-4 mr-2" />Encerrar pesquisa
+                      </DropdownMenuItem>
+                    )}
+                    {survey.status === "closed" && (
+                      <DropdownMenuItem onClick={() => mudarStatus("active")}>
+                        <RotateCcw className="w-4 h-4 mr-2" />Reabrir pesquisa
+                      </DropdownMenuItem>
+                    )}
+                    {survey.status !== "archived" && (
+                      <DropdownMenuItem onClick={() => pedirConfirmacao("archived")}>
+                        <Archive className="w-4 h-4 mr-2" />Arquivar pesquisa
+                      </DropdownMenuItem>
+                    )}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
               <Button variant="ghost" size="icon" onClick={onDelete} aria-label="Excluir pesquisa"><Trash2 className="w-4 h-4 text-destructive" /></Button>
             </div>
           </div>
         </div>
       </CardContent>
+      <ConfirmDialog
+        open={confirmarStatus !== null}
+        onOpenChange={(aberto) => { if (!aberto) setConfirmarStatus(null); }}
+        variant={confirmarStatus === "closed" ? "warning" : "default"}
+        title={confirmarStatus === "closed" ? `Encerrar a pesquisa "${survey.title}"?` : `Arquivar a pesquisa "${survey.title}"?`}
+        description={
+          confirmarStatus === "closed"
+            ? "Ninguém mais consegue responder depois disso; as respostas já recebidas continuam lá."
+            : "A pesquisa sai da lista de ativas, mas o histórico continua disponível."
+        }
+        confirmText={confirmarStatus === "closed" ? "Encerrar pesquisa" : "Arquivar pesquisa"}
+        cancelText="Manter como está"
+        loading={updateSurvey.isPending}
+        onConfirm={() => {
+          if (!confirmarStatus) return;
+          updateSurvey.mutate({ id: survey.id, status: confirmarStatus }, { onSettled: () => setConfirmarStatus(null) });
+        }}
+        onCancel={() => setConfirmarStatus(null)}
+      />
     </Card>
   );
 }
@@ -294,12 +361,17 @@ export function SurveyResultsCard({ surveyId }: { surveyId: string }) {
 export function SurveyDetailView({ surveyId }: { surveyId: string }) {
   const { data: stats } = useENPSSurveyStats(surveyId);
   const { data: responses } = useENPSResponses(surveyId);
+  const { data: survey } = useENPSSurvey(surveyId);
 
   return (
     <>
       <DialogHeader>
-        <DialogTitle>Detalhes da pesquisa</DialogTitle>
-        <DialogDescription>Resultados e respostas detalhadas</DialogDescription>
+        <DialogTitle>{survey?.title ?? "Detalhes da pesquisa"}</DialogTitle>
+        <DialogDescription>
+          {survey
+            ? `${format(new Date(survey.starts_at), "dd/MM/yyyy")} - ${format(new Date(survey.ends_at), "dd/MM/yyyy")} · ${STATUS_LABELS[survey.status] ?? survey.status}`
+            : "Resultados e respostas detalhadas"}
+        </DialogDescription>
       </DialogHeader>
       <div className="mt-4 space-y-6">
         {stats && (
