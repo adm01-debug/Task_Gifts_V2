@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { autoChallengesService, type AutoChallenge } from "@/services/autoChallengesService";
 
 const db = vi.hoisted(() => {
-  const state: any = { porTabela: new Map<string, any>(), calls: [] as any[] };
+  const state: any = { porTabela: new Map<string, any>(), calls: [] as any[], rpcFila: [] as any[], rpcCalls: [] as any[] };
   /**
    * `definir(tabela, resposta)` vale em qualquer operação.
    * `definir(tabela, { select: r1, insert: r2 })` vale por operação terminal.
@@ -29,12 +29,21 @@ const db = vi.hoisted(() => {
     b.then = (ok: any, err: any) => Promise.resolve(resposta(tabela, terminal)).then(ok, err);
     return b;
   };
-  return { state, from: (t: string) => make(t), definir: (t: string, r: any) => state.porTabela.set(t, r) };
+  return {
+    state,
+    from: (t: string) => make(t),
+    definir: (t: string, r: any) => state.porTabela.set(t, r),
+    definirRpc: (...respostas: any[]) => state.rpcFila.push(...respostas),
+    rpc: vi.fn(async (nome: string, args: any) => {
+      state.rpcCalls.push({ nome, args });
+      return state.rpcFila.shift() ?? { data: null, error: null };
+    }),
+  };
 });
 
 const espiao = vi.hoisted(() => ({ apiError: vi.fn() }));
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from, rpc: db.rpc } }));
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: espiao.apiError } }));
 
 const chamadas = (op: string) => db.state.calls.filter((c: any) => c.op === op).map((c: any) => c.args);
@@ -58,6 +67,9 @@ const modelo = (over: Partial<AutoChallenge> = {}): AutoChallenge => ({
 beforeEach(() => {
   db.state.porTabela.clear();
   db.state.calls.length = 0;
+  db.state.rpcFila.length = 0;
+  db.state.rpcCalls.length = 0;
+  db.rpc.mockClear();
   espiao.apiError.mockClear();
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-12-09T15:00:00Z")); // quarta-feira
@@ -146,24 +158,21 @@ describe("autoChallengesService.getCurrentChallenges", () => {
     expect(espiao.apiError).toHaveBeenCalledWith("Error fetching challenges", { message: "x" }, "autoChallengesService");
   });
 
-  it("sem desafios ativos: desativa os antigos e insere novos", async () => {
+  it("sem desafios ativos: pede ao banco o sorteio da semana", async () => {
     db.definir("user_challenges", { data: [], error: null });
+    db.definirRpc({ data: { success: true, challenges: [modelo({ id: "novo" })] }, error: null });
 
-    await autoChallengesService.getCurrentChallenges("u1");
+    const r = await autoChallengesService.getCurrentChallenges("u1");
 
-    const updates = chamadas("update");
-    expect(updates[0][0]).toEqual({ is_active: false });
-    const inserts = chamadas("insert");
-    expect(inserts[0][0].length).toBeGreaterThan(0);
-    expect(inserts[0][0][0].user_id).toBe("u1");
-    expect(inserts[0][0][0].id).toBeUndefined();
+    expect(r).toEqual([modelo({ id: "novo" })]);
+    // o sorteio, a meta e o premio vem do catalogo no banco, nao do cliente
+    expect(db.state.rpcCalls).toEqual([{ nome: "refresh_weekly_challenges", args: undefined }]);
+    expect(chamadas("insert")).toEqual([]);
   });
 
-  it("falha ao inserir devolve os desafios em memória", async () => {
-    db.definir("user_challenges", {
-      select: { data: [], error: null },
-      insert: { data: null, error: { message: "boom" } },
-    });
+  it("banco sem a RPC cai no fallback em memória", async () => {
+    db.definir("user_challenges", { data: [], error: null });
+    db.definirRpc({ data: null, error: { message: "boom" } });
 
     const r = await autoChallengesService.getCurrentChallenges("u1");
 
@@ -171,7 +180,7 @@ describe("autoChallengesService.getCurrentChallenges", () => {
     expect(r[0].current).toBe(0);
     expect(r[0].is_active).toBe(true);
     expect(espiao.apiError).toHaveBeenCalledWith(
-      "Error inserting new challenges",
+      "Error creating new challenges",
       { message: "boom" },
       "autoChallengesService",
     );
@@ -180,53 +189,54 @@ describe("autoChallengesService.getCurrentChallenges", () => {
 
 describe("autoChallengesService.updateChallengeProgress", () => {
   it("incrementa o progresso parcial sem concluir", async () => {
-    db.state.porTabela.set("user_challenges", {
-      data: [modelo({ current: 1, target: 3 })],
+    db.definirRpc({
+      data: { success: true, completed: false, challenge: modelo({ current: 2, target: 3 }) },
       error: null,
     });
 
     const r = await autoChallengesService.updateChallengeProgress("u1", "feedback");
 
     expect(r.completed).toBe(false);
-    const payload = chamadas("update")[0]?.[0];
-    expect(payload).toMatchObject({ current: 2, is_active: true, completed_at: null });
+    expect(r.challenge).toMatchObject({ current: 2, target: 3 });
+    expect(db.state.rpcCalls).toEqual([
+      { nome: "advance_challenge", args: { p_type: "feedback", p_increment: 1 } },
+    ]);
   });
 
-  it("conclui e desativa quando atinge a meta", async () => {
-    db.state.porTabela.set("user_challenges", {
-      data: [modelo({ current: 2, target: 3 })],
+  it("conclui quando o banco marca a meta como atingida", async () => {
+    db.definirRpc({
+      data: {
+        success: true,
+        completed: true,
+        challenge: modelo({ current: 3, target: 3, is_active: false, completed_at: "2026-12-09T15:00:00Z" } as any),
+      },
       error: null,
     });
 
     const r = await autoChallengesService.updateChallengeProgress("u1", "feedback");
 
     expect(r.completed).toBe(true);
-    const payload = chamadas("update")[0]?.[0];
-    expect(payload.is_active).toBe(false);
-    expect(typeof payload.completed_at).toBe("string");
+    expect(r.challenge?.is_active).toBe(false);
   });
 
-  it("não passa da meta mesmo com incremento grande", async () => {
-    db.state.porTabela.set("user_challenges", {
-      data: [modelo({ current: 2, target: 3 })],
-      error: null,
-    });
+  it("o incremento vai para o banco, que limita ao alvo", async () => {
+    db.definirRpc({ data: { success: true, completed: true, challenge: modelo({ current: 3, target: 3 }) }, error: null });
 
     await autoChallengesService.updateChallengeProgress("u1", "feedback", 10);
 
-    expect(chamadas("update")[0][0].current).toBe(3);
+    expect(db.state.rpcCalls[0].args).toEqual({ p_type: "feedback", p_increment: 10 });
   });
 
   it("incremento padrão é 1", async () => {
-    db.state.porTabela.set("user_challenges", { data: [modelo({ current: 0, target: 3 })], error: null });
+    db.definirRpc({ data: { success: true, completed: false, challenge: modelo({ current: 1 }) }, error: null });
 
     await autoChallengesService.updateChallengeProgress("u1", "feedback");
 
-    expect(chamadas("update")[0][0].current).toBe(1);
+    expect(db.state.rpcCalls[0].args.p_increment).toBe(1);
   });
 
   it("sem desafio ativo para o tipo devolve nulo", async () => {
-    db.definir("user_challenges", { data: [], error: null });
+    db.definirRpc({ data: { success: false, reason: "no_active_challenge" }, error: null });
 
     await expect(autoChallengesService.updateChallengeProgress("u1", "kudos")).resolves.toEqual({
       challenge: null,
@@ -234,8 +244,8 @@ describe("autoChallengesService.updateChallengeProgress", () => {
     });
   });
 
-  it("ignora desafios já completos ao escolher qual atualizar", async () => {
-    db.definir("user_challenges", { data: [modelo({ current: 3, target: 3 })], error: null });
+  it("desafio já completo devolve nulo", async () => {
+    db.definirRpc({ data: { success: true, completed: true, challenge: null }, error: null });
 
     const r = await autoChallengesService.updateChallengeProgress("u1", "feedback");
 
@@ -243,12 +253,7 @@ describe("autoChallengesService.updateChallengeProgress", () => {
   });
 
   it("erro na atualização registra e devolve nulo", async () => {
-    db.state.porTabela.set("user_challenges", {
-      data: [modelo({ current: 0, target: 3 })],
-      get error() {
-        return chamadas("update").length > 0 ? { message: "x" } : null;
-      },
-    });
+    db.definirRpc({ data: null, error: { message: "x" } });
 
     const r = await autoChallengesService.updateChallengeProgress("u1", "feedback");
 
@@ -297,12 +302,12 @@ describe("autoChallengesService.getChallengeStats", () => {
 });
 
 describe("autoChallengesService.resetChallenges", () => {
-  it("desativa todos os desafios do usuário", async () => {
-    db.definir("user_challenges", { data: null, error: null });
+  it("desativa os desafios do usuário pelo banco", async () => {
+    db.definirRpc({ data: { success: true }, error: null });
 
     await autoChallengesService.resetChallenges("u1");
 
-    expect(chamadas("update")).toEqual([[{ is_active: false }]]);
-    expect(chamadas("eq")).toEqual([["user_id", "u1"]]);
+    expect(db.state.rpcCalls).toEqual([{ nome: "reset_weekly_challenges", args: undefined }]);
+    expect(chamadas("update")).toEqual([]);
   });
 });

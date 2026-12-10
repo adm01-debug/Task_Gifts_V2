@@ -2501,6 +2501,45 @@ export type Database = {
           },
         ]
       }
+      challenge_templates: {
+        Row: {
+          coin_reward: number
+          created_at: string
+          description: string | null
+          difficulty: string
+          icon: string | null
+          id: string
+          target: number
+          title: string
+          type: string
+          xp_reward: number
+        }
+        Insert: {
+          coin_reward?: number
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          icon?: string | null
+          id?: string
+          target?: number
+          title: string
+          type: string
+          xp_reward?: number
+        }
+        Update: {
+          coin_reward?: number
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          icon?: string | null
+          id?: string
+          target?: number
+          title?: string
+          type?: string
+          xp_reward?: number
+        }
+        Relationships: []
+      }
       checkin_templates: {
         Row: {
           created_at: string
@@ -11473,6 +11512,70 @@ export type Database = {
       attendance_check_out: {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Tables"]["attendance_records"]["Row"]
+      }
+      achievement_condition_met: {
+        Args: { p_user_id: string; p_key: string }
+        Returns: boolean
+      }
+      unlock_achievement_secure: {
+        Args: { p_key: string }
+        Returns: Json
+      }
+      enroll_in_trail: {
+        Args: { p_trail_id: string }
+        Returns: Json
+      }
+      sync_trail_progress: {
+        Args: { p_trail_id: string }
+        Returns: Json
+      }
+      start_trail_module: {
+        Args: { p_module_id: string }
+        Returns: Json
+      }
+      complete_trail_module: {
+        Args: { p_module_id: string; p_score?: number | null }
+        Returns: Json
+      }
+      refresh_weekly_challenges: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      advance_challenge: {
+        Args: { p_type: string; p_increment?: number }
+        Returns: Json
+      }
+      reset_weekly_challenges: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      open_mission_progress: {
+        Args: { p_mission_id: string }
+        Returns: Json
+      }
+      advance_mission: {
+        Args: { p_user_id: string; p_metric_key: string; p_increment?: number }
+        Returns: Json
+      }
+      init_onboarding_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      complete_onboarding_step: {
+        Args: { p_step_id: string }
+        Returns: Json
+      }
+      claim_onboarding_step_reward: {
+        Args: { p_step_id: string }
+        Returns: Json
+      }
+      skip_onboarding: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      advance_seasonal_challenge: {
+        Args: { p_challenge_id: string; p_increment?: number }
+        Returns: Json
       }
       claim_mission_reward: {
         Args: { p_progress_id: string }

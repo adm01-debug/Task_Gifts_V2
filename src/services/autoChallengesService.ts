@@ -200,30 +200,22 @@ export const autoChallengesService = {
        return (data ?? []) as AutoChallenge[];
      }
  
-     // Generate new challenges if none found or expired
-     const newChallenges = await this.generateWeeklyChallenges(userId);
-     
-     // Clean up old active challenges first
-     await supabase
-       .from("user_challenges")
-       .update({ is_active: false })
-       .eq("user_id", userId)
-       .eq("is_active", true);
+     // Generate new challenges if none found or expired. O sorteio, a meta e o
+     // premio vem do catalogo `challenge_templates` no banco; `user_challenges`
+     // e somente leitura para o cliente (20261245010000).
+     const { data: viaRpc, error: erroRpc } = await supabase.rpc("refresh_weekly_challenges");
  
-     const { data: inserted, error: insertError } = await supabase
-       .from("user_challenges")
-       .insert(newChallenges.map(c => {
-         const { id: _discard, ...rest } = c;
-         return { ...rest, user_id: userId };
-       }))
-       .select();
- 
-     if (insertError) {
-       logger.apiError("Error inserting new challenges", insertError, "autoChallengesService");
-       return newChallenges; // Fallback to memory for session
+     if (!erroRpc) {
+       const resultado = viaRpc as { success: boolean; reason?: string; challenges?: AutoChallenge[] } | null;
+       if (resultado?.success && resultado.challenges) return resultado.challenges;
+       if (resultado?.reason === "already_active") return [];
+     } else {
+       logger.apiError("Error creating new challenges", erroRpc, "autoChallengesService");
      }
  
-     return inserted as AutoChallenge[];
+     // Fallback so para banco sem a RPC (deploy fora de ordem): gera em memória
+     // para a sessão atual em vez de deixar a tela vazia.
+     return this.generateWeeklyChallenges(userId);
    },
  
    // Update challenge progress
@@ -232,39 +224,32 @@ export const autoChallengesService = {
      challengeType: AutoChallenge["type"],
      increment: number = 1
    ): Promise<{ challenge: AutoChallenge | null; completed: boolean }> {
-     const { data: challenges, error } = await supabase
-       .from("user_challenges")
-       .select("*")
-       .eq("user_id", userId)
-       .eq("type", challengeType)
-       .eq("is_active", true);
+     // O banco avança um desafio por tipo, marca a conclusão e credita o prêmio
+     // (economy_grants trava repetição). Nada disso pode vir do cliente.
+     void userId;
+     const { data, error } = await supabase.rpc("advance_challenge", {
+       p_type: challengeType,
+       p_increment: increment,
+     });
  
-     const activeChallenge = (challenges || []).find(c => c.current < c.target);
- 
-     if (!activeChallenge) {
+     if (error) {
+       logger.apiError("Error updating challenge progress", error, "autoChallengesService");
        return { challenge: null, completed: false };
      }
  
-     const newCurrent = Math.min(activeChallenge.current + increment, activeChallenge.target);
-     const completed = newCurrent >= activeChallenge.target;
+     const resultado = data as {
+       success: boolean;
+       reason?: string;
+       challenge?: AutoChallenge | null;
+       completed?: boolean;
+     } | null;
  
-     const { data: updated, error: updateError } = await supabase
-       .from("user_challenges")
-       .update({
-         current: newCurrent,
-         is_active: !completed,
-         completed_at: completed ? new Date().toISOString() : null
-       })
-       .eq("id", activeChallenge.id)
-       .select()
-       .single();
+     if (!resultado?.success) return { challenge: null, completed: false };
  
-     if (updateError) {
-       logger.apiError("Error updating challenge progress", updateError, "autoChallengesService");
-       return { challenge: null, completed: false };
-     }
- 
-     return { challenge: updated as AutoChallenge, completed };
+     return {
+       challenge: (resultado.challenge ?? null) as AutoChallenge | null,
+       completed: Boolean(resultado.completed),
+     };
    },
 
   // Get challenge progress stats
@@ -291,9 +276,8 @@ export const autoChallengesService = {
 
    // Reset challenges (for testing)
    async resetChallenges(userId: string): Promise<void> {
-     await supabase
-       .from("user_challenges")
-       .update({ is_active: false })
-       .eq("user_id", userId);
+     void userId;
+     // Desativa so os desafios do proprio usuario, no banco.
+     await supabase.rpc("reset_weekly_challenges");
    },
 };

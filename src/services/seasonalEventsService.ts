@@ -111,54 +111,20 @@ export const seasonalEventsService = {
   },
 
   async incrementProgress(userId: string, challengeId: string, amount: number = 1): Promise<void> {
-    // Get challenge to check target
-    const { data: challenge } = await supabase
-      .from("seasonal_challenges")
-      .select("target_value")
-      .eq("id", challengeId)
-      .maybeSingle();
+    // `user_seasonal_progress` e somente leitura para o cliente
+    // (20261245010000). O banco recusa evento fora da janela e marca a
+    // conclusão quando a meta é atingida.
+    void userId;
+    const { data, error } = await supabase.rpc("advance_seasonal_challenge", {
+      p_challenge_id: challengeId,
+      p_increment: amount,
+    });
 
-    if (!challenge) return;
+    if (error) throw error;
 
-    // Get or create progress
-    let { data: progress } = await supabase
-      .from("user_seasonal_progress")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("challenge_id", challengeId)
-      .maybeSingle();
-
-    if (!progress) {
-      const jaConcluiu = amount >= challenge.target_value;
-      const { data: newProgress, error: insertError } = await supabase
-        .from("user_seasonal_progress")
-        .insert({
-          user_id: userId,
-          challenge_id: challengeId,
-          current_value: amount,
-          // Meta atingida já na primeira ocorrência também conclui o desafio;
-          // sem isso a conquista nunca libera o resgate.
-          completed_at: jaConcluiu ? new Date().toISOString() : null,
-        })
-        .select()
-        .single();
-
-      if (insertError) throw insertError;
-      progress = newProgress;
-    } else {
-      const newValue = progress.current_value + amount;
-      const isCompleted = newValue >= challenge.target_value && !progress.completed_at;
-
-      const { error: updateError } = await supabase
-        .from("user_seasonal_progress")
-        .update({
-          current_value: newValue,
-          completed_at: isCompleted ? new Date().toISOString() : progress.completed_at,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", progress.id);
-
-      if (updateError) throw updateError;
+    const resultado = data as unknown as { success: boolean; reason?: string } | null;
+    if (!resultado?.success && resultado?.reason && resultado.reason !== "event_not_active") {
+      throw new Error("Não foi possível atualizar o progresso do desafio sazonal.");
     }
   },
 
