@@ -53082,11 +53082,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/liga-xp-no-servidor.sql",
+              "hits": 9
+            },
+            {
               "file": "src/services/leaguesService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59686,6 +59694,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-liga-xp.sql",
+              "hits": 1
+            },
+            {
               "file": "scripts/db-tests/esquema-liga.sql",
               "hits": 1
             },
@@ -59800,13 +59812,9 @@
             {
               "file": "supabase/migrations/20251225223108_0cefeb56-0f31-454b-8422-7dad048d070f.sql",
               "hits": 34
-            },
-            {
-              "file": "supabase/migrations/20251231024333_e62d585a-a5ec-4885-b28a-65ff2d73b23e.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 149,
+          "code_total_files": 151,
           "cron": [],
           "db": [
             "public._require_admin",

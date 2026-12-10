@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 37,
+ "total": 39,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -183,6 +183,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-liga-xp.sql",
+   "descricao": null,
+   "linhas": 50,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-liga.sql",
    "descricao": null,
    "linhas": 59,
@@ -244,6 +253,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/liga-xp-no-servidor.sql",
+   "descricao": null,
+   "linhas": 152,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/missao-e-kudos.sql",

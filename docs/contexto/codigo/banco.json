@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 342,
+ "migrations": 343,
  "seeds": [],
  "avisos": [
   "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -12191,7 +12191,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "economy_grants_user_xp_semana_idx",
+     "colunas": "user_id, created_at",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": "20261230000000_economia_valor_no_servidor.sql",
    "colunas_types": {

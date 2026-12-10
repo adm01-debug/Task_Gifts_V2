@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6577c8bd4a` · branch `main` · 2026-12-10 23:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f97bc168df` · branch `main` · 2026-12-10 23:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -998,10 +998,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `unlock_avatar_item` | coins insuficientes | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
 | `unlock_avatar_item` | item de evento indisponivel | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
 | `initialize_avatar_defaults` | nao autenticado | `supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql` |
-| `add_league_weekly_xp` | add_league_weekly_xp: sessao expirada | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
-| `add_league_weekly_xp` | add_league_weekly_xp: p_user_id obrigatorio | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
-| `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
-| `add_league_weekly_xp` | add_league_weekly_xp: p_xp deve ser positivo | `supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: sessao expirada | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: p_user_id obrigatorio | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
+| `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 

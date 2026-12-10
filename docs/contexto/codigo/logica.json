@@ -6944,7 +6944,7 @@
     "leaguesService"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 342,
    "tabelas": [
     "league_history",
     "leagues",

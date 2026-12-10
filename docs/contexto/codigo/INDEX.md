@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6577c8bd4ac5dac26798eaa96abf988a56c916f6` (2026-12-10T20:20:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f97bc168df3e5665a6abb3ff614a2918ec791e6f` (2026-12-10T20:21:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1691), SQL (358), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1691), SQL (361), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2203 |
+| arquivos_total | 2206 |
 | arquivos_codigo | 1723 |
-| linhas_codigo | 303099 |
+| linhas_codigo | 303104 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 179 |
 | edge_functions | 22 |
 | tabelas | 245 |
-| migrations | 342 |
+| migrations | 343 |
 | cron_jobs | 42 |
 | testes | 583 |
 | workflows | 7 |
-| scripts | 37 |
+| scripts | 39 |
 | docs_md | 68 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (556), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (14), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (16), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -295,20 +295,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 12 — ex.: src/components/ui/carousel.tsx, src/components/ui/context-menu.tsx, src/components/ui/daily-challenges.tsx
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SidebarFooter, SkeletonList
-- scripts_orfaos: 3 — ex.: scripts/db-tests/esquema-liga.sql, scripts/db-tests/esquema-ponto-no-servidor.sql, scripts/db-tests/ponto-no-servidor.sql
+- scripts_orfaos: 5 — ex.: scripts/db-tests/esquema-liga-xp.sql, scripts/db-tests/esquema-liga.sql, scripts/db-tests/esquema-ponto-no-servidor.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14223 nós · 37939 arestas · 1019 comunidades · grafo do commit `6577c8bd`
-- comunidades maiores: lucide-react (362), vitest (320), button.tsx (288), react (217), Checkins.tsx (156), useAuth (152), trackEventos.ts (147), date-fns (145), ref_node_fs (141), Auth.tsx (140), client.ts (129), App.tsx (124)
+- 14235 nós · 37950 arestas · 1018 comunidades · grafo do commit `f97bc168`
+- comunidades maiores: lucide-react (358), Button (273), vitest (233), react (188), framer-motion (173), cn (156), @testing-library/react (133), empty-state.tsx (119), trackEventos.ts (115), MobileBottomNav.tsx (114), button.tsx (108), App.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/03-hooks-services-lib.md (30)
-- src/pages/Shop.tsx (22)
+- src/pages/Shop.tsx (21)
 - docs/estado/02-componentes.md (20)
 - src/App.tsx (19)
 - src/pages/Checkins.tsx (18)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `f97bc16` fix(ligas): XP semanal calculado no servidor (#701)
 - 2026-12-10 `6577c8b` fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)
 - 2026-12-09 `30c494a` feat(ux): liga a View Transitions no Voltar e na busca (#704)
 - 2026-12-09 `062a6d1` fix(trilhas): gestor tambem ve quando a recomendacao saiu da heuristica (#703)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `876e0c4` fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)
 - 2026-12-09 `74b9b80` docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)
 - 2026-12-09 `1c9c4ef` chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)
-- 2026-12-09 `eb23d27` docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

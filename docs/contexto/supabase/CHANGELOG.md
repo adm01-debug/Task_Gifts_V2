@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-10 23:46 UTC
+
+- **functions** alterado (2): `public.add_league_weekly_xp(p_user_id uuid, p_xp integer)`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-10 23:28 UTC
 
 - **colunas** adicionado (10): `public.challenge_templates.coin_reward`, `public.challenge_templates.created_at`, `public.challenge_templates.description`, `public.challenge_templates.difficulty`, `public.challenge_templates.icon`, `public.challenge_templates.id`, `public.challenge_templates.target`, `public.challenge_templates.title`, `public.challenge_templates.type`, `public.challenge_templates.xp_reward`

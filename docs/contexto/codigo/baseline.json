@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6577c8bd4ac5dac26798eaa96abf988a56c916f6",
+  "commit": "f97bc168df3e5665a6abb3ff614a2918ec791e6f",
   "branch": "main",
-  "data_commit": "2026-12-10T20:20:59-03:00",
+  "data_commit": "2026-12-10T20:21:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f97bc16",
+    "data": "2026-12-10",
+    "assunto": "fix(ligas): XP semanal calculado no servidor (#701)"
+   },
    {
     "sha": "6577c8b",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "f17f6e3",
     "data": "2026-12-09",
     "assunto": "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)"
-   },
-   {
-    "sha": "747b4e0",
-    "data": "2026-12-09",
-    "assunto": "fix(storybook): build volta a compilar e ganha scripts (#685)"
    }
   ],
-  "arquivos_mudados_7d": 2260,
+  "arquivos_mudados_7d": 2263,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2203,
+  "arquivos_total": 2206,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303099,
+  "linhas_codigo": 303104,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 245,
-  "migrations": 342,
+  "migrations": 343,
   "cron_jobs": 42,
   "testes": 583,
   "workflows": 7,
-  "scripts": 37,
+  "scripts": 39,
   "docs_md": 68
  },
  "por_pasta": {
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24233
+   "linhas": 24238
   },
   "src/stories": {
    "arquivos": 30,
@@ -661,8 +661,10 @@
    "TeamChallenges"
   ],
   "scripts_orfaos": [
+   "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/ponto-no-servidor.sql"
   ],
   "env_usadas_nao_declaradas": [
