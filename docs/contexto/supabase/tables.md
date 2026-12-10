@@ -56,6 +56,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.card_trades](tables/public/card_trades.md) | table | sim | 4 | 11 | não |  |
 | [public.celebrations](tables/public/celebrations.md) | table | sim | 3 | 12 | não |  |
 | [public.certifications](tables/public/certifications.md) | table | sim | 2 | 13 | não |  |
+| [public.challenge_templates](tables/public/challenge_templates.md) | table | sim | 1 | 10 | não |  |
 | [public.checkin_templates](tables/public/checkin_templates.md) | table | sim | 3 | 7 | não |  |
 | [public.checkins](tables/public/checkins.md) | table | sim | 4 | 14 | não |  |
 | [public.climate_benchmarks](tables/public/climate_benchmarks.md) | table | sim | 2 | 12 | não |  |
@@ -138,7 +139,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.mentorship_missions](tables/public/mentorship_missions.md) | table | sim | 2 | 11 | não |  |
 | [public.mentorship_pairs](tables/public/mentorship_pairs.md) | table | sim | 3 | 10 | não |  |
 | [public.mentorship_requests](tables/public/mentorship_requests.md) | table | sim | 3 | 8 | não |  |
-| [public.module_progress](tables/public/module_progress.md) | table | sim | 3 | 7 | não |  |
+| [public.module_progress](tables/public/module_progress.md) | table | sim | 1 | 7 | não |  |
 | [public.mood_entries](tables/public/mood_entries.md) | table | sim | 2 | 9 | não |  |
 | [public.new_device_alerts](tables/public/new_device_alerts.md) | table | sim | 3 | 8 | não |  |
 | [public.nine_box_evaluations](tables/public/nine_box_evaluations.md) | table | sim | 5 | 14 | não |  |
@@ -147,7 +148,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.notifications](tables/public/notifications.md) | table | sim | 4 | 8 | não | Notificacoes in-app por usuario — suporta push, email e in-app com controle de leitura. |
 | [public.nr1_factor_mappings](tables/public/nr1_factor_mappings.md) | table | sim | 2 | 5 | não |  |
 | [public.nr1_risk_categories](tables/public/nr1_risk_categories.md) | table | sim | 2 | 10 | não |  |
-| [public.onboarding_progress](tables/public/onboarding_progress.md) | table | sim | 3 | 9 | não |  |
+| [public.onboarding_progress](tables/public/onboarding_progress.md) | table | sim | 1 | 9 | não |  |
 | [public.opinion_responses](tables/public/opinion_responses.md) | table | sim | 2 | 6 | não |  |
 | [public.opinion_supports](tables/public/opinion_supports.md) | table | sim | 2 | 4 | não |  |
 | [public.opinion_tags](tables/public/opinion_tags.md) | table | sim | 1 | 4 | não |  |
@@ -213,7 +214,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tournament_matches](tables/public/tournament_matches.md) | table | sim | 2 | 13 | não |  |
 | [public.tournament_participants](tables/public/tournament_participants.md) | table | sim | 2 | 12 | não |  |
 | [public.tournaments](tables/public/tournaments.md) | table | sim | 2 | 22 | não |  |
-| [public.trail_enrollments](tables/public/trail_enrollments.md) | table | sim | 3 | 6 | não |  |
+| [public.trail_enrollments](tables/public/trail_enrollments.md) | table | sim | 1 | 6 | não |  |
 | [public.trail_modules](tables/public/trail_modules.md) | table | sim | 2 | 12 | não |  |
 | [public.trail_prerequisites](tables/public/trail_prerequisites.md) | table | sim | 2 | 4 | não |  |
 | [public.user_achievements](tables/public/user_achievements.md) | table | sim | 3 | 4 | não | Registro de conquistas desbloqueadas por usuario. Tabela de relacionamento com timestamp de unlock. |
@@ -221,17 +222,17 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_avatar_items](tables/public/user_avatar_items.md) | table | sim | 2 | 4 | não |  |
 | [public.user_cards](tables/public/user_cards.md) | table | sim | 2 | 7 | não |  |
 | [public.user_certifications](tables/public/user_certifications.md) | table | sim | 4 | 14 | não |  |
-| [public.user_challenges](tables/public/user_challenges.md) | table | sim | 3 | 16 | não |  |
+| [public.user_challenges](tables/public/user_challenges.md) | table | sim | 1 | 16 | não |  |
 | [public.user_combos](tables/public/user_combos.md) | table | sim | 4 | 10 | não |  |
 | [public.user_competency_assessments](tables/public/user_competency_assessments.md) | table | sim | 2 | 11 | não |  |
 | [public.user_demographic_values](tables/public/user_demographic_values.md) | table | sim | 2 | 9 | não |  |
 | [public.user_devices](tables/public/user_devices.md) | table | sim | 3 | 16 | não |  |
 | [public.user_leagues](tables/public/user_leagues.md) | table | sim | 3 | 10 | não |  |
-| [public.user_mission_progress](tables/public/user_mission_progress.md) | table | sim | 3 | 9 | não |  |
+| [public.user_mission_progress](tables/public/user_mission_progress.md) | table | sim | 1 | 9 | não |  |
 | [public.user_permission_groups](tables/public/user_permission_groups.md) | table | sim | 2 | 4 | não |  |
 | [public.user_positions](tables/public/user_positions.md) | table | sim | 3 | 7 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 4 | não |  |
-| [public.user_seasonal_progress](tables/public/user_seasonal_progress.md) | table | sim | 4 | 8 | não |  |
+| [public.user_seasonal_progress](tables/public/user_seasonal_progress.md) | table | sim | 2 | 8 | não |  |
 | [public.user_titles](tables/public/user_titles.md) | table | sim | 2 | 6 | não |  |
 | [public.user_two_factor](tables/public/user_two_factor.md) | table | sim | 3 | 8 | não |  |
 | [public.ux_events](tables/public/ux_events.md) | table | sim | 3 | 10 | não | Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria. |

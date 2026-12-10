@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -45,26 +45,6 @@
 
 ## Policies (RLS)
 
-### `Users can insert own progress`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING |  |
-| WITH CHECK | `(user_id = auth.uid())` |
-
-### `Users can update own progress`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `(user_id = auth.uid())` |
-| WITH CHECK |  |
-
 ### `Users can view own progress`
 
 | campo | valor |
@@ -87,5 +67,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

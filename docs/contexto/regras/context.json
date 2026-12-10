@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30c494a616b7145947ab8ad7c984b4a65c0cd465",
+  "sha": "6577c8bd4ac5dac26798eaa96abf988a56c916f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-09 21:07 UTC",
-  "files_total": 2211,
-  "code_files": 2084,
-  "code_lines": 351913
+  "generated_at": "2026-12-10 23:22 UTC",
+  "files_total": 2214,
+  "code_files": 2087,
+  "code_lines": 352157
  },
  "version": "1.3.2",
- "facts_hash": "7949bfb67bcf3c7c",
+ "facts_hash": "8a2dfa23f3e1860a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 869,
    ".tsx": 824,
-   ".sql": 355,
+   ".sql": 358,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -25076,16 +25076,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "scratch_cards_user_insert",
-    "table": "scratch_cards",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "scratch_cards_user_select",
     "table": "scratch_cards",
     "cmd": "SELECT",
@@ -38072,6 +38062,7 @@
    "supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql",
    "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
    "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
+   "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
    "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
    "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
    "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
@@ -56669,8 +56660,8 @@
   },
   {
    "module": "scripts",
-   "files": 45,
-   "lines": 18213,
+   "files": 47,
+   "lines": 18377,
    "tables": [
     "a",
     "contacts",
@@ -56783,10 +56774,12 @@
     "scripts/db-tests/esquema-missao-kudos.sql",
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
+    "scripts/db-tests/esquema-privilegios.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/missao-e-kudos.sql",
     "scripts/db-tests/ponto-no-servidor.sql",
     "scripts/db-tests/ponto-unico-por-dia.sql",
+    "scripts/db-tests/privilegios-minimos.sql",
     "scripts/db-tests/progresso-de-trilha.sql",
     "scripts/maintenance/lib.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
@@ -58369,8 +58362,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 341,
-   "lines": 45495,
+   "files": 342,
+   "lines": 45575,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -119834,16 +119827,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "scratch_cards_user_insert",
-    "table": "scratch_cards",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "scratch_cards_user_select",
     "table": "scratch_cards",
     "cmd": "SELECT",
@@ -134205,8 +134188,7 @@
      "authenticated: (user_id = auth.uid())"
     ],
     "INSERT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)",
-     "authenticated: (user_id = auth.uid())"
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ],
     "UPDATE": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role)",
@@ -135101,6 +135083,8 @@
   "service_role_files": [
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
+   "scripts/db-tests/esquema-privilegios.sql",
+   "scripts/db-tests/privilegios-minimos.sql",
    "scripts/regras_negocio/generate.py",
    "scripts/supabase_snapshot/snapshot.py",
    "supabase/functions/_shared/contracts/common.ts",
@@ -148620,6 +148604,11 @@
    "path": "scripts/db-tests/esquema-ponto-no-servidor.sql",
    "lines": 56
   },
+  "scripts/db-tests/esquema-privilegios.sql": {
+   "path": "scripts/db-tests/esquema-privilegios.sql",
+   "lines": 60,
+   "uses_service_role": true
+  },
   "scripts/db-tests/liga-fechamento.sql": {
    "path": "scripts/db-tests/liga-fechamento.sql",
    "lines": 185
@@ -148638,6 +148627,11 @@
   "scripts/db-tests/ponto-unico-por-dia.sql": {
    "path": "scripts/db-tests/ponto-unico-por-dia.sql",
    "lines": 47
+  },
+  "scripts/db-tests/privilegios-minimos.sql": {
+   "path": "scripts/db-tests/privilegios-minimos.sql",
+   "lines": 104,
+   "uses_service_role": true
   },
   "scripts/db-tests/progresso-de-trilha.sql": {
    "path": "scripts/db-tests/progresso-de-trilha.sql",
@@ -195475,6 +195469,10 @@
    "path": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql",
    "lines": 158
   },
+  "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql": {
+   "path": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
+   "lines": 80
+  },
   "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql": {
    "path": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
    "lines": 265,
@@ -195605,10 +195603,22 @@
   }
  },
  "git": {
-  "sha": "30c494a616b7145947ab8ad7c984b4a65c0cd465",
+  "sha": "6577c8bd4ac5dac26798eaa96abf988a56c916f6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6577c8b",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)",
+    "files": [
+     "scripts/db-tests/README.md",
+     "scripts/db-tests/esquema-privilegios.sql",
+     "scripts/db-tests/privilegios-minimos.sql",
+     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql"
+    ]
+   },
    {
     "sha": "30c494a",
     "date": "2026-12-09",
@@ -195957,66 +195967,19 @@
      "src/components/NotificationCenter.tsx",
      "src/pages/ResetPassword.tsx"
     ]
-   },
-   {
-    "sha": "1529fc9",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(bi): dashboards executivos sem metricas inventadas (#676)",
-    "files": [
-     "docs/estado/01-paginas-e-rotas.md",
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "src/components/ComboHistory.tsx",
-     "src/components/DailyQuests.tsx",
-     "src/components/analytics/ActivityByTypeCard.tsx",
-     "src/components/bi/BIChartComponents.tsx",
-     "src/components/bi/BIDepartmentsTab.tsx",
-     "src/components/bi/BIOverviewTab.tsx",
-     "src/components/dashboard/DashboardTabs.tsx",
-     "src/components/engagement/EngagementCharts.tsx",
-     "src/components/security/SecurityOverviewTab.tsx",
-     "src/components/security/SessionsPanel.tsx",
-     "src/components/social/ActivityItem.tsx",
-     "src/lib/barrasProporcionais.ts",
-     "src/lib/ligaPerks.ts",
-     "src/lib/pontuacaoSeguranca.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/pages/Attendance.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/Duels.tsx",
-     "src/pages/EngagementReports.tsx",
-     "src/pages/ExecutiveDashboard.tsx",
-     "src/pages/Goals.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/PermissionsAdmin.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/services/engagementReportsService.ts",
-     "src/test/atividadePorCategoria.test.tsx",
-     "src/test/dadosReaisDashboard.test.tsx",
-     "src/test/engagementReportsService.test.ts",
-     "src/test/horasDeTreinamentoReais.test.ts",
-     "src/test/perksDasLigas.test.ts",
-     "src/test/pontuacaoSeguranca.test.ts",
-     "src/test/relatoriosSemNumerosInventados.test.ts",
-     "src/test/sequenciaDasMissoesDiarias.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    6
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
     5
    ],
    [
     "docs/pendencias/_ordem.md",
+    4
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
     4
    ],
    [
@@ -196044,10 +196007,6 @@
     2
    ],
    [
-    "src/pages/Duels.tsx",
-    2
-   ],
-   [
     "scripts/db-audit/migration-pendentes.json",
     2
    ],
@@ -196058,6 +196017,22 @@
    [
     "docs/estado/07-infra-ci-testes.md",
     2
+   ],
+   [
+    "scripts/db-tests/README.md",
+    1
+   ],
+   [
+    "scripts/db-tests/esquema-privilegios.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/privilegios-minimos.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
+    1
    ],
    [
     "src/components/navigation/BackLink.tsx",
@@ -196073,18 +196048,6 @@
    ],
    [
     "src/index.css",
-    1
-   ],
-   [
-    "src/test/viewTransitionNavegacao.test.tsx",
-    1
-   ],
-   [
-    "src/components/manager/CompetencyRecommendationsDialog.tsx",
-    1
-   ],
-   [
-    "src/components/manager/TeamCompetencyDashboard.tsx",
     1
    ]
   ]

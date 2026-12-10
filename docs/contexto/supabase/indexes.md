@@ -169,6 +169,8 @@ Uso e tamanho em `stats.md`.
 | public.certifications | certifications_pkey | btree | id | sim | sim |  |
 | public.certifications | idx_certifications_department_id | btree | department_id | não | sim |  |
 | public.certifications | idx_certifications_trail_id | btree | trail_id | não | sim |  |
+| public.challenge_templates | challenge_templates_pkey | btree | id | sim | sim |  |
+| public.challenge_templates | challenge_templates_unique | btree | type, title | sim | sim |  |
 | public.checkin_templates | checkin_templates_pkey | btree | id | sim | sim |  |
 | public.checkins | checkins_pkey | btree | id | sim | sim |  |
 | public.checkins | idx_checkins_template_id | btree | template_id | não | sim |  |

@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 341,
+ "migrations": 342,
  "seeds": [],
  "avisos": [
-  "17 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -26991,12 +26991,6 @@
     {
      "nome": "scratch_cards_admin_all",
      "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "scratch_cards_user_insert",
-     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },

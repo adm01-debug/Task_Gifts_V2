@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30c494a616b7145947ab8ad7c984b4a65c0cd465",
+  "commit": "6577c8bd4ac5dac26798eaa96abf988a56c916f6",
   "branch": "main",
-  "data_commit": "2026-12-09T17:53:07-03:00",
+  "data_commit": "2026-12-10T20:20:59-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6577c8b",
+    "data": "2026-12-10",
+    "assunto": "fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)"
+   },
    {
     "sha": "30c494a",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "747b4e0",
     "data": "2026-12-09",
     "assunto": "fix(storybook): build volta a compilar e ganha scripts (#685)"
-   },
-   {
-    "sha": "247f806",
-    "data": "2026-12-09",
-    "assunto": "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)"
    }
   ],
-  "arquivos_mudados_7d": 2257,
+  "arquivos_mudados_7d": 2260,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 170
+    "mudancas": 169
    },
    {
     "pasta": "src/components/security",
@@ -274,10 +274,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/components/shop/RewardCard.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/pages/Duels.tsx",
     "mudancas": 11
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/admin/ENPSDashboard.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/admin/ENPSTrendChart.tsx",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2200,
+  "arquivos_total": 2203,
   "arquivos_codigo": 1723,
   "linhas_codigo": 303099,
   "rotas": 92,
@@ -322,11 +322,11 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 245,
-  "migrations": 341,
+  "migrations": 342,
   "cron_jobs": 42,
   "testes": 583,
   "workflows": 7,
-  "scripts": 35,
+  "scripts": 37,
   "docs_md": 68
  },
  "por_pasta": {

@@ -115,6 +115,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.celebrations | Users can view public celebrations | SELECT | PERMISSIVE | public | `((is_public = true) OR (user_id = auth.uid()))` |  |
 | public.certifications | Admins can manage certifications | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.certifications | Everyone can view certifications | SELECT | PERMISSIVE | public | `true` |  |
+| public.challenge_templates | Users can read challenge templates | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.checkin_templates | Everyone can view templates | SELECT | PERMISSIVE | public | `true` |  |
 | public.checkin_templates | Managers can create templates | INSERT | PERMISSIVE | public |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.checkin_templates | Template owners can manage | ALL | PERMISSIVE | public | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
@@ -304,8 +305,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.mentorship_requests | Users can create requests | INSERT | PERMISSIVE | public |  | `(auth.uid() = requester_id)` |
 | public.mentorship_requests | Users can update requests targeting them | UPDATE | PERMISSIVE | public | `((auth.uid() = target_id) OR (auth.uid() = requester_id))` |  |
 | public.mentorship_requests | Users can view their requests | SELECT | PERMISSIVE | public | `((auth.uid() = requester_id) OR (auth.uid() = target_id))` |  |
-| public.module_progress | Users can insert own progress | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
-| public.module_progress | Users can update own progress | UPDATE | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.module_progress | Users can view own progress | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.mood_entries | Managers and admins can view team mood data | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.mood_entries | Users can manage own mood entries | ALL | PERMISSIVE | public | `(user_id = auth.uid())` |  |
@@ -327,8 +326,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.nr1_factor_mappings | nr1_factor_mappings_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.nr1_risk_categories | nr1_risk_categories_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.nr1_risk_categories | nr1_risk_categories_select | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.onboarding_progress | Users can insert own onboarding | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
-| public.onboarding_progress | Users can update own onboarding | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.onboarding_progress | Users can view own onboarding | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.opinion_responses | Responders can create responses | INSERT | PERMISSIVE | public |  | `((auth.uid() = responder_id) AND (EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_id = auth.uid()) OR ((o.recipient_type = 'hr'::text) AND has_role(auth.uid(), 'admin'::app_role)) OR ((o.recipient_type = 'manager'::text) AND has_role(auth.uid(), 'manager'::app_role)))))))` |
 | public.opinion_responses | View opinion responses | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM opinions o   WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
@@ -472,8 +469,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.tournament_participants | tournament_participants_user_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.tournaments | tournaments_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.tournaments | tournaments_user_select | SELECT | PERMISSIVE | authenticated | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| public.trail_enrollments | Users can enroll themselves | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
-| public.trail_enrollments | Users can update own enrollments | UPDATE | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.trail_enrollments | Users can view own enrollments | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.trail_modules | Everyone can view modules of published trails | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM learning_trails t   WHERE ((t.id = trail_modules.trail_id) AND ((t.status = 'published'::trail_status) OR (t.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
 | public.trail_modules | Trail creators can manage modules | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM learning_trails t   WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
@@ -493,8 +488,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_certifications | Managers can update certifications | UPDATE | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_certifications | Managers can view team certifications | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_certifications | Users can view own certifications | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
-| public.user_challenges | Users can insert their own challenges | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
-| public.user_challenges | Users can update their own challenges | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_challenges | Users can view their own challenges | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_combos | Managers can view team combos | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_combos | Users can insert own combos | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
@@ -510,8 +503,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_leagues | Everyone can view user leagues | SELECT | PERMISSIVE | public | `true` |  |
 | public.user_leagues | System can manage user leagues | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_leagues | Users can insert own league | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
-| public.user_mission_progress | Users can insert own progress | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
-| public.user_mission_progress | Users can update own progress | UPDATE | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.user_mission_progress | Users can view own progress | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_permission_groups | Admins can manage user permission groups | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_permission_groups | Users can view own permission groups | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
@@ -521,8 +512,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_roles | Admins can manage all roles | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_seasonal_progress | Managers can view all progress | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| public.user_seasonal_progress | Users can insert own progress | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
-| public.user_seasonal_progress | Users can update own progress | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_seasonal_progress | Users can view own progress | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_titles | Admins can manage user titles | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_titles | Users can view own titles | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |

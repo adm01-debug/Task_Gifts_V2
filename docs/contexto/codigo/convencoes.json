@@ -29,7 +29,7 @@
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (12)",
+   "scripts/db-tests (14)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)",
    "feat(ux): liga a View Transitions no Voltar e na busca (#704)",
    "fix(trilhas): gestor tambem ve quando a recomendacao saiu da heuristica (#703)",
    "fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)",
-   "test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)",
-   "docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)"
+   "test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -4,119 +4,121 @@ CREATE OR REPLACE FUNCTION public.economy_reward_source(p_kind text, p_source_id
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-BEGIN
-  IF p_kind = 'achiev' THEN
-    RETURN QUERY
-      SELECT 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward
-        FROM public.user_achievements ua
-        JOIN public.achievements a ON a.id = ua.achievement_id
-       WHERE a.key = p_source_id;
-  ELSIF p_kind = 'seasonal' THEN
-    RETURN QUERY
-      SELECT 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward
-        FROM public.user_seasonal_progress usp
-        JOIN public.seasonal_challenges sc ON sc.id = usp.challenge_id
-       WHERE sc.id::text = p_source_id
-         AND usp.claimed
-         AND usp.completed_at IS NOT NULL;
-  ELSIF p_kind = 'quest' THEN
-    RETURN QUERY
-      SELECT 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward
-        FROM public.quest_assignments qa
-        JOIN public.custom_quests q ON q.id = qa.quest_id
-       WHERE qa.id::text = p_source_id
-         AND qa.completed_at IS NOT NULL;
-  ELSIF p_kind = 'mission' THEN
-    RETURN QUERY
-      SELECT 'mission'::text, ump.user_id, m.xp_reward, m.coin_reward
-        FROM public.user_mission_progress ump
-        JOIN public.department_missions m ON m.id = ump.mission_id
-       WHERE ump.id::text = p_source_id
-         AND ump.claimed
-         AND ump.completed_at IS NOT NULL;
-  ELSIF p_kind = 'campaign' THEN
-    -- Participacao concluida; o valor e o gravado pelo servico ao fechar a meta.
-    RETURN QUERY
-      SELECT 'campaign'::text, cp.user_id,
-             GREATEST(cp.xp_earned, c.xp_reward),
-             GREATEST(cp.coins_earned, c.coin_reward)
-        FROM public.campaign_participants cp
-        JOIN public.sales_campaigns c ON c.id = cp.campaign_id
-       WHERE cp.id::text = p_source_id
-         AND cp.completed_at IS NOT NULL;
-  ELSIF p_kind = 'weekly' THEN
-    -- Vencedor do desafio semanal.
-    RETURN QUERY
-      SELECT 'weekly'::text, wc.winner_id, wc.xp_reward, wc.coin_reward
-        FROM public.weekly_challenges wc
-       WHERE wc.id::text = p_source_id
-         AND wc.winner_id IS NOT NULL;
-  ELSIF p_kind = 'challenge' THEN
-    -- Desafio automatico concluido pelo proprio usuario.
-    RETURN QUERY
-      SELECT 'challenge'::text, uc.user_id, uc.xp_reward, uc.coin_reward
-        FROM public.user_challenges uc
-       WHERE uc.id::text = p_source_id
-         AND uc.user_id = auth.uid()
-         AND uc.completed_at IS NOT NULL;
-  ELSIF p_kind = 'duel' THEN
-    -- Vencedor do duelo direto encerrado no prazo.
-    RETURN QUERY
-      SELECT 'duel'::text, d.winner_id, d.xp_reward, d.coin_reward
-        FROM public.direct_duels d
-       WHERE d.id::text = p_source_id
-         AND d.status = 'completed'
-         AND d.winner_id IS NOT NULL;
-  ELSIF p_kind = 'checkin' THEN
-    RETURN QUERY
-      SELECT 'checkin'::text, ar.user_id, COALESCE(s.xp_punctual_checkin, 15), 0
-        FROM public.attendance_records ar
-        LEFT JOIN public.attendance_settings s ON s.department_id = (
-          SELECT tm.department_id FROM public.team_members tm WHERE tm.user_id = ar.user_id
+begin
+  if p_kind = 'achiev' then
+    return query
+      select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward
+        from public.user_achievements ua
+        join public.achievements a on a.id = ua.achievement_id
+       where a.key = p_source_id;
+  elsif p_kind = 'seasonal' then
+    return query
+      select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward
+        from public.user_seasonal_progress usp
+        join public.seasonal_challenges sc on sc.id = usp.challenge_id
+       where sc.id::text = p_source_id
+         and usp.claimed
+         and usp.completed_at is not null;
+  elsif p_kind = 'quest' then
+    return query
+      select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward
+        from public.quest_assignments qa
+        join public.custom_quests q on q.id = qa.quest_id
+       where qa.id::text = p_source_id
+         and qa.completed_at is not null;
+  elsif p_kind = 'mission' then
+    return query
+      select 'mission'::text, ump.user_id, m.xp_reward, m.coin_reward
+        from public.user_mission_progress ump
+        join public.department_missions m on m.id = ump.mission_id
+       where ump.id::text = p_source_id
+         and ump.claimed
+         and ump.completed_at is not null;
+  elsif p_kind = 'campaign' then
+    return query
+      select 'campaign'::text, cp.user_id,
+             greatest(cp.xp_earned, c.xp_reward),
+             greatest(cp.coins_earned, c.coin_reward)
+        from public.campaign_participants cp
+        join public.sales_campaigns c on c.id = cp.campaign_id
+       where cp.id::text = p_source_id
+         and cp.completed_at is not null;
+  elsif p_kind = 'weekly' then
+    return query
+      select 'weekly'::text, wc.winner_id, wc.xp_reward, wc.coin_reward
+        from public.weekly_challenges wc
+       where wc.id::text = p_source_id
+         and wc.winner_id is not null;
+  elsif p_kind = 'challenge' then
+    return query
+      select 'challenge'::text, uc.user_id, uc.xp_reward, uc.coin_reward
+        from public.user_challenges uc
+       where uc.id::text = p_source_id
+         and uc.user_id = auth.uid()
+         and uc.completed_at is not null;
+  elsif p_kind = 'duel' then
+    return query
+      select 'duel'::text, d.winner_id, d.xp_reward, d.coin_reward
+        from public.direct_duels d
+       where d.id::text = p_source_id
+         and d.status = 'completed'
+         and d.winner_id is not null;
+  elsif p_kind = 'checkin' then
+    return query
+      select 'checkin'::text, ar.user_id, coalesce(s.xp_punctual_checkin, 15), 0
+        from public.attendance_records ar
+        left join public.attendance_settings s on s.department_id = (
+          select tm.department_id from public.team_members tm where tm.user_id = ar.user_id
         )
-       WHERE ar.id::text = p_source_id
-         AND ar.is_punctual;
-  ELSIF p_kind = 'kudos' THEN
-    RETURN QUERY
-      SELECT 'kudos'::text, k.to_user_id, COALESCE(b.xp_value, 25), 0
-        FROM public.kudos k
-        LEFT JOIN public.kudos_badges b ON b.id = k.badge_id
-       WHERE k.id::text = p_source_id
-         AND k.from_user_id = auth.uid();
-  ELSIF p_kind = 'onboard' THEN
-    RETURN QUERY
-      SELECT 'onboard'::text, op.user_id, r.xp_reward, r.coin_reward
-        FROM public.onboarding_progress op
-        CROSS JOIN public.onboarding_step_rewards() r
-       WHERE op.user_id = auth.uid()
-         AND r.step_id = p_source_id
-         AND p_source_id = ANY (op.rewards_claimed);
-  ELSIF p_kind = 'mentoring' THEN
-    -- Fato: as duas pontas concluiram a missao do par.
-    RETURN QUERY
-      SELECT 'mentoring'::text,
+       where ar.id::text = p_source_id
+         and ar.is_punctual;
+  elsif p_kind = 'kudos' then
+    return query
+      select 'kudos'::text, k.to_user_id, coalesce(b.xp_value, 25), 0
+        from public.kudos k
+        left join public.kudos_badges b on b.id = k.badge_id
+       where k.id::text = p_source_id
+         and k.from_user_id = auth.uid();
+  elsif p_kind = 'onboard' then
+    return query
+      select 'onboard'::text, op.user_id, r.xp_reward, r.coin_reward
+        from public.onboarding_progress op
+        cross join public.onboarding_step_rewards() r
+       where op.user_id = auth.uid()
+         and r.step_id = p_source_id
+         and p_source_id = any (op.rewards_claimed);
+  elsif p_kind = 'mentoring' then
+    return query
+      select 'mentoring'::text,
              mp.mentor_id,
              mm.xp_reward,
              mm.coin_reward
-        FROM public.mentorship_mission_progress p
-        JOIN public.mentorship_pairs mp ON mp.id = p.pair_id
-        JOIN public.mentorship_missions mm ON mm.id = p.mission_id
-       WHERE p.id::text = p_source_id
-         AND p.completed_by_mentor
-         AND p.completed_by_apprentice
-         AND auth.uid() IN (mp.mentor_id, mp.apprentice_id);
-  ELSIF p_kind = 'trail' THEN
-    -- Fato: o concluinte tem o modulo marcado como concluido.
-    RETURN QUERY
-      SELECT 'trail'::text, mp.user_id, m.xp_reward, 0
-        FROM public.module_progress mp
-        JOIN public.trail_modules m ON m.id = mp.module_id
-       WHERE mp.module_id::text = p_source_id
-         AND mp.user_id = auth.uid()
-         AND mp.completed_at IS NOT NULL;
-  ELSE
-    RAISE EXCEPTION 'evento de economia desconhecido: %', p_kind
-      USING HINT = 'use achiev, seasonal, quest, mission, checkin, kudos, duel ou onboard';
-  END IF;
-END;
-$function$
+        from public.mentorship_mission_progress p
+        join public.mentorship_pairs mp on mp.id = p.pair_id
+        join public.mentorship_missions mm on mm.id = p.mission_id
+       where p.id::text = p_source_id
+         and p.completed_by_mentor
+         and p.completed_by_apprentice
+         and auth.uid() in (mp.mentor_id, mp.apprentice_id);
+  elsif p_kind = 'trail' then
+    return query
+      select 'trail'::text, mp.user_id, m.xp_reward, 0
+        from public.module_progress mp
+        join public.trail_modules m on m.id = mp.module_id
+       where mp.module_id::text = p_source_id
+         and mp.user_id = auth.uid()
+         and mp.completed_at is not null;
+  elsif p_kind = 'trail_finish' then
+    -- Fato: a matricula ficou concluida (o percentual e calculado no servidor).
+    return query
+      select 'trail_finish'::text, te.user_id, lt.xp_reward, lt.coin_reward
+        from public.trail_enrollments te
+        join public.learning_trails lt on lt.id = te.trail_id
+       where te.id::text = p_source_id
+         and te.user_id = auth.uid()
+         and te.completed_at is not null;
+  else
+    raise exception 'evento de economia desconhecido: %', p_kind
+      using hint = 'use achiev, seasonal, quest, mission, checkin, kudos, duel, onboard, trail ou trail_finish';
+  end if;
+end $function$

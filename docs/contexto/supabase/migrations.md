@@ -345,3 +345,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261238060000 | [duelos_encerrados_no_servidor](migrations/20261238060000_duelos_encerrados_no_servidor.sql) | 7 |
 | 20261239060000 | [item_de_avatar_so_pelo_servidor](migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql) | 11 |
 | 20261241060000 | [ligas_xp_semanal_no_servidor](migrations/20261241060000_ligas_xp_semanal_no_servidor.sql) | 4 |
+| 20261245010000 | [fatos_da_economia_no_servidor](migrations/20261245010000_fatos_da_economia_no_servidor.sql) | 0 |

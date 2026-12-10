@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 35,
+ "total": 37,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -228,6 +228,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-privilegios.sql",
+   "descricao": null,
+   "linhas": 60,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/liga-fechamento.sql",
    "descricao": null,
    "linhas": 185,
@@ -258,6 +267,15 @@
    "arquivo": "scripts/db-tests/ponto-unico-por-dia.sql",
    "descricao": null,
    "linhas": 47,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/privilegios-minimos.sql",
+   "descricao": null,
+   "linhas": 104,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

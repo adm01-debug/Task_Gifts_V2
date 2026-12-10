@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -8033,6 +8033,136 @@
         "position": 13,
         "schema": "public",
         "table": "certifications",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "type",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "title",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "description",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "icon",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "target",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "xp_reward",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coin_reward",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "'easy'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "difficulty",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "challenge_templates",
         "type": "timestamp with time zone"
       },
       {
@@ -39839,6 +39969,58 @@
       },
       {
         "columns": [
+          "difficulty"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (difficulty = ANY (ARRAY['easy'::text, 'medium'::text, 'hard'::text]))",
+        "name": "challenge_templates_difficulty",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "challenge_templates_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "type",
+          "title"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (type, title)",
+        "name": "challenge_templates_unique",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "challenge_templates",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -52867,7 +53049,11 @@
           ],
           "code_total_files": 4,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.advance_challenge",
+            "public.claim_onboarding_step_reward",
+            "public.sync_trail_progress"
+          ],
           "triggers": [],
           "views": []
         },
@@ -52945,7 +53131,12 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.advance_challenge",
+            "public.claim_onboarding_step_reward",
+            "public.complete_trail_module",
+            "public.sync_trail_progress"
+          ],
           "triggers": [],
           "views": []
         },
@@ -53052,6 +53243,96 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "advance_board_trail",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_type text, p_increment integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5eb4e3aa477b6d01",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "advance_challenge",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_metric_key text, p_increment integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1055f1241a580242",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "advance_mission",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_challenge_id uuid, p_amount integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b75618e4d2309b00",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "advance_seasonal_challenge",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -54696,6 +54977,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_step_id text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5992aa776ed02dc1",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "claim_onboarding_step_reward",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limit integer",
         "callers": {
           "code": [
@@ -55171,6 +55482,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_step_id text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1f0e8bf424068996",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "complete_onboarding_step",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_assignment_id uuid",
         "callers": {
           "code": [
@@ -55233,6 +55574,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "complete_task_score",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_module_id uuid, p_score integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9293ce13c8e82802",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "complete_trail_module",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -55576,6 +55947,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.claim_onboarding_step_reward",
             "public.economy_credit"
           ],
           "triggers": [],
@@ -55586,7 +55958,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ebadd60ec4c93b46",
+        "definition_sha": "610f723f48799f53",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55785,6 +56157,103 @@
         "name": "enqueue_push",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_trail_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0d2b80dadb7b9897",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "enroll_in_trail",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_mission_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.advance_mission",
+            "public.open_mission_progress"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "fa3b6f0f00647353",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ensure_mission_progress",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.complete_onboarding_step",
+            "public.init_onboarding_progress",
+            "public.skip_onboarding"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "79d0374588b11254",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ensure_onboarding_progress",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -59013,9 +59482,13 @@
             {
               "file": "src/services/scratchCardService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59672,6 +60145,36 @@
         "name": "ingest_war_event",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "336b9320e3f8856d",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "init_onboarding_progress",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -60510,11 +61013,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/privilegios-minimos.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.open_lucky_drop"
@@ -60547,11 +61058,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/privilegios-minimos.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.open_lucky_drop"
@@ -60578,6 +61097,38 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_cadence text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.ensure_mission_progress"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ce6380f6699dd0ac",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "mission_period",
+        "owner": "postgres",
+        "returns": "TABLE(period_start date, period_end date)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -60632,6 +61183,8 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.claim_onboarding_step_reward",
+            "public.complete_onboarding_step",
             "public.economy_reward_source"
           ],
           "triggers": [],
@@ -60697,6 +61250,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/privilegios-minimos.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/luckyDropService.ts",
               "hits": 1
             },
@@ -60705,7 +61262,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60726,6 +61283,36 @@
         "name": "open_lucky_drop",
         "owner": "postgres",
         "returns": "TABLE(claim_id uuid, reward_type text, amount integer, rarity text, coins integer, xp integer, level integer, daily_limit_hit boolean, already_processed boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_mission_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3e01bd9c9d8dcec7",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "open_mission_progress",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -61284,6 +61871,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ce14c7804617ea20",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "refresh_weekly_challenges",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid, p_fingerprint text, p_ip_address inet, p_user_agent text, p_browser text, p_os text, p_device_type text",
         "callers": {
           "code": [
@@ -61623,6 +62240,36 @@
         "name": "reset_push_failures",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "47628c0f48fa348d",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "reset_weekly_challenges",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -62717,6 +63364,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "211b09f17d35e37b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "skip_onboarding",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_date date",
         "callers": {
           "code": [
@@ -62974,6 +63651,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_module_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "716da090edbe5671",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "start_trail_module",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_question_id uuid, p_option text, p_stake integer",
         "callers": {
           "code": [
@@ -63186,6 +63893,38 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "sync_department_war_headcount",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_trail_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.complete_trail_module"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "fd8571c944b63892",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sync_trail_progress",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -65596,6 +66335,18 @@
           "table": "certifications"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "challenge_templates"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "challenge_templates"
+        },
+        {
           "grantee": "anon",
           "privileges": "SELECT",
           "schema": "public",
@@ -66677,7 +67428,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "module_progress"
         },
@@ -66785,7 +67536,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "onboarding_progress"
         },
@@ -67643,7 +68394,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "trail_enrollments"
         },
@@ -67757,7 +68508,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "user_challenges"
         },
@@ -67835,7 +68586,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "user_mission_progress"
         },
@@ -67883,7 +68634,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "user_seasonal_progress"
         },
@@ -70613,6 +71364,35 @@
         "predicate": null,
         "schema": "public",
         "table": "certifications"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX challenge_templates_pkey ON public.challenge_templates USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "challenge_templates_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "challenge_templates"
+      },
+      {
+        "columns": [
+          "type",
+          "title"
+        ],
+        "definition": "CREATE UNIQUE INDEX challenge_templates_unique ON public.challenge_templates USING btree (type, title)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "challenge_templates_unique",
+        "predicate": null,
+        "schema": "public",
+        "table": "challenge_templates"
       },
       {
         "columns": [
@@ -81278,18 +82058,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.module_progress.Users can insert own progress",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.module_progress.Users can update own progress",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.module_progress.Users can view own progress",
         "severity": "BAIXA"
       },
@@ -81393,18 +82161,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.nr1_risk_categories.nr1_risk_categories_admin_all",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.onboarding_progress.Users can insert own onboarding",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.onboarding_progress.Users can update own onboarding",
         "severity": "BAIXA"
       },
       {
@@ -82166,18 +82922,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.trail_enrollments.Users can enroll themselves",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.trail_enrollments.Users can update own enrollments",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.trail_enrollments.Users can view own enrollments",
         "severity": "BAIXA"
       },
@@ -82274,18 +83018,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_challenges.Users can insert their own challenges",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_challenges.Users can update their own challenges",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_challenges.Users can view their own challenges",
         "severity": "BAIXA"
       },
@@ -82370,18 +83102,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_mission_progress.Users can insert own progress",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_mission_progress.Users can update own progress",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_mission_progress.Users can view own progress",
         "severity": "BAIXA"
       },
@@ -82431,18 +83151,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_seasonal_progress.Managers can view all progress",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_seasonal_progress.Users can insert own progress",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_seasonal_progress.Users can update own progress",
         "severity": "BAIXA"
       },
       {
@@ -82670,7 +83378,61 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.advance_challenge(p_type text, p_increment integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.advance_mission(p_user_id uuid, p_metric_key text, p_increment integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.advance_seasonal_challenge(p_challenge_id uuid, p_amount integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.check_login_lockout(p_email text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.claim_onboarding_step_reward(p_step_id text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.complete_onboarding_step(p_step_id text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.complete_trail_module(p_module_id uuid, p_score integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.enroll_in_trail(p_trail_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.ensure_mission_progress(p_user_id uuid, p_mission_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.ensure_onboarding_progress(p_user_id uuid)",
         "severity": "INFO"
       },
       {
@@ -82683,6 +83445,12 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.has_role(_user_id uuid, _role app_role)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.init_onboarding_progress()",
         "severity": "INFO"
       },
       {
@@ -82730,6 +83498,18 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.open_mission_progress(p_mission_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.refresh_weekly_challenges()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.request_password_reset(p_user_id uuid)",
         "severity": "INFO"
       },
@@ -82748,7 +83528,31 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.reset_weekly_challenges()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.rls_auto_enable()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.skip_onboarding()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.start_trail_module(p_module_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.sync_trail_progress(p_trail_id uuid)",
         "severity": "INFO"
       },
       {
@@ -84503,6 +85307,11 @@
         "statements": 4,
         "statements_sha": "4a72eff22cae8b61",
         "version": "20261241060000"
+      },
+      {
+        "name": "fatos_da_economia_no_servidor",
+        "statements": null,
+        "version": "20261245010000"
       }
     ],
     "policies": [
@@ -85823,6 +86632,18 @@
         ],
         "schema": "public",
         "table": "certifications",
+        "using": "true",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Users can read challenge templates",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "challenge_templates",
         "using": "true",
         "with_check": null
       },
@@ -88095,30 +88916,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert own progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "module_progress",
-        "using": null,
-        "with_check": "(user_id = auth.uid())"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update own progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "module_progress",
-        "using": "(user_id = auth.uid())",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view own progress",
         "permissive": "PERMISSIVE",
@@ -88368,30 +89165,6 @@
         "schema": "public",
         "table": "nr1_risk_categories",
         "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Users can insert own onboarding",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "onboarding_progress",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update own onboarding",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "onboarding_progress",
-        "using": "(auth.uid() = user_id)",
         "with_check": null
       },
       {
@@ -90111,30 +90884,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can enroll themselves",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "trail_enrollments",
-        "using": null,
-        "with_check": "(user_id = auth.uid())"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update own enrollments",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "trail_enrollments",
-        "using": "(user_id = auth.uid())",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view own enrollments",
         "permissive": "PERMISSIVE",
@@ -90363,30 +91112,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert their own challenges",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "user_challenges",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update their own challenges",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_challenges",
-        "using": "(auth.uid() = user_id)",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view their own challenges",
         "permissive": "PERMISSIVE",
@@ -90567,30 +91292,6 @@
         "with_check": "(user_id = auth.uid())"
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert own progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_mission_progress",
-        "using": null,
-        "with_check": "(user_id = auth.uid())"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update own progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_mission_progress",
-        "using": "(user_id = auth.uid())",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view own progress",
         "permissive": "PERMISSIVE",
@@ -90696,30 +91397,6 @@
         "schema": "public",
         "table": "user_seasonal_progress",
         "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Users can insert own progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_seasonal_progress",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update own progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_seasonal_progress",
-        "using": "(auth.uid() = user_id)",
         "with_check": null
       },
       {
@@ -92339,6 +93016,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "certifications",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "challenge_templates",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
