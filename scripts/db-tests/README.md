@@ -52,3 +52,14 @@ for i in 1 2 3 4 5; do
     select total_coins from public.purchase_shop_reward('<reward>', 1);" &
 done; wait
 ```
+
+Privilégios mínimos de `authenticated` (TRUNCATE/REFERENCES/TRIGGER e INSERT direto em `scratch_cards`):
+
+```bash
+PGPORT=55440 sudo -E scripts/db-tests/rodar.sh \
+  supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql \
+  scripts/db-tests/privilegios-minimos.sql esquema-privilegios.sql
+```
+
+O esquema é o terceiro argumento e é relativo a `scripts/db-tests/`. Precisa de
+`sudo` porque o script roda `su postgres` para subir o cluster.
