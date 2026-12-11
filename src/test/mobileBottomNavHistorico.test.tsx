@@ -14,6 +14,10 @@ vi.mock("@/hooks/useHaptics", () => ({
   }),
 }));
 
+vi.mock("@/hooks/useNotifications", () => ({
+  useNotifications: () => ({ unreadCount: 0, notifications: [], isLoading: false, hasUnread: false }),
+}));
+
 function Tela({ nome }: { nome: string }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();

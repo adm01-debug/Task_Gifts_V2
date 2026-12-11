@@ -16,6 +16,10 @@ vi.mock("@/hooks/useRBAC", () => ({
   useRBAC: () => ({ isAdmin: false, isManager: false }),
 }));
 
+vi.mock("@/hooks/useNotifications", () => ({
+  useNotifications: () => ({ unreadCount: 0, notifications: [], isLoading: false, hasUnread: false }),
+}));
+
 beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn();
 });
