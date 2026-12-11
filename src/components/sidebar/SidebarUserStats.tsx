@@ -30,8 +30,9 @@ export const SidebarUserStats = memo(function SidebarUserStats({
       setXpDiff(xp - prevXP);
       const timer = setTimeout(() => setXpDiff(null), 2000);
       return () => clearTimeout(timer);
+    } else {
+      setPrevXP(xp);
     }
-    setPrevXP(xp);
   }, [xp, prevXP]);
 
   // Memoized XP calculations
