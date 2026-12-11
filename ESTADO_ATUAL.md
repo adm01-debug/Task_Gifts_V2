@@ -11,6 +11,11 @@
 > item 12 do plano de ação etc.) são **históricos — não há o que corrigir, pois o código não existe
 > mais**. Decisão e evidência completas em [`docs/prod-readiness.md`](./docs/prod-readiness.md).
 > Inventário de funções vivas hoje: [`docs/agentes/edge-functions.md`](./docs/agentes/edge-functions.md).
+>
+> O item 3 ("gate de IP sempre libera", `.env:25` vazia) também está **desatualizado**: o secret
+> `VITE_DEPLOYED_EDGE_FUNCTIONS` foi criado em produção em 2026-12-09
+> (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO) e verificado ao vivo em
+> 2026-12-11 no bundle publicado — `verify-ip` está no allowlist compilado. O gate funciona hoje.
 
 Levantamento do que o sistema **deveria** fazer versus o que **de fato** está implementado e
 funcionando. Método: medição direta de 242.673 linhas de código e do banco de produção em modo
