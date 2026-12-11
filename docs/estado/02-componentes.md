@@ -41,7 +41,7 @@ Todas as linhas citadas foram verificadas. Nenhum arquivo foi editado.
 | AutoChallengesWidget | ✅ TOTAL | `src/components/dashboard/DashboardLeftColumn.tsx:11,58` | `useAutoChallenges()` (:18,36) | Progresso, stats e expiração vindos do hook (:64-66,100,115) | — |
 | AvatarCustomizer | ✅ TOTAL | `src/components/ProfileAvatarSection.tsx:5,323` | `useAvatarItems/useAvatarConfig/useUnlockItem/usePurchaseItem/useUpdateAvatarConfig` (:10-16) | Equipar/comprar/desbloquear reais (:90-108) | — |
 | AvatarPreview | ✅ TOTAL | `src/components/ProfileAvatarSection.tsx:4,133`; `src/pages/Profile.tsx:11,164` | `useAvatarItems/useAvatarConfig` (:3) | Composição real de background/frame/accessory/effect/badge (:57-61) | — |
-| BehavioralBadgesWidget | ✅ TOTAL | `src/pages/Achievements.tsx:9,191` | `useBehavioralBadges` + `useUserAchievements` (:1,2) | `triggerCheck` ligado ao botão (:131); catálogo `badgesByCategory` vem do hook (:113) | Cores hex fixas `bg-[#0A0C10]` (:98,116) fogem dos tokens de tema |
+| BehavioralBadgesWidget | ✅ TOTAL | `src/pages/Achievements.tsx:9,191` | `useBehavioralBadges` + `useUserAchievements` (:1,2) | `triggerCheck` ligado ao botão (:131); catálogo `badgesByCategory` vem do hook (:113) | ~~Cores hex fixas `bg-[#0A0C10]` (:98,116) fogem dos tokens de tema~~ — **Corrigido em 2026-12-12**: `grep -rn "0A0C10" src` retorna **zero** ocorrências em todo o `src/` |
 | CampaignNotificationPreferences | ✅ TOTAL | `src/pages/Profile.tsx:21,234` | `useTypePreferences` (:8,56) → RPCs `user_wants_*_notification` | Matriz 5 tipos × 3 canais, todos os Switch ligados a `setCell` (:108); `priorityFor` é consumido em `useTypePreferences.ts:185` | — |
 | CelebrationEffect | ✅ TOTAL | `src/components/AchievementSystem.tsx:7,62`; `src/pages/Shop.tsx:5,67` | Props `isActive/type` — `Math.random()` é para posição de partículas (:36,43), uso legítimo | Cleanup do timer correto (:75-82) | — |
 | CelebrationsBanner | ✅ TOTAL | `src/components/dashboard/DashboardLeftColumn.tsx:8,35` | `useCelebrations()` → `todayCelebrations` (:21) | Dismiss persiste em `localStorage` por dia (`celebrations-banner-dismissed`), sobrevive a reload/navegação e expira sozinho no dia seguinte | — |
@@ -531,7 +531,7 @@ Consequências adicionais: `ip_access_logs` só é escrito por `supabase/functio
 | **memory/MemoryLeaderboard** (85 l) | 🟨 | `MemoryGamePage.tsx` | `memory_sessions` | ⚠️ 1 | `memory/MemoryLeaderboard.tsx:27,42` | Ranking de 1 |
 | **scratchcard/ScratchSurface** (136 l) | ✅ | `pages/ScratchCardPage.tsx:11,115` | `scratch_cards`, `scratch_card_prizes` | ✅ 8/7 | `scratchcard/ScratchSurface.tsx:17` — prêmio já sorteado no servidor | — |
 | **weekly/WeeklyMetricCards** (98 l) | ⬛ | **NENHUM** — zero importadores em todo o `src/` | nenhuma (recebe props) | n/a | `weekly/WeeklyMetricCards.tsx:34`; grep em `src/**/*.{ts,tsx}` retorna só a própria definição | Código morto: deletar ou ligar a `weekly_challenges` (3 linhas) |
-| **achievements/AchievementGrid** (227 l) | 🟨 | `pages/Achievements.tsx` | `achievements`, `user_achievements` | ✅ 15/13 | `achievements/AchievementGrid.tsx:229-230` `<button onClick={compartilhar} aria-label=...>` (revalidado em 2026-12-08); `:135` `.replace()` gera cor CSS inválida; `:111` `bg-[#0A0C10]` | Bug de cor; tema fixo escuro |
+| **achievements/AchievementGrid** (227 l) | 🟨 | `pages/Achievements.tsx` | `achievements`, `user_achievements` | ✅ 15/13 | `achievements/AchievementGrid.tsx:229-230` `<button onClick={compartilhar} aria-label=...>` (revalidado em 2026-12-08); `:135` `.replace()` gera cor CSS inválida; ~~`:111` `bg-[#0A0C10]`~~ **Corrigido em 2026-12-12** (grep `0A0C10` em `src/` = zero) | ~~Bug de cor~~ cor resolvida; `:135` já usa `config.borderGlow` |
 | **shop/RewardCard** (185 l) | 🟨 | `pages/Shop.tsx`, `stories/gamification/XPRewards.stories.tsx` | `shop_rewards` → `shop_purchases` | rewards ✅ 12 · **compras ❌ 0** | `shop/RewardCard.tsx:162` `onPurchase`; `:42` `bg-[#0d0e14]` | Nenhuma compra jamais concluída |
 | **shop/PurchaseHistory** (146 l) | 🟨 | `Shop.tsx` | `shop_purchases` | ❌ 0 | `shop/PurchaseHistory.tsx:22,37` — sempre cai no empty-state | Idem; `:39,:81` cor fixa |
 | **shop/__tests__/ProductGridLoading.test.tsx** (139 l) | 🟨 | vitest | mocks | n/a | `shop/__tests__/ProductGridLoading.test.tsx:78` `expect(gridSkeletons.length).toBe(64)` | Asserção com número mágico 8×8; quebra a qualquer ajuste de skeleton |
@@ -583,7 +583,7 @@ Com `@radix-ui/react-select` ^2.2.5 (`package.json:37`) um `SelectItem` com `val
 Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real — e tem dois defeitos visíveis:
 - **`:212-214`** — ~~`<button>` envolvendo `<Share2 />` sem `onClick`, sem `aria-label`~~. **Resgatado em 2026-12-08**: `:229-230` tem `onClick={compartilhar}` e `aria-label` por conquista; o estado `compartilhada` troca o ícone por `CheckCircle2`.
 - **`:132-137`** — ~~`config.color.replace('text-', 'rgba(').replace('-400', ',0.4)')` produz strings como `rgba(slate,0.4)` / `rgba(cyan,0.4)`, que não são cores CSS válidas~~. **Corrigido em 2026-12-12:** `rarityConfig` ganhou o campo `borderGlow` com valor `rgba()`/`hsl()` já pronto por raridade (`common`/`rare`/`epic` em rgb literal, `legendary` em `hsl(var(--warning) / 0.4)`); o `animate` de `borderColor` (`:150`) usa `config.borderGlow` direto, sem derivar de `config.color` (que nem tinha `-400` para `legendary`, então a troca por texto já quebrava nesse caso antes mesmo do bug de cor inválida).
-- **`:111`** ~~`bg-[#0A0C10]` fixo (mesmo padrão em `shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81`) — quebra o tema claro nessas telas~~. **Corrigido em 2026-12-12 (só neste arquivo):** trocado por `bg-card`, o token temático já usado em dezenas de outros componentes do projeto. `shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81` continuam com o mesmo defeito — fora do escopo desta correção, mesma causa, considerar o mesmo fix.
+- **`:111`** ~~`bg-[#0A0C10]` fixo (mesmo padrão em `shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81`) — quebra o tema claro nessas telas~~. **Corrigido em 2026-12-12 (só neste arquivo):** trocado por `bg-card`, o token temático já usado em dezenas de outros componentes do projeto. ~~`shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81` continuam com o mesmo defeito~~ — **Corrigidos também em 2026-12-12**: `grep -rn "bg-\[#\|0d0e14\|0A0C10" src/components/shop src/components/achievements` retorna **zero** ocorrências; a dívida de cor fixa nesses quatro arquivos está zerada.
 
 ### Menções honrosas (bugs de economia, não de crash)
 - **`pages/DailyQuiz.tsx:98`** — `streak_bonus: score - (correctAnswers * 100)` assume 100 pontos por pergunta, mas `quiz/QuestionFormDialog.tsx:154` permite pontuação arbitrária por pergunta. Com perguntas de 200/300 pontos (valores que o próprio `AIQuestionGenerator.tsx:97` gera), o bônus registrado fica **negativo ou inflado**.
@@ -604,7 +604,7 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 | Feature/Componente | Classificação | Consumidores | Tabelas / RPC | Tem dado? | Evidência arquivo:linha | O que falta |
 |---|---|---|---|---|---|---|
 | **ENGAGEMENT** |
-| Pesquisa contínua (widget de coleta) | 🟨 | `pages/ContinuousEngagement.tsx` | `get_active_engagement_cycle`, `submit_engagement_answer` → `engagement_cycles`(1), `engagement_question_assignments`(24), `engagement_answers`(**0**) | Parcial — ciclo e 24 perguntas atribuídas, **zero respostas** | `engagement/ContinuousSurveyWidget.tsx:20-99`; `services/continuousEngagementService.ts` rpc `submit_engagement_answer` | Caminho de escrita nunca gravou em produção; validar RLS/erro silencioso no `catch {}` de `ContinuousSurveyWidget.tsx:96` |
+| Pesquisa contínua (widget de coleta) | 🟨 | `pages/ContinuousEngagement.tsx` | `get_active_engagement_cycle`, `submit_engagement_answer` → `engagement_cycles`(1), `engagement_question_assignments`(24), `engagement_answers`(**0**) | Parcial — ciclo e 24 perguntas atribuídas, **zero respostas** | `engagement/ContinuousSurveyWidget.tsx:20-99`; `services/continuousEngagementService.ts` rpc `submit_engagement_answer` | **Diagnosticado em 2026-12-12**: o `catch {}` de `ContinuousSurveyWidget.tsx:95-97` foi absolvido (`hooks/useContinuousEngagement.ts:44-47` faz `toast.error` + `services/continuousEngagementService.ts:140-143` loga antes de relançar). A RPC `submit_engagement_answer` foi executada em produção dentro de transação com `ROLLBACK` (`set_config('request.jwt.claims', {"sub":"69cd2b25-…","role":"authenticated"})`) e **retornou o uuid da resposta** (`27966fbd-…`) — a escrita funcionava e nada foi gravado. `engagement_answers = 0` é **ausência de uso** (os 24 assignments de 2026-08-07 seguem `answered_at IS NULL`), não falha de RPC/RLS. Falta apenas o usuário abrir `/engajamento` |
 | AnswerInput (7 formatos: slider/stars/emoji/cards/bool/%/texto) | 🟨 | `ContinuousSurveyWidget.tsx:143` | via `engagement_answers`(0) | Não | `engagement/AnswerInput.tsx:20-39` | Nada no código; falta uso real |
 | PillarHeatmap | 🟨 | `pages/ClimateDiagnostics.tsx:44` | rpc `get_engagement_pillar_scores` → `engagement_answers`(0) | Não | `engagement/diagnostics/PillarHeatmap.tsx:15-45`; migration `20260726160221…sql:24-47` | Depende de respostas + ≥5 respondentes |
 | FactorRanking + "Gerar plano" | 🟨 | `pages/ClimateDiagnostics.tsx:41` | rpc `get_engagement_factor_scores` → `engagement_factors`(0), `engagement_answers`(0) | Não | `engagement/diagnostics/FactorRanking.tsx:74-116` | `engagement_factors` sem seed → ranking sempre vazio |
@@ -710,8 +710,16 @@ só delega: o hook `useSubmitEngagementAnswer` (`hooks/useContinuousEngagement.t
 `toast.error` com a mensagem, e o service loga antes de relançar
 (`services/continuousEngagementService.ts:140-143` — `logger.error("Falha ao registrar resposta…")`).
 Houve `engagement_question_assignments = 24` e `engagement_answers = 0` — perguntas distribuídas e
-nenhuma resposta gravada. **Continua aberto:** a causa (RLS/RPC em `submit_engagement_answer`) precisa
-ser lida no log, não inferida. É a causa-raiz única de 6 das 15 features dormentes.
+nenhuma resposta gravada. ~~**Continua aberto:** a causa precisa ser lida no log, não inferida.~~
+**DIAGNOSTICADO em 2026-12-12 — não é bug de RPC/RLS.** Executado em produção, dentro de transação com
+`ROLLBACK` e identidade de um dos usuários atribuídos: `submit_engagement_answer(cycle, question, '{"value":8}', 8, NULL)`
+retornou o uuid `27966fbd-6c8b-4d1d-a72f-c1f6d4be341e`, sem erro; o `ROLLBACK` descartou a gravação.
+Estrutura conferida e consistente: `engagement_answers` tem as 11 colunas usadas pela RPC, `team_members.joined_at`
+existe, e as 4 RPCs do funil (`get_active_engagement_cycle`, `assign_engagement_questions`, `submit_engagement_answer`,
+`get_engagement_cycle_progress`) existem em `pg_proc`. As 24 assignments seguem pendentes (`answered_at IS NULL` = 24/24)
+porque nenhum dos usuários atribuídos abriu `/engajamento` — o widget só existe nessa página
+(`pages/ContinuousEngagement.tsx:42`, rota `App.tsx:311`, menu `menus.tsx:163`). **Conclusão: adoção, não defeito.**
+As 6 features dormentes abaixo continuam inertes por falta de resposta, mas nada no banco está bloqueado.
 
 **3. ~~`SuccessionPanel` gera classes Tailwind dinâmicas que o JIT não compila~~ — RESOLVIDO em 2026-12-08.**
 As classes eram interpoladas (`from-${stat.color}/10`, `bg-${stat.color}/20`, `text-${stat.color}`) e o
@@ -886,7 +894,7 @@ Todos têm consumidor. `Math.random()` presente é **puramente cosmético** (pos
 |---|---|---|---|
 | `AccessibilityProvider.tsx` (175) | **montado** em `components/Providers.tsx:11,43` | Contexto real: persiste em `localStorage['accessibility-settings']`, aplica classes `reduce-motion`/`high-contrast`/`font-large`/`focus-visible-enabled` no `<html>` (`:89-120`). **`screenReaderMode` e `hapticsEnabled` são gravados mas nunca aplicados** no efeito de `:89-120` | 🟨 |
 | `SkipLinks.tsx` (56) | `App.tsx:10,320` | Montado e funcional. **Depende de alvos `#main-content`, `#main-nav`, `#search-input`** (`:16-18`) — não verifiquei a existência de todos os âncoras | 🟨 |
-| `AccessibilitySettings.tsx` (201) | **só `index.ts` e `stories/accessibility/`** | UI de configuração de acessibilidade **sem rota/página no app** — usuário não tem como abrir | ⬛ |
+| `AccessibilitySettings.tsx` (201) | ~~**só `index.ts` e `stories/`**~~ — **Revalidado em 2026-12-12**: importado em `pages/Profile.tsx:19` e montado em `:305-306` dentro de `<div id="acessibilidade" className="scroll-mt-24">` + `SectionErrorBoundary` | ~~sem rota/página no app~~ — acessível em `/profile`, bloco "Acessibilidade" | 🟨 (aplicação de `screenReaderMode`/`hapticsEnabled` segue pendente no provider) |
 | `FocusTrap.tsx` (122) | **só `index.ts`** | Implementação completa de focus trap, **zero uso** (Radix já faz trap nos dialogs) | ⬛ |
 | `index.ts` (4) | `App.tsx:10`, `Providers.tsx:11`, `shop/__tests__/…` | Barrel usado | ✅ |
 
@@ -985,8 +993,8 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 ### Menções honrosas (não entram no top 5)
 - ~~**`security/ReauthProvider.tsx` (244 ln) nunca montado**~~ — **Revalidado 2026-12-11**: montado em `components/Providers.tsx:121-133`; `requireReauth` chamado em `TwoFactorSetup.tsx:428`. Código funcional e integrado.
 - **`components/security/index.ts` tem zero importadores** — 11 exports órfãos; os consumidores reais usam caminhos diretos.
-- **`accessibility/AccessibilitySettings.tsx` sem rota** — a única UI de acessibilidade do produto não é alcançável pelo usuário (só via Storybook).
-- ~~**~3.150 linhas mortas no meu escopo**: ~2.259 em `ui/` (12 órfãos) + ~750 em `mobile/` (7 órfãos) + `ReauthProvider` (244) + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).~~ **Correção (2026-12-11): `ReauthProvider` (244 ln) não é mais código morto** (ver acima) — total revisado para **~2.906 linhas mortas**: ~2.259 em `ui/` + ~750 em `mobile/` + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).
+- ~~**`accessibility/AccessibilitySettings.tsx` sem rota**~~ — **Revalidado em 2026-12-12**: montado em `pages/Profile.tsx:305-306` (`id="acessibilidade"`, `scroll-mt-24`, dentro de `SectionErrorBoundary`). Alcançável em `/profile`; não é órfão.
+- ~~**~3.150 linhas mortas no meu escopo**: ~2.259 em `ui/` (12 órfãos) + ~750 em `mobile/` (7 órfãos) + `ReauthProvider` (244) + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).~~ **Correção (2026-12-11): `ReauthProvider` (244 ln) não é mais código morto** (ver acima) — total revisado para **~2.906 linhas mortas**: ~2.259 em `ui/` + ~750 em `mobile/` + `PasskeyLogin` (95) + `FocusTrap` (122) + ~~`AccessibilitySettings` (201)~~ **−201 em 2026-12-12: montado em `Profile.tsx`**, total atualizado para **~2.705 linhas**.
 
 ---
 
