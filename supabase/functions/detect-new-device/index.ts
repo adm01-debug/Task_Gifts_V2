@@ -54,6 +54,24 @@ serve(withSentry("detect-new-device", async (req, { requestId }) => {
     }
     
     console.log(`Device registration result:`, data);
+
+    // Log da sessão — a tabela session_logs é consultada pelo SessionsPanel.
+    // O service role ignora RLS, então não é necessária uma policy de INSERT.
+    // Erros aqui são silenciosos: a funcionalidade principal (device registration)
+    // já foi concluída com sucesso.
+    supabase.from("session_logs").insert({
+      user_id: userId,
+      ip_address: ipAddress,
+      user_agent: userAgent,
+      browser: browser || null,
+      os: os || null,
+      device_type: deviceType || "desktop",
+      is_active: true,
+      login_at: new Date().toISOString(),
+      last_activity_at: new Date().toISOString(),
+    }).then(({ error: logErr }) => {
+      if (logErr) console.warn("session_logs insert failed (non-fatal):", logErr.message);
+    });
     
     // If new device, send email notification and log security event
     if (data?.is_new_device) {
