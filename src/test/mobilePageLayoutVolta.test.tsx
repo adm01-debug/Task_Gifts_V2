@@ -9,6 +9,10 @@ vi.mock("@/hooks/useHaptics", () => ({
   useHapticFeedback: () => ({ trigger: vi.fn(), buttonPress: vi.fn() }),
 }));
 
+vi.mock("@tanstack/react-query", () => ({
+  useQueryClient: () => ({ invalidateQueries: vi.fn() }),
+}));
+
 function Tela({ nome }: { nome: string }) {
   const { pathname } = useLocation();
   return (

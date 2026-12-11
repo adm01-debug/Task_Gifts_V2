@@ -25,6 +25,9 @@ vi.mock("@/hooks/useNavigationHelpers", () => ({ useSmartBack: () => ({ goBack: 
 vi.mock("@/components/mobile/PullToRefresh", () => ({
   PullToRefresh: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
+vi.mock("@tanstack/react-query", () => ({
+  useQueryClient: () => ({ invalidateQueries: vi.fn() }),
+}));
 
 import { useSwipeBack } from "@/hooks/useSwipeBack";
 import { MobilePageLayout } from "@/components/mobile/MobilePageLayout";

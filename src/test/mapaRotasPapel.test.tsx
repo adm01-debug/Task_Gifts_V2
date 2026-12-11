@@ -14,6 +14,9 @@ vi.mock("@/hooks/useRBAC", () => ({
   useRBAC: () => ({ ...papeis, hasRole: () => papeis.isAdmin, isLoading: false }),
 }));
 vi.mock("@/hooks/useHaptics", () => ({ useHapticFeedback: () => ({ buttonPress: vi.fn() }) }));
+vi.mock("@/hooks/useNotifications", () => ({
+  useNotifications: () => ({ unreadCount: 0, notifications: [], isLoading: false, hasUnread: false }),
+}));
 
 import { MobileBottomNav } from "@/components/mobile/MobileBottomNav";
 

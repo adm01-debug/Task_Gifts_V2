@@ -160,7 +160,7 @@ export function BIDepartmentsTab({ deptData, radarData }: BIDepartmentsTabProps)
                       <td className="p-3"><Badge variant={index < 3 ? "default" : "secondary"}>#{index + 1}</Badge></td>
                       <td className="p-3 font-medium">{dept.name}</td>
                       <td className="p-3 text-right">{dept.funcionarios}</td>
-                      <td className="p-3 text-right">{(dept.xpTotal * 1000).toLocaleString('pt-BR')}</td>
+                      <td className="p-3 text-right">{dept.xpTotal.toLocaleString('pt-BR')}</td>
                       <td className="p-3 text-right">{dept.nivelMedio.toFixed(1)}</td>
                       <td className="p-3 text-right">
                         <span className={dept.pontualidade >= 90 ? 'text-success' : dept.pontualidade >= 70 ? 'text-warning-strong' : 'text-destructive'}>
