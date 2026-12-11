@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f97bc168df3e5665a6abb3ff614a2918ec791e6f",
+  "sha": "8771a56c5b961291757f84ac4647a0effece24ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-10 23:48 UTC",
+  "generated_at": "2026-12-11 01:08 UTC",
   "files_total": 2217,
   "code_files": 2090,
-  "code_lines": 352434
+  "code_lines": 352453
  },
  "version": "1.3.2",
- "facts_hash": "b5519797b422db3a",
+ "facts_hash": "6e89a25a102adaaf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -52748,9 +52748,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "OPENROUTER_API_KEY is not configured"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -58211,7 +58209,7 @@
   {
    "module": "supabase/functions",
    "files": 73,
-   "lines": 9877,
+   "lines": 9896,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -67634,10 +67632,6 @@
    {
     "file": "supabase/functions/error-budget-monitor/index.ts",
     "msg": ";\n    const serviceRole = Deno.env.get("
-   },
-   {
-    "file": "supabase/functions/trail-recommendations/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/migrations/20260712203400_c0990109-c9a3-4d2f-90e9-0a48ff66a5ed.sql",
@@ -115370,6 +115364,10 @@
    {
     "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
     "name": "a reserva atende ao contrato — o front nunca recebe formato invalido"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    "name": "sem trilhas publicadas devolve lista vazia valida, nao erro"
    },
    {
     "file": "tests/auth-flow.spec.ts",
@@ -193504,7 +193502,7 @@
   },
   "supabase/functions/trail-recommendations/index.ts": {
    "path": "supabase/functions/trail-recommendations/index.ts",
-   "lines": 345,
+   "lines": 354,
    "tables": [
     {
      "table": "user_roles",
@@ -193580,9 +193578,6 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "OPENROUTER_API_KEY is not configured"
-   ],
    "status_values": [
     {
      "field": "role",
@@ -193621,7 +193616,7 @@
   },
   "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts": {
    "path": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
-   "lines": 79,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "trail-recommendations — parsing da resposta do modelo",
@@ -193634,7 +193629,8 @@
     "trail-recommendations — reserva heuristica quando a IA falha",
     "coloca a trilha do departamento primeiro, com prioridade alta",
     "respeita o teto de 5 recomendacoes",
-    "a reserva atende ao contrato — o front nunca recebe formato invalido"
+    "a reserva atende ao contrato — o front nunca recebe formato invalido",
+    "sem trilhas publicadas devolve lista vazia valida, nao erro"
    ]
   },
   "supabase/functions/trail-recommendations/recomendacoes.ts": {
@@ -195656,10 +195652,20 @@
   }
  },
  "git": {
-  "sha": "f97bc168df3e5665a6abb3ff614a2918ec791e6f",
+  "sha": "8771a56c5b961291757f84ac4647a0effece24ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8771a56",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)",
+    "files": [
+     "supabase/functions/trail-recommendations/index.ts",
+     "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts"
+    ]
+   },
    {
     "sha": "f97bc16",
     "date": "2026-12-10",
@@ -195996,29 +196002,13 @@
     "files": [
      "docs/estado/05-edge-functions.md"
     ]
-   },
-   {
-    "sha": "66f144b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): widgets param de exibir sequencia e bonus inventados (#678)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/dashboard/DashboardLeftColumn.tsx",
-     "src/components/dashboard/DashboardRightColumn.tsx",
-     "src/components/ui/daily-challenges.tsx",
-     "src/components/ui/daily-login-bonus.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/components/ui/power-ups.tsx",
-     "src/components/ui/streak-tracker.tsx",
-     "src/components/ui/team-challenges.tsx",
-     "src/components/ui/weekly-goals-tracker.tsx",
-     "src/hooks/useWidgetsDoDashboard.ts",
-     "src/lib/dashboard/adaptadoresDosWidgets.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "supabase/functions/trail-recommendations/index.ts",
+    4
+   ],
    [
     "docs/pendencias/_ordem.md",
     4
@@ -196033,11 +196023,11 @@
    ],
    [
     "docs/estado/02-componentes.md",
-    4
+    3
    ],
    [
-    "supabase/functions/trail-recommendations/index.ts",
-    3
+    "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
+    2
    ],
    [
     "src/services/leaguesService.ts",
@@ -196093,10 +196083,6 @@
    ],
    [
     "src/components/GlobalSearch.tsx",
-    1
-   ],
-   [
-    "src/components/navigation/BackLink.tsx",
     1
    ]
   ]

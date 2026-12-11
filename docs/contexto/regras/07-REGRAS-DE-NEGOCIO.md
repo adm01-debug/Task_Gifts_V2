@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f97bc168df` · branch `main` · 2026-12-10 23:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8771a56c5b` · branch `main` · 2026-12-11 01:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3870,7 +3870,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +249 linhas — lista completa em `context.json` | |
+| … +248 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3941,7 +3941,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5836 testes em 566 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5837 testes em 566 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4109,6 +4109,7 @@ _nenhum item encontrado_
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
 | `src/test/wagerIntegrityReviewEventService.test.ts` | 12 | wagerIntegrityReviewEventService — leitura · filtra a janela, ordena do mais recente e limita · limite %s vira %s · normaliza a janela quando o banco devolve valor inesperado … |
 | `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
+| `supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts` | 12 | trail-recommendations — parsing da resposta do modelo · extrai o JSON de um bloco markdown · devolve o texto puro quando nao ha bloco · trail-recommendations — normalizacao para o contrato … |
 | `src/hooks/__tests__/useAuth.test.tsx` | 11 | useAuth — sessão inicial · sem sessão: user nulo e loading falso depois do flush · sessão válida popula user e session · falha de rede no getSession não deixa o app no spinner eterno … |
 | `src/test/announcementsService.test.ts` | 11 | announcementsService · marca como lida a que o usuário já leu e junta as reações por aviso · sem sessão não consulta leituras e retorna tudo como não lido · propaga a falha ao listar avisos … |
 | `src/test/avisoUnico.test.tsx` | 11 | sistema unico de avisos (etapa 67) · Providers monta um unico Toaster (Sonner) · o Toaster antigo do Radix nao tem mais consumidores · a fachada hooks/use-toast nao existe mais (etapa 77) … |
@@ -4121,7 +4122,6 @@ _nenhum item encontrado_
 | `src/test/scratchCardService.test.ts` | 11 | scratchCardService — listagem · list ordena por criação e limita a 50 · list devolve [] sem dado e propaga erro · scratchCardService — concessão … |
 | `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
 | `src/test/xpBalancing.test.ts` | 11 | xpBalancingService · computeGini retorna 0 para distribuição uniforme · computeGini retorna alto para distribuição desigual · median e mean funcionam … |
-| `supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts` | 11 | trail-recommendations — parsing da resposta do modelo · extrai o JSON de um bloco markdown · devolve o texto puro quando nao ha bloco · trail-recommendations — normalizacao para o contrato … |
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
 | `src/test/boardChallenge.simulation.test.ts` | 10 | resolveChallenge · credita a recompensa integral no acerto de primeira · credita metade na segunda tentativa · mantém travado com tentativa restante … |
 | `src/test/campaignTeamSplitRevert.simulation.test.ts` | 10 | revertCampaignTeamSplit — casos de borda · recusa lote inexistente · é idempotente: segunda reversão não estorna de novo · não reverte lote sem linhas pagas … |

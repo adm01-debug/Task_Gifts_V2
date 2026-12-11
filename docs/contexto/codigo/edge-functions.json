@@ -708,7 +708,7 @@
    "nome": "trail-recommendations",
    "entrada": "supabase/functions/trail-recommendations/index.ts",
    "arquivos": 2,
-   "linhas": 441,
+   "linhas": 450,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

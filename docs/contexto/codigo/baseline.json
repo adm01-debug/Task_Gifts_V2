@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f97bc168df3e5665a6abb3ff614a2918ec791e6f",
+  "commit": "8771a56c5b961291757f84ac4647a0effece24ae",
   "branch": "main",
-  "data_commit": "2026-12-10T20:21:07-03:00",
+  "data_commit": "2026-12-10T21:36:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8771a56",
+    "data": "2026-12-10",
+    "assunto": "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)"
+   },
    {
     "sha": "f97bc16",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "ba0778c",
     "data": "2026-12-09",
     "assunto": "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)"
-   },
-   {
-    "sha": "f17f6e3",
-    "data": "2026-12-09",
-    "assunto": "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)"
    }
   ],
   "arquivos_mudados_7d": 2263,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2206,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303104,
+  "linhas_codigo": 303123,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 73,
-   "linhas": 9877
+   "linhas": 9896
   },
   "tailwind.config.ts": {
    "arquivos": 1,

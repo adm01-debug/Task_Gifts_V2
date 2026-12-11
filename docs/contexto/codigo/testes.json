@@ -5363,12 +5363,12 @@
   {
    "arquivo": "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
    "tipo": "contrato",
-   "linhas": 79,
+   "linhas": 89,
    "testa": [
     "supabase/functions/_shared/contracts/trail-recommendations.ts",
     "supabase/functions/trail-recommendations/recomendacoes.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "tests/auth-flow.spec.ts",
