@@ -65,13 +65,17 @@ export const quizService = {
     return score;
   },
 
-  async getDailyRanking(date?: string): Promise<DailyRankingEntry[]> {
+  // quizTypes: filtra os tipos de quiz incluídos no ranking.
+  // Padrão: só 'magic_cards', pois Millionaire usa escala de prêmios (até 1.000.000)
+  // incompatível com a pontuação de Magic Cards (~100-1.500), tornando o ranking inútil.
+  async getDailyRanking(date?: string, quizTypes: string[] = ['magic_cards']): Promise<DailyRankingEntry[]> {
     const targetDate = date || diaLocal();
 
     const { data: scores, error } = await supabase
       .from('quiz_scores')
-      .select('user_id, score')
-      .eq('played_at', targetDate);
+      .select('user_id, score, quiz_type')
+      .eq('played_at', targetDate)
+      .in('quiz_type', quizTypes);
 
     if (error || !scores) {
       return [];
