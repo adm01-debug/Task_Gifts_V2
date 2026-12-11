@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "df75118144c4cdd3df38e10494aa2ad6c6a35c87",
+  "sha": "784c432746519c34fb256ab6c667e8655605387c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 16:36 UTC",
+  "generated_at": "2026-12-11 16:51 UTC",
   "files_total": 2232,
   "code_files": 2105,
   "code_lines": 354695
@@ -196804,10 +196804,21 @@
   }
  },
  "git": {
-  "sha": "df75118144c4cdd3df38e10494aa2ad6c6a35c87",
+  "sha": "784c432746519c34fb256ab6c667e8655605387c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "784c432",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): substitui strings placeholder em AnalyticsWidget e corrige docs",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/05-edge-functions.md",
+     "src/components/AnalyticsWidget.tsx"
+    ]
+   },
    {
     "sha": "df75118",
     "date": "2026-12-11",
@@ -197119,34 +197130,20 @@
     "files": [
      "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
     ]
-   },
-   {
-    "sha": "e5d5c59",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "src/integrations/supabase/types.ts",
-     "src/services/achievementsService.ts",
-     "src/test/achievementsService.test.ts",
-     "src/test/unit-legado/achievements.test.ts",
-     "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    14
+    15
    ],
    [
     "docs/estado/06-integracoes.md",
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
-    3
+    "docs/estado/05-edge-functions.md",
+    2
    ],
    [
     "ESTADO_ATUAL.md",
@@ -197157,8 +197154,12 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/pendencias/_ordem.md",
     2
+   ],
+   [
+    "src/components/AnalyticsWidget.tsx",
+    1
    ],
    [
     "supabase/functions/ai-course-builder/index.ts",
@@ -197210,10 +197211,6 @@
    ],
    [
     "src/test/colorContrastRoundTrip.test.ts",
-    1
-   ],
-   [
-    "src/utils/colorContrast.ts",
     1
    ]
   ]

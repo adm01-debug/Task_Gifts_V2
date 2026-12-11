@@ -4,7 +4,7 @@
 |---|---|
 | nome | push-public-key |
 | status | ACTIVE |
-| versão | 56 |
+| versão | 58 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/push-public-key/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | send-campaign-push |
 | status | ACTIVE |
-| versão | 16 |
+| versão | 17 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
 | import_map |  |

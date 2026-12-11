@@ -4,7 +4,7 @@
 |---|---|
 | nome | error-budget-monitor |
 | status | ACTIVE |
-| versão | 50 |
+| versão | 52 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/error-budget-monitor/index.ts |
 | import_map |  |

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 16:47 UTC
+
+- **edge functions** alterado (12): `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `send-campaign-push`, `webhook-health-monitor`
+
 ## 2026-12-11 16:27 UTC
 
 - **edge functions** alterado (1): `dispatch-critical-alert`

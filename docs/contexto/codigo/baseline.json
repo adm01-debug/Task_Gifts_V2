@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df75118144c4cdd3df38e10494aa2ad6c6a35c87",
+  "commit": "784c432746519c34fb256ab6c667e8655605387c",
   "branch": "main",
-  "data_commit": "2026-12-11T13:21:40-03:00",
+  "data_commit": "2026-12-11T13:39:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "784c432",
+    "data": "2026-12-11",
+    "assunto": "fix(dashboard): substitui strings placeholder em AnalyticsWidget e corrige docs"
+   },
    {
     "sha": "df75118",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "10bcba6",
     "data": "2026-12-11",
     "assunto": "fix(ui): indicador de atualizacao por gesto volta a girar (#714)"
-   },
-   {
-    "sha": "a2a1970",
-    "data": "2026-12-10",
-    "assunto": "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)"
    }
   ],
   "arquivos_mudados_7d": 2273,
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "docs/estado/02-componentes.md",
     "mudancas": 35
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 34
+    "pasta": "src/components/mobile",
+    "mudancas": 35
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -215,10 +215,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 11
    },
    {
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 10
    },
    {
