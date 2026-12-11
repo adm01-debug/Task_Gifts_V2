@@ -100,9 +100,6 @@ serve(withSentry("trail-recommendations", async (req, { requestId }) => {
 
 
     const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-        if (!OPENROUTER_API_KEY) {
-          throw new Error("OPENROUTER_API_KEY is not configured");
-    }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -255,6 +252,16 @@ ${userContext.availableTrails.map(t =>
 Com base nessas informações, quais trilhas você recomenda e por quê?`;
 
     const chamarModelo = async (messages: unknown[]) => {
+      // Chave lida aqui, e não antes da coleta: com ela ausente o fallback
+      // heurístico precisa das trilhas já carregadas. Sem isto o throw caía no
+      // catch como erro comum e o colaborador via 500 em vez da reserva local.
+      if (!OPENROUTER_API_KEY) {
+        throw new ErroDoProvedor(
+          503,
+          "OPENROUTER_API_KEY is not configured",
+          "O assistente de recomendações está temporariamente indisponível.",
+        );
+      }
       const response = await fetch(OPENROUTER_URL, {
         method: "POST",
         headers: {
@@ -331,7 +338,9 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
     // 5xx) vira heuristica: a lista fixa de status deixava passar 404 do modelo.
     const falhaDoProvedor = error instanceof ErroDoProvedor;
 
-    if (falhaDoProvedor && trilhasDisponiveis.length > 0) {
+    // Quando o colaborador ainda não tem trilha publicada para receber, a
+    // reserva volta com lista vazia e a tela explica o motivo — melhor que 500.
+    if (falhaDoProvedor) {
       addBreadcrumb("trail-recommendations:fallback", { requestId, status: (error as HttpError).status }, "warning");
       return new Response(
         JSON.stringify(montarRecomendacoesHeuristicas(trilhasDisponiveis, departamentoDoUsuario)),

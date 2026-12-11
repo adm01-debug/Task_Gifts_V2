@@ -75,4 +75,14 @@ describe("trail-recommendations — reserva heuristica quando a IA falha", () =>
     const resultado = montarRecomendacoesHeuristicas([trilha("1", "Onboarding", "RH")], "RH");
     expect(TrailRecommendationsResponseSchema.safeParse(resultado).success).toBe(true);
   });
+
+  // A edge cai na reserva mesmo com catálogo vazio (usuário sem trilha publicada):
+  // lista vazia e válida no contrato, para a tela explicar em vez de estourar 500.
+  it("sem trilhas publicadas devolve lista vazia valida, nao erro", () => {
+    const resultado = montarRecomendacoesHeuristicas([], null);
+
+    expect(resultado.recommendations).toEqual([]);
+    expect(resultado.source).toBe("heuristica");
+    expect(TrailRecommendationsResponseSchema.safeParse(resultado).success).toBe(true);
+  });
 });
