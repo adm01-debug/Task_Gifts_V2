@@ -81,3 +81,23 @@ export function hexToHslString(hex: string): string | null {
   }
   return `${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
 }
+
+function rgbToHex([r, g, b]: [number, number, number]): string {
+  const toHex = (c: number) => Math.max(0, Math.min(255, Math.round(c))).toString(16).padStart(2, "0");
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * Normaliza um valor de cor vindo do banco (hex "#rrggbb" ou tripla HSL "H S% L%",
+ * o formato usado por `--primary`/`--secondary`/`--accent` no ThemeInjector) para
+ * hex, o único formato que `<input type="color">` e `background-color` sem wrapper
+ * `hsl(...)` aceitam. Sem isso, reabrir "Configurações da organização" depois de
+ * salvar mostrava o seletor de cor preto e a prévia sem cor nenhuma.
+ */
+export function toHexColor(value: string | null | undefined, fallback: string): string {
+  if (!value) return fallback;
+  const trimmed = value.trim();
+  if (/^#[0-9a-f]{6}$/i.test(trimmed)) return trimmed;
+  const rgb = parseColor(trimmed);
+  return rgb ? rgbToHex(rgb) : fallback;
+}
