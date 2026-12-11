@@ -7,11 +7,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePermissions } from "@/hooks/usePermissions";
 import { Shield, Users, Lock, Settings, CheckCircle } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
+import { toast } from "sonner";
 
 export const PermissionsManager = () => {
   const { permissions, roles, isLoading, getRolePermissions, assignPermission, removePermission } = usePermissions();
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [rolePermissions, setRolePermissions] = useState<string[]>([]);
+  const [togglingPermissionId, setTogglingPermissionId] = useState<string | null>(null);
 
   const handleSelectRole = async (roleId: string) => {
     setSelectedRole(roleId);
@@ -19,14 +21,27 @@ export const PermissionsManager = () => {
     setRolePermissions(perms.map(p => p.id));
   };
 
-  const handleTogglePermission = (permissionId: string, enabled: boolean) => {
+  const handleTogglePermission = async (permissionId: string, enabled: boolean) => {
     if (!selectedRole) return;
-    if (enabled) {
-      assignPermission({ roleId: selectedRole, permissionId });
-      setRolePermissions(prev => [...prev, permissionId]);
-    } else {
-      removePermission({ roleId: selectedRole, permissionId });
-      setRolePermissions(prev => prev.filter(id => id !== permissionId));
+    // Otimista: reflete na tela antes da resposta do servidor, mas desfaz em caso de erro
+    // (a mutation anterior disparava sem aguardar e sem tratar falha — switch "ligava" mesmo
+    // quando o RLS negava a gravação).
+    setTogglingPermissionId(permissionId);
+    const previousRolePermissions = rolePermissions;
+    setRolePermissions(prev =>
+      enabled ? [...prev, permissionId] : prev.filter(id => id !== permissionId)
+    );
+    try {
+      if (enabled) {
+        await assignPermission({ roleId: selectedRole, permissionId });
+      } else {
+        await removePermission({ roleId: selectedRole, permissionId });
+      }
+    } catch {
+      setRolePermissions(previousRolePermissions);
+      toast.error("Erro ao atualizar permissão. Nada foi salvo.");
+    } finally {
+      setTogglingPermissionId(null);
     }
   };
 
@@ -87,7 +102,11 @@ export const PermissionsManager = () => {
                               <p className="font-medium text-sm">{perm.name}</p>
                               <p className="text-xs text-muted-foreground">{perm.description}</p>
                             </div>
-                            <Switch checked={rolePermissions.includes(perm.id)} onCheckedChange={(checked) => handleTogglePermission(perm.id, checked)} />
+                            <Switch
+                              checked={rolePermissions.includes(perm.id)}
+                              disabled={togglingPermissionId === perm.id}
+                              onCheckedChange={(checked) => handleTogglePermission(perm.id, checked)}
+                            />
                           </div>
                         ))}
                       </div>

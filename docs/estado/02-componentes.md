@@ -448,20 +448,10 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 Consequências adicionais: `ip_access_logs` só é escrito por `supabase/functions/verify-ip/index.ts:64,109`, logo a aba "Logs de Acesso" do painel será **sempre vazia**; e `ipWhitelistService.checkIpWhitelisted` (`services/ipWhitelistService.ts:104-110`) não tem nenhum chamador em `src/`. A função `is_ip_whitelisted` também não é referenciada por nenhuma policy RLS (grep em `supabase/migrations/`).
 **Impacto:** controle de acesso por IP é, na prática, decorativo — e mesmo quando ligado é uma checagem client-side, contornável.
 
-### #4 — `RolePermissionsManager` reporta "Permissões atualizadas com sucesso!" sem esperar (nem verificar) a gravação
-`admin/RolePermissionsManager.tsx:256-273`:
-```
-await Promise.all([
-  ...toAdd.map((permId) => assignPermission({ roleId: selectedRole, permissionId: permId })),
-  ...toRemove.map((permId) => removePermission({ roleId: selectedRole, permissionId: permId })),
-]);
-setOriginalPermissions(new Set(rolePermissions));
-toast.success("Permissões atualizadas com sucesso!");
-```
-`assignPermission`/`removePermission` são `mutation.mutate` — retornam `void` (`hooks/usePermissions.ts:79-80`). O `Promise.all` resolve imediatamente sobre `[undefined, …]`; o `catch` de `:268` é inalcançável para falhas de banco; e as mutations não têm `onError` (`hooks/usePermissions.ts:34-50`), então uma negativa de RLS falha **silenciosamente**.
-`setOriginalPermissions` em `:265` ainda apaga o baseline, de modo que "Descartar" (`:276-279`) passa a restaurar o estado errado e o botão de salvar some.
-Mesmo defeito, versão mais branda, em `admin/PermissionsManager.tsx:21-29` (atualiza `rolePermissions` local sem aguardar).
-**Impacto:** administrador acredita ter revogado/concedido permissões que continuam como estavam. É o pior lugar possível para um falso positivo.
+### #4 — ~~`RolePermissionsManager` reporta "Permissões atualizadas com sucesso!" sem esperar (nem verificar) a gravação~~
+✅ **Parcialmente obsoleto, parcialmente corrigido em 2026-12-11.**
+- `hooks/usePermissions.ts:79-80` hoje expõe `assignPermission`/`removePermission` como `mutation.mutateAsync` (não mais `mutate`) — a Promise rejeita de verdade em erro, então o `Promise.all` + `try/catch` de `RolePermissionsManager.tsx:242-256` já propaga falhas de RLS corretamente para o `toast.error`. Esse achado já não existia mais no código quando verificado.
+- O "mesmo defeito, versão mais branda" citado em `admin/PermissionsManager.tsx:21-29` **era real**: `handleTogglePermission` chamava `assignPermission(...)`/`removePermission(...)` sem `await` e sem tratar erro, então o `Switch` "ligava" visualmente mesmo quando a mutation falhava (sem `onError` nas mutations, nenhum aviso aparecia). Corrigido: `handleTogglePermission` agora é `async`, aplica o estado otimista, `await`a a mutation e desfaz o estado + mostra `toast.error` em caso de rejeição; o `Switch` fica `disabled` durante o round-trip. Teste de regressão: `src/test/permissionsManagerToggleRevert.test.tsx`.
 
 ### #5 — Dashboards C-Level publicam número financeiro fabricado como se fosse dado real
 `pages/ExecutiveDashboard.tsx:34-43` gera "ROI Gamificação" e "Custo Turnover Evitado (R$)" a partir de XP, quests, kudos, `trainingCompletionRate * 500` e `punctualityRate * 300` — constantes sem origem documentada. Renderizados por `executive/ExecutiveMetricCard.tsx` com `prefix="R$ "` (`:130`) e comparados a metas hardcoded (`target: 50000`).
