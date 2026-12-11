@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd4191f6772ceb783ff7eea18ed7683a678636b0` (2026-12-11T13:44:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a44b5d8db24cf0caf026fa72aa6f0142aa004a44` (2026-12-11T14:12:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2221 |
 | arquivos_codigo | 1731 |
-| linhas_codigo | 303672 |
+| linhas_codigo | 303733 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -301,8 +301,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14302 nós · 38057 arestas · 1036 comunidades · grafo do commit `fd4191f6`
-- comunidades maiores: lucide-react (414), react (292), vitest (204), AdminPanel.tsx (137), ref_node_fs (136), useAuth (127), useProfiles.ts (126), Shop.tsx (123), navigation/index.ts (122), routeChunks.ts (116), cn (112), Mentoria.tsx (112)
+- 14302 nós · 38064 arestas · 1039 comunidades · grafo do commit `a44b5d8d`
+- comunidades maiores: lucide-react (339), react (289), vitest (181), client.ts (169), select.tsx (154), badge.tsx (152), useAuth (136), ref_node_fs (135), empty-state.tsx (125), routeChunks.ts (118), cn (112), Mentoria.tsx (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -311,13 +311,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/03-hooks-services-lib.md (32)
 - src/App.tsx (18)
 - src/components/GlobalSearch.tsx (14)
+- src/components/mobile/MobileBottomNav.tsx (11)
 - src/integrations/supabase/types.ts (11)
-- src/pages/Shop.tsx (11)
 - docs/pendencias/_ordem.md (10)
 - package.json (10)
-- src/components/mobile/MobileBottomNav.tsx (10)
 - src/pages/Checkins.tsx (10)
 - src/pages/Profile.tsx (10)
+- src/pages/Shop.tsx (10)
 - src/services/profilesService.ts (10)
 - src/components/MobileDrawer.tsx (9)
 - src/components/navigation/PageShell.tsx (9)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `a44b5d8` fix(ui): bg-card/bg-popover + alertas gestor 24h + notification dot + a11y + admin-alerts + AnimatedCoins + PullToRefres
 - 2026-12-11 `fd4191f` fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop
 - 2026-12-11 `784c432` fix(dashboard): substitui strings placeholder em AnalyticsWidget e corrige docs
 - 2026-12-11 `df75118` fix(seguranca): restricao de papel em send-campaign-push, ai-course-builder e generate-quiz-questions
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `c0a7cf1` fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)
 - 2026-12-11 `0b22ece` docs(estado): risca achado do IpAccessGuard, ja confirmado resolvido
 - 2026-12-11 `c95422e` docs(estado): achados de Raiz B ja resolvidos por outro agente
-- 2026-12-11 `95e52dc` fix(attendance): relogio do ponto digital em tempo real
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

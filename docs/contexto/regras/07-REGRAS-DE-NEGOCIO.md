@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd4191f677` · branch `main` · 2026-12-11 17:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a44b5d8db2` · branch `main` · 2026-12-11 17:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3000,6 +3000,7 @@ _nenhum item encontrado_
 | `MAX_GRADE` | `30` | `src/components/engagement/nr1/Nr1RiskMatrix.tsx` |
 | `SIZE` | `320` | `src/components/luckywheel/LuckyWheel.tsx` |
 | `FULL_TURNS` | `6` | `src/components/luckywheel/LuckyWheel.tsx` |
+| `TTL_MS` | `24` | `src/components/manager/AICopilotDashboard.tsx` |
 | `MAX_PULL` | `80` | `src/components/mobile/PullToRefresh.tsx` |
 | `THRESHOLD` | `60` | `src/components/mobile/PullToRefresh.tsx` |
 | `ATRASO_PADRAO_MS` | `150` | `src/components/navigation/IndicadorAtrasado.tsx` |
@@ -3272,8 +3273,7 @@ _nenhum item encontrado_
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
 | `CHAVE_ULTIMO_PROMPT` | `"ux_feedback:ultimo_prompt"` | `src/services/uxFeedbackService.ts` |
-| `MAX_BUDGET` | `10` | `src/services/wagerBudgetService.ts` |
-| … +27 linhas — lista completa em `context.json` | | |
+| … +28 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3324,6 +3324,7 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => { setShowGlow(false); setParticles([]); onComplete?.(); }, 2500);` | `src/components/effects/MiniConfetti.tsx` |
 | `const timer3 = setTimeout(() => setStage(3), 1500);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
 | `const timer4 = setTimeout(() => setStage(4), 2200);` | `src/components/effects/WeeklyChallengeVictory.tsx` |
+| `const TTL_MS = 24 * 60 * 60 * 1000;` | `src/components/manager/AICopilotDashboard.tsx` |
 | `return Math.floor((Date.now() - ms) / (1000 * 60 * 60 * 24));` | `src/components/manager/ManagerComponents.tsx` |
 | `window.setTimeout(() => setCopiado(false), 2000);` | `src/components/navigation/CopiarLink.tsx` |
 | `const temporizador = window.setTimeout(() => { if (!rotaBloqueada(window.location.pathname) && devePerguntar(rota)) { setEstado("perguntando"); } }, 2000);` | `src/components/navigation/ScreenFeedback.tsx` |
@@ -4263,6 +4264,7 @@ _nenhum item encontrado_
 | `.add("font-larger"` | `src/components/accessibility/AccessibilityProvider.tsx` |
 | `.add("high-contrast"` | `src/components/accessibility/AccessibilityProvider.tsx` |
 | `.add("reduce-motion"` | `src/components/accessibility/AccessibilityProvider.tsx` |
+| `.add("screen-reader-mode"` | `src/components/accessibility/AccessibilityProvider.tsx` |
 | `publish(` | `src/hooks/useAuctions.ts` |
 | `publish(` | `src/hooks/useBossBattles.ts` |
 | `.add("ring-2"` | `src/hooks/useDestaqueDeNotificacao.ts` |

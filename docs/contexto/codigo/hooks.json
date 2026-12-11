@@ -9,7 +9,7 @@
     "useAccessibility",
     "useAccessibilityOpcoes"
    ],
-   "linhas": 215,
+   "linhas": 224,
    "dominio": "components/accessibility",
    "tabelas": [],
    "rpcs": [],
@@ -901,7 +901,7 @@
    "hooks_exportados": [
     "useAdminAlerts"
    ],
-   "linhas": 26,
+   "linhas": 31,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3201,9 +3201,10 @@
    "canais_realtime": [
     "notifications-realtime"
    ],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/NotificationCenter.tsx",
+    "src/components/mobile/MobileBottomNav.tsx",
     "src/components/notifications/ListaDeNotificacoes.tsx",
     "src/hooks/useBadgeNaoLidas.ts",
     "src/pages/Notifications.tsx"

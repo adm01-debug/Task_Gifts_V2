@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd4191f6772ceb783ff7eea18ed7683a678636b0",
+  "commit": "a44b5d8db24cf0caf026fa72aa6f0142aa004a44",
   "branch": "main",
-  "data_commit": "2026-12-11T13:44:26-03:00",
+  "data_commit": "2026-12-11T14:12:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a44b5d8",
+    "data": "2026-12-11",
+    "assunto": "fix(ui): bg-card/bg-popover + alertas gestor 24h + notification dot + a11y + admin-alerts + AnimatedCoins + PullToRefres"
+   },
    {
     "sha": "fd4191f",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "6a3b580",
     "data": "2026-12-11",
     "assunto": "fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)"
-   },
-   {
-    "sha": "796aad0",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)"
    }
   ],
   "arquivos_mudados_7d": 2273,
@@ -141,18 +141,18 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 35
+    "pasta": "src/components/mobile",
+    "mudancas": 37
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "docs/estado/02-componentes.md",
     "mudancas": 35
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/navigation",
@@ -214,11 +214,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
@@ -230,15 +230,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 10
    },
    {
@@ -282,15 +282,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/Providers.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/components/admin/PositionsManager.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/mobile/MobilePageLayout.tsx",
     "mudancas": 7
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2221,
   "arquivos_codigo": 1731,
-  "linhas_codigo": 303672,
+  "linhas_codigo": 303733,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88528
+   "linhas": 88584
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 154,
-   "linhas": 17743
+   "linhas": 17748
   },
   "src/i18n": {
    "arquivos": 2,

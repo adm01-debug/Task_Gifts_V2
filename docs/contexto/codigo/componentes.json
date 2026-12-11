@@ -55,7 +55,7 @@
     "AccessibilityProvider"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 224,
    "dominio": "components/accessibility",
    "hooks_locais": [
     "useAccessibility",
@@ -2750,7 +2750,7 @@
     "AnimatedCoinsIndicator"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 241,
    "dominio": "components/effects",
    "hooks_locais": [
     "useSoundEffects"
@@ -3660,7 +3660,7 @@
     "AICopilotDashboard"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 276,
    "dominio": "components/manager",
    "hooks_locais": [
     "useChurnPrediction",
@@ -3917,11 +3917,12 @@
     "MobileBottomNav"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 377,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useDeteccaoDeFrustracao",
     "useHapticFeedback",
+    "useNotifications",
     "useOverlayHistory",
     "useRBAC",
     "useTraducaoSegura"
@@ -3968,7 +3969,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 205,
+   "linhas": 209,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -5900,7 +5901,7 @@
     "PurchaseGovernanceDialogProps"
    ],
    "export_default": null,
-   "linhas": 338,
+   "linhas": 342,
    "dominio": "components/shop-admin",
    "hooks_locais": [
     "useAnalyzePurchaseRisk",
