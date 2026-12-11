@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb4a51b35ed650cc56c5201af751fa218e21f122",
+  "commit": "22610895601463d78173f7ffc6c04cb7cef3fb19",
   "branch": "main",
-  "data_commit": "2026-12-11T11:43:27-03:00",
+  "data_commit": "2026-12-11T12:02:18-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2261089",
+    "data": "2026-12-11",
+    "assunto": "fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)"
+   },
    {
     "sha": "bb4a51b",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "e5d5c59",
     "data": "2026-12-10",
     "assunto": "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)"
-   },
-   {
-    "sha": "bbdae69",
-    "data": "2026-12-10",
-    "assunto": "feat(banco): restaura catalogo de referencia perdido no rebuild (#705)"
    }
   ],
   "arquivos_mudados_7d": 2269,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 119
+    "mudancas": 104
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 36
+    "mudancas": 35
+   },
+   {
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 32
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 32
-   },
-   {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 31
    },
    {
     "pasta": "src/components/navigation",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "arquivo": "docs/estado/02-componentes.md",
     "mudancas": 32
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 31
+    "arquivo": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 32
    },
    {
     "arquivo": "src/App.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2217,
   "arquivos_codigo": 1729,
-  "linhas_codigo": 303477,
+  "linhas_codigo": 303483,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88526
+   "linhas": 88532
   },
   "src/constants": {
    "arquivos": 1,

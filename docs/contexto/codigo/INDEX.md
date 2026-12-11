@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bb4a51b35ed650cc56c5201af751fa218e21f122` (2026-12-11T11:43:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `22610895601463d78173f7ffc6c04cb7cef3fb19` (2026-12-11T12:02:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2217 |
 | arquivos_codigo | 1729 |
-| linhas_codigo | 303477 |
+| linhas_codigo | 303483 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -301,14 +301,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14292 nós · 38038 arestas · 1012 comunidades · grafo do commit `bb4a51b3`
+- 14292 nós · 38038 arestas · 1012 comunidades · grafo do commit `22610895`
 - comunidades maiores: lucide-react (396), Button (317), react (205), vitest (196), select.tsx (180), cn (136), ref_node_fs (136), AdminPanel.tsx (128), button.tsx (119), App.tsx (110), react-router-dom (106), MobileBottomNav.tsx (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- docs/estado/02-componentes.md (32)
 - docs/estado/03-hooks-services-lib.md (32)
-- docs/estado/02-componentes.md (31)
 - src/App.tsx (18)
 - src/components/GlobalSearch.tsx (14)
 - src/pages/Shop.tsx (12)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `2261089` fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)
 - 2026-12-11 `bb4a51b` fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)
 - 2026-12-11 `8fd16fd` fix(admin): CelebrationManager envia recompensa digitada + doc Admin/BI atualizada (#730)
 - 2026-12-11 `e8e054f` fix(admin): PermissionsManager reverte toggle quando mutation falha (#729)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `e9080e4` chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)
 - 2026-12-11 `d7643ff` chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)
 - 2026-12-11 `bf8dbda` chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)
-- 2026-12-11 `5377078` fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
