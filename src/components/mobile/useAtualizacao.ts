@@ -20,6 +20,9 @@ type Opcoes = {
  */
 export const useAtualizacao = ({ onRefresh, setPullDistance, haptic, threshold, duracaoConfirmacao = 800 }: Opcoes) => {
   const [estado, setEstado] = useState<EstadoAtualizacao>("idle");
+  // O indicador do gesto só gira durante a busca: antes era um estado do
+  // componente que nada atualizava e o spinner nunca aparecia.
+  const [atualizando, setAtualizando] = useState(false);
   const temporizador = useRef<number | null>(null);
   const montado = useRef(true);
 
@@ -41,6 +44,7 @@ export const useAtualizacao = ({ onRefresh, setPullDistance, haptic, threshold, 
   const atualizar = useCallback(async () => {
     setPullDistance(threshold);
     setEstado("idle");
+    setAtualizando(true);
     haptic.trigger("light");
     let resultado: EstadoAtualizacao = "sucesso";
     try {
@@ -50,6 +54,7 @@ export const useAtualizacao = ({ onRefresh, setPullDistance, haptic, threshold, 
       resultado = "falha";
       haptic.trigger("error");
     }
+    if (montado.current) setAtualizando(false);
     if (!montado.current) return;
     setPullDistance(0);
     setEstado(resultado);
@@ -61,7 +66,7 @@ export const useAtualizacao = ({ onRefresh, setPullDistance, haptic, threshold, 
     }, duracaoConfirmacao);
   }, [onRefresh, setPullDistance, haptic, threshold, duracaoConfirmacao, limparTemporizador]);
 
-  return { estado, atualizar, limparTemporizador };
+  return { estado, atualizando, atualizar, limparTemporizador };
 };
 
 export type { Haptico };

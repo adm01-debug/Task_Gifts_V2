@@ -88,3 +88,47 @@ describe("PullToRefresh mostra o resultado (etapa 57)", () => {
     expect(result.current.estado).toBe("sucesso");
   });
 });
+
+describe("PullToRefresh gira o indicador enquanto busca (regressao)", () => {
+  it("fica atualizando durante a busca e para quando ela termina", async () => {
+    let resolver: () => void = () => {};
+    const onRefresh = vi.fn(() => new Promise<void>((r) => { resolver = r; }));
+    const { result } = montarHook(onRefresh);
+
+    expect(result.current.atualizando).toBe(false);
+
+    let pendente: Promise<void>;
+    await act(async () => {
+      pendente = result.current.atualizar();
+      await Promise.resolve();
+    });
+    expect(result.current.atualizando).toBe(true);
+
+    await act(async () => {
+      resolver();
+      await pendente;
+    });
+    expect(result.current.atualizando).toBe(false);
+    expect(result.current.estado).toBe("sucesso");
+  });
+
+  it("para o indicador tambem quando a busca falha", async () => {
+    let rejeitar: (e: Error) => void = () => {};
+    const onRefresh = vi.fn(() => new Promise<void>((_, rej) => { rejeitar = rej; }));
+    const { result } = montarHook(onRefresh);
+
+    let pendente: Promise<void>;
+    await act(async () => {
+      pendente = result.current.atualizar();
+      await Promise.resolve();
+    });
+    expect(result.current.atualizando).toBe(true);
+
+    await act(async () => {
+      rejeitar(new Error("offline"));
+      await pendente;
+    });
+    expect(result.current.atualizando).toBe(false);
+    expect(result.current.estado).toBe("falha");
+  });
+});
