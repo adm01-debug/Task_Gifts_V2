@@ -102,7 +102,7 @@ export default function Goals() {
                 animate={{ opacity: 1, y: 0 }} 
                 transition={{ delay: i * 0.1 }}
               >
-                <Card className="relative overflow-hidden border border-white/5 bg-[#0A0C10] group">
+                <Card className="relative overflow-hidden border border-white/5 bg-card group">
                   <CardContent className="p-6 relative z-10">
                     <div className="flex items-center justify-between mb-4">
                       <div className={cn("p-2 rounded-lg", stat.bg)}>
@@ -138,7 +138,7 @@ export default function Goals() {
                   <Plus className="h-4 w-4 mr-2" /> Novo objetivo
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[500px] bg-[#0A0C10] border-white/10 rounded-2xl p-8">
+              <DialogContent className="sm:max-w-[500px] bg-popover border-white/10 rounded-2xl p-8">
                 <DialogHeader className="mb-6">
                   <DialogTitle className="text-3xl font-black italic uppercase tracking-tighter text-white">Criar nova diretriz</DialogTitle>
                   <p className="text-caption font-black uppercase tracking-widest text-slate-500 mt-1">Autorização de protocolo tático nível 1</p>
@@ -157,14 +157,14 @@ export default function Goals() {
                       <Label htmlFor="goals-3" className="text-caption font-black uppercase tracking-widest text-slate-500">Nível de alcance</Label>
                       <Select value={newGoal.goal_type} onValueChange={(v) => setNewGoal({ ...newGoal, goal_type: v })}>
                         <SelectTrigger id="goals-3" className="bg-white/5 border-white/10 rounded-xl h-12"><SelectValue /></SelectTrigger>
-                        <SelectContent className="bg-[#0A0C10] border-white/10"><SelectItem value="personal">Pessoal</SelectItem><SelectItem value="team">Time</SelectItem><SelectItem value="company">Empresa</SelectItem></SelectContent>
+                        <SelectContent className="bg-popover border-white/10"><SelectItem value="personal">Pessoal</SelectItem><SelectItem value="team">Time</SelectItem><SelectItem value="company">Empresa</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="goals-4" className="text-caption font-black uppercase tracking-widest text-slate-500">Prioridade de campo</Label>
                       <Select value={newGoal.priority} onValueChange={(v) => setNewGoal({ ...newGoal, priority: v })}>
                         <SelectTrigger id="goals-4" className="bg-white/5 border-white/10 rounded-xl h-12"><SelectValue /></SelectTrigger>
-                        <SelectContent className="bg-[#0A0C10] border-white/10"><SelectItem value="low">Baixa</SelectItem><SelectItem value="medium">Média</SelectItem><SelectItem value="high">Alta</SelectItem></SelectContent>
+                        <SelectContent className="bg-popover border-white/10"><SelectItem value="low">Baixa</SelectItem><SelectItem value="medium">Média</SelectItem><SelectItem value="high">Alta</SelectItem></SelectContent>
                       </Select>
                     </div>
                   </div>

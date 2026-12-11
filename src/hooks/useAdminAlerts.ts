@@ -16,7 +16,12 @@ export function useAdminAlerts() {
     queryFn: async (): Promise<AdminAlert[]> => {
       const { data, error } = await invokeEdgeSafe<{ alerts?: AdminAlert[] }>("admin-alerts");
 
-      if (error) throw new Error(error.message);
+      // Função não implantada (not_found): degradação silenciosa — painel fica vazio,
+      // não exibe tela de erro. Erros de rede/servidor ainda propagam normalmente.
+      if (error) {
+        if (error.kind === "not_found") return [];
+        throw new Error(error.message);
+      }
       return data?.alerts ?? [];
     },
     staleTime: 5 * 60 * 1000, // 5 minutes

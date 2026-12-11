@@ -164,7 +164,7 @@ const StatCard = ({ icon: Icon, label, value, change, changeType = "neutral", co
 
       {/* Coins indicator for quests card */}
       {coinsIndicator !== undefined && coinsIndicator >= 100 && (
-        <AnimatedCoinsIndicator coins={coinsIndicator} />
+        <AnimatedCoinsIndicator coins={coinsIndicator} playSound />
       )}
 
       {/* Advanced Glass Backdrop */}

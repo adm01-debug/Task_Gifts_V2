@@ -60,7 +60,7 @@ export function SkeletonWidgetHeader({ className, ...props }: SkeletonProps) {
 
 export function SkeletonShopCard({ className, ...props }: SkeletonProps) {
   return (
-    <div className={cn("h-[400px] rounded-[2.5rem] bg-[#0d0e14] border border-white/5 p-6 flex flex-col relative overflow-hidden", className)} {...props}>
+    <div className={cn("h-[400px] rounded-[2.5rem] bg-card border border-white/5 p-6 flex flex-col relative overflow-hidden", className)} {...props}>
       <div className="absolute top-4 left-4 right-4 flex justify-between">
         <Skeleton variant="subtle" className="h-5 w-16 rounded-full" />
         <Skeleton variant="subtle" className="h-5 w-20 rounded-full" />
@@ -86,7 +86,7 @@ export function SkeletonPurchaseHistory({ items = 3, className, ...props }: Skel
     <div className={cn("space-y-4", className)} {...props}>
       <Skeleton variant="shimmer" className="h-14 w-full rounded-2xl mb-6" />
       {Array.from({ length: items }).map((_, i) => (
-        <div key={i} className="h-24 bg-[#0d0e14] border border-white/5 rounded-2xl p-5 flex items-center justify-between">
+        <div key={i} className="h-24 bg-card border border-white/5 rounded-2xl p-5 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Skeleton variant="subtle" className="h-14 w-14 rounded-2xl" />
             <div className="space-y-2">

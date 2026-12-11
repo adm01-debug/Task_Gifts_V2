@@ -108,7 +108,7 @@ export default function Achievements() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
             >
-              <Card className="relative overflow-hidden border border-white/5 bg-[#0A0C10] shadow-2xl">
+              <Card className="relative overflow-hidden border border-white/5 bg-card shadow-2xl">
                 {/* Background decorative elements */}
                 <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 blur-[120px] rounded-full -mr-32 -mt-32 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/5 blur-[100px] rounded-full -ml-20 -mb-20 pointer-events-none" />

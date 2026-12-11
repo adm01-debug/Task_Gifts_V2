@@ -1,7 +1,8 @@
-import { memo, ReactNode, useRef } from "react";
+import { memo, ReactNode, useCallback, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, LucideIcon } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
@@ -49,6 +50,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
 }: MobilePageLayoutProps) {
   const _location = useLocation();
   const haptic = useHapticFeedback();
+  const queryClient = useQueryClient();
   const isMobile = useIsMobile();
   const isScrolled = useScrollHeader(10);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -61,6 +63,11 @@ export const MobilePageLayout = memo(function MobilePageLayout({
     haptic.trigger("light");
     goBack();
   };
+
+  const handleRefresh = useCallback(async () => {
+    haptic.trigger("success");
+    await queryClient.invalidateQueries({ refetchType: "active" });
+  }, [haptic, queryClient]);
 
   // Swipe-back gesture support
   const { containerRef: swipeRef, isSwiping, progress } = useSwipeBack({
@@ -178,10 +185,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
       </header>
 
       {/* Main Content with swipe transform and PullToRefresh */}
-      <PullToRefresh onRefresh={async () => {
-        haptic.trigger("success");
-        window.location.reload(); // Simple reload for now, but could be specific refresh
-      }}>
+      <PullToRefresh onRefresh={handleRefresh}>
         <motion.main 
           // pt-16 (h-16 do header fixo): antes o conteudo da primeira tela
           // ficava por baixo do cabecalho no mobile.
