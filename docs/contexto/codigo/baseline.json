@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5377078b671966ab3bc8bc82dbd98fbb27bd747f",
+  "commit": "7e2c603ca82d22c0b2992d897cf34f6e52628668",
   "branch": "main",
-  "data_commit": "2026-12-11T07:58:45-03:00",
+  "data_commit": "2026-12-11T08:55:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7e2c603",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)"
+   },
+   {
+    "sha": "e9080e4",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)"
+   },
+   {
+    "sha": "d7643ff",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)"
+   },
+   {
+    "sha": "bf8dbda",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)"
+   },
    {
     "sha": "5377078",
     "data": "2026-12-11",
@@ -111,99 +131,79 @@
     "sha": "ec88279",
     "data": "2026-12-09",
     "assunto": "docs(seguranca): fecha o incidente migrate-helper e o item 6 da ordem (#696)"
-   },
-   {
-    "sha": "6aea461",
-    "data": "2026-12-09",
-    "assunto": "fix(trilhas): qualquer falha do provedor de IA cai na heuristica (#695)"
-   },
-   {
-    "sha": "5b1d844",
-    "data": "2026-12-09",
-    "assunto": "fix(realtime): cleanup nao deve logar canal caiu nem revalidar queries (#694)"
-   },
-   {
-    "sha": "c8e0708",
-    "data": "2026-12-09",
-    "assunto": "fix(csp): font-src sem data: bloqueava fonte embutida no navegador (#693)"
-   },
-   {
-    "sha": "876e0c4",
-    "data": "2026-12-09",
-    "assunto": "fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)"
    }
   ],
-  "arquivos_mudados_7d": 2267,
+  "arquivos_mudados_7d": 2265,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 264
+    "mudancas": 238
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 153
+    "mudancas": 150
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 74
+    "mudancas": 66
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 57
+    "mudancas": 56
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 46
-   },
-   {
     "pasta": "src/components/engagement",
     "mudancas": 44
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 39
-   },
-   {
-    "pasta": "src/components/quiz",
-    "mudancas": 39
+    "pasta": "src/components/mobile",
+    "mudancas": 44
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
-    "pasta": "src/components/shop-admin",
-    "mudancas": 32
+    "pasta": "src/components/quiz",
+    "mudancas": 36
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 32
+   },
+   {
+    "pasta": "src/components/navigation",
+    "mudancas": 32
+   },
+   {
+    "pasta": "src/components/shop-admin",
     "mudancas": 30
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 29
+    "pasta": "src/components/auth",
+    "mudancas": 28
    },
    {
-    "pasta": "src/components/auth",
+    "pasta": "src/components/dashboard",
     "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 30
+    "mudancas": 32
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 21
+    "mudancas": 23
    },
    {
     "arquivo": "src/App.tsx",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 17
-   },
-   {
-    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
+   },
+   {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/index.css",
@@ -227,30 +227,18 @@
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 12
    },
    {
@@ -258,7 +246,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 11
    },
    {
@@ -278,24 +274,28 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/admin/ENPSTrendChart.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/admin/PositionsManager.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/admin/SurveyCreator.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/components/manager/TeamCompetencyDashboard.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/lib/routes.ts",
+    "arquivo": "src/pages/Duels.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/PersonalStats.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/DailyQuests.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/admin/ENPSTrendChart.tsx",
+    "mudancas": 9
    }
   ],
   "autores_30d": [

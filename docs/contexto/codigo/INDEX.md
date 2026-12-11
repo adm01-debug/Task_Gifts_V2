@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5377078b671966ab3bc8bc82dbd98fbb27bd747f` (2026-12-11T07:58:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7e2c603ca82d22c0b2992d897cf34f6e52628668` (2026-12-11T08:55:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -301,27 +301,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14281 nós · 38007 arestas · 1016 comunidades · grafo do commit `5377078b`
+- 14281 nós · 38007 arestas · 1016 comunidades · grafo do commit `7e2c603c`
 - comunidades maiores: lucide-react (352), react (328), skeleton.tsx (214), @tanstack/react-query (199), vitest (174), cn (159), Button (121), App.tsx (106), AdminPanel.tsx (106), empty-state.tsx (105), trackEventos.ts (104), profilesService.ts (101)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/03-hooks-services-lib.md (30)
-- docs/estado/02-componentes.md (21)
+- docs/estado/03-hooks-services-lib.md (32)
+- docs/estado/02-componentes.md (23)
 - src/App.tsx (18)
-- src/pages/Shop.tsx (17)
-- src/components/GlobalSearch.tsx (16)
-- src/components/mobile/MobileBottomNav.tsx (15)
+- src/pages/Shop.tsx (16)
+- src/components/GlobalSearch.tsx (15)
+- src/components/mobile/MobileBottomNav.tsx (14)
 - src/index.css (14)
-- src/pages/Checkins.tsx (14)
-- src/components/MobileDrawer.tsx (13)
-- src/components/admin/enps/ENPSSubComponents.tsx (13)
-- src/components/navigation/PageShell.tsx (13)
-- src/pages/IncidentMetrics.tsx (13)
-- package.json (12)
-- src/pages/ExecutiveDashboard.tsx (12)
+- src/pages/Checkins.tsx (13)
+- src/components/MobileDrawer.tsx (12)
+- src/components/admin/enps/ENPSSubComponents.tsx (12)
+- src/components/navigation/PageShell.tsx (12)
 - src/pages/Profile.tsx (12)
+- package.json (11)
+- src/integrations/supabase/types.ts (11)
+- src/pages/IncidentMetrics.tsx (11)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -376,9 +376,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CLAUDE.md` (2 linhas)
 - `DESIGN_SYSTEM_REPORT.md` — 📊 Task Gifts - Relatório Completo do Design System (360 linhas)
 - `ENTERPRISE_AUDIT_REPORT.md` — 🏆 Relatório de Auditoria de Software Enterprise (111 linhas)
-- `ESTADO_ATUAL.md` — Estado Atual do Sistema — TaskGifts v2 (494 linhas)
+- `ESTADO_ATUAL.md` — Estado Atual do Sistema — TaskGifts v2 (509 linhas)
 - `GAMIFICATION_AUDIT_REPORT.md` — 🎮 Auditoria de Gamificação - Status de Implementação (44 linhas)
-- `INVENTARIO_FUNCIONALIDADES.md` — 📋 INVENTÁRIO COMPLETO DE FUNCIONALIDADES E FERRAMENTAS (1065 linhas)
+- `INVENTARIO_FUNCIONALIDADES.md` — 📋 INVENTÁRIO COMPLETO DE FUNCIONALIDADES E FERRAMENTAS (1072 linhas)
 - `PADROES_LAYOUT_UX.md` — 📐 PADRÕES DE LAYOUT/UX - TASK GIFTS (1584 linhas)
 - `PENDENCIAS.md` — PENDÊNCIAS (37 linhas)
 - `README.md` — Task Gifts V2 — Plataforma de Gamificação Corporativa (85 linhas)
@@ -394,6 +394,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `7e2c603` chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)
+- 2026-12-11 `e9080e4` chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)
+- 2026-12-11 `d7643ff` chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)
+- 2026-12-11 `bf8dbda` chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)
 - 2026-12-11 `5377078` fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)
 - 2026-12-11 `6a3b580` fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)
 - 2026-12-11 `796aad0` chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)
@@ -405,10 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `b140e54` fix(banco): catalogo da raspadinha deixa de ser publico (#709)
 - 2026-12-10 `e5d5c59` feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)
 - 2026-12-10 `bbdae69` feat(banco): restaura catalogo de referencia perdido no rebuild (#705)
-- 2026-12-10 `8771a56` fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)
-- 2026-12-10 `f97bc16` fix(ligas): XP semanal calculado no servidor (#701)
-- 2026-12-10 `6577c8b` fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)
-- 2026-12-09 `30c494a` feat(ux): liga a View Transitions no Voltar e na busca (#704)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

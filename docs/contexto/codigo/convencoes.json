@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)",
-   "fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)",
-   "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)",
-   "fix(ui): indicador de atualizacao por gesto volta a girar (#714)",
-   "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)"
+   "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)",
+   "chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)",
+   "chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)",
+   "chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)",
+   "fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
