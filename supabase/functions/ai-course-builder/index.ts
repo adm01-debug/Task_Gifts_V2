@@ -180,6 +180,20 @@ Deno.serve(async (req) => {
     }
     const userId = userRes.user.id;
 
+    // Somente admins e gestores podem criar trilhas via IA (evita consumo
+    // arbitrário de créditos OpenRouter por qualquer usuário autenticado).
+    const { data: roleRows } = await admin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId);
+    const userRoles = (roleRows ?? []).map((r: { role: string }) => r.role);
+    if (!userRoles.includes("admin") && !userRoles.includes("manager")) {
+      return new Response(
+        JSON.stringify({ error: "Somente admins e gestores podem criar trilhas com IA" }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
     const parsed = await parseJsonBody(req, AiCourseBuilderRequestSchema, { headers: corsHeaders });
     if (!parsed.ok) return parsed.response;
     jobId = parsed.data.job_id;
