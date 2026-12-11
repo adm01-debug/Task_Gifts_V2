@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)",
+   "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)",
    "fix(ui): indicador de atualizacao por gesto volta a girar (#714)",
    "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)",
-   "fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)",
-   "fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)",
-   "merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)"
+   "fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

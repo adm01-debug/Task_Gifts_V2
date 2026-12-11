@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10bcba6b20d48ca99200eec33e157e557592a604",
+  "commit": "6a3b580d6c9f187059c782e54107aa27ba81d020",
   "branch": "main",
-  "data_commit": "2026-12-11T00:34:01-03:00",
+  "data_commit": "2026-12-11T01:09:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a3b580",
+    "data": "2026-12-11",
+    "assunto": "fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)"
+   },
+   {
+    "sha": "796aad0",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)"
+   },
    {
     "sha": "10bcba6",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "74b9b80",
     "data": "2026-12-09",
     "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)"
-   },
-   {
-    "sha": "1c9c4ef",
-    "data": "2026-12-09",
-    "assunto": "chore(db-audit): consulta fechada para provar as RPCs que o cliente executa (#690)"
-   },
-   {
-    "sha": "eb23d27",
-    "data": "2026-12-09",
-    "assunto": "docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)"
    }
   ],
-  "arquivos_mudados_7d": 2268,
+  "arquivos_mudados_7d": 2266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 160
+    "mudancas": 153
    },
    {
     "pasta": "src/components/security",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 59
+    "mudancas": 57
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,15 +165,15 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 41
-   },
-   {
-    "pasta": "src/components/quiz",
     "mudancas": 40
    },
    {
+    "pasta": "src/components/quiz",
+    "mudancas": 39
+   },
+   {
     "pasta": "src/components/campaigns",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "pasta": "src/components/prediction",
@@ -192,8 +192,8 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 29
+    "pasta": "src/components/auth",
+    "mudancas": 28
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,19 +206,15 @@
     "mudancas": 20
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 19
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 16
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 17
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 16
    },
    {
@@ -226,8 +222,8 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 14
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -238,6 +234,10 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 13
    },
@@ -246,15 +246,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/EngagementReports.tsx",
     "mudancas": 12
    },
    {
@@ -262,7 +254,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 12
    },
    {
@@ -274,12 +266,20 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/PersonalStats.tsx",
+    "arquivo": "src/pages/EngagementReports.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 11
    },
    {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/NotificationCenter.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2211,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303072,
+  "linhas_codigo": 303095,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 73,
-   "linhas": 9896
+   "linhas": 9919
   },
   "tailwind.config.ts": {
    "arquivos": 1,

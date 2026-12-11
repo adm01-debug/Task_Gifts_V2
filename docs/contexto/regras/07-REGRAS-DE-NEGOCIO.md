@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10bcba6b20` · branch `main` · 2026-12-11 03:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a3b580d6c` · branch `main` · 2026-12-11 04:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4606,4 +4606,4 @@ _nenhum item encontrado_
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +147 linhas — lista completa em `context.json` | |
+| … +149 linhas — lista completa em `context.json` | |

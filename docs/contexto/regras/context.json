@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "10bcba6b20d48ca99200eec33e157e557592a604",
+  "sha": "6a3b580d6c9f187059c782e54107aa27ba81d020",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 03:42 UTC",
+  "generated_at": "2026-12-11 04:11 UTC",
   "files_total": 2222,
   "code_files": 2095,
-  "code_lines": 354079
+  "code_lines": 354102
  },
  "version": "1.3.2",
- "facts_hash": "0238ebf7c0fdfbfe",
+ "facts_hash": "327feaa1fee11898",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58687,7 +58687,7 @@
   {
    "module": "supabase/functions",
    "files": 73,
-   "lines": 9896,
+   "lines": 9919,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -70161,6 +70161,14 @@
    {
     "file": "supabase/functions/send-campaign-push/index.ts",
     "text": "Máximo de 3 tentativas totais. Backoff base: 500ms, cap 8s."
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/index.ts",
+    "text": "Sem prazo o fetch herda o timeout da edge: o botao gira por minutos"
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/index.ts",
+    "text": "DNS, TLS, conexao derrubada ou aborto por prazo lancam TypeError, que"
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
@@ -194335,7 +194343,7 @@
   },
   "supabase/functions/trail-recommendations/index.ts": {
    "path": "supabase/functions/trail-recommendations/index.ts",
-   "lines": 354,
+   "lines": 377,
    "tables": [
     {
      "table": "user_roles",
@@ -194443,6 +194451,8 @@
     "manager"
    ],
    "rule_comments": [
+    "Sem prazo o fetch herda o timeout da edge: o botao gira por minutos",
+    "DNS, TLS, conexao derrubada ou aborto por prazo lancam TypeError, que",
     "Qualquer falha do provedor (chave invalida, modelo descontinuado, limite,"
    ],
    "uses_service_role": true
@@ -196514,10 +196524,28 @@
   }
  },
  "git": {
-  "sha": "10bcba6b20d48ca99200eec33e157e557592a604",
+  "sha": "6a3b580d6c9f187059c782e54107aa27ba81d020",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6a3b580",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)",
+    "files": [
+     "supabase/functions/trail-recommendations/index.ts"
+    ]
+   },
+   {
+    "sha": "796aad0",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "10bcba6",
     "date": "2026-12-11",
@@ -196834,36 +196862,6 @@
     "files": [
      ".github/workflows/deploy-edge-functions.yml"
     ]
-   },
-   {
-    "sha": "4e1cca7",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ligas): credita XP semanal pelo servidor (#683)",
-    "files": [
-     "src/integrations/supabase/types.ts",
-     "src/services/leaguesService.ts",
-     "src/test/leaguesService.test.ts",
-     "src/test/profilesServiceEconomyKind.test.ts",
-     "src/test/unit-legado/leagues.test.ts",
-     "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "8796ebf",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/pendencias/_ordem.md",
-     "src/components/AvatarCustomizer.tsx",
-     "src/hooks/useAvatar.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/avatarService.ts",
-     "src/test/avatarService.test.ts",
-     "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -196872,12 +196870,12 @@
     6
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/functions/trail-recommendations/index.ts",
     5
    ],
    [
-    "supabase/functions/trail-recommendations/index.ts",
-    4
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
@@ -196892,10 +196890,6 @@
     2
    ],
    [
-    "src/services/leaguesService.ts",
-    2
-   ],
-   [
     "src/components/TrailRecommendations.tsx",
     2
    ],
@@ -196905,10 +196899,6 @@
    ],
    [
     "src/hooks/useDuels.ts",
-    2
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
     2
    ],
    [
@@ -196945,6 +196935,14 @@
    ],
    [
     "src/services/trailsService.ts",
+    1
+   ],
+   [
+    "src/test/autoChallengesService.test.ts",
+    1
+   ],
+   [
+    "src/test/missionsService.test.ts",
     1
    ]
   ]
