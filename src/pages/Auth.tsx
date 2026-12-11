@@ -41,7 +41,7 @@ const Auth = () => {
 
   const { signIn, signUp, user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  const { isLocked, failedAttempts, checkLockout, logFailedAttempt, resetAttempts, formatRemainingTime } = useLoginLockout(email);
+  const { isLocked, failedAttempts, checkLockout, logFailedAttempt, resetAttempts, formatRemainingTime, statusIndisponivel } = useLoginLockout(email);
 
   const checkIpAccess = async (forcar = false) => {
     setIsCheckingIp(true);
@@ -338,6 +338,7 @@ const Auth = () => {
                 loading={loading}
                 isLocked={isLocked}
                 failedAttempts={failedAttempts}
+                lockoutIndisponivel={statusIndisponivel}
                 formatRemainingTime={formatRemainingTime}
                 onSubmit={handleSubmit}
                 onVerify2FA={handle2FAVerify}
