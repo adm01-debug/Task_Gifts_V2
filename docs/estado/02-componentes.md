@@ -282,7 +282,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | admin/AdminMetricsDashboard.tsx | ✅ | pages/AdminPanel.tsx | `adminService.getAttendanceStats/getQuizActivity/getTrailEnrollments/getUserSignups`, `profiles`, `departments`, `team_members` | `admin/AdminMetricsDashboard.tsx:17-47`, cálculo real em `:58-112` | — |
 | admin/AdminTabsList.tsx | ✅ | pages/AdminPanel.tsx | — (estático, é navegação) | `admin/AdminTabsList.tsx:8-31` | — |
 | admin/AnnouncementPublisher.tsx | 🟨 | pages/AdminPanel.tsx | `announcements` via useAnnouncements | criar persiste `:43-63`; `view_count` real `:242` | Botões Editar/Excluir **sem onClick** — `admin/AnnouncementPublisher.tsx:228` e `:231` |
-| admin/CelebrationManager.tsx | 🟨 | pages/AdminPanel.tsx | `celebrations` via useCelebrations | `admin/CelebrationManager.tsx:46-52` | XP/Coins do formulário são **descartados** (ver Achados). 3 dos 4 contadores nunca saem de 0 (ver Métricas fictícias) |
+| admin/CelebrationManager.tsx | 🟨 | pages/AdminPanel.tsx | `celebrations` via useCelebrations | `admin/CelebrationManager.tsx:46-52` | ✅ XP/Coins do formulário resolvido em 2026-12-11 (ver Achados). 3 dos 4 contadores nunca saem de 0 (ver Métricas fictícias, ainda real) |
 | admin/CreateApiKeyDialog.tsx | ✅ | pages/ApiKeysAdmin.tsx | `createApiKey` (apiKeysService) | `admin/CreateApiKeyDialog.tsx:41-59` | — |
 | admin/DepartmentsManager.tsx | ✅ | pages/AdminPanel.tsx | `departments`, `team_members` | `admin/DepartmentsManager.tsx:60-90` (mutateAsync + try/catch reais) | — |
 | admin/DevelopmentPlanManager.tsx | ✅ | pages/AdminPanel.tsx | `development_plans` | `admin/DevelopmentPlanManager.tsx:38-40`, delete `:146` | — |
@@ -291,11 +291,11 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | feedback/FeedbackRequestForm.tsx | ✅ | pages/Feedback.tsx:89 (`Solicitar feedback`, só admin/manager) | `feedback_requests` via useFeedback360 | `feedback/FeedbackRequestForm.tsx:105` → `hooks/useFeedback360.ts:41` → `services/feedbackService.ts:350` | Valida ciclo/avaliador/avaliado antes do INSERT; a policy *Managers can create requests* restringe o INSERT a admin/manager. A relação oferecida é limitada pelo `cycle_type` do ciclo (`allowedRelationshipsForCycle:80`, aviso visual em `:201`) — autoavaliação se auto-alinha com o avaliador (`:84`, `:96`) — porque o banco valida os dois campos separadamente e nada impediria gravar avaliação de gestor num ciclo "Apenas Pares" |
 | feedback/FeedbackSummaryCard.tsx | ✅ | pages/Feedback.tsx:155 | `feedback_requests` + `feedback_responses` via useFeedbackSummary | `feedback/FeedbackSummaryCard.tsx:23` → `hooks/useFeedback360.ts:132` → `services/feedbackService.ts:358` | Só respostas **não anônimas** entram (policy *Receivers can view non-anonymous feedback*) — o card diz isso ao usuário |
 | admin/FeedbackCycleManager.tsx | 🟨 | pages/AdminPanel.tsx | `feedback_cycles` via useFeedback360 | criar persiste `hooks/useFeedback360.ts:30` → `services/feedbackService.ts:139` | `questions: []` fixo em `:48` (sem editor de perguntas); Editar `:226` e Excluir `:229` **sem onClick** |
-| admin/GoalsManager.tsx | 🟦 | pages/AdminPanel.tsx | **NENHUMA** | `admin/GoalsManager.tsx:36-64` (3 templates hardcoded), `:67` `useState(defaultTemplates)`, `:75-88`, `:102`, `:112` só mexem em estado local | Persistência inteira. Ver Achado #1 |
+| admin/GoalsManager.tsx | ✅ | pages/AdminPanel.tsx | `goal_templates` via useQuery/useMutation | `admin/GoalsManager.tsx:52-123` | ✅ Resolvido 2026-12-11 — CRUD real via Supabase. Ver Achado #1 |
 | admin/IpWhitelistManager.tsx | 🟨 | pages/AdminPanel.tsx | `ip_whitelist`, `ip_access_logs` | CRUD real em `hooks/useIpWhitelist.ts:19-58` | Controle **não é aplicado** na config atual (Achado #3); aba de logs sempre vazia |
 | admin/IssuedCredentialDialog.tsx | ✅ | pages/ApiKeysAdmin.tsx | — (exibe credencial em memória) | `admin/IssuedCredentialDialog.tsx:25-36` | — |
 | admin/LeaguesManager.tsx | ✅ | pages/AdminPanel.tsx | `leagues` via useLeagues | create/update/delete `:48-81` | — |
-| admin/MoodAnalytics.tsx | 🟨 | pages/AdminPanel.tsx | `mood_entries` (só do usuário logado) | `admin/MoodAnalytics.tsx:24` usa `moodHistory` = `getMyMoodHistory(30)` (`hooks/useMoodTracker.ts:16`) | Métricas fictícias e escopo errado — Achado #2 |
+| admin/MoodAnalytics.tsx | ✅ | pages/AdminPanel.tsx | `mood_entries` (agregado via `teamStats`) | `admin/MoodAnalytics.tsx:24` usa `teamStats` = `getTeamMoodStats(undefined, 7)` | ✅ Resolvido 2026-12-11 — dado real de equipe. Ver Achado #2 |
 | admin/NineBoxMatrix.tsx | ✅ | pages/AdminPanel.tsx | `nine_box_evaluations`, `team_members`, RPC `get_nine_box_distribution` | `admin/NineBoxMatrix.tsx:57-63` | Panorama "última avaliação por pessoa" (`useNineBoxDistribution`, admin-only) + seletor de período com valor sentinela `todos` (Radix não aceita `value=""`) |
 | admin/OrganizationSettings.tsx | 🟨 | pages/AdminPanel.tsx | `organizations` (+ storage de assets) | save real `:72-99` → `organizationService.updateOrganization(:90)` | Grava HSL (`:84-86 hexToHslString`) mas relê no `<input type="color">` (`:62`, `ColorField:28-32`) que exige `#rrggbb` → cores nunca reaparecem após salvar |
 | admin/PDIAlertsPanel.tsx | 🟨 | pages/AdminPanel.tsx, pages/ManagerDashboard.tsx | `development_plans`, `development_plan_actions`, `nine_box_evaluations`, `user_certifications` (`hooks/usePDIAlerts.ts:65,123,165,204`) | contadores reais `admin/PDIAlertsPanel.tsx:122-126` | Botão `ChevronRight` de cada alerta **sem onClick nem wrapper** — `admin/PDIAlertsPanel.tsx:101` (alerta não navega para lugar nenhum) |
@@ -377,36 +377,22 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
    `pages/BIDashboard.tsx:128` `trend={12}`, `:136` `trend={18}`, `:137` `trend={25}`, `:138` `trend={8}`.
    Renderizados como variação percentual real em `bi/BIChartComponents.tsx:32-39`. Nunca mudam, não vêm de série temporal alguma.
 
-2. **Radar de Competências (BI → Departamentos) — fórmulas inventadas.**
-   `pages/BIDashboard.tsx:66-73`:
-   `produtividade: Math.min(100, (d.xpTotal / 10) + 40)` · `treinamento: Math.min(100, (d.quests * 5) + 30)` · `colaboracao: Math.min(100, (d.score / 10) + 20)` · `inovacao: Math.min(100, (d.nivelMedio * 10) + 10)`.
-   Nenhuma dessas dimensões existe no banco; são transformações arbitrárias com offsets fixos (+40, +30, +20, +10) que garantem um radar "cheio" mesmo com dados zerados. Exibido como "Análise multidimensional por departamento" (`bi/BIDepartmentsTab.tsx:111`).
+2. ~~**Radar de Competências (BI → Departamentos) — fórmulas inventadas.**~~ ✅ **Resolvido (2026-12-11):** `pages/BIDashboard.tsx:129-143` hoje deriva `radarData` de `porColaborador`/`deptData` reais (pontualidade, score, quests/XP por colaborador normalizados pelo maior departamento), sem offsets mágicos.
 
-3. **"ROI Gamificação" (%) e "Custo Turnover Evitado" (R$) — dinheiro fabricado.**
-   `pages/ExecutiveDashboard.tsx:34-43`:
-   `engagementScore = totalXpEarned/100 + questsCompleted*5 + kudos*2`; `baseROI = min(300, 100 + engagementScore)`;
-   `trainingSavings = trainingCompletionRate * 500`; `retentionSavings = punctualityRate * 300`;
-   `turnoverCostSaved = trainingSavings + retentionSavings`.
-   Apresentado como valor monetário com `prefix="R$ "` em `:130`. Não há tabela de custos, folha, ou contratações no cálculo — o "R$" é XP e pontualidade multiplicados por constantes mágicas.
+3. ~~**"ROI Gamificação" (%) e "Custo Turnover Evitado" (R$) — dinheiro fabricado.**~~ ✅ **Resolvido (2026-12-11):** `pages/ExecutiveDashboard.tsx:34-39` (`calculateFinancialMetrics`) retorna `value: null` para os três, com comentário explicando que dependem de fonte financeira/RH inexistente no banco.
 
-4. **"Por Departamento" no Mood Analytics — array hardcoded.**
-   `admin/MoodAnalytics.tsx:52-58`:
-   `teamMoodData = { engineering: {avg:3.8, participants:12, total:15}, sales:{4.2,8,10}, marketing:{3.5,5,6}, hr:{4.0,3,4} }` — departamentos em inglês que não existem no `departments` do sistema. Renderizado em `:214-233` como "Comparação entre equipes".
+4. ~~**"Por Departamento" no Mood Analytics — array hardcoded.**~~ ✅ **Resolvido (2026-12-11):** `admin/MoodAnalytics.tsx` não tem mais `teamMoodData`; usa `teamStats` real de `getTeamMoodStats`.
 
-5. **"Participação: 78%" — literal.**
-   `admin/MoodAnalytics.tsx:162` `<p className="text-2xl font-bold">78%</p>`. Nunca calculado.
+5. ~~**"Participação: 78%" — literal.**~~ ✅ **Resolvido (2026-12-11):** string literal não existe mais no arquivo.
 
-6. **Distribuição de humor "da equipe" é o humor do próprio admin.**
-   `admin/MoodAnalytics.tsx:24` consome `moodHistory`, que é `moodTrackerService.getMyMoodHistory(30)` (`hooks/useMoodTracker.ts:16`) — apenas o usuário logado. Os cards "Humor Médio" (`:96`), "Tendência" (`:124`), "Registros" (`:144`) e a "Distribuição de Humor / Como a equipe está se sentindo" (`:174-201`) são calculados sobre esses ~30 registros pessoais. O hook **já expõe** `teamStats` (`hooks/useMoodTracker.ts:26,44` → `getTeamMoodStats`) e o componente simplesmente não o usa.
+6. ~~**Distribuição de humor "da equipe" é o humor do próprio admin.**~~ ✅ **Resolvido (2026-12-11):** `admin/MoodAnalytics.tsx:24` consome `teamStats` (agregado multi-usuário), não mais `getMyMoodHistory`.
 
-7. **Contadores de Celebrações que nunca saem de zero.**
-   `admin/CelebrationManager.tsx:217` itera `["birthday","anniversary","achievement","promotion"]`, mas o enum real é `'birthday' | 'work_anniversary' | 'milestone' | 'custom'` (`services/celebrationsService.ts:6`). Três dos quatro cards exibem permanentemente `0`, e as celebrações reais de tipo `work_anniversary`/`milestone`/`custom` caem em `typeLabels[...]`/`typeIcons[...]` indefinidos (`:74-88`, usados em `:256-262`).
+7. ~~**Contadores de Celebrações que nunca saem de zero.**~~ ✅ **Resolvido:** `admin/CelebrationManager.tsx:240` já itera `["birthday", "work_anniversary", "milestone", "custom"]` (enum real), com comentário (`:91-93`) documentando a correção.
 
 8. **Metas ("Meta: 70/95/95/50/200/1200/50000/20/30/100") — todas constantes de código.**
-   `pages/BIDashboard.tsx:60-63,129-131,139`; `pages/ExecutiveDashboard.tsx:40-42,46-64,162`. Não há tabela de metas; nenhum admin consegue alterá-las pela UI. O selo "✓ Atingida" (`executive/ExecutiveMetricCard.tsx:81`) é medido contra número hardcoded.
+   `pages/BIDashboard.tsx:60-63,129-131,139`; `pages/ExecutiveDashboard.tsx:40-42,46-64,162`. Não há tabela de metas; nenhum admin consegue alterá-las pela UI. O selo "✓ Atingida" (`executive/ExecutiveMetricCard.tsx:81`) é medido contra número hardcoded. **Ainda real** — os `target` continuam constantes no código (não é fabricação de dado, mas também não é configurável).
 
-9. **"Ano anterior: null%".**
-   `pages/ExecutiveDashboard.tsx:140` interpola `peopleMetrics.turnover.previousYear`, que é literalmente `null` (`:48`). A descrição do card renderiza a string `"Ano anterior: null%"`.
+9. ~~**"Ano anterior: null%".**~~ ✅ **Resolvido (2026-12-11):** `pages/ExecutiveDashboard.tsx:139` agora usa `peopleMetrics.turnover.previousYear !== null ? ... : "Sem dados históricos"`.
 
 10. **Filtro de período do BI é decorativo.**
     `pages/BIDashboard.tsx:27` `selectedPeriod` e o `<Select>` em `:103-111` (7d/30d/90d/12m) nunca entram em nenhuma query — `useExecutiveMetrics()/useMonthlyTrends()/useDepartmentMetrics()` (`:30-32`) não recebem parâmetro. Mesmo padrão em `admin/MoodAnalytics.tsx:25,71-80` (`period` nunca usado).
@@ -423,21 +409,11 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 
 ## Achados graves
 
-### #1 — `GoalsManager` não persiste absolutamente nada, mas confirma sucesso
-`admin/GoalsManager.tsx` está montado como aba "Goals" do Admin (`admin/AdminTabsList.tsx:18`, consumido por `pages/AdminPanel.tsx`). Não importa nenhum hook, serviço ou `supabase`.
-- `:36-64` — três "Templates de Metas/OKRs" hardcoded (incluindo *"Meta de Vendas da Equipe — Atingir R$ 100.000 no trimestre"*), apresentados ao admin como se fossem dados do sistema.
-- `:67` `const [templates, setTemplates] = useState<GoalTemplate[]>(defaultTemplates)`.
-- `:75-88` criar/editar → só `setTemplates` + `toast.success("Template criado!")`.
-- `:102-103` excluir → `setTemplates(filter)` + `toast.success("Template removido!")`.
-- `:112-113` duplicar → idem.
-**Impacto:** o admin recebe confirmação de gravação e perde tudo no próximo F5. Não existe tabela de templates de metas envolvida.
+### #1 — ~~`GoalsManager` não persiste absolutamente nada, mas confirma sucesso~~
+✅ **Resolvido (verificado em 2026-12-11).** `admin/GoalsManager.tsx` hoje importa `@tanstack/react-query` e `supabase` (`:26-27`) e faz CRUD real contra a tabela `goal_templates` (migration `supabase/migrations/20261123000000_create_goal_templates.sql`): `useQuery` (`:52-56`) busca os templates do banco, `upsertMutation` (`:64-81`) grava criação/edição, `deleteMutation` (`:101-104`) exclui com undo de 6s, `duplicateMutation` (`:120-123`) duplica — todas com `onSuccess`/`onError` tratados. Não há mais `useState(defaultTemplates)` nem templates hardcoded; a lista vazia mostra `EmptyState`. O achado original não reflete mais o código.
 
-### #2 — `MoodAnalytics` apresenta dado individual como dado de equipe, misturado com mock
-`admin/MoodAnalytics.tsx` é a aba "Mood" do Admin. Subtítulo: *"Acompanhe o bem-estar da equipe"* (`:69`).
-- A base de todos os gráficos é o histórico pessoal do admin logado (`:24` + `hooks/useMoodTracker.ts:16` `getMyMoodHistory(30)`), não da equipe.
-- O comentário `// Mock team data for demonstration` em `:52` precede o bloco `teamMoodData` (`:53-58`) renderizado como "Por Departamento / Comparação entre equipes" (`:209-233`).
-- "Participação 78%" literal em `:162`.
-**Impacto:** decisão de RH sobre clima organizacional tomada em cima de 4 departamentos inventados e do humor de uma única pessoa. O dado real de equipe existe e está sendo ignorado (`teamStats`).
+### #2 — ~~`MoodAnalytics` apresenta dado individual como dado de equipe, misturado com mock~~
+✅ **Resolvido (verificado em 2026-12-11).** `admin/MoodAnalytics.tsx:24` hoje consome `teamStats` de `useMoodTracker()`, que vem de `moodTrackerService.getTeamMoodStats(undefined, 7)` — uma query real contra `mood_entries` agregada por múltiplos usuários. Não existe mais `teamMoodData` mockado, comentário `// Mock team data` nem "Participação 78%" literal no arquivo (os cards usam `teamStats.length > 0 ? ... : "—"`, `:158,209,213`). O achado original não reflete mais o código.
 
 ### #3 — Whitelist de IPs: tela de segurança sem enforcement na configuração atual
 `admin/IpWhitelistManager.tsx` faz CRUD real em `ip_whitelist`. A aplicação da regra acontece em `src/components/IpAccessGuard.tsx` / `src/pages/Auth.tsx` chamando a edge function `verify-ip`. Porém:
@@ -453,15 +429,12 @@ Consequências adicionais: `ip_access_logs` só é escrito por `supabase/functio
 - `hooks/usePermissions.ts:79-80` hoje expõe `assignPermission`/`removePermission` como `mutation.mutateAsync` (não mais `mutate`) — a Promise rejeita de verdade em erro, então o `Promise.all` + `try/catch` de `RolePermissionsManager.tsx:242-256` já propaga falhas de RLS corretamente para o `toast.error`. Esse achado já não existia mais no código quando verificado.
 - O "mesmo defeito, versão mais branda" citado em `admin/PermissionsManager.tsx:21-29` **era real**: `handleTogglePermission` chamava `assignPermission(...)`/`removePermission(...)` sem `await` e sem tratar erro, então o `Switch` "ligava" visualmente mesmo quando a mutation falhava (sem `onError` nas mutations, nenhum aviso aparecia). Corrigido: `handleTogglePermission` agora é `async`, aplica o estado otimista, `await`a a mutation e desfaz o estado + mostra `toast.error` em caso de rejeição; o `Switch` fica `disabled` durante o round-trip. Teste de regressão: `src/test/permissionsManagerToggleRevert.test.tsx`.
 
-### #5 — Dashboards C-Level publicam número financeiro fabricado como se fosse dado real
-`pages/ExecutiveDashboard.tsx:34-43` gera "ROI Gamificação" e "Custo Turnover Evitado (R$)" a partir de XP, quests, kudos, `trainingCompletionRate * 500` e `punctualityRate * 300` — constantes sem origem documentada. Renderizados por `executive/ExecutiveMetricCard.tsx` com `prefix="R$ "` (`:130`) e comparados a metas hardcoded (`target: 50000`).
-No mesmo dashboard, dois cards trazem a legenda **"dados reais"** (`:132` "Últimos 6 meses - dados reais" e `:153` "Score de engajamento - dados reais"), o que reforça, por contraste, a leitura de que os cartões financeiros também são reais.
-No BI, o mesmo padrão: `pages/BIDashboard.tsx:66-73` (radar sintético) e `:128-138` (trends constantes).
-**Impacto:** o único público desses números é a diretoria, e são exatamente os números sem lastro.
+### #5 — ~~Dashboards C-Level publicam número financeiro fabricado como se fosse dado real~~
+✅ **Resolvido (verificado em 2026-12-11).** `pages/ExecutiveDashboard.tsx:34-43` (`calculateFinancialMetrics`) hoje retorna `value: null` explicitamente para ROI, custo por contratação e turnover evitado, com comentário documentando que esses dados "dependem de dados financeiros e de RH que este banco não possui" e que o card mostra "Não disponível" sem a fonte. `turnover.previousYear` (`calculatePeopleMetrics`) também é `null`, não mais interpolado como string. `executive/ExecutiveMetricCard.tsx:68-84` já trata `null` corretamente ("Não disponível"/"Requer integração"). No BI, `pages/BIDashboard.tsx:129-143` (radar) e as séries de `trendsData`/`deptData` são derivadas de `useExecutiveMetrics()`/`useMonthlyTrends()`/`useDepartmentMetrics()` reais — não há mais radar sintético nem trends constantes. O achado original não reflete mais o código.
 
 ### Menções honrosas (não entram no top 5, mas quebram funcionalidade)
 - **Allowlist de edge functions vazia derruba features inteiras.** `.env:25` vazio + `src/lib/requestId.ts:131` ⇒ toda `invokeEdgeSafe` retorna 404 sintético. No escopo isso mata: `AdminAlertsPanel` (sempre em estado de erro, `hooks/useAdminAlerts.ts:17`) e o botão "Analisar com IA" da governança de resgates (`services/purchaseGovernanceService.ts:83`).
-- **Recompensas de celebração descartadas.** `admin/CelebrationManager.tsx:38-39` coleta `xp_reward`/`coin_reward` no formulário, mas `handleSubmit` (`:46-52`) não os envia e `CelebrationInsert` (`services/celebrationsService.ts:22-28`) sequer possui esses campos. O card depois exibe `celebration.xp_reward` vindo do default do banco (`:277`) — parece que gravou.
+- ~~**Recompensas de celebração descartadas.**~~ **Resolvido em 2026-12-11:** `CelebrationInsert` (`services/celebrationsService.ts`) ganhou `xp_reward?`/`coin_reward?` e `handleSubmit` (`admin/CelebrationManager.tsx`) passa `formData.xp_reward`/`formData.coin_reward` para `createCelebration`. Teste `src/test/celebrationManagerRewards.test.tsx` reprova sem o fix.
 - ~~**Editar recompensa abre formulário vazio.**~~ **Resolvido em 2026-12-12:** `RewardFormDialog` ressincroniza o formulário no `open` (`:64-73`); sem isso "Editar" abria vazio e salvar sobrescrevia a recompensa. Teste `src/test/rewardFormDialogEdicao181.test.tsx` reprova sem o fix.
 - ~~**6 botões de ação sem handler nenhum**~~. **Revalidado em 2026-12-08:** `AnnouncementPublisher` (`handleEdit`/`handleDelete`), `SurveyCreator` (`excluirPesquisa` + `ConfirmDialog`), `FeedbackCycleManager` (`handleEdit`/`handleDelete`) têm handler; `PDIAlertsPanel` **não tem nenhum botão** — o painel é só leitura com filtros.
 - **`<SelectItem value="">` (Radix lança em runtime):** nenhum restante em `admin/enps/*` nem em `admin/ENPSTrendChart.tsx` (sentinela `todos` aplicada).

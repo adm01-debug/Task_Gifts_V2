@@ -67,6 +67,8 @@ export function CelebrationManager() {
         description: formData.description || undefined,
         celebration_date: formData.celebration_date,
         is_public: formData.is_public,
+        xp_reward: formData.xp_reward,
+        coin_reward: formData.coin_reward,
       },
       {
         onSuccess: () => telemetria.enviado(),
