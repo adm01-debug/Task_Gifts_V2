@@ -75,7 +75,7 @@ Todas as linhas citadas foram verificadas. Nenhum arquivo foi editado.
 
 2. ~~**Desconto de Flash Sale exibido mas não cobrado.**~~ — ✅ **RESOLVIDO.** A compra inteira (preço, promoção ativa, estoque, débito e registro) hoje é decidida **dentro da transação do banco**, na RPC `purchase_shop_reward` (`supabase/migrations/20261232060001_resgate_idempotente_da_loja.sql:110-124`): ela busca a promoção ativa do reward e aplica `discount_coins`/`discount_percent` sobre `price_coins` antes de debitar. O cliente (`src/services/shopService.ts:220-224`) manda só `reward_id`/`quantity`/`request_id` — **preço nunca vem do front**. `FlashSalesBanner.tsx` não tem mais o parâmetro `discountedPrice` em `onPurchase` (assinatura é só `(rewardId: string) => void`); o valor mostrado na UI (`Shop.tsx:167-168`, mesmo `shopService.getDiscountedPrice`) é o mesmo que o servidor cobra.
 
-3. **Dado falso (`Math.random()`) alimentando o dashboard de produção.** `ActivityHeatmap.tsx:281-303` é um gerador de mock declarado como tal no comentário `// Hook to generate mock data for demo purposes`, com `Math.random()` em `:290` e `:293`. `DashboardRightColumn.tsx:13` importa esse hook e `:113` o injeta no heatmap anual mostrado a todos os usuários. O "streak" e "atividades em N dias" exibidos são inventados a cada render.
+3. ~~**Dado falso (`Math.random()`) alimentando o dashboard de produção.**~~ — ✅ **RESOLVIDO.** `useActivityHeatmapData` (`ActivityHeatmap.tsx`, final do arquivo) hoje busca `audit_logs` reais do usuário via Supabase (`gte("created_at", since)`, ordenado e agregado por dia) — zero `Math.random()` no arquivo. O hook roda dentro de `ActivityHeatmapWidget.tsx` (lazy, só quando o widget monta, não no topo do `DashboardRightColumn`). Corrigido de brinde o bug de precedência `map.get(k) || 0 > 0` (sem efeito prático, mas lido errado) e removido o import morto de `ActivityHeatmap` em `DashboardRightColumn.tsx` (a renderização real usa `ActivityHeatmapWidget`).
 
 4. **`DepartmentRankings` — KPIs por área sem valor.** O ranking em si foi resolvido (RPC `get_department_rankings` sobre `economy_grants`, por equipe e por período); o que sobra é a faixa de `departmentMetrics` (`:27-58`), que renderiza ícone + label **sem nenhum número** (`:279-287`) e é derivada do nome do departamento por `includes()` (`:187-193`).
 
@@ -89,7 +89,7 @@ Menores, mas reais:
 - `GlobalErrorBoundary.tsx:73-75`: `onReset` vazio, sem telemetria (o `ErrorBoundary` irmão loga em `:30`).
 - `ConfirmDialog.tsx:121-157`: hook `useConfirm` exportado com 0 consumidores.
 - `AICoachDialog.tsx`: copiar/retry/expandir/abas e `aiCoachMessageSchema` declarados e nunca usados (cada símbolo aparece 1x no arquivo).
-- `ActivityHeatmap.tsx:99`: bug de precedência `map.get(k) || 0 > 0` (avalia `0 > 0` antes do `||`).
+- ~~`ActivityHeatmap.tsx:99`: bug de precedência `map.get(k) || 0 > 0`~~ — ✅ **CORRIGIDO** (parênteses explícitos: `(map.get(k) || 0) > 0`).
 
 ## Componentes órfãos (⬛)
 

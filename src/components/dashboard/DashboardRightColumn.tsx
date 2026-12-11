@@ -10,7 +10,6 @@ import { KudosRanking } from "@/components/KudosRanking";
 import { AnalyticsWidget } from "@/components/AnalyticsWidget";
 import { RewardsShop } from "@/components/RewardsShop";
 import { LeagueCard } from "@/components/LeagueCard";
-import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { MoodTrackerWidget } from "@/components/MoodTrackerWidget";
 import { ENPSSurveyWidget } from "@/components/ENPSSurveyWidget";
 import { StaggeredContainer, StaggeredItemRight } from "@/components/StaggeredContainer";
