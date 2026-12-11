@@ -1,7 +1,7 @@
 ﻿# Ordem das pendencias (por impacto no negocio / custo / retrabalho)
 
 1. **01-mcp-json-com-segredo** — ABERTO em parte: o `.mcp.json` saiu do indice e ha guarda em CI, mas **o token continua valido** ate ser rotacionado no Worker. Maior risco (dado + RLS bypass).
-2. **02-profiles-update-sem-restricao-de-coluna** — CONCLUIDO e verificado em producao (PR #78 aplicada; `authenticated` so edita 4 colunas seguras). Risco residual RESOLVIDO: o preco deixou de vir do cliente em toda a economia — loja por `purchase_reward` (20261232000000/20261232040000), avatar por `unlock_avatar_item` (20261239060000) e `spend_coins` revogado de `authenticated`; `achievementsService`/`comboService` ja creditam por RPC. Resta um read-modify-write: `leaguesService.addWeeklyXP` (`user_leagues.weekly_xp`), ver `docs/estado/03-hooks-services-lib.md`, secao 2 — RESOLVIDO em 2026-12-09: o XP agora e creditado pela RPC `add_league_weekly_xp` (migration 20261241060000, PR #683), o cliente nao escreve mais em `user_leagues`.
+2. **02-profiles-update-sem-restricao-de-coluna** — CONCLUIDO e verificado em producao (PR #78 aplicada; `authenticated` so edita 4 colunas seguras). Risco residual RESOLVIDO: o preco deixou de vir do cliente em toda a economia — loja por `purchase_reward` (20261232000000/20261232040000), avatar por `unlock_avatar_item` (20261239060000) e `spend_coins` revogado de `authenticated`; `achievementsService`/`comboService` ja creditam por RPC. Resta um read-modify-write: `leaguesService.addWeeklyXP` (`user_leagues.weekly_xp`), ver `docs/estado/03-hooks-services-lib.md`, secao 2 — RESOLVIDO em producao em **2026-12-11**, nao em 2026-12-09: a `20261241060000` (PR #683) criou a RPC `add_league_weekly_xp`, mas o parametro de XP enviado pelo cliente so deixou de valer com a `20261242000000`, que so chegou a producao junto da `20261238000000` (PR #713). Antes disso o cliente ainda mandava `p_xp` para `user_leagues.weekly_xp`.
 3. **03-csp-hibp-pwnedpasswords** — CONCLUIDO (PR #71 mergeada em 2026-11-20).
 4. **04-navegacao** — CONCLUIDO (PR #72 mergeada em 2026-11-20).
 5. **05-lockfiles-triplos** — DESCARTADO (nao bloqueia; bun e o lock efetivo, CI green).
@@ -44,3 +44,9 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
      chama mais `addXp`/`addCoins` nesses fluxos. Provado em Postgres 17 descartavel
      (T1–T8) e suíte 5397/5397 verde.
 
+
+Nota de aplicacao (2026-12-11): os REVOKE/TRUNCATE das migrations de fato
+(`20261243010000`, `20261245010000`) e o `p_xp` ignorado da
+`20261242000000` so passaram a valer em **producao** junto da
+`20261238000000` (PR #713). Ate la o banco de producao nao tinha a versao
+aplicavel e o cliente ainda conseguia escrever XP de liga direto.
