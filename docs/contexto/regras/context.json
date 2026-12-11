@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "668474e50346ad78ca4fc539cbb388893bb7fbe0",
+  "sha": "df75118144c4cdd3df38e10494aa2ad6c6a35c87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 16:26 UTC",
-  "files_total": 2231,
-  "code_files": 2104,
-  "code_lines": 354663
+  "generated_at": "2026-12-11 16:36 UTC",
+  "files_total": 2232,
+  "code_files": 2105,
+  "code_lines": 354695
  },
  "version": "1.3.2",
- "facts_hash": "b4a6acf1927d5acc",
+ "facts_hash": "1a52f2b33b31c707",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 872,
    ".tsx": 829,
-   ".sql": 367,
+   ".sql": 368,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -38383,6 +38383,7 @@
    "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
+   "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -48898,6 +48899,14 @@
    },
    {
     "kind": "grant",
+    "privs": "insert",
+    "object": "audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
@@ -52805,7 +52814,8 @@
      "learning_trails",
      "quiz_options",
      "quiz_questions",
-     "trail_modules"
+     "trail_modules",
+     "user_roles"
     ],
     "env": [
      "OPENROUTER_API_KEY",
@@ -53195,7 +53205,8 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "push_notification_logs",
-     "push_subscriptions"
+     "push_subscriptions",
+     "user_roles"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -57340,7 +57351,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88527,
+   "lines": 88528,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58700,7 +58711,7 @@
   {
    "module": "supabase/functions",
    "files": 73,
-   "lines": 9937,
+   "lines": 9961,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -58875,8 +58886,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 349,
-   "lines": 47338,
+   "files": 350,
+   "lines": 47345,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60827,10 +60838,12 @@
      "src/pages/PermissionsAdmin.tsx",
      "src/services/permissionsService.ts",
      "src/services/rbacService.ts",
+     "supabase/functions/ai-course-builder/index.ts",
      "supabase/functions/churn-prediction/index.ts",
      "supabase/functions/dispatch-critical-alert/index.ts",
      "supabase/functions/reward-approval-review/index.ts",
      "supabase/functions/security-weekly-digest/index.ts",
+     "supabase/functions/send-campaign-push/index.ts",
      "supabase/functions/trail-recommendations/index.ts"
     ],
     "insert": [
@@ -70109,6 +70122,10 @@
    },
    {
     "file": "supabase/functions/ai-course-builder/index.ts",
+    "text": "Somente admins e gestores podem criar trilhas via IA (evita consumo"
+   },
+   {
+    "file": "supabase/functions/ai-course-builder/index.ts",
     "text": "Load job (must belong to user)"
    },
    {
@@ -70174,6 +70191,10 @@
    {
     "file": "supabase/functions/security-weekly-digest/index.ts",
     "text": "forjado com type=security_weekly_digest não pode ser usado como prova (nem bloquear"
+   },
+   {
+    "file": "supabase/functions/send-campaign-push/index.ts",
+    "text": "Apenas admins e gestores podem disparar campanhas de push em massa."
    },
    {
     "file": "supabase/functions/send-campaign-push/index.ts",
@@ -146745,6 +146766,14 @@
    },
    {
     "kind": "grant",
+    "privs": "insert",
+    "object": "audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
@@ -158084,7 +158113,7 @@
   },
   "src/components/sidebar/SidebarUserStats.tsx": {
    "path": "src/components/sidebar/SidebarUserStats.tsx",
-   "lines": 204,
+   "lines": 205,
    "exports": [
     "const SidebarUserStats"
    ],
@@ -192994,8 +193023,12 @@
   },
   "supabase/functions/ai-course-builder/index.ts": {
    "path": "supabase/functions/ai-course-builder/index.ts",
-   "lines": 302,
+   "lines": 316,
    "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
     {
      "table": "ai_course_jobs",
      "op": "select"
@@ -193030,6 +193063,10 @@
     }
    ],
    "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
     "ai_course_jobs": [
      "id",
      "user_id"
@@ -193215,6 +193252,7 @@
    ],
    "rule_comments": [
     "JWT validation",
+    "Somente admins e gestores podem criar trilhas via IA (evita consumo",
     "Load job (must belong to user)"
    ],
    "uses_service_role": true
@@ -194440,8 +194478,12 @@
   },
   "supabase/functions/send-campaign-push/index.ts": {
    "path": "supabase/functions/send-campaign-push/index.ts",
-   "lines": 275,
+   "lines": 285,
    "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
     {
      "table": "push_subscriptions",
      "op": "select"
@@ -194456,6 +194498,10 @@
     }
    ],
    "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
     "push_subscriptions": [
      "auth",
      "device_label",
@@ -194547,6 +194593,7 @@
     }
    ],
    "rule_comments": [
+    "Apenas admins e gestores podem disparar campanhas de push em massa.",
     "Falha ao enfileirar nao pode virar aviso perdido: cai para o envio na hora.",
     "Máximo de 3 tentativas totais. Backoff base: 500ms, cap 8s."
    ],
@@ -196636,6 +196683,10 @@
    "lines": 23,
    "uses_service_role": true
   },
+  "supabase/migrations/20261248000000_audit_logs_grant_insert.sql": {
+   "path": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
+   "lines": 7
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -196753,10 +196804,30 @@
   }
  },
  "git": {
-  "sha": "668474e50346ad78ca4fc539cbb388893bb7fbe0",
+  "sha": "df75118144c4cdd3df38e10494aa2ad6c6a35c87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "df75118",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): restricao de papel em send-campaign-push, ai-course-builder e generate-quiz-questions",
+    "files": [
+     "supabase/functions/ai-course-builder/index.ts",
+     "supabase/functions/send-campaign-push/index.ts"
+    ]
+   },
+   {
+    "sha": "fa1c779",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(sidebar): corrige congelamento de prevXP e adiciona GRANT INSERT em audit_logs",
+    "files": [
+     "src/components/sidebar/SidebarUserStats.tsx",
+     "supabase/migrations/20261248000000_audit_logs_grant_insert.sql"
+    ]
+   },
    {
     "sha": "668474e",
     "date": "2026-12-11",
@@ -197062,25 +197133,6 @@
      "src/test/unit-legado/achievements.test.ts",
      "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "bbdae69",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(banco): restaura catalogo de referencia perdido no rebuild (#705)",
-    "files": [
-     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql"
-    ]
-   },
-   {
-    "sha": "8771a56",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)",
-    "files": [
-     "supabase/functions/trail-recommendations/index.ts",
-     "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -197105,16 +197157,24 @@
     2
    ],
    [
-    "supabase/functions/trail-recommendations/index.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
-    2
-   ],
-   [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "supabase/functions/ai-course-builder/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-campaign-push/index.ts",
+    1
+   ],
+   [
+    "src/components/sidebar/SidebarUserStats.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
+    1
    ],
    [
     "supabase/functions/detect-new-device/index.ts",
@@ -197154,14 +197214,6 @@
    ],
    [
     "src/utils/colorContrast.ts",
-    1
-   ],
-   [
-    "src/components/admin/CelebrationManager.tsx",
-    1
-   ],
-   [
-    "src/services/celebrationsService.ts",
     1
    ]
   ]

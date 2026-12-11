@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `668474e50346ad78ca4fc539cbb388893bb7fbe0` (2026-12-11T13:08:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `df75118144c4cdd3df38e10494aa2ad6c6a35c87` (2026-12-11T13:21:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1699), SQL (367), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1699), SQL (368), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2220 |
+| arquivos_total | 2221 |
 | arquivos_codigo | 1731 |
-| linhas_codigo | 303640 |
+| linhas_codigo | 303665 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 179 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 349 |
+| migrations | 350 |
 | cron_jobs | 42 |
 | testes | 590 |
 | workflows | 7 |
@@ -206,7 +206,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Edge functions
 - `admin-alerts` — tabelas: attendance_records, audit_logs, profiles, shop_purchases, user_certifications, ux_events; chamada por 1 arquivo(s) do front
 - `ai-coach` — tabelas: -; chamada por 1 arquivo(s) do front
-- `ai-course-builder` — tabelas: ai_course_jobs, learning_trails, quiz_options, quiz_questions, trail_modules; chamada por 1 arquivo(s) do front
+- `ai-course-builder` — tabelas: ai_course_jobs, learning_trails, quiz_options, quiz_questions, trail_modules, user_roles; chamada por 1 arquivo(s) do front
 - `burn-rate-monitor` (verify_jwt=false) — tabelas: security_alerts; chamada por 0 arquivo(s) do front
 - `churn-prediction` — tabelas: attendance_records, audit_logs, kudos, profiles, trail_enrollments, user_combos, user_roles; chamada por 1 arquivo(s) do front
 - `competency-alerts` — tabelas: attendance_streaks, kudos, module_progress, notifications, profiles, quest_assignments, user_achievements; chamada por 2 arquivo(s) do front
@@ -220,7 +220,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `push-public-key` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front
 - `reward-approval-review` — tabelas: audit_logs, profiles, purchase_approvals, shop_purchases, user_roles; chamada por 1 arquivo(s) do front
 - `security-weekly-digest` (verify_jwt=false) — tabelas: notifications, security_alerts, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
-- `send-campaign-push` — tabelas: push_notification_logs, push_subscriptions; chamada por 1 arquivo(s) do front
+- `send-campaign-push` — tabelas: push_notification_logs, push_subscriptions, user_roles; chamada por 1 arquivo(s) do front
 - `trail-recommendations` — tabelas: learning_trails, module_progress, profiles, quest_assignments, team_members, trail_enrollments, user_roles; chamada por 2 arquivo(s) do front
 - `verify-ip` — tabelas: ip_access_logs, ip_whitelist; chamada por 1 arquivo(s) do front
 - `webhook-dispatcher` — tabelas: webhook_delivery_logs, webhook_subscriptions; chamada por 0 arquivo(s) do front
@@ -301,7 +301,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14301 nós · 38057 arestas · 1035 comunidades · grafo do commit `668474e5`
+- 14302 nós · 38057 arestas · 1036 comunidades · grafo do commit `df751181`
 - comunidades maiores: lucide-react (414), react (292), vitest (204), AdminPanel.tsx (137), ref_node_fs (136), useAuth (127), useProfiles.ts (126), Shop.tsx (123), navigation/index.ts (122), routeChunks.ts (116), cn (112), Mentoria.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -311,8 +311,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/03-hooks-services-lib.md (32)
 - src/App.tsx (18)
 - src/components/GlobalSearch.tsx (14)
-- src/pages/Shop.tsx (12)
 - src/integrations/supabase/types.ts (11)
+- src/pages/Shop.tsx (11)
 - docs/pendencias/_ordem.md (10)
 - package.json (10)
 - src/components/mobile/MobileBottomNav.tsx (10)
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `df75118` fix(seguranca): restricao de papel em send-campaign-push, ai-course-builder e generate-quiz-questions
+- 2026-12-11 `fa1c779` fix(sidebar): corrige congelamento de prevXP e adiciona GRANT INSERT em audit_logs
 - 2026-12-11 `668474e` fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT
 - 2026-12-11 `847b411` docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)
 - 2026-12-11 `ccdee3a` fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `95e52dc` fix(attendance): relogio do ponto digital em tempo real
 - 2026-12-11 `d046e1a` fix(scripts): testes removem o banco junto com o container (#722)
 - 2026-12-11 `f7b2ce5` fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)
-- 2026-12-11 `72f6eb1` chore(docs): corrige achado de colisao de service workers (ja resolvido) (#723)
-- 2026-12-11 `7e2c603` chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

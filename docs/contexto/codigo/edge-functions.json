@@ -140,7 +140,7 @@
    "nome": "ai-course-builder",
    "entrada": "supabase/functions/ai-course-builder/index.ts",
    "arquivos": 1,
-   "linhas": 302,
+   "linhas": 316,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -150,7 +150,8 @@
     "learning_trails",
     "quiz_options",
     "quiz_questions",
-    "trail_modules"
+    "trail_modules",
+    "user_roles"
    ],
    "rpcs": [],
    "env": [
@@ -665,7 +666,7 @@
    "nome": "send-campaign-push",
    "entrada": "supabase/functions/send-campaign-push/index.ts",
    "arquivos": 1,
-   "linhas": 275,
+   "linhas": 285,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -673,7 +674,8 @@
    ],
    "tabelas": [
     "push_notification_logs",
-    "push_subscriptions"
+    "push_subscriptions",
+    "user_roles"
    ],
    "rpcs": [
     "enqueue_push",

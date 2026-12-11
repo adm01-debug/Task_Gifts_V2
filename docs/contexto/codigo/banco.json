@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 349,
+ "migrations": 350,
  "seeds": [],
  "avisos": [
   "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -31921,10 +31921,12 @@
    },
    "usada_no_front": 5,
    "usada_em_edges": [
+    "ai-course-builder",
     "churn-prediction",
     "dispatch-critical-alert",
     "reward-approval-review",
     "security-weekly-digest",
+    "send-campaign-push",
     "trail-recommendations"
    ],
    "triggers": [],

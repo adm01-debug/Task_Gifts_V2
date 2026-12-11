@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `668474e503` · branch `main` · 2026-12-11 16:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df75118144` · branch `main` · 2026-12-11 16:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4606,4 +4606,4 @@ _nenhum item encontrado_
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
-| … +150 linhas — lista completa em `context.json` | |
+| … +152 linhas — lista completa em `context.json` | |

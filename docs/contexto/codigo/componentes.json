@@ -6049,7 +6049,7 @@
     "SidebarUserStats"
    ],
    "export_default": null,
-   "linhas": 204,
+   "linhas": 205,
    "dominio": "components/sidebar",
    "hooks_locais": [
     "useCurrentProfile"
