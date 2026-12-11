@@ -262,14 +262,30 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
           "O assistente de recomendações está temporariamente indisponível.",
         );
       }
-      const response = await fetch(OPENROUTER_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ model: OPENROUTER_MODEL, messages }),
-      });
+      let response: Response;
+      try {
+        response = await fetch(OPENROUTER_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ model: OPENROUTER_MODEL, messages }),
+          // Sem prazo o fetch herda o timeout da edge: o botao gira por minutos
+          // antes de o usuario ver qualquer mensagem.
+          signal: AbortSignal.timeout(25_000),
+        });
+      } catch (erroDeRede) {
+        // DNS, TLS, conexao derrubada ou aborto por prazo lancam TypeError, que
+        // nao era HttpError: caia no catch geral e virava 500 em vez de cair no
+        // fallback heuristico com as trilhas que ja estavam carregadas.
+        console.error("trail-recommendations: provedor inacessivel", erroDeRede, "requestId:", requestId);
+        throw new ErroDoProvedor(
+          504,
+          `OpenRouter inacessivel: ${String(erroDeRede).slice(0, 300)}`,
+          "O assistente está sobrecarregado agora. Tente novamente em alguns minutos.",
+        );
+      }
 
       if (!response.ok) {
         const errorText = await response.text();
@@ -285,7 +301,14 @@ Com base nessas informações, quais trilhas você recomenda e por quê?`;
         throw new ErroDoProvedor(response.status, `OpenRouter ${response.status}: ${errorText.slice(0, 500)}`, mensagem);
       }
 
-      const data = await response.json();
+      let data: { choices?: { message?: { content?: string } }[] };
+      try {
+        data = await response.json();
+      } catch {
+        // 200 com corpo nao-JSON (HTML de gateway, por exemplo) tambem e' falha
+        // do provedor: sem isto o SyntaxError virava 500.
+        throw new ErroDoProvedor(502, "OpenRouter nao devolveu JSON", "O assistente devolveu uma resposta inválida. Tente novamente.");
+      }
       const content: string | undefined = data.choices?.[0]?.message?.content;
       if (!content) {
         throw new ErroDoProvedor(502, "OpenRouter sem conteudo na resposta", "O assistente não devolveu recomendações.");
