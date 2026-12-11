@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)",
    "fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)",
    "fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)",
    "merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)",
-   "fix(banco): catalogo da raspadinha deixa de ser publico (#709)",
-   "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)"
+   "fix(banco): catalogo da raspadinha deixa de ser publico (#709)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

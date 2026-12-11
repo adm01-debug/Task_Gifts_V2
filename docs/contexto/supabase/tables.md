@@ -196,7 +196,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sales_campaigns](tables/public/sales_campaigns.md) | table | sim | 4 | 22 | não |  |
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 8 | não | Filtros salvos por usuários para diferentes entidades |
 | [public.scratch_card_prizes](tables/public/scratch_card_prizes.md) | table | sim | 2 | 9 | não |  |
-| [public.scratch_cards](tables/public/scratch_cards.md) | table | sim | 4 | 14 | não |  |
+| [public.scratch_cards](tables/public/scratch_cards.md) | table | sim | 3 | 14 | não |  |
 | [public.seasonal_challenges](tables/public/seasonal_challenges.md) | table | sim | 2 | 13 | não |  |
 | [public.seasonal_events](tables/public/seasonal_events.md) | table | sim | 2 | 12 | não |  |
 | [public.security_alerts](tables/public/security_alerts.md) | table | sim | 1 | 18 | não | Alertas de seguranca gerados automaticamente — inclui SLA tracking, MTTR e runbook execution. |

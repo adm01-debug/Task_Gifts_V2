@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 02:50 UTC
+
+- **edge functions** alterado (8): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `webhook-health-monitor`
+- **functions** alterado (1): `public.add_league_weekly_xp(p_user_id uuid, p_xp integer)`
+- **grants** alterado (232): `public.achievements:authenticated`, `public.action_plan_items:authenticated`, `public.action_plan_updates:authenticated`, `public.action_plans:authenticated`, `public.activity_comments:authenticated`, `public.activity_reactions:authenticated`, `public.ai_coach_messages:authenticated`, `public.ai_course_jobs:authenticated`, `public.announcement_reactions:authenticated`, `public.announcement_reads:authenticated`, `public.announcements:authenticated`, `public.api_request_logs:authenticated`, `public.attendance_records:authenticated`, `public.attendance_settings:authenticated`, `public.attendance_streaks:authenticated`, `public.auction_admin_events:authenticated`, `public.auction_bids:authenticated`, `public.auctions:authenticated`, `public.audit_logs:authenticated`, `public.avatar_items:authenticated`, `public.bingo_board_tasks:authenticated`, `public.bingo_boards:authenticated`, `public.bingo_cards:authenticated`, `public.bingo_marks:authenticated`, `public.bitrix24_sync_mappings:authenticated`, `public.bitrix24_tokens:authenticated`, `public.bitrix24_webhook_logs:authenticated`, `public.blocked_ips:authenticated`, `public.board_moves:authenticated`, `public.board_player_states:authenticated`, `public.board_tiles:authenticated`, `public.board_trails:authenticated`, `public.boss_battle_damage:authenticated`, `public.boss_battle_rewards:authenticated`, `public.boss_battles:authenticated`, `public.boss_win_rate_goals:authenticated`, `public.campaign_participants:authenticated`, `public.campaign_progress_events:authenticated`, `public.campaign_result_imports:authenticated`, `public.campaign_result_rows:authenticated` … (+192)
+- **indexes** adicionado (1): `public.economy_grants_user_xp_semana_idx`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.scratch_cards.scratch_cards_user_insert`
+- **migrations** adicionado (2): `20261238000000_privilegios_minimos_authenticated`, `20261242000000_liga_xp_semanal_no_servidor`
+- **policies (RLS)** removido (1): `public.scratch_cards.scratch_cards_user_insert`
+
 ## 2026-12-11 02:17 UTC
 
 - **functions** alterado (2): `public.achievement_condition_met(p_user_id uuid, p_key text)`, `public.unlock_achievement_secure(p_key text)`

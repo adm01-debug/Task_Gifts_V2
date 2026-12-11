@@ -75,5 +75,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | REFERENCES, SELECT, TRIGGER |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

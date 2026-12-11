@@ -41,6 +41,7 @@
 |---|---|---|---|---|---|---|
 | economy_grants_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX economy_grants_pkey ON public.economy_grants USING btree (id)` |
 | economy_grants_user_id_kind_source_id_credit_key | btree | user_id, kind, source_id, credit | sim | sim |  | `CREATE UNIQUE INDEX economy_grants_user_id_kind_source_id_credit_key ON public.economy_grants USING btree (user_id, kind, source_id, credit)` |
+| economy_grants_user_xp_semana_idx | btree | user_id, created_at | não | sim | `(credit = 'xp'::text)` | `CREATE INDEX economy_grants_user_xp_semana_idx ON public.economy_grants USING btree (user_id, created_at) WHERE (credit = 'xp'::text)` |
 
 
 ## Policies (RLS)
@@ -65,5 +66,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

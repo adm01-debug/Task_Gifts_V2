@@ -427,7 +427,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.scratch_card_prizes | scratch_card_prizes_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.scratch_card_prizes | scratch_card_prizes_user_select | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.scratch_cards | scratch_cards_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.scratch_cards | scratch_cards_user_insert | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.scratch_cards | scratch_cards_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.scratch_cards | scratch_cards_user_update | UPDATE | PERMISSIVE | authenticated | `((user_id = auth.uid()) AND (status = 'pending'::text))` |  |
 | public.seasonal_challenges | Admins can manage challenges | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |

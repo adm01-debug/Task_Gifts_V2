@@ -342,9 +342,11 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261236070000 | [ranking_departamental_por_periodo](migrations/20261236070000_ranking_departamental_por_periodo.sql) | 3 |
 | 20261237060000 | [lucky_drop_no_servidor](migrations/20261237060000_lucky_drop_no_servidor.sql) | 18 |
 | 20261237070000 | [fechamento_semanal_de_ligas](migrations/20261237070000_fechamento_semanal_de_ligas.sql) | 4 |
+| 20261238000000 | [privilegios_minimos_authenticated](migrations/20261238000000_privilegios_minimos_authenticated.sql) | 0 |
 | 20261238060000 | [duelos_encerrados_no_servidor](migrations/20261238060000_duelos_encerrados_no_servidor.sql) | 7 |
 | 20261239060000 | [item_de_avatar_so_pelo_servidor](migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql) | 11 |
 | 20261241060000 | [ligas_xp_semanal_no_servidor](migrations/20261241060000_ligas_xp_semanal_no_servidor.sql) | 4 |
+| 20261242000000 | [liga_xp_semanal_no_servidor](migrations/20261242000000_liga_xp_semanal_no_servidor.sql) | 0 |
 | 20261243000000 | [reconcilia_catalogo_perdido](migrations/20261243000000_reconcilia_catalogo_perdido.sql) | 0 |
 | 20261243010000 | [conquista_desbloqueada_no_servidor](migrations/20261243010000_conquista_desbloqueada_no_servidor.sql) | 0 |
 | 20261245010000 | [fatos_da_economia_no_servidor](migrations/20261245010000_fatos_da_economia_no_servidor.sql) | 0 |

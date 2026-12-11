@@ -247,6 +247,7 @@ Uso e tamanho em `stats.md`.
 | public.direct_duels | direct_duels_pkey | btree | id | sim | sim |  |
 | public.economy_grants | economy_grants_pkey | btree | id | sim | sim |  |
 | public.economy_grants | economy_grants_user_id_kind_source_id_credit_key | btree | user_id, kind, source_id, credit | sim | sim |  |
+| public.economy_grants | economy_grants_user_xp_semana_idx | btree | user_id, created_at | não | sim | `(credit = 'xp'::text)` |
 | public.engagement_action_playbooks | engagement_action_playbooks_pkey | btree | id | sim | sim |  |
 | public.engagement_action_playbooks | idx_engagement_action_playbooks_pillar | btree | pillar, is_active | não | sim |  |
 | public.engagement_action_playbooks | idx_playbooks_pillar | btree | pillar, order_index | não | sim |  |

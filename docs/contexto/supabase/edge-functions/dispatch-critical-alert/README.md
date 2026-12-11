@@ -4,9 +4,9 @@
 |---|---|
 | nome | dispatch-critical-alert |
 | status | ACTIVE |
-| versão | 80 |
+| versão | 81 |
 | verify_jwt | não |
-| entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts |
+| entrypoint | file:///app/supabase/functions/dispatch-critical-alert/index.ts |
 | import_map |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/dispatch-critical-alert |
 | fonte no repo | `supabase/functions/dispatch-critical-alert/` |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "898770eddbfac8ac42a1e4d7714ec353d1285636",
+  "commit": "a2a1970237675d3bb8deb1939292fd029a4fcd22",
   "branch": "main",
-  "data_commit": "2026-12-10T23:01:45-03:00",
+  "data_commit": "2026-12-10T23:46:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a2a1970",
+    "data": "2026-12-10",
+    "assunto": "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)"
+   },
    {
     "sha": "898770e",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "b132498",
     "data": "2026-12-09",
     "assunto": "feat(duelos): encerra e paga o premio no servidor (#650)"
-   },
-   {
-    "sha": "d27a770",
-    "data": "2026-12-09",
-    "assunto": "fix(db-audit): sai a pendencia de lucky_drop_claims, tabela ja existe no banco (#688)"
    }
   ],
   "arquivos_mudados_7d": 2268,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 164
+    "mudancas": 163
    },
    {
     "pasta": "src/components/security",

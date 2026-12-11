@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "898770eddbfac8ac42a1e4d7714ec353d1285636",
+  "sha": "a2a1970237675d3bb8deb1939292fd029a4fcd22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 02:16 UTC",
+  "generated_at": "2026-12-11 02:55 UTC",
   "files_total": 2222,
   "code_files": 2095,
-  "code_lines": 354021
+  "code_lines": 354031
  },
  "version": "1.3.2",
- "facts_hash": "76d7ed64a3da0cf1",
+ "facts_hash": "cfa15441bd519d32",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58862,7 +58862,7 @@
   {
    "module": "supabase/migrations",
    "files": 348,
-   "lines": 47312,
+   "lines": 47322,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -196334,7 +196334,7 @@
   },
   "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql": {
    "path": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
-   "lines": 80
+   "lines": 90
   },
   "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql": {
    "path": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
@@ -196499,10 +196499,19 @@
   }
  },
  "git": {
-  "sha": "898770eddbfac8ac42a1e4d7714ec353d1285636",
+  "sha": "a2a1970237675d3bb8deb1939292fd029a4fcd22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a2a1970",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)",
+    "files": [
+     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql"
+    ]
+   },
    {
     "sha": "898770e",
     "date": "2026-12-10",
@@ -196843,22 +196852,6 @@
      "scripts/db-tests/rodar.sh",
      "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
     ]
-   },
-   {
-    "sha": "f0fd2b7",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "scripts/db-audit/migration-pendentes.json",
-     "src/components/ui/lucky-drop.tsx",
-     "src/hooks/useLuckyDrop.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/luckyDropService.ts",
-     "src/test/luckyDropService.test.ts",
-     "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -196868,7 +196861,7 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "supabase/functions/trail-recommendations/index.ts",
@@ -196877,6 +196870,10 @@
    [
     "docs/estado/03-hooks-services-lib.md",
     3
+   ],
+   [
+    "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
+    2
    ],
    [
     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
@@ -196900,10 +196897,6 @@
    ],
    [
     "src/hooks/useDuels.ts",
-    2
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
     2
    ],
    [
