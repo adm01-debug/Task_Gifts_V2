@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbdae69e67` · branch `main` · 2026-12-11 01:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b140e54e8f` · branch `main` · 2026-12-11 01:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| … +268 linhas — lista completa em `context.json` | | | | | | |
+| … +267 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1001,6 +1001,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_league_weekly_xp` | add_league_weekly_xp: sessao expirada | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `add_league_weekly_xp` | add_league_weekly_xp: p_user_id obrigatorio | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
+| `unlock_achievement_secure` | sessao expirada | `supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1095,7 +1096,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `SHOW_NOTIFICATION` | escreve | `src/components/security/SecurityNotificationsToggle.tsx` |
 | `type` | `accept` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `achievement` | compara, escreve | `src/hooks/useFeedback.ts`<br>`src/lib/luckyWheelPayout.ts`<br>`src/lib/notificationUrl.ts`<br>`src/services/attendanceService.ts`<br>`src/services/certificationsService.ts`<br>… +2 |
-| `type` | `achievement_unlocked` | escreve | `src/services/achievementsService.ts` |
 | `type` | `action` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `type` | `activity_spike` | escreve | `supabase/functions/admin-alerts/index.ts` |
 | `type` | `array` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts` |
@@ -3941,7 +3941,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5837 testes em 566 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5836 testes em 566 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3999,9 +3999,9 @@ _nenhum item encontrado_
 | `src/test/bossWinRateGoalService.test.ts` | 25 | bossWinRateGoalService — leitura · converte a meta de porcentagem para fração · aceita meta em texto vindo do banco · prende valores fora da faixa … |
 | `src/test/climateSurveysFlow.test.tsx` | 25 | ClimateSurveyAnswerForm · envia a nota escolhida para cada pergunta respondida · bloqueia o envio quando nenhuma pergunta foi respondida · quando a pesquisa não permite pular, cobra todas as perguntas obrigatórias … |
 | `src/test/wagerBulkImport.test.ts` | 25 | parseWagerImportCsv · importa uma linha válida · rejeita arquivo vazio · exige colunas obrigatórias … |
-| `src/test/achievementsService.test.ts` | 24 | achievementsService · getAllAchievements devolve [] quando o banco traz null · getAllAchievements devolve a lista · getAllAchievements propaga erro … |
 | `src/test/departmentsService.test.ts` | 24 | departmentsService — leitura · lista em ordem alfabética · lista vazia devolve [] e erro propaga · busca pelo id … |
 | `src/test/trailsService.test.ts` | 24 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
+| `src/test/achievementsService.test.ts` | 23 | achievementsService · getAllAchievements devolve [] quando o banco traz null · getAllAchievements devolve a lista · getAllAchievements propaga erro … |
 | `src/test/tournamentBracket.simulation.test.ts` | 23 | tournamentBracket — tamanho e rodadas · rejeita torneios com menos de 2 participantes · sempre gera potência de 2 >= participantes (2..256) · tournamentBracket — chaveamento canônico … |
 | `src/test/wagerIntegrityReviewService.test.ts` | 23 | reviewKey · monta a chave estável da anomalia · não colide entre janelas diferentes · wagerIntegrityReviewService.list … |
 | `src/test/edgeErrors.simulation.test.ts` | 22 | normalizeRetryAfter · usa 60s como padrão para valores inválidos · aceita números e strings numéricas, arredondando para cima · limita a 1h para evitar mensagens absurdas … |

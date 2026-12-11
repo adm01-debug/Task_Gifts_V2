@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbdae69e67a83507bb98cd0b5107deed8fcd7ac5",
+  "sha": "b140e54e8fa36e352c6b5ded6ce4f8da5cb53f49",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 01:42 UTC",
-  "files_total": 2218,
-  "code_files": 2091,
-  "code_lines": 352773
+  "generated_at": "2026-12-11 01:46 UTC",
+  "files_total": 2220,
+  "code_files": 2093,
+  "code_lines": 353087
  },
  "version": "1.3.2",
- "facts_hash": "4011259dd69e8d8f",
+ "facts_hash": "d83ceb7a48e460ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 869,
    ".tsx": 824,
-   ".sql": 362,
+   ".sql": 364,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -25566,16 +25566,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "System can insert achievements",
-    "table": "user_achievements",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own achievements",
     "table": "user_achievements",
     "cmd": "SELECT",
@@ -32678,6 +32668,73 @@
      "v_soma"
     ]
    },
+   "achievement_condition_met": {
+    "args": "p_user_id uuid, p_key text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_base date := current_date - EXTRACT(DOW FROM current_date)::int; v_trails int; v_kudos_dados int; v_kudos_recebidos int; v_streak int; v_quests int; v_combo numeric; v_goals_total int; v_goals_ok int; v_pdi int; v_cursos int; v_posts int; v_reacoes int; v_cedo int; v_noite int; v_mentorias int; v_comentarios int; v_ia int; v_one_on_ones int; v_checkins_semanas int; v_pulses_semanas int; v_pulses int; BEGIN IF p_user_id IS NULL OR p_key IS NULL THEN RETURN FALSE; END IF; SELECT COALESCE(MIN(g), 52) INTO v_checkins_semanas FROM generate_series(0, 51) AS g WHERE NOT EXISTS ( SELECT 1 FROM public.checkins c WHERE c.employee_id = p_user_id AND c.completed_at IS NOT NULL AND c.completed_ …",
+    "raises": [],
+    "tables": [
+     "activity_comments",
+     "activity_reactions",
+     "ai_coach_messages",
+     "announcements",
+     "ar",
+     "attendance_records",
+     "checkins",
+     "current_date",
+     "development_plan_actions",
+     "development_plans",
+     "generate_series",
+     "goals",
+     "kudos",
+     "mentorship_pairs",
+     "mood_entries",
+     "profiles",
+     "trail_enrollments",
+     "user_combos",
+     "v_cedo",
+     "v_checkins_semanas",
+     "v_combo",
+     "v_comentarios",
+     "v_cursos",
+     "v_goals_total",
+     "v_ia",
+     "v_kudos_dados",
+     "v_kudos_recebidos",
+     "v_mentorias",
+     "v_one_on_ones",
+     "v_pdi",
+     "v_posts",
+     "v_pulses",
+     "v_pulses_semanas",
+     "v_reacoes",
+     "v_streak",
+     "v_trails"
+    ]
+   },
+   "unlock_achievement_secure": {
+    "args": "p_key text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_ach public.achievements%ROWTYPE; v_cond boolean; v_ja boolean; v_nova public.user_achievements%ROWTYPE; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao expirada'; END IF; SELECT * INTO v_ach FROM public.achievements a WHERE a.key = p_key; IF v_ach.id IS NULL THEN RETURN jsonb_build_object('success', false, 'reason', 'unknown_achievement'); END IF; IF EXISTS ( SELECT 1 FROM public.user_achievements ua WHERE ua.user_id = v_user AND ua.achievement_id = v_ach.id ) THEN RETURN jsonb_build_object('success', false, 'alreadyUnlocked', true, 'reason', 'already_unlocked'); END IF; v_cond := public.achievement_condition_met(v_user, p_key); IF NOT v_cond THEN RE …",
+    "raises": [
+     "sessao expirada"
+    ],
+    "tables": [
+     "achievements",
+     "notifications",
+     "user_achievements",
+     "v_ach",
+     "v_nova"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -38077,6 +38134,8 @@
    "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
    "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
    "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
+   "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+   "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -48462,6 +48521,86 @@
     "src": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "user_achievements",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_achievements",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -49680,6 +49819,11 @@
     "function": "add_league_weekly_xp",
     "msg": "add_league_weekly_xp: so o proprio usuario ou admin",
     "src": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "unlock_achievement_secure",
+    "msg": "sessao expirada",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -49724,7 +49868,6 @@
      "mentorship_pairs",
      "mood_entries",
      "new_device_alerts",
-     "notifications",
      "profiles",
      "role_permissions",
      "roles",
@@ -49735,8 +49878,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "add_coins",
-     "add_xp"
+     "unlock_achievement_secure"
     ],
     "deps_count": 106
    },
@@ -49904,7 +50046,8 @@
      "increment_quests_completed",
      "increment_streak",
      "settle_boss_battle",
-     "settle_duel"
+     "settle_duel",
+     "unlock_achievement_secure"
     ],
     "deps_count": 117
    },
@@ -50885,6 +51028,7 @@
      "reveal_scratch_card",
      "settle_boss_battle",
      "settle_duel",
+     "unlock_achievement_secure",
      "verify_certificate"
     ],
     "deps_count": 122
@@ -51038,6 +51182,7 @@
      "reject_password_reset",
      "request_password_reset",
      "settle_duel",
+     "unlock_achievement_secure",
      "verify_certificate"
     ],
     "deps_count": 170
@@ -51163,7 +51308,8 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
-     "settle_duel"
+     "settle_duel",
+     "unlock_achievement_secure"
     ],
     "deps_count": 94
    },
@@ -51344,7 +51490,8 @@
      "increment_quests_completed",
      "increment_streak",
      "settle_boss_battle",
-     "settle_duel"
+     "settle_duel",
+     "unlock_achievement_secure"
     ],
     "deps_count": 138
    },
@@ -51521,6 +51668,7 @@
      "revoke_device_by_fingerprint",
      "revoke_push_device",
      "settle_duel",
+     "unlock_achievement_secure",
      "unlock_avatar_item",
      "user_has_passkeys",
      "verify_certificate"
@@ -51543,7 +51691,6 @@
      "learning_trails",
      "module_progress",
      "new_device_alerts",
-     "notifications",
      "profiles",
      "profiles_public",
      "quiz_answers",
@@ -51583,6 +51730,7 @@
      "quiz_fifty_fifty",
      "reveal_scratch_card",
      "settle_boss_battle",
+     "unlock_achievement_secure",
      "verify_certificate"
     ],
     "deps_count": 118
@@ -52049,6 +52197,7 @@
      "reveal_scratch_card",
      "settle_boss_battle",
      "settle_duel",
+     "unlock_achievement_secure",
      "verify_certificate"
     ],
     "deps_count": 119
@@ -52237,7 +52386,8 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
-     "settle_duel"
+     "settle_duel",
+     "unlock_achievement_secure"
     ],
     "deps_count": 105
    },
@@ -57279,7 +57429,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13427,
+   "lines": 13435,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57635,7 +57785,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 24238,
+   "lines": 24199,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -58031,7 +58181,7 @@
   {
    "module": "src/test",
    "files": 554,
-   "lines": 69882,
+   "lines": 69850,
    "tables": [
     "enps_responses",
     "kudos",
@@ -58384,8 +58534,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 344,
-   "lines": 45965,
+   "files": 346,
+   "lines": 46342,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59518,14 +59668,6 @@
     ]
    },
    "notifications": {
-    "insert": [
-     "src/services/achievementsService.ts",
-     "src/services/notificationsService.ts",
-     "src/services/pushSubscriptionService.ts",
-     "src/services/salesCampaignsService.ts",
-     "supabase/functions/competency-alerts/index.ts",
-     "supabase/functions/dispatch-critical-alert/index.ts"
-    ],
     "select": [
      "src/services/notificationsService.ts",
      "supabase/functions/competency-alerts/index.ts",
@@ -59536,6 +59678,13 @@
     ],
     "delete": [
      "src/services/notificationsService.ts"
+    ],
+    "insert": [
+     "src/services/notificationsService.ts",
+     "src/services/pushSubscriptionService.ts",
+     "src/services/salesCampaignsService.ts",
+     "supabase/functions/competency-alerts/index.ts",
+     "supabase/functions/dispatch-critical-alert/index.ts"
     ],
     "ref": [
      "supabase/functions/competency-alerts/index.ts",
@@ -60238,9 +60387,6 @@
      "src/services/achievementsService.ts",
      "src/services/competencyService.ts",
      "supabase/functions/competency-alerts/index.ts"
-    ],
-    "insert": [
-     "src/services/achievementsService.ts"
     ]
    },
    "user_avatar_config": {
@@ -61971,7 +62117,6 @@
     "src/pages/BurnRate.tsx"
    ],
    "add_coins": [
-    "src/services/achievementsService.ts",
     "src/services/onboardingService.ts",
     "src/services/profilesService.ts"
    ],
@@ -61979,7 +62124,6 @@
     "src/services/leaguesService.ts"
    ],
    "add_xp": [
-    "src/services/achievementsService.ts",
     "src/services/onboardingService.ts",
     "src/services/profilesService.ts"
    ],
@@ -62534,6 +62678,9 @@
    ],
    "unblock_board_players": [
     "src/services/boardTrailService.ts"
+   ],
+   "unlock_achievement_secure": [
+    "src/services/achievementsService.ts"
    ],
    "unlock_avatar_item": [
     "src/services/avatarService.ts"
@@ -86975,12 +87122,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/services/achievementsService.ts",
-    "field": "type",
-    "value": "achievement_unlocked",
-    "kind": "escreve"
-   },
-   {
     "file": "src/services/actionPlansService.ts",
     "field": "status",
     "value": "all",
@@ -92332,27 +92473,23 @@
    },
    {
     "file": "src/test/achievementsService.test.ts",
-    "name": "unlockAchievement não duplica conquista já obtida"
+    "name": "unlockAchievement pede decisao ao servidor e nao escreve direto"
    },
    {
     "file": "src/test/achievementsService.test.ts",
-    "name": "unlockAchievement falha quando a conquista não existe"
+    "name": "unlockAchievement devolve alreadyUnlocked quando o servidor ja tinha o fato"
    },
    {
     "file": "src/test/achievementsService.test.ts",
-    "name": "unlockAchievement desbloqueia, credita XP e moedas e notifica"
+    "name": "unlockAchievement nao desbloqueia quando a condicao nao foi atingida no servidor"
    },
    {
     "file": "src/test/achievementsService.test.ts",
-    "name": "unlockAchievement não chama RPC quando as recompensas são zero"
+    "name": "unlockAchievement nao desbloqueia chave desconhecida"
    },
    {
     "file": "src/test/achievementsService.test.ts",
-    "name": "unlockAchievement falha se o crédito de XP falhar"
-   },
-   {
-    "file": "src/test/achievementsService.test.ts",
-    "name": "unlockAchievement falha se o insert do vínculo falhar"
+    "name": "unlockAchievement devolve falha quando a RPC erra"
    },
    {
     "file": "src/test/achievementsService.test.ts",
@@ -114700,11 +114837,11 @@
    },
    {
     "file": "src/test/unit-legado/achievements.test.ts",
-    "name": "should award rewards and create notification if not already unlocked"
+    "name": "grava o fato e credita pelo servidor quando a condicao e atendida"
    },
    {
     "file": "src/test/unit-legado/achievements.test.ts",
-    "name": "should return alreadyUnlocked if already has it"
+    "name": "devolve alreadyUnlocked quando o servidor ja tinha o fato"
    },
    {
     "file": "src/test/unit-legado/audit.test.ts",
@@ -120336,16 +120473,6 @@
     "mode": "permissive",
     "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "System can insert achievements",
-    "table": "user_achievements",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -127451,6 +127578,73 @@
      "v_soma"
     ]
    },
+   "achievement_condition_met": {
+    "args": "p_user_id uuid, p_key text",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_base date := current_date - EXTRACT(DOW FROM current_date)::int; v_trails int; v_kudos_dados int; v_kudos_recebidos int; v_streak int; v_quests int; v_combo numeric; v_goals_total int; v_goals_ok int; v_pdi int; v_cursos int; v_posts int; v_reacoes int; v_cedo int; v_noite int; v_mentorias int; v_comentarios int; v_ia int; v_one_on_ones int; v_checkins_semanas int; v_pulses_semanas int; v_pulses int; BEGIN IF p_user_id IS NULL OR p_key IS NULL THEN RETURN FALSE; END IF; SELECT COALESCE(MIN(g), 52) INTO v_checkins_semanas FROM generate_series(0, 51) AS g WHERE NOT EXISTS ( SELECT 1 FROM public.checkins c WHERE c.employee_id = p_user_id AND c.completed_at IS NOT NULL AND c.completed_ …",
+    "raises": [],
+    "tables": [
+     "activity_comments",
+     "activity_reactions",
+     "ai_coach_messages",
+     "announcements",
+     "ar",
+     "attendance_records",
+     "checkins",
+     "current_date",
+     "development_plan_actions",
+     "development_plans",
+     "generate_series",
+     "goals",
+     "kudos",
+     "mentorship_pairs",
+     "mood_entries",
+     "profiles",
+     "trail_enrollments",
+     "user_combos",
+     "v_cedo",
+     "v_checkins_semanas",
+     "v_combo",
+     "v_comentarios",
+     "v_cursos",
+     "v_goals_total",
+     "v_ia",
+     "v_kudos_dados",
+     "v_kudos_recebidos",
+     "v_mentorias",
+     "v_one_on_ones",
+     "v_pdi",
+     "v_posts",
+     "v_pulses",
+     "v_pulses_semanas",
+     "v_reacoes",
+     "v_streak",
+     "v_trails"
+    ]
+   },
+   "unlock_achievement_secure": {
+    "args": "p_key text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_ach public.achievements%ROWTYPE; v_cond boolean; v_ja boolean; v_nova public.user_achievements%ROWTYPE; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao expirada'; END IF; SELECT * INTO v_ach FROM public.achievements a WHERE a.key = p_key; IF v_ach.id IS NULL THEN RETURN jsonb_build_object('success', false, 'reason', 'unknown_achievement'); END IF; IF EXISTS ( SELECT 1 FROM public.user_achievements ua WHERE ua.user_id = v_user AND ua.achievement_id = v_ach.id ) THEN RETURN jsonb_build_object('success', false, 'alreadyUnlocked', true, 'reason', 'already_unlocked'); END IF; v_cond := public.achievement_condition_met(v_user, p_key); IF NOT v_cond THEN RE …",
+    "raises": [
+     "sessao expirada"
+    ],
+    "tables": [
+     "achievements",
+     "notifications",
+     "user_achievements",
+     "v_ach",
+     "v_nova"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -128977,6 +129171,11 @@
     "function": "add_league_weekly_xp",
     "msg": "add_league_weekly_xp: so o proprio usuario ou admin",
     "src": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql"
+   },
+   {
+    "function": "unlock_achievement_secure",
+    "msg": "sessao expirada",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -130406,9 +130605,6 @@
      ],
      "quest_completed": [
       "compara:src/pages/SocialFeed.tsx"
-     ],
-     "achievement_unlocked": [
-      "escreve:src/services/achievementsService.ts"
      ],
      "feedback": [
       "escreve:src/services/autoChallengesService.ts"
@@ -134537,9 +134733,7 @@
      "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -135262,7 +135456,8 @@
    "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
    "supabase/migrations/20261233070000_ux_feedback_tela.sql",
    "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
-   "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql"
+   "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
+   "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -135270,6 +135465,7 @@
    "_guard_manager_or_admin_if_user",
    "_require_admin",
    "_require_manager_or_admin",
+   "achievement_condition_met",
    "acknowledge_security_alert",
    "acknowledge_security_digest",
    "add_coins",
@@ -135523,6 +135719,7 @@
    "trigger_dispatch_critical_alert",
    "trim_push_sync_events",
    "unblock_board_players",
+   "unlock_achievement_secure",
    "unlock_avatar_item",
    "update_certification_statuses",
    "user_has_passkeys",
@@ -145686,6 +145883,86 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "user_achievements",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_achievements",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_rewards",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lucky_drop_limite_diario",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
    },
    {
     "kind": "grant",
@@ -162139,7 +162416,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13371,
+   "lines": 13379,
    "exports": [
     "type Json",
     "type Database",
@@ -170372,7 +170649,7 @@
   },
   "src/services/achievementsService.ts": {
    "path": "src/services/achievementsService.ts",
-   "lines": 312,
+   "lines": 273,
    "exports": [
     "interface Achievement",
     "interface UserAchievement",
@@ -170390,18 +170667,6 @@
     {
      "table": "user_achievements",
      "op": "select"
-    },
-    {
-     "table": "achievements",
-     "op": "select"
-    },
-    {
-     "table": "user_achievements",
-     "op": "insert"
-    },
-    {
-     "table": "notifications",
-     "op": "insert"
     },
     {
      "table": "trail_enrollments",
@@ -170430,9 +170695,6 @@
      "unlocked_at",
      "user_id"
     ],
-    "achievements": [
-     "key"
-    ],
     "trail_enrollments": [
      "completed_at",
      "user_id"
@@ -170447,15 +170709,7 @@
     ]
    },
    "rpc": [
-    "add_coins",
-    "add_xp"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "achievement_unlocked",
-     "kind": "escreve"
-    }
+    "unlock_achievement_secure"
    ]
   },
   "src/services/actionPlanGeneratorService.ts": {
@@ -179450,7 +179704,7 @@
   },
   "src/test/achievementsService.test.ts": {
    "path": "src/test/achievementsService.test.ts",
-   "lines": 246,
+   "lines": 224,
    "is_test": true,
    "tests": [
     "achievementsService",
@@ -179460,12 +179714,11 @@
     "getUserAchievements filtra pelo usuário",
     "getUserAchievements propaga erro",
     "hasAchievement devolve true/false",
-    "unlockAchievement não duplica conquista já obtida",
-    "unlockAchievement falha quando a conquista não existe",
-    "unlockAchievement desbloqueia, credita XP e moedas e notifica",
-    "unlockAchievement não chama RPC quando as recompensas são zero",
-    "unlockAchievement falha se o crédito de XP falhar",
-    "unlockAchievement falha se o insert do vínculo falhar",
+    "unlockAchievement pede decisao ao servidor e nao escreve direto",
+    "unlockAchievement devolve alreadyUnlocked quando o servidor ja tinha o fato",
+    "unlockAchievement nao desbloqueia quando a condicao nao foi atingida no servidor",
+    "unlockAchievement nao desbloqueia chave desconhecida",
+    "unlockAchievement devolve falha quando a RPC erra",
     "checkComboAchievements ignora multiplicador abaixo de 2",
     "checkComboAchievements tenta o maior combo primeiro",
     "checkStreakAchievements devolve null abaixo de 3 dias",
@@ -189968,13 +190221,13 @@
   },
   "src/test/unit-legado/achievements.test.ts": {
    "path": "src/test/unit-legado/achievements.test.ts",
-   "lines": 71,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "achievementsService",
     "unlockAchievement",
-    "should award rewards and create notification if not already unlocked",
-    "should return alreadyUnlocked if already has it"
+    "grava o fato e credita pelo servidor quando a condicao e atendida",
+    "devolve alreadyUnlocked quando o servidor ja tinha o fato"
    ]
   },
   "src/test/unit-legado/audit.test.ts": {
@@ -195540,6 +195793,15 @@
    "path": "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
    "lines": 320
   },
+  "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql": {
+   "path": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+   "lines": 356
+  },
+  "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql": {
+   "path": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+   "lines": 21,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -195657,10 +195919,33 @@
   }
  },
  "git": {
-  "sha": "bbdae69e67a83507bb98cd0b5107deed8fcd7ac5",
+  "sha": "b140e54e8fa36e352c6b5ded6ce4f8da5cb53f49",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b140e54",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(banco): catalogo da raspadinha deixa de ser publico (#709)",
+    "files": [
+     "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+    ]
+   },
+   {
+    "sha": "e5d5c59",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "src/integrations/supabase/types.ts",
+     "src/services/achievementsService.ts",
+     "src/test/achievementsService.test.ts",
+     "src/test/unit-legado/achievements.test.ts",
+     "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+    ]
+   },
    {
     "sha": "bbdae69",
     "date": "2026-12-10",
@@ -195984,51 +196269,24 @@
      "docs/estado/07-infra-ci-testes.md",
      "package.json"
     ]
-   },
-   {
-    "sha": "247f806",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(loja-admin): editar recompensa carrega os dados em vez de abrir vazio (#684)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/shop-admin/RewardFormDialog.tsx",
-     "src/test/rewardFormDialogEdicao181.test.tsx"
-    ]
-   },
-   {
-    "sha": "c28eb5e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(ligas): liga AnimatedNumber ao XP semanal do card da liga (#682)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "docs/estado/02-componentes.md",
-     "src/components/LeagueCard.tsx",
-     "src/components/ui/micro-interactions.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_ordem.md",
+    5
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    5
+   ],
    [
     "supabase/functions/trail-recommendations/index.ts",
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
-    4
-   ],
-   [
     "docs/estado/03-hooks-services-lib.md",
     4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "docs/estado/02-componentes.md",
-    3
    ],
    [
     "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
@@ -196059,6 +196317,26 @@
     2
    ],
    [
+    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+    1
+   ],
+   [
+    "src/services/achievementsService.ts",
+    1
+   ],
+   [
+    "src/test/achievementsService.test.ts",
+    1
+   ],
+   [
+    "src/test/unit-legado/achievements.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
     1
    ],
@@ -196072,22 +196350,6 @@
    ],
    [
     "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/README.md",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-privilegios.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/privilegios-minimos.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
     1
    ]
   ]

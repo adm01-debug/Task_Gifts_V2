@@ -936,6 +936,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -2086,6 +2087,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -2313,7 +2315,8 @@
     "increment_quests_completed",
     "increment_streak",
     "settle_boss_battle",
-    "settle_duel"
+    "settle_duel",
+    "unlock_achievement_secure"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -3681,6 +3684,7 @@
     "reveal_scratch_card",
     "settle_boss_battle",
     "settle_duel",
+    "unlock_achievement_secure",
     "verify_certificate"
    ],
    "buckets": [],
@@ -4287,6 +4291,7 @@
     "increment_streak",
     "settle_boss_battle",
     "settle_duel",
+    "unlock_achievement_secure",
     "verify_certificate"
    ],
    "buckets": [],
@@ -4573,7 +4578,8 @@
     "get_nine_box_distribution",
     "increment_quests_completed",
     "increment_streak",
-    "settle_duel"
+    "settle_duel",
+    "unlock_achievement_secure"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -5595,6 +5601,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -6610,6 +6617,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -7158,7 +7166,8 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
-    "settle_duel"
+    "settle_duel",
+    "unlock_achievement_secure"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -7421,6 +7430,7 @@
     "reveal_scratch_card",
     "settle_boss_battle",
     "settle_duel",
+    "unlock_achievement_secure",
     "verify_certificate"
    ],
    "buckets": [],
@@ -8984,6 +8994,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -9468,6 +9479,7 @@
     "reveal_scratch_card",
     "settle_boss_battle",
     "settle_duel",
+    "unlock_achievement_secure",
     "verify_certificate"
    ],
    "buckets": [],
@@ -11521,6 +11533,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -11773,7 +11786,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13388,
+   "linhas": 13396,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12721,6 +12734,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -12930,7 +12944,8 @@
     "increment_quests_completed",
     "increment_streak",
     "settle_boss_battle",
-    "settle_duel"
+    "settle_duel",
+    "unlock_achievement_secure"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -13990,6 +14005,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -14216,7 +14232,7 @@
    "modulo": "services",
    "arquivos": 106,
    "testes": 0,
-   "linhas": 23668,
+   "linhas": 23629,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14553,6 +14569,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
@@ -14894,6 +14911,7 @@
      "toggle_opinion_support",
      "transition_prediction_market",
      "unblock_board_players",
+     "unlock_achievement_secure",
      "unlock_avatar_item",
      "user_has_passkeys",
      "user_wants_in_app_notification",
@@ -14982,14 +15000,12 @@
     "kudos",
     "mentorship_pairs",
     "mood_entries",
-    "notifications",
     "profiles",
     "trail_enrollments",
     "user_achievements"
    ],
    "rpcs": [
-    "add_coins",
-    "add_xp"
+    "unlock_achievement_secure"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -15933,6 +15949,7 @@
     "toggle_opinion_support",
     "transition_prediction_market",
     "unblock_board_players",
+    "unlock_achievement_secure",
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",

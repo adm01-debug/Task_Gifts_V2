@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 01:48 UTC
+
+- **functions** alterado (7): `public.achievement_condition_met(p_user_id uuid, p_key text)`, `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.lucky_drop_limite_diario()`, `public.lucky_drop_rewards()`, `public.open_lucky_drop(p_request_id uuid)`, `public.unlock_achievement_secure(p_key text)`
+
 ## 2026-12-11 01:38 UTC
 
 - **edge functions** alterado (20): `admin-alerts`, `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`

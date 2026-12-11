@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bbdae69e67a83507bb98cd0b5107deed8fcd7ac5",
+  "commit": "b140e54e8fa36e352c6b5ded6ce4f8da5cb53f49",
   "branch": "main",
-  "data_commit": "2026-12-10T22:17:19-03:00",
+  "data_commit": "2026-12-10T22:22:44-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b140e54",
+    "data": "2026-12-10",
+    "assunto": "fix(banco): catalogo da raspadinha deixa de ser publico (#709)"
+   },
+   {
+    "sha": "e5d5c59",
+    "data": "2026-12-10",
+    "assunto": "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)"
+   },
    {
     "sha": "bbdae69",
     "data": "2026-12-10",
@@ -121,23 +131,13 @@
     "sha": "8796ebf",
     "data": "2026-12-09",
     "assunto": "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)"
-   },
-   {
-    "sha": "e467eee",
-    "data": "2026-12-09",
-    "assunto": "feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)"
-   },
-   {
-    "sha": "f0fd2b7",
-    "data": "2026-12-09",
-    "assunto": "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)"
    }
   ],
-  "arquivos_mudados_7d": 2264,
+  "arquivos_mudados_7d": 2266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 272
+    "mudancas": 271
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 43
+    "mudancas": 41
    },
    {
     "pasta": "src/components/quiz",
@@ -192,7 +192,7 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "src/components/sidebar",
     "mudancas": 29
    }
   ],
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 19
+    "mudancas": 18
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2207,
+  "arquivos_total": 2209,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303123,
+  "linhas_codigo": 303060,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 245,
-  "migrations": 344,
+  "migrations": 346,
   "cron_jobs": 42,
   "testes": 583,
   "workflows": 7,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13427
+   "linhas": 13435
   },
   "src/lib": {
    "arquivos": 149,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24238
+   "linhas": 24199
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 554,
-   "linhas": 69882
+   "linhas": 69850
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13371
+   "linhas": 13379
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1459,
+  "any": 1455,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -219,11 +219,11 @@
   {
    "arquivo": "src/test/achievementsService.test.ts",
    "tipo": "unit",
-   "linhas": 246,
+   "linhas": 224,
    "testa": [
     "src/services/achievementsService.ts"
    ],
-   "casos": 23
+   "casos": 22
   },
   {
    "arquivo": "src/test/acoesRapidas.test.tsx",
@@ -4751,7 +4751,7 @@
   {
    "arquivo": "src/test/unit-legado/achievements.test.ts",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 61,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/achievementsService.ts"

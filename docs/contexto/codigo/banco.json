@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 344,
+ "migrations": 346,
  "seeds": [],
  "avisos": [
   "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -184,6 +184,7 @@
   "_guard_manager_or_admin_if_user",
   "_require_admin",
   "_require_manager_or_admin",
+  "achievement_condition_met",
   "acknowledge_security_alert",
   "acknowledge_security_digest",
   "add_coins",
@@ -451,6 +452,7 @@
   "trigger_dispatch_critical_alert",
   "trim_push_sync_events",
   "unblock_board_players",
+  "unlock_achievement_secure",
   "unlock_avatar_item",
   "update_certification_statuses",
   "update_notification_prefs_updated_at",
@@ -20443,7 +20445,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 3,
    "usada_em_edges": [
     "competency-alerts",
     "dispatch-critical-alert",
@@ -30106,12 +30108,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "System can insert achievements",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own achievements",
      "comando": "select",
      "para": "public",
@@ -33967,7 +33963,7 @@
   {
    "nome": "add_coins",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 2
   },
   {
    "nome": "add_league_weekly_xp",
@@ -33977,7 +33973,7 @@
   {
    "nome": "add_xp",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 2
   },
   {
    "nome": "admin_profile_directory",
@@ -34816,6 +34812,11 @@
   },
   {
    "nome": "unblock_board_players",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "unlock_achievement_secure",
    "definida": true,
    "usada_em": 1
   },

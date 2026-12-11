@@ -52960,8 +52960,13 @@
       {
         "args": "p_user_id uuid, p_key text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.unlock_achievement_secure"
@@ -53063,10 +53068,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/achievementsService.ts",
-              "hits": 1
-            },
-            {
               "file": "src/services/onboardingService.ts",
               "hits": 1
             },
@@ -53076,6 +53077,10 @@
             },
             {
               "file": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
               "hits": 1
             }
           ],
@@ -53158,15 +53163,15 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/achievementsService.ts",
-              "hits": 1
-            },
-            {
               "file": "src/services/onboardingService.ts",
               "hits": 1
             },
             {
               "file": "src/services/profilesService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
               "hits": 1
             }
           ],
@@ -61065,9 +61070,13 @@
             {
               "file": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.open_lucky_drop"
@@ -61110,9 +61119,13 @@
             {
               "file": "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.open_lucky_drop"
@@ -61302,9 +61315,13 @@
             {
               "file": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64323,8 +64340,13 @@
       {
         "args": "p_key text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/achievementsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

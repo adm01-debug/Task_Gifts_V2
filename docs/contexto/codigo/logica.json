@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13371,
+   "linhas": 13379,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5197,18 +5197,16 @@
     "achievementsService"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 273,
    "tabelas": [
     "achievements",
     "kudos",
-    "notifications",
     "profiles",
     "trail_enrollments",
     "user_achievements"
    ],
    "rpcs": [
-    "add_coins",
-    "add_xp"
+    "unlock_achievement_secure"
    ],
    "edges": [],
    "env": [],
