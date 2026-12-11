@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7e2c603ca82d22c0b2992d897cf34f6e52628668` (2026-12-11T08:55:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f7b2ce5a8fac0cfd6b2a0bad661826cee43a780a` (2026-12-11T09:31:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1692), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1693), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2212 |
-| arquivos_codigo | 1724 |
-| linhas_codigo | 303181 |
+| arquivos_total | 2213 |
+| arquivos_codigo | 1725 |
+| linhas_codigo | 303245 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 246 |
 | migrations | 348 |
 | cron_jobs | 42 |
-| testes | 584 |
+| testes | 585 |
 | workflows | 7 |
 | scripts | 39 |
 | docs_md | 68 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (465), src/pages (89), src/contexts (6)
 - hooks: src/hooks (152), src/components (21), src/contexts (6)
 - servicos_logica: src/lib (149), src/services (109), src/integrations (3)
-- testes: co-localizado (*.test) (557), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (558), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (16), scripts/ci (7), scripts/db-audit (4)
@@ -301,25 +301,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14281 nós · 38007 arestas · 1016 comunidades · grafo do commit `7e2c603c`
-- comunidades maiores: lucide-react (352), react (328), skeleton.tsx (214), @tanstack/react-query (199), vitest (174), cn (159), Button (121), App.tsx (106), AdminPanel.tsx (106), empty-state.tsx (105), trackEventos.ts (104), profilesService.ts (101)
+- 14282 nós · 38012 arestas · 1025 comunidades · grafo do commit `f7b2ce5a`
+- comunidades maiores: lucide-react (312), button.tsx (309), badge.tsx (233), vitest (220), @testing-library/react (189), react (182), ManagerDashboard.tsx (149), useRBAC (146), client.ts (144), cn (136), Shop.tsx (132), trackEventos.ts (131)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/03-hooks-services-lib.md (32)
-- docs/estado/02-componentes.md (23)
+- docs/estado/02-componentes.md (24)
 - src/App.tsx (18)
 - src/pages/Shop.tsx (16)
 - src/components/GlobalSearch.tsx (15)
 - src/components/mobile/MobileBottomNav.tsx (14)
 - src/index.css (14)
-- src/pages/Checkins.tsx (13)
 - src/components/MobileDrawer.tsx (12)
-- src/components/admin/enps/ENPSSubComponents.tsx (12)
 - src/components/navigation/PageShell.tsx (12)
+- src/pages/Checkins.tsx (12)
 - src/pages/Profile.tsx (12)
 - package.json (11)
+- src/components/admin/enps/ENPSSubComponents.tsx (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/IncidentMetrics.tsx (11)
 
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `f7b2ce5` fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)
+- 2026-12-11 `72f6eb1` chore(docs): corrige achado de colisao de service workers (ja resolvido) (#723)
 - 2026-12-11 `7e2c603` chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)
 - 2026-12-11 `e9080e4` chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)
 - 2026-12-11 `d7643ff` chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `dbf52d9` fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)
 - 2026-12-10 `56eb09c` merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)
 - 2026-12-10 `b140e54` fix(banco): catalogo da raspadinha deixa de ser publico (#709)
-- 2026-12-10 `e5d5c59` feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)
-- 2026-12-10 `bbdae69` feat(banco): restaura catalogo de referencia perdido no rebuild (#705)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

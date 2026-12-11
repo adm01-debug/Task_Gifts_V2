@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7e2c603ca82d22c0b2992d897cf34f6e52628668",
+  "commit": "f7b2ce5a8fac0cfd6b2a0bad661826cee43a780a",
   "branch": "main",
-  "data_commit": "2026-12-11T08:55:15-03:00",
+  "data_commit": "2026-12-11T09:31:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f7b2ce5",
+    "data": "2026-12-11",
+    "assunto": "fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)"
+   },
+   {
+    "sha": "72f6eb1",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): corrige achado de colisao de service workers (ja resolvido) (#723)"
+   },
    {
     "sha": "7e2c603",
     "data": "2026-12-11",
@@ -121,59 +131,49 @@
     "sha": "8e60067",
     "data": "2026-12-09",
     "assunto": "docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)"
-   },
-   {
-    "sha": "5d6b184",
-    "data": "2026-12-09",
-    "assunto": "fix(trilhas): modelo existente no catálogo e aviso de fallback na UI (#697)"
-   },
-   {
-    "sha": "ec88279",
-    "data": "2026-12-09",
-    "assunto": "docs(seguranca): fecha o incidente migrate-helper e o item 6 da ordem (#696)"
    }
   ],
-  "arquivos_mudados_7d": 2265,
+  "arquivos_mudados_7d": 2266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 238
+    "mudancas": 221
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 150
+    "mudancas": 147
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 66
+    "mudancas": 58
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 56
+    "mudancas": 53
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 44
-   },
-   {
     "pasta": "src/components/mobile",
-    "mudancas": 44
+    "mudancas": 42
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 36
-   },
-   {
-    "pasta": "src/components/prediction",
-    "mudancas": 36
+    "pasta": "src/components/engagement",
+    "mudancas": 40
    },
    {
     "pasta": "src/components/quiz",
-    "mudancas": 36
+    "mudancas": 35
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 33
+   },
+   {
+    "pasta": "src/components/prediction",
+    "mudancas": 33
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -184,16 +184,16 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/shop-admin",
-    "mudancas": 30
-   },
-   {
-    "pasta": "src/components/auth",
-    "mudancas": 28
-   },
-   {
     "pasta": "src/components/dashboard",
     "mudancas": 28
+   },
+   {
+    "pasta": "src/components/boss",
+    "mudancas": 26
+   },
+   {
+    "pasta": "src/components/sidebar",
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/App.tsx",
@@ -226,19 +226,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 12
    },
    {
@@ -250,15 +246,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
     "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/services/profilesService.ts",
     "mudancas": 11
    },
    {
@@ -270,23 +266,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/PeerRecognition.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/manager/TeamCompetencyDashboard.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/ExecutiveDashboard.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/PersonalStats.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 10
    },
    {
@@ -295,6 +279,22 @@
    },
    {
     "arquivo": "src/components/admin/ENPSTrendChart.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/admin/PositionsManager.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/manager/TeamCompetencyDashboard.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/lib/routes.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 9
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2212,
-  "arquivos_codigo": 1724,
-  "linhas_codigo": 303181,
+  "arquivos_total": 2213,
+  "arquivos_codigo": 1725,
+  "linhas_codigo": 303245,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 348,
   "cron_jobs": 42,
-  "testes": 584,
+  "testes": 585,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88489
+   "linhas": 88496
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 555,
-   "linhas": 69983
+   "arquivos": 556,
+   "linhas": 70040
   },
   "src/types": {
    "arquivos": 2,
