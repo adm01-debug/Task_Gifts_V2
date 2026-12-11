@@ -154,6 +154,15 @@ export const AccessibilityProvider = forwardRef<HTMLDivElement, { children: Reac
       } else {
         root.classList.remove("focus-visible-enabled");
       }
+
+      // Screen reader mode — ativa classe que expande labels e remove efeitos decorativos.
+      // `hapticsEnabled` é respeitado diretamente pelo hook useHapticFeedback,
+      // não precisa de classe no document.
+      if (settings.screenReaderMode) {
+        root.classList.add("screen-reader-mode");
+      } else {
+        root.classList.remove("screen-reader-mode");
+      }
     }, [settings]);
 
     const updateSetting = useCallback(<K extends keyof AccessibilitySettings>(
