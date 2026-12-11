@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a44b5d8db24cf0caf026fa72aa6f0142aa004a44",
+  "commit": "7fcf0b8c8570c4fecffdc926756601420f7e9f24",
   "branch": "main",
-  "data_commit": "2026-12-11T14:12:28-03:00",
+  "data_commit": "2026-12-11T19:31:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7fcf0b8",
+    "data": "2026-12-11",
+    "assunto": "fix(bi): xpTotal em XP bruto no painel BI de departamentos (sem round /1000 *1000) (#742)"
+   },
    {
     "sha": "a44b5d8",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "5377078",
     "data": "2026-12-11",
     "assunto": "fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)"
-   },
-   {
-    "sha": "6a3b580",
-    "data": "2026-12-11",
-    "assunto": "fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)"
    }
   ],
   "arquivos_mudados_7d": 2273,
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2221,
   "arquivos_codigo": 1731,
-  "linhas_codigo": 303733,
+  "linhas_codigo": 303775,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24032
+   "linhas": 24048
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 561,
-   "linhas": 70326
+   "linhas": 70352
   },
   "src/types": {
    "arquivos": 2,

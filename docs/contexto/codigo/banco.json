@@ -23942,7 +23942,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 26,
+   "usada_no_front": 27,
    "usada_em_edges": [
     "admin-alerts",
     "churn-prediction",
@@ -29317,7 +29317,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "trail-recommendations"
    ],

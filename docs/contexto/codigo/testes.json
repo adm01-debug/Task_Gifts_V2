@@ -2674,7 +2674,7 @@
   {
    "arquivo": "src/test/mapaRotasPapel.test.tsx",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 87,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx",
     "src/components/sidebar/menus.tsx",
@@ -2737,7 +2737,7 @@
   {
    "arquivo": "src/test/menuMaisAcessivel.test.tsx",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 101,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx"
    ],
@@ -2746,7 +2746,7 @@
   {
    "arquivo": "src/test/menusPorPapel148.test.tsx",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 93,
    "testa": [
     "src/components/MobileDrawer.tsx",
     "src/components/mobile/MobileBottomNav.tsx",
@@ -2798,7 +2798,7 @@
   {
    "arquivo": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 153,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx"
    ],
@@ -2807,7 +2807,7 @@
   {
    "arquivo": "src/test/mobileBottomNavHistorico.test.tsx",
    "tipo": "unit",
-   "linhas": 121,
+   "linhas": 125,
    "testa": [
     "src/components/mobile/MobileBottomNav.tsx"
    ],
@@ -2816,7 +2816,7 @@
   {
    "arquivo": "src/test/mobilePageLayoutVolta.test.tsx",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 72,
    "testa": [
     "src/components/mobile/MobilePageLayout.tsx"
    ],
@@ -4435,7 +4435,7 @@
   {
    "arquivo": "src/test/swipeVoltarUnicoDono.test.tsx",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 98,
    "testa": [
     "src/components/mobile/MobilePageLayout.tsx",
     "src/hooks/useSwipeBack.ts"

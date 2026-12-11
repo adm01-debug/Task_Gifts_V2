@@ -7890,10 +7890,12 @@
     "pulseSurveysService"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 305,
    "tabelas": [
+    "profiles",
     "pulse_responses",
-    "pulse_surveys"
+    "pulse_surveys",
+    "team_members"
    ],
    "rpcs": [],
    "edges": [],
