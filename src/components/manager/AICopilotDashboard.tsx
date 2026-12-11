@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
 import {
   Brain, AlertTriangle, TrendingDown, Calendar, Target,
@@ -36,7 +36,27 @@ export function AICopilotDashboard() {
   const { data: plans } = useDevelopmentPlans();
   const { data: evaluations } = useNineBoxEvaluations();
   const { goals } = useGoals();
-  const [dismissedAlerts, setDismissedAlerts] = useState<string[]>([]);
+  // Alertas descartados persistidos em localStorage com TTL de 24h.
+  // Sem persistência, alertas voltavam a cada refresh — criando ruído para o gestor.
+  const DISMISSED_KEY = "ai_copilot_dismissed_alerts";
+  const TTL_MS = 24 * 60 * 60 * 1000;
+
+  type DismissEntry = { id: string; dismissedAt: number };
+
+  const loadDismissed = (): DismissEntry[] => {
+    try {
+      const raw = localStorage.getItem(DISMISSED_KEY);
+      if (!raw) return [];
+      const parsed: DismissEntry[] = JSON.parse(raw);
+      const now = Date.now();
+      return parsed.filter((e) => now - e.dismissedAt < TTL_MS);
+    } catch {
+      return [];
+    }
+  };
+
+  const [dismissedEntries, setDismissedEntries] = useState<DismissEntry[]>(loadDismissed);
+  const dismissedAlerts = useMemo(() => dismissedEntries.map((e) => e.id), [dismissedEntries]);
 
   const alerts = useMemo<CopilotAlert[]>(() => {
     const generatedAlerts: CopilotAlert[] = [];
@@ -137,7 +157,20 @@ export function AICopilotDashboard() {
     return s;
   }, [profiles, plans, evaluations]);
 
-  const dismissAlert = (alertId: string) => setDismissedAlerts((prev) => [...prev, alertId]);
+  // Persiste entradas no localStorage sempre que a lista muda.
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISMISSED_KEY, JSON.stringify(dismissedEntries));
+    } catch {
+      /* storage indisponível — mantém só em memória */
+    }
+  }, [dismissedEntries]);
+
+  const dismissAlert = (alertId: string) =>
+    setDismissedEntries((prev) => [
+      ...prev.filter((e) => e.id !== alertId),
+      { id: alertId, dismissedAt: Date.now() },
+    ]);
 
   const urgentAlerts = alerts.filter((a) => a.type === "urgent");
   const warningAlerts = alerts.filter((a) => a.type === "warning");

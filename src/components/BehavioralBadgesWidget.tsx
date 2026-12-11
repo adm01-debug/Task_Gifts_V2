@@ -95,7 +95,7 @@ export function BehavioralBadgesWidget() {
 
   if (isLoadingMetrics || isLoadingAchievements) {
     return (
-      <Card className="border border-white/5 bg-[#0A0C10] shadow-xl">
+      <Card className="border border-white/5 bg-card shadow-xl">
         <CardHeader>
           <Skeleton className="h-6 w-48" />
         </CardHeader>
@@ -113,7 +113,7 @@ export function BehavioralBadgesWidget() {
   const categories = Object.keys(badgesByCategory);
 
   return (
-    <Card className="border border-white/5 bg-[#0A0C10] shadow-2xl relative overflow-hidden group">
+    <Card className="border border-white/5 bg-card shadow-2xl relative overflow-hidden group">
       <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[80px] rounded-full -mr-32 -mt-32 pointer-events-none transition-all group-hover:bg-primary/10" />
       
       <CardHeader className="pb-4 relative z-10">
