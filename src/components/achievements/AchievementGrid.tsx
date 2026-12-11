@@ -16,7 +16,9 @@ const rarityConfig: Record<string, {
   bgColor: string; 
   borderColor: string; 
   glow: string; 
-  gradient: string 
+  gradient: string;
+  /** Cor do brilho da borda animada, já em rgba()/hsl() válido — não deriva de `color`. */
+  borderGlow: string;
 }> = {
   common: {
     label: "Recruta",
@@ -25,6 +27,7 @@ const rarityConfig: Record<string, {
     borderColor: "border-slate-500/30",
     glow: "shadow-slate-500/10",
     gradient: "from-slate-500/20 to-transparent",
+    borderGlow: "rgba(148,163,184,0.4)",
   },
   rare: {
     label: "Veterano",
@@ -33,6 +36,7 @@ const rarityConfig: Record<string, {
     borderColor: "border-cyan-500/30",
     glow: "shadow-cyan-500/30 shadow-[0_0_20px_rgba(34,211,238,0.3)]",
     gradient: "from-cyan-500/20 to-transparent",
+    borderGlow: "rgba(34,211,238,0.4)",
   },
   epic: {
     label: "Elite",
@@ -41,6 +45,7 @@ const rarityConfig: Record<string, {
     borderColor: "border-indigo-500/30",
     glow: "shadow-indigo-500/40 shadow-[0_0_30px_rgba(99,102,241,0.4)]",
     gradient: "from-indigo-500/20 to-transparent",
+    borderGlow: "rgba(129,140,248,0.4)",
   },
   legendary: {
     label: "Lenda",
@@ -49,6 +54,7 @@ const rarityConfig: Record<string, {
     borderColor: "border-warning/40",
     glow: "shadow-warning/50 shadow-[0_0_40px_hsl(var(--warning)/0.5)]",
     gradient: "from-warning/10 to-transparent",
+    borderGlow: "hsl(var(--warning) / 0.4)",
   },
 };
 
@@ -123,7 +129,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
             <div className="absolute -inset-[1px] bg-gradient-to-r from-primary/50 via-white/5 to-primary/50 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity blur-[1px]" />
             
             <Card className={cn(
-              "relative h-full overflow-hidden border border-white/5 bg-[#0A0C10] transition-all duration-500 group",
+              "relative h-full overflow-hidden border border-white/5 bg-card transition-all duration-500 group",
               isUnlocked ? config.glow : "opacity-40 grayscale"
             )}>
               {/* Scanner/Shimmer Effect */}
@@ -147,7 +153,7 @@ function ConquistaComDestaque({ achievement, isUnlocked, config, unlockDate, ind
                         animate={isUnlocked ? { 
                           borderColor: [
                             'rgba(255,255,255,0.1)', 
-                            config.color.replace('text-', 'rgba(').replace('-400', ',0.4)'), 
+                            config.borderGlow, 
                             'rgba(255,255,255,0.1)'
                           ]
                         } : {}}
