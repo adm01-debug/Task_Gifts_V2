@@ -4,6 +4,35 @@ import { Cake, Award, PartyPopper } from "lucide-react";
 import { useState } from "react";
 import { CloseButton } from "@/components/ui/close-button";
 
+const DISMISSED_STORAGE_KEY = "celebrations-banner-dismissed";
+
+function hojeISO(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function lerDismissidosPersistidos(): Set<string> {
+  try {
+    const bruto = localStorage.getItem(DISMISSED_STORAGE_KEY);
+    if (!bruto) return new Set();
+    const parsed = JSON.parse(bruto) as { data?: string; ids?: string[] };
+    if (parsed.data !== hojeISO() || !Array.isArray(parsed.ids)) return new Set();
+    return new Set(parsed.ids);
+  } catch {
+    return new Set();
+  }
+}
+
+function gravarDismissidosPersistidos(ids: Set<string>): void {
+  try {
+    localStorage.setItem(
+      DISMISSED_STORAGE_KEY,
+      JSON.stringify({ data: hojeISO(), ids: [...ids] }),
+    );
+  } catch {
+    // localStorage indisponível (modo privado, quota) — degrada para sessão apenas em memória
+  }
+}
+
 const CELEBRATION_ICONS: Record<string, React.ReactNode> = {
   birthday: <Cake className="h-5 w-5" />,
   anniversary: <Award className="h-5 w-5" />,
@@ -20,13 +49,23 @@ const CELEBRATION_COLORS: Record<string, string> = {
 
 export function CelebrationsBanner() {
   const { todayCelebrations } = useCelebrations();
-  const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
+  const [dismissedIds, setDismissedIds] = useState<Set<string>>(() =>
+    lerDismissidosPersistidos(),
+  );
 
   const visibleCelebrations = todayCelebrations.filter(
     (c) => !dismissedIds.has(c.id),
   );
 
   if (visibleCelebrations.length === 0) return null;
+
+  const handleDismiss = (id: string) => {
+    setDismissedIds((prev) => {
+      const next = new Set([...prev, id]);
+      gravarDismissidosPersistidos(next);
+      return next;
+    });
+  };
 
   return (
     <div className="space-y-2">
@@ -69,7 +108,7 @@ export function CelebrationsBanner() {
                 </div>
               </div>
 
-              <CloseButton onClick={() => setDismissedIds((prev) => new Set([...prev, celebration.id]))} className="rounded-full hover:bg-white/20" />
+              <CloseButton onClick={() => handleDismiss(celebration.id)} className="rounded-full hover:bg-white/20" />
             </div>
 
             <motion.div

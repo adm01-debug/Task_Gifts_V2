@@ -37,7 +37,7 @@ Todas as linhas citadas foram verificadas. Nenhum arquivo foi editado.
 | BehavioralBadgesWidget | ✅ TOTAL | `src/pages/Achievements.tsx:9,191` | `useBehavioralBadges` + `useUserAchievements` (:1,2) | `triggerCheck` ligado ao botão (:131); catálogo `badgesByCategory` vem do hook (:113) | Cores hex fixas `bg-[#0A0C10]` (:98,116) fogem dos tokens de tema |
 | CampaignNotificationPreferences | ✅ TOTAL | `src/pages/Profile.tsx:21,234` | `useTypePreferences` (:8,56) → RPCs `user_wants_*_notification` | Matriz 5 tipos × 3 canais, todos os Switch ligados a `setCell` (:108); `priorityFor` é consumido em `useTypePreferences.ts:185` | — |
 | CelebrationEffect | ✅ TOTAL | `src/components/AchievementSystem.tsx:7,62`; `src/pages/Shop.tsx:5,67` | Props `isActive/type` — `Math.random()` é para posição de partículas (:36,43), uso legítimo | Cleanup do timer correto (:75-82) | — |
-| CelebrationsBanner | 🟨 PARCIAL | `src/components/dashboard/DashboardLeftColumn.tsx:8,35` | `useCelebrations()` → `todayCelebrations` (:21) | Dados reais. Mas o dismiss (:65) grava só em `useState<Set>` (:22) | Dismiss não persiste — banner reaparece a cada reload/navegação |
+| CelebrationsBanner | ✅ TOTAL | `src/components/dashboard/DashboardLeftColumn.tsx:8,35` | `useCelebrations()` → `todayCelebrations` (:21) | Dismiss persiste em `localStorage` por dia (`celebrations-banner-dismissed`), sobrevive a reload/navegação e expira sozinho no dia seguinte | — |
 | CertificationsPanel | ✅ TOTAL | `src/pages/Profile.tsx:15,222` | `useUserCertifications/useCertifications/useExpiring/useExpired/useRenewCertification` (:11-17) | Renovação real (:214-219); compliance calculado (:227-231) | Botão "Agendar Renovação" (:149) dispara a mesma mutation de "Renovar Agora" — o texto promete agendamento que não existe |
 | ChurnPredictionPanel | ✅ TOTAL | `src/pages/ManagerDashboard.tsx:20,126` | `useChurnPrediction()` (:28) → `churnPredictionService` | Predições, summary, error e refetch todos ligados (:219,223-227) | — |
 | ComboHistory | ✅ TOTAL | `src/components/dashboard/DashboardRightColumn.tsx:4,104`; `src/pages/PersonalStats.tsx:13,148` | `useComboHistory(7)` (:20) | Preenche dias faltantes com 1.0x explicitamente (:38-63) — não é fake, é default documentado | — |
@@ -82,7 +82,6 @@ Menores, mas reais:
 - `GlobalErrorBoundary.tsx:73-75`: `onReset` vazio, sem telemetria (o `ErrorBoundary` irmão loga em `:30`).
 - `ConfirmDialog.tsx:121-157`: hook `useConfirm` exportado com 0 consumidores.
 - `AICoachDialog.tsx`: copiar/retry/expandir/abas e `aiCoachMessageSchema` declarados e nunca usados (cada símbolo aparece 1x no arquivo).
-- `CelebrationsBanner.tsx:22,65`: dismiss só em state local, reaparece a cada reload.
 - `ActivityHeatmap.tsx:99`: bug de precedência `map.get(k) || 0 > 0` (avalia `0 > 0` antes do `||`).
 
 ## Componentes órfãos (⬛)
@@ -114,8 +113,8 @@ não retornou nenhum dos órfãos listados).
 
 | Classificação | Qtd |
 |---|---|
-| ✅ IMPLEMENTADO_TOTAL | 42 |
-| 🟨 IMPLEMENTADO_PARCIAL | 15 |
+| ✅ IMPLEMENTADO_TOTAL | 43 |
+| 🟨 IMPLEMENTADO_PARCIAL | 14 |
 | 🟦 SUGERIDO_OU_INICIADO | 0 |
 | ⬛ MORTO_OU_ABANDONADO | 6 |
 
