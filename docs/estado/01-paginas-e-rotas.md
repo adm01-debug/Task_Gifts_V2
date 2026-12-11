@@ -1,5 +1,12 @@
 # Dimensão 1 — Páginas e Rotas
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes da tabela abaixo
+> A linha "Auth" abaixo e a nota da seção "achados" dizem que o gate de IP whitelist está sempre
+> liberado porque `VITE_DEPLOYED_EDGE_FUNCTIONS` estava vazia. **Isso foi corrigido em 2026-12-09**
+> (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO) e **verificado ao vivo hoje**
+> no bundle publicado: `verify-ip` está no allowlist compilado em produção. O gate de IP funciona
+> normalmente — não é mais um achado aberto.
+
 > Documento de detalhe da auditoria de estado — 82 páginas, 83 rotas.
 > Evidência em `arquivo:linha`. Correções da Fase D estão em `ESTADO_ATUAL.md` e em `04-dados-e-runtime.md`.
 > Runtime de build/teste = `NAO_VERIFICADO` (node_modules ausente no ambiente da auditoria).

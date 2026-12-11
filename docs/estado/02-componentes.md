@@ -1,5 +1,12 @@
 # Dimensão 2 — Componentes
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes da tabela abaixo
+> A linha "IpAccessGuard" e o "Achado grave 1" abaixo descrevem o gate de IP whitelist como no-op
+> permanente porque `VITE_DEPLOYED_EDGE_FUNCTIONS` estava vazia. **Isso foi corrigido em 2026-12-09**
+> (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO) e **verificado ao vivo hoje**
+> no bundle publicado (`requestId-*.js`): `verify-ip` está no `Set` compilado da allowlist em
+> produção. O guard chama a função normalmente — não é mais um achado aberto.
+
 > Documento de detalhe da auditoria de estado — 461 arquivos em src/components.
 > Evidência em `arquivo:linha`. Correções da Fase D estão em `ESTADO_ATUAL.md` e em `04-dados-e-runtime.md`.
 > Runtime de build/teste = `NAO_VERIFICADO` (node_modules ausente no ambiente da auditoria).

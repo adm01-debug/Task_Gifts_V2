@@ -14,6 +14,7 @@
 > | `bitrix24-oauth`, `bitrix24-api`, `bitrix24-webhook`, `external-db-bridge` como integrações existentes | **Removidas do repo.** Os achados de proxy REST Bitrix, OAuth Bitrix e executor de query genérica são obsoletos (não há função para corrigir). O link morto `/bitrix24` no menu mobile também já não existe. |
 > | CSP atribuída a `index.html:6` em vários achados | **`index.html` não tem CSP** (nenhum `<meta http-equiv="Content-Security-Policy">`). A CSP efetiva é a do deploy, em `vercel.json:18`, que **já libera** `frame-src https://www.youtube.com` e `connect-src … https://api.pwnedpasswords.com`. Portanto o embed de YouTube (`ModuleViewer.tsx:90`) e a chamada do HIBP **não são bloqueados em produção**. |
 > | `lovable-tagger` devDependency morta | **Continua valendo** (`package.json:134`, sem import em `vite.config.ts`). |
+> | Linha 24 abaixo e tabela do "Supabase (Edge Functions runtime)": `.env:25` vazia ⇒ "100% das chamadas do frontend a Edge Functions são curto-circuitadas" | **Corrigido em 2026-12-09** (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO). O secret `VITE_DEPLOYED_EDGE_FUNCTIONS` existe no Vercel/CI. **Verificado ao vivo em 2026-12-11** no bundle publicado: allowlist compilada tem 14 funções + piso `VERIFIED_DEPLOYED` de 2 (`passkey-auth`, `ai-coach`). O frontend chama Edge Functions normalmente em produção hoje. |
 
 ---
 

@@ -11,6 +11,7 @@
 > | Pendência 03: HMAC falsificável em `webhook-dispatcher`, fail-open em `verify-ip`, IDOR em `trail-recommendations` | **Parcialmente resolvida — 2 dos 3 itens fechados.** (a) `webhook-dispatcher` hoje é **só saída**: entra por `verifyServiceRole` (`index.ts:30`) e assina o payload enviado (`index.ts:81`, `generateSignature` em `:274-278`) — não existe receptor de webhook de terceiro no repo (grep por header de assinatura de entrada retorna apenas a geração da saída), então "HMAC falsificável de entrada" **não se aplica mais**. (b) `verify-ip` **falha fechado** quando a contagem da whitelist dá erro (`:34-58`, 503) e quando a whitelist está ativa e o IP de origem não é determinável (`:76-92`, 403); **whitelist vazia libera tudo por design** (`:62-73`, documentado em comentário). (c) `trail-recommendations` fecha o IDOR: `userId` de terceiro só passa para `admin`/`manager` (`:74-89`, 403 caso contrário). |
 > | Gap que sobra do item (a) | `_shared/webhookSecurity.ts` tem a verificação de entrada pronta e **sem nenhum chamador**: `verifySignedWebhook` (`:84-110`, comparação com `timingSafeEqualBytes` em `:24`), `derivedIdempotencyKey` (`:119`) e `claimIdempotency` (`:133`) não são importados por nenhuma função — a tabela `webhook_idempotency` só é tocada por esse módulo. Enquanto não existir receptor de webhook de entrada, é biblioteca dormente (não é falha de segurança ativa). |
 > | HIBP aparece em `06-integracoes.md` como "MORTO" | **Implementado e ligado**: `checkPasswordLeaked` (`src/lib/authValidations.ts:95`, fetch em `:116` com timeout de 4s em `:115`) é chamado por `src/pages/Auth.tsx:195` e `src/components/PasswordStrengthIndicator.tsx:51`; CSP libera `https://api.pwnedpasswords.com` em `vercel.json`. |
+> | Seção "Allowlist `VITE_DEPLOYED_EDGE_FUNCTIONS` — veredito" abaixo diz que `.env:25` está vazia e por isso `verify-ip`/`admin-alerts`/etc. nunca são chamadas | **Corrigido em 2026-12-09** (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO). O secret existe no Vercel/CI com 14 nomes + piso `VERIFIED_DEPLOYED=["passkey-auth","ai-coach"]` em código. **Verificado ao vivo em 2026-12-11** no bundle publicado (`requestId-*.js`): `new Set("verify-ip,admin-alerts,ai-course-builder,churn-prediction,competency-alerts,detect-new-device,generate-quiz-questions,push-device-revoked,push-public-key,reward-approval-review,send-campaign-push,trail-recommendations,webhook-dispatcher,webhook-ping")`. O gate de IP em produção **está ativo**, não é mais no-op. |
 >
 > Correção estrutural que continua valendo: funções sem chamador no cliente **não estão mortas** quando o disparo é por `pg_cron`/trigger/webhook — ver `07-infra-ci-testes.md`.
 
@@ -153,7 +154,12 @@ Casos limítrofes na auditoria (chamador **declarado** em migration, mas job **a
 
 ## Allowlist `VITE_DEPLOYED_EDGE_FUNCTIONS` — veredito
 
-**VEREDITO: a allowlist está VAZIA e o código a interpreta como "bloquear tudo". Nenhuma Edge Function é alcançável a partir do frontend hoje.**
+> **⚠️ Desatualizado desde 2026-12-09** — ver STATUS ATUAL no topo do arquivo. O `.env` local da
+> auditoria original estava vazio, mas o secret de produção (Vercel/CI) foi criado e confirmado ao
+> vivo no bundle publicado. Hoje 14 funções (+ 2 do piso `VERIFIED_DEPLOYED`) são alcançáveis a
+> partir do frontend. O texto abaixo é o retrato histórico que motivou a correção.
+
+**VEREDITO (histórico, 2026-08-16): a allowlist estava VAZIA e o código a interpretava como "bloquear tudo". Nenhuma Edge Function era alcançável a partir do frontend naquela data.**
 
 Evidência medida:
 

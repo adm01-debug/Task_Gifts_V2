@@ -1,5 +1,12 @@
 # Dimensão 3 — Lógica (hooks, services e lib)
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes do restante do documento
+> As menções abaixo a `.env:25 VITE_DEPLOYED_EDGE_FUNCTIONS=` vazio (ex.: `edgeAvailability.ts`
+> como "feature flag desligada") refletem a auditoria de 2026-08-16. **Corrigido em 2026-12-09**
+> (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO) e **verificado ao vivo hoje**
+> no bundle publicado: a allowlist de produção tem 14 funções + piso `VERIFIED_DEPLOYED` de 2,
+> incluindo `verify-ip`. O gate de IP funciona normalmente — não é mais um achado aberto.
+
 > Documento de detalhe — 129 hooks, 96 services, 106 módulos de lib.
 > Evidência em `arquivo:linha`. Correções da Fase D em `ESTADO_ATUAL.md` e `04-dados-e-runtime.md`.
 > Runtime de build/teste = `NAO_VERIFICADO` (node_modules ausente).
