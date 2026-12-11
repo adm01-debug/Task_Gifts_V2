@@ -33,6 +33,16 @@ Deno.serve(async (req) => {
   const { data: userData, error: userErr } = await supabase.auth.getUser(jwt);
   if (userErr || !userData?.user) return json({ error: "Unauthorized" }, 401);
 
+  // Apenas admins e gestores podem disparar campanhas de push em massa.
+  const { data: roleRows } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userData.user.id);
+  const userRoles = (roleRows ?? []).map((r: { role: string }) => r.role);
+  if (!userRoles.includes("admin") && !userRoles.includes("manager")) {
+    return json({ error: "Somente admins e gestores podem enviar campanhas de push" }, 403);
+  }
+
   const parsed = await parseJsonBody(req, SendCampaignPushRequestSchema, { headers: corsHeaders });
   if (!parsed.ok) return parsed.response;
   const { user_ids, type, title, message, url, data } = parsed.data;
