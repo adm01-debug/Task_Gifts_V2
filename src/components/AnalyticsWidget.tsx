@@ -115,7 +115,7 @@ export const AnalyticsWidget = () => {
     {
       label: "Taxa de engajamento",
       value: `${engagementRate}%`,
-      change: activeUsers > 0 ? "+ativo" : "-",
+      change: `${activeUsers} de ${totalUsers}`,
       positive: engagementRate > 50,
       icon: TrendingUp,
     },
@@ -132,8 +132,8 @@ export const AnalyticsWidget = () => {
         totalXp >= 1000
           ? `${(totalXp / 1000).toFixed(1)}K`
           : totalXp.toString(),
-      change: "+acumulado",
-      positive: true,
+      change: totalXp > 0 ? `${totalXp >= 1_000 ? `${Math.round(totalXp / 1_000)}K pts` : `${totalXp} pts`}` : "sem XP",
+      positive: totalXp > 0,
       icon: Zap,
     },
   ];
