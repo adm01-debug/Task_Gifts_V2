@@ -1462,7 +1462,7 @@
     "AuthFormContent"
    ],
    "export_default": null,
-   "linhas": 268,
+   "linhas": 283,
    "dominio": "components/auth",
    "hooks_locais": [
     "useI18nSeguro"
@@ -8223,7 +8223,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 372,
+   "linhas": 373,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

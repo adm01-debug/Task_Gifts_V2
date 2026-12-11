@@ -552,11 +552,11 @@
   {
    "arquivo": "src/test/authFormAcessivel.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 105,
    "testa": [
     "src/components/auth/AuthFormContent.tsx"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/test/autoChallengesService.test.ts",
@@ -3955,7 +3955,7 @@
   {
    "arquivo": "src/test/rls.test.ts",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 93,
    "testa": [],
    "casos": 3
   },

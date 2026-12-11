@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7fcf0b8c8570c4fecffdc926756601420f7e9f24",
+  "sha": "7f46dc2709861f07d39b1df1b6af064de5572954",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 22:38 UTC",
+  "generated_at": "2026-12-11 22:57 UTC",
   "files_total": 2232,
   "code_files": 2105,
-  "code_lines": 354805
+  "code_lines": 354834
  },
  "version": "1.3.2",
- "facts_hash": "32570b15f66db7b3",
+ "facts_hash": "d3f976819bd0ebe0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57363,7 +57363,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88584,
+   "lines": 88599,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -57975,7 +57975,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27178,
+   "lines": 27179,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -58543,7 +58543,7 @@
   {
    "module": "src/test",
    "files": 561,
-   "lines": 70352,
+   "lines": 70365,
    "tables": [
     "enps_responses",
     "kudos",
@@ -94265,6 +94265,14 @@
     "name": "Enter no formulario chama o envio"
    },
    {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "avisa quando a consulta de bloqueio falhou, sem travar o login"
+   },
+   {
+    "file": "src/test/authFormAcessivel.test.tsx",
+    "name": "nao mostra o aviso de bloqueio indisponivel quando a consulta respondeu"
+   },
+   {
     "file": "src/test/autoChallengesService.test.ts",
     "name": "autoChallengesService.generateWeeklyChallenges"
    },
@@ -110206,15 +110214,15 @@
    },
    {
     "file": "src/test/rls.test.ts",
-    "name": "Anon user should be able to read public profile fields"
+    "name": "anon NÃO lê profiles (42501)"
    },
    {
     "file": "src/test/rls.test.ts",
-    "name": "Anon user should NOT be able to insert into profiles"
+    "name": "anon NÃO insere em profiles (42501)"
    },
    {
     "file": "src/test/rls.test.ts",
-    "name": "Anon user should NOT be able to view private kudos"
+    "name": "anon NÃO lê kudos (42501)"
    },
    {
     "file": "src/test/rodapeFixoFormulario162.test.tsx",
@@ -153896,7 +153904,7 @@
   },
   "src/components/auth/AuthFormContent.tsx": {
    "path": "src/components/auth/AuthFormContent.tsx",
-   "lines": 268,
+   "lines": 283,
    "exports": [
     "function AuthFormContent"
    ],
@@ -169414,7 +169422,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 372,
+   "lines": 373,
    "exports": [
     "default Auth"
    ],
@@ -181193,7 +181201,7 @@
   },
   "src/test/authFormAcessivel.test.tsx": {
    "path": "src/test/authFormAcessivel.test.tsx",
-   "lines": 91,
+   "lines": 105,
    "is_test": true,
    "tests": [
     "formulario de entrada acessivel",
@@ -181201,7 +181209,9 @@
     "usa new-password no cadastro",
     "liga o erro ao campo e leva o foco ao primeiro campo invalido",
     "mostra o erro do nome de exibicao no cadastro",
-    "Enter no formulario chama o envio"
+    "Enter no formulario chama o envio",
+    "avisa quando a consulta de bloqueio falhou, sem travar o login",
+    "nao mostra o aviso de bloqueio indisponivel quando a consulta respondeu"
    ]
   },
   "src/test/autoChallengesService.test.ts": {
@@ -188548,7 +188558,7 @@
   },
   "src/test/rls.test.ts": {
    "path": "src/test/rls.test.ts",
-   "lines": 94,
+   "lines": 93,
    "is_test": true,
    "tables": [
     {
@@ -188568,6 +188578,9 @@
     "profiles": [
      "display_name",
      "id"
+    ],
+    "kudos": [
+     "id"
     ]
    },
    "env": [
@@ -188581,12 +188594,13 @@
     "[rls.test] RLS_TESTS_REQUIRED=1 mas o ambiente real falta (VITE_SUPABASE_URL/VITE_SUPABASE_PUBLISHABLE_KEY) — este teste não pode ser pulado em silêncio"
    ],
    "rule_comments": [
+    "(permission denied for table ...).",
     "Lazy initialization to avoid \"supabaseKey is required\" during module load"
    ],
    "tests": [
-    "Anon user should be able to read public profile fields",
-    "Anon user should NOT be able to insert into profiles",
-    "Anon user should NOT be able to view private kudos"
+    "anon NÃO lê profiles (42501)",
+    "anon NÃO insere em profiles (42501)",
+    "anon NÃO lê kudos (42501)"
    ],
    "pagination": [
     "1"
@@ -196871,10 +196885,23 @@
   }
  },
  "git": {
-  "sha": "7fcf0b8c8570c4fecffdc926756601420f7e9f24",
+  "sha": "7f46dc2709861f07d39b1df1b6af064de5572954",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7f46dc2",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix: conclui o aviso de bloqueio indisponivel e endurece o teste de RLS (#744)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/auth/AuthFormContent.tsx",
+     "src/pages/Auth.tsx",
+     "src/test/authFormAcessivel.test.tsx",
+     "src/test/rls.test.ts"
+    ]
+   },
    {
     "sha": "7fcf0b8",
     "date": "2026-12-11",
@@ -197199,15 +197226,6 @@
     "files": [
      "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql"
     ]
-   },
-   {
-    "sha": "898770e",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)",
-    "files": [
-     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -197230,6 +197248,26 @@
    [
     "docs/estado/03-hooks-services-lib.md",
     2
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    1
+   ],
+   [
+    "src/components/auth/AuthFormContent.tsx",
+    1
+   ],
+   [
+    "src/pages/Auth.tsx",
+    1
+   ],
+   [
+    "src/test/authFormAcessivel.test.tsx",
+    1
+   ],
+   [
+    "src/test/rls.test.ts",
+    1
    ],
    [
     "src/components/GlobalSearch.tsx",
@@ -197269,26 +197307,6 @@
    ],
    [
     "src/test/mobileBottomNavHistorico.test.tsx",
-    1
-   ],
-   [
-    "src/test/mobilePageLayoutVolta.test.tsx",
-    1
-   ],
-   [
-    "src/test/swipeVoltarUnicoDono.test.tsx",
-    1
-   ],
-   [
-    "src/components/BehavioralBadgesWidget.tsx",
-    1
-   ],
-   [
-    "src/components/StatsGrid.tsx",
-    1
-   ],
-   [
-    "src/components/accessibility/AccessibilityProvider.tsx",
     1
    ]
   ]
