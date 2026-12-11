@@ -6,35 +6,30 @@ import { Badge } from "@/components/ui/badge";
 import { Bell, BellOff, BellRing, CheckCircle, AlertTriangle, Info } from "lucide-react";
 import { useSecurityPushNotifications } from "@/hooks/useSecurityPushNotifications";
 import { toast } from "sonner";
-import { logger } from "@/services/loggingService";
+import {
+  SECURITY_NOTIFICATION_PREFS_KEY,
+  DEFAULT_SECURITY_NOTIFICATION_PREFS,
+  getSecurityNotificationPrefs,
+  type SecurityNotificationPrefs,
+} from "@/lib/securityNotificationPrefs";
 
 export function SecurityNotificationsToggle() {
   const { isGranted, requestPermission } = useSecurityPushNotifications();
   const [isLoading, setIsLoading] = useState(false);
-  const [notificationTypes, setNotificationTypes] = useState({
-    securityAlerts: true,
-    newDevices: true,
-    blockedIPs: true,
-    failedLogins: true,
-  });
+  const [notificationTypes, setNotificationTypes] = useState<SecurityNotificationPrefs>(
+    DEFAULT_SECURITY_NOTIFICATION_PREFS,
+  );
 
   // Load preferences from localStorage
   useEffect(() => {
-    const saved = localStorage.getItem('security-notification-prefs');
-    if (saved) {
-      try {
-        setNotificationTypes(JSON.parse(saved));
-      } catch (e) {
-        logger.warn('Error loading notification preferences', 'SecurityNotificationsToggle', e);
-      }
-    }
+    setNotificationTypes(getSecurityNotificationPrefs());
   }, []);
 
   // Save preferences to localStorage
-  const updatePreference = (key: keyof typeof notificationTypes, value: boolean) => {
+  const updatePreference = (key: keyof SecurityNotificationPrefs, value: boolean) => {
     const updated = { ...notificationTypes, [key]: value };
     setNotificationTypes(updated);
-    localStorage.setItem('security-notification-prefs', JSON.stringify(updated));
+    localStorage.setItem(SECURITY_NOTIFICATION_PREFS_KEY, JSON.stringify(updated));
     toast.success('Preferências salvas');
   };
 
