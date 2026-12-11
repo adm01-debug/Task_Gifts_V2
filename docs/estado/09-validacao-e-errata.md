@@ -219,16 +219,13 @@ Corrigida no documento.
 
 ### 5.6 PWA em "O que está bom" — sem ressalva, indevido
 
-VitePWA é incondicional (`vite.config.ts:14-152`), mas `public/` contém **três** service workers:
-
-| Arquivo | Registrado por | Situação |
-|---|---|---|
-| `push-sw.js` (1,2 KB) | `src/services/pushSubscriptionService.ts:44,82` | único efetivamente registrado |
-| `sw.js` (8,5 KB) | ninguém | colide com o `dist/sw.js` gerado pelo VitePWA — um sobrescreve o outro em silêncio |
-| `sw-push.js` (2,6 KB) | ninguém | morto |
-
-Além disso, `globPatterns: ["**/*.{js,…}"]` pré-cacheia os SWs manuais. **Correção:** a PWA está
-configurada, mas sai da lista de "o que está bom" e entra como 🟨 com colisão de build a resolver.
+~~VitePWA é incondicional (`vite.config.ts:14-152`), mas `public/` contém **três** service workers~~ —
+**RESOLVIDO.** Hoje `public/` não tem mais `sw.js`/`sw-push.js`/`push-sw.js`; existe só
+`public/push-handlers.js`, importado pelo `/sw.js` gerado pelo VitePWA via
+`workbox.importScripts: ["/push-handlers.js"]` (`vite.config.ts:115-118`). Um único service worker
+fica ativo no escopo `/`, registrado por `useRegisterSW` (`AtualizacaoDoApp.tsx:2`), sem a colisão de
+build descrita originalmente. `src/test/pushServiceWorker.test.ts` trava regressão (falha se algum
+dos 3 nomes órfãos reaparecer em `public/`). A PWA volta para "o que está bom".
 
 ---
 
