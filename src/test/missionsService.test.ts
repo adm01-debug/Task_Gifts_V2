@@ -24,7 +24,8 @@ const db = vi.hoisted(() => {
     from: (t: string) => builder(t),
     rpc: (nome: string, args: any) => {
       state.calls.push({ op: "rpc", args: [nome, args] });
-      return Promise.resolve(state.rpcRes);
+      const fila = state.filas.get("__rpc__");
+      return Promise.resolve(fila && fila.length > 0 ? fila.shift() : state.rpcRes);
     },
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
   };
@@ -104,55 +105,70 @@ describe("missionsService", () => {
   });
 
   it("getOrCreateProgress reaproveita o progresso existente", async () => {
-    db.ler("user_mission_progress", { data: progresso({ id: "existente" }), error: null });
+    db.state.rpcRes = { data: { success: true, progress: progresso({ id: "existente" }) }, error: null };
 
     const r = await missionsService.getOrCreateProgress("u1", missao() as any);
 
     expect(r.id).toBe("existente");
     expect(db.state.calls.some((c: any) => c.op === "insert")).toBe(false);
+    expect(db.state.calls.find((c: any) => c.op === "rpc").args).toEqual([
+      "open_mission_progress",
+      { p_mission_id: "m1" },
+    ]);
   });
 
-  it("getOrCreateProgress cria o progresso quando não existe", async () => {
-    db.ler("user_mission_progress", { data: null, error: null }, { data: progresso({ current_value: 0 }), error: null });
+  it("getOrCreateProgress deixa o banco criar o progresso do período", async () => {
+    db.state.rpcRes = {
+      data: { success: true, progress: progresso({ current_value: 0, period_start: "2026-12-01" }) },
+      error: null,
+    };
 
     const r = await missionsService.getOrCreateProgress("u1", missao({ frequency: "monthly" }) as any);
 
     expect(r.current_value).toBe(0);
-    const ins = db.state.calls.find((c: any) => c.op === "insert");
-    expect(ins.args[0]).toMatchObject({ user_id: "u1", mission_id: "m1", current_value: 0 });
-    expect(ins.args[0].period_start).toMatch(/^\d{4}-\d{2}-01$/);
+    expect(db.state.calls.some((c: any) => c.op === "insert")).toBe(false);
   });
 
-  it("o período mensal começa no dia 1º em qualquer fuso da máquina", async () => {
-    // Regressão: montar a data com `setDate(1)` usava o fuso do servidor e,
-    // rodando em UTC, o mês começava em 30/11 (dia anterior em São Paulo).
+  it("o período mensal do progresso vem calculado pelo banco", async () => {
+    // Regressão: montar a data no cliente usava o fuso da máquina e, em UTC,
+    // o mês começava em 30/11 (dia anterior em São Paulo).
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-07T06:29:39.159Z"));
-    db.ler("user_mission_progress", { data: null, error: null }, { data: progresso({ current_value: 0 }), error: null });
+    db.state.rpcRes = {
+      data: {
+        success: true,
+        progress: progresso({ current_value: 0, period_start: "2026-12-01", period_end: "2026-12-31" }),
+      },
+      error: null,
+    };
 
-    await missionsService.getOrCreateProgress("u1", missao({ frequency: "monthly" }) as any);
+    const r = await missionsService.getOrCreateProgress("u1", missao({ frequency: "monthly" }) as any);
 
-    const ins = db.state.calls.find((c: any) => c.op === "insert");
-    expect(ins.args[0].period_start).toBe("2026-12-01");
-    expect(ins.args[0].period_end).toBe("2026-12-31");
+    expect(r.period_start).toBe("2026-12-01");
+    expect(r.period_end).toBe("2026-12-31");
     vi.useRealTimers();
   });
 
-  it("o período semanal vai de segunda a domingo", async () => {
+  it("o período semanal do progresso vem calculado pelo banco", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-12-09T15:00:00Z")); // quarta-feira
-    db.ler("user_mission_progress", { data: null, error: null }, { data: progresso({ current_value: 0 }), error: null });
+    db.state.rpcRes = {
+      data: {
+        success: true,
+        progress: progresso({ current_value: 0, period_start: "2026-12-07", period_end: "2026-12-13" }),
+      },
+      error: null,
+    };
 
-    await missionsService.getOrCreateProgress("u1", missao({ frequency: "weekly" }) as any);
+    const r = await missionsService.getOrCreateProgress("u1", missao({ frequency: "weekly" }) as any);
 
-    const ins = db.state.calls.find((c: any) => c.op === "insert");
-    expect(ins.args[0].period_start).toBe("2026-12-07"); // segunda
-    expect(ins.args[0].period_end).toBe("2026-12-13"); // domingo
+    expect(r.period_start).toBe("2026-12-07"); // segunda
+    expect(r.period_end).toBe("2026-12-13"); // domingo
     vi.useRealTimers();
   });
 
-  it("getOrCreateProgress lança quando o insert não devolve linha", async () => {
-    db.ler("user_mission_progress", { data: null, error: null }, { data: null, error: null });
+  it("getOrCreateProgress lança quando o banco não devolve progresso", async () => {
+    db.state.rpcRes = { data: { success: false, reason: "mission_not_found" }, error: null };
     await expect(missionsService.getOrCreateProgress("u1", missao() as any))
       .rejects.toThrow("Não foi possível registrar");
   });
@@ -162,40 +178,46 @@ describe("missionsService", () => {
     await expect(missionsService.updateProgress("u1", "m1")).rejects.toThrow("Missão não encontrada.");
   });
 
-  it("updateProgress soma e marca conclusão ao atingir a meta", async () => {
+  it("updateProgress avança no banco e devolve o progresso do período", async () => {
     db.ler("department_missions", { data: missao({ target_value: 3 }), error: null });
-    db.ler("user_mission_progress",
-      { data: progresso({ current_value: 2 }), error: null },
-      { data: progresso({ current_value: 3, completed_at: "2026-01-02" }), error: null });
+    db.ler("__rpc__",
+      { data: { success: true }, error: null },
+      { data: { success: true, progress: progresso({ current_value: 3, completed_at: "2026-01-02" }) }, error: null });
 
     const r = await missionsService.updateProgress("u1", "m1", 1);
 
     expect(r.current_value).toBe(3);
-    const upd = db.state.calls.find((c: any) => c.op === "update");
-    expect(upd.args[0].current_value).toBe(3);
-    expect(typeof upd.args[0].completed_at).toBe("string");
+    expect(db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.args[0])).toEqual([
+      "advance_mission",
+      "open_mission_progress",
+    ]);
+    // progresso nunca é escrito por UPDATE direto no cliente
+    expect(db.state.calls.find((c: any) => c.op === "update")).toBeUndefined();
   });
 
-  it("updateProgress não passa da meta", async () => {
+  it("o incremento grande não passa da meta, porque o banco limita", async () => {
     db.ler("department_missions", { data: missao({ target_value: 3 }), error: null });
-    db.ler("user_mission_progress",
-      { data: progresso({ current_value: 2 }), error: null },
-      { data: progresso({ current_value: 3 }), error: null });
+    db.ler("__rpc__",
+      { data: { success: true }, error: null },
+      { data: { success: true, progress: progresso({ current_value: 3 }) }, error: null });
 
-    await missionsService.updateProgress("u1", "m1", 10);
+    const r = await missionsService.updateProgress("u1", "m1", 10);
 
-    expect(db.state.calls.find((c: any) => c.op === "update").args[0].current_value).toBe(3);
+    expect(r.current_value).toBe(3);
+    const avanco = db.state.calls.find((c: any) => c.op === "rpc");
+    expect(avanco.args[1]).toMatchObject({ p_increment: 10 });
   });
 
-  it("updateProgress preserva completed_at já gravado", async () => {
+  it("completed_at já gravado não é reescrito", async () => {
     db.ler("department_missions", { data: missao({ target_value: 3 }), error: null });
-    db.ler("user_mission_progress",
-      { data: progresso({ current_value: 3, completed_at: "2026-01-02" }), error: null },
-      { data: progresso({ current_value: 3 }), error: null });
+    db.ler("__rpc__",
+      { data: { success: true }, error: null },
+      { data: { success: true, progress: progresso({ current_value: 3, completed_at: "2026-01-02" }) }, error: null });
 
-    await missionsService.updateProgress("u1", "m1", 1);
+    const r = await missionsService.updateProgress("u1", "m1", 1);
 
-    expect(db.state.calls.find((c: any) => c.op === "update").args[0].completed_at).toBe("2026-01-02");
+    expect(r.completed_at).toBe("2026-01-02");
+    expect(db.state.calls.find((c: any) => c.op === "update")).toBeUndefined();
   });
 
   it("claimReward usa a RPC e credita XP e moedas", async () => {
@@ -328,16 +350,18 @@ describe("missionsService", () => {
     expect(args).toEqual({ p_department_id: null, p_period_type: "weekly" });
   });
 
-  it("incrementByMetricKey ignora quando não há missão com a métrica", async () => {
-    db.ler("department_missions", { data: [], error: null });
+  it("incrementByMetricKey resolve as missões da métrica numa RPC só", async () => {
+    db.state.rpcRes = { data: { success: true }, error: null };
 
-    await missionsService.incrementByMetricKey("u1", "kudos_given");
+    await missionsService.incrementByMetricKey("u1", "kudos_given", 2);
 
-    expect(db.state.calls.some((c: any) => c.tabela === "user_mission_progress")).toBe(false);
+    expect(db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.args)).toEqual([
+      ["advance_mission", { p_user_id: "u1", p_metric_key: "kudos_given", p_increment: 2 }],
+    ]);
   });
 
   it("incrementByMetricKey não propaga erro (só registra)", async () => {
-    db.ler("department_missions", { data: null, error: new Error("boom") });
+    db.state.rpcRes = { data: null, error: new Error("boom") };
 
     await expect(missionsService.incrementByMetricKey("u1", "x")).resolves.toBeUndefined();
 

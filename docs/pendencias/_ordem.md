@@ -15,7 +15,7 @@ que ficaram expostas por ~11 dias, continua pendente de acao humana no painel do
 
 Racional: seguranca/dados (1,2) antes de conveniencia (5). Os itens 3, 4, 5 e 6 estao fechados (o 6 pelo piso de funcoes deployadas + doc revalidado; criar o secret do repo e conveniencia, nao bloqueia nada). O 6 nasceu da revisao de A62 (2026-12-07): o guard de build foi aplicado na #544, mas criar o secret e conferir o Vercel continua sendo decisao de infra.
 
-7. **07-fato-da-economia-forjavel-pelo-cliente** — EM ANDAMENTO (regra 8). O valor do
+7. **07-fato-da-economia-forjavel-pelo-cliente** — FECHADO. O valor do
 credito ja vem do servidor, mas o "fato" (conquista desbloqueada, modulo concluido) ainda e
 inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio XP de
 1500 para 2300 inserindo `user_achievements` de `quiz_master` e chamando
@@ -26,5 +26,21 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
      de `user_achievements` revogados de `authenticated`; as 48 conquistas (29 badges +
      19 marcos) passaram a existir na tabela `achievements` (antes so no codigo, entao
      nenhuma era creditavel). `achievementsService.unlockAchievement` usa a RPC.
-   - [ ] `module_progress`, `trail_enrollments`, `user_challenges` (premio vem do
-     cliente), `user_mission_progress`, `onboarding_progress`, `user_seasonal_progress`.
+   - [x] **trilhas, desafios, missoes, onboarding e sazonais** —
+     `20261245010000_fatos_da_economia_no_servidor.sql`: 13 RPCs de fato
+     (`enroll_in_trail`, `start_trail_module`, `complete_trail_module`,
+     `sync_trail_progress`, `refresh_weekly_challenges`, `advance_challenge`,
+     `reset_weekly_challenges`, `open_mission_progress`, `advance_mission`,
+     `ensure_onboarding_progress`, `init_onboarding_progress`,
+     `complete_onboarding_step`, `claim_onboarding_step_reward`,
+     `skip_onboarding`, `advance_seasonal_challenge`) recalculam a condicao, gravam o
+     fato e creditam numa transacao, com o valor do catalogo no banco
+     (`economy_reward_source`, ramos `trail`, `trail_finish`, `challenge`, `onboard`);
+     INSERT/UPDATE/DELETE/TRUNCATE de `module_progress`, `trail_enrollments`,
+     `user_challenges`, `challenge_templates`, `user_mission_progress`,
+     `onboarding_progress` e `user_seasonal_progress` revogados de `authenticated`.
+     Os 8 servicos migrados para as RPCs (`trailsService`, `autoChallengesService`,
+     `missionsService`, `onboardingService`, `seasonalEventsService`); o cliente nao
+     chama mais `addXp`/`addCoins` nesses fluxos. Provado em Postgres 17 descartavel
+     (T1–T8) e suíte 5397/5397 verde.
+

@@ -2,21 +2,12 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { onboardingService } from '../../services/onboardingService';
 import { supabase } from '../../integrations/supabase/client';
 
-const mockMaybeSingle = vi.fn();
-const mockEq = vi.fn().mockReturnThis();
+const mockRpc = vi.fn();
 
 vi.mock('../../integrations/supabase/client', () => ({
   supabase: {
-    from: vi.fn(() => ({
-      select: () => ({
-        eq: () => ({
-          maybeSingle: mockMaybeSingle
-        })
-      }),
-      update: () => ({
-        eq: mockEq
-      })
-    })),
+    from: vi.fn(),
+    rpc: (...args: any[]) => mockRpc(...args),
   },
 }));
 
@@ -27,15 +18,11 @@ describe('onboardingService', () => {
 
   describe('completeStep', () => {
     it('should return true on success', async () => {
-      const userId = 'u1';
-      const stepId = 'welcome';
-      const mockProgress = { user_id: userId, completed_steps: [], current_step: 0 };
-      
-      mockMaybeSingle.mockResolvedValueOnce({ data: mockProgress, error: null });
-      mockEq.mockResolvedValueOnce({ error: null });
+      mockRpc.mockResolvedValueOnce({ data: { success: true }, error: null });
 
-      const result = await onboardingService.completeStep(userId, stepId);
+      const result = await onboardingService.completeStep('u1', 'welcome');
       expect(result).toBe(true);
+      expect(mockRpc).toHaveBeenCalledWith('complete_onboarding_step', { p_step_id: 'welcome' });
     });
   });
 

@@ -9,6 +9,8 @@ const db = vi.hoisted(() => {
     calls: [] as any[],
     error: null as any,
     reaberto: null as any[] | null,
+    rpcResults: new Map<string, any>(),
+    rpcCalls: [] as any[],
   };
   const builder = (table: string) => {
     if (table === "module_progress" && state.reaberto) {
@@ -45,10 +47,22 @@ const db = vi.hoisted(() => {
   return {
     state,
     set: (t: string, r: any) => state.rows.set(t, r),
-    reset: () => { state.rows.clear(); state.calls.length = 0; state.error = null; state.reaberto = null; },
+    reset: () => {
+      state.rows.clear();
+      state.calls.length = 0;
+      state.error = null;
+      state.reaberto = null;
+      state.rpcResults.clear();
+      state.rpcCalls.length = 0;
+    },
     build: (t: string) => builder(t),
     from: vi.fn((t: string) => builder(t)),
-    rpc: vi.fn(async () => ok(null)),
+    rpc: vi.fn(async (nome: string) => {
+      state.rpcCalls.push(nome);
+      return state.rpcResults.get(nome) ?? ok(null);
+    }),
+    rpcOk: (nome: string, dados: unknown) => state.rpcResults.set(nome, ok(dados)),
+    rpcErro: (nome: string, error: unknown) => state.rpcResults.set(nome, { data: null, error }),
   };
 });
 
@@ -108,17 +122,27 @@ describe("trailsService", () => {
     expect(db.from).not.toHaveBeenCalled();
   });
 
-  it("incrementa tentativa quando o módulo já havia sido iniciado", async () => {
-    db.set("module_progress", ok({ id: "p1", attempts: 2 }));
-    await trailsService.startModule("u1", "m1");
-    expect(ultima("module_progress", "update")?.payload).toEqual({ attempts: 3 });
+  it("abrir módulo devolve o progresso criado pelo banco", async () => {
+    // `module_progress` e somente leitura para o cliente; a RPC cria a linha
+    // na primeira abertura e soma a tentativa nas seguintes.
+    db.rpcOk("start_trail_module", { success: true, progress: { id: "p1", attempts: 2 } });
+    await expect(trailsService.startModule("u1", "m1")).resolves.toMatchObject({ id: "p1", attempts: 2 });
+    expect(db.state.rpcCalls).toEqual(["start_trail_module"]);
   });
 
-  it("primeira conclusão credita XP e dispara missão e auditoria do módulo", async () => {
-    db.set("module_progress", ok({ id: "p1", user_id: "u1", module_id: "m1" }));
+  it("abrir módulo sem progresso devolve erro legível", async () => {
+    db.rpcOk("start_trail_module", { success: false, reason: "not_enrolled" });
+    await expect(trailsService.startModule("u1", "m1")).rejects.toThrow(
+      "Progresso do módulo não encontrado ou sem permissão para alterar.",
+    );
+  });
+
+  it("primeira conclusão credita XP pelo banco e dispara missão do módulo", async () => {
+    db.rpcOk("complete_trail_module", { success: true, progress: { id: "p1", module_id: "m1" }, xp: 40 });
     const r = await trailsService.completeModule("u1", "m1", 90, 40);
 
-    expect(addXp).toHaveBeenCalledWith("u1", 40, "module_completed", { kind: "trail", sourceId: "m1" });
+    // O XP e creditado dentro da RPC; o cliente só exibe o valor devolvido.
+    expect(addXp).not.toHaveBeenCalled();
     expect(r.comboResult.finalXp).toBe(40);
     expect(r.already).toBeUndefined();
     const chaves = incrementByMetricKey.mock.calls.map((c: any) => c[1]);
@@ -126,8 +150,7 @@ describe("trailsService", () => {
   });
 
   it("bônus de combo vira multiplicador e XP extra na resposta", async () => {
-    db.set("module_progress", ok({ id: "p1" }));
-    addXp.mockResolvedValue({ earned: 60 });
+    db.rpcOk("complete_trail_module", { success: true, progress: { id: "p1" }, xp: 60 });
     const r = await trailsService.completeModule("u1", "m1", 100, 40);
     expect(r.comboResult.bonusXp).toBe(20);
     expect(r.comboResult.multiplier).toBe(1.5);
@@ -136,7 +159,12 @@ describe("trailsService", () => {
   it("reabrir módulo já concluído não credita XP de novo", async () => {
     // Resposta enfileirada: o update condicionado não acha linha (módulo já
     // concluído) e a releitura devolve o progresso existente.
-    db.state.reaberto = [{ id: "p1", module_id: "m1", attempts: 1, completed_at: "2024-01-01" }];
+    db.rpcOk("complete_trail_module", {
+      success: true,
+      already: true,
+      xp: 0,
+      progress: { id: "p1", module_id: "m1", attempts: 1, completed_at: "2024-01-01" },
+    });
 
     const r = await trailsService.completeModule("u1", "m1", 80, 40);
 
@@ -147,80 +175,103 @@ describe("trailsService", () => {
   });
 
   it("progresso inexistente ao concluir módulo vira erro legível", async () => {
-    db.from = vi.fn((t: string) => {
-      const b: any = {
-        select: () => b, eq: () => b, in: () => b, is: () => b, order: () => b, limit: () => b,
-        update: () => b, insert: () => b, delete: () => b,
-        maybeSingle: async () => ok(null),
-        single: async () => ok(null),
-        then: (r: any) => Promise.resolve(ok([])).then(r),
-      };
-      return b;
-    });
+    db.rpcOk("complete_trail_module", { success: false, reason: "not_found" });
     await expect(trailsService.completeModule("u1", "m1", 80, 40)).rejects.toThrow("Progresso do módulo não encontrado.");
   });
 
-  it("conclusão de módulo não pode ser registrada duas vezes no banco", async () => {
-    db.set("module_progress", ok({ id: "p1" }));
-    await trailsService.completeModule("u1", "m1", 50, 10);
-    // sem o filtro, reabrir um módulo reescrevia a data e repetia a recompensa
-    expect(ultima("module_progress", "update")).toBeDefined();
+  it("módulo de trilha não matriculada avisa que precisa entrar antes", async () => {
+    db.rpcOk("complete_trail_module", { success: false, reason: "not_enrolled" });
+    await expect(trailsService.completeModule("u1", "m1", 80, 40)).rejects.toThrow(
+      "Entre na trilha antes de concluir o módulo.",
+    );
   });
 
-  it("falha ao creditar XP não derruba a conclusão do módulo", async () => {
-    db.set("module_progress", ok({ id: "p1" }));
-    addXp.mockRejectedValue(new Error("rpc fora"));
+  it("conclusão de módulo é registrada no banco, nunca por UPDATE direto", async () => {
+    db.rpcOk("complete_trail_module", { success: true, progress: { id: "p1" }, xp: 10 });
+    await trailsService.completeModule("u1", "m1", 50, 10);
+    // sem a RPC o cliente reescrevia a data e repetia a recompensa
+    expect(db.state.rpcCalls).toEqual(["complete_trail_module"]);
+    expect(ultima("module_progress", "update")).toBeUndefined();
+  });
+
+  it("falha ao atualizar missão não derruba a conclusão do módulo", async () => {
+    db.rpcOk("complete_trail_module", { success: true, progress: { id: "p1" }, xp: 30 });
+    incrementByMetricKey.mockRejectedValueOnce(new Error("rpc fora"));
     const r = await trailsService.completeModule("u1", "m1", 70, 30);
     expect(r.progress).toBeTruthy();
     expect(r.comboResult.finalXp).toBe(30);
   });
 
-  it("progresso é limitado a 0..100 e arredondado", async () => {
-    db.set("trail_enrollments", ok({ id: "e1" }));
-    await trailsService.updateEnrollmentProgress("u1", "t1", 48.6);
-    expect(ultima("trail_enrollments", "update")?.payload.progress_percent).toBe(49);
-
-    db.state.calls = [];
-    db.set("trail_enrollments", ok({ id: "e1" }));
-    await trailsService.updateEnrollmentProgress("u1", "t1", 140);
-    expect(ultima("trail_enrollments", "update")?.payload.progress_percent).toBe(100);
+  it("percentual da matrícula vem do banco, não do valor mandado pelo cliente", async () => {
+    db.rpcOk("sync_trail_progress", { success: true, enrollment: { id: "e1", progress_percent: 49 } });
+    await expect(trailsService.updateEnrollmentProgress("u1", "t1", 48.6)).resolves.toMatchObject({
+      progress_percent: 49,
+    });
+    // o cliente não escreve mais em trail_enrollments
+    expect(ultima("trail_enrollments", "update")).toBeUndefined();
+    expect(db.state.rpcCalls).toEqual(["sync_trail_progress"]);
   });
 
-  it("trilha já concluída não reescreve completed_at nem repete missão", async () => {
-    db.set("trail_enrollments", ok({ completed_at: "2024-01-01" }));
+  it("matrícula inexistente ao sincronizar vira erro legível", async () => {
+    db.rpcOk("sync_trail_progress", { success: false, reason: "not_enrolled" });
+    await expect(trailsService.updateEnrollmentProgress("u1", "t1", 100)).rejects.toThrow(
+      "Matrícula na trilha não encontrada ou sem permissão para alterar.",
+    );
+  });
+
+  it("trilha já concluída não repete missão nem auditoria", async () => {
+    db.rpcOk("sync_trail_progress", {
+      success: true,
+      just_completed: false,
+      enrollment: { id: "e1", completed_at: "2024-01-01" },
+    });
     await trailsService.updateEnrollmentProgress("u1", "t1", 100);
-    expect(ultima("trail_enrollments", "update")?.payload.completed_at).toBeUndefined();
     expect(incrementByMetricKey).not.toHaveBeenCalled();
     expect(log).not.toHaveBeenCalled();
   });
 
-  it("conclusão da trilha credita XP e moedas da trilha e libera certificado", async () => {
-    db.set("trail_enrollments", ok({ id: "e1", completed_at: null }));
-    db.set("learning_trails", ok({ xp_reward: 150, coin_reward: 30 }));
+  it("conclusão da trilha é auditada pelo banco e libera certificado", async () => {
+    db.rpcOk("sync_trail_progress", {
+      success: true,
+      just_completed: true,
+      xp: 150,
+      coins: 30,
+      enrollment: { id: "e1", completed_at: null },
+    });
     db.set("certifications", ok({ id: "c1" }));
 
     await trailsService.updateEnrollmentProgress("u1", "t1", 100);
 
-    expect(addXp).toHaveBeenCalledWith("u1", 150, "trail_completed", { kind: "trail", sourceId: "e1" });
-    expect(addCoins).toHaveBeenCalledWith("u1", 30, { kind: "trail", sourceId: "e1" });
+    // XP e moedas são creditados dentro de `sync_trail_progress`.
+    expect(addXp).not.toHaveBeenCalled();
+    expect(addCoins).not.toHaveBeenCalled();
     expect(issueCertification).toHaveBeenCalledWith("u1", "c1");
     expect(checkTrailAchievements).toHaveBeenCalledWith("u1");
     expect(log).toHaveBeenCalled();
   });
 
-  it("trilha sem recompensa e sem certificado não chama nada", async () => {
-    db.set("trail_enrollments", ok({ id: "e1", completed_at: null }));
-    db.set("learning_trails", ok({ xp_reward: 0, coin_reward: 0 }));
+  it("trilha sem certificado vinculado não emite certificado", async () => {
+    db.rpcOk("sync_trail_progress", {
+      success: true,
+      just_completed: true,
+      xp: 0,
+      coins: 0,
+      enrollment: { id: "e1", completed_at: null },
+    });
     db.set("certifications", ok(null));
     await trailsService.updateEnrollmentProgress("u1", "t1", 100);
     expect(addCoins).not.toHaveBeenCalled();
     expect(issueCertification).not.toHaveBeenCalled();
   });
 
-  it("falha ao creditar recompensa da trilha não derruba a conclusão", async () => {
-    db.set("trail_enrollments", ok({ id: "e1", completed_at: null }));
-    db.set("learning_trails", ok({ xp_reward: 100, coin_reward: 10 }));
-    addCoins.mockRejectedValueOnce(new Error("rpc fora"));
+  it("falha ao checar conquistas não derruba a conclusão", async () => {
+    db.rpcOk("sync_trail_progress", {
+      success: true,
+      just_completed: true,
+      enrollment: { id: "e1", completed_at: null },
+    });
+    db.set("certifications", ok(null));
+    checkTrailAchievements.mockRejectedValueOnce(new Error("rpc fora"));
     await expect(trailsService.updateEnrollmentProgress("u1", "t1", 100)).resolves.toBeTruthy();
   });
 
