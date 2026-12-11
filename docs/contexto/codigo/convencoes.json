@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop",
    "fix(dashboard): substitui strings placeholder em AnalyticsWidget e corrige docs",
    "fix(seguranca): restricao de papel em send-campaign-push, ai-course-builder e generate-quiz-questions",
    "fix(sidebar): corrige congelamento de prevXP e adiciona GRANT INSERT em audit_logs",
-   "fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT",
-   "docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)"
+   "fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

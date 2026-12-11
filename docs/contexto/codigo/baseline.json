@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "784c432746519c34fb256ab6c667e8655605387c",
+  "commit": "fd4191f6772ceb783ff7eea18ed7683a678636b0",
   "branch": "main",
-  "data_commit": "2026-12-11T13:39:15-03:00",
+  "data_commit": "2026-12-11T13:44:26-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd4191f",
+    "data": "2026-12-11",
+    "assunto": "fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop"
+   },
    {
     "sha": "784c432",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "796aad0",
     "data": "2026-12-11",
     "assunto": "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)"
-   },
-   {
-    "sha": "10bcba6",
-    "data": "2026-12-11",
-    "assunto": "fix(ui): indicador de atualizacao por gesto volta a girar (#714)"
    }
   ],
   "arquivos_mudados_7d": 2273,
@@ -218,6 +218,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 10
    },
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 10
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2221,
   "arquivos_codigo": 1731,
-  "linhas_codigo": 303665,
+  "linhas_codigo": 303672,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -420,11 +420,11 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27175
+   "linhas": 27178
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24028
+   "linhas": 24032
   },
   "src/stories": {
    "arquivos": 30,

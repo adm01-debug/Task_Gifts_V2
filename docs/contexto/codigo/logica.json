@@ -8098,7 +8098,7 @@
     "quizService"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 149,
    "tabelas": [
     "profiles",
     "quiz_scores"
