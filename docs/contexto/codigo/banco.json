@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 348,
+ "migrations": 349,
  "seeds": [],
  "avisos": [
   "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -28139,6 +28139,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "Users can insert own sessions",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Users can update own sessions",
      "comando": "update",
      "para": "authenticated",
@@ -28189,7 +28195,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "detect-new-device"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false

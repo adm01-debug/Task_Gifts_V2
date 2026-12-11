@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ccdee3a0eb166979129085a020b7958bb44aa485",
+  "commit": "668474e50346ad78ca4fc539cbb388893bb7fbe0",
   "branch": "main",
-  "data_commit": "2026-12-11T12:35:50-03:00",
+  "data_commit": "2026-12-11T13:08:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "668474e",
+    "data": "2026-12-11",
+    "assunto": "fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT"
+   },
+   {
+    "sha": "847b411",
+    "data": "2026-12-11",
+    "assunto": "docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)"
+   },
    {
     "sha": "ccdee3a",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "dbf52d9",
     "data": "2026-12-10",
     "assunto": "fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)"
-   },
-   {
-    "sha": "56eb09c",
-    "data": "2026-12-10",
-    "assunto": "merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)"
-   },
-   {
-    "sha": "b140e54",
-    "data": "2026-12-10",
-    "assunto": "fix(banco): catalogo da raspadinha deixa de ser publico (#709)"
    }
   ],
-  "arquivos_mudados_7d": 2271,
+  "arquivos_mudados_7d": 2272,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 146
+    "mudancas": 141
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -164,11 +164,11 @@
     "mudancas": 31
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 30
+    "pasta": "src/components/manager",
+    "mudancas": 29
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "src/components/navigation",
     "mudancas": 29
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -234,14 +234,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/index.css",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 10
    },
@@ -258,7 +250,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 8
    },
    {
@@ -271,10 +271,6 @@
    },
    {
     "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 8
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/Providers.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/admin/PositionsManager.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2219,
+  "arquivos_total": 2220,
   "arquivos_codigo": 1731,
-  "linhas_codigo": 303622,
+  "linhas_codigo": 303640,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 348,
+  "migrations": 349,
   "cron_jobs": 42,
   "testes": 590,
   "workflows": 7,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 73,
-   "linhas": 9919
+   "linhas": 9937
   },
   "tailwind.config.ts": {
    "arquivos": 1,

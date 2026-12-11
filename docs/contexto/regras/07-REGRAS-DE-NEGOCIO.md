@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccdee3a0eb` · branch `main` · 2026-12-11 15:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `668474e503` · branch `main` · 2026-12-11 16:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -19,6 +19,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | Org admins upload assets | INSERT | authenticated | permissive |  | `bucket_id = 'org-assets' AND public.is_org_admin(auth.uid(), (storage.foldername(name))[1]::uuid)` |
 | `storage.objects` | Org admins update assets | UPDATE | authenticated | permissive | `bucket_id = 'org-assets' AND public.is_org_admin(auth.uid(), (storage.foldername(name))[1]::uuid)` |  |
 | `storage.objects` | Org admins delete assets | DELETE | authenticated | permissive | `bucket_id = 'org-assets' AND public.is_org_admin(auth.uid(), (storage.foldername(name))[1]::uuid)` |  |
+| `session_logs` | Users can insert own sessions | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
 | `achievements` | Admins can manage achievements | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `achievements` | Everyone can view achievements | SELECT | public | permissive | `true` |  |
 | `action_plan_items` | Manage action plan items | ALL | public | permissive | `(EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
@@ -310,8 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Users can manage own mood entries | ALL | public | permissive | `(user_id = auth.uid())` |  |
-| `new_device_alerts` | Authenticated insert device alerts | INSERT | authenticated | permissive |  | `(user_id = auth.uid())` |
-| … +256 linhas — lista completa em `context.json` | | | | | | |
+| … +257 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

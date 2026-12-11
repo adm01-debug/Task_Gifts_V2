@@ -277,6 +277,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261122140000 | [acknowledge_security_digest](migrations/20261122140000_acknowledge_security_digest.sql) | 3 |
 | 20261123000000 | [create_goal_templates](migrations/20261123000000_create_goal_templates.sql) | 14 |
 | 20261123180000 | [climate_survey_engine](migrations/20261123180000_climate_survey_engine.sql) | 0 |
+| 20261212080000 | [session_logs_insert_policy](migrations/20261212080000_session_logs_insert_policy.sql) | 3 |
 | 20261218000000 | [profiles_economia_rpcs](migrations/20261218000000_profiles_economia_rpcs.sql) | 18 |
 | 20261220000000 | [fix_sre_rpcs_and_dispatch_trigger](migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql) | 8 |
 | 20261221000000 | [pdi_mentors_delete_policy](migrations/20261221000000_pdi_mentors_delete_policy.sql) | 0 |
@@ -352,3 +353,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261245010000 | [fatos_da_economia_no_servidor](migrations/20261245010000_fatos_da_economia_no_servidor.sql) | 0 |
 | 20261246010000 | [lucky_drop_catalogo_privado](migrations/20261246010000_lucky_drop_catalogo_privado.sql) | 0 |
 | 20261247000000 | [conquista_rpc_so_do_proprio_usuario](migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql) | 0 |
+| 20261248000000 | [audit_logs_grant_insert](migrations/20261248000000_audit_logs_grant_insert.sql) | 1 |

@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 16:27 UTC
+
+- **edge functions** alterado (1): `dispatch-critical-alert`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.session_logs.Users can insert own sessions`
+- **migrations** adicionado (2): `20261212080000_session_logs_insert_policy`, `20261248000000_audit_logs_grant_insert`
+- **policies (RLS)** adicionado (1): `public.session_logs.Users can insert own sessions`
+
 ## 2026-12-11 11:05 UTC
 
 - **edge functions** alterado (18): `admin-alerts`, `ai-coach`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ccdee3a0eb166979129085a020b7958bb44aa485",
+  "sha": "668474e50346ad78ca4fc539cbb388893bb7fbe0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 15:47 UTC",
-  "files_total": 2230,
-  "code_files": 2103,
-  "code_lines": 354629
+  "generated_at": "2026-12-11 16:26 UTC",
+  "files_total": 2231,
+  "code_files": 2104,
+  "code_lines": 354663
  },
  "version": "1.3.2",
- "facts_hash": "ed064343cefbce74",
+ "facts_hash": "b4a6acf1927d5acc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 872,
    ".tsx": 829,
-   ".sql": 366,
+   ".sql": 367,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -21017,6 +21017,16 @@
     "src": "supabase/migrations/20260723101413_00d09268-943a-4dc4-a382-50ae4d4b6868.sql"
    },
    {
+    "name": "Users can insert own sessions",
+    "table": "session_logs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261212080000_session_logs_insert_policy.sql"
+   },
+   {
     "name": "Admins can manage achievements",
     "table": "achievements",
     "cmd": "ALL",
@@ -38297,6 +38307,7 @@
    "supabase/migrations/20261122140000_acknowledge_security_digest.sql",
    "supabase/migrations/20261123000000_create_goal_templates.sql",
    "supabase/migrations/20261123180000_climate_survey_engine.sql",
+   "supabase/migrations/20261212080000_session_logs_insert_policy.sql",
    "supabase/migrations/20261218000000_profiles_economia_rpcs.sql",
    "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql",
    "supabase/migrations/20261221000000_pdi_mentors_delete_policy.sql",
@@ -52923,7 +52934,8 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "profiles",
-     "security_alerts"
+     "security_alerts",
+     "session_logs"
     ],
     "env": [
      "RESEND_API_KEY",
@@ -58688,7 +58700,7 @@
   {
    "module": "supabase/functions",
    "files": 73,
-   "lines": 9919,
+   "lines": 9937,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -58709,6 +58721,7 @@
     "quiz_options",
     "quiz_questions",
     "security_alerts",
+    "session_logs",
     "shop_purchases",
     "team_members",
     "trail_enrollments",
@@ -58862,8 +58875,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 348,
-   "lines": 47322,
+   "files": 349,
+   "lines": 47338,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60528,6 +60541,9 @@
     ],
     "update": [
      "src/components/security/SessionsPanel.tsx"
+    ],
+    "insert": [
+     "supabase/functions/detect-new-device/index.ts"
     ]
    },
    "shop_promotions": {
@@ -116391,6 +116407,16 @@
     "src": "supabase/migrations/20260723101413_00d09268-943a-4dc4-a382-50ae4d4b6868.sql"
    },
    {
+    "name": "Users can insert own sessions",
+    "table": "session_logs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "user_id = auth.uid()",
+    "src": "supabase/migrations/20261212080000_session_logs_insert_policy.sql"
+   },
+   {
     "name": "Admins can manage achievements",
     "table": "achievements",
     "cmd": "ALL",
@@ -135210,7 +135236,9 @@
     "SELECT": [
      "authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))"
     ],
-    "INSERT": [],
+    "INSERT": [
+     "authenticated: user_id = auth.uid()"
+    ],
     "UPDATE": [
      "authenticated: (user_id = auth.uid())"
     ],
@@ -193616,8 +193644,12 @@
   },
   "supabase/functions/detect-new-device/index.ts": {
    "path": "supabase/functions/detect-new-device/index.ts",
-   "lines": 192,
+   "lines": 210,
    "tables": [
+    {
+     "table": "session_logs",
+     "op": "insert"
+    },
     {
      "table": "profiles",
      "op": "select"
@@ -196181,6 +196213,10 @@
     "manager"
    ]
   },
+  "supabase/migrations/20261212080000_session_logs_insert_policy.sql": {
+   "path": "supabase/migrations/20261212080000_session_logs_insert_policy.sql",
+   "lines": 16
+  },
   "supabase/migrations/20261218000000_profiles_economia_rpcs.sql": {
    "path": "supabase/migrations/20261218000000_profiles_economia_rpcs.sql",
    "lines": 215,
@@ -196717,10 +196753,29 @@
   }
  },
  "git": {
-  "sha": "ccdee3a0eb166979129085a020b7958bb44aa485",
+  "sha": "668474e50346ad78ca4fc539cbb388893bb7fbe0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "668474e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT",
+    "files": [
+     "supabase/functions/detect-new-device/index.ts",
+     "supabase/migrations/20261212080000_session_logs_insert_policy.sql"
+    ]
+   },
+   {
+    "sha": "847b411",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
    {
     "sha": "ccdee3a",
     "date": "2026-12-11",
@@ -197026,36 +197081,12 @@
      "supabase/functions/trail-recommendations/index.ts",
      "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts"
     ]
-   },
-   {
-    "sha": "f97bc16",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(ligas): XP semanal calculado no servidor (#701)",
-    "files": [
-     "scripts/db-tests/esquema-liga-xp.sql",
-     "scripts/db-tests/liga-xp-no-servidor.sql",
-     "src/services/leaguesService.ts",
-     "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "6577c8b",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)",
-    "files": [
-     "scripts/db-tests/README.md",
-     "scripts/db-tests/esquema-privilegios.sql",
-     "scripts/db-tests/privilegios-minimos.sql",
-     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    13
+    14
    ],
    [
     "docs/estado/06-integracoes.md",
@@ -197078,16 +197109,20 @@
     2
    ],
    [
-    "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
-    2
-   ],
-   [
     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
     2
    ],
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "supabase/functions/detect-new-device/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261212080000_session_logs_insert_policy.sql",
+    1
    ],
    [
     "src/components/security/SecurityNotificationsToggle.tsx",
@@ -197127,10 +197162,6 @@
    ],
    [
     "src/services/celebrationsService.ts",
-    1
-   ],
-   [
-    "src/test/celebrationManagerRewards.test.tsx",
     1
    ]
   ]

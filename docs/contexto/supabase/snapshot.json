@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796986765125,
+        "updated_at": 1797005341597,
         "verify_jwt": "[REDACTED]",
-        "version": 83
+        "version": 85
       },
       {
         "created_at": 1795376894026,
@@ -82980,6 +82980,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.session_logs.Users can insert own sessions",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.session_logs.Users can update own sessions",
         "severity": "BAIXA"
       },
@@ -85151,6 +85157,12 @@
         "version": "20261123180000"
       },
       {
+        "name": "session_logs_insert_policy",
+        "statements": 3,
+        "statements_sha": "ea371192b8d75174",
+        "version": "20261212080000"
+      },
+      {
         "name": "profiles_economia_rpcs",
         "statements": 18,
         "statements_sha": "19a33ace03a1765a",
@@ -85544,6 +85556,12 @@
         "name": "conquista_rpc_so_do_proprio_usuario",
         "statements": null,
         "version": "20261247000000"
+      },
+      {
+        "name": "audit_logs_grant_insert",
+        "statements": 1,
+        "statements_sha": "e239e16969cd6c5b",
+        "version": "20261248000000"
       }
     ],
     "policies": [
@@ -90766,6 +90784,18 @@
         "table": "sequence_steps",
         "using": "true",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Users can insert own sessions",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "session_logs",
+        "using": null,
+        "with_check": "(user_id = auth.uid())"
       },
       {
         "cmd": "UPDATE",

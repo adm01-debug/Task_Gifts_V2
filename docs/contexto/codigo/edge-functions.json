@@ -298,14 +298,15 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 192,
+   "linhas": 210,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "profiles",
-    "security_alerts"
+    "security_alerts",
+    "session_logs"
    ],
    "rpcs": [
     "register_device"

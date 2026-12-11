@@ -440,6 +440,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sequence_procedures | sequence_procedures_user_select | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.sequence_steps | sequence_steps_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sequence_steps | sequence_steps_user_select | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.session_logs | Users can insert own sessions | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.session_logs | Users can update own sessions | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.session_logs | Users can view own sessions | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.shop_promotions | Admins can manage promotions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |

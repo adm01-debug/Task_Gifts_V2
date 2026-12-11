@@ -203,7 +203,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sequence_attempts](tables/public/sequence_attempts.md) | table | sim | 2 | 12 | não |  |
 | [public.sequence_procedures](tables/public/sequence_procedures.md) | table | sim | 2 | 8 | não |  |
 | [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 2 | 7 | não |  |
-| [public.session_logs](tables/public/session_logs.md) | table | sim | 2 | 15 | não |  |
+| [public.session_logs](tables/public/session_logs.md) | table | sim | 3 | 15 | não |  |
 | [public.shop_promotions](tables/public/shop_promotions.md) | table | sim | 3 | 13 | não |  |
 | [public.shop_purchases](tables/public/shop_purchases.md) | table | sim | 3 | 22 | não | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. |
 | [public.shop_rewards](tables/public/shop_rewards.md) | table | sim | 2 | 11 | não |  |
