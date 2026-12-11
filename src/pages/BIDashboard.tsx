@@ -111,7 +111,7 @@ export default function BIDashboard() {
 
   const deptData = departments?.map((d: DepartmentData) => ({
     name: d.name?.substring(0, 12) || 'N/A', funcionarios: d.employeeCount || 0,
-    xpTotal: Math.round((d.totalXp || 0) / 1000), nivelMedio: d.avgLevel || 0,
+    xpTotal: d.totalXp || 0, nivelMedio: d.avgLevel || 0,
     pontualidade: d.punctualityRate || 0, quests: d.questsCompleted || 0, score: d.score || 0
   })) || [];
 
