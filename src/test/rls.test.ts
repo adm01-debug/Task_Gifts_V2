@@ -5,6 +5,19 @@ import { createClient } from '@supabase/supabase-js';
 // For local CI, these would typically use a local Supabase instance or mocked responses
 // Here we demonstrate the structure of RLS testing for different roles
 
+// Etapa 170 — as asserções antes aceitavam qualquer resultado (`if (error) {}
+// else { expect(data).toBeDefined() }`), então uma policy aberta para anon
+// passava verde. Agora cada caso afirma o código exato devolvido pelo
+// PostgREST, medido no banco de produção:
+//   - `profiles` SELECT/INSERT e `kudos` SELECT para anon -> 42501
+//     (permission denied for table ...).
+// Aceitar PGRST301 (JWT inválido) como "bloqueio" também é falso-verde: com a
+// chave errada todo caso passaria sem que a RLS fosse exercitada.
+//
+// O nome canônico da chave é VITE_SUPABASE_PUBLISHABLE_KEY — é o que o build
+// publica (etapa 171). VITE_SUPABASE_ANON_KEY continua aceito como fallback
+// para ambientes antigos.
+
 const supabaseUrl = process.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey =
   process.env.VITE_SUPABASE_PUBLISHABLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || '';
@@ -44,24 +57,18 @@ if (!hasEnv) {
 const describeIf = hasEnv ? describe : describe.skip;
 
 describeIf('RLS Policies - Profiles Table', () => {
-  it('Anon user should be able to read public profile fields', async () => {
+  it('anon NÃO lê profiles (42501)', async () => {
     const anonClient = getAnonClient();
     const { data, error } = await anonClient
       .from('profiles')
       .select('id, display_name')
       .limit(1);
-    
-    // Etapa 170: antes os dois ramos passavam (o ramo de erro não afirmava
-    // nada). Anon só pode ler profiles se houver GRANT + policy; bloqueio
-    // legítimo é 42501/PGRST301, e leitura liberada tem que devolver array.
-    if (error) {
-      expect(['42501', 'PGRST301']).toContain(error.code ?? '');
-    } else {
-      expect(Array.isArray(data)).toBe(true);
-    }
+
+    expect(error?.code, 'anon conseguiu ler profiles — policy/GRANT aberto').toBe('42501');
+    expect(data).toBeNull();
   });
 
-  it('Anon user should NOT be able to insert into profiles', async () => {
+  it('anon NÃO insere em profiles (42501)', async () => {
     const anonClient = getAnonClient();
     // `username` não existe em profiles (colunas em
     // 20251212191618_c4be8585: id, email, display_name, ...): a versão anterior
@@ -70,24 +77,16 @@ describeIf('RLS Policies - Profiles Table', () => {
       .from('profiles')
       .insert({ id: '00000000-0000-0000-0000-000000000000', display_name: 'teste-rls' });
 
-    expect(error).not.toBeNull();
-    expect(['42501', 'PGRST301']).toContain(error?.code ?? '');
+    expect(error?.code, 'anon conseguiu inserir em profiles').toBe('42501');
   });
 });
 
 describeIf('RLS Policies - Kudos Table', () => {
-  it('Anon user should NOT be able to view private kudos', async () => {
+  it('anon NÃO lê kudos (42501)', async () => {
     const anonClient = getAnonClient();
-    const { data, error } = await anonClient
-      .from('kudos')
-      .select('*');
-    
-    // Etapa 170: se nem data nem error vierem, nenhuma asserção rodava. Anon
-    // não tem policy em kudos: ou a RLS filtra tudo ([]) ou falta GRANT (42501).
-    if (error) {
-      expect(['42501', 'PGRST301']).toContain(error.code ?? '');
-    } else {
-      expect(data).toEqual([]);
-    }
+    const { data, error } = await anonClient.from('kudos').select('id').limit(1);
+
+    expect(error?.code, 'anon conseguiu ler kudos — vazamento de elogios privados').toBe('42501');
+    expect(data).toBeNull();
   });
 });

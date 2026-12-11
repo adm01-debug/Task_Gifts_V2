@@ -87,4 +87,18 @@ describe("formulario de entrada acessivel", () => {
     fireEvent.submit(screen.getByRole("button", { name: /entrar/i }).closest("form")!);
     expect(propsBase.onSubmit).toHaveBeenCalled();
   });
+
+  it("avisa quando a consulta de bloqueio falhou, sem travar o login", () => {
+    renderForm({ lockoutIndisponivel: true });
+
+    expect(screen.getByText(/não foi possível consultar o status de bloqueio/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /entrar/i })).not.toBeDisabled();
+  });
+
+  it("nao mostra o aviso de bloqueio indisponivel quando a consulta respondeu", () => {
+    renderForm({ lockoutIndisponivel: false });
+    expect(
+      screen.queryByText(/não foi possível consultar o status de bloqueio/i),
+    ).not.toBeInTheDocument();
+  });
 });
