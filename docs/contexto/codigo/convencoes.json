@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (558)",
+   "co-localizado (*.test) (559)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(attendance): relogio do ponto digital em tempo real",
+   "fix(scripts): testes removem o banco junto com o container (#722)",
    "fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)",
    "chore(docs): corrige achado de colisao de service workers (ja resolvido) (#723)",
-   "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)",
-   "chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)",
-   "chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)"
+   "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

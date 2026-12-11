@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f7b2ce5a8fac0cfd6b2a0bad661826cee43a780a",
+  "commit": "95e52dc1f7f5dbe43976a69ba30765b73e46603e",
   "branch": "main",
-  "data_commit": "2026-12-11T09:31:40-03:00",
+  "data_commit": "2026-12-11T09:48:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "95e52dc",
+    "data": "2026-12-11",
+    "assunto": "fix(attendance): relogio do ponto digital em tempo real"
+   },
+   {
+    "sha": "d046e1a",
+    "data": "2026-12-11",
+    "assunto": "fix(scripts): testes removem o banco junto com o container (#722)"
+   },
    {
     "sha": "f7b2ce5",
     "data": "2026-12-11",
@@ -121,59 +131,37 @@
     "sha": "46b49c2",
     "data": "2026-12-09",
     "assunto": "fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)"
-   },
-   {
-    "sha": "4a5be40",
-    "data": "2026-12-09",
-    "assunto": "test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)"
-   },
-   {
-    "sha": "8e60067",
-    "data": "2026-12-09",
-    "assunto": "docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)"
    }
   ],
   "arquivos_mudados_7d": 2266,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 221
+    "mudancas": 180
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 147
-   },
-   {
-    "pasta": "src/components/security",
-    "mudancas": 58
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 53
+    "mudancas": 144
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
+    "pasta": "src/components/security",
+    "mudancas": 46
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 43
+   },
+   {
     "pasta": "src/components/mobile",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 40
-   },
-   {
-    "pasta": "src/components/quiz",
-    "mudancas": 35
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 33
-   },
-   {
-    "pasta": "src/components/prediction",
-    "mudancas": 33
+    "mudancas": 39
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -184,16 +172,28 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 28
+    "pasta": "src/components/prediction",
+    "mudancas": 32
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 31
+   },
+   {
+    "pasta": "src/components/quiz",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/test/unit-legado",
+    "mudancas": 26
+   },
+   {
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/boss",
-    "mudancas": 26
-   },
-   {
-    "pasta": "src/components/sidebar",
-    "mudancas": 26
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,50 +203,34 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 16
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 14
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 15
    },
    {
     "arquivo": "src/index.css",
     "mudancas": 14
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 12
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 12
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 11
    },
    {
@@ -254,7 +238,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 11
    },
    {
@@ -262,11 +250,19 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/NotificationCenter.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/PersonalStats.tsx",
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/IncidentMetrics.tsx",
     "mudancas": 10
    },
    {
@@ -274,28 +270,32 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/DailyQuests.tsx",
+    "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/DailyQuests.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/admin/ENPSTrendChart.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/admin/PositionsManager.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/manager/TeamCompetencyDashboard.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/lib/routes.ts",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 9
+    "mudancas": 8
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2213,
-  "arquivos_codigo": 1725,
-  "linhas_codigo": 303245,
+  "arquivos_total": 2214,
+  "arquivos_codigo": 1726,
+  "linhas_codigo": 303299,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 348,
   "cron_jobs": 42,
-  "testes": 585,
+  "testes": 586,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88496
+   "linhas": 88503
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 556,
-   "linhas": 70040
+   "arquivos": 557,
+   "linhas": 70087
   },
   "src/types": {
    "arquivos": 2,

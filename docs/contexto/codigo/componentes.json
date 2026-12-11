@@ -1265,7 +1265,7 @@
     "AttendanceModule"
    ],
    "export_default": null,
-   "linhas": 412,
+   "linhas": 419,
    "dominio": "components",
    "hooks_locais": [
     "useAttendanceSettings",
