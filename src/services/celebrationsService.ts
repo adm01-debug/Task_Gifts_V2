@@ -28,6 +28,8 @@ export interface CelebrationInsert {
   description?: string;
   celebration_date: string;
   is_public?: boolean;
+  xp_reward?: number;
+  coin_reward?: number;
 }
 
 export const celebrationsService = {
