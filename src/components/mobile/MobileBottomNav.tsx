@@ -11,6 +11,7 @@ import { prepararCliqueEmItemDeMenu } from "@/components/sidebar/sidebarNavigati
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { useDeteccaoDeFrustracao } from "@/hooks/useDeteccaoDeFrustracao";
 import { useRBAC } from "@/hooks/useRBAC";
+import { useNotifications } from "@/hooks/useNotifications";
 import { useTraducaoSegura } from "@/hooks/useI18n";
 import { itensDoMenuMaisPara } from "@/components/sidebar/menus";
 import { itemAtivo } from "@/lib/navegacaoAtiva";
@@ -93,6 +94,7 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
   }, [showMore]);
 
   const { isAdmin, isManager } = useRBAC();
+  const { unreadCount } = useNotifications();
   const { t, locale } = useTraducaoSegura();
   // "Painel admin" no menu do colaborador levava direto ao Acesso Negado: o
   // menu "Mais" passa pelo mesmo filtro de papel das rotas.
@@ -348,13 +350,15 @@ export const MobileBottomNav = memo(function MobileBottomNav({ className }: Mobi
                   "w-[22px] h-[22px] transition-colors duration-200",
                   isMoreActive ? "text-primary" : "text-muted-foreground"
                 )} />
-                {/* Notification dot */}
-                <motion.div 
-                  className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-destructive rounded-full"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 0.5 }}
-                />
+                {/* Notification dot — só aparece quando há notificações não lidas */}
+                {unreadCount > 0 && (
+                  <motion.div
+                    className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-destructive rounded-full"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  />
+                )}
               </motion.div>
               <motion.span 
                 className={cn(
