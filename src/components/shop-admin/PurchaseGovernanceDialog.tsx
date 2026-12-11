@@ -34,6 +34,7 @@ import type { ShopPurchase } from "@/services/shopService";
 import type { ApprovalAction } from "@/services/purchaseGovernanceService";
 import { Spinner } from "@/components/ui/spinner";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { isFunctionDeployed } from "@/lib/edgeAvailability";
 
 export interface PurchaseGovernanceDialogProps {
   purchase: (ShopPurchase & { profile?: { display_name: string; email: string } }) | null;
@@ -76,6 +77,7 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
     const level = (purchase?.risk_level ?? null) as RiskLevel | null;
     const riskConfig = level ? RISK_LEVEL_CONFIG[level] : null;
     const busy = analyze.isPending || review.isPending;
+    const aiDeployed = isFunctionDeployed("reward-approval-review");
 
     if (!purchase) return null;
 
@@ -135,21 +137,23 @@ export const PurchaseGovernanceDialog = forwardRef<HTMLDivElement, PurchaseGover
                 <Sparkles className="w-4 h-4 text-primary" />
                 Análise de risco
               </h3>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={busy}
-                onClick={() => analyze.mutate(purchase.id)}
-              >
-                {analyze.isPending ? (
-                  <Spinner className="w-4 h-4" />
-                ) : (
-                  <Sparkles className="w-4 h-4" />
-                )}
-                <span className="ml-2">
-                  {purchase.risk_analyzed_at ? "Reanalisar" : "Analisar com IA"}
-                </span>
-              </Button>
+              {aiDeployed && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={busy}
+                  onClick={() => analyze.mutate(purchase.id)}
+                >
+                  {analyze.isPending ? (
+                    <Spinner className="w-4 h-4" />
+                  ) : (
+                    <Sparkles className="w-4 h-4" />
+                  )}
+                  <span className="ml-2">
+                    {purchase.risk_analyzed_at ? "Reanalisar" : "Analisar com IA"}
+                  </span>
+                </Button>
+              )}
             </div>
 
             {purchase.risk_analyzed_at && riskConfig ? (
