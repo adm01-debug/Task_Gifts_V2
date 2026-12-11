@@ -835,7 +835,7 @@
     "PermissionsManager"
    ],
    "export_default": null,
-   "linhas": 134,
+   "linhas": 153,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"

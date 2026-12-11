@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0a7cf1e354a9360bd7ffc707407a3a2c6b6c902",
+  "sha": "e8e054f9dc4aa97e0318de9fc3017bf938345684",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 13:42 UTC",
-  "files_total": 2225,
-  "code_files": 2098,
-  "code_lines": 354308
+  "generated_at": "2026-12-11 14:02 UTC",
+  "files_total": 2226,
+  "code_files": 2099,
+  "code_lines": 354381
  },
  "version": "1.3.2",
- "facts_hash": "ab0207a70f62d615",
+ "facts_hash": "08186d7dec0471d5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 869,
-   ".tsx": 827,
+   ".tsx": 828,
    ".sql": 366,
    ".mjs": 28,
    ".py": 5,
@@ -57328,7 +57328,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88505,
+   "lines": 88524,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58507,8 +58507,8 @@
   },
   {
    "module": "src/test",
-   "files": 557,
-   "lines": 70087,
+   "files": 558,
+   "lines": 70141,
    "tables": [
     "enps_responses",
     "kudos",
@@ -106932,6 +106932,14 @@
     "name": "no topo da escada avisa que não há divisão acima"
    },
    {
+    "file": "src/test/permissionsManagerToggleRevert.test.tsx",
+    "name": "PermissionsManager - reverte switch quando a mutation falha"
+   },
+   {
+    "file": "src/test/permissionsManagerToggleRevert.test.tsx",
+    "name": "desfaz o toggle otimista se assignPermission rejeitar"
+   },
+   {
     "file": "src/test/permissionsService.test.ts",
     "name": "permissionsService — catálogo"
    },
@@ -153074,7 +153082,7 @@
   },
   "src/components/admin/PermissionsManager.tsx": {
    "path": "src/components/admin/PermissionsManager.tsx",
-   "lines": 134,
+   "lines": 153,
    "exports": [
     "const PermissionsManager"
    ]
@@ -186809,6 +186817,18 @@
     "no topo da escada avisa que não há divisão acima"
    ]
   },
+  "src/test/permissionsManagerToggleRevert.test.tsx": {
+   "path": "src/test/permissionsManagerToggleRevert.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "rule_comments": [
+    "A mutation rejeitou: o switch deve voltar para desligado"
+   ],
+   "tests": [
+    "PermissionsManager - reverte switch quando a mutation falha",
+    "desfaz o toggle otimista se assignPermission rejeitar"
+   ]
+  },
   "src/test/permissionsService.test.ts": {
    "path": "src/test/permissionsService.test.ts",
    "lines": 277,
@@ -196603,10 +196623,21 @@
   }
  },
  "git": {
-  "sha": "c0a7cf1e354a9360bd7ffc707407a3a2c6b6c902",
+  "sha": "e8e054f9dc4aa97e0318de9fc3017bf938345684",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e8e054f",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(admin): PermissionsManager reverte toggle quando mutation falha (#729)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/admin/PermissionsManager.tsx",
+     "src/test/permissionsManagerToggleRevert.test.tsx"
+    ]
+   },
    {
     "sha": "c0a7cf1",
     "date": "2026-12-11",
@@ -196925,29 +196956,19 @@
     "files": [
      "src/test/telasDiarias177.test.tsx"
     ]
-   },
-   {
-    "sha": "8e60067",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)",
-    "files": [
-     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    8
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    4
+    9
    ],
    [
     "docs/estado/06-integracoes.md",
+    3
+   ],
+   [
+    "docs/pendencias/_ordem.md",
     3
    ],
    [
@@ -196973,6 +196994,14 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/components/admin/PermissionsManager.tsx",
+    1
+   ],
+   [
+    "src/test/permissionsManagerToggleRevert.test.tsx",
+    1
    ],
    [
     "src/components/ActivityHeatmap.tsx",
@@ -197008,14 +197037,6 @@
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
-    1
-   ],
-   [
-    "docs/estado/05-edge-functions.md",
-    1
-   ],
-   [
-    "INVENTARIO_FUNCIONALIDADES.md",
     1
    ]
   ]
