@@ -2,6 +2,16 @@
 
 **Auditoria de estado · 2026-08-16 · branch `claude/system-status-roadmap-9f4hf9`**
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes do restante do documento
+> As 21 edge functions mortas/vulneráveis citadas abaixo como existentes (`external-db-bridge`,
+> `external-api`, `external-webhook`, `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook`,
+> `verify-geo`, `cleanup-*`, `send-email-*` etc.) **foram removidas do repositório na PR #54**
+> (commit `e1b0f368d`, 2026-11-13), junto com a mitigação de 4 vulnerabilidades nas funções que
+> permaneceram. Os achados de segurança sobre elas (item 2, item "Geolocalização por HTTP puro",
+> item 12 do plano de ação etc.) são **históricos — não há o que corrigir, pois o código não existe
+> mais**. Decisão e evidência completas em [`docs/prod-readiness.md`](./docs/prod-readiness.md).
+> Inventário de funções vivas hoje: [`docs/agentes/edge-functions.md`](./docs/agentes/edge-functions.md).
+
 Levantamento do que o sistema **deveria** fazer versus o que **de fato** está implementado e
 funcionando. Método: medição direta de 242.673 linhas de código e do banco de produção em modo
 somente leitura. Documentação do projeto tratada como hipótese, nunca como fonte.
