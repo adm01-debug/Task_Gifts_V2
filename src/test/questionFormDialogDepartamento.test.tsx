@@ -49,7 +49,8 @@ describe("QuestionFormDialog - seletor de departamento", () => {
     );
     fireEvent.click(screen.getByText("Vendas"));
     fireEvent.click(screen.getByText("Todos", { selector: "*" }));
-    const ultimaChamada = setForm.mock.calls.at(-1)?.[0];
+    const chamadas = setForm.mock.calls;
+    const ultimaChamada = chamadas[chamadas.length - 1]?.[0];
     expect(ultimaChamada?.department_id).toBe("");
   });
 });
