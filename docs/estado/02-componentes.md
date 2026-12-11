@@ -200,25 +200,11 @@ não retornou nenhum dos órfãos listados).
 
 ## Achados graves
 
-1. **`OfflineIndicator` é importado mas nunca renderizado** — `src/App.tsx:7` traz o componente e
-   `grep -rn "OfflineIndicator" src` não encontra nenhum `<OfflineIndicator />` em lugar nenhum do
-   repo. Todo o fluxo de banner offline + toasts de reconexão (`src/components/OfflineIndicator.tsx:21-34`,
-   `:36-48`) está morto em produção. O usuário nunca é avisado de que perdeu conexão por este
-   componente.
+1. ~~**`OfflineIndicator` é importado mas nunca renderizado.**~~ — ✅ **RESOLVIDO.** `src/App.tsx:399` já monta `<OfflineIndicator />` dentro de `Rotas()`, junto com `TopLoadingBar`, `CommandPalette` e os demais componentes globais. O comentário em `:380-391` do próprio arquivo explica a correção (fechar o `Suspense` em volta de `AnimatedRoutes` para esses componentes pararem de desmontar a cada rota).
 
-2. **`profile/ProfileActivityTimeline` mostra a timeline errada (quase sempre vazia)** — o componente
-   recebe `userId` mas consome `useRecentAuditLogs(10)`, que busca os 10 logs **globais** mais recentes
-   (`src/hooks/useAudit.ts:35-39`, sem filtro de usuário), e só então filtra em memória por
-   `log.user_id === userId` (`src/components/profile/ProfileActivityTimeline.tsx:33`). Em qualquer base
-   com mais de um usuário ativo o resultado é a tela de "Sem registros detectados" (`:88-102`). Agrava:
-   o `queryKey` `auditKeys.recent()` não inclui o `limit`, então o cache colide com outros consumidores
-   do mesmo hook. Botão "Expandir Log Completo" (`:168-174`) é um noop sem `onClick`.
+2. ~~**`profile/ProfileActivityTimeline` mostra a timeline errada (quase sempre vazia).**~~ — ✅ **RESOLVIDO.** O componente hoje usa `useAuditLogsByUser(userId, 20)` (`ProfileActivityTimeline.tsx:36`) — busca já filtrada por usuário no servidor, não mais os 10 logs globais filtrados em memória. O comentário em `:34-35` do arquivo documenta a correção. O botão "Expandir log completo" (`:173-180`) tem `onClick` real, navegando para `/audit?usuario=...`.
 
-3. **`navigation/TopLoadingBar` é uma barra de progresso falsa, renderizada em duplicidade** — o
-   progresso vem de `setInterval` de 150 ms (`src/components/navigation/TopLoadingBar.tsx:30-38`) e o
-   "concluído" de um `setTimeout(300)` fixo (`:42`), sem qualquer vínculo com fetch, Suspense ou
-   react-query. O comentário em `:40-41` assume isso explicitamente. Além disso é montada duas vezes em
-   toda página que usa PageShell: `src/App.tsx:319` e `src/components/navigation/PageShell.tsx:83`.
+3. ~~**`navigation/TopLoadingBar` é uma barra de progresso falsa, renderizada em duplicidade.**~~ — ✅ **RESOLVIDO.** A barra hoje mede progresso real via `useIsFetching`/`useIsMutating`/`queryClient.getQueryCache()` (`TopLoadingBar.tsx:21-35`), e só existe uma instância, montada em `App.tsx:398` (`PageShell.tsx` não monta mais nenhuma). O comentário em `:9-18` do próprio arquivo descreve a correção.
 
 4. **`src/components/social/`** — `FeedFilters.tsx` e `FeedStatsBar.tsx` **são consumidos** por
    `src/pages/SocialFeed.tsx:54-60`, então o diretório não é órfão. `ActivityItem.tsx` foi removido em
@@ -226,15 +212,12 @@ não retornou nenhum dos órfãos listados).
    realce. `SocialFeed.tsx:55,66` ainda redeclara `activityTypeConfig`/`periodConfig`, hoje importados de
    `FeedFilters.tsx:13,24` — duplicação de constantes que não muda comportamento.
 
-5. **Dados fabricados apresentados como reais na UI** —
-   - `src/components/MobileDrawer.tsx:44` (`badge: 3` em "Quests") e `:47` (`badge: 2` em "Loja"):
-     contadores fixos no array de navegação, indistinguíveis de badges reais para o usuário.
-   - `src/components/MobileHeader.tsx:89`: ponto de notificação não lida sempre aceso, sem ligação com
-     `unreadCount`; e o botão "Notificações" leva para `/profile` (`:84`).
-   - `src/components/LeagueCard.tsx:173`: "Cycle reset in **3D 14H**" como texto literal.
-   - `src/components/SeasonalEventBanner.tsx:118`: "LEGENDARY DROPS DETECTED" sempre exibido.
-   - `src/components/navigation/PageShell.tsx:122-127`: selo "Protocolo de Treinamento Elite" em todas
-     as páginas desktop.
+5. ~~**Dados fabricados apresentados como reais na UI.**~~ — ✅ **RESOLVIDO** (verificado item a item, 2026-12-11):
+   - `MobileDrawer.tsx`: busca por `badge:` no arquivo não retorna nenhuma ocorrência — os contadores fixos (`badge: 3`/`badge: 2`) foram removidos do array de navegação.
+   - `MobileHeader.tsx:100-108`: usa `<NotificationCenter />` real (notificações de verdade), não mais um ponto fixo desligado de `unreadCount`.
+   - `LeagueCard.tsx:195`: `"Cycle reset in {tempoCiclo}"` — variável calculada, não mais o texto literal "3D 14H".
+   - `navigation/PageShell.tsx`: busca por "Protocolo de Treinamento" não retorna nenhuma ocorrência — selo removido.
+   - `SeasonalEventBanner.tsx:111`: ainda existe o texto fixo "Drops lendários detectados" ao lado do ícone de presente, mas é copy decorativa de um banner que já é 100% orientado a dado real (`event.title`, `event.description`, `event.xp_multiplier`, `event.banner_color`, prazo calculado via `differenceInDays`/`differenceInHours`) — não é mais uma métrica fabricada, é rótulo fixo de uma seção que sempre existe quando há evento ativo. Risco residual baixo; não é mais o "selo sempre ligado e desconectado do dado" descrito originalmente.
 
 ### Achados secundários relevantes
 
