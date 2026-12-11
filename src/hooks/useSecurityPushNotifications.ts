@@ -5,6 +5,7 @@ import { usePushNotifications } from "@/hooks/usePushNotifications";
 import { toast } from "sonner";
 import { usePushDevices } from "@/hooks/usePushDevice";
 import { buildNewDeviceMessage } from "@/lib/pushDevices";
+import { getSecurityNotificationPrefs } from "@/lib/securityNotificationPrefs";
 
 interface SecurityAlert {
   id: string;
@@ -97,6 +98,9 @@ export function useSecurityPushNotifications() {
           table: 'security_alerts',
         },
         (payload) => {
+          // Lido a cada evento (não só no mount) para refletir o toggle
+          // atual sem precisar re-inscrever os canais.
+          if (!getSecurityNotificationPrefs().securityAlerts) return;
           const alert = payload.new as SecurityAlert;
           
           // Show in-app toast
@@ -126,6 +130,7 @@ export function useSecurityPushNotifications() {
           filter: `user_id=eq.${user.id}`,
         },
         (payload) => {
+          if (!getSecurityNotificationPrefs().newDevices) return;
           const alert = payload.new as NewDeviceAlert;
           
           // Show push notification for new device
@@ -145,6 +150,7 @@ export function useSecurityPushNotifications() {
           table: 'blocked_ips',
         },
         (payload) => {
+          if (!getSecurityNotificationPrefs().blockedIPs) return;
           const blocked = payload.new as BlockedIP;
           
           showNotification('🚫 IP Bloqueado', {
@@ -170,6 +176,7 @@ export function useSecurityPushNotifications() {
           table: 'login_attempts',
         },
         (payload) => {
+          if (!getSecurityNotificationPrefs().failedLogins) return;
           const attempt = payload.new as LoginAttempt;
           
           // Only notify for failed attempts with error messages
