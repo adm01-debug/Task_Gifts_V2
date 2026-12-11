@@ -17,6 +17,10 @@ interface OptionForm {
   is_correct: boolean;
 }
 
+/** Valor sentinela: Radix Select não aceita value="" (mesmo padrão de
+ * auction/AuctionAdminForm.tsx:24 e board/BoardTileRow.tsx:29). */
+const ALL_DEPARTMENTS = "__todos__";
+
 export interface QuestionForm {
   quiz_type: string;
   question: string;
@@ -159,10 +163,13 @@ export function QuestionFormDialog({
             </div>
             <div className="space-y-2">
               <Label htmlFor="question-form-dialog-7">Departamento</Label>
-              <Select value={form.department_id} onValueChange={(v) => setForm({ ...form, department_id: v })}>
+              <Select
+                value={form.department_id || ALL_DEPARTMENTS}
+                onValueChange={(v) => setForm({ ...form, department_id: v === ALL_DEPARTMENTS ? '' : v })}
+              >
                 <SelectTrigger id="question-form-dialog-7"><SelectValue placeholder="Todos" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Todos</SelectItem>
+                  <SelectItem value={ALL_DEPARTMENTS}>Todos</SelectItem>
                   {departments?.map((d) => (<SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>))}
                 </SelectContent>
               </Select>
