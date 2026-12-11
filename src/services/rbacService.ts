@@ -243,25 +243,14 @@ export const rbacService = {
   },
 
   async setRolePermissions(roleId: string, permissionIds: string[]): Promise<void> {
-    // Remove all existing permissions
-    const { error: deleteError } = await supabase
-      .from("role_permissions")
-      .delete()
-      .eq("role_id", roleId);
-
-    if (deleteError) throw deleteError;
-
-    // Add new permissions
-    if (permissionIds.length > 0) {
-      const { error: insertError } = await supabase
-        .from("role_permissions")
-        .insert(permissionIds.map(permissionId => ({
-          role_id: roleId,
-          permission_id: permissionId,
-        })));
-
-      if (insertError) throw insertError;
-    }
+    // RPC atômica: DELETE + INSERT dentro de uma transação SQL.
+    // Antes era um par DELETE/INSERT separado — se o INSERT falhasse, o papel
+    // ficava sem permissão alguma (janela entre as duas operações).
+    const { error } = await supabase.rpc("rbac_set_role_permissions", {
+      p_role_id: roleId,
+      p_permission_ids: permissionIds,
+    });
+    if (error) throw error;
   },
 
   // ===== USER ROLES =====
@@ -330,25 +319,14 @@ export const rbacService = {
   },
 
   async setUserRoles(userId: string, roles: AppRole[]): Promise<void> {
-    // Remove all existing roles
-    const { error: deleteError } = await supabase
-      .from("user_roles")
-      .delete()
-      .eq("user_id", userId);
-
-    if (deleteError) throw deleteError;
-
-    // Add new roles
-    if (roles.length > 0) {
-      const { error: insertError } = await supabase
-        .from("user_roles")
-        .insert(roles.map(role => ({
-          user_id: userId,
-          role,
-        })));
-
-      if (insertError) throw insertError;
-    }
+    // RPC atômica: DELETE + INSERT dentro de uma transação SQL.
+    // Antes era um par DELETE/INSERT separado — se o INSERT falhasse após o
+    // DELETE bem-sucedido, o usuário perderia todos os papéis (janela de lockout).
+    const { error } = await supabase.rpc("rbac_set_user_roles", {
+      p_user_id: userId,
+      p_roles: roles,
+    });
+    if (error) throw error;
   },
 
   // ===== USER PERMISSIONS (computed) =====
