@@ -12,7 +12,6 @@ interface PullToRefreshProps {
 }
 
 export const PullToRefresh = ({ onRefresh, children, disabled }: PullToRefreshProps) => {
-  const [isRefreshing, setIsRefreshing] = useState(false);
   // Puxar e não saber o que aconteceu (sem rede, servidor fora) era o pior
   // caso: o indicador só sumia. Agora o resultado fica visível por um instante
   // e a falha oferece "tentar de novo" (etapa 57).
@@ -50,7 +49,7 @@ export const PullToRefresh = ({ onRefresh, children, disabled }: PullToRefreshPr
      }
   };
 
-  const { estado, atualizar, limparTemporizador } = useAtualizacao({ onRefresh, setPullDistance, haptic, threshold: THRESHOLD });
+  const { estado, atualizando: isRefreshing, atualizar } = useAtualizacao({ onRefresh, setPullDistance, haptic, threshold: THRESHOLD });
 
   const handleTouchEnd = async () => {
      if (pullDistance >= THRESHOLD) {
