@@ -21,8 +21,8 @@ const db = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
-    rpc: (nome: string) => {
-      state.calls.push({ op: "rpc", args: [nome] });
+    rpc: (nome: string, params?: any) => {
+      state.calls.push({ op: "rpc", args: [nome], params });
       const fila = state.rpcFilas.get(nome);
       return Promise.resolve(fila && fila.length ? fila.shift() : { data: null, error: null });
     },
@@ -82,74 +82,46 @@ describe("achievementsService", () => {
     await expect(achievementsService.hasAchievement("u1", "combo")).resolves.toBe(false);
   });
 
-  it("unlockAchievement não duplica conquista já obtida", async () => {
-    db.ler("user_achievements", { data: { id: "ua1" }, error: null });
-
-    const r = await achievementsService.unlockAchievement("u1", "combo_fogo_azul");
-
-    expect(r).toEqual({ success: false, alreadyUnlocked: true });
-    expect(db.state.calls.some((c: any) => c.op === "insert")).toBe(false);
-    expect(db.state.calls.some((c: any) => c.op === "rpc")).toBe(false);
-  });
-
-  it("unlockAchievement falha quando a conquista não existe", async () => {
-    db.ler("user_achievements", { data: null, error: null });
-    db.ler("achievements", { data: null, error: null });
-
-    const r = await achievementsService.unlockAchievement("u1", "inexistente");
-
-    expect(r).toEqual({ success: false });
-    expect(db.state.calls.some((c: any) => c.op === "insert")).toBe(false);
-  });
-
-  it("unlockAchievement desbloqueia, credita XP e moedas e notifica", async () => {
-    db.ler("user_achievements", { data: null, error: null }, { data: null, error: null });
-    db.ler("achievements", { data: conquista(), error: null });
-    db.ler("notifications", { data: null, error: null });
+  it("unlockAchievement pede decisao ao servidor e nao escreve direto", async () => {
+    db.lerRpc("unlock_achievement_secure", { data: { success: true, achievement: conquista() }, error: null });
 
     const r = await achievementsService.unlockAchievement("u1", "combo_fogo_azul");
 
     expect(r.success).toBe(true);
     expect(r.achievement?.id).toBe("a1");
 
-    const rpcs = db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.args[0]);
-    expect(rpcs).toEqual(["add_xp", "add_coins"]);
-
-    const notif = db.state.calls.find((c: any) => c.op === "insert" && c.tabela === "notifications");
-    expect(notif.args[0].message).toContain("Fogo Azul");
-    expect(notif.args[0].type).toBe("achievement_unlocked");
+    const rpc = db.state.calls.find((c: any) => c.op === "rpc");
+    expect(rpc.args[0]).toBe("unlock_achievement_secure");
+    expect(rpc.params).toEqual({ p_key: "combo_fogo_azul" });
+    expect(db.state.calls.some((c: any) => c.op === "insert")).toBe(false);
   });
 
-  it("unlockAchievement não chama RPC quando as recompensas são zero", async () => {
-    db.ler("user_achievements", { data: null, error: null }, { data: null, error: null });
-    db.ler("achievements", { data: conquista({ xp_reward: 0, coin_reward: 0 }), error: null });
-    db.ler("notifications", { data: null, error: null });
+  it("unlockAchievement devolve alreadyUnlocked quando o servidor ja tinha o fato", async () => {
+    db.lerRpc("unlock_achievement_secure", { data: { success: false, alreadyUnlocked: true }, error: null });
 
-    const r = await achievementsService.unlockAchievement("u1", "combo_fogo_azul");
-
-    expect(r.success).toBe(true);
-    expect(db.state.calls.some((c: any) => c.op === "rpc")).toBe(false);
+    await expect(achievementsService.unlockAchievement("u1", "combo_fogo_azul"))
+      .resolves.toEqual({ success: false, alreadyUnlocked: true });
   });
 
-  it("unlockAchievement falha se o crédito de XP falhar", async () => {
-    db.ler("user_achievements", { data: null, error: null }, { data: null, error: null });
-    db.ler("achievements", { data: conquista(), error: null });
-    db.lerRpc("add_xp", { data: null, error: new Error("rpc ruim") });
+  it("unlockAchievement nao desbloqueia quando a condicao nao foi atingida no servidor", async () => {
+    db.lerRpc("unlock_achievement_secure", { data: { success: false, reason: "condition_not_met" }, error: null });
 
-    const r = await achievementsService.unlockAchievement("u1", "combo_fogo_azul");
-
-    expect(r.success).toBe(false);
-    expect(db.state.calls.some((c: any) => c.op === "insert" && c.tabela === "notifications")).toBe(false);
+    await expect(achievementsService.unlockAchievement("u1", "combo_fogo_azul"))
+      .resolves.toEqual({ success: false });
   });
 
-  it("unlockAchievement falha se o insert do vínculo falhar", async () => {
-    db.ler("user_achievements", { data: null, error: null }, { data: null, error: new Error("duplicado") });
-    db.ler("achievements", { data: conquista(), error: null });
+  it("unlockAchievement nao desbloqueia chave desconhecida", async () => {
+    db.lerRpc("unlock_achievement_secure", { data: { success: false, reason: "unknown_achievement" }, error: null });
 
-    const r = await achievementsService.unlockAchievement("u1", "combo_fogo_azul");
+    await expect(achievementsService.unlockAchievement("u1", "inexistente"))
+      .resolves.toEqual({ success: false });
+  });
 
-    expect(r.success).toBe(false);
-    expect(db.state.calls.some((c: any) => c.op === "rpc")).toBe(false);
+  it("unlockAchievement devolve falha quando a RPC erra", async () => {
+    db.lerRpc("unlock_achievement_secure", { data: null, error: new Error("rpc ruim") });
+
+    await expect(achievementsService.unlockAchievement("u1", "combo_fogo_azul"))
+      .resolves.toEqual({ success: false });
   });
 
   it("checkComboAchievements ignora multiplicador abaixo de 2", async () => {
@@ -158,11 +130,15 @@ describe("achievementsService", () => {
   });
 
   it("checkComboAchievements tenta o maior combo primeiro", async () => {
-    db.ler("user_achievements", { data: { id: "ua" }, error: null });
-    await achievementsService.checkComboAchievements("u1", 4);
+    db.lerRpc("unlock_achievement_secure",
+      { data: { success: false, alreadyUnlocked: true }, error: null },
+      { data: { success: true, achievement: conquista({ key: "combo_fogo_azul" }) }, error: null });
 
-    const eqs = db.state.calls.filter((c: any) => c.op === "eq" && c.args[0] === "achievements.key").map((c: any) => c.args[1]);
-    expect(eqs).toEqual(["combo_inferno", "combo_fogo_azul", "combo_primeira_chama"]);
+    const ach = await achievementsService.checkComboAchievements("u1", 4);
+
+    expect(ach?.key).toBe("combo_fogo_azul");
+    const pedidas = db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.params?.p_key);
+    expect(pedidas).toEqual(["combo_inferno", "combo_fogo_azul"]);
   });
 
   it("checkStreakAchievements devolve null abaixo de 3 dias", async () => {
@@ -171,29 +147,30 @@ describe("achievementsService", () => {
   });
 
   it("checkStreakAchievements tenta o marco mais alto", async () => {
-    db.ler("user_achievements", { data: { id: "ua" }, error: null });
+    db.lerRpc("unlock_achievement_secure", { data: { success: false, alreadyUnlocked: true }, error: null });
     await achievementsService.checkStreakAchievements("u1", 30);
 
-    const keys = db.state.calls.filter((c: any) => c.op === "eq" && c.args[0] === "achievements.key").map((c: any) => c.args[1]);
+    const keys = db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.params?.p_key);
     expect(keys[0]).toBe("streak_30_days");
     expect(keys).not.toContain("streak_100_days");
   });
 
   it("checkTrailAchievements conta trilhas concluídas", async () => {
     db.ler("trail_enrollments", { data: null, error: null, count: 5 });
-    db.ler("user_achievements", { data: { id: "ua" }, error: null });
+    db.lerRpc("unlock_achievement_secure", { data: { success: false, alreadyUnlocked: true }, error: null },
+      { data: { success: true, achievement: conquista({ key: "trail_5_complete" }) }, error: null });
 
     await achievementsService.checkTrailAchievements("u1");
 
     const notCall = db.state.calls.find((c: any) => c.op === "not");
     expect(notCall.args).toEqual(["completed_at", "is", null]);
-    expect(db.state.calls.find((c: any) => c.op === "eq" && c.args[0] === "achievements.key").args)
-      .toEqual(["achievements.key", "trail_5_complete"]);
+    const pedidas = db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.params?.p_key);
+    expect(pedidas[0]).toBe("trail_5_complete");
   });
 
   it("checkKudosGivenAchievements usa from_user_id", async () => {
     db.ler("kudos", { data: null, error: null, count: 1 });
-    db.ler("user_achievements", { data: { id: "ua" }, error: null });
+    db.lerRpc("unlock_achievement_secure", { data: { success: true, achievement: conquista({ key: "kudos_first_given" }) }, error: null });
 
     await achievementsService.checkKudosGivenAchievements("u1");
 
@@ -212,12 +189,13 @@ describe("achievementsService", () => {
 
   it("checkQuestAchievements usa quests_completed do perfil", async () => {
     db.ler("profiles", { data: { quests_completed: 10 }, error: null });
-    db.ler("user_achievements", { data: { id: "ua" }, error: null });
+    db.lerRpc("unlock_achievement_secure", { data: { success: false, alreadyUnlocked: true }, error: null },
+      { data: { success: true, achievement: conquista({ key: "quest_10_complete" }) }, error: null });
 
     await achievementsService.checkQuestAchievements("u1");
 
-    expect(db.state.calls.find((c: any) => c.op === "eq" && c.args[0] === "achievements.key").args)
-      .toEqual(["achievements.key", "quest_10_complete"]);
+    const pedidas = db.state.calls.filter((c: any) => c.op === "rpc").map((c: any) => c.params?.p_key);
+    expect(pedidas[0]).toBe("quest_10_complete");
   });
 
   it("checkQuestAchievements sem perfil não tenta nada", async () => {

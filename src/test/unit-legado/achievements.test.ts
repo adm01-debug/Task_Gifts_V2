@@ -31,38 +31,28 @@ describe('achievementsService', () => {
   });
 
   describe('unlockAchievement', () => {
-    it('should award rewards and create notification if not already unlocked', async () => {
-      const userId = 'u1';
-      const achievementKey = 'test_ach';
-      const mockAchievement = { id: 'a1', key: achievementKey, name: 'Test', xp_reward: 100, coin_reward: 50 };
-      const mockProfile = { id: userId, xp: 0, coins: 0 };
+    it('grava o fato e credita pelo servidor quando a condicao e atendida', async () => {
+      const achievement = { id: 'a1', key: 'test_ach', name: 'Test', xp_reward: 100, coin_reward: 50 };
+      mockRpc.mockResolvedValueOnce({
+        data: { success: true, achievement },
+        error: null,
+      });
 
-      // hasAchievement check -> no data
-      mockMaybeSingle.mockResolvedValueOnce({ data: null, error: null });
-      // get achievement details
-      mockMaybeSingle.mockResolvedValueOnce({ data: mockAchievement, error: null });
-      // get profile details
-      mockMaybeSingle.mockResolvedValueOnce({ data: mockProfile, error: null });
-      
-      const result = await achievementsService.unlockAchievement(userId, achievementKey);
-      
+      const result = await achievementsService.unlockAchievement('u1', 'test_ach');
+
       expect(result.success).toBe(true);
-      expect(mockInsert).toHaveBeenCalledTimes(2); // 1 for user_achievement, 1 for notification
-            expect(mockRpc).toHaveBeenCalledWith("add_xp", {
-              p_user_id: userId,
-              p_kind: "achiev",
-              p_source_id: achievementKey,
-            });
-            expect(mockRpc).toHaveBeenCalledWith("add_coins", {
-              p_user_id: userId,
-              p_kind: "achiev",
-              p_source_id: achievementKey,
-            });
+      expect(result.achievement).toEqual(achievement);
+      expect(mockRpc).toHaveBeenCalledWith('unlock_achievement_secure', { p_key: 'test_ach' });
+      // o cliente nao escreve mais em user_achievements nem credita XP/moedas
+      expect(mockInsert).not.toHaveBeenCalled();
     });
 
-    it('should return alreadyUnlocked if already has it', async () => {
-      mockMaybeSingle.mockResolvedValueOnce({ data: { id: 'ua1' }, error: null });
-      
+    it('devolve alreadyUnlocked quando o servidor ja tinha o fato', async () => {
+      mockRpc.mockResolvedValueOnce({
+        data: { success: false, alreadyUnlocked: true },
+        error: null,
+      });
+
       const result = await achievementsService.unlockAchievement('u1', 'test_ach');
       expect(result.alreadyUnlocked).toBe(true);
     });
