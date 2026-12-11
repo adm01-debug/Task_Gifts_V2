@@ -36,11 +36,21 @@ BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = v_owner) THEN
       FOR v_grantee IN SELECT unnest(ARRAY['anon', 'authenticated']) LOOP
         IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = v_grantee) THEN
-          EXECUTE format(
-            'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public
-               REVOKE TRUNCATE, REFERENCES, TRIGGER ON TABLES FROM %I',
-            v_owner, v_grantee
-          );
+          -- `postgres` de projeto nao e superusuario nem membro de
+          -- `supabase_admin`: a ACL default desse role so muda com ele mesmo
+          -- logado. Sem este handler o ALTER aborta a migration inteira e o
+          -- REVOKE das tabelas ja existentes (acima) nao chega a valer.
+          BEGIN
+            EXECUTE format(
+              'ALTER DEFAULT PRIVILEGES FOR ROLE %I IN SCHEMA public
+                 REVOKE TRUNCATE, REFERENCES, TRIGGER ON TABLES FROM %I',
+              v_owner, v_grantee
+            );
+          EXCEPTION WHEN insufficient_privilege THEN
+            RAISE WARNING
+              'sem privilegio para ALTER DEFAULT PRIVILEGES FOR ROLE % -> %; aplicar como %',
+              v_owner, v_grantee, v_owner;
+          END;
         END IF;
       END LOOP;
     END IF;
