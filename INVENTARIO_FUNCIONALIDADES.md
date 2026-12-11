@@ -1,6 +1,13 @@
 # 📋 INVENTÁRIO COMPLETO DE FUNCIONALIDADES E FERRAMENTAS
 ## Sistema TaskGifts - Plataforma de Gamificação Corporativa
 
+> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes do restante do documento
+> As edge functions `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook`, `external-api` e
+> `external-webhook` listadas abaixo **foram removidas na PR #54** (2026-11-13, código morto ou
+> risco de segurança — sem autenticação). Não existem mais em `supabase/functions/`; não as
+> reconstrua achando que é trabalho parcial pendente. Ver `docs/prod-readiness.md` e
+> `docs/agentes/edge-functions.md` (inventário vivo).
+
 ---
 
 ## 🏗️ ARQUITETURA E STACK TECNOLÓGICO

@@ -9,11 +9,15 @@ Este repo tem feature completa e inalcançável em produção. Antes de afirmar 
 percorra o caminho inteiro: rota em `src/App.tsx` → entrada na UI → hook/service → edge na allowlist e
 deployada → tabela existente com RLS. Casos já confirmados:
 
-- **Bitrix24 é código órfão.** As três edges existem (`bitrix24-oauth`, `bitrix24-api`,
-  `bitrix24-webhook`), mas **não há nenhum chamador em `src/`** (grep por `bitrix24-`: zero) e
-  **não existe rota `/bitrix24`** — e `src/components/MobileDrawer.tsx:53` linka justamente para ela
-  ("CRM Bitrix24"). Link morto no menu mobile. Qualquer tarefa de Bitrix24 começa por decidir a rota,
-  não por mexer na edge.
+- **Bitrix24 é código órfão.** As três edges (`bitrix24-oauth`, `bitrix24-api`,
+  `bitrix24-webhook`) foram **removidas na PR #54** (sem autenticação, risco de segurança) e não
+  existem mais em `supabase/functions/`. Não reconstrua-as achando que é trabalho pendente — ver
+  `docs/prod-readiness.md`. O que resta é `src/services/positionsService.ts` (`createBitrixTaskScore`/
+  `getBitrixTaskScore`), código frontend órfão que grava direto em `task_scores`, **sem depender**
+  das edges removidas; **não há nenhum chamador em `src/`** (grep por `bitrix24-`: zero). A rota
+  `/bitrix24` também não existe — `src/components/MobileDrawer.tsx:53` linka justamente para ela
+  ("CRM Bitrix24"). Link morto no menu mobile. Qualquer tarefa de Bitrix24 começa por decidir se vale
+  a pena reconstruir a integração do zero, não por "recuperar" a edge removida.
 - **Allowlist/kill-switch de edge.** `VITE_DEPLOYED_EDGE_FUNCTIONS` e
   `localStorage["edge-skills:disabled"]` desligam chamadas **sem nenhum sinal** — nem request, nem log.
   Detalhe em `docs/agentes/edge-functions.md`.

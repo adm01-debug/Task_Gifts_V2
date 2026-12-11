@@ -385,7 +385,7 @@ Consolidado a partir dos 129 hooks + toda a cadeia de serviços que eles importa
 | `src/utils/formatters.ts` (49L) | ⬛ MORTO_OU_ABANDONADO | **0** | `grep -rn "@/utils/formatters" src/` → 0 resultados | Arquivo inteiro morto: `formatCurrency:8`, `formatNumber:18`, `formatDate:25`, `formatRelativeTime:33`. Duplica `formatNumber/formatDate/formatRelativeTime` que estão vivos dentro de `src/hooks/useI18n.ts:88-121`. |
 | `src/utils/validators.ts` (18L) | ⬛ MORTO_OU_ABANDONADO | **0** | `grep -rn "@/utils/validators" src/` → 0 resultados | `isValidEmail:8` e `isStrongPassword:17` nunca chamados. **Não há validação de força de senha em nenhum ponto do app.** |
 | `src/constants/texts.ts` (60L) | ⬛ MORTO_OU_ABANDONADO | **0** | `grep -rn "@/constants" src/` → 0 resultados | `DASHBOARD_TEXTS:5`, `COMMON_TEXTS:33`, `GAMIFICATION_TEXTS:51` — catálogo de strings criado e nunca adotado; textos ficaram hardcoded nos componentes. |
-| `src/types/charts.ts` (128L) | 🟨 IMPLEMENTADO_PARCIAL | 4 arquivos | `src/pages/BIDashboard.tsx:18`, `src/components/AnalyticsWidget.tsx:7` | 6 dos 13 tipos têm 0 importadores: `BitrixTimemanSettings:42`, `BitrixTimemanReport:50`, `BitrixUnreadCounters:60`, `BitrixChatInfo:67`, `BitrixUserStatus:78`, `ShopPurchaseRow:87`, `ProfileBasic:122`. Os 5 tipos `Bitrix*` sugerem integração Bitrix24 abandonada no front (existem edge functions `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook` em `supabase/functions/`). |
+| `src/types/charts.ts` (128L) | 🟨 IMPLEMENTADO_PARCIAL | 4 arquivos | `src/pages/BIDashboard.tsx:18`, `src/components/AnalyticsWidget.tsx:7` | 6 dos 13 tipos têm 0 importadores: `BitrixTimemanSettings:42`, `BitrixTimemanReport:50`, `BitrixUnreadCounters:60`, `BitrixChatInfo:67`, `BitrixUserStatus:78`, `ShopPurchaseRow:87`, `ProfileBasic:122`. Os 5 tipos `Bitrix*` sugerem integração Bitrix24 abandonada no front (as edge functions `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook` foram removidas na PR #54 — ver `docs/prod-readiness.md`). |
 | `src/types/goals.ts` (101L) | 🟨 IMPLEMENTADO_PARCIAL | 1 | `src/components/goals/GoalCard.tsx:12` importa `Goal`, `KeyResult` | `GoalUpdate:84` não é importado deste módulo — existe um `GoalUpdate` **concorrente** em `src/services/goalsService.ts:38`, que é o realmente usado (`goalsService.ts:261`). Dois tipos com o mesmo nome e definições separadas. |
 | `src/styles/accessibility.css` (134L) | ✅ IMPLEMENTADO_TOTAL | 1 | `src/index.css:2` → `@import './styles/accessibility.css'` | — |
 
@@ -822,8 +822,9 @@ importado por `src/lib/requestId.ts:19` e acionado em toda invocação de edge
 
 **Bitrix24**: `.env.example:11` declara `VITE_BITRIX_WEBHOOK_URL=https://promobrindes.bitrix24.com.br/rest/1/seu-webhook/`,
 mas **essa variável não existe em `.env`** e **nenhum arquivo deste lote a lê**. `positionsService.ts:451-488`
-apenas persiste `bitrix_task_id`/`source:'bitrix24'` em `task_scores`; a integração HTTP real, se houver,
-está nas edge functions `bitrix24-api` / `bitrix24-oauth` / `bitrix24-webhook`.
+apenas persiste `bitrix_task_id`/`source:'bitrix24'` em `task_scores`; a integração HTTP real
+estava nas edge functions `bitrix24-api` / `bitrix24-oauth` / `bitrix24-webhook`, **removidas na PR #54**
+(sem autenticação). Essas duas funções de `positionsService.ts` continuam órfãs e sem depender delas.
 
 ---
 
