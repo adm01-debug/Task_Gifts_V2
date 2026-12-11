@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e8e054f9dc4aa97e0318de9fc3017bf938345684",
+  "sha": "8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 14:02 UTC",
-  "files_total": 2226,
-  "code_files": 2099,
-  "code_lines": 354381
+  "generated_at": "2026-12-11 14:31 UTC",
+  "files_total": 2227,
+  "code_files": 2100,
+  "code_lines": 354426
  },
  "version": "1.3.2",
- "facts_hash": "08186d7dec0471d5",
+ "facts_hash": "cb8d716edf2dc6f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 869,
-   ".tsx": 828,
+   ".tsx": 829,
    ".sql": 366,
    ".mjs": 28,
    ".py": 5,
@@ -57328,7 +57328,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88524,
+   "lines": 88526,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58112,7 +58112,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 24026,
+   "lines": 24028,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -58507,8 +58507,8 @@
   },
   {
    "module": "src/test",
-   "files": 558,
-   "lines": 70141,
+   "files": 559,
+   "lines": 70182,
    "tables": [
     "enps_responses",
     "kudos",
@@ -97554,6 +97554,14 @@
    {
     "file": "src/test/celebracoesTiposReais.test.tsx",
     "name": "conta as celebracoes nos cartoes de estatistica"
+   },
+   {
+    "file": "src/test/celebrationManagerRewards.test.tsx",
+    "name": "CelebrationManager - envia a recompensa digitada"
+   },
+   {
+    "file": "src/test/celebrationManagerRewards.test.tsx",
+    "name": "inclui xp_reward e coin_reward customizados no payload de criacao"
    },
    {
     "file": "src/test/celebrationsService.test.ts",
@@ -152677,7 +152685,7 @@
   },
   "src/components/admin/CelebrationManager.tsx": {
    "path": "src/components/admin/CelebrationManager.tsx",
-   "lines": 310,
+   "lines": 312,
    "exports": [
     "function CelebrationManager"
    ],
@@ -172870,7 +172878,7 @@
   },
   "src/services/celebrationsService.ts": {
    "path": "src/services/celebrationsService.ts",
-   "lines": 199,
+   "lines": 201,
    "exports": [
     "interface Celebration",
     "interface CelebrationInsert",
@@ -182490,6 +182498,15 @@
     "gerenciador de celebracoes com os tipos reais",
     "rotula a celebracao de tempo de casa",
     "conta as celebracoes nos cartoes de estatistica"
+   ]
+  },
+  "src/test/celebrationManagerRewards.test.tsx": {
+   "path": "src/test/celebrationManagerRewards.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "CelebrationManager - envia a recompensa digitada",
+    "inclui xp_reward e coin_reward customizados no payload de criacao"
    ]
   },
   "src/test/celebrationsService.test.ts": {
@@ -196623,10 +196640,22 @@
   }
  },
  "git": {
-  "sha": "e8e054f9dc4aa97e0318de9fc3017bf938345684",
+  "sha": "8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8fd16fd",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(admin): CelebrationManager envia recompensa digitada + doc Admin/BI atualizada (#730)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/admin/CelebrationManager.tsx",
+     "src/services/celebrationsService.ts",
+     "src/test/celebrationManagerRewards.test.tsx"
+    ]
+   },
    {
     "sha": "e8e054f",
     "date": "2026-12-11",
@@ -196947,21 +196976,12 @@
      "src/test/rls.test.ts",
      "src/test/rpcAccess.test.ts"
     ]
-   },
-   {
-    "sha": "4a5be40",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)",
-    "files": [
-     "src/test/telasDiarias177.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    9
+    10
    ],
    [
     "docs/estado/06-integracoes.md",
@@ -196996,6 +197016,18 @@
     2
    ],
    [
+    "src/components/admin/CelebrationManager.tsx",
+    1
+   ],
+   [
+    "src/services/celebrationsService.ts",
+    1
+   ],
+   [
+    "src/test/celebrationManagerRewards.test.tsx",
+    1
+   ],
+   [
     "src/components/admin/PermissionsManager.tsx",
     1
    ],
@@ -197025,18 +197057,6 @@
    ],
    [
     "src/components/quiz/QuestionFormDialog.tsx",
-    1
-   ],
-   [
-    "src/test/questionFormDialogDepartamento.test.tsx",
-    1
-   ],
-   [
-    "docs/estado/09-validacao-e-errata.md",
-    1
-   ],
-   [
-    "docs/estado/01-paginas-e-rotas.md",
     1
    ]
   ]

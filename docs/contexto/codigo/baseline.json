@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e8e054f9dc4aa97e0318de9fc3017bf938345684",
+  "commit": "8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976",
   "branch": "main",
-  "data_commit": "2026-12-11T10:51:04-03:00",
+  "data_commit": "2026-12-11T11:21:30-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8fd16fd",
+    "data": "2026-12-11",
+    "assunto": "fix(admin): CelebrationManager envia recompensa digitada + doc Admin/BI atualizada (#730)"
+   },
    {
     "sha": "e8e054f",
     "data": "2026-12-11",
@@ -126,22 +131,17 @@
     "sha": "8771a56",
     "data": "2026-12-10",
     "assunto": "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)"
-   },
-   {
-    "sha": "f97bc16",
-    "data": "2026-12-10",
-    "assunto": "fix(ligas): XP semanal calculado no servidor (#701)"
    }
   ],
-  "arquivos_mudados_7d": 2267,
+  "arquivos_mudados_7d": 2268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 173
+    "mudancas": 172
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 137
+    "mudancas": 132
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,19 +149,15 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 43
-   },
-   {
-    "pasta": "src/components/manager",
     "mudancas": 42
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 39
+    "pasta": "src/components/manager",
+    "mudancas": 38
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 34
+    "pasta": "src/components/mobile",
+    "mudancas": 38
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -169,30 +165,34 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 32
-   },
-   {
-    "pasta": "src/components/prediction",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/engagement",
     "mudancas": 29
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 28
+    "pasta": "src/components/prediction",
+    "mudancas": 29
    },
    {
     "pasta": "src/components/quiz",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "src/test/unit-legado",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/campaigns",
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/tests/unit",
     "mudancas": 22
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/App.tsx",
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/index.css",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,15 +254,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/NotificationCenter.tsx",
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 9
    },
    {
@@ -274,15 +270,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/admin/ENPSTrendChart.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/admin/PositionsManager.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/manager/TeamCompetencyDashboard.tsx",
     "mudancas": 8
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/Duels.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2215,
-  "arquivos_codigo": 1727,
-  "linhas_codigo": 303374,
+  "arquivos_total": 2216,
+  "arquivos_codigo": 1728,
+  "linhas_codigo": 303419,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 348,
   "cron_jobs": 42,
-  "testes": 587,
+  "testes": 588,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88524
+   "linhas": 88526
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,15 +424,15 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24026
+   "linhas": 24028
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 558,
-   "linhas": 70141
+   "arquivos": 559,
+   "linhas": 70182
   },
   "src/types": {
    "arquivos": 2,
