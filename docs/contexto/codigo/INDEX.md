@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2a1970237675d3bb8deb1939292fd029a4fcd22` (2026-12-10T23:46:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10bcba6b20d48ca99200eec33e157e557592a604` (2026-12-11T00:34:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2211 |
 | arquivos_codigo | 1723 |
-| linhas_codigo | 303024 |
+| linhas_codigo | 303072 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -301,7 +301,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14276 nós · 37995 arestas · 1006 comunidades · grafo do commit `a2a19702`
+- 14276 nós · 37995 arestas · 1006 comunidades · grafo do commit `10bcba6b`
 - comunidades maiores: lucide-react (342), button.tsx (290), CardHeader (243), vitest (231), MobileDrawer.tsx (134), ref_node_fs (133), trackEventos.ts (119), PageShell.tsx (111), @tanstack/react-query (111), cn (110), App.tsx (109), react (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -309,10 +309,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/03-hooks-services-lib.md (30)
 - docs/estado/02-componentes.md (20)
-- src/pages/Shop.tsx (20)
+- src/pages/Shop.tsx (19)
 - src/App.tsx (18)
-- src/pages/Checkins.tsx (17)
 - src/components/GlobalSearch.tsx (16)
+- src/pages/Checkins.tsx (16)
 - src/components/mobile/MobileBottomNav.tsx (15)
 - src/components/MobileDrawer.tsx (14)
 - src/components/navigation/PageShell.tsx (14)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `10bcba6` fix(ui): indicador de atualizacao por gesto volta a girar (#714)
 - 2026-12-10 `a2a1970` fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)
 - 2026-12-10 `898770e` fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)
 - 2026-12-10 `dbf52d9` fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `062a6d1` fix(trilhas): gestor tambem ve quando a recomendacao saiu da heuristica (#703)
 - 2026-12-09 `46b49c2` fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)
 - 2026-12-09 `4a5be40` test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)
-- 2026-12-09 `8e60067` docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a2a1970237675d3bb8deb1939292fd029a4fcd22",
+  "sha": "10bcba6b20d48ca99200eec33e157e557592a604",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 02:55 UTC",
+  "generated_at": "2026-12-11 03:42 UTC",
   "files_total": 2222,
   "code_files": 2095,
-  "code_lines": 354031
+  "code_lines": 354079
  },
  "version": "1.3.2",
- "facts_hash": "cfa15441bd519d32",
+ "facts_hash": "0238ebf7c0fdfbfe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57328,7 +57328,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88446,
+   "lines": 88450,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58508,7 +58508,7 @@
   {
    "module": "src/test",
    "files": 554,
-   "lines": 69892,
+   "lines": 69936,
    "tables": [
     "enps_responses",
     "kudos",
@@ -108203,6 +108203,18 @@
     "name": "tentar de novo depois da falha volta a chamar a atualização"
    },
    {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "PullToRefresh gira o indicador enquanto busca (regressao)"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "fica atualizando durante a busca e para quando ela termina"
+   },
+   {
+    "file": "src/test/pullToRefreshResultado.test.tsx",
+    "name": "para o indicador tambem quando a busca falha"
+   },
+   {
     "file": "src/test/pulseSurveysService.test.ts",
     "name": "pulseSurveysService — sessão"
    },
@@ -156039,7 +156051,7 @@
   },
   "src/components/mobile/PullToRefresh.tsx": {
    "path": "src/components/mobile/PullToRefresh.tsx",
-   "lines": 128,
+   "lines": 127,
    "exports": [
     "const PullToRefresh"
    ],
@@ -156143,7 +156155,7 @@
   },
   "src/components/mobile/useAtualizacao.ts": {
    "path": "src/components/mobile/useAtualizacao.ts",
-   "lines": 68,
+   "lines": 73,
    "exports": [
     "type EstadoAtualizacao",
     "const useAtualizacao"
@@ -187279,7 +187291,7 @@
   },
   "src/test/pullToRefreshResultado.test.tsx": {
    "path": "src/test/pullToRefreshResultado.test.tsx",
-   "lines": 91,
+   "lines": 135,
    "is_test": true,
    "rule_comments": [
     "gesto é coberto pela regra em si: o hook de atualização que ele aciona."
@@ -187289,7 +187301,10 @@
     "falha na atualização aparece com opção de tentar de novo",
     "sucesso confirma que a página foi atualizada",
     "o indicador de confirmação some sozinho depois de um instante",
-    "tentar de novo depois da falha volta a chamar a atualização"
+    "tentar de novo depois da falha volta a chamar a atualização",
+    "PullToRefresh gira o indicador enquanto busca (regressao)",
+    "fica atualizando durante a busca e para quando ela termina",
+    "para o indicador tambem quando a busca falha"
    ]
   },
   "src/test/pulseSurveysService.test.ts": {
@@ -196499,10 +196514,21 @@
   }
  },
  "git": {
-  "sha": "a2a1970237675d3bb8deb1939292fd029a4fcd22",
+  "sha": "10bcba6b20d48ca99200eec33e157e557592a604",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "10bcba6",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(ui): indicador de atualizacao por gesto volta a girar (#714)",
+    "files": [
+     "src/components/mobile/PullToRefresh.tsx",
+     "src/components/mobile/useAtualizacao.ts",
+     "src/test/pullToRefreshResultado.test.tsx"
+    ]
+   },
    {
     "sha": "a2a1970",
     "date": "2026-12-10",
@@ -196838,20 +196864,6 @@
      "src/test/avatarService.test.ts",
      "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql"
     ]
-   },
-   {
-    "sha": "e467eee",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(ligas): fechamento semanal aplica promocao e rebaixamento no servidor (#657)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "scripts/db-tests/esquema-liga.sql",
-     "scripts/db-tests/liga-fechamento.sql",
-     "scripts/db-tests/rodar.sh",
-     "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -196866,10 +196878,6 @@
    [
     "supabase/functions/trail-recommendations/index.ts",
     4
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
-    3
    ],
    [
     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
@@ -196900,6 +196908,22 @@
     2
    ],
    [
+    "docs/estado/03-hooks-services-lib.md",
+    2
+   ],
+   [
+    "src/components/mobile/PullToRefresh.tsx",
+    1
+   ],
+   [
+    "src/components/mobile/useAtualizacao.ts",
+    1
+   ],
+   [
+    "src/test/pullToRefreshResultado.test.tsx",
+    1
+   ],
+   [
     "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
     1
    ],
@@ -196921,18 +196945,6 @@
    ],
    [
     "src/services/trailsService.ts",
-    1
-   ],
-   [
-    "src/test/autoChallengesService.test.ts",
-    1
-   ],
-   [
-    "src/test/missionsService.test.ts",
-    1
-   ],
-   [
-    "src/test/onboardingService.test.ts",
     1
    ]
   ]

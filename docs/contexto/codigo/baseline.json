@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a2a1970237675d3bb8deb1939292fd029a4fcd22",
+  "commit": "10bcba6b20d48ca99200eec33e157e557592a604",
   "branch": "main",
-  "data_commit": "2026-12-10T23:46:14-03:00",
+  "data_commit": "2026-12-11T00:34:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "10bcba6",
+    "data": "2026-12-11",
+    "assunto": "fix(ui): indicador de atualizacao por gesto volta a girar (#714)"
+   },
    {
     "sha": "a2a1970",
     "data": "2026-12-10",
@@ -126,22 +131,17 @@
     "sha": "eb23d27",
     "data": "2026-12-09",
     "assunto": "docs(pendencias): item 2 fechado — XP semanal nao e mais escrito pelo cliente (#689)"
-   },
-   {
-    "sha": "b132498",
-    "data": "2026-12-09",
-    "assunto": "feat(duelos): encerra e paga o premio no servidor (#650)"
    }
   ],
   "arquivos_mudados_7d": 2268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 269
+    "mudancas": 264
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 163
+    "mudancas": 160
    },
    {
     "pasta": "src/components/security",
@@ -149,18 +149,18 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 61
+    "mudancas": 59
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 45
+    "pasta": "src/components/mobile",
+    "mudancas": 46
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/engagement",
     "mudancas": 44
    },
    {
@@ -169,19 +169,19 @@
    },
    {
     "pasta": "src/components/quiz",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/components/prediction",
-    "mudancas": 39
+    "mudancas": 37
    },
    {
     "pasta": "src/components/shop-admin",
-    "mudancas": 34
+    "mudancas": 32
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -207,18 +207,18 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 18
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 17
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 16
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 16
    },
    {
@@ -266,14 +266,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/components/PeerRecognition.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/admin/SurveyCreator.tsx",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
@@ -294,7 +286,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/admin/ENPSDashboard.tsx",
+    "arquivo": "src/components/PeerRecognition.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/admin/ENPSTrendChart.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 10
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2211,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303024,
+  "linhas_codigo": 303072,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88446
+   "linhas": 88450
   },
   "src/constants": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 554,
-   "linhas": 69892
+   "linhas": 69936
   },
   "src/types": {
    "arquivos": 2,

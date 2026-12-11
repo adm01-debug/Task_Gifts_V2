@@ -254,7 +254,7 @@
    "hooks_exportados": [
     "useAtualizacao"
    ],
-   "linhas": 68,
+   "linhas": 73,
    "dominio": "components/mobile",
    "tabelas": [],
    "rpcs": [],
@@ -262,7 +262,8 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
-    "useRef"
+    "useRef",
+    "useState"
    ],
    "canais_realtime": [],
    "usado_por": 1,

@@ -3471,12 +3471,12 @@
   {
    "arquivo": "src/test/pullToRefreshResultado.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 135,
    "testa": [
     "src/components/accessibility/index.ts",
     "src/components/mobile/useAtualizacao.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/test/pulseSurveysService.test.ts",

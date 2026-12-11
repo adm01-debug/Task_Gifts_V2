@@ -4024,7 +4024,7 @@
     "PullToRefresh"
    ],
    "export_default": null,
-   "linhas": 128,
+   "linhas": 127,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useAtualizacao",
