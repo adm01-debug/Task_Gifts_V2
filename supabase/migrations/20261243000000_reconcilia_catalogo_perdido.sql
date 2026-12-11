@@ -290,7 +290,7 @@ WHERE NOT EXISTS (
 
 -- 13. Benchmarks de clima (20251225223108)
 INSERT INTO public.climate_benchmarks (pillar, industry, company_size, region, average_score, top_quartile_score, top_10_percent_score, sample_size, period)
-SELECT v.pillar, v.industry, v.company_size, v.region, v.average_score, v.top_quartile_score, v.top_10_percent_score, v.sample_size, v.period
+SELECT v.pillar::public.climate_pillar, v.industry, v.company_size, v.region, v.average_score, v.top_quartile_score, v.top_10_percent_score, v.sample_size, v.period
 FROM (VALUES
   ('recognition', 'general', 'all', 'brazil', 72.0, 82.0, 90.0, 1500, '2024-Q4'),
   ('autonomy', 'general', 'all', 'brazil', 69.0, 79.0, 87.0, 1500, '2024-Q4'),
@@ -315,5 +315,5 @@ FROM (VALUES
 ) AS v(pillar, industry, company_size, region, average_score, top_quartile_score, top_10_percent_score, sample_size, period)
 WHERE NOT EXISTS (
   SELECT 1 FROM public.climate_benchmarks b
-  WHERE b.pillar = v.pillar AND b.industry = v.industry AND b.period = v.period
+  WHERE b.pillar::text = v.pillar AND b.industry = v.industry AND b.period = v.period
 );
