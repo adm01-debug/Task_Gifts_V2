@@ -16191,7 +16191,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 559,
+   "testes": 560,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -16255,7 +16255,7 @@
    "modulo": "utils",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 152,
+   "linhas": 172,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

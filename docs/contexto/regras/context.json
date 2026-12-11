@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976",
+  "sha": "bb4a51b35ed650cc56c5201af751fa218e21f122",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 14:31 UTC",
-  "files_total": 2227,
-  "code_files": 2100,
-  "code_lines": 354426
+  "generated_at": "2026-12-11 14:51 UTC",
+  "files_total": 2228,
+  "code_files": 2101,
+  "code_lines": 354484
  },
  "version": "1.3.2",
- "facts_hash": "cb8d716edf2dc6f1",
+ "facts_hash": "a7f80561c6a1167c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 869,
+   ".ts": 870,
    ".tsx": 829,
    ".sql": 366,
    ".mjs": 28,
@@ -58507,8 +58507,8 @@
   },
   {
    "module": "src/test",
-   "files": 559,
-   "lines": 70182,
+   "files": 560,
+   "lines": 70220,
    "tables": [
     "enps_responses",
     "kudos",
@@ -58555,6 +58555,7 @@
     "src/lib",
     "src/pages",
     "src/services",
+    "src/utils",
     "supabase/functions"
    ],
    "file_list": [
@@ -58664,10 +58665,10 @@
   {
    "module": "src/utils",
    "files": 3,
-   "lines": 152,
+   "lines": 172,
    "tables": [],
    "exports": [
-    "colorContrast.ts: getContrastRatio, meetsWCAG_AA, hexToHslString",
+    "colorContrast.ts: getContrastRatio, meetsWCAG_AA, hexToHslString, toHexColor",
     "formatters.ts: formatCurrency, formatNumber, formatDate, formatRelativeTime",
     "validators.ts: isValidEmail, isStrongPassword"
    ],
@@ -98354,6 +98355,22 @@
    {
     "file": "src/test/codigoSuporte192.test.tsx",
     "name": "codigo curto tem 8 caracteres sem hifens"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "toHexColor - normaliza cor do banco para o input type=color"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l)"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "mantem um hex ja valido inalterado"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "usa o fallback quando o valor e nulo ou irreconhecivel"
    },
    {
     "file": "src/test/comboService.test.ts",
@@ -182827,6 +182844,17 @@
     "codigo curto tem 8 caracteres sem hifens"
    ]
   },
+  "src/test/colorContrastRoundTrip.test.ts": {
+   "path": "src/test/colorContrastRoundTrip.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "toHexColor - normaliza cor do banco para o input type=color",
+    "converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l)",
+    "mantem um hex ja valido inalterado",
+    "usa o fallback quando o valor e nulo ou irreconhecivel"
+   ]
+  },
   "src/test/comboService.test.ts": {
    "path": "src/test/comboService.test.ts",
    "lines": 155,
@@ -191230,11 +191258,12 @@
   },
   "src/utils/colorContrast.ts": {
    "path": "src/utils/colorContrast.ts",
-   "lines": 83,
+   "lines": 103,
    "exports": [
     "function getContrastRatio",
     "function meetsWCAG_AA",
-    "function hexToHslString"
+    "function hexToHslString",
+    "function toHexColor"
    ],
    "doc": "WCAG 2.1 color contrast utilities. Colors accepted as HEX (#RRGGBB) or HSL string (\"H S% L%\")."
   },
@@ -196640,10 +196669,22 @@
   }
  },
  "git": {
-  "sha": "8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976",
+  "sha": "bb4a51b35ed650cc56c5201af751fa218e21f122",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "bb4a51b",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/test/colorContrastRoundTrip.test.ts",
+     "src/utils/colorContrast.ts"
+    ]
+   },
    {
     "sha": "8fd16fd",
     "date": "2026-12-11",
@@ -196966,22 +197007,12 @@
      "src/test/trailRecommendationsFonte.test.tsx",
      "supabase/functions/_shared/contracts/trail-recommendations.ts"
     ]
-   },
-   {
-    "sha": "46b49c2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(rls): RLS_TESTS_REQUIRED=1 passa a falhar quando o env real falta (#700)",
-    "files": [
-     "src/test/rls.test.ts",
-     "src/test/rpcAccess.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    10
+    11
    ],
    [
     "docs/estado/06-integracoes.md",
@@ -197016,6 +197047,18 @@
     2
    ],
    [
+    "src/components/admin/OrganizationSettings.tsx",
+    1
+   ],
+   [
+    "src/test/colorContrastRoundTrip.test.ts",
+    1
+   ],
+   [
+    "src/utils/colorContrast.ts",
+    1
+   ],
+   [
     "src/components/admin/CelebrationManager.tsx",
     1
    ],
@@ -197045,18 +197088,6 @@
    ],
    [
     "src/components/AttendanceModule.tsx",
-    1
-   ],
-   [
-    "src/test/attendanceModuleRelogioVivo.test.tsx",
-    1
-   ],
-   [
-    "scripts/climate-sql-check/run.sh",
-    1
-   ],
-   [
-    "src/components/quiz/QuestionFormDialog.tsx",
     1
    ]
   ]

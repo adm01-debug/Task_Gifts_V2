@@ -8970,10 +8970,11 @@
    "exports": [
     "getContrastRatio",
     "hexToHslString",
-    "meetsWCAG_AA"
+    "meetsWCAG_AA",
+    "toHexColor"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 103,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8987,7 +8988,7 @@
     "components/admin",
     "components/theme"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976",
+  "commit": "bb4a51b35ed650cc56c5201af751fa218e21f122",
   "branch": "main",
-  "data_commit": "2026-12-11T11:21:30-03:00",
+  "data_commit": "2026-12-11T11:43:27-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb4a51b",
+    "data": "2026-12-11",
+    "assunto": "fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)"
+   },
    {
     "sha": "8fd16fd",
     "data": "2026-12-11",
@@ -126,74 +131,69 @@
     "sha": "bbdae69",
     "data": "2026-12-10",
     "assunto": "feat(banco): restaura catalogo de referencia perdido no rebuild (#705)"
-   },
-   {
-    "sha": "8771a56",
-    "data": "2026-12-10",
-    "assunto": "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)"
    }
   ],
-  "arquivos_mudados_7d": 2268,
+  "arquivos_mudados_7d": 2269,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 172
+    "mudancas": 146
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 132
+    "mudancas": 119
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 42
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 38
-   },
-   {
     "pasta": "src/components/mobile",
-    "mudancas": 38
+    "mudancas": 36
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 32
    },
    {
-    "pasta": "src/components/navigation",
+    "pasta": "docs/estado/02-componentes.md",
     "mudancas": 31
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
+    "pasta": "src/components/navigation",
     "mudancas": 30
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 29
+    "pasta": "src/components/security",
+    "mudancas": 30
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/components/manager",
     "mudancas": 29
-   },
-   {
-    "pasta": "src/components/quiz",
-    "mudancas": 26
    },
    {
     "pasta": "src/test/unit-legado",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "src/components/prediction",
     "mudancas": 25
+   },
+   {
+    "pasta": "src/components/engagement",
+    "mudancas": 24
    },
    {
     "pasta": "src/tests/unit",
     "mudancas": 22
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 21
+   },
+   {
+    "pasta": "src/components/sidebar",
+    "mudancas": 20
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "src/App.tsx",
@@ -215,30 +215,10 @@
    },
    {
     "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/index.css",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 11
    },
    {
@@ -250,7 +230,23 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/index.css",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 10
    },
    {
@@ -258,27 +254,11 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/IncidentMetrics.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/PersonalStats.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/NotificationCenter.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/admin/ENPSTrendChart.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 8
    },
    {
@@ -294,8 +274,28 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/IncidentMetrics.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/PersonalStats.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "src/services/missionsService.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/NotificationCenter.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/Providers.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2216,
-  "arquivos_codigo": 1728,
-  "linhas_codigo": 303419,
+  "arquivos_total": 2217,
+  "arquivos_codigo": 1729,
+  "linhas_codigo": 303477,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 348,
   "cron_jobs": 42,
-  "testes": 588,
+  "testes": 589,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 559,
-   "linhas": 70182
+   "arquivos": 560,
+   "linhas": 70220
   },
   "src/types": {
    "arquivos": 2,
@@ -440,7 +440,7 @@
   },
   "src/utils": {
    "arquivos": 3,
-   "linhas": 152
+   "linhas": 172
   },
   "supabase/functions": {
    "arquivos": 73,

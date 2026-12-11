@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8fd16fdd6a99eb1538d9a004fc9d9b9ea6cf8976` (2026-12-11T11:21:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bb4a51b35ed650cc56c5201af751fa218e21f122` (2026-12-11T11:43:27-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1696), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1697), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2216 |
-| arquivos_codigo | 1728 |
-| linhas_codigo | 303419 |
+| arquivos_total | 2217 |
+| arquivos_codigo | 1729 |
+| linhas_codigo | 303477 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 246 |
 | migrations | 348 |
 | cron_jobs | 42 |
-| testes | 588 |
+| testes | 589 |
 | workflows | 7 |
 | scripts | 39 |
 | docs_md | 68 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (465), src/pages (89), src/contexts (6)
 - hooks: src/hooks (152), src/components (21), src/contexts (6)
 - servicos_logica: src/lib (149), src/services (109), src/integrations (3)
-- testes: co-localizado (*.test) (561), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (562), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (16), scripts/ci (7), scripts/db-audit (4)
@@ -301,27 +301,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14289 nós · 38028 arestas · 1022 comunidades · grafo do commit `8fd16fdd`
-- comunidades maiores: lucide-react (296), button.tsx (292), Badge (238), @tanstack/react-query (233), vitest (187), react-router-dom (173), badge.tsx (167), trackEventos.ts (144), cn (142), Shop.tsx (129), App.tsx (119), client.ts (106)
+- 14292 nós · 38038 arestas · 1012 comunidades · grafo do commit `bb4a51b3`
+- comunidades maiores: lucide-react (396), Button (317), react (205), vitest (196), select.tsx (180), cn (136), ref_node_fs (136), AdminPanel.tsx (128), button.tsx (119), App.tsx (110), react-router-dom (106), MobileBottomNav.tsx (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/03-hooks-services-lib.md (32)
-- docs/estado/02-componentes.md (30)
+- docs/estado/02-componentes.md (31)
 - src/App.tsx (18)
 - src/components/GlobalSearch.tsx (14)
-- src/pages/Shop.tsx (13)
-- src/components/mobile/MobileBottomNav.tsx (11)
-- src/components/navigation/PageShell.tsx (11)
-- src/index.css (11)
+- src/pages/Shop.tsx (12)
 - src/integrations/supabase/types.ts (11)
-- src/pages/Checkins.tsx (11)
-- src/pages/Profile.tsx (11)
 - docs/pendencias/_ordem.md (10)
 - package.json (10)
-- src/components/MobileDrawer.tsx (10)
+- src/components/mobile/MobileBottomNav.tsx (10)
+- src/components/navigation/PageShell.tsx (10)
+- src/index.css (10)
+- src/pages/Checkins.tsx (10)
+- src/pages/Profile.tsx (10)
 - src/services/profilesService.ts (10)
+- src/components/MobileDrawer.tsx (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `bb4a51b` fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)
 - 2026-12-11 `8fd16fd` fix(admin): CelebrationManager envia recompensa digitada + doc Admin/BI atualizada (#730)
 - 2026-12-11 `e8e054f` fix(admin): PermissionsManager reverte toggle quando mutation falha (#729)
 - 2026-12-11 `c0a7cf1` fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `d7643ff` chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)
 - 2026-12-11 `bf8dbda` chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)
 - 2026-12-11 `5377078` fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)
-- 2026-12-11 `6a3b580` fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

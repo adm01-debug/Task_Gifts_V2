@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 588,
+ "total": 589,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 576
+  "unit": 577
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 561
+   "arquivos": 562
   },
   {
    "padrao": "outro",
@@ -1365,6 +1365,15 @@
     "src/lib/reportError.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/test/colorContrastRoundTrip.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/utils/colorContrast.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/comboService.test.ts",
@@ -5907,6 +5916,7 @@
   "src/services/webauthnService.ts": 1,
   "src/services/weeklyChallengesService.ts": 2,
   "src/services/xpBalancingService.ts": 3,
+  "src/utils/colorContrast.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/index.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/types.ts": 2,
