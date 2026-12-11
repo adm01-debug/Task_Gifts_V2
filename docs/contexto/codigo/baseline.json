@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "22610895601463d78173f7ffc6c04cb7cef3fb19",
+  "commit": "ccdee3a0eb166979129085a020b7958bb44aa485",
   "branch": "main",
-  "data_commit": "2026-12-11T12:02:18-03:00",
+  "data_commit": "2026-12-11T12:35:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ccdee3a",
+    "data": "2026-12-11",
+    "assunto": "fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)"
+   },
    {
     "sha": "2261089",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "b140e54",
     "data": "2026-12-10",
     "assunto": "fix(banco): catalogo da raspadinha deixa de ser publico (#709)"
-   },
-   {
-    "sha": "e5d5c59",
-    "data": "2026-12-10",
-    "assunto": "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)"
    }
   ],
-  "arquivos_mudados_7d": 2269,
+  "arquivos_mudados_7d": 2271,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,18 +153,18 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 32
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 30
+    "pasta": "src/components/security",
+    "mudancas": 31
    },
    {
-    "pasta": "src/components/security",
+    "pasta": "src/components/navigation",
     "mudancas": 30
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2217,
-  "arquivos_codigo": 1729,
-  "linhas_codigo": 303483,
+  "arquivos_total": 2219,
+  "arquivos_codigo": 1731,
+  "linhas_codigo": 303622,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 348,
   "cron_jobs": 42,
-  "testes": 589,
+  "testes": 590,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88532
+   "linhas": 88527
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 154,
-   "linhas": 17736
+   "linhas": 17743
   },
   "src/i18n": {
    "arquivos": 2,
@@ -411,8 +411,8 @@
    "linhas": 13530
   },
   "src/lib": {
-   "arquivos": 149,
-   "linhas": 25423
+   "arquivos": 150,
+   "linhas": 25454
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 560,
-   "linhas": 70220
+   "arquivos": 561,
+   "linhas": 70326
   },
   "src/types": {
    "arquivos": 2,

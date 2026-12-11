@@ -4259,7 +4259,7 @@
    "hooks_exportados": [
     "useSecurityPushNotifications"
    ],
-   "linhas": 221,
+   "linhas": 228,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4282,7 +4282,7 @@
     "src/components/security/SecurityNotificationsToggle.tsx",
     "src/pages/SecurityDashboard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useSEO.ts",

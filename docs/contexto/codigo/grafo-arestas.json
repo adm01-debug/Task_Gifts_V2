@@ -3230,7 +3230,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/switch.tsx",
    "src/hooks/useSecurityPushNotifications.ts",
-   "src/services/loggingService.ts"
+   "src/lib/securityNotificationPrefs.ts"
   ],
   "src/components/security/SecurityOverviewTab.tsx": [
    "src/components/ui/badge.tsx",
@@ -4392,7 +4392,8 @@
    "src/hooks/usePushDevice.ts",
    "src/hooks/usePushNotifications.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/pushDevices.ts"
+   "src/lib/pushDevices.ts",
+   "src/lib/securityNotificationPrefs.ts"
   ],
   "src/hooks/useSequenceGame.ts": [
    "src/hooks/useAuth.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `22610895601463d78173f7ffc6c04cb7cef3fb19` (2026-12-11T12:02:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ccdee3a0eb166979129085a020b7958bb44aa485` (2026-12-11T12:35:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1697), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1699), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2217 |
-| arquivos_codigo | 1729 |
-| linhas_codigo | 303483 |
+| arquivos_total | 2219 |
+| arquivos_codigo | 1731 |
+| linhas_codigo | 303622 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 246 |
 | migrations | 348 |
 | cron_jobs | 42 |
-| testes | 589 |
+| testes | 590 |
 | workflows | 7 |
 | scripts | 39 |
 | docs_md | 68 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (81), src/components (2)
 - componentes: src/components (465), src/pages (89), src/contexts (6)
 - hooks: src/hooks (152), src/components (21), src/contexts (6)
-- servicos_logica: src/lib (149), src/services (109), src/integrations (3)
-- testes: co-localizado (*.test) (562), outro (14), co-localizado (__tests__) (6)
+- servicos_logica: src/lib (150), src/services (109), src/integrations (3)
+- testes: co-localizado (*.test) (563), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (16), scripts/ci (7), scripts/db-audit (4)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 71 | 30 | 2 | 11 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 10 |
 | hooks | 0 | 0 | 152 | 548 | 10 | 163 |
-| lib | 0 | 0 | 148 | 534 | 15 | 180 |
+| lib | 0 | 0 | 149 | 534 | 15 | 180 |
 | pages | 12 | 81 | 89 | 561 | 15 | 184 |
 | services | 0 | 0 | 106 | 8 | 9 | 171 |
 | stories | 0 | 0 | 30 | 534 | 14 | 180 |
@@ -301,13 +301,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14292 nós · 38038 arestas · 1012 comunidades · grafo do commit `22610895`
-- comunidades maiores: lucide-react (396), Button (317), react (205), vitest (196), select.tsx (180), cn (136), ref_node_fs (136), AdminPanel.tsx (128), button.tsx (119), App.tsx (110), react-router-dom (106), MobileBottomNav.tsx (102)
+- 14300 nós · 38057 arestas · 1034 comunidades · grafo do commit `ccdee3a0`
+- comunidades maiores: lucide-react (414), react (292), vitest (204), AdminPanel.tsx (137), ref_node_fs (136), useAuth (127), useProfiles.ts (126), Shop.tsx (123), navigation/index.ts (122), routeChunks.ts (116), cn (112), Mentoria.tsx (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (32)
+- docs/estado/02-componentes.md (33)
 - docs/estado/03-hooks-services-lib.md (32)
 - src/App.tsx (18)
 - src/components/GlobalSearch.tsx (14)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `ccdee3a` fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)
 - 2026-12-11 `2261089` fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)
 - 2026-12-11 `bb4a51b` fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)
 - 2026-12-11 `8fd16fd` fix(admin): CelebrationManager envia recompensa digitada + doc Admin/BI atualizada (#730)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `7e2c603` chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)
 - 2026-12-11 `e9080e4` chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)
 - 2026-12-11 `d7643ff` chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)
-- 2026-12-11 `bf8dbda` chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

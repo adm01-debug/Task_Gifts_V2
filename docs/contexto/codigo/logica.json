@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 267,
+ "total": 268,
  "por_camada": {
   "integrations": 3,
-  "lib": 149,
+  "lib": 150,
   "python": 3,
   "services": 109,
   "utils": 3
@@ -4232,6 +4232,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/securityNotificationPrefs.ts",
+   "camada": "lib",
+   "exports": [
+    "DEFAULT_SECURITY_NOTIFICATION_PREFS",
+    "SECURITY_NOTIFICATION_PREFS_KEY",
+    "SecurityNotificationPrefs",
+    "getSecurityNotificationPrefs"
+   ],
+   "export_default": null,
+   "linhas": 31,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/security",
+    "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/semanaLiga.ts",
    "camada": "lib",
    "exports": [
@@ -7029,7 +7056,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 116,
+   "usado_por": 115,
    "usado_por_modulos": [
     "components",
     "components/admin",

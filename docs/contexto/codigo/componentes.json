@@ -5766,7 +5766,7 @@
     "SecurityNotificationsToggle"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 219,
    "dominio": "components/security",
    "hooks_locais": [
     "useSecurityPushNotifications"
