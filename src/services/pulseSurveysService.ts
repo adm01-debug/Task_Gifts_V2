@@ -179,7 +179,7 @@ export const pulseSurveysService = {
   async getSurveyAnalytics(surveyId: string): Promise<SurveyAnalytics> {
     const { data: survey } = await supabase
       .from("pulse_surveys")
-      .select("questions")
+      .select("questions, department_id")
       .eq("id", surveyId)
       .maybeSingle();
 
@@ -237,6 +237,22 @@ export const pulseSurveysService = {
       npsScore = Math.round(((promoters - detractors) / npsResponses.length) * 100);
     }
 
+    // Taxa de adesão: elegíveis = membros do dept (se survey segmentada) ou todos os perfis.
+    let totalEligivel = 0;
+    const deptId = (survey as { department_id?: string | null } | null)?.department_id;
+    if (deptId) {
+      const { count } = await supabase
+        .from("team_members")
+        .select("user_id", { count: "exact", head: true })
+        .eq("department_id", deptId);
+      totalEligivel = count ?? 0;
+    } else {
+      const { count } = await supabase
+        .from("profiles")
+        .select("id", { count: "exact", head: true });
+      totalEligivel = count ?? 0;
+    }
+
     // Etapa 187: SUS e reconhecido pelo texto das 10 afirmacoes na ordem oficial.
     const ehSUS =
       questions.length === PERGUNTAS_SUS.length &&
@@ -251,7 +267,7 @@ export const pulseSurveysService = {
 
     return {
       total_responses: allResponses.length,
-      completion_rate: 0, // Would need total eligible users
+      completion_rate: totalEligivel > 0 ? Math.round((allResponses.length / totalEligivel) * 100) : 0,
       question_stats: questionStats,
       nps_score: npsScore,
       average_ratings: averageRatings,
