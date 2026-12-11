@@ -12,7 +12,7 @@ import { useOrganization } from "@/hooks/useOrganization";
 import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 import { useAuth } from "@/hooks/useAuth";
 import { organizationService, type OrganizationUpdate } from "@/services/organizationService";
-import { getContrastRatio, hexToHslString } from "@/utils/colorContrast";
+import { getContrastRatio, hexToHslString, toHexColor } from "@/utils/colorContrast";
 
 function ColorField({
   label,
@@ -64,9 +64,9 @@ export function OrganizationSettings() {
     setName(org.name);
     setTagline(org.tagline ?? "");
     setCustomDomain(org.custom_domain ?? "");
-    setPrimary(org.primary_color ?? "#6366f1");
-    setSecondary(org.secondary_color ?? "#a855f7");
-    setAccent(org.accent_color ?? "#10b981");
+    setPrimary(toHexColor(org.primary_color, "#6366f1"));
+    setSecondary(toHexColor(org.secondary_color, "#a855f7"));
+    setAccent(toHexColor(org.accent_color, "#10b981"));
     setLogoUrl(org.logo_url);
     setFaviconUrl(org.favicon_url);
   }, [org]);
@@ -321,9 +321,9 @@ export function OrganizationSettings() {
                   if (!org) return;
                   setName(org.name);
                   setTagline(org.tagline ?? "");
-                  setPrimary(org.primary_color ?? "#6366f1");
-                  setSecondary(org.secondary_color ?? "#a855f7");
-                  setAccent(org.accent_color ?? "#10b981");
+                  setPrimary(toHexColor(org.primary_color, "#6366f1"));
+                  setSecondary(toHexColor(org.secondary_color, "#a855f7"));
+                  setAccent(toHexColor(org.accent_color, "#10b981"));
                   setLogoUrl(org.logo_url);
                   setFaviconUrl(org.favicon_url);
                 }}
