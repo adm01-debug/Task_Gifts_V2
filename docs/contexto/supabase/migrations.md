@@ -345,4 +345,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261238060000 | [duelos_encerrados_no_servidor](migrations/20261238060000_duelos_encerrados_no_servidor.sql) | 7 |
 | 20261239060000 | [item_de_avatar_so_pelo_servidor](migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql) | 11 |
 | 20261241060000 | [ligas_xp_semanal_no_servidor](migrations/20261241060000_ligas_xp_semanal_no_servidor.sql) | 4 |
+| 20261243000000 | [reconcilia_catalogo_perdido](migrations/20261243000000_reconcilia_catalogo_perdido.sql) | 0 |
+| 20261243010000 | [conquista_desbloqueada_no_servidor](migrations/20261243010000_conquista_desbloqueada_no_servidor.sql) | 0 |
 | 20261245010000 | [fatos_da_economia_no_servidor](migrations/20261245010000_fatos_da_economia_no_servidor.sql) | 0 |
+| 20261246010000 | [lucky_drop_catalogo_privado](migrations/20261246010000_lucky_drop_catalogo_privado.sql) | 0 |
+| 20261247000000 | [conquista_rpc_so_do_proprio_usuario](migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql) | 0 |

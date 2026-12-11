@@ -217,7 +217,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.trail_enrollments](tables/public/trail_enrollments.md) | table | sim | 1 | 6 | não |  |
 | [public.trail_modules](tables/public/trail_modules.md) | table | sim | 2 | 12 | não |  |
 | [public.trail_prerequisites](tables/public/trail_prerequisites.md) | table | sim | 2 | 4 | não |  |
-| [public.user_achievements](tables/public/user_achievements.md) | table | sim | 3 | 4 | não | Registro de conquistas desbloqueadas por usuario. Tabela de relacionamento com timestamp de unlock. |
+| [public.user_achievements](tables/public/user_achievements.md) | table | sim | 2 | 4 | não | Registro de conquistas desbloqueadas por usuario. Tabela de relacionamento com timestamp de unlock. |
 | [public.user_avatar_config](tables/public/user_avatar_config.md) | table | sim | 3 | 8 | não |  |
 | [public.user_avatar_items](tables/public/user_avatar_items.md) | table | sim | 2 | 4 | não |  |
 | [public.user_cards](tables/public/user_cards.md) | table | sim | 2 | 7 | não |  |

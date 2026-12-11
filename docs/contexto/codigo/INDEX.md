@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8771a56c5b961291757f84ac4647a0effece24ae` (2026-12-10T21:36:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bbdae69e67a83507bb98cd0b5107deed8fcd7ac5` (2026-12-10T22:17:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1691), SQL (361), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1691), SQL (362), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2206 |
+| arquivos_total | 2207 |
 | arquivos_codigo | 1723 |
 | linhas_codigo | 303123 |
 | rotas | 92 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 179 |
 | edge_functions | 22 |
 | tabelas | 245 |
-| migrations | 343 |
+| migrations | 344 |
 | cron_jobs | 42 |
 | testes | 583 |
 | workflows | 7 |
@@ -301,17 +301,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14235 nós · 37950 arestas · 1018 comunidades · grafo do commit `8771a56c`
+- 14236 nós · 37950 arestas · 1019 comunidades · grafo do commit `bbdae69e`
 - comunidades maiores: lucide-react (358), Button (273), vitest (233), react (188), framer-motion (173), cn (156), @testing-library/react (133), empty-state.tsx (119), trackEventos.ts (115), MobileBottomNav.tsx (114), button.tsx (108), App.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/03-hooks-services-lib.md (30)
-- src/pages/Shop.tsx (21)
 - docs/estado/02-componentes.md (20)
+- src/pages/Shop.tsx (20)
 - src/App.tsx (19)
-- src/pages/Checkins.tsx (18)
+- src/pages/Checkins.tsx (17)
 - src/components/GlobalSearch.tsx (16)
 - src/components/MobileDrawer.tsx (15)
 - src/components/mobile/MobileBottomNav.tsx (15)
@@ -320,8 +320,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/components/admin/enps/ENPSSubComponents.tsx (13)
 - src/pages/IncidentMetrics.tsx (13)
 - src/pages/Profile.tsx (13)
-- src/pages/QuestBuilder.tsx (13)
 - package.json (12)
+- src/pages/EngagementReports.tsx (12)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `bbdae69` feat(banco): restaura catalogo de referencia perdido no rebuild (#705)
 - 2026-12-10 `8771a56` fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)
 - 2026-12-10 `f97bc16` fix(ligas): XP semanal calculado no servidor (#701)
 - 2026-12-10 `6577c8b` fix(rls): remove TRUNCATE e INSERT direto de authenticated em public (#698)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `5b1d844` fix(realtime): cleanup nao deve logar canal caiu nem revalidar queries (#694)
 - 2026-12-09 `c8e0708` fix(csp): font-src sem data: bloqueava fonte embutida no navegador (#693)
 - 2026-12-09 `876e0c4` fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)
-- 2026-12-09 `74b9b80` docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

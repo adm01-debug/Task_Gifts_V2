@@ -475,7 +475,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.trail_prerequisites | Admins and managers can manage prerequisites | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.trail_prerequisites | Everyone can view prerequisites | SELECT | PERMISSIVE | public | `true` |  |
 | public.user_achievements | Managers can view team achievements | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| public.user_achievements | System can insert achievements | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.user_achievements | Users can view own achievements | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_avatar_config | Users can insert own avatar config | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.user_avatar_config | Users can update own avatar config | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |

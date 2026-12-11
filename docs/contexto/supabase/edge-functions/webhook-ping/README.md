@@ -4,7 +4,7 @@
 |---|---|
 | nome | webhook-ping |
 | status | ACTIVE |
-| versão | 7 |
+| versão | 8 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
 | import_map |  |

@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 01:38 UTC
+
+- **edge functions** alterado (20): `admin-alerts`, `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`
+- **functions** adicionado (2): `public.achievement_condition_met(p_user_id uuid, p_key text)`, `public.unlock_achievement_secure(p_key text)`
+- **functions** alterado (4): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.lucky_drop_limite_diario()`, `public.lucky_drop_rewards()`
+- **grants** alterado (1): `public.user_achievements:authenticated`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.user_achievements.System can insert achievements`
+- **migrations** adicionado (4): `20261243000000_reconcilia_catalogo_perdido`, `20261243010000_conquista_desbloqueada_no_servidor`, `20261246010000_lucky_drop_catalogo_privado`, `20261247000000_conquista_rpc_so_do_proprio_usuario`
+- **policies (RLS)** removido (1): `public.user_achievements.System can insert achievements`
+
 ## 2026-12-10 23:46 UTC
 
 - **functions** alterado (2): `public.add_league_weekly_xp(p_user_id uuid, p_xp integer)`, `public.has_role(_user_id uuid, _role app_role)`

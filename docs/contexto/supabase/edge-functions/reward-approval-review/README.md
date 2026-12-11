@@ -4,7 +4,7 @@
 |---|---|
 | nome | reward-approval-review |
 | status | ACTIVE |
-| versão | 18 |
+| versão | 19 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/reward-approval-review/index.ts |
 | import_map |  |

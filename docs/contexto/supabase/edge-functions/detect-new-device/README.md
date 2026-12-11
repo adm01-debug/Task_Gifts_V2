@@ -4,7 +4,7 @@
 |---|---|
 | nome | detect-new-device |
 | status | ACTIVE |
-| versão | 14 |
+| versão | 15 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/detect-new-device/index.ts |
 | import_map |  |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8771a56c5b961291757f84ac4647a0effece24ae",
+  "sha": "bbdae69e67a83507bb98cd0b5107deed8fcd7ac5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 01:08 UTC",
-  "files_total": 2217,
-  "code_files": 2090,
-  "code_lines": 352453
+  "generated_at": "2026-12-11 01:42 UTC",
+  "files_total": 2218,
+  "code_files": 2091,
+  "code_lines": 352773
  },
  "version": "1.3.2",
- "facts_hash": "6e89a25a102adaaf",
+ "facts_hash": "4011259dd69e8d8f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 869,
    ".tsx": 824,
-   ".sql": 361,
+   ".sql": 362,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -38076,6 +38076,7 @@
    "supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql",
    "supabase/migrations/20261241060000_ligas_xp_semanal_no_servidor.sql",
    "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
+   "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -58383,8 +58384,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 343,
-   "lines": 45645,
+   "files": 344,
+   "lines": 45965,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -195535,6 +195536,10 @@
    "path": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
    "lines": 70
   },
+  "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql": {
+   "path": "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
+   "lines": 320
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -195652,10 +195657,19 @@
   }
  },
  "git": {
-  "sha": "8771a56c5b961291757f84ac4647a0effece24ae",
+  "sha": "bbdae69e67a83507bb98cd0b5107deed8fcd7ac5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "bbdae69",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(banco): restaura catalogo de referencia perdido no rebuild (#705)",
+    "files": [
+     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql"
+    ]
+   },
    {
     "sha": "8771a56",
     "date": "2026-12-10",
@@ -195993,15 +196007,6 @@
      "src/components/LeagueCard.tsx",
      "src/components/ui/micro-interactions.tsx"
     ]
-   },
-   {
-    "sha": "b922326",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(docs): marca o 403 do competency-alerts como resolvido (#681)",
-    "files": [
-     "docs/estado/05-edge-functions.md"
-    ]
    }
   ],
   "hot_files": [
@@ -196054,6 +196059,10 @@
     2
    ],
    [
+    "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
+    1
+   ],
+   [
     "scripts/db-tests/esquema-liga-xp.sql",
     1
    ],
@@ -196079,10 +196088,6 @@
    ],
    [
     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
-    1
-   ],
-   [
-    "src/components/GlobalSearch.tsx",
     1
    ]
   ]

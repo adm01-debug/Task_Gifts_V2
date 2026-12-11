@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8771a56c5b961291757f84ac4647a0effece24ae",
+  "commit": "bbdae69e67a83507bb98cd0b5107deed8fcd7ac5",
   "branch": "main",
-  "data_commit": "2026-12-10T21:36:39-03:00",
+  "data_commit": "2026-12-10T22:17:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbdae69",
+    "data": "2026-12-10",
+    "assunto": "feat(banco): restaura catalogo de referencia perdido no rebuild (#705)"
+   },
    {
     "sha": "8771a56",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "f0fd2b7",
     "data": "2026-12-09",
     "assunto": "feat(gamificacao): lucky drop decide premio e limite no servidor (#679)"
-   },
-   {
-    "sha": "ba0778c",
-    "data": "2026-12-09",
-    "assunto": "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)"
    }
   ],
-  "arquivos_mudados_7d": 2263,
+  "arquivos_mudados_7d": 2264,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 169
+    "mudancas": 167
    },
    {
     "pasta": "src/components/security",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,15 +165,15 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 44
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "pasta": "src/components/quiz",
     "mudancas": 41
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 40
    },
    {
     "pasta": "src/components/prediction",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 30
+    "mudancas": 29
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -202,11 +202,11 @@
     "mudancas": 30
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 21
+    "arquivo": "docs/estado/02-componentes.md",
+    "mudancas": 20
    },
    {
-    "arquivo": "docs/estado/02-componentes.md",
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 20
    },
    {
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -250,10 +250,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/pages/QuestBuilder.tsx",
-    "mudancas": 13
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 12
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "src/pages/ExecutiveDashboard.tsx",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 12
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2206,
+  "arquivos_total": 2207,
   "arquivos_codigo": 1723,
   "linhas_codigo": 303123,
   "rotas": 92,
@@ -322,7 +322,7 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 245,
-  "migrations": 343,
+  "migrations": 344,
   "cron_jobs": 42,
   "testes": 583,
   "workflows": 7,

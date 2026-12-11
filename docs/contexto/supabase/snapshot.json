@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 10
+        "version": 11
       },
       {
         "created_at": 1785958692086,
@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1796848838775,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1785958694074,
@@ -323,21 +323,21 @@
         "name": "ai-course-builder",
         "slug": "ai-course-builder",
         "status": "ACTIVE",
-        "updated_at": 1796841643685,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 19
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1785958695900,
@@ -347,9 +347,9 @@
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1796841637738,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1785958697631,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1794660083462,
@@ -371,33 +371,33 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1796848838775,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 79
+        "version": 80
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 46
+        "version": 47
       },
       {
         "created_at": 1794660085774,
@@ -407,21 +407,21 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1796841646078,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1785958701509,
@@ -437,27 +437,27 @@
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 55
+        "version": 56
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 52
+        "version": 53
       },
       {
         "created_at": 1785958705268,
@@ -467,21 +467,21 @@
         "name": "reward-approval-review",
         "slug": "reward-approval-review",
         "status": "ACTIVE",
-        "updated_at": 1796841640796,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 19
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 46
+        "version": 47
       },
       {
         "created_at": 1794660101904,
@@ -503,9 +503,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796848838775,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 19
       },
       {
         "created_at": 1794660106179,
@@ -515,9 +515,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1796843852412,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 11
+        "version": 12
       },
       {
         "created_at": 1794660109565,
@@ -527,21 +527,21 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796848838775,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796849671123,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 46
+        "version": 47
       },
       {
         "created_at": 1795365661833,
@@ -551,9 +551,9 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1796951247824,
         "verify_jwt": "[REDACTED]",
-        "version": 7
+        "version": 8
       }
     ],
     "enabled": true,
@@ -52958,6 +52958,38 @@
         "volatility": "stable"
       },
       {
+        "args": "p_user_id uuid, p_key text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.unlock_achievement_secure"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "04462495f17af817",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "achievement_condition_met",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_alert_id uuid, _runbook_slug text, _notes text",
         "callers": {
           "code": [
@@ -53052,7 +53084,8 @@
           "db": [
             "public.advance_challenge",
             "public.claim_onboarding_step_reward",
-            "public.sync_trail_progress"
+            "public.sync_trail_progress",
+            "public.unlock_achievement_secure"
           ],
           "triggers": [],
           "views": []
@@ -53143,7 +53176,8 @@
             "public.advance_challenge",
             "public.claim_onboarding_step_reward",
             "public.complete_trail_module",
-            "public.sync_trail_progress"
+            "public.sync_trail_progress",
+            "public.unlock_achievement_secure"
           ],
           "triggers": [],
           "views": []
@@ -61047,7 +61081,7 @@
         ],
         "definition": null,
         "definition_sha": "f20ee1d184e0f7a6",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -61092,7 +61126,7 @@
         ],
         "definition": null,
         "definition_sha": "8cbdbd2597e28abd",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -64281,6 +64315,36 @@
         "name": "unblock_board_players",
         "owner": "postgres",
         "returns": "TABLE(trail_id uuid, trail_title text, user_id uuid, display_name text, \"position\" integer, blocked_hours numeric)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_key text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f62114cb0bd96736",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "unlock_achievement_secure",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -68444,7 +68508,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "REFERENCES, SELECT, TRIGGER",
           "schema": "public",
           "table": "user_achievements"
         },
@@ -82960,12 +83024,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_achievements.System can insert achievements",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_achievements.Users can view own achievements",
         "severity": "BAIXA"
       },
@@ -85317,9 +85375,29 @@
         "version": "20261241060000"
       },
       {
+        "name": "reconcilia_catalogo_perdido",
+        "statements": null,
+        "version": "20261243000000"
+      },
+      {
+        "name": "conquista_desbloqueada_no_servidor",
+        "statements": null,
+        "version": "20261243010000"
+      },
+      {
         "name": "fatos_da_economia_no_servidor",
         "statements": null,
         "version": "20261245010000"
+      },
+      {
+        "name": "lucky_drop_catalogo_privado",
+        "statements": null,
+        "version": "20261246010000"
+      },
+      {
+        "name": "conquista_rpc_so_do_proprio_usuario",
+        "statements": null,
+        "version": "20261247000000"
       }
     ],
     "policies": [
@@ -90962,18 +91040,6 @@
         "table": "user_achievements",
         "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
         "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "System can insert achievements",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_achievements",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
       },
       {
         "cmd": "SELECT",
