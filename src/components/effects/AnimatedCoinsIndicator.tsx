@@ -6,15 +6,17 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 interface AnimatedCoinsIndicatorProps {
   coins: number;
   className?: string;
+  /** Autoriza o componente a tocar som. Padrão false, consistente com AnimatedLevelIndicator. */
+  playSound?: boolean;
 }
 
-export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsIndicatorProps) => {
+export const AnimatedCoinsIndicator = ({ coins, className = "", playSound = false }: AnimatedCoinsIndicatorProps) => {
   const { playCoinsSound, playRichCoinsSound } = useSoundEffects();
   const hasPlayedSound = useRef(false);
 
-  // Play sound on first render
+  // Play sound on first render (only when caller opts-in via playSound)
   useEffect(() => {
-    if (coins >= 100 && !hasPlayedSound.current) {
+    if (playSound && coins >= 100 && !hasPlayedSound.current) {
       hasPlayedSound.current = true;
       // Small delay to let the visual appear first
       const timer = setTimeout(() => {
@@ -26,7 +28,7 @@ export const AnimatedCoinsIndicator = ({ coins, className = "" }: AnimatedCoinsI
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [coins, playCoinsSound, playRichCoinsSound]);
+  }, [playSound, coins, playCoinsSound, playRichCoinsSound]);
 
   if (coins < 100) return null;
 
