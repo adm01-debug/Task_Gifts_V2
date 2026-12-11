@@ -79,7 +79,7 @@
    "hooks_exportados": [
     "useActivityHeatmapData"
    ],
-   "linhas": 349,
+   "linhas": 352,
    "dominio": "components",
    "tabelas": [
     "audit_logs"
@@ -92,10 +92,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/dashboard/ActivityHeatmapWidget.tsx",
-    "src/components/dashboard/DashboardRightColumn.tsx"
+    "src/components/dashboard/ActivityHeatmapWidget.tsx"
    ],
    "coberto_por_testes": 0
   },

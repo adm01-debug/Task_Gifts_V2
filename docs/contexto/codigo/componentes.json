@@ -187,7 +187,7 @@
     "ActivityHeatmap"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 352,
    "dominio": "components",
    "hooks_locais": [
     "useActivityHeatmapData",
@@ -197,7 +197,7 @@
     "audit_logs"
    ],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -2650,7 +2650,7 @@
     "DashboardRightColumn"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 164,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useStreakDoDashboard"

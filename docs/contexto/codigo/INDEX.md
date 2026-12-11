@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95e52dc1f7f5dbe43976a69ba30765b73e46603e` (2026-12-11T09:48:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0a7cf1e354a9360bd7ffc707407a3a2c6b6c902` (2026-12-11T10:31:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2214 |
 | arquivos_codigo | 1726 |
-| linhas_codigo | 303299 |
+| linhas_codigo | 303301 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -301,27 +301,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14283 nós · 38017 arestas · 1003 comunidades · grafo do commit `95e52dc1`
+- 14283 nós · 38015 arestas · 1003 comunidades · grafo do commit `c0a7cf1e`
 - comunidades maiores: card.tsx (370), react (294), badge.tsx (236), lucide-react (200), vitest (186), @testing-library/react (170), AdminPanel.tsx (142), @tanstack/react-query (134), Shop.tsx (128), react-router-dom (127), App.tsx (121), MobileDrawer.tsx (118)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/03-hooks-services-lib.md (32)
-- docs/estado/02-componentes.md (25)
+- docs/estado/02-componentes.md (28)
 - src/App.tsx (18)
-- src/components/GlobalSearch.tsx (15)
-- src/pages/Shop.tsx (15)
-- src/index.css (14)
-- src/components/mobile/MobileBottomNav.tsx (13)
+- src/components/GlobalSearch.tsx (14)
+- src/index.css (13)
+- src/pages/Shop.tsx (13)
+- src/components/mobile/MobileBottomNav.tsx (12)
 - src/components/navigation/PageShell.tsx (12)
-- src/components/MobileDrawer.tsx (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/Checkins.tsx (11)
 - src/pages/Profile.tsx (11)
 - docs/pendencias/_ordem.md (10)
 - package.json (10)
-- src/components/NotificationCenter.tsx (10)
+- src/components/MobileDrawer.tsx (10)
+- src/components/admin/enps/ENPSSubComponents.tsx (10)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -394,6 +394,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `c0a7cf1` fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)
+- 2026-12-11 `0b22ece` docs(estado): risca achado do IpAccessGuard, ja confirmado resolvido
+- 2026-12-11 `c95422e` docs(estado): achados de Raiz B ja resolvidos por outro agente
 - 2026-12-11 `95e52dc` fix(attendance): relogio do ponto digital em tempo real
 - 2026-12-11 `d046e1a` fix(scripts): testes removem o banco junto com o container (#722)
 - 2026-12-11 `f7b2ce5` fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)
@@ -406,9 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `6a3b580` fix(trail-recommendations): falha de rede do provedor cai no fallback, nao em 500 (#716)
 - 2026-12-11 `796aad0` chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)
 - 2026-12-11 `10bcba6` fix(ui): indicador de atualizacao por gesto volta a girar (#714)
-- 2026-12-10 `a2a1970` fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)
-- 2026-12-10 `898770e` fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)
-- 2026-12-10 `dbf52d9` fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

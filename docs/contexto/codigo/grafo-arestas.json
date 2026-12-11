@@ -1998,7 +1998,6 @@
    "src/hooks/useWidgetsDoDashboard.ts"
   ],
   "src/components/dashboard/DashboardRightColumn.tsx": [
-   "src/components/ActivityHeatmap.tsx",
    "src/components/AnalyticsWidget.tsx",
    "src/components/AttendanceModule.tsx",
    "src/components/ComboHistory.tsx",

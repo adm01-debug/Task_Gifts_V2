@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95e52dc1f7f5dbe43976a69ba30765b73e46603e",
+  "sha": "c0a7cf1e354a9360bd7ffc707407a3a2c6b6c902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 12:50 UTC",
+  "generated_at": "2026-12-11 13:42 UTC",
   "files_total": 2225,
   "code_files": 2098,
-  "code_lines": 354306
+  "code_lines": 354308
  },
  "version": "1.3.2",
- "facts_hash": "d98515cbc5048396",
+ "facts_hash": "ab0207a70f62d615",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57328,7 +57328,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88503,
+   "lines": 88505,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -150802,7 +150802,7 @@
   },
   "src/components/ActivityHeatmap.tsx": {
    "path": "src/components/ActivityHeatmap.tsx",
-   "lines": 349,
+   "lines": 352,
    "exports": [
     "function ActivityHeatmap",
     "function useActivityHeatmapData"
@@ -154868,7 +154868,7 @@
   },
   "src/components/dashboard/DashboardRightColumn.tsx": {
    "path": "src/components/dashboard/DashboardRightColumn.tsx",
-   "lines": 165,
+   "lines": 164,
    "exports": [
     "const DashboardRightColumn"
    ]
@@ -196603,10 +196603,39 @@
   }
  },
  "git": {
-  "sha": "95e52dc1f7f5dbe43976a69ba30765b73e46603e",
+  "sha": "c0a7cf1e354a9360bd7ffc707407a3a2c6b6c902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c0a7cf1",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/ActivityHeatmap.tsx",
+     "src/components/dashboard/DashboardRightColumn.tsx"
+    ]
+   },
+   {
+    "sha": "0b22ece",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(estado): risca achado do IpAccessGuard, ja confirmado resolvido",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "c95422e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(estado): achados de Raiz B ja resolvidos por outro agente",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
    {
     "sha": "95e52dc",
     "date": "2026-12-11",
@@ -196906,55 +196935,15 @@
      "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "5d6b184",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(trilhas): modelo existente no catálogo e aviso de fallback na UI (#697)",
-    "files": [
-     "src/components/TrailRecommendations.tsx",
-     "src/test/trailRecommendationsFonte.test.tsx",
-     "supabase/functions/ai-coach/index.ts",
-     "supabase/functions/ai-course-builder/index.ts",
-     "supabase/functions/churn-prediction/index.ts",
-     "supabase/functions/generate-quiz-questions/index.ts",
-     "supabase/functions/reward-approval-review/index.ts",
-     "supabase/functions/trail-recommendations/index.ts"
-    ]
-   },
-   {
-    "sha": "ec88279",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(seguranca): fecha o incidente migrate-helper e o item 6 da ordem (#696)",
-    "files": [
-     "docs/incidente-migrate-helper.md",
-     "docs/pendencias/06-secret-edge-allowlist-ausente.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "6aea461",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(trilhas): qualquer falha do provedor de IA cai na heuristica (#695)",
-    "files": [
-     "supabase/functions/trail-recommendations/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    5
+    8
    ],
    [
     "docs/pendencias/_ordem.md",
-    5
-   ],
-   [
-    "supabase/functions/trail-recommendations/index.ts",
     4
    ],
    [
@@ -196970,6 +196959,10 @@
     2
    ],
    [
+    "supabase/functions/trail-recommendations/index.ts",
+    2
+   ],
+   [
     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql",
     2
    ],
@@ -196982,12 +196975,12 @@
     2
    ],
    [
-    "src/components/TrailRecommendations.tsx",
-    2
+    "src/components/ActivityHeatmap.tsx",
+    1
    ],
    [
-    "src/test/trailRecommendationsFonte.test.tsx",
-    2
+    "src/components/dashboard/DashboardRightColumn.tsx",
+    1
    ],
    [
     "src/components/AttendanceModule.tsx",
