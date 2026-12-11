@@ -13195,6 +13195,14 @@ export type Database = {
         Args: { p_code: string }
         Returns: Json
       }
+      rbac_set_role_permissions: {
+        Args: { p_role_id: string; p_permission_ids: string[] }
+        Returns: undefined
+      }
+      rbac_set_user_roles: {
+        Args: { p_user_id: string; p_roles: Database["public"]["Enums"]["app_role"][] }
+        Returns: undefined
+      }
       verify_certificate: {
         Args: { _code: string }
         Returns: {
