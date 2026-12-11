@@ -1,11 +1,17 @@
 # Dimensão 2 — Componentes
 
-> ### ⚠️ STATUS ATUAL (2026-12-11) — leia antes da tabela abaixo
+> ### ⚠️ STATUS ATUAL (2026-12-11, revalidado em 2026-12-13) — leia antes da tabela abaixo
 > A linha "IpAccessGuard" e o "Achado grave 1" abaixo descrevem o gate de IP whitelist como no-op
 > permanente porque `VITE_DEPLOYED_EDGE_FUNCTIONS` estava vazia. **Isso foi corrigido em 2026-12-09**
 > (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO) e **verificado ao vivo hoje**
 > no bundle publicado (`requestId-*.js`): `verify-ip` está no `Set` compilado da allowlist em
 > produção. O guard chama a função normalmente — não é mais um achado aberto.
+>
+> **Revalidação de 2026-12-13 (Management API + leitura de código):** 22 edge functions estão
+> `ACTIVE` no projeto; `.env.example:31` lista as 16 usadas pelo frontend; as 6 restantes são jobs de
+> cron sem chamador em `src/`. O 2FA foi movido para o servidor (PR #746) e o WebAuthn já verifica
+> assinatura na edge `passkey-auth`. Os achados de segurança desta página marcados com ✅ estão
+> corrigidos no código; o que segue aberto é apenas a **aplicação da DDL `20261250000000` em produção**.
 
 > Documento de detalhe da auditoria de estado — 461 arquivos em src/components.
 > Evidência em `arquivo:linha`. Correções da Fase D estão em `ESTADO_ATUAL.md` e em `04-dados-e-runtime.md`.
@@ -277,7 +283,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 | Componente | Classificação | Consumidores | Tabelas/RPC | Evidência arquivo:linha | O que falta |
 |---|---|---|---|---|---|
-| admin/AdminAlertsPanel.tsx | 🟨 | pages/AdminPanel.tsx | edge fn `admin-alerts` | `hooks/useAdminAlerts.ts:17` → `invokeEdgeSafe("admin-alerts")`; bloqueado em `lib/requestId.ts:131` + `lib/edgeAvailability.ts:49` com `.env:25 VITE_DEPLOYED_EDGE_FUNCTIONS=` (vazio) | Painel sempre cai no ramo de erro `admin/AdminAlertsPanel.tsx:46-60`. Requer publicar a função no allowlist |
+| admin/AdminAlertsPanel.tsx | 🟨 | pages/AdminPanel.tsx | edge fn `admin-alerts` | `hooks/useAdminAlerts.ts:17` → `invokeEdgeSafe("admin-alerts")`; a função está **ACTIVE** no projeto (Management API, 2026-12-13) e na allowlist `.env.example:31` (`VITE_DEPLOYED_EDGE_FUNCTIONS=verify-ip,admin-alerts,...`) | Nada no código. Depende de a env `VITE_DEPLOYED_EDGE_FUNCTIONS` do build de produção incluir `admin-alerts`; se for vazia ou omitir a função, `lib/requestId.ts:131` devolve 404 sintético e o painel cai no ramo de erro `admin/AdminAlertsPanel.tsx:46-60` |
 | admin/AdminChangeHistory.tsx | ✅ | pages/AdminPanel.tsx | `audit_logs` (+ `profiles` via useProfiles) | `admin/AdminChangeHistory.tsx:99-116` | — |
 | admin/AdminMetricsDashboard.tsx | ✅ | pages/AdminPanel.tsx | `adminService.getAttendanceStats/getQuizActivity/getTrailEnrollments/getUserSignups`, `profiles`, `departments`, `team_members` | `admin/AdminMetricsDashboard.tsx:17-47`, cálculo real em `:58-112` | — |
 | admin/AdminTabsList.tsx | ✅ | pages/AdminPanel.tsx | — (estático, é navegação) | `admin/AdminTabsList.tsx:8-31` | — |
@@ -328,7 +334,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | admin/users/index.ts | ✅ | admin/UsersManager.tsx:26, UserRow.tsx:24 | — | `admin/users/index.ts:1-10` | — |
 | shop-admin/PromotionFormDialog.tsx | ✅ | shop-admin/PromotionsManager.tsx | — (form) | `shop-admin/PromotionFormDialog.tsx:60-88` (tem `useEffect` de resync) | — |
 | shop-admin/PromotionsManager.tsx | ✅ | pages/ShopAdmin.tsx | `shop_promotions`, `shop_rewards` | `shop-admin/PromotionsManager.tsx:50-83` | — |
-| shop-admin/PurchaseGovernanceDialog.tsx | 🟨 | shop-admin/PurchasesManager.tsx:175 | RPC `review_purchase` (`services/purchaseGovernanceService.ts:106`), `purchase_approvals` (`:53`), edge `reward-approval-review` (`:83`) | decisão real `shop-admin/PurchaseGovernanceDialog.tsx:82-87` | Botão "Analisar com IA" (`:110-124`) inoperante na config atual — o allowlist vazio bloqueia a edge function |
+| shop-admin/PurchaseGovernanceDialog.tsx | 🟨 | shop-admin/PurchasesManager.tsx:175 | RPC `review_purchase` (`services/purchaseGovernanceService.ts:106`), `purchase_approvals` (`:53`), edge `reward-approval-review` (`:83`) | decisão real `shop-admin/PurchaseGovernanceDialog.tsx:82-87` | Botão "Analisar com IA" (`:110-124`) depende da env `VITE_DEPLOYED_EDGE_FUNCTIONS` do build incluir `reward-approval-review` (está em `.env.example:31` e a função está **ACTIVE** na Management API em 2026-12-13). A decisão manual do diálogo funciona sem IA |
 | shop-admin/PurchasesManager.tsx | ✅ | pages/ShopAdmin.tsx | `shop_purchases` (+ risk_level/risk_score reais da tabela) | `shop-admin/PurchasesManager.tsx:25,142-149` | — |
 | shop-admin/RewardFormDialog.tsx | ✅ | shop-admin/RewardsManager.tsx | — (form) | `shop-admin/RewardFormDialog.tsx:57-70`; resync no `open` em `:64-73` | O diálogo é montado uma única vez em `RewardsManager.tsx:215` (sem `key`), então o `useState` só rodava na primeira montagem: "Editar" abria vazio e salvar sobrescrevia com os defaults. Corrigido com `useEffect` que recarrega nome, preço, estoque, categoria e raridade ao abrir; teste `src/test/rewardFormDialogEdicao181.test.tsx` (falha sem o fix) |
 | shop-admin/RewardsManager.tsx | ✅ | pages/ShopAdmin.tsx | `shop_rewards` | `shop-admin/RewardsManager.tsx:47-74` | — |
@@ -436,7 +442,8 @@ Consequências adicionais: `ip_access_logs` só é escrito por `supabase/functio
 ✅ **Resolvido (verificado em 2026-12-11).** `pages/ExecutiveDashboard.tsx:34-43` (`calculateFinancialMetrics`) hoje retorna `value: null` explicitamente para ROI, custo por contratação e turnover evitado, com comentário documentando que esses dados "dependem de dados financeiros e de RH que este banco não possui" e que o card mostra "Não disponível" sem a fonte. `turnover.previousYear` (`calculatePeopleMetrics`) também é `null`, não mais interpolado como string. `executive/ExecutiveMetricCard.tsx:68-84` já trata `null` corretamente ("Não disponível"/"Requer integração"). No BI, `pages/BIDashboard.tsx:129-143` (radar) e as séries de `trendsData`/`deptData` são derivadas de `useExecutiveMetrics()`/`useMonthlyTrends()`/`useDepartmentMetrics()` reais — não há mais radar sintético nem trends constantes. O achado original não reflete mais o código.
 
 ### Menções honrosas (não entram no top 5, mas quebram funcionalidade)
-- **Allowlist de edge functions vazia derruba features inteiras.** `.env:25` vazio + `src/lib/requestId.ts:131` ⇒ toda `invokeEdgeSafe` retorna 404 sintético. No escopo isso mata: `AdminAlertsPanel` (sempre em estado de erro, `hooks/useAdminAlerts.ts:17`) e o botão "Analisar com IA" da governança de resgates (`services/purchaseGovernanceService.ts:83`).
+- ~~**Allowlist de edge functions vazia derruba features inteiras.**~~ **Revalidado em 2026-12-13 — não é bug de código, é config de build.** `.env.example:31` lista 16 funções, incluindo `admin-alerts` e `reward-approval-review`; a Management API confirma **22 funções ACTIVE** no projeto `eidsaqymojyuhprobfpn`, e as 6 que ficam fora da allowlist (`burn-rate-monitor`, `error-budget-monitor`, `dispatch-critical-alert`, `push-outbox-dispatcher`, `security-weekly-digest`, `webhook-health-monitor`) são jobs de cron — nenhuma delas é chamada por `src/` (grep = 0 invocações; só citações em comentários e no texto de `SecurityDigests.tsx:135`). O que resta é operacional: se a env `VITE_DEPLOYED_EDGE_FUNCTIONS` do Vercel ficar vazia ou omitir uma função, `invokeEdgeSafe` devolve 404 sintético e a UI cai no ramo de erro. Para `passkey-auth` e `ai-coach` isso já está blindado pelo piso compilado `VERIFIED_DEPLOYED` (`lib/edgeAvailability.ts:44`); as demais dependem da env.
+- **Funções ACTIVE fora da allowlist (informativo, não é defeito):** os 6 jobs de cron acima rodam por `pg_cron`/scheduler e não aparecem em `src/` — manter fora da allowlist é o correto (não expõe botão morto).
 - ~~**Recompensas de celebração descartadas.**~~ **Resolvido em 2026-12-11:** `CelebrationInsert` (`services/celebrationsService.ts`) ganhou `xp_reward?`/`coin_reward?` e `handleSubmit` (`admin/CelebrationManager.tsx`) passa `formData.xp_reward`/`formData.coin_reward` para `createCelebration`. Teste `src/test/celebrationManagerRewards.test.tsx` reprova sem o fix.
 - ~~**Editar recompensa abre formulário vazio.**~~ **Resolvido em 2026-12-12:** `RewardFormDialog` ressincroniza o formulário no `open` (`:64-73`); sem isso "Editar" abria vazio e salvar sobrescrevia a recompensa. Teste `src/test/rewardFormDialogEdicao181.test.tsx` reprova sem o fix.
 - ~~**6 botões de ação sem handler nenhum**~~. **Revalidado em 2026-12-08:** `AnnouncementPublisher` (`handleEdit`/`handleDelete`), `SurveyCreator` (`excluirPesquisa` + `ConfirmDialog`), `FeedbackCycleManager` (`handleEdit`/`handleDelete`) têm handler; `PDIAlertsPanel` **não tem nenhum botão** — o painel é só leitura com filtros.
@@ -487,7 +494,7 @@ Consequências adicionais: `ip_access_logs` só é escrito por `supabase/functio
 | **prediction/GoalBetExposureAlert** (50 l) | 🟨 | `PredictionMarketsPage.tsx`, `StakeDialog.tsx:18,161` | — | ❌ | `prediction/GoalBetExposureAlert.tsx:18` `return null` | — |
 | **quiz/MagicCardQuiz** (374 l) | ✅ | `pages/DailyQuiz.tsx:8,319` | `quiz_questions`, `quiz_options`, `quiz_answers` | ✅ 12/48/5 | `quiz/MagicCardQuiz.tsx:196,209` — correção server-side via `quizPlayService.gradeAnswer` | Uso mínimo (5 respostas totais) |
 | **quiz/MillionaireQuiz** (158 l) | 🟨 | `DailyQuiz.tsx:9,331` | mesmas + `quiz_scores` | ⚠️ 1 score total | `quiz/MillionaireQuiz.tsx:64,80` | Escada de prêmio até 1.000.000 gravada como `score` no mesmo ranking do Magic (escalas incompatíveis) |
-| **quiz/MillionaireHelpers** (157 l) | 🟨 | interno: `MillionaireQuiz.tsx:10` | RPC `getQuizLifeline` | ⚠️ | `quiz/MillionaireHelpers.tsx:12` `PRIZE_LADDER` hardcoded; `:94` `Math.random()` na frase do amigo | Prêmios não vêm de config |
+| **quiz/MillionaireHelpers** (157 l) | 🟨 | interno: `MillionaireQuiz.tsx:10` | RPC `getQuizLifeline` | ⚠️ | `quiz/MillionaireHelpers.tsx:12` `PRIZE_LADDER` hardcoded; `:94` `Math.random()` na frase do amigo | Prêmios não vêm de config. A escala não contamina mais o ranking (ver menção honrosa abaixo), mas continua sem tabela de configuração |
 | **quiz/QuizDailyRanking** (210 l) | 🟨 | `DailyQuiz.tsx:10,310` | `quiz_scores` | ⚠️ 1 linha | `quiz/QuizDailyRanking.tsx:110,156` | Ranking de 1 jogador |
 | **quiz/QuizCategoryStats** (216 l) | 🟨 | `pages/QuizAdmin.tsx` | `quiz_answers` agregado | ⚠️ 5 | `quiz/QuizCategoryStats.tsx:21,37,157` | Gráfico cai no empty-state |
 | **quiz/HardestQuestionsRanking** (131 l) | 🟨 | `QuizAdmin.tsx` | `quiz_answers` | ❌ efetivo | `quiz/HardestQuestionsRanking.tsx:15,44` — exige mín. 3 respostas/pergunta; há 5 no total | Volume |
@@ -577,7 +584,7 @@ Com `@radix-ui/react-select` ^2.2.5 (`package.json:37`) um `SelectItem` com `val
 - `luckywheel/LuckyWheelWindowComparison.tsx` — 444 linhas de teste t de Welch com beta incompleta exata (`:94`), simulação what-if e auditoria de teto, sobre **2 giros** registrados.
 - `luckywheel/LuckyWheelPayoutPanel.tsx:244` — χ² por setor com n=2.
 
-É esforço de engenharia de nível estatístico aplicado a zero sinal. Pior: `LuckyWheelWindowComparison.tsx:82` usa `loadBudget()` (localStorage) como fonte de verdade de fallback para o teto de moedas por giro — um parâmetro econômico que fica no navegador de quem abriu a tela por último.
+É esforço de engenharia de nível estatístico aplicado a zero sinal. ~~Pior: `LuckyWheelWindowComparison.tsx:82` usa `loadBudget()` (localStorage) como fonte de verdade de fallback para o teto de moedas por giro~~ ✅ **CORRIGIDO (verificado em 2026-12-13)**: o teto é lido do servidor por `fetchRemoteBudget()` (`lib/luckyWheelBudget.ts:47-60`, tabela `lucky_wheel_settings.coins_per_spin_budget` — a mesma consumida pela rotina SQL `raise_lucky_wheel_window_alerts`), chamado em `LuckyWheelWindowComparison.tsx:154`; o `localStorage` virou apenas cache otimista para leitura offline. O que permanece é o esforço estatístico sobre amostra pequena (dívida de escopo, não defeito).
 
 ### 5. `achievements/AchievementGrid.tsx` — botão morto e cor CSS inválida na feature mais usada
 Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real — e tem dois defeitos visíveis:
@@ -586,9 +593,9 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 - **`:111`** ~~`bg-[#0A0C10]` fixo (mesmo padrão em `shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81`) — quebra o tema claro nessas telas~~. **Corrigido em 2026-12-12 (só neste arquivo):** trocado por `bg-card`, o token temático já usado em dezenas de outros componentes do projeto. ~~`shop/RewardCard.tsx:42` e `shop/PurchaseHistory.tsx:39,81` continuam com o mesmo defeito~~ — **Corrigidos também em 2026-12-12**: `grep -rn "bg-\[#\|0d0e14\|0A0C10" src/components/shop src/components/achievements` retorna **zero** ocorrências; a dívida de cor fixa nesses quatro arquivos está zerada.
 
 ### Menções honrosas (bugs de economia, não de crash)
-- **`pages/DailyQuiz.tsx:98`** — `streak_bonus: score - (correctAnswers * 100)` assume 100 pontos por pergunta, mas `quiz/QuestionFormDialog.tsx:154` permite pontuação arbitrária por pergunta. Com perguntas de 200/300 pontos (valores que o próprio `AIQuestionGenerator.tsx:97` gera), o bônus registrado fica **negativo ou inflado**.
-- **`quiz/MillionaireHelpers.tsx:12`** — `PRIZE_LADDER` vai até 1.000.000 e é gravado como `score` em `quiz_scores` (`pages/DailyQuiz.tsx:110`), o mesmo campo somado no `total_score` do ranking diário compartilhado com o Magic Cards (~centenas de pontos). Uma partida de Show do Milhão apaga o ranking inteiro.
-- **`pages/DailyQuiz.tsx:71-74,102,116`** — `completedToday` é estado React local: o limite "uma vez por dia" evapora a cada reload.
+- ~~**`pages/DailyQuiz.tsx:98`** — `streak_bonus: score - (correctAnswers * 100)` assume 100 pontos por pergunta~~ ✅ **CORRIGIDO**: `DailyQuiz.tsx:102` recebe `totalPoints` do quiz e grava `streak_bonus: Math.max(0, score - totalPoints)`, com clamp que elimina bônus negativo quando há pontuação arbitrária por pergunta.
+- ~~**`quiz/MillionaireHelpers.tsx:12`** — `PRIZE_LADDER` até 1.000.000 poluindo o `total_score` do ranking diário~~ ✅ **CORRIGIDO**: `quizService.getDailyRanking` filtra por tipo (`quizTypes` padrão `['magic_cards']`, `src/services/quizService.ts:74-83`), com comentário explicando que a escala de prêmios do Show do Milhão é incompatível com a de Magic Cards. O prêmio continua sendo gravado (histórico do jogador), mas não entra no ranking compartilhado.
+- ~~**`pages/DailyQuiz.tsx:71-74,102,116`** — `completedToday` é estado React local~~ ✅ **CORRIGIDO**: `completedToday` (`DailyQuiz.tsx:73-76`) agora deriva de `useUserTodayScores()` (`quiz_scores` do dia), então "✓ Concluído hoje" resiste ao reload.
 - **`shop/__tests__/ProductGridLoading.test.tsx:78`** — `expect(gridSkeletons.length).toBe(64)` com comentário "8 cards * 8 animated elements each": teste acoplado à estrutura interna do skeleton.
 
 ---
@@ -806,13 +813,13 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 ### Veredito dos 6 controles de segurança
 
-**1. 2FA / TOTP — 🟨 (com bypass total no login)**
+**1. 2FA / TOTP — 🟨 → ✅ no código (PR #746, 2026-12-12); aguarda DDL em produção**
 - UI existe: `auth/TwoFactorSetup.tsx` (setup), `auth/TwoFactorVerify.tsx` (verificação).
-- Grava em **`user_two_factor`** (`services/twoFactorService.ts:37,70,82,99,125,139,155,177,191`) — colunas `totp_secret` (texto puro), `backup_codes` (array texto puro).
-- TOTP real via `otpauth` (`twoFactorService.ts:3,54-63,108-117`) — não é mock.
+- ~~Grava em **`user_two_factor`** (`services/twoFactorService.ts`) — `totp_secret` e `backup_codes` em texto puro~~ **Reescrito**: o serviço só fala com RPCs `two_factor_*` (`SECURITY DEFINER`, migração `20261250000000_two_factor_no_servidor.sql`). O segredo nunca sai do banco; `hmac(segredo, contador, 'sha256')` recalcula o TOTP no servidor e os backup codes são comparados por SHA-256.
+- Tabela é acessível ao cliente apenas por `GRANT SELECT` de colunas de estado (`is_enabled`, `verified_at`, ...); `REVOKE ALL` do resto.
 - **0 linhas em produção** → nenhum usuário tem 2FA; o gate nunca é exercido.
-- **Bypass:** `pages/Auth.tsx:185` faz `supabase.auth.signOut()` **antes** de `handle2FAVerify`. `twoFactorService.verifyToken` (`:138-146`) então roda como `anon`; a RLS de SELECT em `user_two_factor` é `TO authenticated USING (auth.uid() = user_id)` (`supabase/migrations/20251231024756_...sql:17-20`) → a query falha → `if (error || !data?.is_enabled) return true;` (`:144-146`) → **qualquer código de 6 dígitos passa**.
-- **Backup codes com `Math.random()`** (`twoFactorService.ts:26-33`) — 6 chars base36, ~31 bits, não-criptográfico.
+- ~~**Bypass:** `Auth.tsx:185` faz `signOut()` antes de `handle2FAVerify` e a RLS esconde a linha, então `verifyToken` devolvia `true` para qualquer código~~ **Corrigido**: `verifyToken` é fail-closed (erro de rede/RPC reprova) e a verificação do código acontece no banco, onde `auth.uid()` continua válido dentro da função `SECURITY DEFINER`.
+- ~~**Backup codes com `Math.random()`**~~ **Corrigido**: gerados por `gen_random_bytes` no banco e guardados como hash.
 
 **2. WebAuthn / Passkeys — 🟨 (registro), ⬛ (login)**
 - UI: `security/PasskeysPanel.tsx` (registro/rename/remove) e `auth/PasskeyLogin.tsx` (montado em `Auth.tsx:360` — ~~órfão~~ **Revalidado 2026-12-11**).
@@ -829,6 +836,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 - **Servidor é fail-closed em falha**: `verify-ip/index.ts:33-58` — erro de contagem/bloqueio ⇒ `allowed: false, reason: 'whitelist_check_error'` com HTTP 503 e linha em `ip_access_logs` (comentário explícito "Fail closed"); só a whitelist **vazia** libera (`reason: 'whitelist_empty'`), o que é decisão de produto (recurso desligado). ~~erro de contagem → `allowed: true`~~ **desatualizado**.
 - **Cliente fail-open por decisão, com telemetria**: `lib/ipAccess.ts:32-54` concentra a consulta (cache de módulo em `:19-30`, compartilhada por `Auth.tsx:46-58` e `IpAccessGuard`). Indisponibilidade da edge ⇒ `LIBERADO_POR_FALHA` (`:12-17`) **mas** `logger.apiError` registra `requestId` nas duas saídas (`:42-46` e `:51`), com comentário justificando que indisponibilidade não pode travar o acesso. ~~`.env` vazio ⇒ libera sem chamar a edge~~ — `verify-ip` está na allowlist compilada de produção (ver STATUS no topo do doc) e `VERIFIED_DEPLOYED` mantém `passkey-auth`/`ai-coach` sempre incluídas (`lib/edgeAvailability.ts:44`).
 - Resultado: `IpBlockedScreen` só é alcançável quando a whitelist tem IPs ativos — hoje `ip_whitelist` = 0, então o gate está desligado por configuração, não por bug.
+- ~~**`ipWhitelistService.checkIpWhitelisted` órfão + policy sem `is_ip_whitelisted`**~~ **Auditado em 2026-12-13 — inofensivo, sem superfície de ataque**: `checkIpWhitelisted` (`services/ipWhitelistService.ts`) só é chamado pelo próprio teste (`src/test/ipWhitelistService.test.ts:84`); nenhuma policy usa `is_ip_whitelisted`. A função SQL existe desde `20251225192828_...sql:60`, mas o `EXECUTE` foi revogado de `anon`/`authenticated` em `20261226120000_revoga_execute_anon_security_definer.sql:77,98` — logo não há RPC exposta para o cliente consultar a whitelist. A decisão de acesso fica só nas edges `verify-ip`/`verify-geo`, que é onde ela deve estar. É código de serviço sem chamador (dívida de limpeza, não brecha); mantido por ter cobertura de teste e por ser usado pelo fluxo legado de `IpAccessGuard`.
 
 **4. Rate limiting — 🟨 → nada ativo**
 - UI: `security/RateLimitRulesPanel.tsx` (CRUD completo), `pages/RateLimitDashboard.tsx`.
@@ -957,7 +965,21 @@ Medido com `grep -rl "ui/<nome>\"\|ui/<nome>'"` + verificação de imports relat
 
 ## Achados graves
 
-### 1. 🔴 Bypass completo do 2FA no login (código, não configuração)
+### 1. ~~🔴 Bypass completo do 2FA no login (código, não configuração)~~ ✅ **CORRIGIDO — PR #746 (2026-12-12)**
+
+> **Veredito (2026-12-13):** o achado era real e foi fechado. `services/twoFactorService.ts` foi reescrito
+> para falar **só** com RPCs (`two_factor_begin_setup`, `two_factor_confirm_setup`, `two_factor_verify`,
+> `two_factor_status`, `two_factor_disable`), todas `SECURITY DEFINER` na migração
+> `supabase/migrations/20261250000000_two_factor_no_servidor.sql`. O TOTP é recalculado no banco
+> (`hmac(segredo, contador, 'sha256')`), então o navegador nunca recebe `totp_secret`; backup codes são
+> derivados por SHA-256 e o único consumidor da tabela é a função do servidor (`REVOKE ALL` de
+> `authenticated`, `GRANT SELECT` por coluna apenas dos campos de estado). `verifyToken` é fail-closed:
+> erro de rede ou de RPC reprova o login em vez de liberá-lo. Validado em produção com `BEGIN … ROLLBACK`
+> (RFC 6238 bateu, `disable()` sem código devolve `reauth_required`, lockout devolve `locked`) e com a
+> suíte inteira verde (567 arquivos / 5412 testes). O texto abaixo fica como registro do defeito original.
+> **Pendência:** a migração é DDL e aguarda aplicação em produção pelo dono — enquanto não for aplicada,
+> o comportamento em produção é o antigo.
+
 `pages/Auth.tsx:185` chama `supabase.auth.signOut()` antes de exibir a tela de verificação. `services/twoFactorService.ts:138-146`:
 ```ts
 const { data, error } = await supabase.from("user_two_factor")
@@ -969,7 +991,16 @@ if (error || !data?.is_enabled) {
 Nesse ponto o cliente é `anon`. A RLS de SELECT é `TO authenticated USING (auth.uid() = user_id)` (`supabase/migrations/20251231024756_983ec7a4-23bf-410d-b0f6-9d33d9a60fbc.sql:17-20`) → a query nunca retorna a linha → **`verifyToken` retorna `true` para qualquer código**, e `Auth.tsx:216` conclui o login. A UI (`TwoFactorSetup.tsx:112-122` "Ativado", `SecurityOverviewTab.tsx:55-57` "MFA Ativado") afirma proteção que não existe. Só não está sendo explorado porque `user_two_factor` tem **0 linhas** — o branch nunca é alcançado hoje.
 *Agravantes:* `totp_secret` e `backup_codes` gravados em texto puro (`twoFactorService.ts:72-73,84-86`); backup codes gerados com `Math.random()` (`:26-33`).
 
-### 2. 🔴 WebAuthn sem verificação criptográfica de assinatura
+### 2. ~~🔴 WebAuthn sem verificação criptográfica de assinatura~~ ✅ **CORRIGIDO (verificado em 2026-12-13)**
+
+> **Veredito:** o `authenticate` client-side descrito abaixo não existe mais. `services/webauthnService.ts:301-380`
+> agora faz o fluxo em duas chamadas à edge `passkey-auth` — `{action:"options"}` devolve challenge/rpId
+> (challenge de 32 bytes gerado com `crypto.getRandomValues` em `passkey-auth/index.ts:235`) e
+> `{action:"verify"}` envia `credentialId`, `authenticatorData`, `clientDataJSON` e `signature`; o servidor
+> valida a asserção com `verifyAssertion` (`passkey-auth/index.ts:337-342`) e só então devolve `tokenHash`,
+> consumido por `supabase.auth.verifyOtp`. O challenge é de uso único e o `verify` recusa passkey de outra
+> conta. Se a edge não estiver disponível, `isFunctionDeployed("passkey-auth")` reprova o login — não há
+> caminho client-side que devolva `success`. Texto abaixo mantido como registro.
 `services/webauthnService.ts:271-345` (`authenticate`): busca a credencial pelo `credential_id`, checa o contador (`:314-319`) e **retorna `success: true` com o `user_id`** — sem nunca verificar `response.signature` contra `credential.public_key`, e sem comparar o `challenge` do `clientDataJSON` (parseado em `:311`, descartado). Qualquer cliente que conheça um `credential_id` válido obteria `success`. Isso não é explorável hoje por dois acidentes: `webauthn_credentials` = 0 e `auth/PasskeyLogin.tsx:39-46` exige uma sessão Supabase pré-existente (tornando o fluxo inoperante). `security/PasskeysPanel.tsx:260-261` anuncia ao usuário "Mais seguro que senhas tradicionais / Não pode ser roubado por phishing".
 
 ### 3. 🟠 IP whitelist / geo-blocking — desligados por configuração, não por fail-open
@@ -988,7 +1019,7 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 - `DashboardLeftColumn.tsx` — `<DailyLoginBonus />` recebe `useBonusDiarioDoDashboard` (ponto real); `<MicroQuestsList />`, `<PowerUps />` e `<TeamChallengesNew />` **saíram do dashboard** e tiveram os arrays de exemplo removidos (props obrigatórias), por duplicarem `DailyQuests`, `RewardsShop` e `TeamChallengesLazy` ou por não existir tabela de origem
 - `DashboardRightColumn.tsx` — `<StreakTracker data={useStreakDoDashboard()} />` (perfil + ponto); `<DailyChallengesWidget />` e `<WeeklyGoalsTracker />` saíram do dashboard pelos mesmos motivos (`AutoChallengesWidget` e `GoalsWidget` já cobrem)
 - `DashboardHeader.tsx:220` — `<MiniStreakTracker streak={perfilAtual?.streak ?? 0} />`, valor real
-- **Continua fictício**: `DashboardLeftColumn.tsx:30` `<LuckyDropTrigger />` → sorteio client-side `Math.random()` (`ui/lucky-drop.tsx:61-75`) e `handleClaim` **com corpo vazio** (`:260-263`) — recompensa nunca persistida
+- ~~**Continua fictício**: `DashboardLeftColumn.tsx:30` `<LuckyDropTrigger />` → sorteio client-side `Math.random()` (`ui/lucky-drop.tsx:61-75`) e `handleClaim` **com corpo vazio** (`:260-263`) — recompensa nunca persistida~~ ✅ **CORRIGIDO (verificado em 2026-12-13)**: `ui/lucky-drop.tsx:44` documenta e usa o servidor — o prêmio vem de `open_lucky_drop` (migrações `20261237060000_lucky_drop_no_servidor.sql` e `20261246010000_lucky_drop_catalogo_privado.sql`); XP/moedas entram no perfil pela transação do banco e `lucky_drop_claims` guarda o resgate. Nada do sorteio é decidido no navegador.
 
 ### Menções honrosas (não entram no top 5)
 - ~~**`security/ReauthProvider.tsx` (244 ln) nunca montado**~~ — **Revalidado 2026-12-11**: montado em `components/Providers.tsx:121-133`; `requireReauth` chamado em `TwoFactorSetup.tsx:428`. Código funcional e integrado.
