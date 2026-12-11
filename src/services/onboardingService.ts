@@ -138,99 +138,62 @@ export const onboardingService = {
   },
 
   async initProgress(userId: string): Promise<OnboardingProgress | null> {
-    const { data, error } = await supabase
-      .from("onboarding_progress")
-      .insert({ user_id: userId, current_step: 0, completed_steps: [], rewards_claimed: [] })
-      .select()
-      .single();
+    // `onboarding_progress` e somente leitura para o cliente
+    // (20261245010000). A RPC é idempotente: devolve o progresso existente.
+    void userId;
+    const { data, error } = await supabase.rpc("init_onboarding_progress");
 
     if (error) {
       logger.apiError('initProgress', error, 'onboardingService');
       return null;
     }
 
-    return data as unknown as OnboardingProgress;
+    const resultado = data as { success: boolean; progress?: unknown } | null;
+    if (!resultado?.success || !resultado.progress) return null;
+    return resultado.progress as unknown as OnboardingProgress;
   },
 
   async completeStep(userId: string, stepId: string): Promise<boolean> {
-    const progress = await this.getProgress(userId);
-    if (!progress) return false;
-
-    const completedSteps = progress.completed_steps.includes(stepId)
-      ? progress.completed_steps
-      : [...progress.completed_steps, stepId];
-
-    const allCompleted = completedSteps.length === ONBOARDING_STEPS.length;
-
-    const { error } = await supabase
-      .from("onboarding_progress")
-      .update({
-        completed_steps: completedSteps,
-        current_step: Math.min(completedSteps.length, ONBOARDING_STEPS.length - 1),
-        completed_at: allCompleted ? new Date().toISOString() : null,
-      })
-      .eq("user_id", userId);
+    // Passo concluído, `current_step` e `completed_at` são decididos no banco.
+    void userId;
+    const { data, error } = await supabase.rpc("complete_onboarding_step", { p_step_id: stepId });
 
     if (error) {
       logger.apiError('completeStep', error, 'onboardingService');
       return false;
     }
 
-    return true;
+    const resultado = data as { success: boolean; reason?: string } | null;
+    if (!resultado?.success && resultado?.reason) {
+      logger.warn?.(`completeStep recusado: ${resultado.reason}`, 'onboardingService');
+    }
+    return Boolean(resultado?.success);
   },
 
   async claimReward(userId: string, stepId: string): Promise<boolean> {
-    const progress = await this.getProgress(userId);
-    if (!progress) return false;
+    // Marca o passo como resgatado e credita XP/coins numa operação só, com o
+    // valor do catálogo `onboarding_step_rewards()` no banco.
+    void userId;
+    const { data, error } = await supabase.rpc("claim_onboarding_step_reward", { p_step_id: stepId });
 
-    if (progress.rewards_claimed.includes(stepId)) return false;
-    if (!progress.completed_steps.includes(stepId)) return false;
-
-    const step = ONBOARDING_STEPS.find((s) => s.id === stepId);
-    if (!step) return false;
-
-    // Update claimed rewards
-    const { error: progressError } = await supabase
-      .from("onboarding_progress")
-      .update({
-        rewards_claimed: [...progress.rewards_claimed, stepId],
-      })
-      .eq("user_id", userId);
-
-    if (progressError) {
-      logger.apiError('claimReward', progressError, 'onboardingService');
+    if (error) {
+      logger.apiError('claimReward', error, 'onboardingService');
       return false;
     }
 
-    // Award XP and coins via RPC (SECURITY DEFINER). O valor vem do catalogo
-    // `onboarding_step_rewards()` no banco, nao do constante do front.
-    const [{ error: xpError }, { error: coinsError }] = await Promise.all([
-       
-      supabase.rpc("add_xp", { p_user_id: userId, p_kind: "onboard", p_source_id: stepId }),
-       
-      supabase.rpc("add_coins", { p_user_id: userId, p_kind: "onboard", p_source_id: stepId }),
-    ]);
-
-    if (xpError || coinsError) {
-      logger.apiError("claimReward", xpError ?? coinsError, "onboardingService");
-    }
-
-    return true;
+    const resultado = data as { success: boolean; reason?: string } | null;
+    return Boolean(resultado?.success);
   },
 
   async skipOnboarding(userId: string): Promise<boolean> {
-    const { error } = await supabase
-      .from("onboarding_progress")
-      .update({
-        completed_at: new Date().toISOString(),
-      })
-      .eq("user_id", userId);
+    void userId;
+    const { data, error } = await supabase.rpc("skip_onboarding");
 
     if (error) {
       logger.apiError('skipOnboarding', error, 'onboardingService');
       return false;
     }
-    return true;
+    return Boolean((data as { success?: boolean } | null)?.success);
   },
 
    isOnboardingComplete(progress: OnboardingProgress | null | undefined): boolean {

@@ -20,7 +20,12 @@ const h = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
-    rpcFn: (nome: string, args: any) => { state.rpc.push({ nome, args }); return Promise.resolve({ error: null }); },
+    rpcFn: (nome: string, args: any) => {
+      state.rpc.push({ nome, args });
+      const f = state.filas.get("rpc");
+      if (f && f.length > 0) return Promise.resolve(f.shift());
+      return Promise.resolve({ data: { success: true }, error: null });
+    },
     log: (...a: any[]) => state.logs.push(a),
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
     ops: (t: string, op: string) => state.calls.filter((c: any) => c.tabela === t && c.op === op),
@@ -82,69 +87,60 @@ describe("onboardingService — progresso", () => {
   });
 
   it("inicializa o progresso zerado", async () => {
-    h.ler("onboarding_progress", { data: progresso(), error: null });
+    h.ler("rpc", { data: { success: true, progress: progresso() }, error: null });
 
-    await onboardingService.initProgress("u1");
+    const r = await onboardingService.initProgress("u1");
 
-    expect(h.ops("onboarding_progress", "insert")[0].args[0]).toEqual({
-      user_id: "u1", current_step: 0, completed_steps: [], rewards_claimed: [],
-    });
+    expect(h.state.rpc.map((c: any) => c.nome)).toEqual(["init_onboarding_progress"]);
+    expect(r?.user_id).toBe("u1");
+  });
+
+  it("inicialização é idempotente: devolve o progresso existente", async () => {
+    h.ler("rpc", { data: { success: true, progress: progresso({ completed_steps: ["welcome"] }) }, error: null });
+
+    const r = await onboardingService.initProgress("u1");
+
+    expect(r?.completed_steps).toEqual(["welcome"]);
   });
 
   it("erro ao inicializar devolve null e registra", async () => {
-    h.ler("onboarding_progress", { error: { message: "duplicado" } });
+    h.ler("rpc", { error: { message: "duplicado" } });
 
     await expect(onboardingService.initProgress("u1")).resolves.toBeNull();
     expect(h.state.logs[0][0]).toBe("initProgress");
   });
 
-  it("sem progresso inicial não completa passo", async () => {
-    h.ler("onboarding_progress", { data: null, error: null });
-
-    await expect(onboardingService.completeStep("u1", "welcome")).resolves.toBe(false);
-    expect(h.ops("onboarding_progress", "update")).toHaveLength(0);
-  });
-
-  it("completa um passo e avança o passo atual", async () => {
-    h.ler("onboarding_progress", { data: progresso(), error: null }, { error: null });
+  it("completa um passo pela RPC, sem escrever direto", async () => {
+    h.ler("rpc", { data: { success: true }, error: null });
 
     const r = await onboardingService.completeStep("u1", "welcome");
 
-    const payload = h.ops("onboarding_progress", "update")[0].args[0];
     expect(r).toBe(true);
-    expect(payload.completed_steps).toEqual(["welcome"]);
-    expect(payload.current_step).toBe(1);
-    expect(payload.completed_at).toBeNull();
+    expect(h.state.rpc).toEqual([{ nome: "complete_onboarding_step", args: { p_step_id: "welcome" } }]);
+    expect(h.ops("onboarding_progress", "update")).toHaveLength(0);
   });
 
-  it("passo repetido não duplica na lista", async () => {
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: ["welcome"] }), error: null }, { error: null });
+  it("passo repetido continua aceito (o banco não duplica)", async () => {
+    h.ler("rpc", { data: { success: true }, error: null });
 
-    await onboardingService.completeStep("u1", "welcome");
-
-    expect(h.ops("onboarding_progress", "update")[0].args[0].completed_steps).toEqual(["welcome"]);
+    await expect(onboardingService.completeStep("u1", "welcome")).resolves.toBe(true);
   });
 
-  it("o passo atual nunca passa do último índice", async () => {
-    const todos = ONBOARDING_STEPS.map((s) => s.id);
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: todos }), error: null }, { error: null });
+  it("passo fora do catálogo é recusado pelo banco", async () => {
+    h.ler("rpc", { data: { success: false, reason: "step_not_found" }, error: null });
 
-    await onboardingService.completeStep("u1", todos[0]);
-
-    expect(h.ops("onboarding_progress", "update")[0].args[0].current_step).toBe(ONBOARDING_STEPS.length - 1);
+    await expect(onboardingService.completeStep("u1", "inexistente")).resolves.toBe(false);
+    expect(h.state.logs).toHaveLength(0);
   });
 
-  it("completar o último passo encerra o onboarding", async () => {
-    const todos = ONBOARDING_STEPS.map((s) => s.id).slice(0, -1);
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: todos }), error: null }, { error: null });
+  it("passo pendente é recusado pelo banco", async () => {
+    h.ler("rpc", { data: { success: false, reason: "step_out_of_order" }, error: null });
 
-    await onboardingService.completeStep("u1", ONBOARDING_STEPS[ONBOARDING_STEPS.length - 1].id);
-
-    expect(Number.isNaN(Date.parse(h.ops("onboarding_progress", "update")[0].args[0].completed_at))).toBe(false);
+    await expect(onboardingService.completeStep("u1", "welcome")).resolves.toBe(false);
   });
 
   it("erro ao gravar devolve false e registra", async () => {
-    h.ler("onboarding_progress", { data: progresso(), error: null }, { error: { message: "x" } });
+    h.ler("rpc", { error: { message: "x" } });
 
     await expect(onboardingService.completeStep("u1", "welcome")).resolves.toBe(false);
     expect(h.state.logs[0][0]).toBe("completeStep");
@@ -152,55 +148,42 @@ describe("onboardingService — progresso", () => {
 });
 
 describe("onboardingService.claimReward", () => {
-  it("recusa quando não há progresso", async () => {
-    h.ler("onboarding_progress", { data: null, error: null });
-
-    await expect(onboardingService.claimReward("u1", "welcome")).resolves.toBe(false);
-    expect(h.state.rpc).toHaveLength(0);
-  });
-
-  it("recusa recompensa já resgatada", async () => {
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: ["welcome"], rewards_claimed: ["welcome"] }), error: null });
-
-    await expect(onboardingService.claimReward("u1", "welcome")).resolves.toBe(false);
-    expect(h.state.rpc).toHaveLength(0);
-  });
-
-  it("recusa passo ainda não concluído", async () => {
-    h.ler("onboarding_progress", { data: progresso(), error: null });
-
-    await expect(onboardingService.claimReward("u1", "welcome")).resolves.toBe(false);
-    expect(h.state.rpc).toHaveLength(0);
-    expect(h.ops("onboarding_progress", "update")).toHaveLength(0);
-  });
-
-  it("recusa passo inexistente", async () => {
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: ["inexistente"] }), error: null });
-
-    await expect(onboardingService.claimReward("u1", "inexistente")).resolves.toBe(false);
-    expect(h.ops("onboarding_progress", "update")).toHaveLength(0);
-  });
-
-  it("marca o resgate e credita XP e coins pelo passo correto", async () => {
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: ["welcome"] }), error: null }, { error: null });
+  it("delega o resgate e o crédito à RPC", async () => {
+    h.ler("rpc", { data: { success: true, xp: 30, coins: 10 }, error: null });
 
     const r = await onboardingService.claimReward("u1", "welcome");
 
     expect(r).toBe(true);
-    expect(h.ops("onboarding_progress", "update")[0].args[0]).toEqual({ rewards_claimed: ["welcome"] });
-    expect(h.state.rpc.map((c: any) => c.nome).sort()).toEqual(["add_coins", "add_xp"]);
-    h.state.rpc.forEach((c: any) => expect(c.args).toEqual({ p_user_id: "u1", p_kind: "onboard", p_source_id: "welcome" }));
+    expect(h.state.rpc).toEqual([{ nome: "claim_onboarding_step_reward", args: { p_step_id: "welcome" } }]);
   });
 
-  it("erro ao marcar o resgate impede o crédito", async () => {
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: ["welcome"] }), error: null }, { error: { message: "x" } });
+  it("recusa recompensa já resgatada", async () => {
+    h.ler("rpc", { data: { success: false, reason: "already_claimed" }, error: null });
 
     await expect(onboardingService.claimReward("u1", "welcome")).resolves.toBe(false);
-    expect(h.state.rpc).toHaveLength(0);
+  });
+
+  it("recusa passo ainda não concluído", async () => {
+    h.ler("rpc", { data: { success: false, reason: "step_not_completed" }, error: null });
+
+    await expect(onboardingService.claimReward("u1", "welcome")).resolves.toBe(false);
+  });
+
+  it("recusa passo inexistente", async () => {
+    h.ler("rpc", { data: { success: false, reason: "step_not_found" }, error: null });
+
+    await expect(onboardingService.claimReward("u1", "inexistente")).resolves.toBe(false);
+  });
+
+  it("erro no resgate devolve false e registra", async () => {
+    h.ler("rpc", { error: { message: "x" } });
+
+    await expect(onboardingService.claimReward("u1", "welcome")).resolves.toBe(false);
+    expect(h.state.logs[0][0]).toBe("claimReward");
   });
 
   it("resgate bem-sucedido não registra erro", async () => {
-    h.ler("onboarding_progress", { data: progresso({ completed_steps: ["welcome"] }), error: null }, { error: null });
+    h.ler("rpc", { data: { success: true }, error: null });
 
     await onboardingService.claimReward("u1", "welcome");
 
@@ -210,16 +193,17 @@ describe("onboardingService.claimReward", () => {
 
 describe("onboardingService.skipOnboarding", () => {
   it("carimba a conclusão", async () => {
-    h.ler("onboarding_progress", { error: null });
+    h.ler("rpc", { data: { success: true }, error: null });
 
     const r = await onboardingService.skipOnboarding("u1");
 
     expect(r).toBe(true);
-    expect(Number.isNaN(Date.parse(h.ops("onboarding_progress", "update")[0].args[0].completed_at))).toBe(false);
+    expect(h.state.rpc).toEqual([{ nome: "skip_onboarding", args: undefined }]);
+    expect(h.ops("onboarding_progress", "update")).toHaveLength(0);
   });
 
   it("erro devolve false e registra", async () => {
-    h.ler("onboarding_progress", { error: { message: "x" } });
+    h.ler("rpc", { error: { message: "x" } });
 
     await expect(onboardingService.skipOnboarding("u1")).resolves.toBe(false);
     expect(h.state.logs[0][0]).toBe("skipOnboarding");

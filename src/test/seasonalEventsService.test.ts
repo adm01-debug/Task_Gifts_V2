@@ -6,6 +6,7 @@ const h = vi.hoisted(() => {
     inserted: [],
     updated: [],
     rpc: new Map(),
+    rpcCalls: [] as { n: string; args?: any }[],
   };
   const builder = (table: string) => {
     const b: any = {
@@ -32,7 +33,13 @@ const h = vi.hoisted(() => {
 });
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: (t: string) => h.builder(t), rpc: (n: string) => Promise.resolve({ data: h.state.rpc.get(n) ?? null, error: null }) },
+  supabase: {
+    from: (t: string) => h.builder(t),
+    rpc: (n: string, args?: any) => {
+      h.state.rpcCalls.push({ n, args });
+      return Promise.resolve({ data: h.state.rpc.get(n) ?? null, error: null });
+    },
+  },
 }));
 vi.mock("@/services/loggingService", () => ({ logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn() } }));
 vi.mock("@/services/profilesService", () => ({
@@ -50,61 +57,48 @@ describe("seasonalEventsService.incrementProgress", () => {
     h.state.rows.clear();
     h.state.inserted.length = 0;
     h.state.updated.length = 0;
+    h.state.rpc.clear();
+    h.state.rpcCalls.length = 0;
     svc = (await import("@/services/seasonalEventsService")).seasonalEventsService;
   });
 
-  it("não faz nada quando o desafio não existe", async () => {
-    await svc.incrementProgress("u1", "c-inexistente", 5);
+  it("delega o incremento à RPC do banco", async () => {
+    h.state.rpc.set("advance_seasonal_challenge", { success: true });
+
+    await svc.incrementProgress("u1", "c1", 2);
+
+    expect(h.state.rpcCalls).toEqual([
+      { n: "advance_seasonal_challenge", args: { p_challenge_id: "c1", p_increment: 2 } },
+    ]);
+  });
+
+  it("não escreve progresso pelo cliente", async () => {
+    h.state.rpc.set("advance_seasonal_challenge", { success: true });
+
+    await svc.incrementProgress("u1", "c1", 5);
+
     expect(h.state.inserted).toHaveLength(0);
     expect(h.state.updated).toHaveLength(0);
   });
 
-  it("soma ao progresso existente", async () => {
-    setRows("seasonal_challenges", [{ target_value: 10 }]);
-    setRows("user_seasonal_progress", [{ id: "p1", current_value: 3, completed_at: null }]);
+  it("evento fora da janela não gera erro", async () => {
+    h.state.rpc.set("advance_seasonal_challenge", { success: false, reason: "event_not_active" });
 
-    await svc.incrementProgress("u1", "c1", 2);
-
-    expect(h.state.updated).toHaveLength(1);
-    expect(h.state.updated[0].row.current_value).toBe(5);
-    expect(h.state.updated[0].row.completed_at).toBeNull();
+    await expect(svc.incrementProgress("u1", "c1", 1)).resolves.toBeUndefined();
   });
 
-  it("fecha a conquista ao atingir a meta", async () => {
-    setRows("seasonal_challenges", [{ target_value: 10 }]);
-    setRows("user_seasonal_progress", [{ id: "p1", current_value: 8, completed_at: null }]);
+  it("desafio inexistente vira erro legível", async () => {
+    h.state.rpc.set("advance_seasonal_challenge", { success: false, reason: "challenge_not_found" });
 
-    await svc.incrementProgress("u1", "c1", 5);
-
-    expect(h.state.updated[0].row.current_value).toBe(13);
-    expect(h.state.updated[0].row.completed_at).toBeTruthy();
+    await expect(svc.incrementProgress("u1", "c1", 1)).rejects.toThrow(
+      "Não foi possível atualizar o progresso do desafio sazonal.",
+    );
   });
 
-  it("não reabre nem reescreve a data de conclusão já registrada", async () => {
-    setRows("seasonal_challenges", [{ target_value: 10 }]);
-    setRows("user_seasonal_progress", [{ id: "p1", current_value: 20, completed_at: "2026-01-01T00:00:00Z" }]);
+  it("erro do banco propaga", async () => {
+    h.state.rpc.set("advance_seasonal_challenge", { success: false, reason: "db_error" });
 
-    await svc.incrementProgress("u1", "c1", 5);
-
-    expect(h.state.updated[0].row.completed_at).toBe("2026-01-01T00:00:00Z");
-  });
-
-  it("cria o progresso na primeira ocorrência", async () => {
-    setRows("seasonal_challenges", [{ target_value: 10 }]);
-
-    await svc.incrementProgress("u1", "c1", 2);
-
-    expect(h.state.inserted).toHaveLength(1);
-    expect(h.state.inserted[0].row).toMatchObject({ user_id: "u1", challenge_id: "c1", current_value: 2 });
-  });
-
-  it("já conclui quando o primeiro incremento atinge a meta", async () => {
-    setRows("seasonal_challenges", [{ target_value: 1 }]);
-
-    await svc.incrementProgress("u1", "c1", 1);
-
-    expect(h.state.inserted).toHaveLength(1);
-    expect(h.state.inserted[0].row.completed_at).toBeTruthy();
+    await expect(svc.incrementProgress("u1", "c1", 1)).rejects.toThrow();
   });
 });
 
@@ -113,22 +107,24 @@ describe("seasonalEventsService.incrementByMetricKey", () => {
   beforeEach(async () => {
     h.state.rows.clear();
     h.state.inserted.length = 0;
+    h.state.rpcCalls.length = 0;
     svc = (await import("@/services/seasonalEventsService")).seasonalEventsService;
   });
 
   it("não consulta desafios quando não há evento ativo", async () => {
     await svc.incrementByMetricKey("u1", "vendas", 1);
-    expect(h.state.inserted).toHaveLength(0);
+    expect(h.state.rpcCalls).toHaveLength(0);
   });
 
   it("incrementa cada desafio do evento ativo", async () => {
     setRows("seasonal_events", [{ id: "e1" }]);
     setRows("seasonal_challenges", [{ id: "c1", target_value: 10 }, { id: "c2", target_value: 10 }]);
+    h.state.rpc.set("advance_seasonal_challenge", { success: true });
 
     await svc.incrementByMetricKey("u1", "vendas", 4);
 
-    expect(h.state.inserted.map((i: any) => i.row.challenge_id)).toEqual(["c1", "c2"]);
-    expect(h.state.inserted[0].row.current_value).toBe(4);
+    expect(h.state.rpcCalls.map((c: any) => c.args.p_challenge_id)).toEqual(["c1", "c2"]);
+    expect(h.state.rpcCalls[0].args.p_increment).toBe(4);
   });
 });
 

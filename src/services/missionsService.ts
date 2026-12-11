@@ -59,30 +59,6 @@ interface RankingLinhaRpc {
   metrics: Record<string, number> | null;
 }
 
-// Helper to get period dates
-function getPeriodDates(frequency: "daily" | "weekly" | "monthly"): { start: Date; end: Date } {
-  // Os limites do periodo sao dias de calendario em America/Sao_Paulo, mas as
-  // datas sao montadas em UTC puro: `new Date(ano, mes, dia)` ou `setDate()`
-  // usam o fuso da maquina, e aberto do Japao (ou no runner UTC) o mes comecava
-  // em 30/11. Meio-dia UTC fica longe de qualquer virada de dia.
-  const [ano, mes, dia] = diaLocal().split("-").map(Number);
-  /** Dia `d` do mes, normalizado (dia 0 = ultimo dia do mes anterior). */
-  const emUTC = (d: number) => new Date(Date.UTC(ano, mes - 1, d, 12, 0, 0, 0));
-
-  if (frequency === "daily") {
-    return { start: emUTC(dia), end: emUTC(dia) };
-  }
-
-  if (frequency === "weekly") {
-    const diaDaSemana = emUTC(dia).getUTCDay();
-    const segunda = dia - ((diaDaSemana + 6) % 7);
-    return { start: emUTC(segunda), end: emUTC(segunda + 6) };
-  }
-
-  const ultimoDia = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
-  return { start: emUTC(1), end: emUTC(ultimoDia) };
-}
-
 export const missionsService = {
   // Get missions for a department (or general missions if departmentId is null)
   async getMissionsByDepartment(departmentId: string | null): Promise<DepartmentMission[]> {
@@ -138,71 +114,50 @@ export const missionsService = {
 
   // Get or create progress for a mission
   async getOrCreateProgress(userId: string, mission: DepartmentMission): Promise<UserMissionProgress> {
-    // period_end e o ULTIMO dia do periodo, nao o instante 23:59:59. Gravar
-    // `toISOString()` dele convertia para UTC e adiantava um dia em qualquer
-    // horario, o que fazia o progresso de ontem competir com o de hoje.
-    const { start, end } = getPeriodDates(mission.frequency);
-    const periodStart = diaLocal(start);
-    const periodEnd = diaLocal(end);
-
-    // Try to get existing progress
-    const { data: existing } = await supabase
-      .from("user_mission_progress")
-      .select("*")
-      .eq("user_id", userId)
-      .eq("mission_id", mission.id)
-      .eq("period_start", periodStart)
-      .maybeSingle();
-
-    if (existing) return existing as UserMissionProgress;
-
-    // Create new progress
-    const { data, error } = await supabase
-      .from("user_mission_progress")
-      .insert({
-        user_id: userId,
-        mission_id: mission.id,
-        period_start: periodStart,
-        period_end: periodEnd,
-        current_value: 0,
-      })
-      .select()
-      .maybeSingle();
+    // `user_mission_progress` e somente leitura para o cliente
+    // (20261245010000). O periodo (dia/semana/mes) e calculado no banco em
+    // America/Sao_Paulo; a RPC é idempotente e devolve a linha do periodo.
+    const { data, error } = await supabase.rpc("open_mission_progress", { p_mission_id: mission.id });
 
     if (error) throw error;
-    if (!data) throw new Error("Não foi possível registrar o progresso da missão.");
-    return data as UserMissionProgress;
+
+    const resultado = data as unknown as {
+      success: boolean;
+      reason?: string;
+      progress?: UserMissionProgress;
+    } | null;
+
+    if (!resultado?.success || !resultado.progress) {
+      throw new Error("Não foi possível registrar o progresso da missão.");
+    }
+    return resultado.progress as UserMissionProgress;
   },
 
   // Update mission progress
   async updateProgress(userId: string, missionId: string, increment: number = 1): Promise<UserMissionProgress> {
-    // Get mission to check target
+    // Get mission to check metric key (leitura; a escrita é da RPC).
     const { data: mission } = await supabase
       .from("department_missions")
-      .select("*")
+      .select("metric_key")
       .eq("id", missionId)
       .maybeSingle();
 
-    if (!mission) throw new Error("Missão não encontrada.");
+    if (!mission?.metric_key) throw new Error("Missão não encontrada.");
 
-    const progress = await this.getOrCreateProgress(userId, mission as DepartmentMission);
-
-    const newValue = Math.min(progress.current_value + increment, (mission as DepartmentMission).target_value);
-    const isCompleted = newValue >= (mission as DepartmentMission).target_value;
-
-    const { data, error } = await supabase
-      .from("user_mission_progress")
-      .update({
-        current_value: newValue,
-        completed_at: isCompleted && !progress.completed_at ? new Date().toISOString() : progress.completed_at,
-      })
-      .eq("id", progress.id)
-      .select()
-      .maybeSingle();
+    const { data, error } = await supabase.rpc("advance_mission", {
+      p_user_id: userId,
+      p_metric_key: mission.metric_key,
+      p_increment: increment,
+    });
 
     if (error) throw error;
-    if (!data) throw new Error("Não foi possível atualizar o progresso da missão.");
-    return data as UserMissionProgress;
+
+    const resultado = data as unknown as { success: boolean; reason?: string } | null;
+    if (!resultado?.success) {
+      throw new Error("Não foi possível atualizar o progresso da missão.");
+    }
+
+    return this.getOrCreateProgress(userId, { id: missionId } as DepartmentMission);
   },
 
   // Claim mission reward
@@ -319,20 +274,22 @@ export const missionsService = {
   // Increment progress for all missions matching a metric key
   async incrementByMetricKey(userId: string, metricKey: string, increment: number = 1): Promise<void> {
     try {
-      // Get all active missions that match this metric key
-      const { data: missions, error } = await supabase
-        .from("department_missions")
-        .select("*")
-        .eq("is_active", true)
-        .eq("metric_key", metricKey);
+      // Uma chamada só: o banco abre/atualiza o progresso de todas as missoes
+      // ativas daquela metrica, com o periodo calculado no servidor.
+      const { data, error } = await supabase.rpc("advance_mission", {
+        p_user_id: userId,
+        p_metric_key: metricKey,
+        p_increment: increment,
+      });
 
       if (error) throw error;
-      if (!missions || missions.length === 0) return;
 
-      // Update progress for each matching mission
-      for (const mission of missions) {
-        await this.getOrCreateProgress(userId, mission as DepartmentMission);
-        await this.updateProgress(userId, mission.id, increment);
+      const resultado = data as unknown as { success: boolean; reason?: string } | null;
+      if (!resultado?.success) {
+        logger.warn(
+          `Mission progress para ${metricKey} recusado: ${resultado?.reason}`,
+          "missionsService"
+        );
       }
     } catch (e) {
       logger.apiError(`Failed to update mission progress for metric ${metricKey}`, e, "missionsService");
