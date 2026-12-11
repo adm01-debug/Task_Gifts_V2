@@ -113,8 +113,8 @@ export function SearchResultsList({
             compact
             variant="error"
             icon={Search}
-            title="NÃ£o foi possÃ­vel buscar"
-            description="Verifique sua conexÃ£o e tente de novo."
+            title="Não foi possível buscar"
+            description="Verifique sua conexão e tente de novo."
             action={{ label: "Tentar de novo", onClick: () => estadoDaBusca.refazer?.() }}
           />
         ) : estadoDaBusca?.tipo === "vazio" && termoBuscado ? (
@@ -123,7 +123,7 @@ export function SearchResultsList({
             variant="no-results"
             icon={Search}
             title={`Nenhum resultado para "${termoBuscado}"`}
-            description="Tente outro termo ou veja as aÃ§Ãµes rÃ¡pidas abaixo."
+            description="Tente outro termo ou veja as ações rápidas abaixo."
             action={hasActiveFilters ? { label: "Limpar filtros", onClick: clearFilters } : undefined}
           />
         ) : (
@@ -159,7 +159,7 @@ export function SearchResultsList({
                 <div className="w-8 h-8 rounded-lg bg-muted/50 flex items-center justify-center"><span className="text-sm">{recent.icon}</span></div>
                 <div className="flex-1 min-w-0">
                   <p className="font-medium truncate">{recent.label}</p>
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{getTypeIcon(recent.type)}<span className="capitalize">{recent.type === "action" ? "AÃ§Ã£o rÃ¡pida" : recent.type}</span></div>
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{getTypeIcon(recent.type)}<span className="capitalize">{recent.type === "action" ? "Ação rápida" : recent.type}</span></div>
                 </div>
                 <CloseButton label="Remover dos recentes" iconClassName="size-3.5" onClick={(e) => handleRemoveRecent(e, recent.id, recent.type)} className="size-7 opacity-60 group-hover:opacity-100" />
               </CommandItem>
@@ -171,7 +171,7 @@ export function SearchResultsList({
 
       {categoryFilter === "all" && (
         <>
-          <CommandGroup heading="AÃ§Ãµes rÃ¡pidas">
+          <CommandGroup heading="Ações rápidas">
             {quickActions.map((action) => (
               <CommandItem key={action.label} onSelect={() => handleQuickAction(action)} className="flex items-center gap-3 cursor-pointer">
                 <span className="text-lg">{action.icon}</span>
@@ -298,20 +298,20 @@ export function SearchResultsList({
       )}
 
       {(categoryFilter === "all" || categoryFilter === "users") && userSearchResults.length > 0 && (
-        <CommandGroup heading="UsuÃ¡rios">
+        <CommandGroup heading="Usuários">
           {userSearchResults.map((result) => {
             const profile = result.item;
             const nameMatch = result.matches?.find(m => m.key === 'display_name' || m.key === 'email');
             return (
-              <CommandItem key={profile.id} onSelect={() => handleSelect("user", profile.id, profile.display_name || profile.email || "UsuÃ¡rio", "ðŸ‘¤")} className="flex items-center gap-3 cursor-pointer">
+              <CommandItem key={profile.id} onSelect={() => handleSelect("user", profile.id, profile.display_name || profile.email || "Usuário", "👤")} className="flex items-center gap-3 cursor-pointer">
                 <Avatar className="w-8 h-8">
                   <AvatarImage src={profile.avatar_url || undefined} />
                   <AvatarFallback className="bg-primary/10 text-primary text-xs">{(profile.display_name || profile.email || "U")[0].toUpperCase()}</AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
-                  <p className="font-medium truncate"><HighlightText text={profile.display_name || profile.email || "UsuÃ¡rio"} indices={nameMatch?.indices as [number, number][] | undefined} /></p>
+                  <p className="font-medium truncate"><HighlightText text={profile.display_name || profile.email || "Usuário"} indices={nameMatch?.indices as [number, number][] | undefined} /></p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1"><Award className="w-3 h-3" />NÃ­vel {profile.level}</span>
+                    <span className="flex items-center gap-1"><Award className="w-3 h-3" />Nível {profile.level}</span>
                     <span className="flex items-center gap-1 text-primary"><Zap className="w-3 h-3" />{profile.xp} XP</span>
                   </div>
                 </div>
