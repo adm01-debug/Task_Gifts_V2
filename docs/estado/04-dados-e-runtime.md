@@ -124,7 +124,7 @@ administrativa. Não verificado em runtime (exigiria autenticar).
 | **`close-expired-campaigns`** | `30 * * * *` | **0** | **364** | 2026-08-16 16:30 |
 | **`update-profile-name-daily`** | `0 9 * * *` | 9 | 0 | 2026-08-16 09:00 |
 
-### 🔴 `close-expired-campaigns` — 364 falhas, zero sucessos
+### ✅ `close-expired-campaigns` — RESOLVIDO em 2026-12-12 (job removido, função corrigida)
 
 Falha a cada 30 minutos desde que existe, sempre com o mesmo erro:
 
@@ -139,6 +139,13 @@ A coluna não existe. `sales_campaigns` tem 22 colunas e a equivalente chama-se 
 Nenhuma campanha de vendas jamais foi encerrada automaticamente. É o exemplo perfeito de falha
 sem erro visível: nada quebra na tela, ninguém abre chamado.
 
+**Revalidado em 2026-12-12:** o job `close-expired-campaigns` **não existe mais** em `cron.job`
+(consulta em produção retorna vazio) e a função `public.close_expired_sales_campaigns()` foi
+reescrita — o corpo atual seleciona apenas `sc.id, sc.name`, sem referência a `goal_amount`, e é
+`SECURITY DEFINER`. `sales_campaigns.target_global` é a coluna correta e existe. Não há campanha
+`status='active'` com `end_date < now()` pendente (0 linhas), então não sobrou trabalho represado.
+O job pode ser recriado com segurança quando o dono quiser reativar o encerramento automático.
+
 ### 🔴 `update-profile-name-daily` — job fantasma escrevendo dado fictício
 
 ```sql
@@ -151,12 +158,19 @@ WHERE id = '69cd2b25-189d-47f8-99eb-33cb5bda9267'
 - Roda diariamente às 09:00, **9 execuções bem-sucedidas**.
 - O alvo `69cd2b25-…` é a conta **`ti@promobrindes.com.br`** — a conta do dono do sistema, e a única
   com papel `admin`.
-- Valor atual de `profiles.display_name` para essa conta: **`"Abner Pereira 9"`**.
+- Valor atual de `profiles.display_name` para essa conta: **`"Abner Pereira 25"`** (medido em
+  2026-12-12; são mais execuções do que as 9 registradas em `cron.job_run_details`).
 - `grep -rin "Abner\|update.profile.name"` em todo o repositório retorna **zero ocorrências**.
 
 O job não existe em nenhuma migration, em nenhum arquivo, em lugar nenhum do código versionado. Foi
 criado diretamente no banco. Um reprovisionamento a partir do repositório não o recriaria — e
 tampouco revelaria que ele existe.
+
+**Estado em 2026-12-12:** o job **já não está em `cron.job`** e `grep` nas migrations confirma que
+nada no repositório o recria — o vetor de recorrência está fechado. O **dado**, porém, continua
+corrompido: `profiles.display_name` da conta admin ainda é `Abner Pereira 25`. A correção do dado
+(mais o `cron.unschedule` defensivo) está pronta na **PR #743**, aberta por ser DML em produção
+(regra 8) e aguardando o dono.
 
 ---
 

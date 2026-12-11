@@ -1,9 +1,10 @@
 # Pendencia 07 — o "fato" da economia continua sendo escrito pelo cliente
 
-Estado: **ABERTO**. Exige decisao de arquitetura (regra 8). O valor creditado ja
-sai do servidor (`economy_credit` + `economy_reward_source`), mas o **fato que
-autoriza o credito** (`conclui o modulo`, `desbloqueou a conquista`) ainda pode
-ser criado pelo proprio usuario via `INSERT`/`UPDATE` no PostgREST.
+Estado: **PARCIALMENTE RESOLVIDO em 2026-12-12**. O valor creditado sai do servidor
+(`economy_credit` + `economy_reward_source`) e, das 7 tabelas de fato listadas abaixo,
+**5 tiveram `INSERT`/`UPDATE`/`DELETE` revogados de `authenticated`** e passaram a ser
+escritas apenas por RPC `SECURITY DEFINER`. Restam **2**: `campaign_participants` e
+`mentorship_mission_progress` (ver "Atualizacao 2026-12-12" no fim do arquivo).
 
 ## Causa
 
@@ -78,3 +79,37 @@ por isso a correcao nao cabe em um `REVOKE`.
 Muda o contrato de 8 servicos e cria 7 RPCs novas — arquitetura da economia, com
 risco de regressao em trilhas, conquistas, missoes, onboarding, campanhas,
 mentoria e desafios automaticos. Regra 8: decisao do dono.
+
+## Atualizacao 2026-12-12 — o que ja foi fechado e o que resta
+
+Medido em producao via `information_schema.role_table_grants` (grantee `authenticated`):
+
+| Tabela de fato | Grants de escrita para o cliente | RPC que grava |
+|---|---|---|
+| `user_achievements` | **nenhum** (so `SELECT`) | `unlock_achievement_secure` |
+| `module_progress` | **nenhum** (so `SELECT`) | `start_trail_module`, `complete_trail_module` |
+| `user_challenges` | **nenhum** (so `SELECT`) | `advance_challenge` |
+| `user_mission_progress` | **nenhum** (so `SELECT`) | `ensure_mission_progress`, `advance_mission`, `claim_mission_reward` |
+| `user_seasonal_progress` | **nenhum** (so `SELECT`) | `advance_seasonal_challenge`, `claim_seasonal_reward` |
+| `onboarding_progress` | **nenhum** (so `SELECT`) | `ensure_onboarding_progress`, `complete_onboarding_step`, `claim_onboarding_step_reward`, `skip_onboarding` |
+| `campaign_participants` | **`DELETE, INSERT, SELECT, UPDATE`** — 🔴 segue forjavel | `apply_campaign_import`, `recalc_campaign_progress_impl`, `award_campaign_team_split` (nao cobrem o caminho do usuario) |
+| `mentorship_mission_progress` | **`DELETE, INSERT, SELECT, UPDATE`** — 🔴 segue forjavel | nenhuma RPC grava essa tabela |
+
+`grep` em `src/` por `insert`/`update`/`upsert` direto nas 6 tabelas fechadas: **zero**
+ocorrencias — a migracao dos servicos aconteceu e a revogacao nao quebrou feature.
+`economy_reward_source` exige estado (`completed_at is not null` / `claimed`) em todas as
+fontes, entao o que restou e exatamente o par que o cliente ainda consegue satisfazer
+sozinho:
+
+- `campaign_participants`: `salesCampaignsService.ts:404,416,447` faz `update({ xp_earned,
+  coins_earned, completed_at })` e `insert` de participante; `economy_reward_source` le
+  `greatest(cp.xp_earned, c.xp_reward)` com `cp.completed_at is not null` — ambos gravaveis
+  pelo dono da linha.
+- `mentorship_mission_progress`: `mentorshipService.ts:351,395-396` grava
+  `completed_by_mentor`/`completed_by_apprentice` + `mentor_completed_at`/
+  `apprentice_completed_at`; o credito (`kind = 'mentoring'`) depende desses campos.
+
+Fechar essas duas tabelas de fato exige o mesmo padrao ja aplicado nas outras seis:
+RPC `SECURITY DEFINER` por fato + migracao de `salesCampaignsService` e
+`mentorshipService` + `REVOKE INSERT, UPDATE, DELETE` + teste de RLS. **Continua regra 8**
+(arquitetura da economia, muda contrato de 2 servicos e cria 2 RPCs).
