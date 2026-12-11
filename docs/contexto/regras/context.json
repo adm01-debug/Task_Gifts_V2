@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1",
+  "sha": "898770eddbfac8ac42a1e4d7714ec353d1285636",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 02:08 UTC",
-  "files_total": 2221,
-  "code_files": 2094,
-  "code_lines": 353998
+  "generated_at": "2026-12-11 02:16 UTC",
+  "files_total": 2222,
+  "code_files": 2095,
+  "code_lines": 354021
  },
  "version": "1.3.2",
- "facts_hash": "2af79ec4cc341bc4",
+ "facts_hash": "76d7ed64a3da0cf1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 869,
    ".tsx": 824,
-   ".sql": 365,
+   ".sql": 366,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -38371,6 +38371,7 @@
    "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
    "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+   "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -48853,6 +48854,38 @@
     "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -58828,8 +58861,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 347,
-   "lines": 47289,
+   "files": 348,
+   "lines": 47312,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -135992,7 +136025,8 @@
    "supabase/migrations/20261233070000_ux_feedback_tela.sql",
    "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql",
    "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
-   "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+   "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -146530,6 +146564,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "achievement_condition_met",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "unlock_achievement_secure",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
    },
    {
     "kind": "grant",
@@ -196311,6 +196377,11 @@
    "lines": 21,
    "uses_service_role": true
   },
+  "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql": {
+   "path": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
+   "lines": 23,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -196428,10 +196499,28 @@
   }
  },
  "git": {
-  "sha": "56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1",
+  "sha": "898770eddbfac8ac42a1e4d7714ec353d1285636",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "898770e",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)",
+    "files": [
+     "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql"
+    ]
+   },
+   {
+    "sha": "dbf52d9",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)",
+    "files": [
+     "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql"
+    ]
+   },
    {
     "sha": "56eb09c",
     "date": "2026-12-10",
@@ -196770,25 +196859,6 @@
      "src/test/luckyDropService.test.ts",
      "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "ba0778c",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(estado): dois hooks sem importador saem de \"implementado total\" (#687)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md"
-    ]
-   },
-   {
-    "sha": "f17f6e3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(infra): revalida os achados 3-5 e fecha as mencoes honrosas (#686)",
-    "files": [
-     "docs/estado/07-infra-ci-testes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -196806,7 +196876,11 @@
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    4
+    3
+   ],
+   [
+    "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
+    2
    ],
    [
     "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
@@ -196831,6 +196905,10 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     2
+   ],
+   [
+    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
+    1
    ],
    [
     "src/services/autoChallengesService.ts",
@@ -196862,14 +196940,6 @@
    ],
    [
     "src/test/onboardingService.test.ts",
-    1
-   ],
-   [
-    "src/test/seasonalEventsService.test.ts",
-    1
-   ],
-   [
-    "src/test/trailsRecompensaConclusao.test.ts",
     1
    ]
   ]

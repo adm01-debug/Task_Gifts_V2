@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1",
+  "commit": "898770eddbfac8ac42a1e4d7714ec353d1285636",
   "branch": "main",
-  "data_commit": "2026-12-10T22:58:10-03:00",
+  "data_commit": "2026-12-10T23:01:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "898770e",
+    "data": "2026-12-10",
+    "assunto": "fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)"
+   },
+   {
+    "sha": "dbf52d9",
+    "data": "2026-12-10",
+    "assunto": "fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)"
+   },
    {
     "sha": "56eb09c",
     "data": "2026-12-10",
@@ -121,27 +131,17 @@
     "sha": "d27a770",
     "data": "2026-12-09",
     "assunto": "fix(db-audit): sai a pendencia de lucky_drop_claims, tabela ja existe no banco (#688)"
-   },
-   {
-    "sha": "1eec1c6",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): deploy de edge nao falha quando a main avancou e o quality foi cancelado (#643)"
-   },
-   {
-    "sha": "4e1cca7",
-    "data": "2026-12-09",
-    "assunto": "fix(ligas): credita XP semanal pelo servidor (#683)"
    }
   ],
-  "arquivos_mudados_7d": 2267,
+  "arquivos_mudados_7d": 2268,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 271
+    "mudancas": 269
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 167
+    "mudancas": 164
    },
    {
     "pasta": "src/components/security",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "src/components/prediction",
@@ -222,12 +222,12 @@
     "mudancas": 16
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 15
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 15
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 14
    },
    {
     "arquivo": "src/components/navigation/PageShell.tsx",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2210,
+  "arquivos_total": 2211,
   "arquivos_codigo": 1723,
   "linhas_codigo": 303024,
   "rotas": 92,
@@ -322,7 +322,7 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 347,
+  "migrations": 348,
   "cron_jobs": 42,
   "testes": 583,
   "workflows": 7,

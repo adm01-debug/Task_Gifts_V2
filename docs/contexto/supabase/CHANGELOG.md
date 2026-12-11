@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 02:17 UTC
+
+- **functions** alterado (2): `public.achievement_condition_met(p_user_id uuid, p_key text)`, `public.unlock_achievement_secure(p_key text)`
+
 ## 2026-12-11 02:08 UTC
 
 - **functions** alterado (21): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.advance_challenge(p_type text, p_increment integer)`, `public.advance_mission(p_user_id uuid, p_metric_key text, p_increment integer)`, `public.advance_seasonal_challenge(p_challenge_id uuid, p_amount integer)`, `public.claim_onboarding_step_reward(p_step_id text)`, `public.complete_onboarding_step(p_step_id text)`, `public.complete_trail_module(p_module_id uuid, p_score integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.enroll_in_trail(p_trail_id uuid)`, `public.ensure_mission_progress(p_user_id uuid, p_mission_id uuid)`, `public.ensure_onboarding_progress(p_user_id uuid)`, `public.init_onboarding_progress()`, `public.mission_period(p_cadence text)`, `public.onboarding_step_rewards()`, `public.open_mission_progress(p_mission_id uuid)`, `public.refresh_weekly_challenges()`, `public.reset_weekly_challenges()`, `public.skip_onboarding()`, `public.start_trail_module(p_module_id uuid)`, `public.sync_trail_progress(p_trail_id uuid)`

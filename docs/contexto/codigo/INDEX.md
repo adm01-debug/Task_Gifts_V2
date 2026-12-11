@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1` (2026-12-10T22:58:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `898770eddbfac8ac42a1e4d7714ec353d1285636` (2026-12-10T23:01:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1691), SQL (365), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1691), SQL (366), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2210 |
+| arquivos_total | 2211 |
 | arquivos_codigo | 1723 |
 | linhas_codigo | 303024 |
 | rotas | 92 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 179 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 347 |
+| migrations | 348 |
 | cron_jobs | 42 |
 | testes | 583 |
 | workflows | 7 |
@@ -301,7 +301,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14275 nós · 37995 arestas · 1005 comunidades · grafo do commit `56eb09c8`
+- 14276 nós · 37995 arestas · 1006 comunidades · grafo do commit `898770ed`
 - comunidades maiores: lucide-react (342), button.tsx (290), CardHeader (243), vitest (231), MobileDrawer.tsx (134), ref_node_fs (133), trackEventos.ts (119), PageShell.tsx (111), @tanstack/react-query (111), cn (110), App.tsx (109), react (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -313,8 +313,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/App.tsx (18)
 - src/pages/Checkins.tsx (17)
 - src/components/GlobalSearch.tsx (16)
-- src/components/MobileDrawer.tsx (15)
 - src/components/mobile/MobileBottomNav.tsx (15)
+- src/components/MobileDrawer.tsx (14)
 - src/components/navigation/PageShell.tsx (14)
 - src/index.css (14)
 - src/components/admin/enps/ENPSSubComponents.tsx (13)
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-10 `898770e` fix(banco): corrige cast do enum climate_pillar na restauracao do catalogo (#710)
+- 2026-12-10 `dbf52d9` fix(banco): condicao da conquista deixa de ser oraculo sobre outros usuarios (#711)
 - 2026-12-10 `56eb09c` merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)
 - 2026-12-10 `b140e54` fix(banco): catalogo da raspadinha deixa de ser publico (#709)
 - 2026-12-10 `e5d5c59` feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `4a5be40` test(auth): mock do verify-ip tira a dependencia de rede da tela de login (#702)
 - 2026-12-09 `8e60067` docs(economia): registra que o fato do credito ainda e forjavel pelo cliente (#699)
 - 2026-12-09 `5d6b184` fix(trilhas): modelo existente no catálogo e aviso de fallback na UI (#697)
-- 2026-12-09 `ec88279` docs(seguranca): fecha o incidente migrate-helper e o item 6 da ordem (#696)
-- 2026-12-09 `6aea461` fix(trilhas): qualquer falha do provedor de IA cai na heuristica (#695)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

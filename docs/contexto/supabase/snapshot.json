@@ -52964,9 +52964,13 @@
             {
               "file": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.unlock_achievement_secure"
@@ -64441,9 +64445,13 @@
             {
               "file": "src/services/achievementsService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
