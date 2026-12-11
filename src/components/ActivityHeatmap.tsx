@@ -128,7 +128,10 @@ export function ActivityHeatmap({
     let checkDate = today;
     while (true) {
       const dateKey = format(checkDate, "yyyy-MM-dd");
-      if (calendarData.activityMap.get(dateKey) || 0 > 0) {
+      // Parenteses explicitos: sem eles "|| 0 > 0" era lido como
+      // "get(dateKey) || (0 > 0)" — o resultado coincidia com o esperado
+      // porque get() so retorna inteiros >= 0, mas a leitura era enganosa.
+      if ((calendarData.activityMap.get(dateKey) || 0) > 0) {
         streak++;
         checkDate = subDays(checkDate, 1);
       } else {
