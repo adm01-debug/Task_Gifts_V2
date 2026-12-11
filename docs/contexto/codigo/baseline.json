@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6a3b580d6c9f187059c782e54107aa27ba81d020",
+  "commit": "5377078b671966ab3bc8bc82dbd98fbb27bd747f",
   "branch": "main",
-  "data_commit": "2026-12-11T01:09:20-03:00",
+  "data_commit": "2026-12-11T07:58:45-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5377078",
+    "data": "2026-12-11",
+    "assunto": "fix(celebrations): persistir dismiss do banner de celebracoes em localStorage (#717)"
+   },
    {
     "sha": "6a3b580",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "876e0c4",
     "data": "2026-12-09",
     "assunto": "fix(trail-recommendations): 500 do provedor de IA derrubava a feature inteira (#692)"
-   },
-   {
-    "sha": "74b9b80",
-    "data": "2026-12-09",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#691)"
    }
   ],
-  "arquivos_mudados_7d": 2266,
+  "arquivos_mudados_7d": 2267,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "src/components/quiz",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "pasta": "src/components/auth",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/App.tsx",
@@ -222,15 +222,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/navigation/PageShell.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 14
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 14
    },
    {
@@ -239,6 +235,10 @@
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 13
    },
    {
@@ -259,18 +259,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/EngagementReports.tsx",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/pages/QuestBuilder.tsx",
     "mudancas": 11
    },
    {
@@ -296,6 +284,18 @@
    {
     "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/admin/SurveyCreator.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/manager/TeamCompetencyDashboard.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/lib/routes.ts",
+    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2211,
-  "arquivos_codigo": 1723,
-  "linhas_codigo": 303095,
+  "arquivos_total": 2212,
+  "arquivos_codigo": 1724,
+  "linhas_codigo": 303181,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 348,
   "cron_jobs": 42,
-  "testes": 583,
+  "testes": 584,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88450
+   "linhas": 88489
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 554,
-   "linhas": 69936
+   "arquivos": 555,
+   "linhas": 69983
   },
   "src/types": {
    "arquivos": 2,

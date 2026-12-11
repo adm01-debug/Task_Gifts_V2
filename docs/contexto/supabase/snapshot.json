@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 11
+        "version": 12
       },
       {
         "created_at": 1785958692086,
@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1785958694074,
@@ -335,9 +335,9 @@
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 50
+        "version": 52
       },
       {
         "created_at": 1785958695900,
@@ -347,9 +347,9 @@
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1785958697631,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1794660083462,
@@ -371,9 +371,9 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1795376892642,
@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 81
+        "version": 83
       },
       {
         "created_at": 1795376894026,
@@ -395,9 +395,9 @@
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 48
+        "version": 50
       },
       {
         "created_at": 1794660085774,
@@ -407,9 +407,9 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1795514302582,
@@ -419,9 +419,9 @@
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 20
       },
       {
         "created_at": 1785958701509,
@@ -443,9 +443,9 @@
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 57
+        "version": 59
       },
       {
         "created_at": 1785958699480,
@@ -455,9 +455,9 @@
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 54
+        "version": 56
       },
       {
         "created_at": 1785958705268,
@@ -479,9 +479,9 @@
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 48
+        "version": 50
       },
       {
         "created_at": 1794660101904,
@@ -503,9 +503,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1794660106179,
@@ -515,9 +515,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1794660109565,
@@ -527,9 +527,9 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1795376906295,
@@ -539,9 +539,9 @@
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1796957214943,
+        "updated_at": 1796986765125,
         "verify_jwt": "[REDACTED]",
-        "version": 48
+        "version": 50
       },
       {
         "created_at": 1795365661833,
@@ -551,9 +551,9 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1796962833567,
         "verify_jwt": "[REDACTED]",
-        "version": 8
+        "version": 9
       }
     ],
     "enabled": true,

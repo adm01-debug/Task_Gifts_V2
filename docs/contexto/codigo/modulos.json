@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19603,
+   "linhas": 19642,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -16191,7 +16191,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 554,
+   "testes": 555,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6a3b580d6c` · branch `main` · 2026-12-11 04:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5377078b67` · branch `main` · 2026-12-11 11:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3942,7 +3942,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5840 testes em 566 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5843 testes em 567 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4246,7 +4246,7 @@ _nenhum item encontrado_
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
 | `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
-| … +266 linhas — lista completa em `context.json` | | |
+| … +267 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4312,6 +4312,7 @@ _nenhum item encontrado_
 | O schema aplica o limite de 2000 caracteres e a sanetização antes de | `src/components/AICoachDialog.tsx` |
 | Limit to 5 trails | `src/components/AICoachDialog.tsx` |
 | Ref: o intervalo de ociosidade nao pode reiniciar a cada render. | `src/components/AtualizacaoDoApp.tsx` |
+| localStorage indisponível (modo privado, quota) — degrada para sessão apenas em memória | `src/components/CelebrationsBanner.tsx` |
 | CustomTooltip must be a simple function (not a component receiving refs) | `src/components/CompetencyRadar.tsx` |
 | Etapa 179: /manager exige papel manager; sem ele o grupo "Quests" nao pode | `src/components/GlobalSearch.tsx` |
 | Etapa 172: lista vazia por falha de rede nao pode parecer "nao encontrei". | `src/components/GlobalSearch.tsx` |
@@ -4605,5 +4606,4 @@ _nenhum item encontrado_
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
-| * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +149 linhas — lista completa em `context.json` | |
+| … +150 linhas — lista completa em `context.json` | |

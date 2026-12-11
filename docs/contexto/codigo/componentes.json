@@ -2255,7 +2255,7 @@
     "CelebrationsBanner"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 148,
    "dominio": "components",
    "hooks_locais": [
     "useCelebrations"
