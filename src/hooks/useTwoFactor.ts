@@ -20,8 +20,8 @@ export function useTwoFactor() {
       }
       return twoFactorService.setupTwoFactor(user.id, user.email);
     },
-    onError: () => {
-      toast.error("Erro ao configurar 2FA");
+    onError: (err) => {
+      toast.error(err instanceof Error ? err.message : "Erro ao configurar 2FA");
     },
   });
 
@@ -38,8 +38,8 @@ export function useTwoFactor() {
         toast.error("Código inválido");
       }
     },
-    onError: () => {
-      toast.error("Erro ao verificar código");
+    onError: (err) => {
+      toast.error(err instanceof Error ? err.message : "Erro ao verificar código");
     },
   });
 
@@ -52,8 +52,8 @@ export function useTwoFactor() {
       queryClient.invalidateQueries({ queryKey: ["two-factor-settings"] });
       toast.success("2FA desativado");
     },
-    onError: () => {
-      toast.error("Erro ao desativar 2FA");
+    onError: (err) => {
+      toast.error(err instanceof Error ? err.message : "Erro ao desativar 2FA");
     },
   });
 
