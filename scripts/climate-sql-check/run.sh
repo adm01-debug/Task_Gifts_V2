@@ -12,7 +12,7 @@ MIGRATION="supabase/migrations/20261123180000_climate_survey_engine.sql"
 # O nome do container e' gerado pelo Docker: o runner nunca remove um container
 # que nao criou (uma execucao paralela nao derruba a outra).
 CONTAINER_ID="$(docker run -d -e POSTGRES_PASSWORD=pw postgres:16)"
-trap 'docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true' EXIT
+trap 'docker rm -f -v "$CONTAINER_ID" >/dev/null 2>&1 || true' EXIT
 
 for _ in $(seq 1 45); do
   docker exec "$CONTAINER_ID" pg_isready -U postgres >/dev/null 2>&1 && break
