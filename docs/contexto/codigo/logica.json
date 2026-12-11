@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13379,
+   "linhas": 13474,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5661,11 +5661,15 @@
     "autoChallengesService"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 284,
    "tabelas": [
     "user_challenges"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "advance_challenge",
+    "refresh_weekly_challenges",
+    "reset_weekly_challenges"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -7224,14 +7228,16 @@
     "missionsService"
    ],
    "export_default": null,
-   "linhas": 342,
+   "linhas": 299,
    "tabelas": [
     "department_missions",
     "user_mission_progress"
    ],
    "rpcs": [
+    "advance_mission",
     "claim_mission_reward",
-    "get_department_rankings"
+    "get_department_rankings",
+    "open_mission_progress"
    ],
    "edges": [],
    "env": [],
@@ -7401,13 +7407,15 @@
     "onboardingService"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 209,
    "tabelas": [
     "onboarding_progress"
    ],
    "rpcs": [
-    "add_coins",
-    "add_xp"
+    "claim_onboarding_step_reward",
+    "complete_onboarding_step",
+    "init_onboarding_progress",
+    "skip_onboarding"
    ],
    "edges": [],
    "env": [],
@@ -8294,13 +8302,15 @@
     "seasonalEventsService"
    ],
    "export_default": null,
-   "linhas": 202,
+   "linhas": 168,
    "tabelas": [
     "seasonal_challenges",
     "seasonal_events",
     "user_seasonal_progress"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "advance_seasonal_challenge"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -8614,7 +8624,7 @@
     "trailsService"
    ],
    "export_default": null,
-   "linhas": 594,
+   "linhas": 551,
    "tabelas": [
     "certifications",
     "learning_trails",
@@ -8623,7 +8633,12 @@
     "trail_modules",
     "trail_prerequisites"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "complete_trail_module",
+    "enroll_in_trail",
+    "start_trail_module",
+    "sync_trail_progress"
+   ],
    "edges": [],
    "env": [],
    "externos": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b140e54e8fa36e352c6b5ded6ce4f8da5cb53f49",
+  "commit": "56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1",
   "branch": "main",
-  "data_commit": "2026-12-10T22:22:44-03:00",
+  "data_commit": "2026-12-10T22:58:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "56eb09c",
+    "data": "2026-12-10",
+    "assunto": "merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)"
+   },
    {
     "sha": "b140e54",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "4e1cca7",
     "data": "2026-12-09",
     "assunto": "fix(ligas): credita XP semanal pelo servidor (#683)"
-   },
-   {
-    "sha": "8796ebf",
-    "data": "2026-12-09",
-    "assunto": "fix(economia): avatar so pelo servidor e fim do spend_coins pelo cliente (#680)"
    }
   ],
-  "arquivos_mudados_7d": 2266,
+  "arquivos_mudados_7d": 2267,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -274,6 +274,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "src/pages/Duels.tsx",
     "mudancas": 11
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/admin/ENPSDashboard.tsx",
     "mudancas": 10
-   },
-   {
-    "arquivo": "src/components/admin/ENPSTrendChart.tsx",
-    "mudancas": 10
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2209,
+  "arquivos_total": 2210,
   "arquivos_codigo": 1723,
-  "linhas_codigo": 303060,
+  "linhas_codigo": 303024,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -321,8 +321,8 @@
   "componentes": 563,
   "hooks": 179,
   "edge_functions": 22,
-  "tabelas": 245,
-  "migrations": 346,
+  "tabelas": 246,
+  "migrations": 347,
   "cron_jobs": 42,
   "testes": 583,
   "workflows": 7,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13435
+   "linhas": 13530
   },
   "src/lib": {
    "arquivos": 149,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24199
+   "linhas": 24026
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 554,
-   "linhas": 69850
+   "linhas": 69892
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13379
+   "linhas": 13474
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -561,16 +561,16 @@
    "linhas": 599
   },
   {
-   "arquivo": "src/services/trailsService.ts",
-   "linhas": 594
-  },
-  {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
    "linhas": 579
+  },
+  {
+   "arquivo": "src/pages/IncidentMetrics.tsx",
+   "linhas": 569
   }
  ],
  "qualidade": {
-  "any": 1455,
+  "any": 1461,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,

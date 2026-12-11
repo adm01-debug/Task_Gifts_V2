@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b140e54e8f` · branch `main` · 2026-12-11 01:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56eb09c8f9` · branch `main` · 2026-12-11 02:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -307,11 +307,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mentorship_requests` | Users can create requests | INSERT | public | permissive |  | `(auth.uid() = requester_id)` |
 | `mentorship_requests` | Users can update requests targeting them | UPDATE | public | permissive | `((auth.uid() = target_id) OR (auth.uid() = requester_id))` |  |
 | `mentorship_requests` | Users can view their requests | SELECT | public | permissive | `((auth.uid() = requester_id) OR (auth.uid() = target_id))` |  |
-| `module_progress` | Users can insert own progress | INSERT | public | permissive |  | `(user_id = auth.uid())` |
-| `module_progress` | Users can update own progress | UPDATE | public | permissive | `(user_id = auth.uid())` |  |
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| … +267 linhas — lista completa em `context.json` | | | | | | |
+| `mood_entries` | Users can manage own mood entries | ALL | public | permissive | `(user_id = auth.uid())` |  |
+| `new_device_alerts` | Authenticated insert device alerts | INSERT | authenticated | permissive |  | `(user_id = auth.uid())` |
+| … +256 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1884 linhas — lista completa em `context.json` | | |
+| … +1894 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -982,7 +982,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_department_rankings` | Periodo invalido: % | `supabase/migrations/20261236070000_ranking_departamental_por_periodo.sql` |
 | `open_lucky_drop` | sessao expirada | `supabase/migrations/20261237060000_lucky_drop_no_servidor.sql` |
 | `fechar_ciclo_ligas` | fechar_ciclo_ligas: apenas admin | `supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql` |
-| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
 | `settle_duel` | sem sessao | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
 | `settle_duel` | duelo nao encontrado | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
 | `settle_duel` | so participante encerra o duelo | `supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql` |
@@ -1002,6 +1001,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_league_weekly_xp` | add_league_weekly_xp: p_user_id obrigatorio | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `unlock_achievement_secure` | sessao expirada | `supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql` |
+| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3504,6 +3504,8 @@ _nenhum item encontrado_
 | `v_dow := EXTRACT(ISODOW FROM (v_local - interval '1 day'))::integer;` | `supabase/migrations/20261229000000_janela_de_silencio_dos_avisos.sql` |
 | `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
 | `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
+| `v_fim := v_inicio + interval '7 days';` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
+| `when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
 
 ### H.3 Limites de paginação
 
@@ -3557,7 +3559,6 @@ _nenhum item encontrado_
 | 5000 | `src/services/saudeDaNavegacaoService.ts` |
 | 50 | `src/services/scratchCardService.ts` |
 | 50 | `src/services/tradingCardsService.ts` |
-| 1 | `src/services/trailsService.ts` |
 | 1 | `supabase/functions/burn-rate-monitor/index.ts` |
 | 1 | `supabase/functions/competency-alerts/index.ts` |
 | 1 | `supabase/functions/error-budget-monitor/index.ts` |
@@ -3870,7 +3871,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +248 linhas — lista completa em `context.json` | |
+| … +251 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3941,7 +3942,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 
-## K. Testes como especificação (5836 testes em 566 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5837 testes em 566 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3985,12 +3986,13 @@ _nenhum item encontrado_
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
 | `src/test/missionsService.test.ts` | 29 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
-| `src/test/onboardingService.test.ts` | 29 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
 | `src/test/pdiService.test.ts` | 29 | pdiService — modelos · lista apenas modelos ativos, em ordem alfabética · filtra por categoria quando informada · lista vazia vira [] … |
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
+| `src/test/onboardingService.test.ts` | 28 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
 | `src/test/auditService.test.ts` | 27 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
+| `src/test/trailsService.test.ts` | 27 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/actionPlansService.test.ts` | 26 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/autoChallengesService.test.ts` | 26 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/departmentWarAdminService.test.ts` | 26 | departmentWarAdminService.departmentOptions · mapeia departamentos em ordem alfabética com efetivo zerado · lista vazia vira array vazio · erro é registrado e propagado … |
@@ -4000,7 +4002,6 @@ _nenhum item encontrado_
 | `src/test/climateSurveysFlow.test.tsx` | 25 | ClimateSurveyAnswerForm · envia a nota escolhida para cada pergunta respondida · bloqueia o envio quando nenhuma pergunta foi respondida · quando a pesquisa não permite pular, cobra todas as perguntas obrigatórias … |
 | `src/test/wagerBulkImport.test.ts` | 25 | parseWagerImportCsv · importa uma linha válida · rejeita arquivo vazio · exige colunas obrigatórias … |
 | `src/test/departmentsService.test.ts` | 24 | departmentsService — leitura · lista em ordem alfabética · lista vazia devolve [] e erro propaga · busca pelo id … |
-| `src/test/trailsService.test.ts` | 24 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/achievementsService.test.ts` | 23 | achievementsService · getAllAchievements devolve [] quando o banco traz null · getAllAchievements devolve a lista · getAllAchievements propaga erro … |
 | `src/test/tournamentBracket.simulation.test.ts` | 23 | tournamentBracket — tamanho e rodadas · rejeita torneios com menos de 2 participantes · sempre gera potência de 2 >= participantes (2..256) · tournamentBracket — chaveamento canônico … |
 | `src/test/wagerIntegrityReviewService.test.ts` | 23 | reviewKey · monta a chave estável da anomalia · não colide entre janelas diferentes · wagerIntegrityReviewService.list … |
@@ -4103,7 +4104,6 @@ _nenhum item encontrado_
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
 | `src/test/luckyWheelService.test.ts` | 12 | luckyWheelService · getPrizes · devolve a lista vinda da RPC · trata lista nula como vazia … |
 | `src/test/passwordResetService.test.ts` | 12 | passwordResetService · pede a redefinição em nome do usuário logado · sem sessão não chama o banco · recusa do banco propaga … |
-| `src/test/seasonalEventsService.test.ts` | 12 | seasonalEventsService.incrementProgress · não faz nada quando o desafio não existe · soma ao progresso existente · fecha a conquista ao atingir a meta … |
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
 | `src/test/socialFeedService.test.ts` | 12 | socialFeedService · getRecentActivities · devolve vazio sem consultar perfis quando não há evento · junta o nome do autor ao evento de auditoria … |
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
@@ -4120,6 +4120,7 @@ _nenhum item encontrado_
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
 | `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/scratchCardService.test.ts` | 11 | scratchCardService — listagem · list ordena por criação e limita a 50 · list devolve [] sem dado e propaga erro · scratchCardService — concessão … |
+| `src/test/seasonalEventsService.test.ts` | 11 | seasonalEventsService.incrementProgress · delega o incremento à RPC do banco · não escreve progresso pelo cliente · evento fora da janela não gera erro … |
 | `src/test/tradingCards.simulation.test.ts` | 11 | Álbum de cartas — simulação massiva · preserva invariantes de sorteio, garantia e contabilidade em 800 cenários · é determinístico e indiferente à ordem de chegada do pool · resiste a pool corrompido sem lançar exceção … |
 | `src/test/xpBalancing.test.ts` | 11 | xpBalancingService · computeGini retorna 0 para distribuição uniforme · computeGini retorna alto para distribuição desigual · median e mean funcionam … |
 | `tests/e2e/smoke.spec.ts` | 11 | Smoke — bootstrap da aplicação · carrega /auth sem erros de console críticos · rota protegida redireciona para /auth quando deslogado · rota /previsoes da gamificacao e protegida e navega de verdade … |
@@ -4299,6 +4300,7 @@ _nenhum item encontrado_
 | `notify_admins_of_monthly_report` | `supabase/migrations/20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql` |
 | `notify_admins_of_monthly_report` | `supabase/migrations/20260712222801_f2380764-d126-47be-b005-692d6449061f.sql` |
 | `notify_admins_of_monthly_report` | `supabase/migrations/20261228190000_revoga_execute_publico_anon_funcoes.sql` |
+| `notify` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -4604,4 +4606,4 @@ _nenhum item encontrado_
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +142 linhas — lista completa em `context.json` | |
+| … +147 linhas — lista completa em `context.json` | |

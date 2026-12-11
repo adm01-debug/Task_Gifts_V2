@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b140e54e8f` · branch `main` · 2026-12-11 01:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56eb09c8f9` · branch `main` · 2026-12-11 02:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -67,6 +67,7 @@
 | `card_trades` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: ((proposer_id = auth.uid()) OR (responder_id = auth.uid())) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (proposer_id = auth.uid()) | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: ((proposer_id = auth.uid()) OR (responder_id = auth.uid())) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `celebrations` | enabled | public: (user_id = auth.uid())<br>public: ((is_public = true) OR (user_id = auth.uid())) | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))<br>public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) |
 | `certifications` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
+| `challenge_templates` | enabled | authenticated: true | — | — | — |
 | `checkin_templates` | enabled | public: true<br>public: ((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: ((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: ((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: ((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) |
 | `checkins` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: ((manager_id = auth.uid()) OR (employee_id = auth.uid())) | public: (manager_id = auth.uid()) | public: ((manager_id = auth.uid()) OR (employee_id = auth.uid())) | — |
 | `climate_benchmarks` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
@@ -150,7 +151,7 @@
 | `mentorship_missions` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: ((is_active = true) OR has_role(auth.uid(), 'admin'::app_role)) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `mentorship_pairs` | enabled | public: ((auth.uid() = mentor_id) OR (auth.uid() = apprentice_id)) | public: ((auth.uid() = mentor_id) OR (auth.uid() = apprentice_id)) | public: ((auth.uid() = mentor_id) OR (auth.uid() = apprentice_id)) | — |
 | `mentorship_requests` | enabled | public: ((auth.uid() = requester_id) OR (auth.uid() = target_id)) | public: (auth.uid() = requester_id) | public: ((auth.uid() = target_id) OR (auth.uid() = requester_id)) | — |
-| `module_progress` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | — |
+| `module_progress` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | — | — | — |
 | `mood_entries` | enabled | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) |
 | `new_device_alerts` | enabled | public: (auth.uid() = user_id) | authenticated: (user_id = auth.uid()) | public: (auth.uid() = user_id) | — |
 | `nine_box_evaluations` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: (EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = <br>public: (auth.uid() = user_id) | public: (has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = | public: (has_role(auth.uid(), 'admin'::app_role) OR (evaluator_id = auth.uid())) | — |
@@ -159,7 +160,7 @@
 | `notifications` | enabled | authenticated: (auth.uid() = user_id) | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | authenticated: (auth.uid() = user_id) | authenticated: (auth.uid() = user_id) |
 | `nr1_factor_mappings` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `nr1_risk_categories` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
-| `onboarding_progress` | enabled | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
+| `onboarding_progress` | enabled | public: (auth.uid() = user_id) | — | — | — |
 | `opinion_responses` | enabled | public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.sender_id = auth.uid()) OR (o.recipient_id = | public: ((auth.uid() = responder_id) AND (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_responses.opinion_id) AND ((o.recipient_i | — | — |
 | `opinion_supports` | enabled | authenticated: true<br>authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) |
 | `opinion_tags` | enabled | public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid() | public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid() | public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid() | public: (EXISTS ( SELECT 1 FROM opinions o WHERE ((o.id = opinion_tags.opinion_id) AND ((o.recipient_id = auth.uid()) OR has_role(auth.uid() |
@@ -226,7 +227,7 @@
 | `tournament_matches` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `tournament_participants` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `tournaments` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: ((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role)) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
-| `trail_enrollments` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | — |
+| `trail_enrollments` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | — | — | — |
 | `trail_modules` | enabled | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.status = 'published'::trail_status) OR (t.c<br>public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u |
 | `trail_prerequisites` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: true | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) |
 | `user_achievements` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | — | — | — |
@@ -234,17 +235,17 @@
 | `user_avatar_items` | enabled | public: true<br>public: (auth.uid() = user_id) | — | — | — |
 | `user_cards` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) |
 | `user_certifications` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | — |
-| `user_challenges` | enabled | public: (auth.uid() = user_id) | authenticated: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
+| `user_challenges` | enabled | public: (auth.uid() = user_id) | — | — | — |
 | `user_combos` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
 | `user_competency_assessments` | enabled | public: ((auth.uid() = user_id) OR (auth.uid() = assessor_id)) | authenticated: (assessor_id = auth.uid()) | — | — |
 | `user_demographic_values` | enabled | public: (auth.uid() = user_id)<br>public: public.has_role(auth.uid(), 'admin'::public.app_role) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) |
 | `user_devices` | enabled | public: (auth.uid() = user_id) | authenticated: (user_id = auth.uid()) | public: (auth.uid() = user_id) | — |
 | `user_leagues` | enabled | public: true<br>public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>public: (user_id = auth.uid()) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
-| `user_mission_progress` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | — |
+| `user_mission_progress` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | — | — | — |
 | `user_permission_groups` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: (auth.uid() = user_id) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `user_positions` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `user_roles` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: (auth.uid() = user_id) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
-| `user_seasonal_progress` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
+| `user_seasonal_progress` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | — | — | — |
 | `user_titles` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `user_two_factor` | enabled | authenticated: (auth.uid() = user_id) | authenticated: (auth.uid() = user_id) | authenticated: (auth.uid() = user_id) | — |
 | `ux_events` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: true | — | authenticated: public.has_role(auth.uid(), 'admin') |
@@ -434,6 +435,9 @@
 - `add_xp`
 - `admin_profile_directory`
 - `advance_board_trail`
+- `advance_challenge`
+- `advance_mission`
+- `advance_seasonal_challenge`
 - `answer_lightning_question`
 - `apply_boss_damage_internal`
 - `apply_campaign_import`
@@ -474,6 +478,7 @@
 - `check_webhook_sla_and_alert`
 - `claim_card_set_reward`
 - `claim_mission_reward`
+- `claim_onboarding_step_reward`
 - `claim_push_outbox`
 - `claim_seasonal_reward`
 - `cleanup_expired_challenges`
@@ -486,8 +491,10 @@
 - `close_expired_auctions`
 - `close_expired_sales_campaigns`
 - `complete_external_task`
+- `complete_onboarding_step`
 - `complete_quest_assignment`
 - `complete_task_score`
+- `complete_trail_module`
 - `create_auction_draft`
 - `create_external_api_key`
 - `create_prediction_market`
@@ -500,6 +507,9 @@
 - `economy_reward_source`
 - `enforce_campaign_team_consistency`
 - `enqueue_push`
+- `enroll_in_trail`
+- `ensure_mission_progress`
+- `ensure_onboarding_progress`
 - `expire_card_trades`
 - `expire_climate_surveys`
 - `fechar_ciclo_ligas`
@@ -586,6 +596,7 @@
 - `increment_streak`
 - `increment_user_xp_coins`
 - `ingest_war_event`
+- `init_onboarding_progress`
 - `initialize_avatar_defaults`
 - `is_country_allowed`
 - `is_department_manager`
@@ -611,6 +622,7 @@
 - `notify_admins_of_monthly_report`
 - `open_card_pack`
 - `open_lucky_drop`
+- `open_mission_progress`
 - `place_auction_bid`
 - `place_prediction_stake`
 - `process_external_task`
@@ -623,6 +635,7 @@
 - `raise_lucky_wheel_window_alerts`
 - `recalc_campaign_progress`
 - `recalc_campaign_teams`
+- `refresh_weekly_challenges`
 - `register_device`
 - `register_war_contribution`
 - `reject_password_reset`
@@ -633,6 +646,7 @@
 - `reset_login_attempts`
 - `reset_password_with_token`
 - `reset_push_failures`
+- `reset_weekly_challenges`
 - `resolve_board_challenge`
 - `respond_card_trade`
 - `respond_to_opinion`
@@ -660,6 +674,7 @@
 - `settle_duel`
 - `settle_prediction_market`
 - `settle_tournament_rewards`
+- `skip_onboarding`
 - `snapshot_lucky_wheel_payout`
 - `snapshot_push_outbox_health`
 - `spend_coins`
@@ -667,11 +682,13 @@
 - `start_lightning_round`
 - `start_memory_session`
 - `start_tournament`
+- `start_trail_module`
 - `submit_daily_wager`
 - `submit_engagement_answer`
 - `submit_sequence_attempt`
 - `sync_bingo_card`
 - `sync_department_war_headcount`
+- `sync_trail_progress`
 - `toggle_opinion_support`
 - `tournament_place_winner`
 - `tournament_propagate_byes`
@@ -734,7 +751,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | insert | `user_challenges`, `ux_events` |
 | grant | authenticated | insert, delete | `organizations`, `session_logs` |
 | grant | authenticated | insert, update, delete | `boss_battles`, `boss_win_rate_goals`, `memory_decks`, `memory_pairs`, `api_request_logs`, `auction_admin_events`, `auction_bids`, `bingo_cards`, `bingo_marks`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards`, `campaign_team_split_batches`, `campaign_team_split_entries` … +36 |
-| grant | authenticated | select | `push_notification_logs`, `engagement_action_playbooks`, `nr1_risk_categories`, `nr1_factor_mappings`, `purchase_approvals`, `campaign_team_split_batches`, `campaign_team_split_entries`, `lucky_wheel_prize_audit`, `lucky_wheel_payout_snapshots`, `lucky_wheel_settings_audit`, `scratch_card_prizes`, `scratch_cards`, `lightning_quiz_sessions`, `lightning_quiz_answers`, `lightning_quiz_sessions` … +45 |
+| grant | authenticated | select | `push_notification_logs`, `engagement_action_playbooks`, `nr1_risk_categories`, `nr1_factor_mappings`, `purchase_approvals`, `campaign_team_split_batches`, `campaign_team_split_entries`, `lucky_wheel_prize_audit`, `lucky_wheel_payout_snapshots`, `lucky_wheel_settings_audit`, `scratch_card_prizes`, `scratch_cards`, `lightning_quiz_sessions`, `lightning_quiz_answers`, `lightning_quiz_sessions` … +46 |
 | grant | authenticated | select, delete | `ux_events` |
 | grant | authenticated | select, insert | `runbook_executions`, `org_theme_history`, `campaign_progress_events`, `engagement_answers`, `push_sync_events` |
 | grant | authenticated | select, insert, delete | `opinion_supports`, `ux_feedback`, `ux_flow_events` |
@@ -774,6 +791,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | all | `webhook_delivery_stats_24h`, `leaderboard_cache` |
 | revoke | authenticated, anon | insert, update, delete | `attendance_records`, `attendance_streaks`, `user_avatar_items` |
 | revoke | authenticated, anon | insert, update, delete, truncate | `user_achievements` |
+| revoke | authenticated, anon | insert, update, delete, truncate, references, trigger | `challenge_templates` |
 | revoke | public, anon | all | `unblock_board_players`, `list_stuck_board_players`, `unblock_board_players`, `unblock_board_players`, `unblock_board_players` |
 
 ## Riscos de acesso detectados
@@ -793,6 +811,7 @@ Middleware matcher (Next.js): nenhum
 | `roles` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |
 | `roles` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |
 | `user_devices` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useDeviceDetection.ts` |
+| `user_mission_progress` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/services/missionsService.ts` |
 
 ## Multi-tenancy
 
@@ -1072,6 +1091,7 @@ Middleware matcher (Next.js): nenhum
 | `ux_feedback` | `created_at` |
 | `ux_flow_events` | `created_at` |
 | `lucky_drop_claims` | `created_at` |
+| `challenge_templates` | `created_at` |
 | `lucky_wheel_prizes` | `created_at`, `updated_at` |
 | `demographic_values_panel` | `created_at`, `updated_at` |
 | `profiles_public` | `created_at`, `updated_at` |

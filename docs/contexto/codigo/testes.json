@@ -552,7 +552,7 @@
   {
    "arquivo": "src/test/autoChallengesService.test.ts",
    "tipo": "unit",
-   "linhas": 309,
+   "linhas": 314,
    "testa": [
     "src/services/autoChallengesService.ts"
    ],
@@ -2751,7 +2751,7 @@
   {
    "arquivo": "src/test/missionsService.test.ts",
    "tipo": "unit",
-   "linhas": 348,
+   "linhas": 372,
    "testa": [
     "src/services/loggingService.ts",
     "src/services/missionsService.ts",
@@ -3052,11 +3052,11 @@
   {
    "arquivo": "src/test/onboardingService.test.ts",
    "tipo": "unit",
-   "linhas": 244,
+   "linhas": 228,
    "testa": [
     "src/services/onboardingService.ts"
    ],
-   "casos": 24
+   "casos": 23
   },
   {
    "arquivo": "src/test/oneOnOnePreparationService.test.ts",
@@ -4052,11 +4052,11 @@
   {
    "arquivo": "src/test/seasonalEventsService.test.ts",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 139,
    "testa": [
     "src/services/seasonalEventsService.ts"
    ],
-   "casos": 9
+   "casos": 8
   },
   {
    "arquivo": "src/test/securityService.test.ts",
@@ -4641,7 +4641,7 @@
   {
    "arquivo": "src/test/trailsRecompensaConclusao.test.ts",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 117,
    "testa": [
     "src/services/trailsService.ts"
    ],
@@ -4650,11 +4650,11 @@
   {
    "arquivo": "src/test/trailsService.test.ts",
    "tipo": "unit",
-   "linhas": 269,
+   "linhas": 320,
    "testa": [
     "src/services/trailsService.ts"
    ],
-   "casos": 22
+   "casos": 25
   },
   {
    "arquivo": "src/test/transicaoDirecional.test.tsx",
@@ -4876,7 +4876,7 @@
   {
    "arquivo": "src/test/unit-legado/onboarding.test.ts",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 36,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/onboardingService.ts"
@@ -4917,7 +4917,7 @@
   {
    "arquivo": "src/test/unit-legado/trails.test.ts",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 91,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/profilesService.ts",

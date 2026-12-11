@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b140e54e8f` · branch `main` · 2026-12-11 01:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56eb09c8f9` · branch `main` · 2026-12-11 02:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -58,6 +58,7 @@
 | `card_trades` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `celebrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `certifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `challenge_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `checkin_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `checkins` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `climate_benchmarks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -306,8 +307,7 @@
 | `BossPhase` (TS) | healthy \| wounded \| enraged \| critical \| defeated |  | `src/lib/bossBattle.ts` |
 | `PlanLevel` (TS) | error \| warning |  | `src/lib/bossBattlePlanner.ts` |
 | `BOSS_COMPARISON_CSV_HEADERS` (TS) | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", |  | `src/lib/bossDepartmentComparisonExport.ts` |
-| `ExecutiveAlertLevel` (TS) | critical \| warning \| info |  | `src/lib/bossExecutiveSummary.ts` |
-| … +141 linhas — lista completa em `context.json` | | | |
+| … +142 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -384,6 +384,7 @@ _nenhum item encontrado_
 | rls | `roles`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |
 | rls | `roles`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |
 | rls | `user_devices`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/hooks/useDeviceDetection.ts` |
+| rls | `user_mission_progress`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/services/missionsService.ts` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -432,7 +433,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 239/246 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 240/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

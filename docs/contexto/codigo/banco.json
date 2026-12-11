@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 346,
+ "migrations": 347,
  "seeds": [],
  "avisos": [
   "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -192,6 +192,9 @@
   "add_xp",
   "admin_profile_directory",
   "advance_board_trail",
+  "advance_challenge",
+  "advance_mission",
+  "advance_seasonal_challenge",
   "answer_lightning_question",
   "apply_boss_damage_internal",
   "apply_campaign_import",
@@ -233,6 +236,7 @@
   "chi_square_critical",
   "claim_card_set_reward",
   "claim_mission_reward",
+  "claim_onboarding_step_reward",
   "claim_push_outbox",
   "claim_seasonal_reward",
   "cleanup_expired_challenges",
@@ -245,8 +249,10 @@
   "close_expired_auctions",
   "close_expired_sales_campaigns",
   "complete_external_task",
+  "complete_onboarding_step",
   "complete_quest_assignment",
   "complete_task_score",
+  "complete_trail_module",
   "create_auction_draft",
   "create_external_api_key",
   "create_prediction_market",
@@ -260,6 +266,9 @@
   "enforce_campaign_team_consistency",
   "engagement_min_respondents",
   "enqueue_push",
+  "enroll_in_trail",
+  "ensure_mission_progress",
+  "ensure_onboarding_progress",
   "ensure_single_default_filter",
   "erf_inverse",
   "expire_card_trades",
@@ -350,6 +359,7 @@
   "increment_streak",
   "increment_user_xp_coins",
   "ingest_war_event",
+  "init_onboarding_progress",
   "initialize_avatar_defaults",
   "is_country_allowed",
   "is_department_manager",
@@ -374,10 +384,12 @@
   "log_wager_integrity_review_event",
   "lucky_drop_limite_diario",
   "lucky_drop_rewards",
+  "mission_period",
   "notify_admins_of_monthly_report",
   "onboarding_step_rewards",
   "open_card_pack",
   "open_lucky_drop",
+  "open_mission_progress",
   "place_auction_bid",
   "place_prediction_stake",
   "process_external_task",
@@ -390,6 +402,7 @@
   "raise_lucky_wheel_window_alerts",
   "recalc_campaign_progress",
   "recalc_campaign_teams",
+  "refresh_weekly_challenges",
   "register_device",
   "register_war_contribution",
   "reject_password_reset",
@@ -400,6 +413,7 @@
   "reset_login_attempts",
   "reset_password_with_token",
   "reset_push_failures",
+  "reset_weekly_challenges",
   "resolve_board_challenge",
   "respond_card_trade",
   "respond_to_opinion",
@@ -430,6 +444,7 @@
   "settle_duel",
   "settle_prediction_market",
   "settle_tournament_rewards",
+  "skip_onboarding",
   "snapshot_lucky_wheel_payout",
   "snapshot_push_outbox_health",
   "spend_coins",
@@ -437,12 +452,14 @@
   "start_lightning_round",
   "start_memory_session",
   "start_tournament",
+  "start_trail_module",
   "submit_daily_wager",
   "submit_engagement_answer",
   "submit_sequence_attempt",
   "sync_bingo_card",
   "sync_board_blocked_at",
   "sync_department_war_headcount",
+  "sync_trail_progress",
   "toggle_opinion_support",
   "tournament_place_winner",
   "tournament_propagate_byes",
@@ -8490,6 +8507,113 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "challenge_templates": {
+   "colunas": {
+    "coin_reward": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamp with time zone",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "difficulty": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'easy'",
+     "ref": null
+    },
+    "icon": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "target": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "title": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "type": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "xp_reward": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Users can read challenge templates",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261245010000_fatos_da_economia_no_servidor.sql",
+   "colunas_types": {
+    "coin_reward": "number",
+    "created_at": "string",
+    "description": "string | null",
+    "difficulty": "string",
+    "icon": "string | null",
+    "id": "string",
+    "target": "number",
+    "title": "string",
+    "type": "string",
+    "xp_reward": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "checkin_templates": {
    "colunas": {
@@ -19522,18 +19646,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert own progress",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own progress",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own progress",
      "comando": "select",
      "para": "public",
@@ -20725,18 +20837,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Users can insert own onboarding",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own onboarding",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "Users can view own onboarding",
      "comando": "select",
@@ -29791,18 +29891,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can enroll themselves",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own enrollments",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own enrollments",
      "comando": "select",
      "para": "public",
@@ -30745,18 +30833,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert their own challenges",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their own challenges",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view their own challenges",
      "comando": "select",
      "para": "public",
@@ -31560,18 +31636,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert own progress",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own progress",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own progress",
      "comando": "select",
      "para": "public",
@@ -31923,18 +31987,6 @@
     {
      "nome": "Managers can view all progress",
      "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert own progress",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update own progress",
-     "comando": "update",
      "para": "public",
      "tipo": "permissive"
     },
@@ -33963,7 +34015,7 @@
   {
    "nome": "add_coins",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "add_league_weekly_xp",
@@ -33973,7 +34025,7 @@
   {
    "nome": "add_xp",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "admin_profile_directory",
@@ -33982,6 +34034,21 @@
   },
   {
    "nome": "advance_board_trail",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "advance_challenge",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "advance_mission",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "advance_seasonal_challenge",
    "definida": true,
    "usada_em": 1
   },
@@ -34061,6 +34128,11 @@
    "usada_em": 1
   },
   {
+   "nome": "claim_onboarding_step_reward",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "claim_push_outbox",
    "definida": true,
    "usada_em": 1
@@ -34096,12 +34168,22 @@
    "usada_em": 1
   },
   {
+   "nome": "complete_onboarding_step",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "complete_quest_assignment",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "complete_task_score",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "complete_trail_module",
    "definida": true,
    "usada_em": 1
   },
@@ -34137,6 +34219,11 @@
   },
   {
    "nome": "enqueue_push",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "enroll_in_trail",
    "definida": true,
    "usada_em": 1
   },
@@ -34496,6 +34583,11 @@
    "usada_em": 1
   },
   {
+   "nome": "init_onboarding_progress",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "initialize_avatar_defaults",
    "definida": true,
    "usada_em": 1
@@ -34556,6 +34648,11 @@
    "usada_em": 1
   },
   {
+   "nome": "open_mission_progress",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "place_auction_bid",
    "definida": true,
    "usada_em": 1
@@ -34606,6 +34703,11 @@
    "usada_em": 1
   },
   {
+   "nome": "refresh_weekly_challenges",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "register_device",
    "definida": true,
    "usada_em": 1
@@ -34647,6 +34749,11 @@
   },
   {
    "nome": "reset_push_failures",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "reset_weekly_challenges",
    "definida": true,
    "usada_em": 1
   },
@@ -34756,6 +34863,11 @@
    "usada_em": 1
   },
   {
+   "nome": "skip_onboarding",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "spin_lucky_wheel",
    "definida": true,
    "usada_em": 1
@@ -34772,6 +34884,11 @@
   },
   {
    "nome": "start_tournament",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "start_trail_module",
    "definida": true,
    "usada_em": 1
   },
@@ -34799,6 +34916,11 @@
    "nome": "sync_department_war_headcount",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "sync_trail_progress",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "toggle_opinion_support",

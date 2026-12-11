@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b140e54e8fa36e352c6b5ded6ce4f8da5cb53f49",
+  "sha": "56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 01:46 UTC",
-  "files_total": 2220,
-  "code_files": 2093,
-  "code_lines": 353087
+  "generated_at": "2026-12-11 02:08 UTC",
+  "files_total": 2221,
+  "code_files": 2094,
+  "code_lines": 353998
  },
  "version": "1.3.2",
- "facts_hash": "d83ceb7a48e460ed",
+ "facts_hash": "2af79ec4cc341bc4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 869,
    ".tsx": 824,
-   ".sql": 364,
+   ".sql": 365,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -20457,6 +20457,87 @@
     "comment": "Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente.",
     "origin": "migration"
    },
+   "challenge_templates": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "type",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "title",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "description",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "icon",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "target",
+      "type": "integer not null default 1",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "xp_reward",
+      "type": "integer not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "coin_reward",
+      "type": "integer not null default 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "difficulty",
+      "type": "text not null default 'easy'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamp with time zone not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+     }
+    ],
+    "constraints": [
+     "constraint challenge_templates_unique unique (type, title)",
+     "constraint challenge_templates_difficulty check (difficulty in ('easy', 'medium', 'hard'))"
+    ],
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -23816,26 +23897,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own progress",
-    "table": "module_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own progress",
-    "table": "module_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own progress",
     "table": "module_progress",
     "cmd": "SELECT",
@@ -24042,26 +24103,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert own onboarding",
-    "table": "onboarding_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own onboarding",
-    "table": "onboarding_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -25486,26 +25527,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can enroll themselves",
-    "table": "trail_enrollments",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own enrollments",
-    "table": "trail_enrollments",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own enrollments",
     "table": "trail_enrollments",
     "cmd": "SELECT",
@@ -25686,26 +25707,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert their own challenges",
-    "table": "user_challenges",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update their own challenges",
-    "table": "user_challenges",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view their own challenges",
     "table": "user_challenges",
     "cmd": "SELECT",
@@ -25846,26 +25847,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own progress",
-    "table": "user_mission_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own progress",
-    "table": "user_mission_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own progress",
     "table": "user_mission_progress",
     "cmd": "SELECT",
@@ -25952,26 +25933,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert own progress",
-    "table": "user_seasonal_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own progress",
-    "table": "user_seasonal_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -26384,6 +26345,16 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "name": "Users can read challenge templates",
+    "table": "challenge_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -32217,13 +32188,13 @@
     "tables": []
    },
    "economy_reward_source": {
-    "args": "p_kind TEXT, p_source_id TEXT",
-    "returns": "TABLE (event_kind TEXT, owner_id UUID, xp_amount INTEGER, coin_amount INTEGER)",
+    "args": "p_kind text, p_source_id text",
+    "returns": "table(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF p_kind = 'achiev' THEN RETURN QUERY SELECT 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward FROM public.user_achievements ua JOIN public.achievements a ON a.id = ua.achievement_id WHERE a.key = p_source_id; ELSIF p_kind = 'seasonal' THEN RETURN QUERY SELECT 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward FROM public.user_seasonal_progress usp JOIN public.seasonal_challenges sc ON sc.id = usp.challenge_id WHERE sc.id::text = p_source_id AND usp.claimed AND usp.completed_at IS NOT NULL; ELSIF p_kind = 'quest' THEN RETURN QUERY SELECT 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward FROM public.quest_assignments qa JOIN public.custom_quests q ON q.id = qa.quest_i …",
+    "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
     "raises": [
      "evento de economia desconhecido: %"
     ],
@@ -32237,6 +32208,7 @@
      "direct_duels",
      "kudos",
      "kudos_badges",
+     "learning_trails",
      "mentorship_mission_progress",
      "mentorship_missions",
      "mentorship_pairs",
@@ -32247,6 +32219,7 @@
      "sales_campaigns",
      "seasonal_challenges",
      "team_members",
+     "trail_enrollments",
      "trail_modules",
      "user_achievements",
      "user_challenges",
@@ -32733,6 +32706,267 @@
      "user_achievements",
      "v_ach",
      "v_nova"
+    ]
+   },
+   "enroll_in_trail": {
+    "args": "p_trail_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.trail_enrollments; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if not exists (select 1 from public.learning_trails lt where lt.id = p_trail_id) then return jsonb_build_object('success', false, 'reason', 'unknown_trail'); end if; select * into v_linha from public.trail_enrollments te where te.user_id = v_user and te.trail_id = p_trail_id order by te.started_at limit 1; if v_linha.id is null then insert into public.trail_enrollments (user_id, trail_id) values (v_user, p_trail_id) returning * into v_linha; end if; return jsonb_build_object('success', true, 'enrollment', to_json …",
+    "raises": [],
+    "tables": [
+     "learning_trails",
+     "trail_enrollments",
+     "v_linha"
+    ]
+   },
+   "sync_trail_progress": {
+    "args": "p_trail_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.trail_enrollments; v_antes timestamp with time zone; v_xp integer := 0; v_coins integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select * into v_linha from public.trail_enrollments te where te.user_id = v_user and te.trail_id = p_trail_id; if v_linha.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_enrollment'); end if; v_antes := v_linha.completed_at; update public.trail_enrollments set progress_percent = progress_percent where id = v_linha.id returning * into v_linha; if v_linha.completed_at is not null and (v_antes is null or v_antes …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "trail_enrollments",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "start_trail_module": {
+    "args": "p_module_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_trail uuid; v_linha public.module_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select tm.trail_id into v_trail from public.trail_modules tm where tm.id = p_module_id; if v_trail is null then return jsonb_build_object('success', false, 'reason', 'unknown_module'); end if; if not exists ( select 1 from public.trail_enrollments te where te.user_id = v_user and te.trail_id = v_trail ) then return jsonb_build_object('success', false, 'reason', 'not_enrolled'); end if; select * into v_linha from public.module_progress mp where mp.user_id = v_user and mp.module_id = p_module_id order b …",
+    "raises": [],
+    "tables": [
+     "module_progress",
+     "trail_enrollments",
+     "trail_modules",
+     "v_linha",
+     "v_trail"
+    ]
+   },
+   "complete_trail_module": {
+    "args": "p_module_id uuid, p_score integer default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_trail uuid; v_linha public.module_progress; v_xp integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select tm.trail_id into v_trail from public.trail_modules tm where tm.id = p_module_id; if v_trail is null then return jsonb_build_object('success', false, 'reason', 'unknown_module'); end if; if not exists ( select 1 from public.trail_enrollments te where te.user_id = v_user and te.trail_id = v_trail ) then return jsonb_build_object('success', false, 'reason', 'not_enrolled'); end if; select * into v_linha from public.module_progress mp where mp.user_id = v_user and mp.module_id = …",
+    "raises": [],
+    "tables": [
+     "add_xp",
+     "module_progress",
+     "trail_enrollments",
+     "trail_modules",
+     "v_linha",
+     "v_trail",
+     "v_xp"
+    ]
+   },
+   "refresh_weekly_challenges": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_inicio timestamp with time zone; v_fim timestamp with time zone; v_dif text; v_tpl public.challenge_templates; v_criados integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; v_inicio := date_trunc('week', (now() at time zone 'America/Sao_Paulo')) at time zone 'America/Sao_Paulo'; v_fim := v_inicio + interval '7 days'; update public.user_challenges set is_active = false where user_id = v_user and is_active and expires_at <= now(); if exists ( select 1 from public.user_challenges uc where uc.user_id = v_user and uc.is_active and uc.expires_at > now() ) then return jsonb_build_object(' …",
+    "raises": [],
+    "tables": [
+     "challenge_templates",
+     "user_challenges",
+     "v_tpl"
+    ]
+   },
+   "advance_challenge": {
+    "args": "p_type text, p_increment integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.user_challenges; v_xp integer := 0; v_coins integer := 0; v_antigo integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_increment is null or p_increment <= 0 then return jsonb_build_object('success', false, 'reason', 'invalid_increment'); end if; select * into v_linha from public.user_challenges uc where uc.user_id = v_user and uc.type = p_type and uc.is_active and uc.expires_at > now() and coalesce(uc.current, 0) < uc.target order by uc.created_at, uc.id limit 1; if v_linha.id is null then return jsonb_build_object('success', true, 'challenge', null, 'completed', …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "user_challenges",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "reset_weekly_challenges": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; update public.user_challenges set is_active = false where user_id = v_user and is_active; return jsonb_build_object('success', true); end",
+    "raises": [],
+    "tables": [
+     "user_challenges"
+    ]
+   },
+   "mission_period": {
+    "args": "p_cadence text",
+    "returns": "table(period_start date, period_end date)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select case when p_cadence = 'daily' then (now() at time zone 'America/Sao_Paulo')::date when p_cadence = 'weekly' then date_trunc('week', (now() at time zone 'America/Sao_Paulo'))::date else date_trunc('month', (now() at time zone 'America/Sao_Paulo'))::date end, case when p_cadence = 'daily' then (now() at time zone 'America/Sao_Paulo')::date when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date else (date_trunc('month', (now() at time zone 'America/Sao_Paulo')) + interval '1 month - 1 day')::date end;",
+    "raises": [],
+    "tables": []
+   },
+   "ensure_mission_progress": {
+    "args": "p_user_id uuid, p_mission_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_chamador uuid := auth.uid(); v_missao public.department_missions; v_ini date; v_fim date; v_linha public.user_mission_progress; begin if v_chamador is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select * into v_missao from public.department_missions m where m.id = p_mission_id; if v_missao.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_mission'); end if; if p_user_id <> v_chamador and v_missao.metric_key not in ('kudos_given', 'kudos_received', 'quest_completed') then return jsonb_build_object('success', false, 'reason', 'forbidden_user'); end if; select mp.period_start, mp.period_end into v_ini, v_fi …",
+    "raises": [],
+    "tables": [
+     "department_missions",
+     "mission_period",
+     "user_mission_progress",
+     "v_ini",
+     "v_linha",
+     "v_missao"
+    ]
+   },
+   "open_mission_progress": {
+    "args": "p_mission_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; return public.ensure_mission_progress(v_user, p_mission_id); end",
+    "raises": [],
+    "tables": []
+   },
+   "advance_mission": {
+    "args": "p_user_id uuid, p_metric_key text, p_increment integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_chamador uuid := auth.uid(); v_missao public.department_missions; v_aberto jsonb; v_linha public.user_mission_progress; v_afetados integer := 0; begin if v_chamador is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_increment is null or p_increment <= 0 then return jsonb_build_object('success', false, 'reason', 'invalid_increment'); end if; if p_user_id is null then return jsonb_build_object('success', false, 'reason', 'unknown_user'); end if; for v_missao in select * from public.department_missions m where m.metric_key = p_metric_key and m.is_active loop if p_user_id <> v_chamador and v_missao.metric_key not in ('kudos_given', 'ku …",
+    "raises": [],
+    "tables": [
+     "department_missions",
+     "user_mission_progress",
+     "v_linha"
+    ]
+   },
+   "ensure_onboarding_progress": {
+    "args": "p_user_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_chamador uuid := auth.uid(); v_linha public.onboarding_progress; begin if v_chamador is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_user_id is null or p_user_id <> v_chamador then return jsonb_build_object('success', false, 'reason', 'forbidden_user'); end if; select * into v_linha from public.onboarding_progress op where op.user_id = p_user_id; if v_linha.id is null then insert into public.onboarding_progress (user_id) values (p_user_id) returning * into v_linha; end if; return jsonb_build_object('success', true, 'progress', to_jsonb(v_linha)); end",
+    "raises": [],
+    "tables": [
+     "onboarding_progress",
+     "v_linha"
+    ]
+   },
+   "init_onboarding_progress": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin return public.ensure_onboarding_progress(auth.uid()); end",
+    "raises": [],
+    "tables": []
+   },
+   "complete_onboarding_step": {
+    "args": "p_step_id text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.onboarding_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_step_id is null or not exists ( select 1 from public.onboarding_step_rewards() r where r.step_id = p_step_id ) then return jsonb_build_object('success', false, 'reason', 'unknown_step'); end if; perform public.ensure_onboarding_progress(v_user); update public.onboarding_progress set completed_steps = case when p_step_id = any (coalesce(completed_steps, '{}'::text[])) then coalesce(completed_steps, '{}'::text[]) else array_append(coalesce(completed_steps, '{}'::text[]), p_step_id) end, current_step = least( …",
+    "raises": [],
+    "tables": [
+     "onboarding_progress",
+     "onboarding_step_rewards",
+     "v_linha"
+    ]
+   },
+   "claim_onboarding_step_reward": {
+    "args": "p_step_id text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.onboarding_progress; v_xp integer; v_coins integer; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_step_id is null or not exists ( select 1 from public.onboarding_step_rewards() r where r.step_id = p_step_id ) then return jsonb_build_object('success', false, 'reason', 'unknown_step'); end if; select * into v_linha from public.onboarding_progress op where op.user_id = v_user; if v_linha.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_onboarding'); end if; if not (p_step_id = any (coalesce(v_linha.completed_steps, '{}'::text[]))) then return js …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "onboarding_progress",
+     "onboarding_step_rewards",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "skip_onboarding": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.onboarding_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; perform public.ensure_onboarding_progress(v_user); update public.onboarding_progress set completed_at = coalesce(completed_at, now()) where user_id = v_user returning * into v_linha; return jsonb_build_object('success', true, 'progress', to_jsonb(v_linha)); end",
+    "raises": [],
+    "tables": [
+     "onboarding_progress",
+     "v_linha"
+    ]
+   },
+   "advance_seasonal_challenge": {
+    "args": "p_challenge_id uuid, p_amount integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_campanha public.seasonal_events; v_desafio public.seasonal_challenges; v_linha public.user_seasonal_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_amount is null or p_amount <= 0 then return jsonb_build_object('success', false, 'reason', 'invalid_amount'); end if; select * into v_desafio from public.seasonal_challenges sc where sc.id = p_challenge_id; if v_desafio.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_challenge'); end if; select * into v_campanha from public.seasonal_events e where e.id = v_desafio.event_id; if v_campanha.id is null or …",
+    "raises": [],
+    "tables": [
+     "seasonal_challenges",
+     "seasonal_events",
+     "user_seasonal_progress",
+     "v_campanha",
+     "v_desafio",
+     "v_linha"
     ]
    },
    "Returns": {
@@ -38135,6 +38369,7 @@
    "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
    "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
    "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+   "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -38381,7 +38616,8 @@
    "ux_events": "enabled",
    "ux_feedback": "enabled",
    "ux_flow_events": "enabled",
-   "lucky_drop_claims": "enabled"
+   "lucky_drop_claims": "enabled",
+   "challenge_templates": "enabled"
   },
   "grants": [
    {
@@ -48570,6 +48806,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "challenge_templates",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "challenge_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "lucky_drop_rewards",
     "objkind": "function",
@@ -49726,11 +49978,6 @@
     "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
    },
    {
-    "function": "economy_reward_source",
-    "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql"
-   },
-   {
     "function": "settle_duel",
     "msg": "sem sessao",
     "src": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql"
@@ -49824,6 +50071,11 @@
     "function": "unlock_achievement_secure",
     "msg": "sessao expirada",
     "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "function": "economy_reward_source",
+    "msg": "evento de economia desconhecido: %",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -50034,6 +50286,7 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "attendance_check_in",
      "attendance_check_out",
      "claim_mission_reward",
@@ -50045,6 +50298,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "settle_boss_battle",
      "settle_duel",
      "unlock_achievement_secure"
@@ -50937,9 +51191,15 @@
      "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
+     "advance_mission",
+     "advance_seasonal_challenge",
      "claim_mission_reward",
+     "claim_onboarding_step_reward",
      "claim_seasonal_reward",
+     "complete_onboarding_step",
      "complete_quest_assignment",
+     "complete_trail_module",
+     "enroll_in_trail",
      "get_department_rankings",
      "get_my_profile_private",
      "give_kudos",
@@ -50947,10 +51207,15 @@
      "increment_announcement_views",
      "increment_quests_completed",
      "increment_streak",
+     "init_onboarding_progress",
      "open_lucky_drop",
+     "open_mission_progress",
      "purchase_shop_reward",
      "reveal_scratch_card",
-     "settle_duel"
+     "settle_duel",
+     "skip_onboarding",
+     "start_trail_module",
+     "sync_trail_progress"
     ],
     "deps_count": 269
    },
@@ -51015,19 +51280,25 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "complete_trail_module",
      "deal_boss_damage",
+     "enroll_in_trail",
      "get_boss_battle_leaderboard",
      "get_department_rankings",
      "get_my_profile_private",
      "grant_scratch_card",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "reveal_scratch_card",
      "settle_boss_battle",
      "settle_duel",
+     "start_trail_module",
+     "sync_trail_progress",
      "unlock_achievement_secure",
      "verify_certificate"
     ],
@@ -51168,6 +51439,7 @@
      "add_league_weekly_xp",
      "add_xp",
      "admin_profile_directory",
+     "advance_mission",
      "approve_password_reset",
      "claim_mission_reward",
      "claim_seasonal_reward",
@@ -51179,6 +51451,7 @@
      "give_kudos",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "reject_password_reset",
      "request_password_reset",
      "settle_duel",
@@ -51301,6 +51574,7 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51308,6 +51582,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "settle_duel",
      "unlock_achievement_secure"
     ],
@@ -51478,6 +51753,7 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "attendance_check_in",
      "attendance_check_out",
      "claim_mission_reward",
@@ -51489,6 +51765,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "settle_boss_battle",
      "settle_duel",
      "unlock_achievement_secure"
@@ -51654,6 +51931,7 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -51665,6 +51943,7 @@
      "increment_quests_completed",
      "increment_streak",
      "initialize_avatar_defaults",
+     "open_mission_progress",
      "revoke_device_by_fingerprint",
      "revoke_push_device",
      "settle_duel",
@@ -51713,10 +51992,13 @@
     "rpc_transitive": [
      "add_coins",
      "add_xp",
+     "advance_mission",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "complete_trail_module",
      "deal_boss_damage",
+     "enroll_in_trail",
      "get_boss_battle_leaderboard",
      "get_department_rankings",
      "get_my_profile_private",
@@ -51727,9 +52009,12 @@
      "grant_scratch_card",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "quiz_fifty_fifty",
      "reveal_scratch_card",
      "settle_boss_battle",
+     "start_trail_module",
+     "sync_trail_progress",
      "unlock_achievement_secure",
      "verify_certificate"
     ],
@@ -52184,19 +52469,25 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
+     "complete_trail_module",
      "deal_boss_damage",
+     "enroll_in_trail",
      "get_boss_battle_leaderboard",
      "get_department_rankings",
      "get_my_profile_private",
      "grant_scratch_card",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "reveal_scratch_card",
      "settle_boss_battle",
      "settle_duel",
+     "start_trail_module",
+     "sync_trail_progress",
      "unlock_achievement_secure",
      "verify_certificate"
     ],
@@ -52337,6 +52628,7 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_seasonal_challenge",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "get_my_profile_private",
@@ -52379,6 +52671,7 @@
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "advance_mission",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -52386,6 +52679,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "open_mission_progress",
      "settle_duel",
      "unlock_achievement_secure"
     ],
@@ -57429,7 +57723,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13435,
+   "lines": 13530,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57785,7 +58079,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 24199,
+   "lines": 24026,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -58181,7 +58475,7 @@
   {
    "module": "src/test",
    "files": 554,
-   "lines": 69850,
+   "lines": 69892,
    "tables": [
     "enps_responses",
     "kudos",
@@ -58534,8 +58828,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 346,
-   "lines": 46342,
+   "files": 347,
+   "lines": 47289,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59605,12 +59899,6 @@
      "src/services/trailsService.ts",
      "supabase/functions/competency-alerts/index.ts",
      "supabase/functions/trail-recommendations/index.ts"
-    ],
-    "update": [
-     "src/services/trailsService.ts"
-    ],
-    "insert": [
-     "src/services/trailsService.ts"
     ]
    },
    "mood_entries": {
@@ -59696,12 +59984,6 @@
    },
    "onboarding_progress": {
     "select": [
-     "src/services/onboardingService.ts"
-    ],
-    "insert": [
-     "src/services/onboardingService.ts"
-    ],
-    "update": [
      "src/services/onboardingService.ts"
     ]
    },
@@ -60341,12 +60623,6 @@
      "src/services/trailsService.ts",
      "supabase/functions/churn-prediction/index.ts",
      "supabase/functions/trail-recommendations/index.ts"
-    ],
-    "insert": [
-     "src/services/trailsService.ts"
-    ],
-    "update": [
-     "src/services/trailsService.ts"
     ]
    },
    "trail_modules": {
@@ -60427,12 +60703,6 @@
    "user_challenges": {
     "select": [
      "src/services/autoChallengesService.ts"
-    ],
-    "update": [
-     "src/services/autoChallengesService.ts"
-    ],
-    "insert": [
-     "src/services/autoChallengesService.ts"
     ]
    },
    "user_combos": {
@@ -60478,9 +60748,6 @@
    },
    "user_mission_progress": {
     "select": [
-     "src/services/missionsService.ts"
-    ],
-    "insert": [
      "src/services/missionsService.ts"
     ],
     "update": [
@@ -60532,12 +60799,6 @@
    },
    "user_seasonal_progress": {
     "select": [
-     "src/services/seasonalEventsService.ts"
-    ],
-    "insert": [
-     "src/services/seasonalEventsService.ts"
-    ],
-    "update": [
      "src/services/seasonalEventsService.ts"
     ]
    },
@@ -61071,7 +61332,6 @@
     "tier"
    ],
    "learning_trails": [
-    "coin_reward",
     "department_id",
     "description",
     "estimated_hours",
@@ -61476,8 +61736,7 @@
    "seasonal_challenges": [
     "event_id",
     "id",
-    "metric_key",
-    "target_value"
+    "metric_key"
    ],
    "seasonal_events": [
     "ends_at",
@@ -61616,9 +61875,7 @@
    ],
    "user_challenges": [
     "expires_at",
-    "id",
     "is_active",
-    "type",
     "user_id"
    ],
    "user_combos": [
@@ -61644,7 +61901,6 @@
     "id",
     "mission_id",
     "period_end",
-    "period_start",
     "user_id"
    ],
    "user_positions": [
@@ -61661,7 +61917,6 @@
    ],
    "user_seasonal_progress": [
     "challenge_id",
-    "id",
     "user_id"
    ],
    "user_two_factor": [
@@ -62117,14 +62372,12 @@
     "src/pages/BurnRate.tsx"
    ],
    "add_coins": [
-    "src/services/onboardingService.ts",
     "src/services/profilesService.ts"
    ],
    "add_league_weekly_xp": [
     "src/services/leaguesService.ts"
    ],
    "add_xp": [
-    "src/services/onboardingService.ts",
     "src/services/profilesService.ts"
    ],
    "admin_profile_directory": [
@@ -62135,6 +62388,15 @@
    ],
    "advance_board_trail": [
     "src/services/boardTrailService.ts"
+   ],
+   "advance_challenge": [
+    "src/services/autoChallengesService.ts"
+   ],
+   "advance_mission": [
+    "src/services/missionsService.ts"
+   ],
+   "advance_seasonal_challenge": [
+    "src/services/seasonalEventsService.ts"
    ],
    "answer_lightning_question": [
     "src/services/lightningQuizService.ts"
@@ -62181,6 +62443,9 @@
    "claim_mission_reward": [
     "src/services/missionsService.ts"
    ],
+   "claim_onboarding_step_reward": [
+    "src/services/onboardingService.ts"
+   ],
    "claim_push_outbox": [
     "supabase/functions/push-outbox-dispatcher/index.ts"
    ],
@@ -62202,11 +62467,17 @@
    "close_auction": [
     "src/services/auctionService.ts"
    ],
+   "complete_onboarding_step": [
+    "src/services/onboardingService.ts"
+   ],
    "complete_quest_assignment": [
     "src/services/profilesService.ts"
    ],
    "complete_task_score": [
     "src/services/positionsService.ts"
+   ],
+   "complete_trail_module": [
+    "src/services/trailsService.ts"
    ],
    "create_auction_draft": [
     "src/services/auctionService.ts"
@@ -62234,6 +62505,9 @@
    ],
    "enqueue_push": [
     "supabase/functions/send-campaign-push/index.ts"
+   ],
+   "enroll_in_trail": [
+    "src/services/trailsService.ts"
    ],
    "finish_lightning_round": [
     "src/services/lightningQuizService.ts"
@@ -62470,6 +62744,9 @@
    "increment_streak": [
     "src/services/profilesService.ts"
    ],
+   "init_onboarding_progress": [
+    "src/services/onboardingService.ts"
+   ],
    "initialize_avatar_defaults": [
     "src/services/avatarService.ts"
    ],
@@ -62512,6 +62789,9 @@
    "open_lucky_drop": [
     "src/services/luckyDropService.ts"
    ],
+   "open_mission_progress": [
+    "src/services/missionsService.ts"
+   ],
    "place_auction_bid": [
     "src/services/auctionService.ts"
    ],
@@ -62546,6 +62826,9 @@
    "recalc_campaign_teams": [
     "src/services/campaignTeamsService.ts"
    ],
+   "refresh_weekly_challenges": [
+    "src/services/autoChallengesService.ts"
+   ],
    "register_device": [
     "supabase/functions/detect-new-device/index.ts"
    ],
@@ -62572,6 +62855,9 @@
    ],
    "reset_push_failures": [
     "supabase/functions/send-campaign-push/index.ts"
+   ],
+   "reset_weekly_challenges": [
+    "src/services/autoChallengesService.ts"
    ],
    "resolve_board_challenge": [
     "src/services/boardTrailService.ts"
@@ -62639,6 +62925,9 @@
    "settle_prediction_market": [
     "src/services/predictionMarketService.ts"
    ],
+   "skip_onboarding": [
+    "src/services/onboardingService.ts"
+   ],
    "spin_lucky_wheel": [
     "src/services/luckyWheelService.ts"
    ],
@@ -62650,6 +62939,9 @@
    ],
    "start_tournament": [
     "src/services/tournamentService.ts"
+   ],
+   "start_trail_module": [
+    "src/services/trailsService.ts"
    ],
    "submit_daily_wager": [
     "src/services/dailyWagerService.ts"
@@ -62666,6 +62958,9 @@
    "sync_department_war_headcount": [
     "src/services/departmentWarAdminService.ts",
     "src/services/departmentWarService.ts"
+   ],
+   "sync_trail_progress": [
+    "src/services/trailsService.ts"
    ],
    "toggle_opinion_support": [
     "src/services/opinionsService.ts"
@@ -63186,6 +63481,7 @@
    "board_tiles",
    "boss_battle_rewards",
    "card_set_claims",
+   "challenge_templates",
    "climate_benchmarks",
    "climate_question_answers",
    "cron_job_watch_baseline",
@@ -67630,6 +67926,10 @@
     "msg": "Sem usuario autenticado"
    },
    {
+    "file": "src/services/seasonalEventsService.ts",
+    "msg": "Não foi possível atualizar o progresso do desafio sazonal."
+   },
+   {
     "file": "src/services/shopService.ts",
     "msg": "Não foi possível criar a promoção."
    },
@@ -67655,11 +67955,19 @@
    },
    {
     "file": "src/services/trailsService.ts",
+    "msg": "Entre na trilha antes de concluir o módulo."
+   },
+   {
+    "file": "src/services/trailsService.ts",
     "msg": "Matrícula na trilha não encontrada ou sem permissão para alterar."
    },
    {
     "file": "src/services/trailsService.ts",
     "msg": "Módulo não encontrado ou sem permissão para alterar."
+   },
+   {
+    "file": "src/services/trailsService.ts",
+    "msg": "Não foi possível entrar na trilha."
    },
    {
     "file": "src/services/trailsService.ts",
@@ -69366,6 +69674,10 @@
     "text": "* Trilha auditável append-only (somente leitura, restrita a admins pela RLS). */"
    },
    {
+    "file": "src/services/autoChallengesService.ts",
+    "text": "e somente leitura para o cliente (20261245010000)."
+   },
+   {
     "file": "src/services/avatarService.ts",
     "text": "* Regra de desbloqueio decidida por `unlock_avatar_item`: preco lido de"
    },
@@ -69490,12 +69802,20 @@
     "text": "* Inclui baralhos inativos (visíveis apenas para admins pela policy de SELECT). */"
    },
    {
+    "file": "src/services/missionsService.ts",
+    "text": "`user_mission_progress` e somente leitura para o cliente"
+   },
+   {
     "file": "src/services/nr1RiskService.ts",
     "text": "* Prazo legal sugerido para tratativa conforme criticidade (NR-1 item 1.5.4). */"
    },
    {
     "file": "src/services/nr1RiskService.ts",
     "text": "* Prazo (em dias) efetivamente aplicado ao plano de tratativa gerado pelo banco. */"
+   },
+   {
+    "file": "src/services/onboardingService.ts",
+    "text": "`onboarding_progress` e somente leitura para o cliente"
    },
    {
     "file": "src/services/profilesService.ts",
@@ -69562,6 +69882,10 @@
     "text": "o cliente apenas dispara e exibe o resultado já persistido."
    },
    {
+    "file": "src/services/seasonalEventsService.ts",
+    "text": "`user_seasonal_progress` e somente leitura para o cliente"
+   },
+   {
     "file": "src/services/sequenceGameService.ts",
     "text": "* Índices (base 0) incorretos — revelados apenas após o envio. */"
    },
@@ -69587,7 +69911,11 @@
    },
    {
     "file": "src/services/trailsService.ts",
-    "text": "repete e uma falha aqui nao pode derrubar a conclusao do modulo."
+    "text": "A matricula e escrita pelo banco: `trail_enrollments` e somente leitura"
+   },
+   {
+    "file": "src/services/trailsService.ts",
+    "text": "`module_progress` e somente leitura para o cliente (20261245010000)."
    },
    {
     "file": "src/services/wagerAdminService.ts",
@@ -80668,6 +80996,56 @@
     "rule": "default now()"
    },
    {
+    "table": "challenge_templates",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "title",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "target",
+    "rule": "default 1"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "xp_reward",
+    "rule": "default 0"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "coin_reward",
+    "rule": "default 0"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "difficulty",
+    "rule": "default 'easy'"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "(tabela)",
+    "rule": "constraint challenge_templates_unique unique (type, title)"
+   },
+   {
+    "table": "challenge_templates",
+    "column": "(tabela)",
+    "rule": "constraint challenge_templates_difficulty check (difficulty in ('easy', 'medium', 'hard'))"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -91330,6 +91708,14 @@
    {
     "file": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
     "line": "AND k.created_at >= now() - interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "line": "v_fim := v_inicio + interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "line": "when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date"
    }
   ],
   "percents": [
@@ -93793,11 +94179,11 @@
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
-    "name": "sem desafios ativos: desativa os antigos e insere novos"
+    "name": "sem desafios ativos: pede ao banco o sorteio da semana"
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
-    "name": "falha ao inserir devolve os desafios em memória"
+    "name": "banco sem a RPC cai no fallback em memória"
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
@@ -93809,11 +94195,11 @@
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
-    "name": "conclui e desativa quando atinge a meta"
+    "name": "conclui quando o banco marca a meta como atingida"
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
-    "name": "não passa da meta mesmo com incremento grande"
+    "name": "o incremento vai para o banco, que limita ao alvo"
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
@@ -93825,7 +94211,7 @@
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
-    "name": "ignora desafios já completos ao escolher qual atualizar"
+    "name": "desafio já completo devolve nulo"
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
@@ -93853,7 +94239,7 @@
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
-    "name": "desativa todos os desafios do usuário"
+    "name": "desativa os desafios do usuário pelo banco"
    },
    {
     "file": "src/test/avatarService.test.ts",
@@ -104277,19 +104663,19 @@
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "getOrCreateProgress cria o progresso quando não existe"
+    "name": "getOrCreateProgress deixa o banco criar o progresso do período"
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "o período mensal começa no dia 1º em qualquer fuso da máquina"
+    "name": "o período mensal do progresso vem calculado pelo banco"
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "o período semanal vai de segunda a domingo"
+    "name": "o período semanal do progresso vem calculado pelo banco"
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "getOrCreateProgress lança quando o insert não devolve linha"
+    "name": "getOrCreateProgress lança quando o banco não devolve progresso"
    },
    {
     "file": "src/test/missionsService.test.ts",
@@ -104297,15 +104683,15 @@
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "updateProgress soma e marca conclusão ao atingir a meta"
+    "name": "updateProgress avança no banco e devolve o progresso do período"
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "updateProgress não passa da meta"
+    "name": "o incremento grande não passa da meta, porque o banco limita"
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "updateProgress preserva completed_at já gravado"
+    "name": "completed_at já gravado não é reescrito"
    },
    {
     "file": "src/test/missionsService.test.ts",
@@ -104353,7 +104739,7 @@
    },
    {
     "file": "src/test/missionsService.test.ts",
-    "name": "incrementByMetricKey ignora quando não há missão com a métrica"
+    "name": "incrementByMetricKey resolve as missões da métrica numa RPC só"
    },
    {
     "file": "src/test/missionsService.test.ts",
@@ -105617,27 +106003,27 @@
    },
    {
     "file": "src/test/onboardingService.test.ts",
+    "name": "inicialização é idempotente: devolve o progresso existente"
+   },
+   {
+    "file": "src/test/onboardingService.test.ts",
     "name": "erro ao inicializar devolve null e registra"
    },
    {
     "file": "src/test/onboardingService.test.ts",
-    "name": "sem progresso inicial não completa passo"
+    "name": "completa um passo pela RPC, sem escrever direto"
    },
    {
     "file": "src/test/onboardingService.test.ts",
-    "name": "completa um passo e avança o passo atual"
+    "name": "passo repetido continua aceito (o banco não duplica)"
    },
    {
     "file": "src/test/onboardingService.test.ts",
-    "name": "passo repetido não duplica na lista"
+    "name": "passo fora do catálogo é recusado pelo banco"
    },
    {
     "file": "src/test/onboardingService.test.ts",
-    "name": "o passo atual nunca passa do último índice"
-   },
-   {
-    "file": "src/test/onboardingService.test.ts",
-    "name": "completar o último passo encerra o onboarding"
+    "name": "passo pendente é recusado pelo banco"
    },
    {
     "file": "src/test/onboardingService.test.ts",
@@ -105649,7 +106035,7 @@
    },
    {
     "file": "src/test/onboardingService.test.ts",
-    "name": "recusa quando não há progresso"
+    "name": "delega o resgate e o crédito à RPC"
    },
    {
     "file": "src/test/onboardingService.test.ts",
@@ -105665,11 +106051,7 @@
    },
    {
     "file": "src/test/onboardingService.test.ts",
-    "name": "marca o resgate e credita XP e coins pelo passo correto"
-   },
-   {
-    "file": "src/test/onboardingService.test.ts",
-    "name": "erro ao marcar o resgate impede o crédito"
+    "name": "erro no resgate devolve false e registra"
    },
    {
     "file": "src/test/onboardingService.test.ts",
@@ -110057,27 +110439,23 @@
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
-    "name": "não faz nada quando o desafio não existe"
+    "name": "delega o incremento à RPC do banco"
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
-    "name": "soma ao progresso existente"
+    "name": "não escreve progresso pelo cliente"
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
-    "name": "fecha a conquista ao atingir a meta"
+    "name": "evento fora da janela não gera erro"
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
-    "name": "não reabre nem reescreve a data de conclusão já registrada"
+    "name": "desafio inexistente vira erro legível"
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
-    "name": "cria o progresso na primeira ocorrência"
-   },
-   {
-    "file": "src/test/seasonalEventsService.test.ts",
-    "name": "já conclui quando o primeiro incremento atinge a meta"
+    "name": "erro do banco propaga"
    },
    {
     "file": "src/test/seasonalEventsService.test.ts",
@@ -112285,23 +112663,23 @@
    },
    {
     "file": "src/test/trailsRecompensaConclusao.test.ts",
-    "name": "credita XP e moedas da trilha na conclusão"
+    "name": "a recompensa da trilha é creditada pelo banco, não pelo cliente"
    },
    {
     "file": "src/test/trailsRecompensaConclusao.test.ts",
-    "name": "não credita de novo uma trilha já concluída"
+    "name": "trilha já concluída não dispara crédito nem missão"
    },
    {
     "file": "src/test/trailsRecompensaConclusao.test.ts",
-    "name": "não credita enquanto a trilha não chega a 100%"
+    "name": "não contabiliza conclusão enquanto a trilha não chega a 100%"
    },
    {
     "file": "src/test/trailsRecompensaConclusao.test.ts",
-    "name": "pula a moeda quando a trilha só premia com XP"
+    "name": "trilha que só premia com XP não credita moeda"
    },
    {
     "file": "src/test/trailsRecompensaConclusao.test.ts",
-    "name": "conclui a trilha mesmo se o crédito falhar"
+    "name": "conclui a trilha mesmo se a checagem de certificado falhar"
    },
    {
     "file": "src/test/trailsService.test.ts",
@@ -112325,11 +112703,15 @@
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "incrementa tentativa quando o módulo já havia sido iniciado"
+    "name": "abrir módulo devolve o progresso criado pelo banco"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "primeira conclusão credita XP e dispara missão e auditoria do módulo"
+    "name": "abrir módulo sem progresso devolve erro legível"
+   },
+   {
+    "file": "src/test/trailsService.test.ts",
+    "name": "primeira conclusão credita XP pelo banco e dispara missão do módulo"
    },
    {
     "file": "src/test/trailsService.test.ts",
@@ -112345,31 +112727,39 @@
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "conclusão de módulo não pode ser registrada duas vezes no banco"
+    "name": "módulo de trilha não matriculada avisa que precisa entrar antes"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "falha ao creditar XP não derruba a conclusão do módulo"
+    "name": "conclusão de módulo é registrada no banco, nunca por UPDATE direto"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "progresso é limitado a 0..100 e arredondado"
+    "name": "falha ao atualizar missão não derruba a conclusão do módulo"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "trilha já concluída não reescreve completed_at nem repete missão"
+    "name": "percentual da matrícula vem do banco, não do valor mandado pelo cliente"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "conclusão da trilha credita XP e moedas da trilha e libera certificado"
+    "name": "matrícula inexistente ao sincronizar vira erro legível"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "trilha sem recompensa e sem certificado não chama nada"
+    "name": "trilha já concluída não repete missão nem auditoria"
    },
    {
     "file": "src/test/trailsService.test.ts",
-    "name": "falha ao creditar recompensa da trilha não derruba a conclusão"
+    "name": "conclusão da trilha é auditada pelo banco e libera certificado"
+   },
+   {
+    "file": "src/test/trailsService.test.ts",
+    "name": "trilha sem certificado vinculado não emite certificado"
+   },
+   {
+    "file": "src/test/trailsService.test.ts",
+    "name": "falha ao checar conquistas não derruba a conclusão"
    },
    {
     "file": "src/test/trailsService.test.ts",
@@ -115762,6 +116152,10 @@
    {
     "file": "supabase/migrations/20261228190000_revoga_execute_publico_anon_funcoes.sql",
     "call": "notify_admins_of_monthly_report"
+   },
+   {
+    "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "call": "notify"
    }
   ],
   "db_policies": [
@@ -118726,26 +119120,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own progress",
-    "table": "module_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own progress",
-    "table": "module_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own progress",
     "table": "module_progress",
     "cmd": "SELECT",
@@ -118952,26 +119326,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert own onboarding",
-    "table": "onboarding_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own onboarding",
-    "table": "onboarding_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -120396,26 +120750,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can enroll themselves",
-    "table": "trail_enrollments",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own enrollments",
-    "table": "trail_enrollments",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own enrollments",
     "table": "trail_enrollments",
     "cmd": "SELECT",
@@ -120596,26 +120930,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert their own challenges",
-    "table": "user_challenges",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update their own challenges",
-    "table": "user_challenges",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view their own challenges",
     "table": "user_challenges",
     "cmd": "SELECT",
@@ -120756,26 +121070,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own progress",
-    "table": "user_mission_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own progress",
-    "table": "user_mission_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(user_id = auth.uid())",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own progress",
     "table": "user_mission_progress",
     "cmd": "SELECT",
@@ -120862,26 +121156,6 @@
     "roles": "public",
     "mode": "permissive",
     "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert own progress",
-    "table": "user_seasonal_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update own progress",
-    "table": "user_seasonal_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -121294,6 +121568,16 @@
     "using": "auth.uid() = user_id",
     "check": "",
     "src": "supabase/migrations/20261237060000_lucky_drop_no_servidor.sql"
+   },
+   {
+    "name": "Users can read challenge templates",
+    "table": "challenge_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -127127,13 +127411,13 @@
     "tables": []
    },
    "economy_reward_source": {
-    "args": "p_kind TEXT, p_source_id TEXT",
-    "returns": "TABLE (event_kind TEXT, owner_id UUID, xp_amount INTEGER, coin_amount INTEGER)",
+    "args": "p_kind text, p_source_id text",
+    "returns": "table(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF p_kind = 'achiev' THEN RETURN QUERY SELECT 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward FROM public.user_achievements ua JOIN public.achievements a ON a.id = ua.achievement_id WHERE a.key = p_source_id; ELSIF p_kind = 'seasonal' THEN RETURN QUERY SELECT 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward FROM public.user_seasonal_progress usp JOIN public.seasonal_challenges sc ON sc.id = usp.challenge_id WHERE sc.id::text = p_source_id AND usp.claimed AND usp.completed_at IS NOT NULL; ELSIF p_kind = 'quest' THEN RETURN QUERY SELECT 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward FROM public.quest_assignments qa JOIN public.custom_quests q ON q.id = qa.quest_i …",
+    "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
     "raises": [
      "evento de economia desconhecido: %"
     ],
@@ -127147,6 +127431,7 @@
      "direct_duels",
      "kudos",
      "kudos_badges",
+     "learning_trails",
      "mentorship_mission_progress",
      "mentorship_missions",
      "mentorship_pairs",
@@ -127157,6 +127442,7 @@
      "sales_campaigns",
      "seasonal_challenges",
      "team_members",
+     "trail_enrollments",
      "trail_modules",
      "user_achievements",
      "user_challenges",
@@ -127643,6 +127929,267 @@
      "user_achievements",
      "v_ach",
      "v_nova"
+    ]
+   },
+   "enroll_in_trail": {
+    "args": "p_trail_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.trail_enrollments; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if not exists (select 1 from public.learning_trails lt where lt.id = p_trail_id) then return jsonb_build_object('success', false, 'reason', 'unknown_trail'); end if; select * into v_linha from public.trail_enrollments te where te.user_id = v_user and te.trail_id = p_trail_id order by te.started_at limit 1; if v_linha.id is null then insert into public.trail_enrollments (user_id, trail_id) values (v_user, p_trail_id) returning * into v_linha; end if; return jsonb_build_object('success', true, 'enrollment', to_json …",
+    "raises": [],
+    "tables": [
+     "learning_trails",
+     "trail_enrollments",
+     "v_linha"
+    ]
+   },
+   "sync_trail_progress": {
+    "args": "p_trail_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.trail_enrollments; v_antes timestamp with time zone; v_xp integer := 0; v_coins integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select * into v_linha from public.trail_enrollments te where te.user_id = v_user and te.trail_id = p_trail_id; if v_linha.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_enrollment'); end if; v_antes := v_linha.completed_at; update public.trail_enrollments set progress_percent = progress_percent where id = v_linha.id returning * into v_linha; if v_linha.completed_at is not null and (v_antes is null or v_antes …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "trail_enrollments",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "start_trail_module": {
+    "args": "p_module_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_trail uuid; v_linha public.module_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select tm.trail_id into v_trail from public.trail_modules tm where tm.id = p_module_id; if v_trail is null then return jsonb_build_object('success', false, 'reason', 'unknown_module'); end if; if not exists ( select 1 from public.trail_enrollments te where te.user_id = v_user and te.trail_id = v_trail ) then return jsonb_build_object('success', false, 'reason', 'not_enrolled'); end if; select * into v_linha from public.module_progress mp where mp.user_id = v_user and mp.module_id = p_module_id order b …",
+    "raises": [],
+    "tables": [
+     "module_progress",
+     "trail_enrollments",
+     "trail_modules",
+     "v_linha",
+     "v_trail"
+    ]
+   },
+   "complete_trail_module": {
+    "args": "p_module_id uuid, p_score integer default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_trail uuid; v_linha public.module_progress; v_xp integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select tm.trail_id into v_trail from public.trail_modules tm where tm.id = p_module_id; if v_trail is null then return jsonb_build_object('success', false, 'reason', 'unknown_module'); end if; if not exists ( select 1 from public.trail_enrollments te where te.user_id = v_user and te.trail_id = v_trail ) then return jsonb_build_object('success', false, 'reason', 'not_enrolled'); end if; select * into v_linha from public.module_progress mp where mp.user_id = v_user and mp.module_id = …",
+    "raises": [],
+    "tables": [
+     "add_xp",
+     "module_progress",
+     "trail_enrollments",
+     "trail_modules",
+     "v_linha",
+     "v_trail",
+     "v_xp"
+    ]
+   },
+   "refresh_weekly_challenges": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_inicio timestamp with time zone; v_fim timestamp with time zone; v_dif text; v_tpl public.challenge_templates; v_criados integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; v_inicio := date_trunc('week', (now() at time zone 'America/Sao_Paulo')) at time zone 'America/Sao_Paulo'; v_fim := v_inicio + interval '7 days'; update public.user_challenges set is_active = false where user_id = v_user and is_active and expires_at <= now(); if exists ( select 1 from public.user_challenges uc where uc.user_id = v_user and uc.is_active and uc.expires_at > now() ) then return jsonb_build_object(' …",
+    "raises": [],
+    "tables": [
+     "challenge_templates",
+     "user_challenges",
+     "v_tpl"
+    ]
+   },
+   "advance_challenge": {
+    "args": "p_type text, p_increment integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.user_challenges; v_xp integer := 0; v_coins integer := 0; v_antigo integer := 0; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_increment is null or p_increment <= 0 then return jsonb_build_object('success', false, 'reason', 'invalid_increment'); end if; select * into v_linha from public.user_challenges uc where uc.user_id = v_user and uc.type = p_type and uc.is_active and uc.expires_at > now() and coalesce(uc.current, 0) < uc.target order by uc.created_at, uc.id limit 1; if v_linha.id is null then return jsonb_build_object('success', true, 'challenge', null, 'completed', …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "user_challenges",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "reset_weekly_challenges": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; update public.user_challenges set is_active = false where user_id = v_user and is_active; return jsonb_build_object('success', true); end",
+    "raises": [],
+    "tables": [
+     "user_challenges"
+    ]
+   },
+   "mission_period": {
+    "args": "p_cadence text",
+    "returns": "table(period_start date, period_end date)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select case when p_cadence = 'daily' then (now() at time zone 'America/Sao_Paulo')::date when p_cadence = 'weekly' then date_trunc('week', (now() at time zone 'America/Sao_Paulo'))::date else date_trunc('month', (now() at time zone 'America/Sao_Paulo'))::date end, case when p_cadence = 'daily' then (now() at time zone 'America/Sao_Paulo')::date when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date else (date_trunc('month', (now() at time zone 'America/Sao_Paulo')) + interval '1 month - 1 day')::date end;",
+    "raises": [],
+    "tables": []
+   },
+   "ensure_mission_progress": {
+    "args": "p_user_id uuid, p_mission_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_chamador uuid := auth.uid(); v_missao public.department_missions; v_ini date; v_fim date; v_linha public.user_mission_progress; begin if v_chamador is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; select * into v_missao from public.department_missions m where m.id = p_mission_id; if v_missao.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_mission'); end if; if p_user_id <> v_chamador and v_missao.metric_key not in ('kudos_given', 'kudos_received', 'quest_completed') then return jsonb_build_object('success', false, 'reason', 'forbidden_user'); end if; select mp.period_start, mp.period_end into v_ini, v_fi …",
+    "raises": [],
+    "tables": [
+     "department_missions",
+     "mission_period",
+     "user_mission_progress",
+     "v_ini",
+     "v_linha",
+     "v_missao"
+    ]
+   },
+   "open_mission_progress": {
+    "args": "p_mission_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; return public.ensure_mission_progress(v_user, p_mission_id); end",
+    "raises": [],
+    "tables": []
+   },
+   "advance_mission": {
+    "args": "p_user_id uuid, p_metric_key text, p_increment integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_chamador uuid := auth.uid(); v_missao public.department_missions; v_aberto jsonb; v_linha public.user_mission_progress; v_afetados integer := 0; begin if v_chamador is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_increment is null or p_increment <= 0 then return jsonb_build_object('success', false, 'reason', 'invalid_increment'); end if; if p_user_id is null then return jsonb_build_object('success', false, 'reason', 'unknown_user'); end if; for v_missao in select * from public.department_missions m where m.metric_key = p_metric_key and m.is_active loop if p_user_id <> v_chamador and v_missao.metric_key not in ('kudos_given', 'ku …",
+    "raises": [],
+    "tables": [
+     "department_missions",
+     "user_mission_progress",
+     "v_linha"
+    ]
+   },
+   "ensure_onboarding_progress": {
+    "args": "p_user_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_chamador uuid := auth.uid(); v_linha public.onboarding_progress; begin if v_chamador is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_user_id is null or p_user_id <> v_chamador then return jsonb_build_object('success', false, 'reason', 'forbidden_user'); end if; select * into v_linha from public.onboarding_progress op where op.user_id = p_user_id; if v_linha.id is null then insert into public.onboarding_progress (user_id) values (p_user_id) returning * into v_linha; end if; return jsonb_build_object('success', true, 'progress', to_jsonb(v_linha)); end",
+    "raises": [],
+    "tables": [
+     "onboarding_progress",
+     "v_linha"
+    ]
+   },
+   "init_onboarding_progress": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin return public.ensure_onboarding_progress(auth.uid()); end",
+    "raises": [],
+    "tables": []
+   },
+   "complete_onboarding_step": {
+    "args": "p_step_id text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.onboarding_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_step_id is null or not exists ( select 1 from public.onboarding_step_rewards() r where r.step_id = p_step_id ) then return jsonb_build_object('success', false, 'reason', 'unknown_step'); end if; perform public.ensure_onboarding_progress(v_user); update public.onboarding_progress set completed_steps = case when p_step_id = any (coalesce(completed_steps, '{}'::text[])) then coalesce(completed_steps, '{}'::text[]) else array_append(coalesce(completed_steps, '{}'::text[]), p_step_id) end, current_step = least( …",
+    "raises": [],
+    "tables": [
+     "onboarding_progress",
+     "onboarding_step_rewards",
+     "v_linha"
+    ]
+   },
+   "claim_onboarding_step_reward": {
+    "args": "p_step_id text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.onboarding_progress; v_xp integer; v_coins integer; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_step_id is null or not exists ( select 1 from public.onboarding_step_rewards() r where r.step_id = p_step_id ) then return jsonb_build_object('success', false, 'reason', 'unknown_step'); end if; select * into v_linha from public.onboarding_progress op where op.user_id = v_user; if v_linha.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_onboarding'); end if; if not (p_step_id = any (coalesce(v_linha.completed_steps, '{}'::text[]))) then return js …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "onboarding_progress",
+     "onboarding_step_rewards",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "skip_onboarding": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_linha public.onboarding_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; perform public.ensure_onboarding_progress(v_user); update public.onboarding_progress set completed_at = coalesce(completed_at, now()) where user_id = v_user returning * into v_linha; return jsonb_build_object('success', true, 'progress', to_jsonb(v_linha)); end",
+    "raises": [],
+    "tables": [
+     "onboarding_progress",
+     "v_linha"
+    ]
+   },
+   "advance_seasonal_challenge": {
+    "args": "p_challenge_id uuid, p_amount integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid := auth.uid(); v_campanha public.seasonal_events; v_desafio public.seasonal_challenges; v_linha public.user_seasonal_progress; begin if v_user is null then return jsonb_build_object('success', false, 'reason', 'not_authenticated'); end if; if p_amount is null or p_amount <= 0 then return jsonb_build_object('success', false, 'reason', 'invalid_amount'); end if; select * into v_desafio from public.seasonal_challenges sc where sc.id = p_challenge_id; if v_desafio.id is null then return jsonb_build_object('success', false, 'reason', 'unknown_challenge'); end if; select * into v_campanha from public.seasonal_events e where e.id = v_desafio.event_id; if v_campanha.id is null or …",
+    "raises": [],
+    "tables": [
+     "seasonal_challenges",
+     "seasonal_events",
+     "user_seasonal_progress",
+     "v_campanha",
+     "v_desafio",
+     "v_linha"
     ]
    },
    "Returns": {
@@ -129078,11 +129625,6 @@
     "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
    },
    {
-    "function": "economy_reward_source",
-    "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql"
-   },
-   {
     "function": "settle_duel",
     "msg": "sem sessao",
     "src": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql"
@@ -129176,6 +129718,11 @@
     "function": "unlock_achievement_secure",
     "msg": "sessao expirada",
     "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
+   },
+   {
+    "function": "economy_reward_source",
+    "msg": "evento de economia desconhecido: %",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -129408,10 +129955,6 @@
    {
     "file": "src/services/tradingCardsService.ts",
     "limit": "50"
-   },
-   {
-    "file": "src/services/trailsService.ts",
-    "limit": "1"
    },
    {
     "file": "supabase/functions/burn-rate-monitor/index.ts",
@@ -132363,6 +132906,15 @@
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "challenge_templates": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "checkin_templates": {
     "rls": "enabled",
     "SELECT": [
@@ -133583,12 +134135,8 @@
     "SELECT": [
      "public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
     ],
-    "INSERT": [
-     "public: (user_id = auth.uid())"
-    ],
-    "UPDATE": [
-     "public: (user_id = auth.uid())"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "mood_entries": {
@@ -133711,12 +134259,8 @@
     "SELECT": [
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
-    "UPDATE": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "opinion_responses": {
@@ -134687,12 +135231,8 @@
     "SELECT": [
      "public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
     ],
-    "INSERT": [
-     "public: (user_id = auth.uid())"
-    ],
-    "UPDATE": [
-     "public: (user_id = auth.uid())"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "trail_modules": {
@@ -134795,12 +135335,8 @@
     "SELECT": [
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "authenticated: (auth.uid() = user_id)"
-    ],
-    "UPDATE": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "user_combos": {
@@ -134879,12 +135415,8 @@
     "SELECT": [
      "public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
     ],
-    "INSERT": [
-     "public: (user_id = auth.uid())"
-    ],
-    "UPDATE": [
-     "public: (user_id = auth.uid())"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "user_permission_groups": {
@@ -134942,12 +135474,8 @@
      "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
      "public: (auth.uid() = user_id)"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
-    "UPDATE": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "user_titles": {
@@ -135290,6 +135818,13 @@
     "files": [
      "src/hooks/useDeviceDetection.ts"
     ]
+   },
+   {
+    "table": "user_mission_progress",
+    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/services/missionsService.ts"
+    ]
    }
   ],
   "service_role_files": [
@@ -135473,6 +136008,9 @@
    "add_xp",
    "admin_profile_directory",
    "advance_board_trail",
+   "advance_challenge",
+   "advance_mission",
+   "advance_seasonal_challenge",
    "answer_lightning_question",
    "apply_boss_damage_internal",
    "apply_campaign_import",
@@ -135513,6 +136051,7 @@
    "check_webhook_sla_and_alert",
    "claim_card_set_reward",
    "claim_mission_reward",
+   "claim_onboarding_step_reward",
    "claim_push_outbox",
    "claim_seasonal_reward",
    "cleanup_expired_challenges",
@@ -135525,8 +136064,10 @@
    "close_expired_auctions",
    "close_expired_sales_campaigns",
    "complete_external_task",
+   "complete_onboarding_step",
    "complete_quest_assignment",
    "complete_task_score",
+   "complete_trail_module",
    "create_auction_draft",
    "create_external_api_key",
    "create_prediction_market",
@@ -135539,6 +136080,9 @@
    "economy_reward_source",
    "enforce_campaign_team_consistency",
    "enqueue_push",
+   "enroll_in_trail",
+   "ensure_mission_progress",
+   "ensure_onboarding_progress",
    "expire_card_trades",
    "expire_climate_surveys",
    "fechar_ciclo_ligas",
@@ -135625,6 +136169,7 @@
    "increment_streak",
    "increment_user_xp_coins",
    "ingest_war_event",
+   "init_onboarding_progress",
    "initialize_avatar_defaults",
    "is_country_allowed",
    "is_department_manager",
@@ -135650,6 +136195,7 @@
    "notify_admins_of_monthly_report",
    "open_card_pack",
    "open_lucky_drop",
+   "open_mission_progress",
    "place_auction_bid",
    "place_prediction_stake",
    "process_external_task",
@@ -135662,6 +136208,7 @@
    "raise_lucky_wheel_window_alerts",
    "recalc_campaign_progress",
    "recalc_campaign_teams",
+   "refresh_weekly_challenges",
    "register_device",
    "register_war_contribution",
    "reject_password_reset",
@@ -135672,6 +136219,7 @@
    "reset_login_attempts",
    "reset_password_with_token",
    "reset_push_failures",
+   "reset_weekly_challenges",
    "resolve_board_challenge",
    "respond_card_trade",
    "respond_to_opinion",
@@ -135699,6 +136247,7 @@
    "settle_duel",
    "settle_prediction_market",
    "settle_tournament_rewards",
+   "skip_onboarding",
    "snapshot_lucky_wheel_payout",
    "snapshot_push_outbox_health",
    "spend_coins",
@@ -135706,11 +136255,13 @@
    "start_lightning_round",
    "start_memory_session",
    "start_tournament",
+   "start_trail_module",
    "submit_daily_wager",
    "submit_engagement_answer",
    "submit_sequence_attempt",
    "sync_bingo_card",
    "sync_department_war_headcount",
+   "sync_trail_progress",
    "toggle_opinion_support",
    "tournament_place_winner",
    "tournament_propagate_byes",
@@ -145934,6 +146485,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "insert, update, delete, truncate, references, trigger",
+    "object": "challenge_templates",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "challenge_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "lucky_drop_rewards",
     "objkind": "function",
@@ -147094,6 +147661,9 @@
    "lucky_drop_claims": [
     "created_at"
    ],
+   "challenge_templates": [
+    "created_at"
+   ],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -147798,6 +148368,13 @@
     ]
    },
    {
+    "kind": "rls",
+    "msg": "`user_mission_progress`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/services/missionsService.ts"
+    ]
+   },
+   {
     "kind": "edge",
     "msg": "edge function `dashboard-edge` invocada mas não existe em supabase/functions/",
     "where": [
@@ -147982,7 +148559,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "239/246 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "240/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -162416,7 +162993,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13379,
+   "lines": 13474,
    "exports": [
     "type Json",
     "type Database",
@@ -171484,7 +172061,7 @@
   },
   "src/services/autoChallengesService.ts": {
    "path": "src/services/autoChallengesService.ts",
-   "lines": 300,
+   "lines": 284,
    "exports": [
     "interface AutoChallenge",
     "const autoChallengesService"
@@ -171493,37 +172070,20 @@
     {
      "table": "user_challenges",
      "op": "select"
-    },
-    {
-     "table": "user_challenges",
-     "op": "update"
-    },
-    {
-     "table": "user_challenges",
-     "op": "insert,select"
-    },
-    {
-     "table": "user_challenges",
-     "op": "select"
-    },
-    {
-     "table": "user_challenges",
-     "op": "select,update"
-    },
-    {
-     "table": "user_challenges",
-     "op": "update"
     }
    ],
    "table_cols": {
     "user_challenges": [
      "expires_at",
-     "id",
      "is_active",
-     "type",
      "user_id"
     ]
    },
+   "rpc": [
+    "advance_challenge",
+    "refresh_weekly_challenges",
+    "reset_weekly_challenges"
+   ],
    "status_values": [
     {
      "field": "type",
@@ -171580,6 +172140,9 @@
      "value": "pdi",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "e somente leitura para o cliente (20261245010000)."
    ],
    "calc_fns": [
     {
@@ -175172,7 +175735,7 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 342,
+   "lines": 299,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
@@ -175194,20 +175757,8 @@
      "op": "select"
     },
     {
-     "table": "user_mission_progress",
-     "op": "select"
-    },
-    {
-     "table": "user_mission_progress",
-     "op": "insert,select"
-    },
-    {
      "table": "department_missions",
      "op": "select"
-    },
-    {
-     "table": "user_mission_progress",
-     "op": "select,update"
     },
     {
      "table": "user_mission_progress",
@@ -175216,10 +175767,6 @@
     {
      "table": "user_mission_progress",
      "op": "select,update"
-    },
-    {
-     "table": "department_missions",
-     "op": "select"
     }
    ],
    "table_cols": {
@@ -175233,13 +175780,14 @@
      "id",
      "mission_id",
      "period_end",
-     "period_start",
      "user_id"
     ]
    },
    "rpc": [
+    "advance_mission",
     "claim_mission_reward",
-    "get_department_rankings"
+    "get_department_rankings",
+    "open_mission_progress"
    ],
    "errors": [
     "A missão ainda não foi concluída.",
@@ -175248,6 +175796,9 @@
     "Não foi possível atualizar o progresso da missão.",
     "Não foi possível registrar o progresso da missão.",
     "Progresso da missão não encontrado."
+   ],
+   "rule_comments": [
+    "`user_mission_progress` e somente leitura para o cliente"
    ]
   },
   "src/services/moodTrackerService.ts": {
@@ -175503,7 +176054,7 @@
   },
   "src/services/onboardingService.ts": {
    "path": "src/services/onboardingService.ts",
-   "lines": 246,
+   "lines": 209,
    "exports": [
     "interface OnboardingStep",
     "const ONBOARDING_STEPS",
@@ -175514,22 +176065,6 @@
     {
      "table": "onboarding_progress",
      "op": "select"
-    },
-    {
-     "table": "onboarding_progress",
-     "op": "insert,select"
-    },
-    {
-     "table": "onboarding_progress",
-     "op": "update"
-    },
-    {
-     "table": "onboarding_progress",
-     "op": "update"
-    },
-    {
-     "table": "onboarding_progress",
-     "op": "update"
     }
    ],
    "table_cols": {
@@ -175538,8 +176073,13 @@
     ]
    },
    "rpc": [
-    "add_coins",
-    "add_xp"
+    "claim_onboarding_step_reward",
+    "complete_onboarding_step",
+    "init_onboarding_progress",
+    "skip_onboarding"
+   ],
+   "rule_comments": [
+    "`onboarding_progress` e somente leitura para o cliente"
    ]
   },
   "src/services/oneOnOnePreparationService.ts": {
@@ -177560,7 +178100,7 @@
   },
   "src/services/seasonalEventsService.ts": {
    "path": "src/services/seasonalEventsService.ts",
-   "lines": 202,
+   "lines": 168,
    "exports": [
     "interface SeasonalEvent",
     "interface SeasonalChallenge",
@@ -177589,22 +178129,6 @@
      "op": "select"
     },
     {
-     "table": "seasonal_challenges",
-     "op": "select"
-    },
-    {
-     "table": "user_seasonal_progress",
-     "op": "select"
-    },
-    {
-     "table": "user_seasonal_progress",
-     "op": "insert,select"
-    },
-    {
-     "table": "user_seasonal_progress",
-     "op": "update"
-    },
-    {
      "table": "seasonal_events",
      "op": "select"
     },
@@ -177623,15 +178147,22 @@
     "seasonal_challenges": [
      "event_id",
      "id",
-     "metric_key",
-     "target_value"
+     "metric_key"
     ],
     "user_seasonal_progress": [
      "challenge_id",
-     "id",
      "user_id"
     ]
-   }
+   },
+   "rpc": [
+    "advance_seasonal_challenge"
+   ],
+   "errors": [
+    "Não foi possível atualizar o progresso do desafio sazonal."
+   ],
+   "rule_comments": [
+    "`user_seasonal_progress` e somente leitura para o cliente"
+   ]
   },
   "src/services/securityService.ts": {
    "path": "src/services/securityService.ts",
@@ -178185,7 +178716,7 @@
   },
   "src/services/trailsService.ts": {
    "path": "src/services/trailsService.ts",
-   "lines": 594,
+   "lines": 551,
    "exports": [
     "interface LearningTrail",
     "interface TrailModule",
@@ -178219,43 +178750,7 @@
      "op": "select"
     },
     {
-     "table": "trail_enrollments",
-     "op": "insert,select"
-    },
-    {
      "table": "module_progress",
-     "op": "select"
-    },
-    {
-     "table": "module_progress",
-     "op": "select"
-    },
-    {
-     "table": "module_progress",
-     "op": "select,update"
-    },
-    {
-     "table": "module_progress",
-     "op": "insert,select"
-    },
-    {
-     "table": "module_progress",
-     "op": "update"
-    },
-    {
-     "table": "module_progress",
-     "op": "select"
-    },
-    {
-     "table": "trail_enrollments",
-     "op": "select"
-    },
-    {
-     "table": "trail_enrollments",
-     "op": "select,update"
-    },
-    {
-     "table": "learning_trails",
      "op": "select"
     },
     {
@@ -178317,11 +178812,9 @@
    ],
    "table_cols": {
     "learning_trails": [
-     "coin_reward",
      "department_id",
      "id",
-     "status",
-     "xp_reward"
+     "status"
     ],
     "trail_modules": [
      "id",
@@ -178333,7 +178826,6 @@
      "user_id"
     ],
     "module_progress": [
-     "id",
      "module_id",
      "user_id"
     ],
@@ -178346,9 +178838,17 @@
      "trail_id"
     ]
    },
+   "rpc": [
+    "complete_trail_module",
+    "enroll_in_trail",
+    "start_trail_module",
+    "sync_trail_progress"
+   ],
    "errors": [
+    "Entre na trilha antes de concluir o módulo.",
     "Matrícula na trilha não encontrada ou sem permissão para alterar.",
     "Módulo não encontrado ou sem permissão para alterar.",
+    "Não foi possível entrar na trilha.",
     "Progresso do módulo não encontrado ou sem permissão para alterar.",
     "Progresso do módulo não encontrado.",
     "Trilha não encontrada ou sem permissão para alterar."
@@ -178381,10 +178881,8 @@
     }
    ],
    "rule_comments": [
-    "repete e uma falha aqui nao pode derrubar a conclusao do modulo."
-   ],
-   "pagination": [
-    "1"
+    "A matricula e escrita pelo banco: `trail_enrollments` e somente leitura",
+    "`module_progress` e somente leitura para o cliente (20261245010000)."
    ]
   },
   "src/services/twoFactorService.ts": {
@@ -180371,7 +180869,7 @@
   },
   "src/test/autoChallengesService.test.ts": {
    "path": "src/test/autoChallengesService.test.ts",
-   "lines": 309,
+   "lines": 314,
    "is_test": true,
    "tests": [
     "autoChallengesService.generateWeeklyChallenges",
@@ -180384,22 +180882,22 @@
     "autoChallengesService.getCurrentChallenges",
     "devolve os desafios ativos e vigentes do banco",
     "erro de leitura registra no log e devolve vazio",
-    "sem desafios ativos: desativa os antigos e insere novos",
-    "falha ao inserir devolve os desafios em memória",
+    "sem desafios ativos: pede ao banco o sorteio da semana",
+    "banco sem a RPC cai no fallback em memória",
     "autoChallengesService.updateChallengeProgress",
     "incrementa o progresso parcial sem concluir",
-    "conclui e desativa quando atinge a meta",
-    "não passa da meta mesmo com incremento grande",
+    "conclui quando o banco marca a meta como atingida",
+    "o incremento vai para o banco, que limita ao alvo",
     "incremento padrão é 1",
     "sem desafio ativo para o tipo devolve nulo",
-    "ignora desafios já completos ao escolher qual atualizar",
+    "desafio já completo devolve nulo",
     "erro na atualização registra e devolve nulo",
     "autoChallengesService.getChallengeStats",
     "conta concluídos, em andamento e XP possível/ganho",
     "desafio inativo não conta como em andamento",
     "lista vazia zera tudo",
     "autoChallengesService.resetChallenges",
-    "desativa todos os desafios do usuário"
+    "desativa os desafios do usuário pelo banco"
    ]
   },
   "src/test/avatarService.test.ts": {
@@ -185028,7 +185526,7 @@
   },
   "src/test/missionsService.test.ts": {
    "path": "src/test/missionsService.test.ts",
-   "lines": 348,
+   "lines": 372,
    "is_test": true,
    "tests": [
     "missionsService",
@@ -185039,14 +185537,14 @@
     "getUserProgress não consulta o banco sem missões",
     "getUserProgress filtra período vigente e ordena",
     "getOrCreateProgress reaproveita o progresso existente",
-    "getOrCreateProgress cria o progresso quando não existe",
-    "o período mensal começa no dia 1º em qualquer fuso da máquina",
-    "o período semanal vai de segunda a domingo",
-    "getOrCreateProgress lança quando o insert não devolve linha",
+    "getOrCreateProgress deixa o banco criar o progresso do período",
+    "o período mensal do progresso vem calculado pelo banco",
+    "o período semanal do progresso vem calculado pelo banco",
+    "getOrCreateProgress lança quando o banco não devolve progresso",
     "updateProgress lança quando a missão não existe",
-    "updateProgress soma e marca conclusão ao atingir a meta",
-    "updateProgress não passa da meta",
-    "updateProgress preserva completed_at já gravado",
+    "updateProgress avança no banco e devolve o progresso do período",
+    "o incremento grande não passa da meta, porque o banco limita",
+    "completed_at já gravado não é reescrito",
     "claimReward usa a RPC e credita XP e moedas",
     "claimReward não credita recompensa zero",
     "claimReward usa o caminho legado quando a RPC não existe",
@@ -185058,7 +185556,7 @@
     "getDepartmentRankings pede período e departamento à RPC",
     "getDepartmentRankings mapeia a linha da RPC",
     "getAllRankings não passa departamento",
-    "incrementByMetricKey ignora quando não há missão com a métrica",
+    "incrementByMetricKey resolve as missões da métrica numa RPC só",
     "incrementByMetricKey não propaga erro (só registra)"
    ]
   },
@@ -185794,7 +186292,7 @@
   },
   "src/test/onboardingService.test.ts": {
    "path": "src/test/onboardingService.test.ts",
-   "lines": 244,
+   "lines": 228,
    "is_test": true,
    "tests": [
     "catálogo de passos",
@@ -185805,20 +186303,19 @@
     "busca o progresso do usuário",
     "erro ao buscar devolve null e registra",
     "inicializa o progresso zerado",
+    "inicialização é idempotente: devolve o progresso existente",
     "erro ao inicializar devolve null e registra",
-    "sem progresso inicial não completa passo",
-    "completa um passo e avança o passo atual",
-    "passo repetido não duplica na lista",
-    "o passo atual nunca passa do último índice",
-    "completar o último passo encerra o onboarding",
+    "completa um passo pela RPC, sem escrever direto",
+    "passo repetido continua aceito (o banco não duplica)",
+    "passo fora do catálogo é recusado pelo banco",
+    "passo pendente é recusado pelo banco",
     "erro ao gravar devolve false e registra",
     "onboardingService.claimReward",
-    "recusa quando não há progresso",
+    "delega o resgate e o crédito à RPC",
     "recusa recompensa já resgatada",
     "recusa passo ainda não concluído",
     "recusa passo inexistente",
-    "marca o resgate e credita XP e coins pelo passo correto",
-    "erro ao marcar o resgate impede o crédito",
+    "erro no resgate devolve false e registra",
     "resgate bem-sucedido não registra erro",
     "onboardingService.skipOnboarding",
     "carimba a conclusão",
@@ -187972,16 +188469,15 @@
   },
   "src/test/seasonalEventsService.test.ts": {
    "path": "src/test/seasonalEventsService.test.ts",
-   "lines": 143,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "seasonalEventsService.incrementProgress",
-    "não faz nada quando o desafio não existe",
-    "soma ao progresso existente",
-    "fecha a conquista ao atingir a meta",
-    "não reabre nem reescreve a data de conclusão já registrada",
-    "cria o progresso na primeira ocorrência",
-    "já conclui quando o primeiro incremento atinge a meta",
+    "delega o incremento à RPC do banco",
+    "não escreve progresso pelo cliente",
+    "evento fora da janela não gera erro",
+    "desafio inexistente vira erro legível",
+    "erro do banco propaga",
     "seasonalEventsService.incrementByMetricKey",
     "não consulta desafios quando não há evento ativo",
     "incrementa cada desafio do evento ativo",
@@ -189078,15 +189574,15 @@
   },
   "src/test/trailsRecompensaConclusao.test.ts": {
    "path": "src/test/trailsRecompensaConclusao.test.ts",
-   "lines": 113,
+   "lines": 117,
    "is_test": true,
    "tests": [
     "trailsService — recompensa ao concluir trilha",
-    "credita XP e moedas da trilha na conclusão",
-    "não credita de novo uma trilha já concluída",
-    "não credita enquanto a trilha não chega a 100%",
-    "pula a moeda quando a trilha só premia com XP",
-    "conclui a trilha mesmo se o crédito falhar"
+    "a recompensa da trilha é creditada pelo banco, não pelo cliente",
+    "trilha já concluída não dispara crédito nem missão",
+    "não contabiliza conclusão enquanto a trilha não chega a 100%",
+    "trilha que só premia com XP não credita moeda",
+    "conclui a trilha mesmo se a checagem de certificado falhar"
    ],
    "side_effects": [
     "enqueue("
@@ -189094,26 +189590,32 @@
   },
   "src/test/trailsService.test.ts": {
    "path": "src/test/trailsService.test.ts",
-   "lines": 269,
+   "lines": 320,
    "is_test": true,
+   "rule_comments": [
+    "`module_progress` e somente leitura para o cliente; a RPC cria a linha"
+   ],
    "tests": [
     "trailsService",
     "lista só trilhas publicadas e devolve lista vazia quando não há linhas",
     "devolve null quando a trilha não existe em vez de estourar",
     "junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos",
     "não consulta módulos quando não há ids",
-    "incrementa tentativa quando o módulo já havia sido iniciado",
-    "primeira conclusão credita XP e dispara missão e auditoria do módulo",
+    "abrir módulo devolve o progresso criado pelo banco",
+    "abrir módulo sem progresso devolve erro legível",
+    "primeira conclusão credita XP pelo banco e dispara missão do módulo",
     "bônus de combo vira multiplicador e XP extra na resposta",
     "reabrir módulo já concluído não credita XP de novo",
     "progresso inexistente ao concluir módulo vira erro legível",
-    "conclusão de módulo não pode ser registrada duas vezes no banco",
-    "falha ao creditar XP não derruba a conclusão do módulo",
-    "progresso é limitado a 0..100 e arredondado",
-    "trilha já concluída não reescreve completed_at nem repete missão",
-    "conclusão da trilha credita XP e moedas da trilha e libera certificado",
-    "trilha sem recompensa e sem certificado não chama nada",
-    "falha ao creditar recompensa da trilha não derruba a conclusão",
+    "módulo de trilha não matriculada avisa que precisa entrar antes",
+    "conclusão de módulo é registrada no banco, nunca por UPDATE direto",
+    "falha ao atualizar missão não derruba a conclusão do módulo",
+    "percentual da matrícula vem do banco, não do valor mandado pelo cliente",
+    "matrícula inexistente ao sincronizar vira erro legível",
+    "trilha já concluída não repete missão nem auditoria",
+    "conclusão da trilha é auditada pelo banco e libera certificado",
+    "trilha sem certificado vinculado não emite certificado",
+    "falha ao checar conquistas não derruba a conclusão",
     "reordenar módulos grava cada posição e não chama o banco sem mudanças",
     "trilha sem pré-requisito está liberada",
     "lista o que falta concluir para liberar a trilha",
@@ -190394,7 +190896,7 @@
   },
   "src/test/unit-legado/onboarding.test.ts": {
    "path": "src/test/unit-legado/onboarding.test.ts",
-   "lines": 49,
+   "lines": 36,
    "is_test": true,
    "tests": [
     "onboardingService",
@@ -190451,12 +190953,8 @@
   },
   "src/test/unit-legado/trails.test.ts": {
    "path": "src/test/unit-legado/trails.test.ts",
-   "lines": 100,
+   "lines": 91,
    "is_test": true,
-   "rule_comments": [
-    "Cadeia única: eq/is/limit devolvem a si próprios e select expõe as",
-    "O serviço relê a linha existente com limit(1), que devolve lista."
-   ],
    "tests": [
     "trailsService",
     "completeModule",
@@ -195797,6 +196295,17 @@
    "path": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
    "lines": 356
   },
+  "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql": {
+   "path": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+   "lines": 947,
+   "temporal": [
+    "v_fim := v_inicio + interval '7 days';",
+    "when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date"
+   ],
+   "side_effects": [
+    "notify"
+   ]
+  },
   "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql": {
    "path": "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "lines": 21,
@@ -195919,10 +196428,34 @@
   }
  },
  "git": {
-  "sha": "b140e54e8fa36e352c6b5ded6ce4f8da5cb53f49",
+  "sha": "56eb09c8f9bf376fccb4a5ae9efde60bdb34fac1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "56eb09c",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "src/integrations/supabase/types.ts",
+     "src/services/autoChallengesService.ts",
+     "src/services/missionsService.ts",
+     "src/services/onboardingService.ts",
+     "src/services/seasonalEventsService.ts",
+     "src/services/trailsService.ts",
+     "src/test/autoChallengesService.test.ts",
+     "src/test/missionsService.test.ts",
+     "src/test/onboardingService.test.ts",
+     "src/test/seasonalEventsService.test.ts",
+     "src/test/trailsRecompensaConclusao.test.ts",
+     "src/test/trailsService.test.ts",
+     "src/test/unit-legado/onboarding.test.ts",
+     "src/test/unit-legado/trails.test.ts",
+     "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+    ]
+   },
    {
     "sha": "b140e54",
     "date": "2026-12-10",
@@ -196256,29 +196789,16 @@
     "files": [
      "docs/estado/07-infra-ci-testes.md"
     ]
-   },
-   {
-    "sha": "747b4e0",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(storybook): build volta a compilar e ganha scripts (#685)",
-    "files": [
-     ".gitignore",
-     ".storybook/main.ts",
-     "bun.lock",
-     "docs/estado/07-infra-ci-testes.md",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    6
    ],
    [
     "src/integrations/supabase/types.ts",
-    5
+    6
    ],
    [
     "supabase/functions/trail-recommendations/index.ts",
@@ -196313,43 +196833,43 @@
     2
    ],
    [
-    "docs/estado/07-infra-ci-testes.md",
-    2
-   ],
-   [
-    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
+    "src/services/autoChallengesService.ts",
     1
    ],
    [
-    "src/services/achievementsService.ts",
+    "src/services/missionsService.ts",
     1
    ],
    [
-    "src/test/achievementsService.test.ts",
+    "src/services/onboardingService.ts",
     1
    ],
    [
-    "src/test/unit-legado/achievements.test.ts",
+    "src/services/seasonalEventsService.ts",
     1
    ],
    [
-    "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
+    "src/services/trailsService.ts",
     1
    ],
    [
-    "supabase/migrations/20261243000000_reconcilia_catalogo_perdido.sql",
+    "src/test/autoChallengesService.test.ts",
     1
    ],
    [
-    "scripts/db-tests/esquema-liga-xp.sql",
+    "src/test/missionsService.test.ts",
     1
    ],
    [
-    "scripts/db-tests/liga-xp-no-servidor.sql",
+    "src/test/onboardingService.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql",
+    "src/test/seasonalEventsService.test.ts",
+    1
+   ],
+   [
+    "src/test/trailsRecompensaConclusao.test.ts",
     1
    ]
   ]

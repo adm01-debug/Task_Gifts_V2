@@ -53068,10 +53068,6 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/onboardingService.ts",
-              "hits": 1
-            },
-            {
               "file": "src/services/profilesService.ts",
               "hits": 1
             },
@@ -53082,6 +53078,10 @@
             {
               "file": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 3
             }
           ],
           "code_total_files": 4,
@@ -53163,16 +53163,16 @@
         "callers": {
           "code": [
             {
-              "file": "src/services/onboardingService.ts",
-              "hits": 1
-            },
-            {
               "file": "src/services/profilesService.ts",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 4
             }
           ],
           "code_total_files": 3,
@@ -53300,8 +53300,13 @@
       {
         "args": "p_type text, p_increment integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/autoChallengesService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53330,8 +53335,13 @@
       {
         "args": "p_user_id uuid, p_metric_key text, p_increment integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/missionsService.ts",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53360,8 +53370,13 @@
       {
         "args": "p_challenge_id uuid, p_amount integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/seasonalEventsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55026,8 +55041,13 @@
       {
         "args": "p_step_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/onboardingService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55531,8 +55551,13 @@
       {
         "args": "p_step_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/onboardingService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55631,8 +55656,13 @@
       {
         "args": "p_module_id uuid, p_score integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/trailsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55989,9 +56019,13 @@
             {
               "file": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",
@@ -56212,8 +56246,13 @@
       {
         "args": "p_trail_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/trailsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56242,8 +56281,13 @@
       {
         "args": "p_user_id uuid, p_mission_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.advance_mission",
@@ -56275,8 +56319,13 @@
       {
         "args": "p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.complete_onboarding_step",
@@ -60200,8 +60249,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/onboardingService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61156,8 +61210,13 @@
       {
         "args": "p_cadence text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.ensure_mission_progress"
@@ -61233,9 +61292,13 @@
             {
               "file": "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",
@@ -61350,8 +61413,13 @@
       {
         "args": "p_mission_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/missionsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61932,8 +62000,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/autoChallengesService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62307,8 +62380,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/autoChallengesService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63425,8 +63503,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/onboardingService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63712,8 +63795,13 @@
       {
         "args": "p_module_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/trailsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63962,8 +64050,17 @@
       {
         "args": "p_trail_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/trailsService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.complete_trail_module"

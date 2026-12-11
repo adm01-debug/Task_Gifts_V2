@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "merge: fatos da economia no servidor (#707) apos #705/#706/#709 (#712)",
    "fix(banco): catalogo da raspadinha deixa de ser publico (#709)",
    "feat(economia): conquista desbloqueada so pelo servidor (fato 07) (#706)",
    "feat(banco): restaura catalogo de referencia perdido no rebuild (#705)",
-   "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)",
-   "fix(ligas): XP semanal calculado no servidor (#701)"
+   "fix(trilhas): recomendacao cai na heuristica quando a chave da IA falta (#708)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
