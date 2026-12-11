@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Clock, 
@@ -43,7 +44,13 @@ export const AttendanceModule = () => {
   const checkInMutation = useCheckIn();
   const checkOutMutation = useCheckOut();
 
-  const now = new Date();
+  // Relógio vivo: antes era `new Date()` calculado uma vez no render e
+  // congelava no horário do mount. Atualiza a cada segundo via setInterval.
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
   const currentTime = format(now, 'HH:mm');
   
   // Calculate if within work hours

@@ -79,12 +79,12 @@ Todas as linhas citadas foram verificadas. Nenhum arquivo foi editado.
 
 4. **`DepartmentRankings` — KPIs por área sem valor.** O ranking em si foi resolvido (RPC `get_department_rankings` sobre `economy_grants`, por equipe e por período); o que sobra é a faixa de `departmentMetrics` (`:27-58`), que renderiza ícone + label **sem nenhum número** (`:279-287`) e é derivada do nome do departamento por `includes()` (`:187-193`).
 
-5. **Rotas quebradas e comandos mortos na navegação.** `GlobalSearch.tsx:80,123,124` navega para `/shop` e `/achievements`, que não existem em `App.tsx` (as rotas reais são `/loja:239` e `/conquistas:237`) → o usuário cai em `NotFound` (`App.tsx:301`). E `CommandPalette.tsx:137,138` dispara `querySelector('[data-search-trigger]')`/`('[data-notifications-trigger]')`, atributos com **zero ocorrências** no repositório — dois itens de menu que não fazem nada.
+5. ~~**Rotas quebradas e comandos mortos na navegação.**~~ — ✅ **RESOLVIDO.** `GlobalSearch.tsx:36` já tem `ROTAS_LEGADAS = { "/shop": "/loja", "/achievements": "/conquistas" }` e os itens de menu (`:135-136`) usam diretamente `route: "/loja"`/`route: "/conquistas"` — não navega mais para rota inexistente. `CommandPalette.tsx:298,312` já declara e seta os atributos `data-search-trigger`/`data-notifications-trigger` nos elementos-alvo (`:308,320`); os `querySelector` (`:169-170`) encontram os nós normalmente.
 
 Menores, mas reais:
 - `Index.tsx:141` monta um segundo `<AchievementContainer>` alimentado por `useAchievements()` local (`:59`) cujo `showAchievement`/`triggerLevelUp` nunca são chamados em lugar nenhum — UI permanentemente vazia duplicando o Provider de `Providers.tsx:48`.
 - **Dois sistemas de Level Up coexistem**: `AchievementSystem.tsx:200` (`LevelUpCelebration`, renderizado em `:372` via o container morto do `Index`) e `src/components/ui/level-up-celebration.tsx:21` (renderizado por `src/contexts/GamificationContext.tsx:130`). Só o segundo está no caminho vivo.
-- `AttendanceModule.tsx:45-46,122`: relógio grande sem `setInterval`, congela no timestamp do render.
+- ~~`AttendanceModule.tsx:45-46,122`: relógio grande sem `setInterval`, congela no timestamp do render.~~ — ✅ **CORRIGIDO.** `AttendanceModule.tsx` agora guarda o horário em `useState` e atualiza a cada segundo via `useEffect`/`setInterval` (linhas 49-53). Teste de regressão: `src/test/attendanceModuleRelogioVivo.test.tsx`.
 
 - `GlobalErrorBoundary.tsx:73-75`: `onReset` vazio, sem telemetria (o `ErrorBoundary` irmão loga em `:30`).
 - `ConfirmDialog.tsx:121-157`: hook `useConfirm` exportado com 0 consumidores.
