@@ -1,4 +1,4 @@
- import { motion, AnimatePresence } from "framer-motion";
+﻿ import { motion, AnimatePresence } from "framer-motion";
  import { Coins, ShoppingBag, Calendar, CheckCircle2, Clock, Package, AlertCircle, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -50,7 +50,7 @@ export function PurchaseHistory() {
 
   if (isError) {
     return (
-      <Card className="bg-[#0d0e14] border-border shadow-2xl">
+      <Card className="bg-card border-border shadow-2xl">
         <CardContent className="p-0">
           <ErrorState
             variant="error"
@@ -66,7 +66,7 @@ export function PurchaseHistory() {
 
   if (!purchases || purchases.length === 0) {
     return (
-       <Card className="bg-[#0d0e14] border-border shadow-2xl">
+       <Card className="bg-card border-border shadow-2xl">
          <CardContent className="py-20 text-center space-y-4">
            <div className="w-20 h-20 rounded-3xl bg-muted/60 flex items-center justify-center mx-auto ring-1 ring-border">
              <ShoppingBag className="w-10 h-10 text-muted-foreground" />
@@ -108,7 +108,7 @@ export function PurchaseHistory() {
                  exit={{ opacity: 0, scale: 0.95 }}
                  transition={{ delay: index * 0.05 }}
                >
-                 <Card className="group relative overflow-hidden bg-[#0d0e14] border-border hover:border-border transition-all duration-300">
+                 <Card className="group relative overflow-hidden bg-card border-border hover:border-border transition-all duration-300">
                    <div className="absolute inset-0 bg-gradient-to-r from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                    
                    <CardContent className="py-5 px-6">

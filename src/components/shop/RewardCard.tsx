@@ -47,7 +47,7 @@ interface RewardCardProps {
         className="h-full group"
      >
         <Card className={cn(
-          "relative overflow-hidden h-full border-none transition-all duration-500 bg-[#0d0e14] shadow-2xl ring-1 ring-border",
+          "relative overflow-hidden h-full border-none transition-all duration-500 bg-card shadow-2xl ring-1 ring-border",
           // group-hover em vez de estado React: reage igual ao toque no mobile.
           "group-hover:ring-border group-hover:shadow-[0_0_30px_rgba(0,0,0,0.5)]"
         )}>
