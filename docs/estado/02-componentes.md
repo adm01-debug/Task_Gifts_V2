@@ -866,7 +866,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 **5. Audit logs / session logs / alertas — 🟨 → sem dado**
 - `security_alerts` = 0 → `SecurityAlertsPanel.tsx` e `AlertHeatmap.tsx` sempre vazios; o realtime `INSERT` (`SecurityAlertsPanel.tsx:75-94`) nunca dispara.
 - ~~`session_logs` = 0 → `SessionsPanel.tsx` sempre vazio~~ → ✅ **Corrigido em 2026-12-12 (PR #734)**: `detect-new-device` insere linha a cada login — caminho de escrita verificado em produção (insert como `service_role` aceito). **Tabela ainda em 0 em 2026-12-12**: falta um login real pelo app, não código. "Encerrar Todas" (`:75-95`) ainda só marca flag — limitação do Supabase auth documentada em `SessionsPanel.tsx:197`.
-- `audit_logs` = 0 → consumido por `components/admin/AdminChangeHistory.tsx`, `services/auditService.ts` (fora do escopo), sem dado.
+- `audit_logs` = **4** (medido 2026-12-12; a contagem anterior registrada aqui, 0, estava desatualizada) → consumido por `pages/AuditLogs.tsx`, `pages/RealTimeAnalytics.tsx`, `components/profile/ProfileActivityTimeline.tsx` e `components/audit/AuditEntityHistoryDialog.tsx`. A lacuna tinha causa: a policy de INSERT só aceita `user_id = auth.uid()` e o serviço gravava o alvo do evento — corrigido em `auditService.log` (ator da sessão em `user_id`, alvo em `metadata.subject_user_id`).
 - `login_attempts` = 1.312 → alimentado por `useLoginLockout`; **as linhas recentes são de sondagem automatizada** (`nao.existe.*@taskgifts.internal`, medido 2026-12-12), então o painel mostra tentativas do monitor, não de pessoas.
 
 **6. Devices / new-device alerts — 🟨 → sem dado**

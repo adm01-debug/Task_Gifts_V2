@@ -500,7 +500,7 @@ verificação das RPCs contra `supabase/migrations` + verificação das tabelas 
 | apiKeysService | ✅ | `src/pages/ApiKeysAdmin.tsx`, `CreateApiKeyDialog.tsx`, `IssuedCredentialDialog.tsx` | RPC: list_external_api_keys, create_external_api_key, rotate_external_api_secret, set_external_api_key_active, delete_external_api_key | `src/services/apiKeysService.ts:48,59,73,81,86` | Segredo só trafega na emissão; nada a apontar |
 | attendanceService | 🟨 | `src/components/AttendanceCalendar.tsx`, `src/hooks/useAttendance.ts` | T: attendance_settings, attendance_streaks, attendance_records | `src/services/attendanceService.ts:57,88,116,160,208,264,324,347` | `checkIn` (`:143-299`) orquestra 8 escritas em tabelas diferentes sem transação: falha no meio deixa registro sem XP/streak. Settings padrão hardcoded quando não há linha (`:71-82`) |
 | auctionService | ✅ | `src/pages/AuctionsPage.tsx`, `src/hooks/useAuctions.ts`, 4 componentes | T: auctions, auction_bids, auction_admin_events; RPC: get_auction_summary, place_auction_bid, create_auction_draft, publish_auction, close_auction, cancel_auction | `src/services/auctionService.ts:143,159,172,184,200,217,240,255,263,272` | Economia toda em RPC SECURITY DEFINER com `dedupeKey` — padrão correto |
-| auditService | 🟨 | `src/hooks/useAudit.ts` | T: audit_logs | `src/services/auditService.ts:66-73` | **`const { error } = insert(...)` nunca é verificado + `catch {}` vazio.** Toda falha de auditoria é invisível. **`getByDateRange` (`:129`) agora alimenta a tela de auditoria quando `de` e `ate` estão preenchidos** (`useAudit.ts` → `useAuditLogsByDateRange`), e **`logProfileUpdate` (`:221`) é chamado por `profilesService.update` (`:181`)** ao gravar mudança real de perfil |
+| auditService | 🟨 | `src/hooks/useAudit.ts` | T: audit_logs | `src/services/auditService.ts:66-73` | **`const { error } = insert(...)` nunca é verificado + `catch {}` vazio.** ~~Toda falha de auditoria é invisível~~ → **resolvido**: o ator vem de `auth.getSession()` (corrige o RLS que recusava eventos sobre terceiros) e a falha agora sai por `console.warn` em produção. **`getByDateRange` (`:129`) agora alimenta a tela de auditoria quando `de` e `ate` estão preenchidos** (`useAudit.ts` → `useAuditLogsByDateRange`), e **`logProfileUpdate` (`:221`) é chamado por `profilesService.update` (`:181`)** ao gravar mudança real de perfil |
 | autoChallengesService | 🟨 | `src/hooks/useAutoChallenges.ts` | T: user_challenges | `src/services/autoChallengesService.ts:169,174,179` | `Math.random()` escolhe os desafios da semana no cliente → dois dispositivos geram listas diferentes. `:235` desestrutura `error` e nunca checa. `:223` em falha de insert devolve desafios só em memória (progresso não persiste) |
 | avatarService | ✅ | `src/components/AvatarCustomizer.tsx`, `src/hooks/useAvatar.ts` | T: avatar_items, user_avatar_items, user_avatar_config, profiles | `src/services/avatarService.ts:135-160` | `purchaseItem`/`unlockItem` só chamam `unlock_avatar_item` (`supabase/migrations/20261239060000_item_de_avatar_so_pelo_servidor.sql`): regra de desbloqueio, preço real de `avatar_items.price_coins`, débito e gravação da coleção acontecem na mesma transação no servidor, e `user_avatar_items` não aceita mais INSERT do cliente. Pendência de dado: `avatar_items` com 0 linhas no banco → catálogo vazio |
 | behavioralBadgesService | ✅ | `src/hooks/useBehavioralBadges.ts` → `src/components/BehavioralBadgesWidget.tsx` | (barrel) | `src/services/behavioralBadgesService.ts:1-3` | Arquivo é só `export *` de `src/services/behavioralBadges/{types,badges,index}.ts` (fora deste lote) |
@@ -634,13 +634,20 @@ mesmo padrão que `auctionService`, `luckyWheelService`, `boardTrailService`, `d
   `weekly_xp` da soma de `economy_grants` (`credit='xp'`) da semana, porque o parâmetro deixava qualquer
   autenticado forjar a própria pontuação de liga. Sem read-modify-write e sem parâmetro forjável.
 
-### 3. Auditoria falha em silêncio absoluto
+### 3. Auditoria falha em silêncio absoluto — ~~aberto~~ **resolvido 2026-12-12**
 
-`src/services/auditService.ts:66-73`: o `insert` em `audit_logs` desestrutura `error` e **nunca o
-verifica**; o `catch {}` (`:71`) é vazio, com o comentário `// Silently fail`. Combinado com
-`audit_logs` tendo 0 linhas no banco, não há como distinguir "nada aconteceu" de "toda escrita de
-auditoria está sendo rejeitada por RLS". Esse serviço é chamado em `attendanceService.ts:275` e
-`kudosService.ts:206-207`, ou seja, cobre justamente as operações que mexem em XP.
+`auditService.log` desestruturava `error` e **nunca o verificava**; o `catch` era vazio, com o
+comentário `// Silently fail`. A tabela tinha 4 linhas (não 0) — a conta é o que identifica a causa:
+`audit_logs` só recebia eventos em que `user_id` **é** o autor da ação. Toda escrita em que o alvo era
+outra pessoa (`kudos_received` em `kudosService.ts:225`, `profile_update` de ponto lançado pelo gestor em
+`attendanceService.ts:327`) era recusada pela policy `Authenticated insert audit logs`
+(`with check (user_id = auth.uid())`, medido em `pg_policies`) e o erro morria ali.
+
+Correção: `auditService.log` resolve o ator por `supabase.auth.getSession()`, grava o ator em
+`user_id` e move o alvo para `metadata.subject_user_id`; e a falha de insert passa a sair por
+`console.warn` também em produção (segue sem derrubar o fluxo do usuário). Prova de banco:
+`scripts/db-tests/auditoria-ator.sql` (rodado em Postgres descartável) mostra a policy recusando o
+insert em nome de terceiro e aceitando o insert com o ator da sessão.
 
 ### 4. Mecânicas inteiras construídas e nunca conectadas
 
