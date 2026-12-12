@@ -68,16 +68,14 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
     enabled: open,
   });
 
-  const assignMutation = useMutation({
-    mutationFn: (permissionId: string) => rbacService.assignPermissionToRole(roleId, permissionId),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", roleId] }); toast.success("Permissão atribuída!"); },
-    onError: () => toast.error("Erro ao atribuir permissão"),
-  });
-
-  const removeMutation = useMutation({
-    mutationFn: (permissionId: string) => rbacService.removePermissionFromRole(roleId, permissionId),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", roleId] }); toast.success("Permissão removida!"); },
-    onError: () => toast.error("Erro ao remover permissão"),
+  const setPermissionsMutation = useMutation({
+    // RPC atômica `rbac_set_role_permissions`: DELETE+INSERT numa transação e
+    // checagem de admin no servidor. Antes cada switch fazia insert/delete
+    // direto em `role_permissions`, defendido só pela policy — se a rede caísse
+    // entre as duas operações o papel ficava sem permissão alguma.
+    mutationFn: (permissionIds: string[]) => rbacService.setRolePermissions(roleId, permissionIds),
+    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", roleId] }); toast.success("Permissões atualizadas!"); },
+    onError: () => toast.error("Erro ao salvar permissões"),
   });
 
   const permissionIds = new Set(rolePermissions.map(p => p.id));
@@ -111,7 +109,7 @@ function RolePermissionsDialog({ roleId, roleName }: { roleId: string; roleName:
                       return (
                         <div key={perm.id} className="flex items-center justify-between p-3 rounded-lg border bg-card">
                           <div className="flex-1"><p className="font-medium text-sm">{perm.name}</p><p className="text-xs text-muted-foreground">{perm.key}</p></div>
-                          <Switch checked={hasPermission} onCheckedChange={(checked) => { if (checked) assignMutation.mutate(perm.id); else removeMutation.mutate(perm.id); }} disabled={assignMutation.isPending || removeMutation.isPending} />
+                          <Switch checked={hasPermission} onCheckedChange={(checked) => { const proximo = new Set(permissionIds); if (checked) proximo.add(perm.id); else proximo.delete(perm.id); setPermissionsMutation.mutate([...proximo]); }} disabled={setPermissionsMutation.isPending} />
                         </div>
                       );
                     })}
