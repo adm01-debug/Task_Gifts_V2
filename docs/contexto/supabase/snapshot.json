@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -62455,6 +62455,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava um evento de rate limit bloqueado em rate_limit_logs. Chamada exclusiva das Edge Functions (service_role).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "cd23e53aa5eb81ac",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "rate_limit_registrar",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_endpoint text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Regra de rate limit aplicavel a um endpoint (/functions/<nome>). Prioriza match exato e, entre padroes com wildcard, o prefixo literal mais longo. Devolve regra inativa tambem: quem chama decide o que fazer com is_active = false.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3783299f6811197e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "rate_limit_regra_efetiva",
+        "owner": "postgres",
+        "returns": "TABLE(regra_id uuid, nome text, endpoint_pattern text, requests_per_minute integer, requests_per_hour integer, block_duration_minutes integer, is_active boolean, applies_to_authenticated boolean, applies_to_anonymous boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_role_id uuid, p_permission_ids uuid[]",
         "callers": {
           "code": [
@@ -86527,6 +86587,12 @@
         "statements": 7,
         "statements_sha": "30ae62ce3e1e486e",
         "version": "20261259000000"
+      },
+      {
+        "name": "produtor_rate_limit_logs_e_regras_efetivas",
+        "statements": 1,
+        "statements_sha": "d8cf8f29bfa96955",
+        "version": "20261260000000"
       }
     ],
     "policies": [

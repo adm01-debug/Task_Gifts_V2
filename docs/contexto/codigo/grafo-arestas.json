@@ -745,6 +745,7 @@
    "src/hooks/useTheme.tsx"
   ],
   "src/components/TrailDependencyTree.tsx": [
+   "src/components/mobile/GestureHandler.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

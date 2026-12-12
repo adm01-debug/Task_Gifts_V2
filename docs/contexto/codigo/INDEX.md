@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c8a5dc6d15a94c56f5b0a8dda9b0a547add3c3b` (2026-12-12T11:31:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `90317c08155554a230d8691855a98feb989d5fa2` (2026-12-12T12:26:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1704), SQL (382), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1705), SQL (382), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2239 |
-| arquivos_codigo | 1736 |
-| linhas_codigo | 304098 |
+| arquivos_total | 2240 |
+| arquivos_codigo | 1737 |
+| linhas_codigo | 304263 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 246 |
 | migrations | 358 |
 | cron_jobs | 42 |
-| testes | 595 |
+| testes | 596 |
 | workflows | 7 |
 | scripts | 45 |
 | docs_md | 68 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (465), src/pages (89), src/contexts (6)
 - hooks: src/hooks (152), src/components (21), src/contexts (6)
 - servicos_logica: src/lib (150), src/services (109), src/integrations (3)
-- testes: co-localizado (*.test) (568), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (569), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (22), scripts/ci (7), scripts/db-audit (4)
@@ -301,15 +301,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14463 nós · 38274 arestas · 1031 comunidades · grafo do commit `8c8a5dc6`
-- comunidades maiores: lucide-react (444), react (286), select.tsx (277), vitest (202), cn (144), supabase (127), Mentoria.tsx (120), @tanstack/react-query (107), App.tsx (106), react-router-dom (103), @testing-library/user-event (101), @testing-library/react (99)
+- 14469 nós · 38287 arestas · 1054 comunidades · grafo do commit `90317c08`
+- comunidades maiores: lucide-react (388), Button (330), vitest (248), react (177), client.ts (174), badge.tsx (173), react-router-dom (148), ref_node_fs (146), cn (127), App.tsx (124), useRBAC (117), GlobalSearch.tsx (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (43)
 - docs/estado/03-hooks-services-lib.md (34)
-- src/App.tsx (16)
+- src/App.tsx (15)
 - src/integrations/supabase/types.ts (14)
 - src/components/GlobalSearch.tsx (13)
 - docs/pendencias/_ordem.md (10)
@@ -317,11 +317,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/profilesService.ts (10)
 - src/components/mobile/MobileBottomNav.tsx (9)
 - src/pages/Checkins.tsx (9)
-- src/pages/Profile.tsx (9)
 - src/pages/Shop.tsx (9)
-- src/components/MobileDrawer.tsx (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
 - src/lib/routes.ts (8)
+- src/pages/Auth.tsx (8)
+- src/pages/Profile.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `90317c0` feat(mobile): implementa o pinch do GestureHandler e liga o zoom por gesto na arvore de dependencias (#764)
 - 2026-12-12 `8c8a5dc` fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)
 - 2026-12-12 `6ca63cf` docs(estado): corrige contagens de producao da varredura de componentes (#762)
 - 2026-12-12 `c063e0a` fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `c0cbc67` security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)
 - 2026-12-12 `88fc4fc` fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)
 - 2026-12-11 `e570b96` security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)
-- 2026-12-11 `5ecacb5` chore(docs): remove contrato obsoleto da API externa removida (#754)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

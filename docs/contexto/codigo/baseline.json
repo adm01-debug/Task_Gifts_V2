@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c8a5dc6d15a94c56f5b0a8dda9b0a547add3c3b",
+  "commit": "90317c08155554a230d8691855a98feb989d5fa2",
   "branch": "main",
-  "data_commit": "2026-12-12T11:31:44-03:00",
+  "data_commit": "2026-12-12T12:26:55-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "90317c0",
+    "data": "2026-12-12",
+    "assunto": "feat(mobile): implementa o pinch do GestureHandler e liga o zoom por gesto na arvore de dependencias (#764)"
+   },
    {
     "sha": "8c8a5dc",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a44b5d8",
     "data": "2026-12-11",
     "assunto": "fix(ui): bg-card/bg-popover + alertas gestor 24h + notification dot + a11y + admin-alerts + AnimatedCoins + PullToRefres"
-   },
-   {
-    "sha": "fd4191f",
-    "data": "2026-12-11",
-    "assunto": "fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop"
    }
   ],
-  "arquivos_mudados_7d": 975,
+  "arquivos_mudados_7d": 973,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/security",
@@ -192,7 +192,7 @@
     "mudancas": 19
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "src/components/sidebar",
     "mudancas": 18
    }
   ],
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -238,16 +238,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 8
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -262,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2239,
-  "arquivos_codigo": 1736,
-  "linhas_codigo": 304098,
+  "arquivos_total": 2240,
+  "arquivos_codigo": 1737,
+  "linhas_codigo": 304263,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 358,
   "cron_jobs": 42,
-  "testes": 595,
+  "testes": 596,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88616
+   "linhas": 88697
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 566,
-   "linhas": 70788
+   "arquivos": 567,
+   "linhas": 70872
   },
   "src/types": {
    "arquivos": 2,

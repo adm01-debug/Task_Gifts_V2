@@ -3886,7 +3886,7 @@
     "GestureHandler"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 207,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",
@@ -3894,7 +3894,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6308,7 +6308,7 @@
     "TrailDependencyTree"
    ],
    "export_default": null,
-   "linhas": 475,
+   "linhas": 495,
    "dominio": "components",
    "hooks_locais": [
     "usePublishedTrails",

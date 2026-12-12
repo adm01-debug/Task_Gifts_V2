@@ -177,7 +177,7 @@
    "hooks_exportados": [
     "useSwipeBack"
    ],
-   "linhas": 146,
+   "linhas": 207,
    "dominio": "components/mobile",
    "tabelas": [],
    "rpcs": [],
@@ -189,11 +189,12 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/TrailDependencyTree.tsx",
     "src/components/mobile/index.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/mobile/HapticWrapper.tsx",

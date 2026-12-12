@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 15:33 UTC
+
+- **functions** adicionado (2): `public.rate_limit_registrar(p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text)`, `public.rate_limit_regra_efetiva(p_endpoint text)`
+- **migrations** adicionado (1): `20261260000000_produtor_rate_limit_logs_e_regras_efetivas`
+
 ## 2026-12-12 14:40 UTC
 
 - **migrations** adicionado (1): `20261259000000_log_ip_access_so_service_role`
