@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f46dc2709861f07d39b1df1b6af064de5572954",
+  "commit": "fa3cda7fc0b7114e1c2bef119563583a232109ee",
   "branch": "main",
-  "data_commit": "2026-12-11T19:55:12-03:00",
+  "data_commit": "2026-12-11T22:09:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fa3cda7",
+    "data": "2026-12-11",
+    "assunto": "fix(trails): evita NaN na progressao global quando nao ha trilhas (#750)"
+   },
+   {
+    "sha": "7bdd0a6",
+    "data": "2026-12-11",
+    "assunto": "docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)"
+   },
+   {
+    "sha": "83a06e7",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): revalida vereditos de componentes com evidência de 12/12 (#745)"
+   },
    {
     "sha": "7f46dc2",
     "data": "2026-12-11",
@@ -116,28 +131,13 @@
     "sha": "7e2c603",
     "data": "2026-12-11",
     "assunto": "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)"
-   },
-   {
-    "sha": "e9080e4",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)"
-   },
-   {
-    "sha": "d7643ff",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)"
-   },
-   {
-    "sha": "bf8dbda",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)"
    }
   ],
-  "arquivos_mudados_7d": 2273,
+  "arquivos_mudados_7d": 2274,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 141
+    "mudancas": 135
    },
    {
     "pasta": "src/components/ui",
@@ -148,23 +148,23 @@
     "mudancas": 49
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "docs/estado/02-componentes.md",
     "mudancas": 37
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 35
+    "pasta": "src/components/mobile",
+    "mudancas": 37
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 32
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 31
+    "pasta": "src/components/manager",
+    "mudancas": 30
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "src/components/security",
     "mudancas": 30
    },
    {
@@ -176,11 +176,11 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/prediction",
-    "mudancas": 25
+    "pasta": "src/components/engagement",
+    "mudancas": 24
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/components/prediction",
     "mudancas": 24
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 35
+    "mudancas": 37
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/admin/PositionsManager.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/auth/AuthFormContent.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/components/mobile/MobilePageLayout.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useDuels.ts",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2221,
-  "arquivos_codigo": 1731,
-  "linhas_codigo": 303804,
+  "arquivos_total": 2222,
+  "arquivos_codigo": 1732,
+  "linhas_codigo": 303882,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 350,
   "cron_jobs": 42,
-  "testes": 590,
+  "testes": 591,
   "workflows": 7,
   "scripts": 39,
   "docs_md": 68
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 561,
-   "linhas": 70365
+   "arquivos": 562,
+   "linhas": 70443
   },
   "src/types": {
    "arquivos": 2,

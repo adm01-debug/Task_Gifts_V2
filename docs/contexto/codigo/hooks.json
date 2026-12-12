@@ -595,7 +595,7 @@
     "src/pages/TrailDetail.tsx",
     "src/pages/WebhookSubscriptionDetail.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/contexts/GamificationContext.tsx",

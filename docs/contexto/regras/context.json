@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f46dc2709861f07d39b1df1b6af064de5572954",
+  "sha": "fa3cda7fc0b7114e1c2bef119563583a232109ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-11 22:57 UTC",
-  "files_total": 2232,
-  "code_files": 2105,
-  "code_lines": 354834
+  "generated_at": "2026-12-12 01:18 UTC",
+  "files_total": 2233,
+  "code_files": 2106,
+  "code_lines": 354912
  },
  "version": "1.3.2",
- "facts_hash": "d3f976819bd0ebe0",
+ "facts_hash": "76e2f55e6f589354",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 872,
-   ".tsx": 829,
+   ".tsx": 830,
    ".sql": 368,
    ".mjs": 28,
    ".py": 5,
@@ -58542,8 +58542,8 @@
   },
   {
    "module": "src/test",
-   "files": 561,
-   "lines": 70365,
+   "files": 562,
+   "lines": 70443,
    "tables": [
     "enps_responses",
     "kudos",
@@ -103127,6 +103127,14 @@
    {
     "file": "src/test/leaguesService.test.ts",
     "name": "deleteLeague sem erro resolve"
+   },
+   {
+    "file": "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
+    "name": "LearningTrails - progressao global sem trilhas"
+   },
+   {
+    "file": "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
+    "name": "nao gera NaN: a barra fica em 0% quando trails.length e 0"
    },
    {
     "file": "src/test/levels.test.ts",
@@ -185150,6 +185158,15 @@
     "deleteLeague sem erro resolve"
    ]
   },
+  "src/test/learningTrailsProgressaoSemTrilhas.test.tsx": {
+   "path": "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "LearningTrails - progressao global sem trilhas",
+    "nao gera NaN: a barra fica em 0% quando trails.length e 0"
+   ]
+  },
   "src/test/levels.test.ts": {
    "path": "src/test/levels.test.ts",
    "lines": 33,
@@ -196885,10 +196902,41 @@
   }
  },
  "git": {
-  "sha": "7f46dc2709861f07d39b1df1b6af064de5572954",
+  "sha": "fa3cda7fc0b7114e1c2bef119563583a232109ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fa3cda7",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(trails): evita NaN na progressao global quando nao ha trilhas (#750)",
+    "files": [
+     "src/pages/LearningTrails.tsx",
+     "src/test/learningTrailsProgressaoSemTrilhas.test.tsx"
+    ]
+   },
+   {
+    "sha": "7bdd0a6",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "83a06e7",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(docs): revalida vereditos de componentes com evidência de 12/12 (#745)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/04-dados-e-runtime.md",
+     "docs/estado/05-edge-functions.md",
+     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md"
+    ]
+   },
    {
     "sha": "7f46dc2",
     "date": "2026-12-11",
@@ -197197,49 +197245,20 @@
     "files": [
      "supabase/functions/trail-recommendations/index.ts"
     ]
-   },
-   {
-    "sha": "796aad0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): correcao de data e nota de aplicacao em _ordem.md (#715)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "10bcba6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(ui): indicador de atualizacao por gesto volta a girar (#714)",
-    "files": [
-     "src/components/mobile/PullToRefresh.tsx",
-     "src/components/mobile/useAtualizacao.ts",
-     "src/test/pullToRefreshResultado.test.tsx"
-    ]
-   },
-   {
-    "sha": "a2a1970",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(banco): migration de privilegios minimos aplicavel em producao (#1238) (#713)",
-    "files": [
-     "supabase/migrations/20261238000000_privilegios_minimos_authenticated.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    15
+    17
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    3
    ],
    [
     "docs/estado/06-integracoes.md",
     3
-   ],
-   [
-    "docs/estado/05-edge-functions.md",
-    2
    ],
    [
     "ESTADO_ATUAL.md",
@@ -197248,6 +197267,22 @@
    [
     "docs/estado/03-hooks-services-lib.md",
     2
+   ],
+   [
+    "src/pages/LearningTrails.tsx",
+    1
+   ],
+   [
+    "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
+    1
+   ],
+   [
+    "docs/estado/04-dados-e-runtime.md",
+    1
+   ],
+   [
+    "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
+    1
    ],
    [
     ".impeccable/hook.cache.json",
@@ -197291,22 +197326,6 @@
    ],
    [
     "src/test/mapaRotasPapel.test.tsx",
-    1
-   ],
-   [
-    "src/test/menuMaisAcessivel.test.tsx",
-    1
-   ],
-   [
-    "src/test/menusPorPapel148.test.tsx",
-    1
-   ],
-   [
-    "src/test/mobileBottomNavGavetaVoltar.test.tsx",
-    1
-   ],
-   [
-    "src/test/mobileBottomNavHistorico.test.tsx",
     1
    ]
   ]

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 590,
+ "total": 591,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 578
+  "unit": 579
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 563
+   "arquivos": 564
   },
   {
    "padrao": "outro",
@@ -2382,6 +2382,16 @@
     "src/services/leaguesService.ts"
    ],
    "casos": 26
+  },
+  {
+   "arquivo": "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/contexts/BreadcrumbLabelContext.tsx",
+    "src/pages/LearningTrails.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/levels.test.ts",
@@ -5607,7 +5617,7 @@
   "src/components/ui/tooltip.tsx": 6,
   "src/components/wager/WagerBulkImportDialog.tsx": 1,
   "src/components/war/DepartmentWarConfigDialog.tsx": 1,
-  "src/contexts/BreadcrumbLabelContext.tsx": 5,
+  "src/contexts/BreadcrumbLabelContext.tsx": 6,
   "src/contexts/NavigationGuardContext.tsx": 4,
   "src/contexts/OnboardingTourContext.tsx": 2,
   "src/contexts/SoundSettingsContext.tsx": 3,
@@ -5810,7 +5820,7 @@
   "src/pages/ClimateSurveys.tsx": 1,
   "src/pages/Index.tsx": 1,
   "src/pages/Leagues.tsx": 2,
-  "src/pages/LearningTrails.tsx": 1,
+  "src/pages/LearningTrails.tsx": 2,
   "src/pages/MinhasMissoes.tsx": 1,
   "src/pages/NotFound.tsx": 5,
   "src/pages/Profile.tsx": 2,
