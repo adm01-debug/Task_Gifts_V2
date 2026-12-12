@@ -3455,7 +3455,7 @@
    "modulo": "components/dashboard",
    "arquivos": 7,
    "testes": 0,
-   "linhas": 784,
+   "linhas": 786,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6892,9 +6892,9 @@
   },
   {
    "modulo": "components/onboarding",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 1141,
+   "linhas": 1161,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13139,7 +13139,7 @@
    "modulo": "pages",
    "arquivos": 89,
    "testes": 0,
-   "linhas": 26993,
+   "linhas": 26995,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -16292,7 +16292,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 568,
+   "testes": 569,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (570)",
+   "co-localizado (*.test) (571)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)",
    "fix(security): alertas da Roleta abrem o playbook completo, nao o card generico (#766)",
    "feat(mobile): implementa o pinch do GestureHandler e liga o zoom por gesto na arvore de dependencias (#764)",
    "fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)",
-   "docs(estado): corrige contagens de producao da varredura de componentes (#762)",
-   "fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)"
+   "docs(estado): corrige contagens de producao da varredura de componentes (#762)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

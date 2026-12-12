@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "afa6160794d62ab3ea607eba41a6f01f5521758d",
+  "commit": "a898737f52de5c8273f00716efff4edf5343259c",
   "branch": "main",
-  "data_commit": "2026-12-12T12:27:15-03:00",
+  "data_commit": "2026-12-12T13:32:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a898737",
+    "data": "2026-12-12",
+    "assunto": "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)"
+   },
    {
     "sha": "afa6160",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "7f46dc2",
     "data": "2026-12-11",
     "assunto": "fix: conclui o aviso de bloqueio indisponivel e endurece o teste de RLS (#744)"
-   },
-   {
-    "sha": "7fcf0b8",
-    "data": "2026-12-11",
-    "assunto": "fix(bi): xpTotal em XP bruto no painel BI de departamentos (sem round /1000 *1000) (#742)"
    }
   ],
   "arquivos_mudados_7d": 975,
@@ -149,19 +149,19 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
     "mudancas": 35
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/security",
     "mudancas": 33
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 33
+    "pasta": "src/components/mobile",
+    "mudancas": 32
    },
    {
     "pasta": "src/components/manager",
@@ -192,14 +192,14 @@
     "mudancas": 19
    },
    {
-    "pasta": "src/components/quiz",
+    "pasta": "src/components/dashboard",
     "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,14 +246,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/lib/routes.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 8
    },
@@ -274,7 +266,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/mobile/MobilePageLayout.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/lib/routes.ts",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2241,
-  "arquivos_codigo": 1738,
-  "linhas_codigo": 304651,
+  "arquivos_total": 2243,
+  "arquivos_codigo": 1740,
+  "linhas_codigo": 304739,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 358,
   "cron_jobs": 42,
-  "testes": 597,
+  "testes": 598,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -384,11 +384,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 462
+   "linhas": 463
   },
   "src/components": {
-   "arquivos": 503,
-   "linhas": 88703
+   "arquivos": 504,
+   "linhas": 88725
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27180
+   "linhas": 27182
   },
   "src/services": {
    "arquivos": 109,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 568,
-   "linhas": 71049
+   "arquivos": 569,
+   "linhas": 71112
   },
   "src/types": {
    "arquivos": 2,

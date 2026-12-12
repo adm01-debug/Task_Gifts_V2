@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "afa6160794d62ab3ea607eba41a6f01f5521758d",
+  "sha": "a898737f52de5c8273f00716efff4edf5343259c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 15:45 UTC",
-  "files_total": 2252,
-  "code_files": 2126,
-  "code_lines": 359568
+  "generated_at": "2026-12-12 16:52 UTC",
+  "files_total": 2254,
+  "code_files": 2128,
+  "code_lines": 359656
  },
  "version": "1.3.2",
- "facts_hash": "fdfb68755168ad62",
+ "facts_hash": "4380e7d1af72658b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 873,
-   ".tsx": 835,
+   ".tsx": 837,
    ".sql": 382,
    ".mjs": 28,
    ".py": 5,
@@ -52548,7 +52548,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 269
+    "deps_count": 270
    },
    {
     "path": "",
@@ -55991,7 +55991,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 509,
+  "components_count": 510,
   "hooks": [
    {
     "name": "useContacts",
@@ -58603,7 +58603,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 641,
+   "lines": 642,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -58636,8 +58636,8 @@
   },
   {
    "module": "src/components",
-   "files": 503,
-   "lines": 88703,
+   "files": 504,
+   "lines": 88725,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59249,7 +59249,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27180,
+   "lines": 27182,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -59813,8 +59813,8 @@
   },
   {
    "module": "src/test",
-   "files": 568,
-   "lines": 71049,
+   "files": 569,
+   "lines": 71112,
    "tables": [
     "enps_responses",
     "kudos",
@@ -114045,6 +114045,18 @@
     "name": "erro ao registrar propaga com registro"
    },
    {
+    "file": "src/test/toursPadraoRegistrados.test.tsx",
+    "name": "tours padrao registrados"
+   },
+   {
+    "file": "src/test/toursPadraoRegistrados.test.tsx",
+    "name": "registra todos os tours estaticos e o launcher deixa de sumir"
+   },
+   {
+    "file": "src/test/toursPadraoRegistrados.test.tsx",
+    "name": "remontar o app nao duplica os tours"
+   },
+   {
     "file": "src/test/tradingCards.simulation.test.ts",
     "name": "Álbum de cartas — simulação massiva"
    },
@@ -152925,7 +152937,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 462,
+   "lines": 463,
    "exports": [
     "default App"
    ],
@@ -157715,7 +157727,7 @@
   },
   "src/components/dashboard/DashboardLeftColumn.tsx": {
    "path": "src/components/dashboard/DashboardLeftColumn.tsx",
-   "lines": 108,
+   "lines": 110,
    "exports": [
     "const DashboardLeftColumn"
    ]
@@ -159363,9 +159375,16 @@
     }
    ]
   },
+  "src/components/onboarding/ToursPadraoRegistrar.tsx": {
+   "path": "src/components/onboarding/ToursPadraoRegistrar.tsx",
+   "lines": 19,
+   "exports": [
+    "const ToursPadraoRegistrar"
+   ]
+  },
   "src/components/onboarding/index.ts": {
    "path": "src/components/onboarding/index.ts",
-   "lines": 5
+   "lines": 6
   },
   "src/components/onboarding/tours/dashboardTour.ts": {
    "path": "src/components/onboarding/tours/dashboardTour.ts",
@@ -173016,7 +173035,7 @@
   },
   "src/pages/LearningTrails.tsx": {
    "path": "src/pages/LearningTrails.tsx",
-   "lines": 281,
+   "lines": 283,
    "exports": [
     "function LearningTrails"
    ],
@@ -192511,6 +192530,16 @@
     "erro ao registrar propaga com registro"
    ]
   },
+  "src/test/toursPadraoRegistrados.test.tsx": {
+   "path": "src/test/toursPadraoRegistrados.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "tours padrao registrados",
+    "registra todos os tours estaticos e o launcher deixa de sumir",
+    "remontar o app nao duplica os tours"
+   ]
+  },
   "src/test/tradingCards.simulation.test.ts": {
    "path": "src/test/tradingCards.simulation.test.ts",
    "lines": 237,
@@ -199603,10 +199632,26 @@
   }
  },
  "git": {
-  "sha": "afa6160794d62ab3ea607eba41a6f01f5521758d",
+  "sha": "a898737f52de5c8273f00716efff4edf5343259c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a898737",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/App.tsx",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/components/onboarding/ToursPadraoRegistrar.tsx",
+     "src/components/onboarding/index.ts",
+     "src/pages/Goals.tsx",
+     "src/pages/LearningTrails.tsx",
+     "src/test/toursPadraoRegistrados.test.tsx"
+    ]
+   },
    {
     "sha": "afa6160",
     "date": "2026-12-12",
@@ -199960,22 +200005,12 @@
      "supabase/functions/ai-course-builder/index.ts",
      "supabase/functions/send-campaign-push/index.ts"
     ]
-   },
-   {
-    "sha": "fa1c779",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(sidebar): corrige congelamento de prevXP e adiciona GRANT INSERT em audit_logs",
-    "files": [
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "supabase/migrations/20261248000000_audit_logs_grant_insert.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    9
+    10
    ],
    [
     "docs/estado/08-migrations.md",
@@ -199992,6 +200027,14 @@
    [
     "docs/estado/05-edge-functions.md",
     3
+   ],
+   [
+    "src/pages/Goals.tsx",
+    2
+   ],
+   [
+    "src/pages/LearningTrails.tsx",
+    2
    ],
    [
     "docs/estado/01-paginas-e-rotas.md",
@@ -200018,39 +200061,31 @@
     2
    ],
    [
+    "src/App.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/DashboardLeftColumn.tsx",
+    1
+   ],
+   [
+    "src/components/onboarding/ToursPadraoRegistrar.tsx",
+    1
+   ],
+   [
+    "src/components/onboarding/index.ts",
+    1
+   ],
+   [
+    "src/test/toursPadraoRegistrados.test.tsx",
+    1
+   ],
+   [
     "src/components/security/SecurityAlertsPanel.tsx",
     1
    ],
    [
     "src/lib/luckyWheelPayoutAlerts.ts",
-    1
-   ],
-   [
-    "src/lib/runbooks.ts",
-    1
-   ],
-   [
-    "src/test/securityAlertsRunbook.test.tsx",
-    1
-   ],
-   [
-    "src/components/TrailDependencyTree.tsx",
-    1
-   ],
-   [
-    "src/components/mobile/GestureHandler.tsx",
-    1
-   ],
-   [
-    "src/test/gestureHandlerPinch.test.tsx",
-    1
-   ],
-   [
-    "src/components/rbac/UserRolesTab.tsx",
-    1
-   ],
-   [
-    "src/test/userRolesTabRpcAtomica.test.tsx",
     1
    ]
   ]

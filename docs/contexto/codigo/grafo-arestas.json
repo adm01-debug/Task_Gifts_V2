@@ -2674,10 +2674,15 @@
    "src/hooks/useReducedMotion.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/onboarding/ToursPadraoRegistrar.tsx": [
+   "src/components/onboarding/tours/dashboardTour.ts",
+   "src/contexts/OnboardingTourContext.tsx"
+  ],
   "src/components/onboarding/index.ts": [
    "src/components/onboarding/OnboardingWidget.tsx",
    "src/components/onboarding/TourLauncher.tsx",
    "src/components/onboarding/TourSpotlight.tsx",
+   "src/components/onboarding/ToursPadraoRegistrar.tsx",
    "src/components/onboarding/tours/dashboardTour.ts"
   ],
   "src/components/onboarding/tours/dashboardTour.ts": [

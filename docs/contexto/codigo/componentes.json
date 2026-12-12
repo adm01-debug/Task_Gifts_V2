@@ -32,7 +32,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 462,
+   "linhas": 463,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -2634,7 +2634,7 @@
     "DashboardLeftColumn"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 110,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useBonusDiarioDoDashboard"
@@ -7967,7 +7967,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -8844,7 +8844,7 @@
     "LearningTrails"
    ],
    "export_default": "LearningTrails",
-   "linhas": 281,
+   "linhas": 283,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
