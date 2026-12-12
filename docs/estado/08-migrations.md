@@ -930,6 +930,10 @@ Cinco migrations de segurança declaradas no repositório foram aplicadas no pro
 
 **Quirk que vale para toda migration nova de função:** o Supabase concede `EXECUTE` a `anon` por `ALTER DEFAULT PRIVILEGES`. `REVOKE ... FROM PUBLIC` + `GRANT ... TO authenticated` **não** tira o `anon`; é preciso `REVOKE ... FROM anon` explícito. Aconteceu no #752 e no #740, e ambas foram corrigidas antes do merge. Conferir `pg_proc.proacl` depois de aplicar é obrigatório.
 
+**Aplicar por Management API não registra a versão.** `POST /database/query` roda o SQL mas não insere linha em `supabase_migrations.schema_migrations`, ao contrário de `db push`. Depois de aplicar qualquer migration na mão é preciso registrar a versão (`INSERT INTO supabase_migrations.schema_migrations (version, name, statements) ... ON CONFLICT DO NOTHING`), senão o próximo `db push`/ambiente novo trata o arquivo como pendente. Estado conferido em 2026-12-12: 358 arquivos locais, 357 versões registradas — a única faltante era a `20261259000000`, registrada naquele dia.
+
+**Prosa de verificação em migration precisa estar comentada.** O arquivo `20261259000000` tinha as linhas "APLICADA EM PRODUCAO …", "Verificacao pos-aplicacao …" e "Prova de negacao …" **fora** de comentário — rodar o arquivo num banco novo quebraria com erro de sintaxe na primeira dessas linhas. Corrigido em 2026-12-12 (`-- ` em cada linha). Varredura nas 358 migrations: nenhuma outra tem o problema (checagem: último conteúdo não-comentado termina em `;` ou `$$`).
+
 ---
 
 ## Notas de método e limitações

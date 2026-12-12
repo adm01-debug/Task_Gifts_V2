@@ -28,10 +28,10 @@ GRANT EXECUTE ON FUNCTION public.is_ip_blocked(inet) TO service_role;
 
 NOTIFY pgrst, 'reload schema';
 
-APLICADA EM PRODUCAO em 2026-12-12 (Management API, HTTP 201).
-Verificacao pos-aplicacao em `pg_proc.proacl`:
-  log_ip_access(...)      | postgres=X, service_role=X
-  is_ip_whitelisted(inet) | postgres=X, service_role=X
-  is_ip_blocked(inet)     | postgres=X, service_role=X
-Prova de negacao: `SET LOCAL ROLE authenticated; SELECT log_ip_access(...)` -> 42501 permission denied.
+-- APLICADA EM PRODUCAO em 2026-12-12 (Management API, HTTP 201).
+-- Verificacao pos-aplicacao em `pg_proc.proacl`:
+--   log_ip_access(...)      | postgres=X, service_role=X
+--   is_ip_whitelisted(inet) | postgres=X, service_role=X
+--   is_ip_blocked(inet)     | postgres=X, service_role=X
+-- Prova de negacao: `SET LOCAL ROLE authenticated; SELECT log_ip_access(...)` -> 42501 permission denied.
 
