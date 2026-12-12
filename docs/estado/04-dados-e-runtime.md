@@ -252,7 +252,7 @@ O que sobra de real é outra coisa: `audit_lucky_wheel_prize` é **trigger funct
 `20261228200000_alinha_triggers_department_war_e_auditoria.sql:32-35` — a função nova é superior (ignora
 `UPDATE` que só mexeu em `updated_at`, então não polui a trilha). A antiga ficou sem trigger, ainda com
 `EXECUTE` para `authenticated`, inofensiva (trigger function chamada fora de trigger só dá erro), mas é
-código morto confirmado — remoção opcional, sem efeito funcional.
+código morto confirmado. **Removida no PR #797** (migration `20261265000000_remove_audit_lucky_wheel_prize_orfao.sql`, `DROP FUNCTION IF EXISTS` sem `CASCADE`), com teste em Postgres descartável provando que o trigger continua na função nova e a trilha continua gravando.
 
 ---
 
