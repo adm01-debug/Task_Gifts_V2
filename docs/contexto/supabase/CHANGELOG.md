@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 18:41 UTC
+
+- **functions** alterado (2): `public.rate_limit_registrar(p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text)`, `public.rate_limit_regra_efetiva(p_endpoint text)`
+
 ## 2026-12-12 15:50 UTC
 
 - **cron jobs** adicionado (1): `68:varredura-brute-force`

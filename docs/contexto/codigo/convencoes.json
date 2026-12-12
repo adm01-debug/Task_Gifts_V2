@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)",
    "fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)",
    "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)",
    "feat(a11y): prende o foco do teclado dentro dos overlays base (#773)",
-   "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)",
-   "feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)"
+   "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

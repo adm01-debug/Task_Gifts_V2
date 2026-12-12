@@ -54,6 +54,7 @@
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/rate-limit_test.ts",
   "supabase/functions/_shared/rate-limiter.ts",
+  "supabase/functions/_shared/rate-limiter_test.ts",
   "supabase/functions/_shared/security.ts",
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/sentry_test.ts",
@@ -106,7 +107,7 @@
    "nome": "ai-coach",
    "entrada": "supabase/functions/ai-coach/index.ts",
    "arquivos": 1,
-   "linhas": 205,
+   "linhas": 202,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -215,7 +216,7 @@
    "nome": "churn-prediction",
    "entrada": "supabase/functions/churn-prediction/index.ts",
    "arquivos": 1,
-   "linhas": 295,
+   "linhas": 289,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -256,7 +257,7 @@
    "nome": "competency-alerts",
    "entrada": "supabase/functions/competency-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 359,
+   "linhas": 353,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -410,7 +411,7 @@
    "nome": "generate-quiz-questions",
    "entrada": "supabase/functions/generate-quiz-questions/index.ts",
    "arquivos": 1,
-   "linhas": 224,
+   "linhas": 218,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -711,7 +712,7 @@
    "nome": "trail-recommendations",
    "entrada": "supabase/functions/trail-recommendations/index.ts",
    "arquivos": 2,
-   "linhas": 473,
+   "linhas": 467,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

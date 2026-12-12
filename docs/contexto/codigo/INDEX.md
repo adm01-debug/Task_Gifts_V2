@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d2c219d68ff175fc32235514eb4e119deac6ee1` (2026-12-12T15:05:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6334ec49cce185de21b823bb28319e6970efaaa` (2026-12-12T15:22:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1715), SQL (382), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1716), SQL (383), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2250 |
-| arquivos_codigo | 1747 |
-| linhas_codigo | 305313 |
+| arquivos_total | 2252 |
+| arquivos_codigo | 1748 |
+| linhas_codigo | 305587 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 180 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 358 |
+| migrations | 359 |
 | cron_jobs | 42 |
 | testes | 602 |
 | workflows | 7 |
@@ -274,7 +274,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, www.youtube.com, a.b.exemplo.com, a.com, api.example.test, api.pwnedpasswords.com, api.resend.com
+- hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com, api.example.test, api.pwnedpasswords.com
 - webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
 - env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
@@ -302,14 +302,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14518 nós · 38481 arestas · 1057 comunidades · grafo do commit `0d2c219d`
-- comunidades maiores: lucide-react (346), cn (235), Button (232), react (224), badge.tsx (189), vitest (179), PageShell (172), react-router-dom (146), sonner (145), @testing-library/react (136), useAuth (125), client.ts (121)
+- 14537 nós · 38503 arestas · 1045 comunidades · grafo do commit `b6334ec4`
+- comunidades maiores: lucide-react (280), sonner (277), vitest (261), react (230), badge.tsx (159), @tanstack/react-query (154), Badge (154), cn (136), ref_node_fs (136), trackEventos.ts (122), Mentoria.tsx (121), profilesService.ts (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (47)
-- docs/estado/03-hooks-services-lib.md (35)
+- docs/estado/02-componentes.md (48)
+- docs/estado/03-hooks-services-lib.md (36)
 - src/App.tsx (16)
 - src/integrations/supabase/types.ts (14)
 - src/components/GlobalSearch.tsx (13)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `b6334ec` Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)
 - 2026-12-12 `0d2c219` fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)
 - 2026-12-12 `51e4bce` feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)
 - 2026-12-12 `db0dd9c` feat(a11y): prende o foco do teclado dentro dos overlays base (#773)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `6ca63cf` docs(estado): corrige contagens de producao da varredura de componentes (#762)
 - 2026-12-12 `c063e0a` fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)
 - 2026-12-12 `f422f52` fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)
-- 2026-12-12 `ec33d66` docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

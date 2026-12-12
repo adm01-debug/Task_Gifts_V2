@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1715)",
-   "SQL (382)",
+   "TypeScript (1716)",
+   "SQL (383)",
    "Markdown (68)",
    "JavaScript (28)",
    "JSON (16)",
@@ -657,6 +657,10 @@
     "arquivos": 2
    },
    {
+    "host": "upstash.exemplo.com",
+    "arquivos": 2
+   },
+   {
     "host": "www.youtube.com",
     "arquivos": 2
    },
@@ -745,6 +749,10 @@
     "arquivos": 1
    },
    {
+    "host": "projeto.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "push.example",
     "arquivos": 1
    },
@@ -770,10 +778,6 @@
    },
    {
     "host": "twitter.com",
-    "arquivos": 1
-   },
-   {
-    "host": "upstash.exemplo.com",
     "arquivos": 1
    },
    {

@@ -7182,6 +7182,9 @@
   "supabase/functions/_shared/rate-limiter.ts": [
    "supabase/functions/_shared/clientIp.ts"
   ],
+  "supabase/functions/_shared/rate-limiter_test.ts": [
+   "supabase/functions/_shared/rate-limiter.ts"
+  ],
   "supabase/functions/_shared/sentry_test.ts": [
    "supabase/functions/_shared/sentry.ts"
   ],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d2c219d68ff175fc32235514eb4e119deac6ee1",
+  "sha": "b6334ec49cce185de21b823bb28319e6970efaaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 18:14 UTC",
-  "files_total": 2261,
-  "code_files": 2135,
-  "code_lines": 360230
+  "generated_at": "2026-12-12 18:41 UTC",
+  "files_total": 2263,
+  "code_files": 2137,
+  "code_lines": 360632
  },
  "version": "1.3.2",
- "facts_hash": "fcf7ce202b234fea",
+ "facts_hash": "9a5779ce4749fadd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 876,
+   ".ts": 877,
    ".tsx": 841,
-   ".sql": 382,
+   ".sql": 383,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -33240,6 +33240,33 @@
      "v_explanation"
     ]
    },
+   "rate_limit_regra_efetiva": {
+    "args": "p_endpoint text",
+    "returns": "TABLE (\n  regra_id uuid,\n  nome text,\n  endpoint_pattern text,\n  requests_per_minute integer,\n  requests_per_hour integer,\n  block_duration_minutes integer,\n  is_active boolean,\n  applies_to_authenticated boolean,\n  applies_to_anonymous boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT r.id, r.name, r.endpoint_pattern, r.requests_per_minute, r.requests_per_hour, r.block_duration_minutes, r.is_active, r.applies_to_authenticated, r.applies_to_anonymous FROM public.rate_limit_rules r WHERE r.endpoint_pattern = p_endpoint OR (r.endpoint_pattern LIKE '%*%' AND p_endpoint LIKE replace(r.endpoint_pattern, '*', '%')) ORDER BY (r.endpoint_pattern = p_endpoint) DESC, length(replace(r.endpoint_pattern, '*', '')) DESC, r.created_at LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "rate_limit_rules"
+    ]
+   },
+   "rate_limit_registrar": {
+    "args": "p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.rate_limit_logs ( ip_address, user_id, endpoint, method, request_count, window_start, window_end, was_blocked, user_agent ) VALUES ( CASE WHEN p_ip ~ '^[0-9a-fA-F:.]+$' THEN p_ip::inet ELSE '0.0.0.0'::inet END, (SELECT u.id FROM auth.users u WHERE u.id = p_user_id), p_endpoint, coalesce(nullif(p_method, ''), 'POST'), greatest(coalesce(p_request_count, 1), 1), now(), now() + make_interval(secs => greatest(coalesce(p_window_seconds, 60), 1)), true, p_user_agent ) RETURNING id;",
+    "raises": [],
+    "tables": [
+     "auth",
+     "rate_limit_logs"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -38653,6 +38680,7 @@
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+   "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50031,6 +50059,70 @@
     "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -60000,8 +60092,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 73,
-   "lines": 9961,
+   "files": 74,
+   "lines": 10235,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -60044,7 +60136,7 @@
     "campaignPush.ts: CampaignPushDedupeInput, MAX_CAMPAIGN_DEDUPE_BASE, truncateCodePoints, campaignPushDedupeKey",
     "clientIp.ts: ResolvedClientIp, isValidIp, resolveClientIp, clientIpForLogging",
     "rate-limit.ts: checkRateLimit",
-    "rate-limiter.ts: checkRateLimit, getRateLimitIdentifier, createRateLimitResponse, RATE_LIMITS",
+    "rate-limiter.ts: checkRateLimit, getRateLimitIdentifier, createRateLimitResponse, RATE_LIMITS, RegraRateLimit, limparCacheDeRegras",
     "security.ts: corsHeaders, getCorsHeaders, HttpError, errorResponse, verifyUser, verifyServiceRole",
     "sentry.ts: initSentry, captureException, captureMessage, addBreadcrumb, recordMetric, timeStep",
     "validation.ts: VALIDATION_ERROR_CODES, ValidationErrorCode, ValidationErrorFieldSchema, ValidationErrorSchema, ValidationError, ValidationErrorField",
@@ -60106,6 +60198,7 @@
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/rate-limit_test.ts",
     "supabase/functions/_shared/rate-limiter.ts",
+    "supabase/functions/_shared/rate-limiter_test.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/_shared/sentry.ts",
     "supabase/functions/_shared/sentry_test.ts",
@@ -60176,8 +60269,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 358,
-   "lines": 49419,
+   "files": 359,
+   "lines": 49547,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63531,6 +63624,7 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_SERVICE_ROLE_KEY": [
+    "supabase/functions/_shared/rate-limiter.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/admin-alerts/index.ts",
     "supabase/functions/ai-course-builder/index.ts",
@@ -63558,6 +63652,7 @@
    ],
    "SUPABASE_URL": [
     "scripts/ai-context/cenarios.mjs",
+    "supabase/functions/_shared/rate-limiter.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/admin-alerts/index.ts",
     "supabase/functions/ai-course-builder/index.ts",
@@ -71311,6 +71406,50 @@
     "text": "controlado pelo cliente permitiria burlar o limite trocando o header."
    },
    {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "Guarda de rate limit das Edge Functions: regras do banco + produtor de logs"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "// Antes desta guarda o limite vinha so do RATE_LIMITS codificado aqui e nenhuma"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "zero para sempre e ligar/desligar uma regra em rate_limit_rules nao mudava"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "* Regra que vale para o endpoint, com cache curto para nao consultar o banco a cada request. */"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "* `sub` do JWT, quando houver. Usado para gravar user_id e decidir a regra por tipo de chamador. */"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "* Aplica o limite de taxa do endpoint `/functions/<nome>` seguindo a regra"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "* Sem regra no banco (ou sem service role configurada) cai no `configPadrao`,"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "que e o mesmo limite de antes desta guarda existir."
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "text": "A regra existe para ser obedecida: desligada, o endpoint nao e limitado;"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter_test.ts",
+    "text": "Testes da guarda de rate limit das Edge Functions. Rodam no CI pelo workflow"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter_test.ts",
+    "text": "O limite por minuto/hora passa pelo Upstash quando as credenciais existem."
+   },
+   {
     "file": "supabase/functions/_shared/security.ts",
     "text": "comportamento cai para wildcard apenas em dev local (deno serve)."
    },
@@ -71399,6 +71538,10 @@
     "text": "* Amostra minima para a regra valer — evita alarme de madrugada. */"
    },
    {
+    "file": "supabase/functions/ai-coach/index.ts",
+    "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
+   },
+   {
     "file": "supabase/functions/ai-course-builder/index.ts",
     "text": "JWT validation"
    },
@@ -71417,6 +71560,18 @@
    {
     "file": "supabase/functions/burn-rate-monitor/index.ts",
     "text": "volume mínimo para evitar falso positivo"
+   },
+   {
+    "file": "supabase/functions/churn-prediction/index.ts",
+    "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
+   },
+   {
+    "file": "supabase/functions/competency-alerts/index.ts",
+    "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
+   },
+   {
+    "file": "supabase/functions/generate-quiz-questions/index.ts",
+    "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
    },
    {
     "file": "supabase/functions/passkey-auth/index.ts",
@@ -71485,6 +71640,10 @@
    {
     "file": "supabase/functions/send-campaign-push/index.ts",
     "text": "Máximo de 3 tentativas totais. Backoff base: 500ms, cap 8s."
+   },
+   {
+    "file": "supabase/functions/trail-recommendations/index.ts",
+    "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
@@ -84028,6 +84187,16 @@
     "value": "\"33333333-3333-4333-8333-333333333333\""
    },
    {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "name": "CACHE_REGRA_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter_test.ts",
+    "name": "UPSTASH",
+    "value": "\"https://upstash.exemplo.com\""
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "name": "VALIDATION_ERROR_STATUS",
     "value": "422"
@@ -92106,6 +92275,12 @@
     "name": "formatCurrency",
     "params": "value: number",
     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);"
+   },
+   {
+    "file": "supabase/functions/_shared/rate-limiter.ts",
+    "name": "aplicarLimiteDeTaxa",
+    "params": "req: Request, nomeDaFuncao: string, corsHeaders: Record<string, string>, configPadrao: RateLimitConfig = RATE_LIMITS.sta",
+    "body": "const endpoint = `/functions/${nomeDaFuncao}`; const regra = await regraDoEndpoint(endpoint); const temToken = usuarioDoToken(req) !== null; // A regra existe para ser obedecida: desligada, o endpoint nao e limitado; // restrita a autenticados, o anonimo passa direto (ou vice-versa). if (regra && !regra.is_active) return null; if (regra && (temToken ? !regra.applies_to_authenticated : !regra.applies_to_anonymous)) return null; const porMinuto = Math.max(1, regra?.requests_per_minute ?? configPad …"
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -130130,6 +130305,33 @@
      "v_explanation"
     ]
    },
+   "rate_limit_regra_efetiva": {
+    "args": "p_endpoint text",
+    "returns": "TABLE (\n  regra_id uuid,\n  nome text,\n  endpoint_pattern text,\n  requests_per_minute integer,\n  requests_per_hour integer,\n  block_duration_minutes integer,\n  is_active boolean,\n  applies_to_authenticated boolean,\n  applies_to_anonymous boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT r.id, r.name, r.endpoint_pattern, r.requests_per_minute, r.requests_per_hour, r.block_duration_minutes, r.is_active, r.applies_to_authenticated, r.applies_to_anonymous FROM public.rate_limit_rules r WHERE r.endpoint_pattern = p_endpoint OR (r.endpoint_pattern LIKE '%*%' AND p_endpoint LIKE replace(r.endpoint_pattern, '*', '%')) ORDER BY (r.endpoint_pattern = p_endpoint) DESC, length(replace(r.endpoint_pattern, '*', '')) DESC, r.created_at LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "rate_limit_rules"
+    ]
+   },
+   "rate_limit_registrar": {
+    "args": "p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "INSERT INTO public.rate_limit_logs ( ip_address, user_id, endpoint, method, request_count, window_start, window_end, was_blocked, user_agent ) VALUES ( CASE WHEN p_ip ~ '^[0-9a-fA-F:.]+$' THEN p_ip::inet ELSE '0.0.0.0'::inet END, (SELECT u.id FROM auth.users u WHERE u.id = p_user_id), p_endpoint, coalesce(nullif(p_method, ''), 'POST'), greatest(coalesce(p_request_count, 1), 1), now(), now() + make_interval(secs => greatest(coalesce(p_window_seconds, 60), 1)), true, p_user_agent ) RETURNING id;",
+    "raises": [],
+    "tables": [
+     "auth",
+     "rate_limit_logs"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -137942,6 +138144,8 @@
    "scripts/supabase_snapshot/snapshot.py",
    "src/test/useLoginLockout.test.ts",
    "supabase/functions/_shared/contracts/common.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
+   "supabase/functions/_shared/rate-limiter_test.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/admin-alerts/index.ts",
    "supabase/functions/ai-course-builder/index.ts",
@@ -138106,7 +138310,8 @@
    "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
-   "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+   "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -138328,6 +138533,8 @@
    "push_quiet_hours_until",
    "quiz_fifty_fifty",
    "raise_lucky_wheel_window_alerts",
+   "rate_limit_registrar",
+   "rate_limit_regra_efetiva",
    "rbac_set_role_permissions",
    "rbac_set_user_roles",
    "recalc_campaign_progress",
@@ -149555,6 +149762,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rate_limit_regra_efetiva",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rate_limit_registrar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
    },
    {
     "kind": "grant",
@@ -194453,24 +194724,69 @@
   },
   "supabase/functions/_shared/rate-limiter.ts": {
    "path": "supabase/functions/_shared/rate-limiter.ts",
-   "lines": 114,
+   "lines": 253,
    "exports": [
     "function checkRateLimit",
     "function getRateLimitIdentifier",
     "function createRateLimitResponse",
-    "const RATE_LIMITS"
+    "const RATE_LIMITS",
+    "interface RegraRateLimit",
+    "function limparCacheDeRegras",
+    "function regraDoEndpoint",
+    "function aplicarLimiteDeTaxa"
    ],
    "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
     "UPSTASH_REDIS_REST_TOKEN",
     "UPSTASH_REDIS_REST_URL"
    ],
+   "params": [
+    {
+     "name": "CACHE_REGRA_MS",
+     "value": "60"
+    }
+   ],
    "rule_comments": [
-    "controlado pelo cliente permitiria burlar o limite trocando o header."
+    "controlado pelo cliente permitiria burlar o limite trocando o header.",
+    "Guarda de rate limit das Edge Functions: regras do banco + produtor de logs",
+    "// Antes desta guarda o limite vinha so do RATE_LIMITS codificado aqui e nenhuma",
+    "zero para sempre e ligar/desligar uma regra em rate_limit_rules nao mudava",
+    "* Regra que vale para o endpoint, com cache curto para nao consultar o banco a cada request. */",
+    "* `sub` do JWT, quando houver. Usado para gravar user_id e decidir a regra por tipo de chamador. */",
+    "* Aplica o limite de taxa do endpoint `/functions/<nome>` seguindo a regra",
+    "* Sem regra no banco (ou sem service role configurada) cai no `configPadrao`,",
+    "que e o mesmo limite de antes desta guarda existir.",
+    "A regra existe para ser obedecida: desligada, o endpoint nao e limitado;"
    ],
    "doc": "Hybrid Rate Limiter for Supabase Edge Functions Uses Upstash Redis for global consistency, falls back to in-memory for performance/offline. ATENÇÃO: `checkRateLimit` é assíncrona. Chamar sem `await` faz `result.allowed` ser `undefined`, o que bloqueia 100% do tráfego com 429.",
+   "calc_fns": [
+    {
+     "name": "aplicarLimiteDeTaxa",
+     "params": "req: Request, nomeDaFuncao: string, corsHeaders: Record<string, string>, configPadrao: RateLimitConfig = RATE_LIMITS.sta",
+     "body": "const endpoint = `/functions/${nomeDaFuncao}`; const regra = await regraDoEndpoint(endpoint); const temToken = usuarioDoToken(req) !== null; // A regra existe para ser obedecida: desligada, o endpoint nao e limitado; // restrita a autenticados, o anonimo passa direto (ou vice-versa). if (regra && !regra.is_active) return null; if (regra && (temToken ? !regra.applies_to_authenticated : !regra.applies_to_anonymous)) return null; const porMinuto = Math.max(1, regra?.requests_per_minute ?? configPad …"
+    }
+   ],
    "percents": [
     "* `result.allowed` ser `undefined`, o que bloqueia 100% do tráfego com 429."
-   ]
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/rate-limiter_test.ts": {
+   "path": "supabase/functions/_shared/rate-limiter_test.ts",
+   "lines": 162,
+   "params": [
+    {
+     "name": "UPSTASH",
+     "value": "\"https://upstash.exemplo.com\""
+    }
+   ],
+   "rule_comments": [
+    "Testes da guarda de rate limit das Edge Functions. Rodam no CI pelo workflow",
+    "O limite por minuto/hora passa pelo Upstash quando as credenciais existem."
+   ],
+   "doc": "Testes da guarda de rate limit das Edge Functions. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
+   "uses_service_role": true
   },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
@@ -195948,7 +196264,7 @@
   },
   "supabase/functions/ai-coach/index.ts": {
    "path": "supabase/functions/ai-coach/index.ts",
-   "lines": 205,
+   "lines": 202,
    "external_urls": [
     "https://openrouter.ai/api/v1/chat/…"
    ],
@@ -195969,6 +196285,9 @@
      "value": "system",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
    ]
   },
   "supabase/functions/ai-course-builder/index.ts": {
@@ -196261,7 +196580,7 @@
   },
   "supabase/functions/churn-prediction/index.ts": {
    "path": "supabase/functions/churn-prediction/index.ts",
-   "lines": 295,
+   "lines": 289,
    "tables": [
     {
      "table": "user_roles",
@@ -196481,6 +196800,9 @@
     "admin",
     "manager"
    ],
+   "rule_comments": [
+    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
+   ],
    "temporal": [
     "const daysInactive = Math.floor((now.getTime() - lastActive.getTime()) / (1000 * 60 * 60 * 24));",
     "const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);",
@@ -196490,7 +196812,7 @@
   },
   "supabase/functions/competency-alerts/index.ts": {
    "path": "supabase/functions/competency-alerts/index.ts",
-   "lines": 359,
+   "lines": 353,
    "tables": [
     {
      "table": "module_progress",
@@ -196610,6 +196932,9 @@
      "value": "competency_celebration",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
    ],
    "calc_fns": [
     {
@@ -196764,7 +197089,7 @@
   },
   "supabase/functions/generate-quiz-questions/index.ts": {
    "path": "supabase/functions/generate-quiz-questions/index.ts",
-   "lines": 224,
+   "lines": 218,
    "tables": [
     {
      "table": "learning_trails",
@@ -196809,6 +197134,9 @@
      "value": "user",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
    ],
    "uses_service_role": true
   },
@@ -197565,7 +197893,7 @@
   },
   "supabase/functions/trail-recommendations/index.ts": {
    "path": "supabase/functions/trail-recommendations/index.ts",
-   "lines": 377,
+   "lines": 371,
    "tables": [
     {
      "table": "user_roles",
@@ -197673,6 +198001,7 @@
     "manager"
    ],
    "rule_comments": [
+    "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio",
     "Sem prazo o fetch herda o timeout da edge: o botao gira por minutos",
     "DNS, TLS, conexao derrubada ou aborto por prazo lancam TypeError, que",
     "Qualquer falha do provedor (chave invalida, modelo descontinuado, limite,"
@@ -199693,6 +200022,11 @@
    "lines": 38,
    "uses_service_role": true
   },
+  "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql": {
+   "path": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+   "lines": 128,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -199810,10 +200144,30 @@
   }
  },
  "git": {
-  "sha": "0d2c219d68ff175fc32235514eb4e119deac6ee1",
+  "sha": "b6334ec49cce185de21b823bb28319e6970efaaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b6334ec",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/05-edge-functions.md",
+     "docs/estado/08-migrations.md",
+     "supabase/functions/_shared/rate-limiter.ts",
+     "supabase/functions/_shared/rate-limiter_test.ts",
+     "supabase/functions/ai-coach/index.ts",
+     "supabase/functions/churn-prediction/index.ts",
+     "supabase/functions/competency-alerts/index.ts",
+     "supabase/functions/generate-quiz-questions/index.ts",
+     "supabase/functions/trail-recommendations/index.ts",
+     "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+    ]
+   },
    {
     "sha": "0d2c219",
     "date": "2026-12-12",
@@ -200162,15 +200516,6 @@
      "src/pages/LearningTrails.tsx",
      "src/test/learningTrailsProgressaoSemTrilhas.test.tsx"
     ]
-   },
-   {
-    "sha": "7bdd0a6",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -200180,15 +200525,19 @@
    ],
    [
     "docs/estado/08-migrations.md",
-    4
+    5
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    3
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    2
    ],
    [
     "src/pages/LearningTrails.tsx",
@@ -200211,47 +200560,43 @@
     2
    ],
    [
+    "supabase/functions/_shared/rate-limiter.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/rate-limiter_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-coach/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/churn-prediction/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/competency-alerts/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/generate-quiz-questions/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/trail-recommendations/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+    1
+   ],
+   [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     1
    ],
    [
     "src/components/rbac/ProtectedRoute.tsx",
-    1
-   ],
-   [
-    "src/test/cargaUnica.test.ts",
-    1
-   ],
-   [
-    "src/test/indicadorAtrasado.test.tsx",
-    1
-   ],
-   [
-    "src/components/Providers.tsx",
-    1
-   ],
-   [
-    "src/components/rbac/RBACProvider.tsx",
-    1
-   ],
-   [
-    "src/components/rbac/index.ts",
-    1
-   ],
-   [
-    "src/components/rbac/useRBACContext.ts",
-    1
-   ],
-   [
-    "src/hooks/useRBAC.ts",
-    1
-   ],
-   [
-    "src/test/rbacProviderGlobal.test.tsx",
-    1
-   ],
-   [
-    "src/components/accessibility/FocusTrap.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d2c219d68` · branch `main` · 2026-12-12 18:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6334ec49c` · branch `main` · 2026-12-12 18:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2726,6 +2726,10 @@ _nenhum item encontrado_
   ```
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);
   ```
+- **aplicarLimiteDeTaxa(req: Request, nomeDaFuncao: string, corsHeaders: Record<string, string>, configPadrao: RateLimitConfig = RATE_LIMITS.sta)** — `supabase/functions/_shared/rate-limiter.ts`
+  ```
+  const endpoint = `/functions/${nomeDaFuncao}`; const regra = await regraDoEndpoint(endpoint); const temToken = usuarioDoToken(req) !== null; // A regra existe para ser obedecida: desligada, o endpoint nao e limitado; // restrita a autenticados, o anonimo passa direto (ou vice-versa). if (regra && !regra.is_active) return null; if (regra && (temToken ? !regra.applies_to_authenticated : !regra.applies_to_anonymous)) return null; const porMinuto = Math.max(1, regra?.requests_per_minute ?? configPad …
+  ```
 - **buildValidationError(params: { code?: ValidationErrorCode; message?: string; fields?: ValidationErrorField[]; requestId?: string; })** — `supabase/functions/_shared/validation.ts`
   ```
   const fields = params.fields ?? []; const code = params.code ?? "VALIDATION_ERROR"; const message = params.message ?? defaultMessage(code, fields); const body: ValidationError = { error: message, code, message, fields }; if (params.requestId) body.requestId = params.requestId; return body;
@@ -3308,7 +3312,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +30 linhas — lista completa em `context.json` | | |
+| … +32 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4652,4 +4656,4 @@ _nenhum item encontrado_
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +152 linhas — lista completa em `context.json` | |
+| … +168 linhas — lista completa em `context.json` | |

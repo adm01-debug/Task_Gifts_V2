@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d2c219d68ff175fc32235514eb4e119deac6ee1",
+  "commit": "b6334ec49cce185de21b823bb28319e6970efaaa",
   "branch": "main",
-  "data_commit": "2026-12-12T15:05:35-03:00",
+  "data_commit": "2026-12-12T15:22:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b6334ec",
+    "data": "2026-12-12",
+    "assunto": "Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)"
+   },
    {
     "sha": "0d2c219",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "e570b96",
     "data": "2026-12-11",
     "assunto": "security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)"
-   },
-   {
-    "sha": "5ecacb5",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): remove contrato obsoleto da API externa removida (#754)"
    }
   ],
-  "arquivos_mudados_7d": 2304,
+  "arquivos_mudados_7d": 2306,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 49
+    "mudancas": 51
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/components/security",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "src/App.tsx",
@@ -266,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2250,
-  "arquivos_codigo": 1747,
-  "linhas_codigo": 305313,
+  "arquivos_total": 2252,
+  "arquivos_codigo": 1748,
+  "linhas_codigo": 305587,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 358,
+  "migrations": 359,
   "cron_jobs": 42,
   "testes": 602,
   "workflows": 7,
@@ -443,8 +443,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 73,
-   "linhas": 9961
+   "arquivos": 74,
+   "linhas": 10235
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -571,7 +571,7 @@
  ],
  "qualidade": {
   "any": 1450,
-  "console_log": 86,
+  "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
