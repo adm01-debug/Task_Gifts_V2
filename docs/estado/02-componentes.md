@@ -826,7 +826,10 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 **3. IP whitelist / Geo-blocking — 🟨 → efetivamente ⬛ na config atual**
 - UI de whitelist: `components/admin/IpWhitelistManager.tsx` (fora do meu escopo) via `hooks/useIpWhitelist.ts` → `services/ipWhitelistService.ts:40,52,69,82,95` (`ip_whitelist`, `ip_access_logs`) + RPCs `is_ip_whitelisted`, `log_ip_access`.
 - Telas de bloqueio: `auth/AuthScreens.tsx` (`IpCheckingScreen`, `IpBlockedScreen`).
-- Edge: `supabase/functions/verify-ip/index.ts`, `supabase/functions/verify-geo/index.ts`.
+- Edge: `supabase/functions/verify-ip/index.ts`. ~~`supabase/functions/verify-geo/index.ts`~~ — **podada**:
+  `supabase/functions` tem 22 diretórios e nenhum `verify-geo` (revalidado 2026-12-13; a produção também
+  não a tem, `05-edge-functions.md:17`). A única menção remanescente em `src/` é um exemplo em comentário
+  (`lib/edgeAvailability.ts:24`), sem dependência de runtime.
 - **Todas as tabelas vazias**: `ip_whitelist`=0, `blocked_ips`=0, `geo_allowed_countries`=0, `geo_blocking_rules`=0, `ip_access_logs`=0, `geo_access_logs`=0 (`geo_settings`=1).
 - **Servidor é fail-closed em falha**: `verify-ip/index.ts:33-58` — erro de contagem/bloqueio ⇒ `allowed: false, reason: 'whitelist_check_error'` com HTTP 503 e linha em `ip_access_logs` (comentário explícito "Fail closed"); só a whitelist **vazia** libera (`reason: 'whitelist_empty'`), o que é decisão de produto (recurso desligado). ~~erro de contagem → `allowed: true`~~ **desatualizado**.
 - **Cliente fail-open por decisão, com telemetria**: `lib/ipAccess.ts:32-54` concentra a consulta (cache de módulo em `:19-30`, compartilhada por `Auth.tsx:46-58` e `IpAccessGuard`). Indisponibilidade da edge ⇒ `LIBERADO_POR_FALHA` (`:12-17`) **mas** `logger.apiError` registra `requestId` nas duas saídas (`:42-46` e `:51`), com comentário justificando que indisponibilidade não pode travar o acesso. ~~`.env` vazio ⇒ libera sem chamar a edge~~ — `verify-ip` está na allowlist compilada de produção (ver STATUS no topo do doc) e `VERIFIED_DEPLOYED` mantém `passkey-auth`/`ai-coach` sempre incluídas (`lib/edgeAvailability.ts:44`).
@@ -837,7 +840,11 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 - UI: `security/RateLimitRulesPanel.tsx` (CRUD completo), `pages/RateLimitDashboard.tsx`.
 - Tabela: `rate_limit_rules` (`services/securityService.ts:59-93`).
 - **`rate_limit_rules` = 0 e `rate_limit_logs` = 0** → nenhuma regra cadastrada, nenhuma requisição jamais contabilizada.
-- Nenhum ponto do frontend consulta `rate_limit_rules` para aplicar limite; a tabela é só administrada. Enforcement existiria em edge (`send-rate-limit-alert`, `cleanup-rate-limit-logs`) mas com 0 regras nada é aplicado.
+- Nenhum ponto do frontend consulta `rate_limit_rules` para aplicar limite; a tabela é só administrada.
+  ~~Enforcement existiria em edge (`send-rate-limit-alert`, `cleanup-rate-limit-logs`)~~ — essas duas
+  funções **não existem** (`ls supabase/functions` → 22 diretórios, nenhum com esses nomes; `grep -rn`
+  em `src/` → 0). Como não há consumidor em nenhuma camada, `rate_limit_rules` é hoje configuração
+  inerte: cadastrar regra não muda nenhum comportamento do sistema.
 
 **5. Audit logs / session logs / alertas — 🟨 → sem dado**
 - `security_alerts` = 0 → `SecurityAlertsPanel.tsx` e `AlertHeatmap.tsx` sempre vazios; o realtime `INSERT` (`SecurityAlertsPanel.tsx:75-94`) nunca dispara.
@@ -858,7 +865,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 | Arquivo | Consumidores (grep, exclui stories) | Estado | Cls |
 |---|---|---|---|
-| `MobileBottomNav.tsx` (285) | `App.tsx`, `pages/Index.tsx`, `MobilePageLayout.tsx:12` | Nav + bottom sheet arrastável. **Rotas hardcoded** (`:15-31`) sem checagem de permissão — "Painel Admin" `/admin` (`:29`) aparece para todo usuário. **Dot de notificação sempre visível** (`:265-270`), não ligado a contador algum | 🟨 |
+| `MobileBottomNav.tsx` (285) | `App.tsx`, `pages/Index.tsx`, `MobilePageLayout.tsx:12` | Nav + bottom sheet arrastável. ~~Rotas hardcoded (`:15-31`) sem checagem de permissão — "Painel Admin" `/admin` (`:29`) aparece para todo usuário~~ **Corrigido**: as abas vêm do manifesto (`mainNavItems` = `rotasDaBarraInferior()`, `lib/routes.ts:295-299`), e as **5** rotas com `bottomNav: true` (`/leagues`, `/loja`, `/goals`, `/quiz`, `/feed`) não têm `minRole` — nenhuma delas é admin. `/admin` não está na barra (`grep '"/admin"' MobileBottomNav.tsx` → 0). ~~Dot de notificação sempre visível~~ **Corrigido**: `{unreadCount > 0 && ...}` (`:353-360`) | ✅ |
 | `MobilePageLayout.tsx` (206) | 14 páginas (`Profile`, `SocialFeed`, `Leagues`, `DailyQuiz`, …) | Layout mobile completo. `PullToRefresh` faz `window.location.reload()` (`:184`) com comentário `"Simple reload for now"` — refresh não-granular | 🟨 |
 | `PullToRefresh.tsx` (103) | `components/navigation/PageShell.tsx`, `MobilePageLayout.tsx:10` | Funcional, com háptico | ✅ |
 | `ScrollToTopFAB.tsx` (54) | `App.tsx`, `MobilePageLayout.tsx:13` | Funcional | ✅ |
@@ -874,7 +881,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | `HapticWrapper.tsx` (68) | **NENHUM** | `withHapticFeedback` e `useHapticClick` sem nenhum consumidor | ⬛ |
 | `index.ts` (23) | **NENHUM** | Barrel sem importadores; todos usam caminho direto | ⬛ |
 
-**Resumo mobile: 4 ✅ / 2 🟨 / 2 🟦 / 7 ⬛.** Metade do diretório (≈900 linhas) é código não referenciado.
+**Resumo mobile: 5 ✅ / 1 🟨 / 2 🟦 / 7 ⬛** (recontado em 2026-12-13: `MobileBottomNav` subiu a ✅). Metade do diretório (≈900 linhas) é código não referenciado.
 
 ### `effects/` (8 arquivos, 1.883 linhas)
 
@@ -895,9 +902,9 @@ Todos têm consumidor. `Math.random()` presente é **puramente cosmético** (pos
 
 | Arquivo | Consumidores | Estado | Cls |
 |---|---|---|---|
-| `AccessibilityProvider.tsx` (175) | **montado** em `components/Providers.tsx:11,43` | Contexto real: persiste em `localStorage['accessibility-settings']`, aplica classes `reduce-motion`/`high-contrast`/`font-large`/`focus-visible-enabled` no `<html>` (`:89-120`). **`screenReaderMode` e `hapticsEnabled` são gravados mas nunca aplicados** no efeito de `:89-120` | 🟨 |
+| `AccessibilityProvider.tsx` (175) | **montado** em `components/Providers.tsx:11,43` | Contexto real: persiste em `localStorage['accessibility-settings']` e aplica `reduce-motion`/`high-contrast`/`font-large`/`focus-visible-enabled`/`screen-reader-mode` no `<html>` (`:126-166`). ~~`screenReaderMode` e `hapticsEnabled` são gravados mas nunca aplicados~~ — **Revalidado 2026-12-13**: `hapticsEnabled` **é** aplicado, e fora do provider: `useHaptics.ts:41-42` lê a mesma chave de `localStorage` e `:59` curto-circuita quando `false`. Resta só um resíduo: `screenReaderMode` adiciona a classe `screen-reader-mode` (`:161-165`) mas **nenhuma regra CSS define essa classe** (`grep -rn screen-reader-mode src/**/*.css` → 0; `styles/accessibility.css` cobre só reduce-motion, high-contrast, font-large/larger, focus-visible, skip-links, sr-only) e o painel não tem mais o Switch, removido conforme `docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md:4562`. Campo vestigial, sem efeito e sem consumidor | 🟨 |
 | `SkipLinks.tsx` (56) | `App.tsx:10,320` | Montado e funcional. **Depende de alvos `#main-content`, `#main-nav`, `#search-input`** (`:16-18`) — não verifiquei a existência de todos os âncoras | 🟨 |
-| `AccessibilitySettings.tsx` (201) | ~~**só `index.ts` e `stories/`**~~ — **Revalidado em 2026-12-12**: importado em `pages/Profile.tsx:19` e montado em `:305-306` dentro de `<div id="acessibilidade" className="scroll-mt-24">` + `SectionErrorBoundary` | ~~sem rota/página no app~~ — acessível em `/profile`, bloco "Acessibilidade" | 🟨 (aplicação de `screenReaderMode`/`hapticsEnabled` segue pendente no provider) |
+| `AccessibilitySettings.tsx` (201) | ~~**só `index.ts` e `stories/`**~~ — **Revalidado em 2026-12-12**: importado em `pages/Profile.tsx:19` e montado em `:305-306` dentro de `<div id="acessibilidade" className="scroll-mt-24">` + `SectionErrorBoundary` | ~~sem rota/página no app~~ — acessível em `/profile`, bloco "Acessibilidade". **Revalidado 2026-12-13**: o painel expõe 7 controles — `reducedMotion`, `highContrast`, `fontSize`, `focusVisible`, `hapticsEnabled` (`:100`), `gestosDeVoltar` e `atalhosDeTeclado` — todos com efeito real (`useHaptics.ts:59`, `lib/preferenciasDeApoio`); ~~falta o toggle de `hapticsEnabled`~~ **já está lá** | ✅ |
 | `FocusTrap.tsx` (122) | **só `index.ts`** | Implementação completa de focus trap, **zero uso** (Radix já faz trap nos dialogs) | ⬛ |
 | `index.ts` (4) | `App.tsx:10`, `Providers.tsx:11`, `shop/__tests__/…` | Barrel usado | ✅ |
 
@@ -1032,10 +1039,12 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 
 | Classificação | security | auth | effects | mobile | a11y | ui (custom) | Total |
 |---|---|---|---|---|---|---|---|
-| ✅ IMPLEMENTADO_TOTAL | 5 | 3 | 8 | 4 | 1 | 5 | **26** |
-| 🟨 IMPLEMENTADO_PARCIAL | 9 | 3 | 0 | 2 | 2 | 9 | **25** |
+| ✅ IMPLEMENTADO_TOTAL | 5 | 3 | 8 | 5 | 2 | 5 | **28** |
+| 🟨 IMPLEMENTADO_PARCIAL | 9 | 3 | 0 | 1 | 1 | 9 | **23** |
 | 🟦 SUGERIDO_OU_INICIADO | 0 | 0 | 0 | 2 | 0 | 1 | **3** |
 | ⬛ MORTO_OU_ABANDONADO | 2 | 1 | 0 | 7 | 2 | 3 | **15** |
+
+*(Recontado em 2026-12-13: `MobileBottomNav` e `AccessibilitySettings` subiram a ✅; 28+23+3+15 = 69 = 16+7+8+15+5+18.)*
 
 (Coluna `ui (custom)` cobre os 18 componentes não-shadcn; os 12 órfãos shadcn estão listados na seção de órfãos e não entram nesta tabela.)
 
