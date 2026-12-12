@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
-import { useMemo, useCallback } from "react";
+import { createContext, useContext, useMemo, useCallback } from "react";
 
 export type AppRole = "admin" | "manager" | "employee";
 
@@ -95,7 +95,8 @@ async function fetchRolePermissions(roleIds: string[]): Promise<PermissionInfo[]
   return Array.from(permissionsMap.values());
 }
 
-export function useRBAC(): RBACState & {
+/** Estado compartilhado do RBAC — preenchido pelo RBACProvider. */
+export type RBACStateValue = RBACState & {
   hasRole: (role: AppRole) => boolean;
   hasAnyRole: (roles: AppRole[]) => boolean;
   hasAllRoles: (roles: AppRole[]) => boolean;
@@ -104,7 +105,14 @@ export function useRBAC(): RBACState & {
   hasAllPermissions: (permissionKeys: string[]) => boolean;
   hasMinLevel: (level: number) => boolean;
   canAccess: (options: AccessCheckOptions) => boolean;
-} {
+};
+
+const RBACContext = createContext<RBACStateValue | null>(null);
+
+/** Provider do estado RBAC; usado por `components/rbac/RBACProvider`. */
+export const RBACStateContext = RBACContext;
+
+function useRBACConsulta(): RBACStateValue {
   const { user } = useAuth();
 
   // Fetch user's roles
@@ -258,7 +266,7 @@ export function useRBAC(): RBACState & {
     return requireAll ? checks.every(Boolean) : checks.some(Boolean);
   }, [hasRole, hasAllRoles, hasAnyRole, hasPermission, hasAllPermissions, hasAnyPermission, hasMinLevel, permissions]);
 
-  return {
+  return useMemo(() => ({
     roles: roleKeys,
     permissions,
     roleInfos,
@@ -276,8 +284,25 @@ export function useRBAC(): RBACState & {
     hasAllPermissions,
     hasMinLevel,
     canAccess,
-  };
+  }), [
+    roleKeys, permissions, roleInfos, permissionInfos, isLoading, isAdmin, isManager,
+    isSuperAdmin, highestLevel, hasRole, hasAnyRole, hasAllRoles, hasPermission,
+    hasAnyPermission, hasAllPermissions, hasMinLevel, canAccess,
+  ]);
 }
+
+/**
+ * Sem provider, cada chamada fazia as suas proprias consultas; com provider,
+ * todas leem o mesmo estado e as queries ficam no cache do react-query.
+ */
+export function useRBAC(): RBACStateValue {
+  const compartilhado = useContext(RBACContext);
+  // Sem provider (teste de componente isolado) cai na consulta propria.
+  const proprio = useRBACConsulta();
+  return compartilhado ?? proprio;
+}
+
+
 
 export interface AccessCheckOptions {
   requiredRole?: AppRole;

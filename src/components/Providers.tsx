@@ -14,6 +14,7 @@ import { ThemeProvider } from "@/hooks/useTheme";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { IpAccessGuard } from "@/components/IpAccessGuard";
 import { AccessibilityProvider, MotionProvider } from "@/components/accessibility";
+import { RBACProvider } from "@/components/rbac/RBACProvider";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { GlobalMessageProvider } from "@/components/GlobalMessageProvider";
 import { I18nProvider, useI18n } from "@/hooks/useI18n";
@@ -117,6 +118,9 @@ export function Providers({ children }: ProvidersProps) {
               <SoundSettingsProvider>
                 <IpAccessGuard>
                   <AuthProvider>
+                    {/* RBAC global: sem isto, cada um dos 38 useRBAC() do app
+                        fazia as proprias consultas de papel e permissao. */}
+                    <RBACProvider>
                     {/* Pede a senha de novo antes de acoes sensiveis (ex.: desativar o 2FA). */}
                     <ReauthProvider>
                       <GamificationProvider>
@@ -131,6 +135,7 @@ export function Providers({ children }: ProvidersProps) {
                         </AchievementNotificationProvider>
                       </GamificationProvider>
                     </ReauthProvider>
+                    </RBACProvider>
                   </AuthProvider>
                 </IpAccessGuard>
               </SoundSettingsProvider>
