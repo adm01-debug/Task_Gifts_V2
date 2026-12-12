@@ -1,3 +1,7 @@
+-- Versao 20261261000000 -> 20261263000000 (2026-12-12): a versao anterior colidia com
+-- `20261261000000_blocklist_aplicada_e_varredura_brute_force`, que ja estava no ledger de
+-- producao. O migrador pula versao ja registrada, entao este REVOKE nunca rodou; conferido
+-- em 2026-12-12: `has_function_privilege('anon', ...)` continuava `true` nas tres funcoes.
 -- Duas funcoes SEM chamador no app ficavam abertas para `anon` (qualquer visitante
 -- com a publishable key do bundle):
 --   * validate_api_key(text, text) -> oraculo de chave de API: devolve as
