@@ -224,6 +224,23 @@ export const rbacService = {
      });
   },
 
+  /**
+   * Matriz completa role x permissao em UMA consulta (a tela de matriz fazia
+   * `getRolePermissions` dentro de um `for` — uma request por papel).
+   */
+  async getRolePermissionsMatrix(): Promise<Record<string, Set<string>>> {
+    const { data, error } = await supabase
+      .from("role_permissions")
+      .select("role_id, permission_id");
+
+    if (error) throw error;
+    const matrix: Record<string, Set<string>> = {};
+    for (const row of (data ?? []) as { role_id: string; permission_id: string }[]) {
+      (matrix[row.role_id] ??= new Set<string>()).add(row.permission_id);
+    }
+    return matrix;
+  },
+
   async assignPermissionToRole(roleId: string, permissionId: string): Promise<void> {
     const { error } = await supabase
       .from("role_permissions")
