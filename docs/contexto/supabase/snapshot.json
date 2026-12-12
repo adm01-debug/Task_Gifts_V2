@@ -509,15 +509,15 @@
       },
       {
         "created_at": 1794660106179,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/verify-ip/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Task_Gifts_V2/deploy789/supabase/functions/verify-ip/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1796962833567,
+        "updated_at": 1797108472091,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 15
       },
       {
         "created_at": 1794660109565,
@@ -54035,9 +54035,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.log_login_attempt",
@@ -60891,6 +60895,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/_shared/blocklist.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
             },
@@ -60901,9 +60909,13 @@
             {
               "file": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.varrer_brute_force_e_bloquear"
@@ -66241,8 +66253,13 @@
       {
         "args": "p_min_falhas integer, p_janela_minutos integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "68:varredura-brute-force"
           ],

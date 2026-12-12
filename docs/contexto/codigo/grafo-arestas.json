@@ -7061,6 +7061,12 @@
    "src/components/ui/progress.tsx",
    "src/lib/format.ts"
   ],
+  "supabase/functions/_shared/blocklist.ts": [
+   "supabase/functions/_shared/clientIp.ts"
+  ],
+  "supabase/functions/_shared/blocklist_test.ts": [
+   "supabase/functions/_shared/blocklist.ts"
+  ],
   "supabase/functions/_shared/campaignPush_test.ts": [
    "supabase/functions/_shared/campaignPush.ts"
   ],
@@ -7277,6 +7283,7 @@
    "supabase/functions/trail-recommendations/recomendacoes.ts"
   ],
   "supabase/functions/verify-ip/index.ts": [
+   "supabase/functions/_shared/blocklist.ts",
    "supabase/functions/_shared/clientIp.ts"
   ],
   "supabase/functions/webhook-dispatcher/index.ts": [

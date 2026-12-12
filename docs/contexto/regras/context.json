@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "89d7e48ccf23b85d0543aceb733987008812191a",
+  "sha": "6d2e722644a164d381aa58eaf0b0a995729d3f82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 20:33 UTC",
-  "files_total": 2267,
-  "code_files": 2141,
-  "code_lines": 360843
+  "generated_at": "2026-12-12 21:20 UTC",
+  "files_total": 2270,
+  "code_files": 2144,
+  "code_lines": 361135
  },
  "version": "1.3.2",
- "facts_hash": "e0534b71d91b7041",
+ "facts_hash": "4b42070984ccd045",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 877,
+   ".ts": 879,
    ".tsx": 843,
-   ".sql": 385,
+   ".sql": 386,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -33267,6 +33267,21 @@
      "rate_limit_logs"
     ]
    },
+   "varrer_brute_force_e_bloquear": {
+    "args": "p_min_falhas INTEGER DEFAULT 10, p_janela_minutos INTEGER DEFAULT 15",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_registro RECORD; v_ips_avaliados INTEGER := 0; v_bloqueados INTEGER := 0; v_detalhe JSONB := '[]'::jsonb; BEGIN IF p_min_falhas < 1 OR p_janela_minutos < 1 THEN RAISE EXCEPTION 'p_min_falhas e p_janela_minutos precisam ser >= 1'; END IF; FOR v_registro IN SELECT ip_address, count(*) AS falhas FROM public.login_attempts WHERE error_message IS NOT NULL AND created_at > now() - make_interval(mins => p_janela_minutos) AND ip_address IS NOT NULL AND ip_address <> '0.0.0.0'::inet GROUP BY ip_address HAVING count(*) >= p_min_falhas LOOP v_ips_avaliados := v_ips_avaliados + 1; CONTINUE WHEN public.is_ip_blocked(v_registro.ip_address); PERFORM public.auto_block_ip( v_registro.ip_address, fo …",
+    "raises": [
+     "p_min_falhas e p_janela_minutos precisam ser >= 1"
+    ],
+    "tables": [
+     "login_attempts"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -38681,6 +38696,7 @@
    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+   "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
    "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql",
    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
    "supabase/tests/climate/assertions.sql",
@@ -50127,6 +50143,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "varrer_brute_force_e_bloquear",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "varrer_brute_force_e_bloquear",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "validate_api_key",
     "objkind": "function",
     "roles": "anon",
@@ -51542,6 +51574,11 @@
     "function": "grade_quiz_answer",
     "msg": "Alternativa inválida",
     "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "varrer_brute_force_e_bloquear",
+    "msg": "p_min_falhas e p_janela_minutos precisam ser >= 1",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
    }
   ],
   "seed": [],
@@ -60118,8 +60155,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 74,
-   "lines": 10235,
+   "files": 76,
+   "lines": 10408,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -60158,6 +60195,7 @@
     "webhook_subscriptions"
    ],
    "exports": [
+    "blocklist.ts: ConsultaBlocklist, ClienteRpc, ipConsultavel, consultarIpBloqueado",
     "cache.ts: getCache, setCache",
     "campaignPush.ts: CampaignPushDedupeInput, MAX_CAMPAIGN_DEDUPE_BASE, truncateCodePoints, campaignPushDedupeKey",
     "clientIp.ts: ResolvedClientIp, isValidIp, resolveClientIp, clientIpForLogging",
@@ -60196,16 +60234,15 @@
     "index.ts: emptyBodyFixtures, fixturesFor, FIXTURE_NAMES",
     "responses.ts: ResponseFixtures, responsesFor",
     "types.ts: InvalidCase, ValidCase, ContractFixtures, UUID_A, UUID_B",
-    "uxRegression.ts: LinhaDeUx, AlertaDeUx, LIMIARES, avaliarRegressaoDeUx",
-    "risk.ts: RiskLevel, PurchaseRiskSignals, RiskFactor, PurchaseRiskAssessment, DUAL_APPROVAL_THRESHOLD, clampScore"
+    "uxRegression.ts: LinhaDeUx, AlertaDeUx, LIMIARES, avaliarRegressaoDeUx"
    ],
    "docs": [
+    "blocklist.ts: Aplicação da blocklist de IPs (`public.blocked_ips`) no gate de acesso. `blocked_ips` é alimentada pelo painel administrativo e por `auto_block_ip` (força bruta). Até esta versão nenhuma camada consultava a tabela: bloquear um IP na tela não impedia nenhum acesso, e `is_ip_blocked` era uma função ór …",
+    "blocklist_test.ts: Testes Deno da aplicação da blocklist no gate de IP. Rodam no CI pelo job \"Tipos e testes das Edge Functions\"; local: `bun run test:edge`.",
     "cache.ts: Shared Cache Utility using Upstash Redis Essential for high-performance rankings and dashboards.",
     "campaignPush.ts: Chave de dedupe dos avisos de campanha de vendas. O `campaign_id` sozinho nao identifica o aviso: os marcos de 25/50/75% e a conclusao saem na mesma campanha, com o mesmo tipo, e `push_outbox.dedupe_key` e' unica — o segundo aviso seria descartado em silencio. Por isso a chave usa a identidade do av …",
     "campaignPush_test.ts: Testes Deno da chave de dedupe dos avisos de campanha. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
-    "rate-limit.ts: Shared Rate Limiting Utility using Upstash Redis Recommended for high-traffic or sensitive Edge Functions.",
-    "rate-limit_test.ts: Testes Deno do limitador compartilhado. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
-    "rate-limiter.ts: Hybrid Rate Limiter for Supabase Edge Functions Uses Upstash Redis for global consistency, falls back to in-memory for performance/offline. ATENÇÃO: `checkRateLimit` é assíncrona. Chamar sem `await` faz `result.allowed` ser `undefined`, o que bloqueia 100% do tráfego com 429."
+    "rate-limit.ts: Shared Rate Limiting Utility using Upstash Redis Recommended for high-traffic or sensitive Edge Functions."
    ],
    "deps": [
     "https:",
@@ -60217,6 +60254,8 @@
    ],
    "imports_modules": [],
    "file_list": [
+    "supabase/functions/_shared/blocklist.ts",
+    "supabase/functions/_shared/blocklist_test.ts",
     "supabase/functions/_shared/cache.ts",
     "supabase/functions/_shared/campaignPush.ts",
     "supabase/functions/_shared/campaignPush_test.ts",
@@ -60295,8 +60334,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 361,
-   "lines": 49604,
+   "files": 362,
+   "lines": 49723,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64195,6 +64234,9 @@
    ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "is_ip_blocked": [
+    "supabase/functions/_shared/blocklist.ts"
    ],
    "is_ip_whitelisted": [
     "src/services/ipWhitelistService.ts"
@@ -71408,6 +71450,14 @@
     "text": "* Cria ou atualiza a apuração de uma anomalia (somente administradores). */"
    },
    {
+    "file": "supabase/functions/_shared/blocklist.ts",
+    "text": "TypeScript a regra de expiração/permanência."
+   },
+   {
+    "file": "supabase/functions/_shared/blocklist.ts",
+    "text": "* Cliente mínimo aceito: só a RPC é usada, o que também facilita o teste. */"
+   },
+   {
     "file": "supabase/functions/_shared/campaignPush.ts",
     "text": "* Limite da base antes do sufixo: 150 + ':' + uuid (36) = 187 caracteres. */"
    },
@@ -71686,6 +71736,14 @@
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
     "text": "Qualquer falha do provedor (chave invalida, modelo descontinuado, limite,"
+   },
+   {
+    "file": "supabase/functions/verify-ip/index.ts",
+    "text": "bloqueado por força bruta ou pelo painel não pode ser liberado por estar"
+   },
+   {
+    "file": "supabase/functions/verify-ip/index.ts",
+    "text": "Indisponibilidade da consulta não pode travar o acesso de toda a base"
    },
    {
     "file": "supabase/functions/webhook-dispatcher/index.ts",
@@ -130390,6 +130448,21 @@
      "rate_limit_logs"
     ]
    },
+   "varrer_brute_force_e_bloquear": {
+    "args": "p_min_falhas INTEGER DEFAULT 10, p_janela_minutos INTEGER DEFAULT 15",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_registro RECORD; v_ips_avaliados INTEGER := 0; v_bloqueados INTEGER := 0; v_detalhe JSONB := '[]'::jsonb; BEGIN IF p_min_falhas < 1 OR p_janela_minutos < 1 THEN RAISE EXCEPTION 'p_min_falhas e p_janela_minutos precisam ser >= 1'; END IF; FOR v_registro IN SELECT ip_address, count(*) AS falhas FROM public.login_attempts WHERE error_message IS NOT NULL AND created_at > now() - make_interval(mins => p_janela_minutos) AND ip_address IS NOT NULL AND ip_address <> '0.0.0.0'::inet GROUP BY ip_address HAVING count(*) >= p_min_falhas LOOP v_ips_avaliados := v_ips_avaliados + 1; CONTINUE WHEN public.is_ip_blocked(v_registro.ip_address); PERFORM public.auto_block_ip( v_registro.ip_address, fo …",
+    "raises": [
+     "p_min_falhas e p_janela_minutos precisam ser >= 1"
+    ],
+    "tables": [
+     "login_attempts"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -132091,6 +132164,11 @@
     "function": "grade_quiz_answer",
     "msg": "Alternativa inválida",
     "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "varrer_brute_force_e_bloquear",
+    "msg": "p_min_falhas e p_janela_minutos precisam ser >= 1",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
    }
   ],
   "db_generated": [
@@ -138370,6 +138448,7 @@
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+   "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
   ],
   "security_definer_fns": [
@@ -138674,6 +138753,7 @@
    "user_wants_push_notification",
    "validate_api_key",
    "validate_reset_token",
+   "varrer_brute_force_e_bloquear",
    "verify_certificate",
    "war_hook_attendance",
    "war_hook_kudos",
@@ -149885,6 +149965,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "varrer_brute_force_e_bloquear",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "varrer_brute_force_e_bloquear",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
    },
    {
     "kind": "revoke",
@@ -194729,6 +194825,29 @@
    ],
    "doc": "Validators for the application"
   },
+  "supabase/functions/_shared/blocklist.ts": {
+   "path": "supabase/functions/_shared/blocklist.ts",
+   "lines": 54,
+   "exports": [
+    "interface ConsultaBlocklist",
+    "interface ClienteRpc",
+    "function ipConsultavel",
+    "function consultarIpBloqueado"
+   ],
+   "rpc": [
+    "is_ip_blocked"
+   ],
+   "rule_comments": [
+    "TypeScript a regra de expiração/permanência.",
+    "* Cliente mínimo aceito: só a RPC é usada, o que também facilita o teste. */"
+   ],
+   "doc": "Aplicação da blocklist de IPs (`public.blocked_ips`) no gate de acesso. `blocked_ips` é alimentada pelo painel administrativo e por `auto_block_ip` (força bruta). Até esta versão nenhuma camada consultava a tabela: bloquear um IP na tela não impedia nenhum acesso, e `is_ip_blocked` era uma função ór …"
+  },
+  "supabase/functions/_shared/blocklist_test.ts": {
+   "path": "supabase/functions/_shared/blocklist_test.ts",
+   "lines": 78,
+   "doc": "Testes Deno da aplicação da blocklist no gate de IP. Rodam no CI pelo job \"Tipos e testes das Edge Functions\"; local: `bun run test:edge`."
+  },
   "supabase/functions/_shared/cache.ts": {
    "path": "supabase/functions/_shared/cache.ts",
    "lines": 43,
@@ -198149,8 +198268,12 @@
   },
   "supabase/functions/verify-ip/index.ts": {
    "path": "supabase/functions/verify-ip/index.ts",
-   "lines": 162,
+   "lines": 203,
    "tables": [
+    {
+     "table": "ip_access_logs",
+     "op": "insert"
+    },
     {
      "table": "ip_whitelist",
      "op": "select"
@@ -198184,6 +198307,10 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "bloqueado por força bruta ou pelo painel não pode ser liberado por estar",
+    "Indisponibilidade da consulta não pode travar o acesso de toda a base"
    ],
    "uses_service_role": true
   },
@@ -200136,6 +200263,11 @@
    "lines": 128,
    "uses_service_role": true
   },
+  "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql": {
+   "path": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+   "lines": 119,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql": {
    "path": "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql",
    "lines": 37
@@ -200262,10 +200394,23 @@
   }
  },
  "git": {
-  "sha": "89d7e48ccf23b85d0543aceb733987008812191a",
+  "sha": "6d2e722644a164d381aa58eaf0b0a995729d3f82",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6d2e722",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "supabase/functions/_shared/blocklist.ts",
+     "supabase/functions/_shared/blocklist_test.ts",
+     "supabase/functions/verify-ip/index.ts",
+     "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
+    ]
+   },
    {
     "sha": "89d7e48",
     "date": "2026-12-12",
@@ -200604,17 +200749,6 @@
     "files": [
      "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql"
     ]
-   },
-   {
-    "sha": "c0cbc67",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -200645,6 +200779,22 @@
    [
     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
     2
+   ],
+   [
+    "supabase/functions/_shared/blocklist.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/blocklist_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/verify-ip/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+    1
    ],
    [
     "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
@@ -200680,22 +200830,6 @@
    ],
    [
     "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
-    1
-   ],
-   [
-    "docs/estado/05-edge-functions.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/rate-limiter.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/rate-limiter_test.ts",
     1
    ]
   ]

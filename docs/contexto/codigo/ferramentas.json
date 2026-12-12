@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1718)",
-   "SQL (385)",
+   "TypeScript (1720)",
+   "SQL (386)",
    "Markdown (68)",
    "JavaScript (28)",
    "JSON (16)",
@@ -1050,6 +1050,7 @@
   "rpcs_de_autorizacao": [
    "admin_profile_directory",
    "has_role",
+   "is_ip_blocked",
    "is_ip_whitelisted",
    "rbac_set_role_permissions",
    "rbac_set_user_roles",

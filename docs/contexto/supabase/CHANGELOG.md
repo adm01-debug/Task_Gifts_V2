@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 21:15 UTC
+
+- **edge functions** alterado (1): `verify-ip`
+- **functions** alterado (3): `public.auto_block_ip(p_ip_address inet, p_reason text, p_block_type text, p_duration_minutes integer)`, `public.is_ip_blocked(p_ip_address inet)`, `public.varrer_brute_force_e_bloquear(p_min_falhas integer, p_janela_minutos integer)`
+
 ## 2026-12-12 20:34 UTC
 
 - **functions** alterado (3): `public.is_country_allowed(p_country_code character varying)`, `public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)`, `public.validate_api_key(p_api_key text, p_api_secret text)`

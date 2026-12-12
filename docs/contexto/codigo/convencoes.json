@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)",
    "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)",
    "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)",
    "perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)",
-   "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)",
-   "fix(db): corrige versao duplicada da migration de alerta de webhook (#780)"
+   "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

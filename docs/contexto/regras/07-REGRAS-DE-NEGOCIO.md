@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89d7e48ccf` · branch `main` · 2026-12-12 20:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d2e722644` · branch `main` · 2026-12-12 21:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1037,6 +1037,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `grade_quiz_answer` | Não autenticado | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `grade_quiz_answer` | Pergunta inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `grade_quiz_answer` | Alternativa inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `varrer_brute_force_e_bloquear` | p_min_falhas e p_janela_minutos precisam ser >= 1 | `supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4656,4 +4657,4 @@ _nenhum item encontrado_
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +169 linhas — lista completa em `context.json` | |
+| … +173 linhas — lista completa em `context.json` | |

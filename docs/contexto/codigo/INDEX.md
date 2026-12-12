@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89d7e48ccf23b85d0543aceb733987008812191a` (2026-12-12T17:04:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d2e722644a164d381aa58eaf0b0a995729d3f82` (2026-12-12T17:26:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1718), SQL (385), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1720), SQL (386), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2256 |
-| arquivos_codigo | 1750 |
-| linhas_codigo | 305741 |
+| arquivos_total | 2259 |
+| arquivos_codigo | 1752 |
+| linhas_codigo | 305914 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 180 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 361 |
-| cron_jobs | 42 |
+| migrations | 362 |
+| cron_jobs | 43 |
 | testes | 604 |
 | workflows | 7 |
 | scripts | 45 |
@@ -267,6 +267,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sla_breach_weekly_check` 0 8 * * 1 (20260712222009_147eee74-b689-46b7-b92b-d903d1e4754b.sql)
 - `sla-breach-weekly-check` 0 8 * * 1 (20261228120000_cron_jobs_e_leaderboard_cache.sql)
 - `update-certification-statuses` 0 6 * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
+- `varredura-brute-force` */15 * * * * (20261261000000_blocklist_aplicada_e_varredura_brute_force.sql)
 - `webhook-health-monitor-every-15min` */15 * * * * (20260712194718_bff07c8c-5744-4682-bba1-33f9ca2a1ecb.sql)
 - `webhook-sla-daily-check` 0 4 * * * (20260712203117_fac39bdd-c966-4e9e-96f4-feee404f2a82.sql)
 - `weekly-analyze` 0 2 * * 0 (20261228120000_cron_jobs_e_leaderboard_cache.sql)
@@ -302,13 +303,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14552 nós · 38521 arestas · 1042 comunidades · grafo do commit `89d7e48c`
-- comunidades maiores: lucide-react (419), button.tsx (314), vitest (249), badge.tsx (179), react (168), MobileDrawer.tsx (135), client.ts (135), ref_node_fs (131), cn (126), LuckyWheelWindowComparison.tsx (125), NotificationCenter.tsx (113), AccessibilityProvider.tsx (106)
+- 14563 nós · 38543 arestas · 1051 comunidades · grafo do commit `6d2e7226`
+- comunidades maiores: lucide-react (388), button.tsx (318), badge.tsx (228), react (204), client.ts (181), vitest (176), useAuth (152), loggingService.ts (139), cn (137), AdminPanel.tsx (131), utils.ts (129), Shop.tsx (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (50)
+- docs/estado/02-componentes.md (51)
 - docs/estado/03-hooks-services-lib.md (36)
 - src/App.tsx (16)
 - src/integrations/supabase/types.ts (14)
@@ -321,8 +322,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/Auth.tsx (8)
 - src/pages/Checkins.tsx (8)
 - src/pages/Profile.tsx (8)
-- src/pages/Shop.tsx (8)
 - src/services/leaguesService.ts (8)
+- src/services/missionsService.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -395,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `6d2e722` fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)
 - 2026-12-12 `89d7e48` fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)
 - 2026-12-12 `c0c5ec7` fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)
 - 2026-12-12 `c6a0639` perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)
@@ -409,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `459c321` docs: revalida orfaos de 02-componentes contra o codigo atual (#772)
 - 2026-12-12 `de198b0` feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)
 - 2026-12-12 `4f4b4b2` feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)
-- 2026-12-12 `095516e` docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
