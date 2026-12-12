@@ -22,6 +22,7 @@ import type { TrailModule, ModuleProgress } from "@/services/trailsService";
 import { PageShell } from "@/components/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import ModuleViewer from "@/components/lms/ModuleViewer";
+import { useFlow } from "@/hooks/useFlow";
 import { Spinner } from "@/components/ui/spinner";
 
 const contentTypeConfig = {
@@ -148,6 +149,8 @@ export default function TrailDetail() {
   const enrollMutation = useEnrollInTrail();
   const startModuleMutation = useStartModule();
   const completeModuleMutation = useCompleteModule();
+  // Etapa 199: funil da trilha — do modulo aberto ate' a conclusao gravada.
+  const funilDaTrilha = useFlow("trilha_modulo");
 
   // Modulo aberto e estado da URL (?modulo=id): Voltar do sistema fecha o
   // viewer, recarregar reabre o mesmo modulo e links de "continuar" funcionam.
@@ -205,9 +208,11 @@ export default function TrailDetail() {
   const handleModuleClick = async (module: TrailModule) => {
     if (startModuleMutation.isPending) return;
     setAbrindoModuloId(module.id);
+    funilDaTrilha.start();
     try {
       await startModuleMutation.mutateAsync(module.id);
     } catch (erro) {
+      funilDaTrilha.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
       toast.error("Não foi possível abrir o módulo. Tente novamente.");
       console.error("Falha ao iniciar módulo", erro);
       return;
@@ -228,16 +233,25 @@ export default function TrailDetail() {
     if (completeModuleMutation.isPending) return;
 
     const module = trail.modules.find(m => m.id === activeModuleId);
-    if (!module) return;
+    if (!module) {
+      funilDaTrilha.fail("modulo_ausente");
+      return;
+    }
 
-    await completeModuleMutation.mutateAsync({
-      moduleId: activeModuleId,
-      score,
-      xpReward: module.xp_reward,
-      trailId: trail.id,
-      totalModules,
-      completedModules,
-    });
+    try {
+      await completeModuleMutation.mutateAsync({
+        moduleId: activeModuleId,
+        score,
+        xpReward: module.xp_reward,
+        trailId: trail.id,
+        totalModules,
+        completedModules,
+      });
+    } catch (erro) {
+      funilDaTrilha.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
+      throw erro;
+    }
+    funilDaTrilha.done();
 
     fecharViewer();
 

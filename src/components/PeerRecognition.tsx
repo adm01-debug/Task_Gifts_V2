@@ -23,6 +23,7 @@ import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { kudosMessageSchema } from "@/lib/validations";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
+import { useFlow } from "@/hooks/useFlow";
 import type { KudosBadge } from "@/services/kudosService";
 
 interface GiveKudosFormProps {
@@ -31,6 +32,8 @@ interface GiveKudosFormProps {
 
 const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSuccess }, ref) => {
   const { user } = useAuth();
+  // Etapa 199: funil do kudos — do envio ate' o reconhecimento publicado.
+  const funilDoKudos = useFlow("kudos");
   const { data: badges = [] } = useKudosBadges();
   const { data: profiles = [] } = useProfiles();
   
@@ -80,6 +83,7 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
     };
     // Duplo toque nao pode publicar dois kudos: o flag fecha a janela antes do render.
     enviandoRef.current = true;
+    funilDoKudos.start();
     giveKudos.mutate(ultimoEnvio.current, {
       onSettled: () => { enviandoRef.current = false; },
       onSuccess: () => {
@@ -87,10 +91,15 @@ const GiveKudosForm = forwardRef<HTMLDivElement, GiveKudosFormProps>(({ onSucces
         setSelectedBadge(null);
         setSelectedUser(null);
         setMessage("");
+        funilDoKudos.done();
         onSuccess();
       },
+      // Sem isto, falha no envio contava como abandono no funil.
+      onError: (erro: unknown) => {
+        funilDoKudos.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
+      },
     });
-  }, [user?.id, selectedUser, selectedName, message, selectedBadge?.id, giveKudos, onSuccess, validateMessage]);
+  }, [user?.id, selectedUser, selectedName, message, selectedBadge?.id, giveKudos, onSuccess, validateMessage, funilDoKudos]);
 
   return (
     <div ref={ref} className="space-y-4">

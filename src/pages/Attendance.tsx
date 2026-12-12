@@ -17,6 +17,7 @@ import { TeamAttendanceCard } from "@/components/attendance/TeamAttendanceCard";
  import { PageShell } from "@/components/navigation";
  import { useIsMobile } from "@/hooks/use-mobile";
  import { MobilePageLayout } from "@/components/mobile";
+import { useFlow } from "@/hooks/useFlow";
 import { format, parseISO, startOfMonth, endOfMonth, eachDayOfInterval, isWeekend } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useState, useMemo } from "react";
@@ -30,6 +31,8 @@ const Attendance = () => {
   const { data: settings } = useAttendanceSettings();
   const checkIn = useCheckIn();
   const checkOut = useCheckOut();
+  // Etapa 199: funil do ponto — do clique no Check-in ate' o registro gravado.
+  const funilDoPonto = useFlow("ponto");
 
   const monthlyStats = useMemo(() => {
     if (!recentRecords) return { punctual: 0, late: 0, absent: 0, total: 0, punctualityRate: 0 };
@@ -101,7 +104,15 @@ const Attendance = () => {
               <div className="flex gap-2">
                 <Button
                   className="flex-1"
-                  onClick={() => checkIn.mutate()}
+                  onClick={() => {
+                    funilDoPonto.start();
+                    checkIn.mutate(undefined, {
+                      onSettled: (_resultado, erro) => {
+                        if (erro) funilDoPonto.fail(erro instanceof Error ? erro.message.slice(0, 80) : "desconhecido");
+                        else funilDoPonto.done();
+                      },
+                    });
+                  }}
                   disabled={!!todayRecord?.check_in || isOffline}
                   aria-describedby={isOffline ? avisoOfflineId : undefined}
                   title={isOffline ? "Sem conexão — registre quando a internet voltar" : undefined}

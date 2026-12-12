@@ -91,7 +91,7 @@ export async function registrarFaseDoFluxo({ flow, phase, step }: RegistroDeFlux
   }
 }
 
-interface ResumoDeFluxo {
+export interface ResumoDeFluxo {
   fluxo: Fluxo;
   iniciados: number;
   concluidos: number;

@@ -18,6 +18,7 @@ import { useNavigationGuardContext } from "@/contexts/NavigationGuardContext";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { useDraftAutosave } from "@/hooks/useDraftAutosave";
+import { useFlow } from "@/hooks/useFlow";
 import { useUnsavedChanges } from "@/hooks/useUnsavedChanges";
 import { questFormSchema } from "@/lib/validations";
 
@@ -87,6 +88,8 @@ export default function QuestBuilder() {
   const { data: quest, isLoading: isLoadingQuest, error: questError } = useQuest(editId ?? "");
   const createQuest = useCreateQuest();
   const updateQuest = useUpdateQuest();
+  // Etapa 199: funil da criacao de quest — do Salvar ate' a quest gravada.
+  const funilDaMissao = useFlow("missao_criar");
   const hydratedIdRef = useRef<string | null>(null);
   const navegacaoTimer = useRef<number | undefined>(undefined);
 
@@ -342,7 +345,9 @@ export default function QuestBuilder() {
       if (editId) {
         await updateQuest.mutateAsync({ id: editId, updates: fields, steps: mappedSteps });
       } else {
+        funilDaMissao.start();
         const created = await createQuest.mutateAsync({ quest: { ...fields, created_by: user.id }, steps: mappedSteps });
+        funilDaMissao.done();
         criadaId = created.id;
         // Promove a p\u00e1gina para modo edi\u00e7\u00e3o: sem isso, cada novo clique em salvar criaria outro rascunho.
         // Com "Salvar e criar outro" a pagina volta a ser "nova quest" logo depois.
@@ -359,6 +364,7 @@ export default function QuestBuilder() {
       else if (!opcoes?.manterAberto) { navegacaoTimer.current = window.setTimeout(() => setSaveSuccess(false), 1500); }
       return true;
     } catch (err: unknown) {
+      funilDaMissao.fail(err instanceof Error ? err.message.slice(0, 80) : "desconhecido");
       logger.apiError('handleSave', err, 'QuestBuilder');
       if (criadaId && !opcoes?.manterAberto) {
         hydratedIdRef.current = criadaId;
