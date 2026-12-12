@@ -352,3 +352,28 @@ em produção. Confirma pela via de runtime o achado estático de `auditService.
    `ESTADO_ATUAL.md`, e se perderam na paráfrase curta.
 5. **Fui conservador demais em uma marcação `NAO_VERIFICADO`** que era verificável.
 6. **Herdei números de subagente sem recontar** (17 chamadas, ~9.500 linhas, 19 functions).
+
+---
+
+## 8. Errata 2026-12-12 — documentos superados por trabalho concluído
+
+Documentos que este repositório ainda carrega mas cujo conteúdo já não corresponde à produção.
+Mantidos como registro histórico; o estado válido é o das errata abaixo.
+
+| Documento | Afirmação antiga | Estado real em 2026-12-12 | Evidência |
+|---|---|---|---|
+| `docs/prod-readiness.md` (atualização de 2026-11-28) | `migrate-helper` vaza `service_role`/`db_url` — **incidente ABERTO** | **Fechado.** A função foi apagada de produção: `GET /functions/v1/migrate-helper?action=credentials` responde **404**. Registro do fechamento em `docs/pendencias/_ordem.md` | `curl -o /dev/null -w "%{http_code}"` -> `404` |
+| `docs/prod-readiness.md` | secret `SUPABASE_ACCESS_TOKEN` morto — `Management API 401: Invalid access token`, impede migration e snapshot | **Resolvido.** `db-migrate.yml` verde em 2026-12-09 (run `48370134566`, `mode=check`) e a Management API respondeu **200** nesta rodada ao listar as edge functions do projeto | `gh run list --workflow db-migrate.yml`; `GET /v1/projects/<ref>/functions` |
+| `docs/estado/05-edge-functions.md`, linha `churn-prediction` | "Sem checagem de papel: qualquer usuário autenticado recebe e-mail + métricas de todos os colegas" | **Falso.** `churn-prediction/index.ts:40-53` consulta `user_roles` depois do `verifyUser` e devolve **403** para quem não for `admin`/`manager`. Corrigido na própria tabela (com `~~tachado~~` + nota) | `grep -n "Somente admins e gestores" supabase/functions/churn-prediction/index.ts` |
+| `docs/estado/02-componentes.md`, linha `admin/OrganizationSettings.tsx` | "Grava HSL mas relê no `<input type="color">` → cores nunca reaparecem após salvar" | **Falso.** `toHexColor` normaliza HSL/hex ao carregar (`OrganizationSettings.tsx:67-69`) e no botão "Reverter" (`:324-326`); teste `src/test/colorContrastRoundTrip.test.ts` | `grep -n toHexColor src/components/admin/OrganizationSettings.tsx` |
+| `docs/estado/02-componentes.md`, linha 1034 (parágrafo de linhas mortas) | `FocusTrap` (122 ln) "ainda só exportado por `accessibility/index.ts:3`", contado como código morto | **Falso e contraditório com a linha 917 do mesmo documento.** `FocusTrap` envolve `DialogContent`, `AlertDialogContent` e `SheetContent` (`ui/dialog.tsx:7,95`, `ui/alert-dialog.tsx:7,66`, `ui/sheet.tsx:8,83`) com regressão em `src/test/focusTrapNosOverlays.test.tsx`; e `GestureHandler` (206 ln) é usado por `TrailDependencyTree.tsx:14,398` com `gestureHandlerPinch.test.tsx`. Parágrafo corrigido; números por diretório passam a vir só da tabela de classificação | `git grep -n FocusTrap origin/main -- src`; `git grep -n GestureHandler origin/main -- src` |
+| `docs/estado/04-dados-e-runtime.md` §5 | `close-expired-campaigns` "job removido" e `update-profile-name-daily` "dado continua corrompido, PR #743 aguardando o dono" | **Impreciso/desatualizado.** O job `close-expired-campaigns` **não foi removido**: segue em `cron.job` (jobid 5, `30 * * * *`) e as 5 últimas execuções são `succeeded` — foi a *função* que mudou, não a agenda. E a #743 foi mergeada em 2026-12-12 (`7cf87c10`): `display_name` é `Abner Pereira` e não existe job com `%profile%` no nome | `SELECT jobid, jobname, command FROM cron.job WHERE jobid IN (3,21)`; `SELECT status, start_time FROM cron.job_run_details WHERE jobid=5 ORDER BY start_time DESC LIMIT 5`; `SELECT display_name FROM profiles WHERE id='69cd2b25-…'` |
+| `docs/estado/04-dados-e-runtime.md` §6 | "o ambiente **NÃO nasce** do repositório": sem `supabase_migrations.schema_migrations`, 0 migrations rastreadas, drift de tabelas/funções/políticas, `config.toml` com `project_id` de outro projeto | **Superado em 2026-12-09 e corrigido.** `schema_migrations` existe com **361** linhas (todas as migrations do repo) desde que o `db-migrate.yml mode=check` passou a rodar verde a cada PR; produção medida em 2026-12-14: 243 tabelas, 348 funções, 535 políticas em `public`; `supabase/config.toml:1` já é `project_id = "eidsaqymojyuhprobfpn"`. Só uma migration do repo ainda não está aplicada, e ela está na PR #784 | `SELECT count(*) FROM supabase_migrations.schema_migrations` (361); `SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'` (243) |
+| `docs/estado/05-edge-functions.md`, linha `admin-alerts` | `useAdminAlerts` "bloqueado pela allowlist vazia" | **Falso.** `admin-alerts` está no `VITE_DEPLOYED_EDGE_FUNCTIONS` do bundle publicado desde 2026-12-09 (§3 do próprio documento); o painel chama a função de verdade | bundle `requestId-*.js`, `new Set(...)` listado no §3 |
+
+## 9. Triagem do backlog herdado
+
+Os 29 itens abertos nos chats arquivados de 2026-12-02 (`~/projetos/_docs/passagem/Task_Gifts_V2-BACKLOG-HERDADO.md`)
+foram triados um por um com evidência: ver `docs/pendencias/backlog-herdado-02-12.md`.
+Resultado: 22 itens já implementados, 6 obsoletos (outro repositório/sistema ou passo de processo),
+1 pendente por depender do ambiente da máquina do dono.
