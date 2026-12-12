@@ -43,6 +43,7 @@ $$;
 -- (a checagem interna de papel admin é a guarda real).
 REVOKE ALL ON FUNCTION public.rbac_set_user_roles(UUID, public.app_role[]) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.rbac_set_user_roles(UUID, public.app_role[]) TO authenticated;
+REVOKE ALL ON FUNCTION public.rbac_set_user_roles(UUID, public.app_role[]) FROM anon;
 
 -- ──────────────────────────────────────────────────────────────────────────────
 -- 2. rbac_set_role_permissions
@@ -76,3 +77,10 @@ $$;
 
 REVOKE ALL ON FUNCTION public.rbac_set_role_permissions(UUID, UUID[]) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.rbac_set_role_permissions(UUID, UUID[]) TO authenticated;
+REVOKE ALL ON FUNCTION public.rbac_set_role_permissions(UUID, UUID[]) FROM anon;
+-- ──────────────────────────────────────────────────────────────────────────────
+-- Aplicacao em producao (2026-12-12): HTTP 201 via Management API.
+-- Medido em pg_proc.proacl: rbac_set_user_roles e rbac_set_role_permissions
+-- ficaram com postgres, authenticated e service_role. O Supabase concede anon
+-- por ALTER DEFAULT PRIVILEGES, por isso o REVOKE explicito de anon acima.
+-- ──────────────────────────────────────────────────────────────────────────────
