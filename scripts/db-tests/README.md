@@ -29,6 +29,14 @@ scripts/db-tests/rodar.sh supabase/migrations/20261232030000_progresso_de_trilha
                           scripts/db-tests/progresso-de-trilha.sql esquema-ponto-e-trilha.sql
 ```
 
+Forjas críticas da economia (penalidade, vitrine de perfis, tabelas de jogo, duelos,
+memória, raspadinha e desafios semanais):
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql \
+                          scripts/db-tests/forjas-criticas.sql esquema-forjas-criticas.sql
+```
+
 Cada arquivo de teste termina em `=== TODOS OS CASOS PASSARAM ===`; qualquer caso
 que falhe aborta com `FALHOU: ...` por causa do `\set ON_ERROR_STOP on`.
 
