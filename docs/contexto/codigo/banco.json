@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 356,
+ "migrations": 357,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -412,6 +412,8 @@
   "push_quiet_hours_until",
   "quiz_fifty_fifty",
   "raise_lucky_wheel_window_alerts",
+  "rbac_set_role_permissions",
+  "rbac_set_user_roles",
   "recalc_campaign_progress",
   "recalc_campaign_teams",
   "refresh_weekly_challenges",
@@ -34718,6 +34720,16 @@
   },
   {
    "nome": "quiz_fifty_fifty",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rbac_set_role_permissions",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "rbac_set_user_roles",
    "definida": true,
    "usada_em": 1
   },

@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13521,
+   "linhas": 13529,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8162,7 +8162,7 @@
     "rbacService"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 385,
    "tabelas": [
     "permissions",
     "profiles",
@@ -8171,7 +8171,9 @@
     "user_roles"
    ],
    "rpcs": [
-    "admin_profile_directory"
+    "admin_profile_directory",
+    "rbac_set_role_permissions",
+    "rbac_set_user_roles"
    ],
    "edges": [],
    "env": [],

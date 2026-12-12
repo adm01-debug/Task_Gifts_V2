@@ -277,6 +277,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261122140000 | [acknowledge_security_digest](migrations/20261122140000_acknowledge_security_digest.sql) | 3 |
 | 20261123000000 | [create_goal_templates](migrations/20261123000000_create_goal_templates.sql) | 14 |
 | 20261123180000 | [climate_survey_engine](migrations/20261123180000_climate_survey_engine.sql) | 0 |
+| 20261211170000 | [rbac_set_roles_permissoes_atomico](migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql) | 9 |
 | 20261212080000 | [session_logs_insert_policy](migrations/20261212080000_session_logs_insert_policy.sql) | 3 |
 | 20261218000000 | [profiles_economia_rpcs](migrations/20261218000000_profiles_economia_rpcs.sql) | 18 |
 | 20261220000000 | [fix_sre_rpcs_and_dispatch_trigger](migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql) | 8 |

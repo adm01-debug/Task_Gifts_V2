@@ -60365,7 +60365,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 155,
+          "code_total_files": 156,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -62445,8 +62445,13 @@
       {
         "args": "p_role_id uuid, p_permission_ids uuid[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/rbacService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62475,8 +62480,13 @@
       {
         "args": "p_user_id uuid, p_roles app_role[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/rbacService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -86051,6 +86061,12 @@
         "name": "climate_survey_engine",
         "statements": null,
         "version": "20261123180000"
+      },
+      {
+        "name": "rbac_set_roles_permissoes_atomico",
+        "statements": 9,
+        "statements_sha": "9032f91f040c95e8",
+        "version": "20261211170000"
       },
       {
         "name": "session_logs_insert_policy",

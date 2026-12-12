@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f06795a88f484f070b4cfc350b8d23d5fc4b2cb",
+  "sha": "b9f7185856fa64bca672a3e85a39afb96a2f11b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 12:32 UTC",
-  "files_total": 2246,
-  "code_files": 2120,
-  "code_lines": 358720
+  "generated_at": "2026-12-12 12:46 UTC",
+  "files_total": 2247,
+  "code_files": 2121,
+  "code_lines": 358793
  },
  "version": "1.3.2",
- "facts_hash": "b82614178716b5b0",
+ "facts_hash": "d8280dfd57072b0a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 873,
    ".tsx": 831,
-   ".sql": 380,
+   ".sql": 381,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -31761,6 +31761,38 @@
      "v_status"
     ]
    },
+   "rbac_set_user_roles": {
+    "args": "p_user_id UUID, p_roles public.app_role[]",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Permissão negada: apenas administradores podem alterar papéis de usuário.' USING ERRCODE = '42501'; END IF; DELETE FROM public.user_roles WHERE user_id = p_user_id; IF array_length(p_roles, 1) IS NOT NULL THEN INSERT INTO public.user_roles (user_id, role) SELECT p_user_id, r FROM unnest(p_roles) AS r; END IF; END;",
+    "raises": [
+     "Permissão negada: apenas administradores podem alterar papéis de usuário."
+    ],
+    "tables": [
+     "unnest",
+     "user_roles"
+    ]
+   },
+   "rbac_set_role_permissions": {
+    "args": "p_role_id UUID, p_permission_ids UUID[]",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Permissão negada: apenas administradores podem alterar permissões de papel.' USING ERRCODE = '42501'; END IF; DELETE FROM public.role_permissions WHERE role_id = p_role_id; IF array_length(p_permission_ids, 1) IS NOT NULL THEN INSERT INTO public.role_permissions (role_id, permission_id) SELECT p_role_id, pid FROM unnest(p_permission_ids) AS pid; END IF; END;",
+    "raises": [
+     "Permissão negada: apenas administradores podem alterar permissões de papel."
+    ],
+    "tables": [
+     "role_permissions",
+     "unnest"
+    ]
+   },
    "spend_coins": {
     "args": "p_user_id uuid, p_amount integer",
     "returns": "TABLE (id uuid, coins integer)",
@@ -38536,6 +38568,7 @@
    "supabase/migrations/20261122140000_acknowledge_security_digest.sql",
    "supabase/migrations/20261123000000_create_goal_templates.sql",
    "supabase/migrations/20261123180000_climate_survey_engine.sql",
+   "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
    "supabase/migrations/20261212080000_session_logs_insert_policy.sql",
    "supabase/migrations/20261218000000_profiles_economia_rpcs.sql",
    "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql",
@@ -46359,6 +46392,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "rbac_set_user_roles",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rbac_set_user_roles",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_user_roles",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_role_permissions",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rbac_set_role_permissions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_role_permissions",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "add_xp",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -50644,6 +50725,16 @@
     "function": "climate_submit_response",
     "msg": "required question missing",
     "src": "supabase/migrations/20261123180000_climate_survey_engine.sql"
+   },
+   {
+    "function": "rbac_set_user_roles",
+    "msg": "Permissão negada: apenas administradores podem alterar papéis de usuário.",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "function": "rbac_set_role_permissions",
+    "msg": "Permissão negada: apenas administradores podem alterar permissões de papel.",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
    },
    {
     "function": "spend_coins",
@@ -58913,7 +59004,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13577,
+   "lines": 13585,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -59269,7 +59360,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 23866,
+   "lines": 23844,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60016,8 +60107,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 356,
-   "lines": 49294,
+   "files": 357,
+   "lines": 49381,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -61557,9 +61648,6 @@
     "delete": [
      "src/services/permissionsService.ts",
      "src/services/rbacService.ts"
-    ],
-    "ref": [
-     "src/services/rbacService.ts"
     ]
    },
    "roles": {
@@ -61970,9 +62058,6 @@
     "delete": [
      "src/hooks/useAdminUsers.ts",
      "src/services/permissionsService.ts",
-     "src/services/rbacService.ts"
-    ],
-    "ref": [
      "src/services/rbacService.ts"
     ]
    },
@@ -63990,6 +64075,12 @@
    ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "rbac_set_role_permissions": [
+    "src/services/rbacService.ts"
+   ],
+   "rbac_set_user_roles": [
+    "src/services/rbacService.ts"
    ],
    "recalc_campaign_teams": [
     "src/services/campaignTeamsService.ts"
@@ -71049,6 +71140,10 @@
    {
     "file": "src/services/quizQuestionsService.ts",
     "text": "* Corrige a resposta no servidor e devolve o gabarito somente após o envio. */"
+   },
+   {
+    "file": "src/services/rbacService.ts",
+    "text": "ficava sem permissão alguma (janela entre as duas operações)."
    },
    {
     "file": "src/services/rbacService.ts",
@@ -128336,6 +128431,38 @@
      "v_status"
     ]
    },
+   "rbac_set_user_roles": {
+    "args": "p_user_id UUID, p_roles public.app_role[]",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Permissão negada: apenas administradores podem alterar papéis de usuário.' USING ERRCODE = '42501'; END IF; DELETE FROM public.user_roles WHERE user_id = p_user_id; IF array_length(p_roles, 1) IS NOT NULL THEN INSERT INTO public.user_roles (user_id, role) SELECT p_user_id, r FROM unnest(p_roles) AS r; END IF; END;",
+    "raises": [
+     "Permissão negada: apenas administradores podem alterar papéis de usuário."
+    ],
+    "tables": [
+     "unnest",
+     "user_roles"
+    ]
+   },
+   "rbac_set_role_permissions": {
+    "args": "p_role_id UUID, p_permission_ids UUID[]",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NOT public.has_role(auth.uid(), 'admin'::public.app_role) THEN RAISE EXCEPTION 'Permissão negada: apenas administradores podem alterar permissões de papel.' USING ERRCODE = '42501'; END IF; DELETE FROM public.role_permissions WHERE role_id = p_role_id; IF array_length(p_permission_ids, 1) IS NOT NULL THEN INSERT INTO public.role_permissions (role_id, permission_id) SELECT p_role_id, pid FROM unnest(p_permission_ids) AS pid; END IF; END;",
+    "raises": [
+     "Permissão negada: apenas administradores podem alterar permissões de papel."
+    ],
+    "tables": [
+     "role_permissions",
+     "unnest"
+    ]
+   },
    "spend_coins": {
     "args": "p_user_id uuid, p_amount integer",
     "returns": "TABLE (id uuid, coins integer)",
@@ -130834,6 +130961,16 @@
     "function": "climate_submit_response",
     "msg": "required question missing",
     "src": "supabase/migrations/20261123180000_climate_survey_engine.sql"
+   },
+   {
+    "function": "rbac_set_user_roles",
+    "msg": "Permissão negada: apenas administradores podem alterar papéis de usuário.",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "function": "rbac_set_role_permissions",
+    "msg": "Permissão negada: apenas administradores podem alterar permissões de papel.",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
    },
    {
     "function": "spend_coins",
@@ -137716,6 +137853,7 @@
    "supabase/migrations/20260728205741_a19b425a-9dbf-41f9-8a3c-efb2d4b41560.sql",
    "supabase/migrations/20261114110500_fix_cron_campaigns_alert_check.sql",
    "supabase/migrations/20261114134238_9b119528-da6f-4f43-b6cb-dcdcd7aa7ab1.sql",
+   "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
    "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql",
    "supabase/migrations/20261224110000_cron_internal_jobs_drift.sql",
    "supabase/migrations/20261224120000_dispatch_critical_alert_config.sql",
@@ -137969,6 +138107,8 @@
    "push_quiet_hours_until",
    "quiz_fifty_fifty",
    "raise_lucky_wheel_window_alerts",
+   "rbac_set_role_permissions",
+   "rbac_set_user_roles",
    "recalc_campaign_progress",
    "recalc_campaign_teams",
    "refresh_weekly_challenges",
@@ -145554,6 +145694,54 @@
     "objkind": "function",
     "roles": "anon",
     "src": "supabase/migrations/20261123180000_climate_survey_engine.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_user_roles",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rbac_set_user_roles",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_user_roles",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_role_permissions",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "rbac_set_role_permissions",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "rbac_set_role_permissions",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
    },
    {
     "kind": "revoke",
@@ -165651,7 +165839,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13521,
+   "lines": 13529,
    "exports": [
     "type Json",
     "type Database",
@@ -180274,7 +180462,7 @@
   },
   "src/services/rbacService.ts": {
    "path": "src/services/rbacService.ts",
-   "lines": 407,
+   "lines": 385,
    "exports": [
     "interface Permission",
     "interface Role",
@@ -180345,14 +180533,6 @@
      "op": "delete"
     },
     {
-     "table": "role_permissions",
-     "op": "delete"
-    },
-    {
-     "table": "role_permissions",
-     "op": "ref"
-    },
-    {
      "table": "user_roles",
      "op": "select"
     },
@@ -180371,14 +180551,6 @@
     {
      "table": "user_roles",
      "op": "delete"
-    },
-    {
-     "table": "user_roles",
-     "op": "delete"
-    },
-    {
-     "table": "user_roles",
-     "op": "ref"
     },
     {
      "table": "roles",
@@ -180414,13 +180586,16 @@
     ]
    },
    "rpc": [
-    "admin_profile_directory"
+    "admin_profile_directory",
+    "rbac_set_role_permissions",
+    "rbac_set_user_roles"
    ],
    "role_checks": [
     "admin",
     "permissionKey"
    ],
    "rule_comments": [
+    "ficava sem permissão alguma (janela entre as duas operações).",
     "Extract unique permission keys"
    ]
   },
@@ -198604,6 +198779,11 @@
     "manager"
    ]
   },
+  "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql": {
+   "path": "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
+   "lines": 87,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261212080000_session_logs_insert_policy.sql": {
    "path": "supabase/migrations/20261212080000_session_logs_insert_policy.sql",
    "lines": 16
@@ -199194,10 +199374,21 @@
   }
  },
  "git": {
-  "sha": "7f06795a88f484f070b4cfc350b8d23d5fc4b2cb",
+  "sha": "b9f7185856fa64bca672a3e85a39afb96a2f11b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b9f7185",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)",
+    "files": [
+     "src/integrations/supabase/types.ts",
+     "src/services/rbacService.ts",
+     "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
+    ]
+   },
    {
     "sha": "7f06795",
     "date": "2026-12-12",
@@ -199553,21 +199744,16 @@
      "src/components/ActivityHeatmap.tsx",
      "src/components/dashboard/DashboardRightColumn.tsx"
     ]
-   },
-   {
-    "sha": "0b22ece",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(estado): risca achado do IpAccessGuard, ja confirmado resolvido",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    14
+    13
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "docs/estado/05-edge-functions.md",
@@ -199575,10 +199761,6 @@
    ],
    [
     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -199596,6 +199778,14 @@
    [
     "docs/estado/04-dados-e-runtime.md",
     2
+   ],
+   [
+    "src/services/rbacService.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
+    1
    ],
    [
     "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
@@ -199635,14 +199825,6 @@
    ],
    [
     "src/services/twoFactorService.ts",
-    1
-   ],
-   [
-    "src/test/twoFactorService.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/twoFactor.test.ts",
     1
    ]
   ]

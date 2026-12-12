@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f06795a88f484f070b4cfc350b8d23d5fc4b2cb",
+  "commit": "b9f7185856fa64bca672a3e85a39afb96a2f11b9",
   "branch": "main",
-  "data_commit": "2026-12-12T09:24:02-03:00",
+  "data_commit": "2026-12-12T09:42:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9f7185",
+    "data": "2026-12-12",
+    "assunto": "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)"
+   },
    {
     "sha": "7f06795",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "ccdee3a",
     "data": "2026-12-11",
     "assunto": "fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)"
-   },
-   {
-    "sha": "2261089",
-    "data": "2026-12-11",
-    "assunto": "fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)"
    }
   ],
-  "arquivos_mudados_7d": 975,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/components/security",
@@ -168,12 +168,12 @@
     "mudancas": 29
    },
    {
-    "pasta": "src/components/navigation",
+    "pasta": "src/test/unit-legado",
     "mudancas": 27
    },
    {
-    "pasta": "src/test/unit-legado",
-    "mudancas": 27
+    "pasta": "src/components/navigation",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/engagement",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2235,
+  "arquivos_total": 2236,
   "arquivos_codigo": 1734,
-  "linhas_codigo": 303928,
+  "linhas_codigo": 303914,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 356,
+  "migrations": 357,
   "cron_jobs": 42,
   "testes": 593,
   "workflows": 7,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13577
+   "linhas": 13585
   },
   "src/lib": {
    "arquivos": 150,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 23866
+   "linhas": 23844
   },
   "src/stories": {
    "arquivos": 30,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13521
+   "linhas": 13529
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

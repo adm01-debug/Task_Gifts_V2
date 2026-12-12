@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 12:45 UTC
+
+- **functions** alterado (3): `public.has_role(_user_id uuid, _role app_role)`, `public.rbac_set_role_permissions(p_role_id uuid, p_permission_ids uuid[])`, `public.rbac_set_user_roles(p_user_id uuid, p_roles app_role[])`
+- **migrations** adicionado (1): `20261211170000_rbac_set_roles_permissoes_atomico`
+
 ## 2026-12-12 12:28 UTC
 
 - **migrations** adicionado (3): `20261250000000_two_factor_no_servidor`, `20261255000000_campanha_e_mentoria_no_servidor`, `20261258000000_remove_job_fantasma_update_profile_name_daily`

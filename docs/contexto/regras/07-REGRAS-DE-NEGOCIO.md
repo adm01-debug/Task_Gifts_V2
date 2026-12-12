@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f06795a88` · branch `main` · 2026-12-12 12:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9f7185856` · branch `main` · 2026-12-12 12:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -907,6 +907,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `climate_submit_response` | survey already answered | `supabase/migrations/20261123180000_climate_survey_engine.sql` |
 | `climate_submit_response` | invalid answers | `supabase/migrations/20261123180000_climate_survey_engine.sql` |
 | `climate_submit_response` | required question missing | `supabase/migrations/20261123180000_climate_survey_engine.sql` |
+| `rbac_set_user_roles` | Permissão negada: apenas administradores podem alterar papéis de usuário. | `supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql` |
+| `rbac_set_role_permissions` | Permissão negada: apenas administradores podem alterar permissões de papel. | `supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql` |
 | `spend_coins` | p_amount deve ser positivo | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
 | `spend_coins` | coins insuficientes | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
 | `increment_streak` | perfil não encontrado | `supabase/migrations/20261218000000_profiles_economia_rpcs.sql` |
@@ -4645,4 +4647,4 @@ _nenhum item encontrado_
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
-| … +152 linhas — lista completa em `context.json` | |
+| … +153 linhas — lista completa em `context.json` | |
