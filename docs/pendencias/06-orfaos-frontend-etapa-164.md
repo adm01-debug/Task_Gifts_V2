@@ -13,6 +13,7 @@ de outro agente) ou **registrar como superado** (o autor já substituiu). Nada f
 | `components/social/FeedStatsBar.tsx` | `pages/SocialFeed.tsx` tinha os 5 cartões de resumo inline | mesma prop `stats` com as mesmas 5 chaves |
 | `components/admin/permissions/PermissionModuleAccordion.tsx` | `components/admin/RolePermissionsManager.tsx:398-497` repetia `ScrollArea`+`Accordion`+`Switch` | mesmas 10 props, mesmos handlers; a versão extraída usa `Badge variant` semântica + ícone (`ui/badge.tsx:38`), ganho de acessibilidade |
 | `components/admin/telemetry/TelemetryTable.tsx` | `pages/AdminTelemetria.tsx` tinha a mesma `<table>` inline | mesmas colunas e mesma função `getSeverityBadge`; a versão extraída usa `EmptyState` no vazio |
+| `hooks/useMinimoVisivel.ts` | n/a — órfão de verdade | **ligado em 12/12/2026**: `components/rbac/ProtectedRoute.tsx` passou a usar `useMinimoVisivel(authLoading \|\| (precisaDeRBAC && rbacLoading))`; antes o esqueleto montava em 150 ms e sumia em 80 ms quando a sessão estava em cache (pisca-pisca da etapa 70). Não dá para fechar dentro do `IndicadorAtrasado`: ele é fallback de `Suspense` e é desmontado pelo React quando o conteúdo resolve — o hold só funciona no pai que decide montá-lo |
 
 ## Superados — prova de que o conteúdo já vive em outro arquivo
 
@@ -33,6 +34,7 @@ de outro agente) ou **registrar como superado** (o autor já substituiu). Nada f
 | `components/dashboard/DashboardTabs.tsx` | navegação em abas por `activeTab`. O produto navega por rotas (`Sidebar` + `react-router`); nenhuma página lê `dashboard_active_tab`. Adotar criaria uma segunda navegação concorrente — decisão de arquitetura, não de código |
 | `constants/texts.ts` | i18n de dashboard (`DASHBOARD_TEXTS`) sem consumidor, etapa 165. Adotar i18n ou remover o seletor de idioma é decisão de produto |
 | `hooks/useViewTransition.ts` | 24 linhas, View Transitions API nativa (`document.startViewTransition` + `flushSync`). Mudaria a transição de **todas** as rotas; sem demanda registrada |
+| `components/mobile/MobileHidingHeader.tsx` | esconde o cabeçalho ao rolar; `components/dashboard/DashboardHeader.tsx` já faz o mesmo no painel (hide-on-scroll com `requestAnimationFrame`), e as telas mobile usam `navigation/PageShell.tsx`. Adotar criaria dois cabeçalhos concorrentes — decisão de arquitetura |
 | `utils/formatters.ts` | `formatCurrency` não existe em `lib/format.ts` e não tem consumidor (a Loja formata moeda por conta própria); `formatNumber`/`formatDate` duplicam `lib/format.ts` com assinatura diferente |
 | `utils/validators.ts` | `isValidEmail`/`isStrongPassword` duplicam o que `lib/validations.ts` faz com zod |
 

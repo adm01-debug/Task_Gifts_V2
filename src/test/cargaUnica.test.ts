@@ -12,7 +12,9 @@ const ler = (caminho: string) => readFileSync(resolve(raiz, caminho), "utf8");
 describe("carga unica do primeiro acesso (etapa 59)", () => {
   it("auth e RBAC usam o mesmo esqueleto, sem Loader2 proprio", () => {
     const rota = ler("src/components/rbac/ProtectedRoute.tsx");
-    expect(rota.match(/<AppShellSkeleton \/>/g)?.length).toBe(2);
+    // Um quadro so: auth e RBAC entram na mesma condicao (`segurando`, etapa 70).
+    expect(rota.match(/<AppShellSkeleton \/>/g)?.length).toBe(1);
+    expect(rota).toMatch(/const carregando = authLoading \|\| \(precisaDeRBAC && rbacLoading\);/);
     expect(rota).not.toMatch(/Loader2/);
     expect(rota).not.toMatch(/min-h-(?:screen|dvh) flex items-center justify-center bg-background/);
   });
