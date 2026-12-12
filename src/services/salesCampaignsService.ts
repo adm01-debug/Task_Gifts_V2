@@ -1,7 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
 import { invokeEdgeSafe } from "@/lib/requestId";
-import { profilesService } from "./profilesService";
 import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface SalesCampaign {
@@ -235,91 +234,45 @@ export const salesCampaignsService = {
   },
 
   async acceptGoal(campaignId: string, targetAdjusted?: number): Promise<CampaignParticipant> {
-    const user = await usuarioDaSessao();
-    if (!user) throw new Error("Não autenticado");
-    const campaign = await this.getById(campaignId);
-    if (!campaign) throw new Error("Campanha não encontrada");
-    const target = targetAdjusted ?? campaign.target_individual_default;
-
-    // Upsert
-    const { data, error } = await db
-      .from("campaign_participants")
-      .upsert(
-        {
-          campaign_id: campaignId,
-          user_id: user.id,
-          target_adjusted: target,
-          accepted_at: new Date().toISOString(),
-          declined_at: null,
-        },
-        { onConflict: "campaign_id,user_id" },
-      )
-      .select()
-      .maybeSingle();
+    // O alvo e o aceite sao gravados pela RPC: ela limita o alvo ao global da
+    // campanha e o cliente nao escreve mais em `campaign_participants`.
+    const { data, error } = await db.rpc("accept_campaign_goal", {
+      p_campaign_id: campaignId,
+      p_target: targetAdjusted ?? null,
+    });
     if (error) throw error;
-    return data as CampaignParticipant;
+    const payload = data as { participant?: CampaignParticipant } | null;
+    if (!payload?.participant) throw new Error("Campanha não encontrada");
+    return payload.participant;
   },
 
   async declineGoal(campaignId: string): Promise<void> {
-    const user = await usuarioDaSessao();
-    if (!user) throw new Error("Não autenticado");
-    const { error } = await db
-      .from("campaign_participants")
-      .upsert(
-        {
-          campaign_id: campaignId,
-          user_id: user.id,
-          declined_at: new Date().toISOString(),
-          accepted_at: null,
-        },
-        { onConflict: "campaign_id,user_id" },
-      );
+    const { error } = await db.rpc("decline_campaign_goal", { p_campaign_id: campaignId });
     if (error) throw error;
   },
 
   /**
    * Enrolla em massa todos os membros do departamento da campanha
    * (ou toda a organização, se department_id = null).
-   * Idempotente: usa upsert em (campaign_id,user_id).
+   * Idempotente. A inscrição roda no servidor (`bulk_enroll_campaign`, que
+   * exige admin/manager); aqui fica só a notificação in-app.
    */
   async bulkEnroll(campaignId: string): Promise<{ enrolled: number }> {
     const campaign = await this.getById(campaignId);
     if (!campaign) throw new Error("Campanha não encontrada");
 
-    let userIds: string[] = [];
-    if (campaign.department_id) {
-      const { data, error } = await db
-        .from("team_members")
-        .select("user_id")
-        .eq("department_id", campaign.department_id);
-      if (error) throw error;
-      userIds = Array.from(
-        new Set(
-          (data ?? [])
-            .map((r: { user_id: string | null }) => r.user_id)
-            .filter((v: string | null): v is string => !!v),
-        ),
-      );
-    } else {
-      const { data, error } = await db.from("profiles_public").select("id");
-      if (error) throw error;
-      userIds = (data ?? []).map((r: { id: string }) => r.id);
-    }
-
-    if (userIds.length === 0) return { enrolled: 0 };
-
-    const rows = userIds.map((uid) => ({
-      campaign_id: campaignId,
-      user_id: uid,
-      target_adjusted: campaign.target_individual_default,
-      accepted_at: new Date().toISOString(),
-      declined_at: null,
-    }));
-
-    const { error } = await db
-      .from("campaign_participants")
-      .upsert(rows, { onConflict: "campaign_id,user_id", ignoreDuplicates: false });
+    const { data, error } = await db.rpc("bulk_enroll_campaign", { p_campaign_id: campaignId });
     if (error) throw error;
+    const enrolled = Number((data as { enrolled?: number } | null)?.enrolled ?? 0);
+    if (enrolled === 0) return { enrolled: 0 };
+
+    const { data: participants } = await db
+      .from("campaign_participants")
+      .select("user_id")
+      .eq("campaign_id", campaignId);
+    const userIds = Array.from(
+      new Set(((participants ?? []) as { user_id: string }[]).map((r) => r.user_id)),
+    );
 
     // Notificação in-app (best-effort): respeita preferências do usuário.
     try {
@@ -340,7 +293,7 @@ export const salesCampaignsService = {
       // Não bloqueia o enrollment se a notificação falhar.
     }
 
-    return { enrolled: rows.length };
+    return { enrolled };
   },
 
   async logProgress(params: {
@@ -359,65 +312,36 @@ export const salesCampaignsService = {
     const uid = params.userId ?? user?.id;
     if (!uid) throw new Error("Não autenticado");
 
-    const participant = await db
-      .from("campaign_participants")
-      .select("*")
-      .eq("campaign_id", params.campaignId)
-      .eq("user_id", uid)
-      .maybeSingle();
-
-    const prev = (participant.data?.progress ?? 0) as number;
-    const next = prev + params.delta;
-
-    const { data, error } = await db
-      .from("campaign_participants")
-      .upsert(
-        {
-          campaign_id: params.campaignId,
-          user_id: uid,
-          progress: next,
-          accepted_at: participant.data?.accepted_at ?? new Date().toISOString(),
-        },
-        { onConflict: "campaign_id,user_id" },
-      )
-      .select()
-      .maybeSingle();
-    if (error) throw error;
-
-    await db.from("campaign_progress_events").insert({
-      campaign_id: params.campaignId,
-      user_id: uid,
-      delta: params.delta,
-      previous_value: prev,
-      new_value: next,
-      source: params.source ?? "manual",
-      reference_id: params.referenceId,
-      note: params.note,
+    // O fato (progresso, evento, ranking, conclusao e premio) e decidido pela
+    // RPC: o cliente nao escreve mais em `campaign_participants` nem em
+    // `campaign_progress_events`.
+    const { data: rpcData, error: rpcError } = await db.rpc("log_campaign_progress", {
+      p_campaign_id: params.campaignId,
+      p_delta: params.delta,
+      p_user_id: params.userId ?? null,
+      p_source: params.source ?? "manual",
+      p_reference_id: params.referenceId ?? null,
+      p_note: params.note ?? null,
     });
-
-    // Recalculate aggregate and ranking
-    await db.rpc("recalc_campaign_progress", { _campaign_id: params.campaignId });
+    if (rpcError) throw rpcError;
+    const result = rpcData as {
+      participant: CampaignParticipant;
+      just_completed: boolean;
+      milestone_crossed: 25 | 50 | 75 | null;
+      xp_awarded: number;
+      coins_awarded: number;
+    } | null;
+    if (!result?.participant) throw new Error("Campanha não encontrada");
 
     // Reward on individual completion
+    const participantRow = result.participant;
+    const next = Number(participantRow.progress ?? 0);
+    const justCompleted = !!result.just_completed;
     const campaign = await this.getById(params.campaignId);
-    const participantRow = data as CampaignParticipant;
-    const wasCompleted = !!participant.data?.completed_at;
-    const justCompleted =
-      !wasCompleted &&
-      participantRow.target_adjusted > 0 &&
-      next >= participantRow.target_adjusted;
     if (campaign && justCompleted) {
-      const rule = campaign.split_rule ?? { type: "proportional" };
-      const xp = Math.max(campaign.xp_reward, Math.round((rule.xp_per_unit ?? 0) * next));
-      const coins = Math.max(campaign.coin_reward, Math.round((rule.coin_per_unit ?? 0) * next));
-      const completedAt = new Date().toISOString();
-      await db
-        .from("campaign_participants")
-        .update({ xp_earned: xp, coins_earned: coins, completed_at: completedAt })
-        .eq("id", participantRow.id);
-
-      if (xp > 0) await profilesService.addXp(uid, xp, `campaign_${campaign.metric_key}`, { kind: 'campaign', sourceId: participantRow.id });
-      if (coins > 0) await profilesService.addCoins(uid, coins, { kind: 'campaign', sourceId: participantRow.id });
+      const xp = Number(result.xp_awarded ?? 0);
+      const coins = Number(result.coins_awarded ?? 0);
+      const completedAt = participantRow.completed_at ?? new Date().toISOString();
 
       try {
         const allowed = await userWantsNotification(uid, "campaign_completed");
@@ -465,16 +389,13 @@ export const salesCampaignsService = {
       }
     }
 
-    // Milestone notifications (25/50/75%) — disparadas apenas na transição
+    // Milestone notifications (25/50/75%) — o marco cruzado vem decidido da RPC
     let milestoneCrossed: 25 | 50 | 75 | null = null;
-    if (campaign && !justCompleted && participantRow.target_adjusted > 0) {
+    if (campaign && !justCompleted && result.milestone_crossed) {
       try {
-        const target = participantRow.target_adjusted;
-        const prevPct = (prev / target) * 100;
-        const nextPct = (next / target) * 100;
-        const milestones = [25, 50, 75] as const;
-        const crossed = milestones.find((m) => prevPct < m && nextPct >= m && nextPct < 100);
-        if (crossed && (await userWantsNotification(uid, "campaign_milestone"))) {
+        const target = Number(participantRow.target_adjusted ?? 0);
+        const crossed = result.milestone_crossed;
+        if (target > 0 && (await userWantsNotification(uid, "campaign_milestone"))) {
           milestoneCrossed = crossed;
           const emoji = crossed === 75 ? "🔥" : crossed === 50 ? "⚡" : "🚀";
           await db.from("notifications").insert({
@@ -508,6 +429,6 @@ export const salesCampaignsService = {
       }
     }
 
-    return { participant: data as CampaignParticipant, justCompleted, milestoneCrossed };
+    return { participant: participantRow, justCompleted, milestoneCrossed };
   },
 };

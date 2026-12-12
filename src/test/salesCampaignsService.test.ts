@@ -9,6 +9,7 @@ const db = vi.hoisted(() => {
     inserts: [] as any[],
     upserts: [] as any[],
     rpcs: [] as any[],
+    rpcRespostas: new Map<string, any[]>(),
     rpcPref: true,
     erro: null as any,
   };
@@ -44,11 +45,14 @@ const db = vi.hoisted(() => {
   return {
     state,
     ler: (t: string, ...respostas: any[]) => state.leituras.set(t, respostas),
-    reset: () => { state.leituras.clear(); state.inserts.length = 0; state.upserts.length = 0; state.rpcs.length = 0; state.rpcPref = true; state.erro = null; },
+    lerRpc: (fn: string, ...respostas: any[]) => state.rpcRespostas.set(fn, respostas),
+    reset: () => { state.leituras.clear(); state.inserts.length = 0; state.upserts.length = 0; state.rpcs.length = 0; state.rpcRespostas.clear(); state.rpcPref = true; state.erro = null; },
     from: vi.fn((t: string) => builder(t)),
     rpc: vi.fn(async (fn: string, args: any) => {
       state.rpcs.push({ fn, args });
       if (fn === "user_wants_in_app_notification") return ok(state.rpcPref);
+      const fila = state.rpcRespostas.get(fn);
+      if (fila && fila.length > 0) return fila.shift();
       return ok(null);
     }),
   };
@@ -91,57 +95,38 @@ describe("salesCampaignsService", () => {
     vi.clearAllMocks();
   });
 
+  const resultado = (over: Record<string, unknown> = {}) => ({
+    participant: { id: "p1", progress: 40, target_adjusted: 100, xp_earned: 0, coins_earned: 0, completed_at: null },
+    just_completed: false,
+    milestone_crossed: null,
+    xp_awarded: 0,
+    coins_awarded: 0,
+    ...over,
+  });
+
   it("progresso abaixo da meta não conclui nem premia", async () => {
     db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 10, target_adjusted: 100 }, { id: "p1", progress: 40, target_adjusted: 100 });
+    db.lerRpc("log_campaign_progress", ok(resultado({ milestone_crossed: 25 })));
 
     const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 30 });
 
     expect(r.justCompleted).toBe(false);
     expect(addXp).not.toHaveBeenCalled();
-    expect(db.state.rpcs.some((c: any) => c.fn === "recalc_campaign_progress")).toBe(true);
-  });
-
-  it("atingir a meta pela primeira vez credita XP e moedas e notifica", async () => {
-    db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 90, target_adjusted: 100 }, { id: "p1", progress: 100, target_adjusted: 100 });
-
-    const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 10 });
-
-    expect(r.justCompleted).toBe(true);
-    expect(addXp).toHaveBeenCalledWith("u1", 50, "campaign_sales", { kind: "campaign", sourceId: "p1" });
-    expect(addCoins).toHaveBeenCalledWith("u1", 10, { kind: "campaign", sourceId: "p1" });
-    const notif = db.state.inserts.find((i: any) => i.table === "notifications" && i.payload?.type === "campaign_completed");
-    expect(notif.payload.title).toContain("Meta concluída");
-  });
-
-  it("split_rule por unidade rende mais que o prêmio fixo", async () => {
-    db.ler("sales_campaigns", ok({ ...campanha, split_rule: { type: "proportional", xp_per_unit: 2, coin_per_unit: 1 } }));
-    progresso({ id: "p1", progress: 0, target_adjusted: 100 }, { id: "p1", progress: 100, target_adjusted: 100 });
-
-    await salesCampaignsService.logProgress({ campaignId: "c1", delta: 100 });
-
-    expect(addXp).toHaveBeenCalledWith("u1", 200, "campaign_sales", { kind: "campaign", sourceId: "p1" });
-    expect(addCoins).toHaveBeenCalledWith("u1", 100, { kind: "campaign", sourceId: "p1" });
-  });
-
-  it("meta já concluída antes não credita recompensa de novo", async () => {
-    db.ler("sales_campaigns", ok(campanha));
-    progresso(
-      { id: "p1", progress: 100, target_adjusted: 100, completed_at: "2024-07-01" },
-      { id: "p1", progress: 120, target_adjusted: 100 },
-    );
-
-    const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 20 });
-
-    expect(r.justCompleted).toBe(false);
-    expect(addXp).not.toHaveBeenCalled();
     expect(addCoins).not.toHaveBeenCalled();
+    const chamada = db.state.rpcs.find((c: any) => c.fn === "log_campaign_progress");
+    expect(chamada.args).toEqual({
+      p_campaign_id: "c1",
+      p_delta: 30,
+      p_user_id: null,
+      p_source: "manual",
+      p_reference_id: null,
+      p_note: null,
+    });
   });
 
-  it("cruzamento de 50% devolve o marco atingido e notifica", async () => {
+  it("notifica o marco devolvido pelo servidor", async () => {
     db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 40, target_adjusted: 100 }, { id: "p1", progress: 55, target_adjusted: 100 });
+    db.lerRpc("log_campaign_progress", ok(resultado({ participant: { id: "p1", progress: 55, target_adjusted: 100 }, milestone_crossed: 50 })));
 
     const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 15 });
 
@@ -150,49 +135,79 @@ describe("salesCampaignsService", () => {
     expect(notif.payload.data.milestone).toBe(50);
   });
 
-  it("um salto grande dispara o primeiro marco cruzado", async () => {
+  it("atingir a meta notifica o prêmio creditado pelo servidor", async () => {
     db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 0, target_adjusted: 100 }, { id: "p1", progress: 80, target_adjusted: 100 });
+    db.lerRpc("log_campaign_progress", ok(resultado({
+      participant: { id: "p1", progress: 100, target_adjusted: 100, completed_at: "2026-12-13T10:00:00Z" },
+      just_completed: true,
+      xp_awarded: 200,
+      coins_awarded: 100,
+    })));
 
-    const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 80 });
-    expect(r.milestoneCrossed).toBe(25);
+    const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 10 });
+
+    expect(r.justCompleted).toBe(true);
+    // Quem credita é o servidor: o cliente não chama addXp/addCoins.
+    expect(addXp).not.toHaveBeenCalled();
+    expect(addCoins).not.toHaveBeenCalled();
+    const notif = db.state.inserts.find((i: any) => i.table === "notifications" && i.payload?.type === "campaign_completed");
+    expect(notif.payload.title).toContain("Meta concluída");
+    expect(notif.payload.message).toContain("+200 XP");
+    expect(notif.payload.message).toContain("+100 moedas");
+  });
+
+  it("meta já concluída antes não notifica de novo", async () => {
+    db.ler("sales_campaigns", ok(campanha));
+    db.lerRpc("log_campaign_progress", ok(resultado({ participant: { id: "p1", progress: 120, target_adjusted: 100, completed_at: "2024-07-01" } })));
+
+    const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 20 });
+
+    expect(r.justCompleted).toBe(false);
+    expect(db.state.inserts.some((i: any) => i.payload?.type === "campaign_completed")).toBe(false);
   });
 
   it("chegar a 100% não dispara marco, só a conclusão", async () => {
     db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 0, target_adjusted: 100 }, { id: "p1", progress: 100, target_adjusted: 100 });
+    db.lerRpc("log_campaign_progress", ok(resultado({
+      participant: { id: "p1", progress: 100, target_adjusted: 100, completed_at: "2026-12-13T10:00:00Z" },
+      just_completed: true,
+      milestone_crossed: null,
+      xp_awarded: 50,
+      coins_awarded: 10,
+    })));
 
     const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 100 });
     expect(r.milestoneCrossed).toBeNull();
   });
 
-  it("preferência de notificação indisponível não bloqueia o aviso", async () => {
-    db.state.rpcPref = true;
+  it("erro da RPC de progresso é propagado", async () => {
     db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 90, target_adjusted: 100 }, { id: "p1", progress: 100, target_adjusted: 100 });
+    db.lerRpc("log_campaign_progress", { data: null, error: { message: "só o próprio participante pode registrar o seu progresso" } });
 
-    const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 10 });
-    expect(r.justCompleted).toBe(true);
-    expect(db.state.inserts.some((i: any) => i.payload?.type === "campaign_completed")).toBe(true);
+    await expect(salesCampaignsService.logProgress({ campaignId: "c1", delta: 10 })).rejects.toMatchObject({
+      message: "só o próprio participante pode registrar o seu progresso",
+    });
   });
 
   it("usuário que desativou a notificação não recebe aviso", async () => {
     db.state.rpcPref = false;
     db.ler("sales_campaigns", ok(campanha));
-    progresso({ id: "p1", progress: 90, target_adjusted: 100 }, { id: "p1", progress: 100, target_adjusted: 100 });
+    db.lerRpc("log_campaign_progress", ok(resultado({
+      participant: { id: "p1", progress: 100, target_adjusted: 100, completed_at: "2026-12-13T10:00:00Z" },
+      just_completed: true,
+      xp_awarded: 50,
+      coins_awarded: 10,
+    })));
 
     const r = await salesCampaignsService.logProgress({ campaignId: "c1", delta: 10 });
     expect(r.justCompleted).toBe(true);
     expect(db.state.inserts.some((i: any) => i.payload?.type === "campaign_completed")).toBe(false);
   });
 
-  it("inscrição em massa usa o departamento e respeita quem desativou o aviso", async () => {
-    db.ler(
-      "sales_campaigns",
-      ok(campanha),
-      "team_members" as any,
-    );
-    db.ler("team_members", ok([{ user_id: "u1" }, { user_id: "u2" }, { user_id: "u1" }, { user_id: null }]));
+  it("inscrição em massa respeita quem desativou o aviso", async () => {
+    db.ler("sales_campaigns", ok(campanha));
+    db.lerRpc("bulk_enroll_campaign", ok({ success: true, enrolled: 2 }));
+    db.ler("campaign_participants", ok([{ user_id: "u1" }, { user_id: "u2" }, { user_id: "u1" }]));
     db.ler("notification_preferences", ok([{ user_id: "u2", in_app_enabled: false, type_preferences: null }]));
 
     const r = await salesCampaignsService.bulkEnroll("c1");
@@ -203,47 +218,36 @@ describe("salesCampaignsService", () => {
     expect(notif.payload[0].user_id).toBe("u1");
   });
 
-  it("campanha sem departamento alcança todos os perfis", async () => {
-    db.ler("sales_campaigns", ok({ ...campanha, department_id: null }));
-    db.ler("profiles_public", ok([{ id: "u1" }, { id: "u2" }]));
-
-    const r = await salesCampaignsService.bulkEnroll("c1");
-    expect(r.enrolled).toBe(2);
-  });
-
-  it("departamento vazio não grava inscrição", async () => {
+  it("campanha sem inscritos não notifica ninguém", async () => {
     db.ler("sales_campaigns", ok(campanha));
-    db.ler("team_members", ok([]));
+    db.lerRpc("bulk_enroll_campaign", ok({ success: true, enrolled: 0 }));
 
     await expect(salesCampaignsService.bulkEnroll("c1")).resolves.toEqual({ enrolled: 0 });
-    expect(db.state.upserts).toHaveLength(0);
+    expect(db.state.inserts).toHaveLength(0);
   });
 
   it("campanha inexistente não inscreve ninguém", async () => {
     db.ler("sales_campaigns", ok(null));
-    await expect(salesCampaignsService.bulkEnroll("c-x")).rejects.toThrow("Campanha não encontrada");
+    await expect(salesCampaignsService.bulkEnroll("c1")).rejects.toThrow("Campanha não encontrada");
   });
 
-  it("aceitar a meta grava o alvo ajustado e limpa a recusa", async () => {
-    db.ler("sales_campaigns", ok({ ...campanha, target_individual_default: 100 }));
-    db.ler("campaign_participants", ok({ campaign_id: "c1", user_id: "u1", target_adjusted: 150 }));
+  it("aceitar a meta delega o alvo ajustado à RPC", async () => {
+    db.lerRpc("accept_campaign_goal", ok({ success: true, participant: { campaign_id: "c1", user_id: "u1", target_adjusted: 150, accepted_at: "2026-12-13T10:00:00Z", declined_at: null } }));
 
     const r = await salesCampaignsService.acceptGoal("c1", 150);
 
     expect(r.target_adjusted).toBe(150);
-    const up = db.state.upserts[0];
-    expect(up.payload.declined_at).toBeNull();
-    expect(up.payload.accepted_at).toBeTruthy();
+    expect(db.state.rpcs[0]).toEqual({ fn: "accept_campaign_goal", args: { p_campaign_id: "c1", p_target: 150 } });
+    expect(db.state.upserts).toHaveLength(0);
   });
 
-  it("recusar a meta registra a recusa e limpa o aceite", async () => {
-    db.ler("campaign_participants", ok({ campaign_id: "c1", user_id: "u1" }));
+  it("recusar a meta delega à RPC", async () => {
+    db.lerRpc("decline_campaign_goal", ok({ success: true }));
 
     await salesCampaignsService.declineGoal("c1");
 
-    const up = db.state.upserts[0];
-    expect(up.payload.declined_at).toBeTruthy();
-    expect(up.payload.accepted_at).toBeNull();
+    expect(db.state.rpcs[0]).toEqual({ fn: "decline_campaign_goal", args: { p_campaign_id: "c1" } });
+    expect(db.state.upserts).toHaveLength(0);
   });
 
   it("participantes trazem o perfil junto e lista vazia não consulta perfis", async () => {

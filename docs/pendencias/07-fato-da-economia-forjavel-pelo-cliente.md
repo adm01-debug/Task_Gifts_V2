@@ -113,3 +113,46 @@ Fechar essas duas tabelas de fato exige o mesmo padrao ja aplicado nas outras se
 RPC `SECURITY DEFINER` por fato + migracao de `salesCampaignsService` e
 `mentorshipService` + `REVOKE INSERT, UPDATE, DELETE` + teste de RLS. **Continua regra 8**
 (arquitetura da economia, muda contrato de 2 servicos e cria 2 RPCs).
+
+## Atualizacao 2026-12-13 — CONCLUIDO
+
+`supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` fecha o par que
+faltava. As duas tabelas de fato passaram a ser somente leitura para o cliente
+(`REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER` + `GRANT SELECT`), as
+policies de escrita foram removidas e todo o fluxo virou RPC `SECURITY DEFINER` no
+padrao de `complete_quest_assignment` (grava o fato e credita na mesma transacao).
+
+| RPC | Tabela de fato | Quem pode chamar | O que o servidor decide |
+|---|---|---|---|
+| `accept_campaign_goal(p_campaign_id, p_target)` | `campaign_participants` | o proprio usuario | alvo limitado ao `target_global`; aceite e limpeza da recusa |
+| `decline_campaign_goal(p_campaign_id)` | `campaign_participants` | o proprio usuario | recusa e limpeza do aceite |
+| `log_campaign_progress(p_campaign_id, p_delta, p_user_id, p_source, p_reference_id, p_note)` | `campaign_participants` + `campaign_progress_events` | o proprio usuario (admin/manager podem lancar por outro) | progresso, evento de auditoria, `progress_percent`, ranking/global via `recalc_campaign_progress_impl`, deteccao de conclusao, marco 25/50/75 e o premio (`greatest(xp_reward, split_rule.xp_per_unit * progress)`) |
+| `bulk_enroll_campaign(p_campaign_id)` | `campaign_participants` | admin/manager | inscricao idempotente da equipe do departamento (ou de todos, sem departamento) |
+| `mark_mentorship_mission_part(p_pair_id, p_mission_id)` | `mentorship_mission_progress` + `mentorship_pairs` | membro da dupla | flag do lado, respeito ao `mission_type`, credito de **quem concluiu**, `rewards_claimed` e os totais da dupla |
+
+Dois defeitos reais apareceram no caminho e foram corrigidos junto:
+
+1. **Premio de mentoria ia sempre para o mentor.** `economy_reward_source(..., 'mentoring')`
+   devolve `mp.mentor_id` como dono, entao o mentorado que concluia a parte dele nunca
+   recebia. A fonte nova `mentoring_part` (source_id `'<progress_id>:<role>'`) paga cada
+   lado a quem concluiu, mantendo a regra no banco (`completed_by_*` + `auth.uid()`).
+2. **Race condition nos totais da dupla.** `bumpPairTotals` fazia
+   read-modify-write em `mentorship_pairs`; agora o incremento e um `UPDATE ... SET total =
+   total + n` dentro da RPC, e `bumpPairTotals` foi removido do servico.
+
+`salesCampaignsService` (`acceptGoal`, `declineGoal`, `bulkEnroll`, `logProgress`) e
+`mentorshipService` (`markMyPart`) foram migrados; o cliente ficou apenas com as
+notificacoes in-app/push, que dependem de preferencia do usuario e nao afetam o valor pago.
+As 5 RPCs foram declaradas em `src/integrations/supabase/types.ts`.
+
+Prova: `scripts/db-tests/esquema-campanha-e-mentoria.sql` +
+`scripts/db-tests/campanha-e-mentoria.sql`, 9 casos em Postgres descartavel
+(`scripts/db-tests/rodar.sh`) — escrita direta negada nas 3 tabelas, alvo limitado ao
+global, premio pago uma unica vez com o valor do servidor, progresso alheio recusado,
+enrollment restrito a admin/manager, premio de mentoria por lado, idempotencia,
+`mission_type` respeitado e terceiro recusado. Todos passaram:
+`=== TODOS OS CASOS PASSARAM ===`.
+
+Typecheck, eslint dos arquivos tocados e os 28 testes unitarios de
+`salesCampaignsService`/`mentorshipService` verdes. **PR aberta aguardando o dono (regra 8:
+DDL em producao).**

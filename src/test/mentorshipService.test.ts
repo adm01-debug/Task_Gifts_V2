@@ -58,8 +58,20 @@ const profiles = vi.hoisted(() => ({
   getPublicByIds: vi.fn(async () => [] as Array<{ id: string; display_name: string | null; avatar_url: string | null }>),
 }));
 
+const rpc = vi.hoisted(() => ({
+  calls: [] as Array<{ fn: string; args: unknown }>,
+  respostas: new Map<string, Result[]>(),
+}));
+
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { from: db.from, rpc: vi.fn(async () => ({ data: null, error: null })) },
+  supabase: {
+    from: db.from,
+    rpc: vi.fn(async (fn: string, args: unknown) => {
+      rpc.calls.push({ fn, args });
+      const fila = rpc.respostas.get(fn);
+      return fila && fila.length > 0 ? fila.shift() : { data: null, error: null };
+    }),
+  },
 }));
 vi.mock("@/services/profilesService", () => ({ profilesService: profiles }));
 
@@ -113,66 +125,72 @@ const filterOf = (record: { filters: Array<[string, unknown]> }, column: string)
 
 beforeEach(() => {
   db.reset();
+  rpc.calls.length = 0;
+  rpc.respostas.clear();
   vi.clearAllMocks();
   profiles.getPublicByIds.mockResolvedValue([]);
 });
 
 describe("markMyPart", () => {
+  const resposta = (over: Record<string, unknown> = {}) => ({
+    progress: progressRow({ completed_by_mentor: true, mentor_completed_at: "2026-01-01" }),
+    role: "mentor",
+    already: false,
+    xp_awarded: 0,
+    coins_awarded: 0,
+    mission_settled: false,
+    ...over,
+  });
+
+  it("delega a gravação da parte e o crédito ao servidor", async () => {
+    rpc.respostas.set("mark_mentorship_mission_part", [ok(resposta({ xp_awarded: 150, coins_awarded: 75 }))]);
+
+    const result = await mentorshipService.markMyPart(pair, "mission-1", "mentor");
+
+    expect(result.xpAwarded).toBe(150);
+    expect(result.coinsAwarded).toBe(75);
+    expect(result.missionSettled).toBe(false);
+    expect(rpc.calls[0]).toEqual({
+      fn: "mark_mentorship_mission_part",
+      args: { p_pair_id: "pair-1", p_mission_id: "mission-1" },
+    });
+    // O cliente não escreve mais em `mentorship_mission_progress` nem em `mentorship_pairs`.
+    expect(db.records).toHaveLength(0);
+    expect(profiles.addXp).not.toHaveBeenCalled();
+    expect(profiles.addCoins).not.toHaveBeenCalled();
+  });
+
   it("não concede recompensa duas vezes para a mesma parte", async () => {
-    db.enqueue("mentorship_missions", "select", ok(mission()));
-    db.enqueue("mentorship_mission_progress", "select", ok(progressRow({ completed_by_mentor: true, mentor_completed_at: "2026-01-01" })));
+    rpc.respostas.set("mark_mentorship_mission_part", [ok(resposta({ already: true, mission_settled: true }))]);
 
     const result = await mentorshipService.markMyPart(pair, "mission-1", "mentor");
 
     expect(result.xpAwarded).toBe(0);
     expect(result.coinsAwarded).toBe(0);
-    expect(profiles.addXp).not.toHaveBeenCalled();
-    expect(profiles.addCoins).not.toHaveBeenCalled();
+    expect(result.missionSettled).toBe(true);
   });
 
-  it("usa o valor da missão do banco e não fecha a missão colaborativa com um lado só", async () => {
-    db.enqueue("mentorship_missions", "select", ok(mission()));
-    db.enqueue("mentorship_mission_progress", "select", ok(null));
-    db.enqueue("mentorship_mission_progress", "insert", ok(progressRow({ completed_by_mentor: true, mentor_completed_at: "2026-01-01" })));
-
-    const result = await mentorshipService.markMyPart(pair, "mission-1", "mentor");
-
-    expect(profiles.addXp).toHaveBeenCalledWith("mentor-1", 150, "mentorship_mission_mission-1", {
-      kind: "mentoring",
-      sourceId: expect.any(String),
-    });
-    expect(profiles.addCoins).toHaveBeenCalledWith("mentor-1", 75, {
-      kind: "mentoring",
-      sourceId: expect.any(String),
-    });
-    expect(result.xpAwarded).toBe(150);
-    expect(result.missionSettled).toBe(false);
-    expect(db.records.some((record) => record.table === "mentorship_pairs")).toBe(false);
-  });
-
-  it("liquida a missão e soma os totais da dupla quando todos os lados exigidos concluem", async () => {
-    db.enqueue("mentorship_missions", "select", ok(mission()));
-    db.enqueue("mentorship_mission_progress", "select", ok(null));
-    db.enqueue("mentorship_mission_progress", "insert", ok(progressRow({ completed_by_mentor: true, completed_by_apprentice: true })));
-    db.enqueue("mentorship_mission_progress", "update", ok(progressRow({ completed_by_mentor: true, completed_by_apprentice: true, rewards_claimed: true })));
-    db.enqueue("mentorship_pairs", "select", ok({ total_xp_earned: 0, total_missions_completed: 0 }));
+  it("reporta a liquidação da missão decidida pelo servidor", async () => {
+    rpc.respostas.set("mark_mentorship_mission_part", [ok(resposta({
+      progress: progressRow({ completed_by_mentor: true, completed_by_apprentice: true, rewards_claimed: true }),
+      xp_awarded: 150,
+      coins_awarded: 75,
+      mission_settled: true,
+    }))]);
 
     const result = await mentorshipService.markMyPart(pair, "mission-1", "mentor");
 
     expect(result.missionSettled).toBe(true);
-    const pairsUpdate = db.records.find((record) => record.table === "mentorship_pairs" && record.op === "update");
-    expect(pairsUpdate?.payload).toEqual({ total_xp_earned: 300, total_missions_completed: 1 });
-    const settle = db.records.find((record) => record.table === "mentorship_mission_progress" && record.op === "update");
-    expect(settle?.payload).toEqual({ rewards_claimed: true });
-    expect(settle?.methods).toContain("select");
+    expect(result.progress.rewards_claimed).toBe(true);
+    expect(db.records.some((record) => record.table === "mentorship_pairs")).toBe(false);
   });
 
-  it("exige a missão real do banco antes de premiar", async () => {
-    db.enqueue("mentorship_missions", "select", ok(null));
+  it("propaga a recusa do servidor quando a missão não existe", async () => {
+    rpc.respostas.set("mark_mentorship_mission_part", [{ data: null, error: { message: "missao nao encontrada" } }]);
 
-    await expect(mentorshipService.markMyPart(pair, "mission-inexistente", "mentor")).rejects.toThrow(
-      "Missão não encontrada.",
-    );
+    await expect(mentorshipService.markMyPart(pair, "mission-inexistente", "mentor")).rejects.toMatchObject({
+      message: "missao nao encontrada",
+    });
     expect(profiles.addXp).not.toHaveBeenCalled();
   });
 });
