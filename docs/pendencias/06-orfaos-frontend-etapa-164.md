@@ -48,7 +48,7 @@ para "decidido", **sem apagar nenhum arquivo**:
 | --- | --- | --- |
 | `hooks/useViewTransition.ts` | **Não adotar por ora** — mantido no repo | `App.tsx:248-274` já tem transição de entrada por rota (`PageTransition` + `RotasBase key={location.pathname}`) e a decisão da etapa 53 é explícita no comentário: "sem AnimatePresence/mode='wait'". Trocar a transição global muda a sensação de uso do app inteiro — fica para uma rodada de UI com o dono |
 | `components/rbac/AccessControl.tsx` | **Não adotar por ora** — mantido | `rbac/ProtectedRoute.tsx:127` é o único consumidor de `canAccess` em produção (`git grep -c "canAccess(" src` = 4: 1 em `ProtectedRoute`, 3 em teste). Esconder botão por papel é escolha tela a tela, não decisão de código |
-| `components/dashboard/DashboardTabs.tsx` | **Superado** | o produto navega por rotas (`Sidebar` + `react-router`); nenhuma página lê `dashboard_active_tab` |
+| `components/dashboard/DashboardTabs.tsx` | **Removido em 2026-12-11** (não está no disco) | o produto navega por rotas (`Sidebar` + `react-router`); nenhuma página lê `dashboard_active_tab`. Removido com o bug de set-state no inicializador já corrigido e coberto por teste — `docs/estado/02-componentes.md:682` |
 | `components/mobile/MobileHidingHeader.tsx` | **Superado** | `dashboard/DashboardHeader.tsx` já faz hide-on-scroll e as telas mobile usam `navigation/PageShell.tsx` |
 | `constants/texts.ts` | **Superado** | i18n de dashboard sem consumidor; o app não tem seletor de idioma |
 | `utils/formatters.ts` | **Superado** | `formatNumber`/`formatDate` duplicam `lib/format.ts` com assinatura diferente; `formatCurrency` não tem consumidor |
