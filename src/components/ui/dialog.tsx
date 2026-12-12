@@ -4,6 +4,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { CloseButton } from "@/components/ui/close-button";
+import { FocusTrap } from "@/components/accessibility/FocusTrap";
 
 interface DialogContentProps extends React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> {
   /** Esconde o X quando a saida esta bloqueada por uma acao em andamento. */
@@ -91,7 +92,7 @@ const DialogContent = React.forwardRef<
           }
         }}
       >
-        {children}
+        <FocusTrap initialFocus="[data-autofocus],input:not([type='hidden']),textarea,select">{children}</FocusTrap>
       </div>
     </DialogPrimitive.Content>
   </DialogPortal>
