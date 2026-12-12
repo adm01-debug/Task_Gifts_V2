@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d3358212373008ae1fabd0a6b309043b4f762a0",
+  "sha": "4e446faa157073b78707bbb5a97dc29a1212eaf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 02:09 UTC",
+  "generated_at": "2026-12-12 02:25 UTC",
   "files_total": 2236,
   "code_files": 2109,
-  "code_lines": 355831
+  "code_lines": 355837
  },
  "version": "1.3.2",
- "facts_hash": "e816ace0738c1264",
+ "facts_hash": "720a9e1951eaac01",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57522,7 +57522,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88599,
+   "lines": 88605,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -158219,7 +158219,7 @@
   },
   "src/components/security/SessionsPanel.tsx": {
    "path": "src/components/security/SessionsPanel.tsx",
-   "lines": 281,
+   "lines": 287,
    "exports": [
     "function SessionsPanel"
    ],
@@ -197249,10 +197249,19 @@
   }
  },
  "git": {
-  "sha": "0d3358212373008ae1fabd0a6b309043b4f762a0",
+  "sha": "4e446faa157073b78707bbb5a97dc29a1212eaf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4e446fa",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)",
+    "files": [
+     "src/components/security/SessionsPanel.tsx"
+    ]
+   },
    {
     "sha": "0d33582",
     "date": "2026-12-11",
@@ -197595,15 +197604,6 @@
      "docs/agentes/regras-dominio.md",
      "docs/estado/03-hooks-services-lib.md"
     ]
-   },
-   {
-    "sha": "bf8dbda",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): corrige estado 06-integracoes.md apos a poda da PR #54 (#718)",
-    "files": [
-     "docs/estado/06-integracoes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -197616,11 +197616,11 @@
     4
    ],
    [
-    "docs/estado/06-integracoes.md",
-    4
+    "docs/estado/03-hooks-services-lib.md",
+    3
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
+    "docs/estado/06-integracoes.md",
     3
    ],
    [
@@ -197638,6 +197638,10 @@
    [
     "ESTADO_ATUAL.md",
     2
+   ],
+   [
+    "src/components/security/SessionsPanel.tsx",
+    1
    ],
    [
     "docs/agentes/banco.md",
@@ -197681,10 +197685,6 @@
    ],
    [
     "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
     1
    ]
   ]

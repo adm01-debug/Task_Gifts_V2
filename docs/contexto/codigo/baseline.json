@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d3358212373008ae1fabd0a6b309043b4f762a0",
+  "commit": "4e446faa157073b78707bbb5a97dc29a1212eaf8",
   "branch": "main",
-  "data_commit": "2026-12-11T23:00:16-03:00",
+  "data_commit": "2026-12-11T23:17:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4e446fa",
+    "data": "2026-12-11",
+    "assunto": "fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)"
+   },
    {
     "sha": "0d33582",
     "data": "2026-12-11",
@@ -126,11 +131,6 @@
     "sha": "d046e1a",
     "data": "2026-12-11",
     "assunto": "fix(scripts): testes removem o banco junto com o container (#722)"
-   },
-   {
-    "sha": "f7b2ce5",
-    "data": "2026-12-11",
-    "assunto": "fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)"
    }
   ],
   "arquivos_mudados_7d": 2277,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "src/components/manager",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/Duels.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 8
    },
@@ -294,7 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useDuels.ts",
+    "arquivo": "src/index.css",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/lib/trackEventos.ts",
     "mudancas": 7
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2225,
   "arquivos_codigo": 1732,
-  "linhas_codigo": 303882,
+  "linhas_codigo": 303888,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88599
+   "linhas": 88605
   },
   "src/constants": {
    "arquivos": 1,

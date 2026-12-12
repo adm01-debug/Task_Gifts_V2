@@ -5797,7 +5797,7 @@
     "SessionsPanel"
    ],
    "export_default": null,
-   "linhas": 281,
+   "linhas": 287,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
