@@ -352,3 +352,24 @@ em produção. Confirma pela via de runtime o achado estático de `auditService.
    `ESTADO_ATUAL.md`, e se perderam na paráfrase curta.
 5. **Fui conservador demais em uma marcação `NAO_VERIFICADO`** que era verificável.
 6. **Herdei números de subagente sem recontar** (17 chamadas, ~9.500 linhas, 19 functions).
+
+---
+
+## 8. Errata 2026-12-12 — documentos superados por trabalho concluído
+
+Documentos que este repositório ainda carrega mas cujo conteúdo já não corresponde à produção.
+Mantidos como registro histórico; o estado válido é o das errata abaixo.
+
+| Documento | Afirmação antiga | Estado real em 2026-12-12 | Evidência |
+|---|---|---|---|
+| `docs/prod-readiness.md` (atualização de 2026-11-28) | `migrate-helper` vaza `service_role`/`db_url` — **incidente ABERTO** | **Fechado.** A função foi apagada de produção: `GET /functions/v1/migrate-helper?action=credentials` responde **404**. Registro do fechamento em `docs/pendencias/_ordem.md` | `curl -o /dev/null -w "%{http_code}"` -> `404` |
+| `docs/prod-readiness.md` | secret `SUPABASE_ACCESS_TOKEN` morto — `Management API 401: Invalid access token`, impede migration e snapshot | **Resolvido.** `db-migrate.yml` verde em 2026-12-09 (run `48370134566`, `mode=check`) e a Management API respondeu **200** nesta rodada ao listar as edge functions do projeto | `gh run list --workflow db-migrate.yml`; `GET /v1/projects/<ref>/functions` |
+| `docs/estado/05-edge-functions.md`, linha `churn-prediction` | "Sem checagem de papel: qualquer usuário autenticado recebe e-mail + métricas de todos os colegas" | **Falso.** `churn-prediction/index.ts:40-53` consulta `user_roles` depois do `verifyUser` e devolve **403** para quem não for `admin`/`manager`. Corrigido na própria tabela (com `~~tachado~~` + nota) | `grep -n "Somente admins e gestores" supabase/functions/churn-prediction/index.ts` |
+| `docs/estado/05-edge-functions.md`, linha `admin-alerts` | `useAdminAlerts` "bloqueado pela allowlist vazia" | **Falso.** `admin-alerts` está no `VITE_DEPLOYED_EDGE_FUNCTIONS` do bundle publicado desde 2026-12-09 (§3 do próprio documento); o painel chama a função de verdade | bundle `requestId-*.js`, `new Set(...)` listado no §3 |
+
+## 9. Triagem do backlog herdado
+
+Os 29 itens abertos nos chats arquivados de 2026-12-02 (`~/projetos/_docs/passagem/Task_Gifts_V2-BACKLOG-HERDADO.md`)
+foram triados um por um com evidência: ver `docs/pendencias/backlog-herdado-02-12.md`.
+Resultado: 22 itens já implementados, 6 obsoletos (outro repositório/sistema ou passo de processo),
+1 pendente por depender do ambiente da máquina do dono.

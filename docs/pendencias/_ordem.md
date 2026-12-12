@@ -50,3 +50,8 @@ Nota de aplicacao (2026-12-11): os REVOKE/TRUNCATE das migrations de fato
 `20261242000000` so passaram a valer em **producao** junto da
 `20261238000000` (PR #713). Ate la o banco de producao nao tinha a versao
 aplicavel e o cliente ainda conseguia escrever XP de liga direto.
+
+Backlog herdado (2026-12-02): os 29 itens abertos nos chats arquivados foram triados um por um
+com evidencia em `docs/pendencias/backlog-herdado-02-12.md` — 22 ja implementados, 6 obsoletos
+(outro repositorio/sistema ou passo de processo) e 1 pendente por depender do ambiente da maquina
+do dono. Nada deste backlog segue como divida de codigo.
