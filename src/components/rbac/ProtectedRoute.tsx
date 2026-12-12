@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRBAC, type AccessCheckOptions } from "@/hooks/useRBAC";
 import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
 import { IndicadorAtrasado } from "@/components/navigation/IndicadorAtrasado";
+import { useMinimoVisivel } from "@/hooks/useMinimoVisivel";
 import { Button } from "@/components/ui/button";
 import { BackLink } from "@/components/navigation/BackLink";
 import { ErrorState } from "@/components/ui/error-state";
@@ -77,10 +78,23 @@ export function ProtectedRoute({
   const { user, loading: authLoading } = useAuth();
   const { canAccess, isLoading: rbacLoading } = useRBAC();
 
+  // Determinado antes dos retornos: auth e RBAC compartilham o mesmo quadro.
+  const precisaDeRBAC = !!(
+    requiredRole ||
+    requiredRoles?.length ||
+    requiredPermission ||
+    requiredPermissions?.length ||
+    minLevel !== undefined
+  );
+
   // Autenticação e RBAC compartilham o mesmo esqueleto (etapa 59): antes eram
   // dois blocos byte a byte iguais e cada um piscava um loader diferente.
-  // Sessão guardada responde em <50 ms: nada aparece antes de 150 ms (etapa 70).
-  if (authLoading) {
+  // Sessão guardada responde em ~80 ms: nada aparece antes de 150 ms e, quando
+  // aparece, fica pelo menos 400 ms na tela (etapa 70 — useMinimoVisivel).
+  const carregando = authLoading || (precisaDeRBAC && rbacLoading);
+  const segurando = useMinimoVisivel(carregando);
+
+  if (segurando) {
     return (
       <IndicadorAtrasado>
         <AppShellSkeleton />
@@ -94,27 +108,9 @@ export function ProtectedRoute({
     return <Navigate to={`${redirectTo}?redirect=${encodeURIComponent(currentPath)}`} replace />;
   }
 
-  // Determinar se precisa verificar RBAC
-  const needsRBACCheck = !!(
-    requiredRole || 
-    requiredRoles?.length || 
-    requiredPermission || 
-    requiredPermissions?.length ||
-    minLevel !== undefined
-  );
-
-  // Se não precisa de verificação RBAC, apenas autenticação
-  if (!needsRBACCheck) {
+  // Sem exigência de RBAC a rota só depende da autenticação.
+  if (!precisaDeRBAC) {
     return <>{children}</>;
-  }
-
-  // Mesmo quadro da checagem de auth: a carga continua sem trocar de visual.
-  if (rbacLoading) {
-    return (
-      <IndicadorAtrasado>
-        <AppShellSkeleton />
-      </IndicadorAtrasado>
-    );
   }
 
   // Build access check options
