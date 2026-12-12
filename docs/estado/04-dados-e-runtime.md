@@ -237,7 +237,7 @@ barato e recomendado, mas não é uma brecha explorável por si só.
 
 | Origem | Evidência | Efeito |
 |---|---|---|
-| Job cron fantasma | `cron.job` jobid 12 | `profiles.display_name` = `"Abner Pereira 9"` na conta do dono |
+| Job cron fantasma | `cron.job` jobid 12 (job **já removido** em 2026-12-12; valor medido em 2026-12-12) | `profiles.display_name` = `"Abner Pereira 25"` na conta do dono — dado corrompido, correção na PR #743 |
 | Seed de benchmark | `migrations/20251225223108_0cefeb56-…sql:490-503`, marcado no próprio SQL como *"dados fictícios para exemplo"*, `sample_size = 1500` | Alimenta comparativo de clima organizacional exibido como benchmark de mercado |
 | Contas sintéticas | `auth.users` (`jogador1..4@torneio.local`) | Aparecem em rankings, contribuições de guerra de departamentos e lances de leilão |
 

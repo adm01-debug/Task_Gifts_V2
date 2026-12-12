@@ -14,7 +14,8 @@
 > | `bitrix24-oauth`, `bitrix24-api`, `bitrix24-webhook`, `external-db-bridge` como integrações existentes | **Removidas do repo.** Os achados de proxy REST Bitrix, OAuth Bitrix e executor de query genérica são obsoletos (não há função para corrigir). O link morto `/bitrix24` no menu mobile também já não existe. |
 > | CSP atribuída a `index.html:6` em vários achados | **`index.html` não tem CSP** (nenhum `<meta http-equiv="Content-Security-Policy">`). A CSP efetiva é a do deploy, em `vercel.json:18`, que **já libera** `frame-src https://www.youtube.com` e `connect-src … https://api.pwnedpasswords.com`. Portanto o embed de YouTube (`ModuleViewer.tsx:90`) e a chamada do HIBP **não são bloqueados em produção**. |
 > | `lovable-tagger` devDependency morta | **Continua valendo** (`package.json:134`, sem import em `vite.config.ts`). |
-> | Linha 24 abaixo e tabela do "Supabase (Edge Functions runtime)": `.env:25` vazia ⇒ "100% das chamadas do frontend a Edge Functions são curto-circuitadas" | **Corrigido em 2026-12-09** (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO). O secret `VITE_DEPLOYED_EDGE_FUNCTIONS` existe no Vercel/CI. **Verificado ao vivo em 2026-12-11** no bundle publicado: allowlist compilada tem 14 funções + piso `VERIFIED_DEPLOYED` de 2 (`passkey-auth`, `ai-coach`). O frontend chama Edge Functions normalmente em produção hoje. |
+> | Linha 24 abaixo e tabela do "Supabase (Edge Functions runtime)": `.env:25` vazia ⇒ "100% das chamadas do frontend a Edge Functions são curto-circuitadas" | **Corrigido em 2026-12-09** (`docs/pendencias/06-secret-edge-allowlist-ausente.md`, CONCLUÍDO). **Revalidado em 2026-12-13** no bundle publicado (`assets/requestId-C3h2W5R-.js`): allowlist compilada = 14 funções + piso `VERIFIED_DEPLOYED` de 2 (`passkey-auth`, `ai-coach`) = **16**. `.env` não é rastreado (`git ls-files` não o encontra; `.gitignore:30`), `.env.example:31` traz a lista canônica e `scripts/ci/check-supabase-env.mjs:29-38` falha o build se a variável estiver vazia. O frontend chama Edge Functions normalmente em produção hoje. |
+> | `.env` com credenciais versionado no git (achado grave #4) | **Falso.** `git ls-files --error-unmatch .env` → "did not match any file(s) known to git". `.gitignore:30` contém `.env`. Permanece só o risco menor de URL/anon key hardcoded em migrations (anon é publicável por design). |
 
 ---
 
@@ -167,21 +168,17 @@ O `.env:7` já corrige o texto ("NENHUMA FUNÇÃO LISTADA = …"), mas o `.env.e
 
 ## Achados graves
 
-### 🔴 1 — Kill-switch global desliga TODAS as Edge Functions no frontend
-`src/lib/edgeAvailability.ts:45-50`:
-```ts
-export function isFunctionDeployed(fnName: string): boolean {
-  const allowlist = getDeployedAllowlist();
-  if (allowlist.size === 0) return false;   // vazia = bloqueia tudo
-  return allowlist.has(fnName.toLowerCase());
-}
-```
-`.env:25` → `VITE_DEPLOYED_EDGE_FUNCTIONS=` (**vazia**).
-`src/lib/requestId.ts:131-140` faz o curto-circuito antes de qualquer request (`kind: "not_found"`, status 404 sintético).
+### ✅ 1 — ~~Kill-switch global desliga TODAS as Edge Functions~~ — **VEREDITO REVISTO em 2026-12-13: 16 funções ligadas em produção**
 
-**Verificação de cobertura:** o único uso de `supabase.functions.invoke` em todo o `src/` está dentro de `src/lib/requestId.ts:88` — ou seja, **não existe rota de escape**. Todos os 17 call-sites usam `invokeEdgeSafe` (`IpAccessGuard.tsx:38`, `Auth.tsx:59`, `useAdminAlerts.ts:17`, `useDeviceDetection.ts:91`, `useCompetencyAlerts.ts:27,47`, `TrailRecommendations.tsx:54`, `AIQuestionGenerator.tsx:52`, `churnPredictionService.ts:34`, `purchaseGovernanceService.ts:83`, `aiCourseBuilderService.ts:57`, `salesCampaignsService.ts:142`, `notificationsService.ts:184`, `pushSubscriptionService.ts:66,391`, `WebhooksAdmin.tsx:153`, `WebhookSubscriptionDetail.tsx:152,207`).
+O mecânismo continua existindo (`src/lib/edgeAvailability.ts`: allowlist vazia ⇒ `return false`; `src/lib/requestId.ts:131-140` curto-circuita com 404 sintético). O que o veredito errava:
 
-**Consequência medida:** explica diretamente `push_subscriptions=0`, `ai_coach_messages=0`, `ai_course_jobs=0`, `webhook_delivery_logs=0`. Não são features inacabadas — são features **desligadas por uma variável vazia**. Correção: 1 linha no `.env`.
+- **`.env` não é rastreado** — `git ls-files --error-unmatch .env` responde "did not match any file(s)"; `.gitignore:30` tem `.env`. O `.env` local com a linha vazia não descreve produção nem CI.
+- `.env.example:31` traz a lista canônica com **16 funções**, e `scripts/ci/check-supabase-env.mjs:29-38` **falha o build** se `VITE_DEPLOYED_EDGE_FUNCTIONS` estiver vazia ("allowlist de edge vazia"). O estado "vazia em produção" é impossível de passar pela CI.
+- **Evidência de produção** (`assets/requestId-C3h2W5R-.js` servido por `https://task-gifts-v2.vercel.app`): piso `_=["passkey-auth","ai-coach"]` + `verify-ip, admin-alerts, ai-course-builder, churn-prediction, competency-alerts, detect-new-device, generate-quiz-questions, push-device-revoked, push-public-key, reward-approval-review, send-campaign-push, trail-recommendations, webhook-dispatcher, webhook-ping`. **16 funções ativas**, idênticas ao `.env.example:31`.
+- A explicação causal ("`push_subscriptions=0`, `ai_coach_messages=0`, `webhook_delivery_logs=0` por causa da allowlist") **não se sustenta**: `push-public-key` e `push-device-revoked` estão ligados; a ausência de assinantes é ausência de assinante, não 404 fabricado.
+- O número "36 funções" está obsoleto: `supabase/functions/` tem **22** funções (23 entradas contando `_shared`). As 6 fora da allowlist do front (`security-weekly-digest`, `push-outbox-dispatcher`, `webhook-health-monitor`, `burn-rate-monitor`, `error-budget-monitor`, `dispatch-critical-alert`) são **cron/servidor**, sem chamador em `src/`.
+
+**Risco real remanescente:** allowlist desatualizada falha em silêncio. Função nova deployada que não entre na lista responde 404 fabricado no front, sem log de rede. Vale um teste de contrato comparando `supabase/functions/*` com `.env.example:31`.
 
 ### 🟢 2 — CORRIGIDO em 2026-11-24: os crons de Edge Function autenticam com `x-internal-secret` e recebem 200
 `supabase/functions/_shared/security.ts:96-112` (`verifyServiceRole`) só aceita `SUPABASE_SERVICE_ROLE_KEY`, `INTERNAL_FUNCTION_SECRET` ou `CRON_SECRET`. `guardInternalRequest` (`:120-130`) devolve 401 para qualquer outra coisa. Guardam 6 funções: `push-outbox-dispatcher`, `security-weekly-digest`, `webhook-health-monitor`, `burn-rate-monitor`, `error-budget-monitor`, `cleanup-old-security-logs`. **Estado medido:** os jobs vivos (#30 `push-outbox-dispatcher`, #31, #32, #33 `security-weekly-digest`, #34) enviam `x-internal-secret` resolvido de `_internal.dispatch_config.cron_secret` (`cron.job.command`) — a autenticação da função está resolvida. O HTTP de #30/#31/#32/#34 é 200 (152 de 152 nas últimas 2h; distribuição horária que prova o chamador em `05-edge-functions.md:207`). **#33 não está coberto:** é semanal (`0 13 * * 1`), não caiu na janela, e o `succeeded` dele prova só que o SQL enfileirou o `net.http_post` (`05-edge-functions.md:209`).
@@ -201,9 +198,9 @@ O arquivo inteiro é `project_id = "awzhgfmqwddzgbqzqusc"`. Sem bloco `[function
 
 ~~Ou seja: 1.955 linhas de código de integração externa (external-webhook 825 + external-api 822 + external-db-bridge 308) estavam atrás de uma porta que só abria para JWT do próprio app.~~ **As 3 funções foram removidas na PR #54** (2026-11-13) — o achado deixou de existir junto com o código.
 
-### 🔴 4 — `.env` com credenciais reais está versionado no git; `.gitignore` não menciona `env`
-`git ls-files --error-unmatch .env` → retorna `.env` (**tracked**). `grep -n "env" .gitignore` → **nenhuma linha**. O próprio `.env.example:29` avisa *"IMPORTANTE: Nunca commitar o arquivo .env com valores reais!"* — e o repo faz exatamente isso.
-Agravante: a **anon JWT do projeto está hardcoded em migration versionada** — `supabase/migrations/20260712194718…sql:5`, e a URL do projeto (`awzhgfmqwddzgbqzqusc.supabase.co`) aparece hardcoded em vários crons. (Anon key é publicável por design, mas fixá-la em SQL impede rotação sem migration nova.)
+### 🟡 4 — ~~`.env` com credenciais reais está versionado~~ — **VEREDITO REVISTO em 2026-12-13: `.env` NÃO está versionado**
+`git ls-files --error-unmatch .env` → *"did not match any file(s) known to git"*. `.gitignore:30` contém `.env`. O arquivo existe no disco do dev, não no índice do git. O aviso do `.env.example:29` ("Nunca commitar o arquivo .env") é precaução, não prova de vazamento.
+Permanece verdadeiro, com risco menor: a **URL do projeto e a anon key aparecem hardcoded em migrations** (`supabase/migrations/20260712194718…sql:5` e outros crons). Anon key é publicável por design (vai no bundle de qualquer forma), mas fixá-la em SQL impede rotação sem migration nova. O `INTERNAL_FUNCTION_SECRET`/`CRON_SECRET` **não** aparecem hardcoded — são resolvidos de `_internal.dispatch_config`.
 
 ### 🔴 5 — Bitrix24: OAuth completo, zero superfície de acionamento (código órfão de ponta a ponta) — ⬛ FECHADO (PR #54, 2026-11-13)
 ~~1.017 linhas em 3 edge functions (`bitrix24-oauth` 209, `bitrix24-api` 429, `bitrix24-webhook` 379)~~ — as 3 foram removidas; não há mais código para corrigir. O link morto `/bitrix24` no `MobileDrawer.tsx` também já não existe. `VITE_BITRIX_WEBHOOK_URL` continua em `.env.example:11` sem leitor — cosmético, não bloqueia nada.

@@ -421,17 +421,12 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 ### #2 — ~~`MoodAnalytics` apresenta dado individual como dado de equipe, misturado com mock~~
 ✅ **Resolvido (verificado em 2026-12-11).** `admin/MoodAnalytics.tsx:24` hoje consome `teamStats` de `useMoodTracker()`, que vem de `moodTrackerService.getTeamMoodStats(undefined, 7)` — uma query real contra `mood_entries` agregada por múltiplos usuários. Não existe mais `teamMoodData` mockado, comentário `// Mock team data` nem "Participação 78%" literal no arquivo (os cards usam `teamStats.length > 0 ? ... : "—"`, `:158,209,213`). O achado original não reflete mais o código.
 
-### #3 — Whitelist de IPs: tela de segurança sem enforcement na configuração atual
-`admin/IpWhitelistManager.tsx` faz CRUD real em `ip_whitelist`. A aplicação da regra acontece em `src/components/IpAccessGuard.tsx` / `src/pages/Auth.tsx` chamando a edge function `verify-ip`. Porém:
-- `src/components/IpAccessGuard.tsx:29-33` — `if (!isFunctionDeployed("verify-ip")) { setIsAllowed(true); return; }`
-- `src/lib/edgeAvailability.ts:46-51` — allowlist vazia ⇒ **retorna `false` para tudo** ("allowlist vazia = block all").
-- `.env:25` — `VITE_DEPLOYED_EDGE_FUNCTIONS=` (**vazio**).
-⇒ hoje o guard sempre libera. Além disso o caminho de erro também é *fail open* (`IpAccessGuard.tsx:46-48` e `:57-58`).
-Consequências adicionais: `ip_access_logs` só é escrito por `supabase/functions/verify-ip/index.ts:64,109`, logo a aba "Logs de Acesso" do painel será **sempre vazia** (enquanto o guard não chamar a edge por causa da allowlist vazia).
+### #3 — ~~Whitelist de IPs: tela de segurança sem enforcement por configuração~~ — **RESOLVIDO (revalidado 2026-12-13)**
+`admin/IpWhitelistManager.tsx` faz CRUD real em `ip_whitelist`. A aplicação da regra acontece em `src/components/IpAccessGuard.tsx` / `src/pages/Auth.tsx` chamando a edge function `verify-ip`. O curto-circuito existe (`IpAccessGuard.tsx:29-33`: `if (!isFunctionDeployed("verify-ip")) { setIsAllowed(true); return; }`), mas **a allowlist de produção não está vazia**: o bundle publicado (`assets/requestId-C3h2W5R-.js`) contém 16 nomes, com `verify-ip` incluído, e `.env.example:31` lista as mesmas 16. `.env` **não é rastreado** (`git ls-files --error-unmatch .env` não encontra; `.gitignore:30` = `.env`), então o `.env:25` vazio citado antes era o arquivo local de quem auditou, não a configuração de produção. O guard chama `verify-ip` e `ip_access_logs` (`supabase/functions/verify-ip/index.ts:64,109`) é escrito de verdade.
 
 **Investigado (2026-12-11) — `checkIpWhitelisted`/`is_ip_whitelisted`: código morto confirmado, não é brecha.** `ipWhitelistService.checkIpWhitelisted` (`services/ipWhitelistService.ts:105-110`) chama a RPC `is_ip_whitelisted`, mas não tem **nenhum** chamador em `src/` além do próprio teste (`src/test/ipWhitelistService.test.ts:84`), e a RPC não é chamada por nenhuma edge function (grep em `supabase/functions/`) nem referenciada por policy RLS. A aplicação real do controle de IP é 100% server-side: `IpAccessGuard.tsx:20` → `verificarAcessoIp()` (`src/lib/ipAccess.ts:27-37`) → edge function `verify-ip` (`supabase/functions/verify-ip/index.ts`), que roda com `SUPABASE_SERVICE_ROLE_KEY`, consulta `ip_whitelist` direto (sem depender da RPC), resolve o IP real do cliente só por header confiável de proxy (`_shared/clientIp.ts`) e falha fechado em erro de contagem/consulta. `is_ip_whitelisted` é uma implementação paralela mais simples (sem log, sem fail-closed, sem checagem de confiança do IP) que ficou obsoleta quando `verify-ip` assumiu o enforcement — **não é uma brecha de segurança ativa**, é código morto superado, seguro de ignorar.
 
-**Impacto revisado:** controle de acesso por IP, quando a allowlist (`VITE_DEPLOYED_EDGE_FUNCTIONS`) estiver preenchida, é uma checagem **server-side real** (edge function com service role), não client-side/contornável como este documento afirmava antes. O único ponto decorativo de fato é a allowlist vazia (`.env:25`) curto-circuitando o guard para "libera tudo" antes mesmo de chamar `verify-ip` — isso segue sendo um achado real pendente de decisão de negócio (preencher a allowlist em produção, se o controle de IP for para valer).
+**Impacto revisado:** o controle de acesso por IP é uma checagem **server-side real** (edge function `verify-ip` com service role), não client-side/contornável. `IpAccessGuard` continua *fail open* quando a edge falha ou responde vazio (`src/lib/ipAccess.ts:45-56`, `LIBERADO_POR_FALHA`), mas agora com `logger.apiError` — é decisão de disponibilidade deliberada, não bug: a edge, quando responde, é a autoridade. Se a restrição por IP tiver de ser obrigatória, o ajuste é transformar esse ramo em fail-closed e medir o impacto em indisponibilidade da edge — ponto de negócio, não de código emergencial.
 
 ### #4 — ~~`RolePermissionsManager` reporta "Permissões atualizadas com sucesso!" sem esperar (nem verificar) a gravação~~
 ✅ **Parcialmente obsoleto, parcialmente corrigido em 2026-12-11.**
@@ -831,7 +826,10 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 **3. IP whitelist / Geo-blocking — 🟨 → efetivamente ⬛ na config atual**
 - UI de whitelist: `components/admin/IpWhitelistManager.tsx` (fora do meu escopo) via `hooks/useIpWhitelist.ts` → `services/ipWhitelistService.ts:40,52,69,82,95` (`ip_whitelist`, `ip_access_logs`) + RPCs `is_ip_whitelisted`, `log_ip_access`.
 - Telas de bloqueio: `auth/AuthScreens.tsx` (`IpCheckingScreen`, `IpBlockedScreen`).
-- Edge: `supabase/functions/verify-ip/index.ts`, `supabase/functions/verify-geo/index.ts`.
+- Edge: `supabase/functions/verify-ip/index.ts`. ~~`supabase/functions/verify-geo/index.ts`~~ — **podada**:
+  `supabase/functions` tem 22 diretórios e nenhum `verify-geo` (revalidado 2026-12-13; a produção também
+  não a tem, `05-edge-functions.md:17`). A única menção remanescente em `src/` é um exemplo em comentário
+  (`lib/edgeAvailability.ts:24`), sem dependência de runtime.
 - **Todas as tabelas vazias**: `ip_whitelist`=0, `blocked_ips`=0, `geo_allowed_countries`=0, `geo_blocking_rules`=0, `ip_access_logs`=0, `geo_access_logs`=0 (`geo_settings`=1).
 - **Servidor é fail-closed em falha**: `verify-ip/index.ts:33-58` — erro de contagem/bloqueio ⇒ `allowed: false, reason: 'whitelist_check_error'` com HTTP 503 e linha em `ip_access_logs` (comentário explícito "Fail closed"); só a whitelist **vazia** libera (`reason: 'whitelist_empty'`), o que é decisão de produto (recurso desligado). ~~erro de contagem → `allowed: true`~~ **desatualizado**.
 - **Cliente fail-open por decisão, com telemetria**: `lib/ipAccess.ts:32-54` concentra a consulta (cache de módulo em `:19-30`, compartilhada por `Auth.tsx:46-58` e `IpAccessGuard`). Indisponibilidade da edge ⇒ `LIBERADO_POR_FALHA` (`:12-17`) **mas** `logger.apiError` registra `requestId` nas duas saídas (`:42-46` e `:51`), com comentário justificando que indisponibilidade não pode travar o acesso. ~~`.env` vazio ⇒ libera sem chamar a edge~~ — `verify-ip` está na allowlist compilada de produção (ver STATUS no topo do doc) e `VERIFIED_DEPLOYED` mantém `passkey-auth`/`ai-coach` sempre incluídas (`lib/edgeAvailability.ts:44`).
@@ -842,7 +840,11 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 - UI: `security/RateLimitRulesPanel.tsx` (CRUD completo), `pages/RateLimitDashboard.tsx`.
 - Tabela: `rate_limit_rules` (`services/securityService.ts:59-93`).
 - **`rate_limit_rules` = 0 e `rate_limit_logs` = 0** → nenhuma regra cadastrada, nenhuma requisição jamais contabilizada.
-- Nenhum ponto do frontend consulta `rate_limit_rules` para aplicar limite; a tabela é só administrada. Enforcement existiria em edge (`send-rate-limit-alert`, `cleanup-rate-limit-logs`) mas com 0 regras nada é aplicado.
+- Nenhum ponto do frontend consulta `rate_limit_rules` para aplicar limite; a tabela é só administrada.
+  ~~Enforcement existiria em edge (`send-rate-limit-alert`, `cleanup-rate-limit-logs`)~~ — essas duas
+  funções **não existem** (`ls supabase/functions` → 22 diretórios, nenhum com esses nomes; `grep -rn`
+  em `src/` → 0). Como não há consumidor em nenhuma camada, `rate_limit_rules` é hoje configuração
+  inerte: cadastrar regra não muda nenhum comportamento do sistema.
 
 **5. Audit logs / session logs / alertas — 🟨 → sem dado**
 - `security_alerts` = 0 → `SecurityAlertsPanel.tsx` e `AlertHeatmap.tsx` sempre vazios; o realtime `INSERT` (`SecurityAlertsPanel.tsx:75-94`) nunca dispara.
@@ -863,7 +865,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 | Arquivo | Consumidores (grep, exclui stories) | Estado | Cls |
 |---|---|---|---|
-| `MobileBottomNav.tsx` (285) | `App.tsx`, `pages/Index.tsx`, `MobilePageLayout.tsx:12` | Nav + bottom sheet arrastável. **Rotas hardcoded** (`:15-31`) sem checagem de permissão — "Painel Admin" `/admin` (`:29`) aparece para todo usuário. **Dot de notificação sempre visível** (`:265-270`), não ligado a contador algum | 🟨 |
+| `MobileBottomNav.tsx` (285) | `App.tsx`, `pages/Index.tsx`, `MobilePageLayout.tsx:12` | Nav + bottom sheet arrastável. ~~Rotas hardcoded (`:15-31`) sem checagem de permissão — "Painel Admin" `/admin` (`:29`) aparece para todo usuário~~ **Corrigido**: as abas vêm do manifesto (`mainNavItems` = `rotasDaBarraInferior()`, `lib/routes.ts:295-299`), e as **5** rotas com `bottomNav: true` (`/leagues`, `/loja`, `/goals`, `/quiz`, `/feed`) não têm `minRole` — nenhuma delas é admin. `/admin` não está na barra (`grep '"/admin"' MobileBottomNav.tsx` → 0). ~~Dot de notificação sempre visível~~ **Corrigido**: `{unreadCount > 0 && ...}` (`:353-360`) | ✅ |
 | `MobilePageLayout.tsx` (206) | 14 páginas (`Profile`, `SocialFeed`, `Leagues`, `DailyQuiz`, …) | Layout mobile completo. `PullToRefresh` faz `window.location.reload()` (`:184`) com comentário `"Simple reload for now"` — refresh não-granular | 🟨 |
 | `PullToRefresh.tsx` (103) | `components/navigation/PageShell.tsx`, `MobilePageLayout.tsx:10` | Funcional, com háptico | ✅ |
 | `ScrollToTopFAB.tsx` (54) | `App.tsx`, `MobilePageLayout.tsx:13` | Funcional | ✅ |
@@ -879,7 +881,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | `HapticWrapper.tsx` (68) | **NENHUM** | `withHapticFeedback` e `useHapticClick` sem nenhum consumidor | ⬛ |
 | `index.ts` (23) | **NENHUM** | Barrel sem importadores; todos usam caminho direto | ⬛ |
 
-**Resumo mobile: 4 ✅ / 2 🟨 / 2 🟦 / 7 ⬛.** Metade do diretório (≈900 linhas) é código não referenciado.
+**Resumo mobile: 5 ✅ / 1 🟨 / 2 🟦 / 7 ⬛** (recontado em 2026-12-13: `MobileBottomNav` subiu a ✅). Metade do diretório (≈900 linhas) é código não referenciado.
 
 ### `effects/` (8 arquivos, 1.883 linhas)
 
@@ -900,9 +902,9 @@ Todos têm consumidor. `Math.random()` presente é **puramente cosmético** (pos
 
 | Arquivo | Consumidores | Estado | Cls |
 |---|---|---|---|
-| `AccessibilityProvider.tsx` (175) | **montado** em `components/Providers.tsx:11,43` | Contexto real: persiste em `localStorage['accessibility-settings']`, aplica classes `reduce-motion`/`high-contrast`/`font-large`/`focus-visible-enabled` no `<html>` (`:89-120`). **`screenReaderMode` e `hapticsEnabled` são gravados mas nunca aplicados** no efeito de `:89-120` | 🟨 |
+| `AccessibilityProvider.tsx` (175) | **montado** em `components/Providers.tsx:11,43` | Contexto real: persiste em `localStorage['accessibility-settings']` e aplica `reduce-motion`/`high-contrast`/`font-large`/`focus-visible-enabled`/`screen-reader-mode` no `<html>` (`:126-166`). ~~`screenReaderMode` e `hapticsEnabled` são gravados mas nunca aplicados~~ — **Revalidado 2026-12-13**: `hapticsEnabled` **é** aplicado, e fora do provider: `useHaptics.ts:41-42` lê a mesma chave de `localStorage` e `:59` curto-circuita quando `false`. Resta só um resíduo: `screenReaderMode` adiciona a classe `screen-reader-mode` (`:161-165`) mas **nenhuma regra CSS define essa classe** (`grep -rn screen-reader-mode src/**/*.css` → 0; `styles/accessibility.css` cobre só reduce-motion, high-contrast, font-large/larger, focus-visible, skip-links, sr-only) e o painel não tem mais o Switch, removido conforme `docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md:4562`. Campo vestigial, sem efeito e sem consumidor | 🟨 |
 | `SkipLinks.tsx` (56) | `App.tsx:10,320` | Montado e funcional. **Depende de alvos `#main-content`, `#main-nav`, `#search-input`** (`:16-18`) — não verifiquei a existência de todos os âncoras | 🟨 |
-| `AccessibilitySettings.tsx` (201) | ~~**só `index.ts` e `stories/`**~~ — **Revalidado em 2026-12-12**: importado em `pages/Profile.tsx:19` e montado em `:305-306` dentro de `<div id="acessibilidade" className="scroll-mt-24">` + `SectionErrorBoundary` | ~~sem rota/página no app~~ — acessível em `/profile`, bloco "Acessibilidade" | 🟨 (aplicação de `screenReaderMode`/`hapticsEnabled` segue pendente no provider) |
+| `AccessibilitySettings.tsx` (201) | ~~**só `index.ts` e `stories/`**~~ — **Revalidado em 2026-12-12**: importado em `pages/Profile.tsx:19` e montado em `:305-306` dentro de `<div id="acessibilidade" className="scroll-mt-24">` + `SectionErrorBoundary` | ~~sem rota/página no app~~ — acessível em `/profile`, bloco "Acessibilidade". **Revalidado 2026-12-13**: o painel expõe 7 controles — `reducedMotion`, `highContrast`, `fontSize`, `focusVisible`, `hapticsEnabled` (`:100`), `gestosDeVoltar` e `atalhosDeTeclado` — todos com efeito real (`useHaptics.ts:59`, `lib/preferenciasDeApoio`); ~~falta o toggle de `hapticsEnabled`~~ **já está lá** | ✅ |
 | `FocusTrap.tsx` (122) | **só `index.ts`** | Implementação completa de focus trap, **zero uso** (Radix já faz trap nos dialogs) | ⬛ |
 | `index.ts` (4) | `App.tsx:10`, `Providers.tsx:11`, `shop/__tests__/…` | Barrel usado | ✅ |
 
@@ -1023,9 +1025,10 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 
 ### Menções honrosas (não entram no top 5)
 - ~~**`security/ReauthProvider.tsx` (244 ln) nunca montado**~~ — **Revalidado 2026-12-11**: montado em `components/Providers.tsx:121-133`; `requireReauth` chamado em `TwoFactorSetup.tsx:428`. Código funcional e integrado.
-- **`components/security/index.ts` tem zero importadores** — 11 exports órfãos; os consumidores reais usam caminhos diretos.
+- **`components/security/index.ts` tem zero importadores** — 11 exports órfãos; os consumidores reais usam caminhos diretos (revalidado 2026-12-13: `grep 'from "@/components/security"'` em `src/` ⇒ 0).
+- ~~**`auth/PasskeyLogin` (95 ln) código morto**~~ — **Revalidado em 2026-12-13**: montado em `pages/Auth.tsx:361` (`<PasskeyLogin defaultEmail={email} onSuccess={...} />`, dentro do fluxo de login), com teste que o mocka (`src/test/auth2faFailClosed.test.tsx:46`). Não é órfão.
 - ~~**`accessibility/AccessibilitySettings.tsx` sem rota**~~ — **Revalidado em 2026-12-12**: montado em `pages/Profile.tsx:305-306` (`id="acessibilidade"`, `scroll-mt-24`, dentro de `SectionErrorBoundary`). Alcançável em `/profile`; não é órfão.
-- ~~**~3.150 linhas mortas no meu escopo**: ~2.259 em `ui/` (12 órfãos) + ~750 em `mobile/` (7 órfãos) + `ReauthProvider` (244) + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).~~ **Correção (2026-12-11): `ReauthProvider` (244 ln) não é mais código morto** (ver acima) — total revisado para **~2.906 linhas mortas**: ~2.259 em `ui/` + ~750 em `mobile/` + `PasskeyLogin` (95) + `FocusTrap` (122) + ~~`AccessibilitySettings` (201)~~ **−201 em 2026-12-12: montado em `Profile.tsx`**, total atualizado para **~2.705 linhas**.
+- ~~**~3.150 linhas mortas no meu escopo**: ~2.259 em `ui/` (12 órfãos) + ~750 em `mobile/` (7 órfãos) + `ReauthProvider` (244) + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).~~ **Correção (2026-12-11): `ReauthProvider` (244 ln) não é mais código morto** (ver acima) — total revisado para **~2.906 linhas mortas**: ~2.259 em `ui/` + ~750 em `mobile/` + `PasskeyLogin` (95) + `FocusTrap` (122) + ~~`AccessibilitySettings` (201)~~ **−201 em 2026-12-12: montado em `Profile.tsx`**, total atualizado para **~2.705 linhas**; **−95 em 2026-12-13: `PasskeyLogin` montado em `Auth.tsx:361`**, total atual **~2.610 linhas mortas** (~2.259 `ui/` + ~750 `mobile/` + `FocusTrap` 122, este ainda só exportado por `accessibility/index.ts:3`).
 
 ---
 
@@ -1036,10 +1039,12 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 
 | Classificação | security | auth | effects | mobile | a11y | ui (custom) | Total |
 |---|---|---|---|---|---|---|---|
-| ✅ IMPLEMENTADO_TOTAL | 5 | 3 | 8 | 4 | 1 | 5 | **26** |
-| 🟨 IMPLEMENTADO_PARCIAL | 9 | 3 | 0 | 2 | 2 | 9 | **25** |
+| ✅ IMPLEMENTADO_TOTAL | 5 | 3 | 8 | 5 | 2 | 5 | **28** |
+| 🟨 IMPLEMENTADO_PARCIAL | 9 | 3 | 0 | 1 | 1 | 9 | **23** |
 | 🟦 SUGERIDO_OU_INICIADO | 0 | 0 | 0 | 2 | 0 | 1 | **3** |
 | ⬛ MORTO_OU_ABANDONADO | 2 | 1 | 0 | 7 | 2 | 3 | **15** |
+
+*(Recontado em 2026-12-13: `MobileBottomNav` e `AccessibilitySettings` subiram a ✅; 28+23+3+15 = 69 = 16+7+8+15+5+18.)*
 
 (Coluna `ui (custom)` cobre os 18 componentes não-shadcn; os 12 órfãos shadcn estão listados na seção de órfãos e não entram nesta tabela.)
 

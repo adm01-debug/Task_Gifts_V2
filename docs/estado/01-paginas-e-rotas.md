@@ -46,7 +46,7 @@ Rotas: **todas as 41 páginas estão registradas em `src/App.tsx`** (linhas 218�
 | AuctionsAdmin | `/leilao/admin` (App.tsx:245) | ✅ IMPLEMENTADO_TOTAL | AuctionsAdmin.tsx:15 `useAdminAuctions`; :76 `AuctionAdminForm`; :89 `AuctionAuditTrail` | `auctions`, `auction_bids`, `auction_admin_events`; RPC `create_auction_draft`, `publish_auction`, `close_auction`, `cancel_auction` | — |
 | AuctionsPage | `/leilao` (App.tsx:244) | ✅ IMPLEMENTADO_TOTAL | AuctionsPage.tsx:14-15 hooks; :73 `BidDialog` | `auctions`, `auction_bids`; RPC `place_auction_bid`, `get_auction_summary` | "Volte em breve" (:55) é empty-state legítimo, não stub |
 | AuditLogs | `/audit` (App.tsx:230) | ✅ IMPLEMENTADO_TOTAL | AuditLogs.tsx:19-20 hooks; :22 filtro real; :91 `AuditTable` | `audit_logs`, `profiles` | — |
-| Auth | `/auth` (App.tsx:219) | 🟨 IMPLEMENTADO_PARCIAL | Auth.tsx:51 `if (!isFunctionDeployed("verify-ip")) { setIsIpAllowed(true); return; }` + edgeAvailability.ts:48 `if (allowlist.size === 0) return false` + `.env`: `VITE_DEPLOYED_EDGE_FUNCTIONS=` (vazio) | `profiles`; supabase.auth; RPC de lockout; edge `verify-ip` (nunca chamada) | **Gate de IP whitelist está inerte por configuração** — sempre libera. Login/2FA/lockout em si funcionam (:173, :183, :214) |
+| Auth | `/auth` (App.tsx:219) | ✅ IMPLEMENTADO_TOTAL | Auth.tsx:51 curto-circuita só quando `isFunctionDeployed("verify-ip")` é falso; `verify-ip` **está na allowlist de produção** (16 funções no bundle publicado) | `profiles`; supabase.auth; RPC de lockout; edge `verify-ip` | Login/2FA/lockout em :173,:183,:214. Gate de IP ativo (revalidado 2026-12-13) |
 | BIDashboard | `/bi` (App.tsx:266) | ✅ IMPLEMENTADO_TOTAL | BIDashboard.tsx:108-124 `selectedPeriod` recorta a evolução mensal (`slice(-periodoSelecionado.meses)`) e o rótulo desce para `BIOverviewTab` via `periodoLabel`; `radarData` só usa medidas da fonte: pontualidade e score em 0–100 e quests/XP por colaborador normalizados pelo maior departamento (legenda diz "relativo"); `Exportar` monta KPIs, departamentos, tendências e OKRs em CSV | RPC `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`; `attendance_records`, `trail_enrollments`, `custom_quests`, `module_progress`, `departments` | `get_monthly_trends` devolve 6 meses fixos e `adoption` = 100 por construção (`month_users/month_users*100 + i*5`) — filtro acima de 6 meses e adoção real exigem migration |
 | BingoPage | `/bingo` (App.tsx:251) | ✅ IMPLEMENTADO_TOTAL | BingoPage.tsx:58-67 hooks; :97 `syncMutation.mutateAsync`; :118 auto-sync | RPC `get_or_create_bingo_card`, `sync_bingo_card`; `bingo_marks` | — |
 | BoardTrailAdminPage | `/tabuleiro/admin` (App.tsx:258) | ✅ IMPLEMENTADO_TOTAL | BoardTrailAdminPage.tsx:151 `saveMutation.mutateAsync`; :177 delete; :89 validação; :90 simulação econômica | RPC `save_board_trail`, `delete_board_trail`, `list_stuck_board_players`, `unblock_board_players`; `board_trails`, `quiz_questions` | — |
@@ -84,34 +84,19 @@ Rotas: **todas as 41 páginas estão registradas em `src/App.tsx`** (linhas 218�
 
 ## Achados graves
 
-### 1. Gate de IP whitelist do login está desativado por configuração (segurança)
-`src/pages/Auth.tsx:51` — `if (!isFunctionDeployed("verify-ip")) { setIsIpAllowed(true); setIsCheckingIp(false); return; }`
-`src/lib/edgeAvailability.ts:48` — `if (allowlist.size === 0) return false;`
-`.env` — `VITE_DEPLOYED_EDGE_FUNCTIONS=` (vazio)
-A allowlist vazia faz `isFunctionDeployed()` retornar `false` para **toda** função. Consequência: a verificação de IP na tela de login nunca é executada e a página sempre libera o acesso. O `IpWhitelistManager` do AdminPanel pode estar cadastrando regras que nada aplicam. Isso vale para as 36 edge functions do projeto, não só `verify-ip`.
+### 1. ~~Gate de IP whitelist do login está desativado por configuração~~ — **RESOLVIDO (revalidado 2026-12-13)**
+`Auth.tsx` só curto-circuita quando `isFunctionDeployed("verify-ip")` é falso, e produção **serve `verify-ip` na allowlist** (16 nomes no bundle publicado, `assets/requestId-C3h2W5R-.js`). `.env` não é rastreado; `.env.example:31` lista as 16 funções e o CI (`scripts/ci/check-supabase-env.mjs:29-38`) falha o build se a lista estiver vazia. O gate de IP roda em produção. Detalhe do `verify-ip` em `05-edge-functions.md`.
 
-### 2. Botão "Exportar" que finge sucesso sem exportar nada
-`src/pages/EngagementReports.tsx:55` — `onClick={() => toast.success("Relatório exportado com sucesso!")}`
-Nenhum blob, nenhum download, nenhuma chamada. O usuário recebe confirmação de uma ação que não aconteceu.
+### 2. ~~Botão "Exportar" que finge sucesso sem exportar nada~~ — **RESOLVIDO (revalidado 2026-12-13)**
+`EngagementReports.tsx:115` chama `exportReport(...)` (importado de `@/lib/exportReports:22`) antes do `toast.success` (`:125`). O arquivo é gerado de verdade com as seções do relatório. Mesmo caminho em `BIDashboard.tsx:60` e `ManagerDashboard.tsx:135`.
 
-### 3. Dados fictícios apresentados como métricas reais
-- `src/pages/BIDashboard.tsx:128,136,137,138` — `trend={12}`, `trend={18}`, `trend={25}`, `trend={8}` hardcoded nos KPIs "Total de Usuários", "XP Total", "Quests", "Kudos".
-- `src/pages/BIDashboard.tsx:66-73` — radar de departamentos inventado: `produtividade: Math.min(100, (d.xpTotal/10)+40)`, `treinamento: (d.quests*5)+30`, `colaboracao: (d.score/10)+20`, `inovacao: (d.nivelMedio*10)+10`.
-- `src/pages/EngagementReports.tsx:62-65` — `change="+18%"`, `"+12%"`, `"+24%"`, `"+5pts"` fixos.
-- `src/services/engagementReportsService.ts:306` — `rating: Math.min(5, 3.5 + (stats.completions / 10) * 0.5)` renderizado como avaliação em estrelas (`EngagementReports.tsx:116` — `★ {quest.rating.toFixed(1)}`). Não existe rating de usuário; é o contador de conclusões disfarçado.
-- `src/services/engagementReportsService.ts:351-356` — `totalTrainingHours = moduleCompletions * 0.25` (comentário literal: *"estimated 15 min each"*), exibido como "Horas de Treinamento · horas investidas".
-- `src/services/engagementReportsService.ts:185` — `avgTime: ... || 2.5` (número mágico de fallback).
+### 3. ~~Dados fictícios apresentados como métricas reais~~ — **RESOLVIDO (revalidado 2026-12-13)**
+- `BIDashboard.tsx`: os `trend={12/18/25/8}` hardcoded **não existem mais** (`grep "trend={"` ⇒ 0 resultados) e o radar de departamentos inventado (`produtividade`, `inovacao`, `colaboracao` por fórmula) também saiu (`grep` ⇒ 0).
+- `EngagementReports.tsx`: os `change="+18%"`/`"+12%"` fixos **não existem mais** (`grep "change="` ⇒ 0).
+- `engagementReportsService.ts`: `rating` agora é `null` quando não há avaliação real (`:348`), `avgTime` vem do tempo medido em `module_progress` (`:336-343`) e `totalTrainingHours` é `minutosTotais / 60` (`:410`), não mais `completions * 0.25`.
 
-### 4. Métricas financeiras C-Level derivadas de fórmula inventada
-`src/pages/ExecutiveDashboard.tsx:34-44`
-```
-engagementScore = totalXpEarned/100 + totalQuestsCompleted*5 + totalKudos*2
-baseROI         = min(300, 100 + engagementScore)          → "ROI Gamificação %"
-trainingSavings = trainingCompletionRate * 500
-retentionSavings= punctualityRate * 300
-turnoverCostSaved = trainingSavings + retentionSavings     → "Custo Turnover Evitado R$"
-```
-Valores em reais e percentual de ROI apresentados a diretoria sem qualquer input financeiro real (`ExecutiveDashboard.tsx:128,130`). Somado a isso, `ExecutiveDashboard.tsx:140` renderiza literalmente **"Ano anterior: null%"** porque `previousYear` é `null` (:48).
+### 4. ~~Métricas financeiras C-Level derivadas de fórmula inventada~~ — **RESOLVIDO (revalidado 2026-12-13)**
+`ExecutiveDashboard.tsx:42,47` agora inicializam `turnoverCostSaved` e `turnover` como `null` (não mais fórmula), e `:129,139` renderizam "—"/"Sem dados históricos" (`previousYear !== null ? ... : "Sem dados históricos"`) em vez de `"Ano anterior: null%"`. Nenhum valor em R$ ou ROI é inventado na página; o que não tem fonte aparece como ausência de dado.
 
 ### 5. Botões sem handler (fio quebrado UI→lógica)
 - `src/pages/Feedback.tsx:82` — ~~`<Button size="sm">Responder</Button>` sem `onClick`~~. **Resgatado em 2026-12-08**: `:146-147` abre o diálogo de resposta e `:140` resolve o nome do destinatário.
@@ -130,11 +115,11 @@ Valores em reais e percentual de ROI apresentados a diretoria sem qualquer input
 ### 8. Trava diária do Quiz (resolvido)
 ~~`src/pages/DailyQuiz.tsx:71,102,116` — `completedToday` é `useState` local.~~ Hoje `completedToday` deriva de `useUserTodayScores()` (`quiz_scores` do dia): o selo "✓ Concluído hoje" sobrevive ao reload e o resultado é gravado por `useSaveQuizScore`.
 
-### 9. Classes Tailwind dinâmicas que nunca são geradas
-`src/pages/Attendance.tsx:130-131` — `` className={`text-3xl font-bold text-${stat.color}`} `` e `` text-${stat.color}/20 ``. Tailwind não faz varredura de string interpolada; os 4 KPIs (Taxa Pontualidade, Dias Pontuais, Dias Atrasados, XP Ganho) ficam sem a cor pretendida.
+### 9. ~~Classes Tailwind dinâmicas que nunca são geradas~~ — **RESOLVIDO (revalidado 2026-12-13)**
+`grep 'text-${' src` não retorna nada. `Attendance.tsx:126-134` usa classes literais e os 4 KPIs saem com a cor pretendida (a tabela do topo já registra a correção).
 
-### 10. Divisão por zero visível
-`src/pages/LearningTrails.tsx:260` — `<Progress value={(completedCount / trails.length) * 100} />` produz `NaN` quando não há trilhas publicadas.
+### 10. Divisão por zero visível — **ABERTO (confirmado 2026-12-13)**
+`src/pages/LearningTrails.tsx:268` — `<Progress value={(completedCount / trails.length) * 100} />` produz `NaN` quando o usuário não tem trilhas. Não há guarda de `trails.length` antes do cálculo; o rótulo `{completedCount}/{trails.length}` renderiza `0/0`. Correção de 1 linha pendente de PR própria (`trails.length ? (completedCount/trails.length)*100 : 0`).
 
 ---
 

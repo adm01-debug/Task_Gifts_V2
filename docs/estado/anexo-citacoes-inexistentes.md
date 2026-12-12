@@ -1,7 +1,19 @@
 # Anexo — Citações inexistentes nos inventários anteriores
 
 Lista completa dos 81 caminhos citados como evidência nos documentos de auditoria
-pré-existentes e que não existem em lugar nenhum do repositório (nem com outro caminho).
+pré-existentes e que não existiam em lugar nenhum do repositório na data da auditoria.
+
+> **ERRATA (2026-12-13) — 4 dos 81 deixaram de ser inexistentes.** Foram implementados depois e
+> estão ligados a UI e testes; a lista abaixo fica como registro histórico da citação original:
+>
+> | Caminho | Estado atual | Ligação real |
+> |---|---|---|
+> | `src/hooks/useDemographics.ts` | existe, 126 linhas | `components/admin/DemographicValuesPanel.tsx` |
+> | `src/services/demographicsService.ts` | existe, 265 linhas | `DemographicAttributesManager`, `MyDemographicValuesCard`, 3 testes |
+> | `src/hooks/useMentorship.ts` | existe, 230 linhas | `pages/Mentoria.tsx` |
+> | `src/services/mentorshipService.ts` | existe, 663 linhas | `pages/Mentoria.tsx`, `test/mentorshipService.test.ts` |
+>
+> Varredura por *basename* nos 77 restantes: **nenhum** drift — continuam inexistentes de fato.
 
 ```
 src/components/CompetencyAlertsPanel.tsx
@@ -87,10 +99,14 @@ src/services/pushNotificationService.ts
 src/services/reportsService.ts
 ```
 
-## Os 3 casos de drift de caminho (arquivo existe, caminho citado está errado)
+## Os 4 casos de drift de caminho (arquivo existe, caminho citado está errado)
 
 ```
 src/components/ProtectedRoute.tsx  ->  src/components/rbac/ProtectedRoute.tsx
 src/components/climate/BenchmarkComparison.tsx  ->  src/components/engagement/diagnostics/BenchmarkComparison.tsx
 src/i18n/index.ts  ->  src/components/admin/users/index.ts
+src/pages/Mentorship.tsx  ->  src/pages/Mentoria.tsx
 ```
+
+O quarto entrou na errata de 2026-12-13: a página de mentoria foi implementada com o nome
+`Mentoria.tsx` (e não `Mentorship.tsx`), importada em `App.tsx`.

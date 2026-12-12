@@ -12,7 +12,7 @@
 > |---|---|
 > | "O CI nunca executou um único comando" / "YAML inválido, 0 de 10 steps" (tabela e **Achado grave 1**) | **Corrigido.** O `ci.yml` atual é válido e os jobs rodam de fato: `quality`, `Contratos da automação local`, `Tipos e testes das Edge Functions`, `Dependency Review`. Evidência: `quality` verde nas PRs #125, #126, #127 e na `main`. O histórico de 372 runs com 100% de falha é anterior à correção. |
 > | "`typecheck` é no-op" (**Achado grave 2**) | **Corrigido.** `package.json:16` = `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json`; compila os dois projetos e falha em erro de tipo. É esse comando que o job `quality` executa. |
-> | "Só existe `ci.yml`" | **Desatualizado.** `.github/workflows/` tem 6 arquivos: `ci.yml`, `deno.yml`, `deploy-edge-functions.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`. O deploy das **Edge Functions** roda no Actions (`deploy-edge-functions.yml`, `workflow_dispatch` + push na `main`); o **front** é deployado pelo Vercel (fora do Actions). |
+> | "Só existe `ci.yml`" | **Desatualizado.** `.github/workflows/` tem **7** arquivos (recontado 2026-12-13): `ci.yml`, `deno.yml`, `deploy-edge-functions.yml`, `db-migrate.yml`, `dependency-review.yml`, `automation-local.yml`, `contexto.yml`. O deploy das **Edge Functions** roda no Actions (`deploy-edge-functions.yml`, `workflow_dispatch` + push na `main`); o **front** é deployado pelo Vercel (fora do Actions). |
 > | "`postinstall` roda `scripts/patch-recharts.cjs`" (tabela de *Scripts*) | **Removido.** O script e o `postinstall` não existem mais: o anchor `console.warn(msg);` desapareceu no recharts 3.11 e o patch nunca aplicava. Não há mutação de `node_modules`. Ver `AGENTS.md` (seção de stack/scripts). |
 > | **Achados graves 3, 4 e 5** (RLS/RPC mortos por env, testes-cópia, e2e decorativa) | **Corrigidos.** Revalidado 2026-12-12: `VITE_SUPABASE_ANON_KEY` vem da publishable em `src/test/setup.ts:19-39`; `external-db-bridge.test.ts` importa `AdminTelemetria` (cabeçalho `A15`); `happy-paths.spec.ts` autentica de verdade e `smoke.spec.ts:81` pede `/manifest.webmanifest`. |
 > | **Storybook inalcançável** e **`prettier` fantasma** (menções honrosas) | **Corrigidos.** Storybook builda (`bun run build-storybook`, PR #685); `prettier@^3.10.2` está em `devDependencies`. |
@@ -324,22 +324,19 @@ teste algum.**
 
 ### Menções honrosas (não entraram no top 5)
 
-- **`supabase/functions/external-webhook/validation.test.ts`** — 8 `Deno.test` de contrato de webhook
-  (Bitrix24/External/Dispatcher, versionamento v1/v2) que **nenhum glob alcança** (`vitest` cobre só
-  `src/**`, Playwright só `./tests`, e não há `deno test` em script nem em CI). Um dos 8 (`:20-31`) tem
-  o corpo composto **inteiramente de comentários**, sem uma única asserção.
-- **Storybook inalcançável** — ✅ resolvido em 2026-12-12: `@storybook/addon-docs` instalado, scripts `storybook`/`build-storybook` criados e `bun run build-storybook` completa com sucesso.
-  em `package.json`, e com `@storybook/addon-essentials@8` + `addon-interactions@8` listados em
-  `.storybook/main.ts:5-9` contra um core `storybook@10` — addons que não existem mais no SB 10.
-- **`prettier` fantasma no pre-commit** — ✅ resolvido: `prettier@^3.10.2` está em `devDependencies`.
-  sem `prettier` declarado em nenhuma seção de dependências e sem `.prettierrc`.
-- **Deploy sem portão** — não há dois pipelines de deploy concorrentes no repo (só `ci.yml`, que não
-  faz deploy). Mas a plataforma Lovable (`.lovable/`, `@lovable.dev/cloud-auth-js`, `lovable-tagger`)
-  publica **fora** do GitHub Actions. Com o CI morto, **o deploy acontece sem nenhum gate de qualidade**.
-- **`lovable-tagger`** declarado em `package.json:118` e **nunca importado** (grep: 1 ocorrência, a
-  própria declaração) — resíduo que também explica o `.filter(Boolean)` inerte em `vite.config.ts:148`.
-- **`.env` rastreado no git** — ✅ resolvido: `.env` saiu do índice e entrou no `.gitignore:29`.
-  variáveis** — a causa raiz do achado #3.
+- **`supabase/functions/external-webhook/validation.test.ts`** — ~~8 `Deno.test` de contrato de webhook
+  (Bitrix24/External/Dispatcher, versionamento v1/v2) que **nenhum glob alcança**~~ — **OBSOLETO
+  (revalidado 2026-12-13)**: a função `external-webhook` foi removida na PR #54 e o arquivo não existe
+  mais (`find` em `supabase/functions` por `*.test.ts` ⇒ 0).
+- **Storybook inalcançável** — ✅ resolvido em 2026-12-12: `@storybook/addon-docs` instalado, scripts `storybook`/`build-storybook` criados e `bun run build-storybook` completa com sucesso. A auditoria original apontava `@storybook/addon-essentials@8` + `addon-interactions@8` em `.storybook/main.ts` contra um core `storybook@10` — addons que não existem mais no SB 9+; hoje `.storybook/main.ts:5-12` lista só `@storybook/addon-a11y` e `@storybook/addon-docs`.
+- **`prettier` fantasma no pre-commit** — ✅ resolvido: `prettier@^3.10.2` está em `devDependencies` (`package.json:141`) e o hook o executa (`:156`). Não há `.prettierrc` — o prettier roda com defaults.
+- **Deploy sem portão** — não há dois pipelines de deploy concorrentes no repo (o `ci.yml` não faz deploy). Mas a plataforma Lovable (`.lovable/` continua no repo, e `@lovable.dev/cloud-auth-js` é usado no login Google em `src/pages/Auth.tsx:17,274`) publica **fora** do GitHub Actions. Sem o Actions cobrindo o front, **o deploy acontece sem gate de qualidade do CI** — o portão real é o Vercel + o job `quality` das PRs.
+- **`lovable-tagger`** ~~declarado em `package.json:118` e **nunca importado**~~ — **OBSOLETO
+  (revalidado 2026-12-13)**: `grep -n "lovable" package.json` ⇒ só `@lovable.dev/cloud-auth-js`
+  (`:49`), que **é usado**: `src/pages/Auth.tsx:17,274` faz login OAuth pelo broker da Lovable.
+  `lovable-tagger` não está mais no `package.json`.
+- **`.env` rastreado no git** — ✅ resolvido: `.env` saiu do índice e entrou no `.gitignore:30`
+  (a auditoria citava `:29`).
 
 ---
 
@@ -355,7 +352,7 @@ teste algum.**
 | Existência dos seletores CSS do e2e em `src/` | ✅ MEDIDO (3 ausentes) |
 | Match dos globs vitest/playwright vs localização real | ✅ MEDIDO |
 | Variáveis presentes em `.env` / `.env.example` | ✅ MEDIDO (nomes apenas) |
-| **Execução de testes / lint / typecheck / build** | ⛔ **NAO_VERIFICADO** — `node_modules` ausente |
-| **Comportamento em runtime do `tsc --noEmit` com `files: []`** | ⛔ **NAO_VERIFICADO** — inferência estática |
-| **Incompatibilidade Storybook 8↔10 em runtime** | ⛔ **NAO_VERIFICADO** — inferência por versão |
-| **Se `bun install` dispara o `postinstall`** | ⛔ **NAO_VERIFICADO** |
+| **Execução de testes / lint / typecheck / build** | ⛔ **NAO_VERIFICADO** — `node_modules` ausente no ambiente da auditoria original. **MEDIDO em 2026-12-13** (worktree com bun): `bun run test` ⇒ **567 arquivos, 5414 testes passando, 17 skipped, exit 0**; `bun run lint` ⇒ **1814 problemas, 0 erros** (só `no-explicit-any` warning); `bun run typecheck` verde. |
+| **Comportamento em runtime do `tsc --noEmit` com `files: []`** | ⛔ NAO_VERIFICADO na auditoria. **MEDIDO em 2026-12-13**: o `typecheck` real compila `tsconfig.app.json` + `tsconfig.node.json` e falha em erro de tipo (é o que o job `quality` roda). |
+| **Incompatibilidade Storybook 8↔10 em runtime** | ⛔ NAO_VERIFICADO na auditoria — inferência por versão. **MEDIDO em 2026-12-12**: `bun run build-storybook` completa (PR #685); os addons 8 foram removidos de `.storybook/main.ts`. |
+| **Se `bun install` dispara o `postinstall`** | ⛔ NAO_VERIFICADO — irrelevante hoje: `postinstall` e `scripts/patch-recharts.cjs` não existem mais no `package.json`. |

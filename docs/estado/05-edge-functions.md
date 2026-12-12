@@ -155,17 +155,20 @@ Casos limítrofes na auditoria (chamador **declarado** em migration, mas job **a
 
 ## Allowlist `VITE_DEPLOYED_EDGE_FUNCTIONS` — veredito
 
-> **⚠️ Desatualizado desde 2026-12-09** — ver STATUS ATUAL no topo do arquivo. O `.env` local da
-> auditoria original estava vazio, mas o secret de produção (Vercel/CI) foi criado e confirmado ao
-> vivo no bundle publicado. Hoje 14 funções (+ 2 do piso `VERIFIED_DEPLOYED`) são alcançáveis a
-> partir do frontend. O texto abaixo é o retrato histórico que motivou a correção.
+> **⚠️ Desatualizado desde 2026-12-09** — ver STATUS ATUAL no topo do arquivo. **Revalidado em
+> 2026-12-13**: `.env.example:31` traz a lista **ativa (não comentada)** com as 16 funções;
+> `.env` não é rastreado (`.gitignore:30`); `scripts/ci/check-supabase-env.mjs:29-38` **falha o build**
+> se `VITE_DEPLOYED_EDGE_FUNCTIONS` estiver vazia; o bundle publicado (`assets/requestId-C3h2W5R-.js`)
+> confirma 14 + piso `["passkey-auth","ai-coach"]`. Hoje há **29 arquivos** e **9 call-sites** de
+> `invokeEdgeSafe` em `src/` (fora `requestId.ts`). O texto abaixo é o retrato histórico que motivou a
+> correção.
 
 **VEREDITO (histórico, 2026-08-16): a allowlist estava VAZIA e o código a interpretava como "bloquear tudo". Nenhuma Edge Function era alcançável a partir do frontend naquela data.**
 
 Evidência medida:
 
 1. `/home/user/task-gifts-v2/.env:25` → `VITE_DEPLOYED_EDGE_FUNCTIONS=` (valor vazio).
-2. `/home/user/task-gifts-v2/.env.example:26` → a linha está **comentada** (`# VITE_DEPLOYED_EDGE_FUNCTIONS=`).
+2. `/home/user/task-gifts-v2/.env.example:26` → a linha está **comentada** (`# VITE_DEPLOYED_EDGE_FUNCTIONS=`). **Hoje corrigido**: `.env.example:31` está ativa com 16 nomes e o CI falha sem ela.
 3. `/home/user/task-gifts-v2/src/lib/edgeAvailability.ts:46-51`:
    ```ts
    export function isFunctionDeployed(fnName: string): boolean {
@@ -178,7 +181,7 @@ Evidência medida:
 4. `/home/user/task-gifts-v2/src/lib/requestId.ts:131-144` — `invokeEdgeSafe` faz curto-circuito **antes de qualquer rede** quando `isFunctionDeployed` é falso, devolvendo um 404 sintético `"Edge function 'X' nao encontrada (allowlist)"` com `attempts: 0`.
 5. Todas as 17 chamadas de front no repo passam por `invokeEdgeSafe` (nenhuma usa `supabase.functions.invoke` diretamente fora de `requestId.ts:88`).
 
-**Contradição documental grave**: `.env.example:24` afirma *"Deixe vazio durante desenvolvimento local (todas liberadas)"* e o cabeçalho de `edgeAvailability.ts:10-13` descreve a allowlist como filtro de opt-out — mas o código faz exatamente o contrário (`:49`). Quem seguir o comentário desliga silenciosamente 100% das Edge Functions.
+**Contradição documental grave**: `.env.example:24` afirma *"Deixe vazio durante desenvolvimento local (todas liberadas)"* e o cabeçalho de `edgeAvailability.ts:10-13` descreve a allowlist como filtro de opt-out — mas o código faz exatamente o contrário (`:49`). Quem seguir o comentário desliga silenciosamente 100% das Edge Functions. **(O comentário do `.env.example` foi corrigido depois; a semântica "vazia = bloqueia tudo" continua no código e é intencional.)**
 
 **Consequência prática**: as 13 functions com chamador de frontend nunca chegam a ser invocadas. Isso explica, de forma consistente, todas as tabelas-alvo vazias medidas em produção (`push_subscriptions`, `push_notification_logs`, `ai_coach_messages`, `ai_course_jobs`, `security_alerts`, `webhook_*`…). O sistema de Edge Functions está **integralmente desligado**, pelos dois lados: allowlist vazia no cliente, e nenhum job pg_cron ativo chamando edge function no servidor.
 
