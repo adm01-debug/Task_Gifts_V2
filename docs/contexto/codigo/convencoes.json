@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)",
+   "fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)",
    "Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)",
    "fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)",
-   "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)",
-   "feat(a11y): prende o foco do teclado dentro dos overlays base (#773)",
-   "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)"
+   "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

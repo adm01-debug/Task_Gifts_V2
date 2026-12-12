@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6334ec49cce185de21b823bb28319e6970efaaa",
+  "commit": "d1e04f8851490e3aec34aa1155f5c066fa3b952a",
   "branch": "main",
-  "data_commit": "2026-12-12T15:22:07-03:00",
+  "data_commit": "2026-12-12T15:22:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d1e04f8",
+    "data": "2026-12-12",
+    "assunto": "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)"
+   },
+   {
+    "sha": "3560768",
+    "data": "2026-12-12",
+    "assunto": "fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)"
+   },
    {
     "sha": "b6334ec",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "c0cbc67",
     "data": "2026-12-12",
     "assunto": "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)"
-   },
-   {
-    "sha": "88fc4fc",
-    "data": "2026-12-12",
-    "assunto": "fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)"
-   },
-   {
-    "sha": "e570b96",
-    "data": "2026-12-11",
-    "assunto": "security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)"
    }
   ],
-  "arquivos_mudados_7d": 2306,
+  "arquivos_mudados_7d": 2308,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 102
+    "mudancas": 101
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "src/components/manager",
@@ -180,12 +180,12 @@
     "mudancas": 23
    },
    {
-    "pasta": "src/components/prediction",
+    "pasta": "src/tests/unit",
     "mudancas": 22
    },
    {
-    "pasta": "src/tests/unit",
-    "mudancas": 22
+    "pasta": "src/components/prediction",
+    "mudancas": 21
    },
    {
     "pasta": "src/components/campaigns",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/mobile/MobilePageLayout.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Duels.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2252,
+  "arquivos_total": 2254,
   "arquivos_codigo": 1748,
   "linhas_codigo": 305587,
   "rotas": 92,
@@ -322,7 +322,7 @@
   "hooks": 180,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 359,
+  "migrations": 361,
   "cron_jobs": 42,
   "testes": 602,
   "workflows": 7,

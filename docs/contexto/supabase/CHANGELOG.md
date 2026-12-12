@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 18:55 UTC
+
+- **constraints** alterado (1): `public.security_alerts.security_alerts_alert_type_check`
+- **functions** alterado (6): `public.auto_promote_expired_webhook_secrets()`, `public.bulk_rotate_webhook_secrets(p_rotations jsonb, p_grace_hours integer)`, `public.check_webhook_sla_and_alert(p_threshold_pct numeric, p_window_hours integer)`, `public.is_country_allowed(p_country_code character varying)`, `public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)`, `public.validate_api_key(p_api_key text, p_api_secret text)`
+- **migrations** adicionado (1): `20261262000000_webhook_e_dispositivo_no_check_de_alerta`
+
 ## 2026-12-12 18:41 UTC
 
 - **functions** alterado (2): `public.rate_limit_registrar(p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text)`, `public.rate_limit_regra_efetiva(p_endpoint text)`

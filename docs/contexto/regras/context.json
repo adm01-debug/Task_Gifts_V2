@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b6334ec49cce185de21b823bb28319e6970efaaa",
+  "sha": "d1e04f8851490e3aec34aa1155f5c066fa3b952a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 18:41 UTC",
-  "files_total": 2263,
-  "code_files": 2137,
-  "code_lines": 360632
+  "generated_at": "2026-12-12 18:58 UTC",
+  "files_total": 2265,
+  "code_files": 2139,
+  "code_lines": 360685
  },
  "version": "1.3.2",
- "facts_hash": "9a5779ce4749fadd",
+ "facts_hash": "c803d16789fc7245",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 877,
    ".tsx": 841,
-   ".sql": 383,
+   ".sql": 385,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -11678,7 +11678,7 @@
      }
     ],
     "constraints": [
-     "constraint security_alerts_alert_type_check CHECK ( alert_type = ANY (ARRAY['rate_limit_exceeded','brute_force','suspicious_login','ip_blocked','multiple_failed_2fa','unusual_location']) OR alert_type LIKE 'burn_rate_%' OR alert_type LIKE 'error_budget_%' OR alert_type LIKE 'sla_%' OR alert_type LIK …"
+     "constraint security_alerts_alert_type_check CHECK ( alert_type = ANY (ARRAY[ 'rate_limit_exceeded','brute_force','suspicious_login','ip_blocked', 'multiple_failed_2fa','unusual_location', 'webhook_sla_below_threshold','webhook_secret_auto_promoted','webhook_secret_bulk_rotated', 'new_device' ]) OR a …"
     ],
     "src": "supabase/migrations/20251231115905_0ed9702b-be85-44c3-bcdf-8a187f2811f9.sql",
     "comment": "",
@@ -38681,6 +38681,8 @@
    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+   "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+   "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50123,6 +50125,30 @@
     "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "validate_api_key",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_geo_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_country_allowed",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -60269,8 +60295,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 359,
-   "lines": 49547,
+   "files": 361,
+   "lines": 49600,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -77712,7 +77738,7 @@
    {
     "table": "security_alerts",
     "column": "(tabela)",
-    "rule": "constraint security_alerts_alert_type_check CHECK ( alert_type = ANY (ARRAY['rate_limit_exceeded','brute_force','suspicious_login','ip_blocked','multiple_failed_2fa','unusual_location']) OR alert_type LIKE 'burn_rate_%' OR alert_type LIKE 'error_budget_%' OR alert_type LIKE 'sla_%' OR alert_type LIK …"
+    "rule": "constraint security_alerts_alert_type_check CHECK ( alert_type = ANY (ARRAY[ 'rate_limit_exceeded','brute_force','suspicious_login','ip_blocked', 'multiple_failed_2fa','unusual_location', 'webhook_sla_below_threshold','webhook_secret_auto_promoted','webhook_secret_bulk_rotated', 'new_device' ]) OR a …"
    },
    {
     "table": "rate_limit_rules",
@@ -138311,7 +138337,8 @@
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
-   "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
+   "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -149826,6 +149853,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "validate_api_key",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_geo_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_country_allowed",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "grant",
@@ -200027,6 +200078,15 @@
    "lines": 128,
    "uses_service_role": true
   },
+  "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql": {
+   "path": "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+   "lines": 37
+  },
+  "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql": {
+   "path": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+   "lines": 16,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -200144,10 +200204,28 @@
   }
  },
  "git": {
-  "sha": "b6334ec49cce185de21b823bb28319e6970efaaa",
+  "sha": "d1e04f8851490e3aec34aa1155f5c066fa3b952a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d1e04f8",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)",
+    "files": [
+     "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    ]
+   },
+   {
+    "sha": "3560768",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)",
+    "files": [
+     "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql"
+    ]
+   },
    {
     "sha": "b6334ec",
     "date": "2026-12-12",
@@ -200487,77 +200565,44 @@
      "scripts/db-tests/forjas-criticas.sql",
      "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql"
     ]
-   },
-   {
-    "sha": "23b00c0",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(estado): revalida vereditos dos lotes A e B contra o codigo e producao (#749)",
-    "files": [
-     "docs/estado/01-paginas-e-rotas.md",
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/04-dados-e-runtime.md",
-     "docs/estado/05-edge-functions.md",
-     "docs/estado/06-integracoes.md",
-     "docs/estado/07-infra-ci-testes.md",
-     "docs/estado/08-migrations.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/estado/README.md",
-     "docs/estado/anexo-citacoes-inexistentes.md"
-    ]
-   },
-   {
-    "sha": "fa3cda7",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(trails): evita NaN na progressao global quando nao ha trilhas (#750)",
-    "files": [
-     "src/pages/LearningTrails.tsx",
-     "src/test/learningTrailsProgressaoSemTrilhas.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    11
+    10
    ],
    [
     "docs/estado/08-migrations.md",
-    5
+    4
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    4
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
     3
    ],
    [
-    "docs/estado/05-edge-functions.md",
-    2
-   ],
-   [
-    "src/pages/LearningTrails.tsx",
-    2
-   ],
-   [
-    "docs/estado/01-paginas-e-rotas.md",
-    2
-   ],
-   [
     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
-    2
-   ],
-   [
-    "docs/estado/09-validacao-e-errata.md",
     2
    ],
    [
     "scripts/db-tests/README.md",
     2
+   ],
+   [
+    "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+    1
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    1
    ],
    [
     "supabase/functions/_shared/rate-limiter.ts",
@@ -200597,6 +200642,10 @@
    ],
    [
     "src/components/rbac/ProtectedRoute.tsx",
+    1
+   ],
+   [
+    "src/test/cargaUnica.test.ts",
     1
    ]
   ]

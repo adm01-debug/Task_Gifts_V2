@@ -364,3 +364,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261259000000 | [log_ip_access_so_service_role](migrations/20261259000000_log_ip_access_so_service_role.sql) | 7 |
 | 20261260000000 | [produtor_rate_limit_logs_e_regras_efetivas](migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql) | 1 |
 | 20261261000000 | [blocklist_aplicada_e_varredura_brute_force](migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql) | 0 |
+| 20261262000000 | [webhook_e_dispositivo_no_check_de_alerta](migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql) | 2 |

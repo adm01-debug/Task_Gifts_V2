@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -48695,7 +48695,7 @@
           "alert_type"
         ],
         "deferrable": false,
-        "definition": "CHECK ((alert_type = ANY (ARRAY['rate_limit_exceeded'::text, 'brute_force'::text, 'suspicious_login'::text, 'ip_blocked'::text, 'multiple_failed_2fa'::text, 'unusual_location'::text])) OR alert_type ~~ 'burn_rate_%'::text OR alert_type ~~ 'error_budget_%'::text OR alert_type ~~ 'sla_%'::text OR alert_type ~~ 'digest_%'::text OR alert_type ~~ 'lucky_wheel_%'::text OR alert_type ~~ 'prediction_%'::text OR alert_type = 'push_queue_degraded'::text)",
+        "definition": "CHECK ((alert_type = ANY (ARRAY['rate_limit_exceeded'::text, 'brute_force'::text, 'suspicious_login'::text, 'ip_blocked'::text, 'multiple_failed_2fa'::text, 'unusual_location'::text, 'webhook_sla_below_threshold'::text, 'webhook_secret_auto_promoted'::text, 'webhook_secret_bulk_rotated'::text, 'new_device'::text])) OR alert_type ~~ 'burn_rate_%'::text OR alert_type ~~ 'error_budget_%'::text OR alert_type ~~ 'sla_%'::text OR alert_type ~~ 'digest_%'::text OR alert_type ~~ 'lucky_wheel_%'::text OR alert_type ~~ 'prediction_%'::text OR alert_type = 'push_queue_degraded'::text)",
         "name": "security_alerts_alert_type_check",
         "on_delete": null,
         "on_update": null,
@@ -54151,9 +54151,13 @@
             {
               "file": "supabase/migrations/20261228120000_cron_jobs_e_leaderboard_cache.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "20:auto-promote-webhook-secrets"
           ],
@@ -54492,9 +54496,13 @@
             {
               "file": "src/components/webhooks/BulkRotateDialog.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55225,9 +55233,13 @@
             {
               "file": "supabase/migrations/20260712203117_fac39bdd-c966-4e9e-96f4-feee404f2a82.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "23:webhook-sla-daily-check"
           ],
@@ -60799,9 +60811,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61308,9 +61324,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66082,9 +66102,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -86652,6 +86676,12 @@
         "name": "blocklist_aplicada_e_varredura_brute_force",
         "statements": [],
         "version": "20261261000000"
+      },
+      {
+        "name": "webhook_e_dispositivo_no_check_de_alerta",
+        "statements": 2,
+        "statements_sha": "042531b6f372bbd8",
+        "version": "20261262000000"
       }
     ],
     "policies": [

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6334ec49c` · branch `main` · 2026-12-12 18:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d1e04f8851` · branch `main` · 2026-12-12 18:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -266,7 +266,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 181 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 182 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -418,7 +418,7 @@
 - `supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql`
 - `supabase/migrations/20261224110000_cron_internal_jobs_drift.sql`
 - `supabase/migrations/20261224120000_dispatch_critical_alert_config.sql`
-- … +31 (lista completa em `context.json`)
+- … +32 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -792,7 +792,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +42 |
 | revoke | PUBLIC, anon, authenticated | execute | `validate_reset_token`, `generate_certificate_code`, `ingest_war_event`, `war_hook_task_scores`, `war_hook_attendance`, `war_hook_trail_enrollments`, `war_hook_module_progress`, `war_hook_quiz_scores`, `war_hook_kudos`, `validate_reset_token`, `claim_push_outbox`, `increment_push_failures`, `reset_push_failures`, `user_wants_push_notification`, `get_passkeys_by_email` … +29 |
 | revoke | anon | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups`, `public`, `public`, `profiles_public`, `_climate_recompute_pillar_scores`, `climate_recalculate_pillar_scores`, `climate_survey_enps`, `climate_submit_response`, `rbac_set_user_roles` … +9 |
-| revoke | anon | execute | `get_lucky_wheel_prizes_display`, `reset_login_attempts`, `is_org_admin`, `is_org_member`, `can_handle_opinion`, `generate_certificate_code`, `unlock_achievement_secure`, `log_ip_access`, `advance_challenge`, `advance_mission`, `advance_seasonal_challenge`, `claim_onboarding_step_reward`, `complete_onboarding_step`, `complete_trail_module`, `enroll_in_trail` … +10 |
+| revoke | anon | execute | `get_lucky_wheel_prizes_display`, `reset_login_attempts`, `is_org_admin`, `is_org_member`, `can_handle_opinion`, `generate_certificate_code`, `unlock_achievement_secure`, `log_ip_access`, `advance_challenge`, `advance_mission`, `advance_seasonal_challenge`, `claim_onboarding_step_reward`, `complete_onboarding_step`, `complete_trail_module`, `enroll_in_trail` … +13 |
 | revoke | anon | insert, update, delete | `push_outbox`, `user_devices` |
 | revoke | anon, PUBLIC | execute | `request_password_reset` |
 | revoke | anon, authenticated | all | `push_quiet_hours_until`, `claim_push_outbox` |

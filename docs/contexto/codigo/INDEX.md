@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6334ec49cce185de21b823bb28319e6970efaaa` (2026-12-12T15:22:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d1e04f8851490e3aec34aa1155f5c066fa3b952a` (2026-12-12T15:22:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1716), SQL (383), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1716), SQL (385), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2252 |
+| arquivos_total | 2254 |
 | arquivos_codigo | 1748 |
 | linhas_codigo | 305587 |
 | rotas | 92 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 180 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 359 |
+| migrations | 361 |
 | cron_jobs | 42 |
 | testes | 602 |
 | workflows | 7 |
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14537 nós · 38503 arestas · 1045 comunidades · grafo do commit `b6334ec4`
+- 14540 nós · 38503 arestas · 1048 comunidades · grafo do commit `d1e04f88`
 - comunidades maiores: lucide-react (280), sonner (277), vitest (261), react (230), badge.tsx (159), @tanstack/react-query (154), Badge (154), cn (136), ref_node_fs (136), trackEventos.ts (122), Mentoria.tsx (121), profilesService.ts (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -395,6 +395,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `d1e04f8` security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)
+- 2026-12-12 `3560768` fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)
 - 2026-12-12 `b6334ec` Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)
 - 2026-12-12 `0d2c219` fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)
 - 2026-12-12 `51e4bce` feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)
@@ -408,8 +410,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `90317c0` feat(mobile): implementa o pinch do GestureHandler e liga o zoom por gesto na arvore de dependencias (#764)
 - 2026-12-12 `8c8a5dc` fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)
 - 2026-12-12 `6ca63cf` docs(estado): corrige contagens de producao da varredura de componentes (#762)
-- 2026-12-12 `c063e0a` fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)
-- 2026-12-12 `f422f52` fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
