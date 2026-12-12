@@ -24,6 +24,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Spinner } from "@/components/ui/spinner";
+import { alertTypeToRunbookSlug, getRunbook } from "@/lib/runbooks";
 
 interface AlertMetadata {
   request_count?: number;
@@ -175,8 +176,13 @@ export function SecurityAlertsPanel() {
     "lucky_wheel_window_budget_overrun",
     "lucky_wheel_window_volume_drop",
   ]);
-  const runbookHref = (type: string) =>
-    `/admin/security-runbook#type-${RUNBOOK_TYPES.has(type) ? type : "generic"}`;
+  const runbookHref = (type: string) => {
+    const slug = alertTypeToRunbookSlug(type);
+    // Tipos com playbook detalhado abrem a página com passos e timeline;
+    // os demais caem no card correspondente (ou genérico) do runbook de segurança.
+    if (getRunbook(slug)) return `/admin/runbook/${slug}`;
+    return `/admin/security-runbook#type-${RUNBOOK_TYPES.has(type) ? type : "generic"}`;
+  };
 
   return (
     <Card>
