@@ -52,7 +52,7 @@ export default function SecurityDashboard() {
   
   useSecurityPushNotifications();
 
-  const { data: stats, isLoading: statsLoading, refetch: refetchStats } = useQuery({
+  const { data: stats, isLoading: statsLoading, isError: statsError, refetch: refetchStats } = useQuery({
     queryKey: ["security-stats"],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("get_security_stats", { p_hours: 24 });
@@ -131,6 +131,7 @@ export default function SecurityDashboard() {
                devicesLoading={devicesLoading}
                stats={stats}
                statsLoading={statsLoading}
+               statsError={statsError}
                deviceAlerts={deviceAlerts?.map(a => ({ ...a, is_acknowledged: !!a.is_acknowledged }))}
               setActiveTab={setActiveTab}
             />
