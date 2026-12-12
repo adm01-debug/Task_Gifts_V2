@@ -13,6 +13,11 @@ const dedo = (tipo: "pointerDown" | "pointerMove" | "pointerUp", id: number, x: 
   fireEvent[tipo](alvo(), { pointerId: id, clientX: x, clientY: y, isPrimary: id === 1 });
 };
 
+const ultimaEscala = (onPinch: ReturnType<typeof vi.fn>) => {
+  const chamadas = onPinch.mock.calls;
+  return chamadas[chamadas.length - 1]?.[0] as number;
+};
+
 describe("GestureHandler — pinch", () => {
   it("reporta a escala relativa ao inicio do gesto de dois dedos", () => {
     const onPinch = vi.fn();
@@ -64,7 +69,7 @@ describe("GestureHandler — pinch", () => {
     dedo("pointerDown", 1, 0, 0);
     dedo("pointerDown", 2, 100, 0);
     dedo("pointerMove", 2, 200, 0);
-    expect(onPinch.mock.calls.at(-1)?.[0]).toBeCloseTo(2);
+    expect(ultimaEscala(onPinch)).toBeCloseTo(2);
 
     // um dedo sai: o gesto de dois dedos terminou
     dedo("pointerUp", 2, 200, 0);
@@ -73,7 +78,7 @@ describe("GestureHandler — pinch", () => {
     // novo dedo entra a 300px do primeiro: nova base = 300, nao 100
     dedo("pointerDown", 3, 300, 0);
     dedo("pointerMove", 3, 600, 0);
-    expect(onPinch.mock.calls.at(-1)?.[0]).toBeCloseTo(2);
+    expect(ultimaEscala(onPinch)).toBeCloseTo(2);
     expect(onPinchEnd).toHaveBeenCalledTimes(1);
   });
 });
