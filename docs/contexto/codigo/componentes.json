@@ -626,7 +626,7 @@
     "MoodAnalytics"
    ],
    "export_default": null,
-   "linhas": 284,
+   "linhas": 293,
    "dominio": "components/admin",
    "hooks_locais": [
     "useMoodTracker"

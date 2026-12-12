@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6a0639d4254598d19bf82582341143a7a9eb10c",
+  "commit": "c0c5ec76c75fe23a50edd9b065202dcb9e4fd52a",
   "branch": "main",
-  "data_commit": "2026-12-12T16:21:03-03:00",
+  "data_commit": "2026-12-12T16:22:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0c5ec7",
+    "data": "2026-12-12",
+    "assunto": "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)"
+   },
    {
     "sha": "c6a0639",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "7f06795",
     "data": "2026-12-12",
     "assunto": "fix(migrations): corrige versao duplicada 20261249000000 (#757)"
-   },
-   {
-    "sha": "a17fb21",
-    "data": "2026-12-12",
-    "assunto": "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)"
    }
   ],
-  "arquivos_mudados_7d": 2309,
+  "arquivos_mudados_7d": 2311,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2254,
-  "arquivos_codigo": 1748,
-  "linhas_codigo": 305617,
+  "arquivos_total": 2256,
+  "arquivos_codigo": 1750,
+  "linhas_codigo": 305741,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 361,
   "cron_jobs": 42,
-  "testes": 602,
+  "testes": 604,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 506,
-   "linhas": 88863
+   "linhas": 88872
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 155,
-   "linhas": 17795
+   "linhas": 17804
   },
   "src/i18n": {
    "arquivos": 2,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 573,
-   "linhas": 71481
+   "arquivos": 575,
+   "linhas": 71587
   },
   "src/types": {
    "arquivos": 2,

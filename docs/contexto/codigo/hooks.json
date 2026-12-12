@@ -3065,7 +3065,7 @@
    "hooks_exportados": [
     "useMoodTracker"
    ],
-   "linhas": 52,
+   "linhas": 61,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3081,7 +3081,7 @@
     "src/components/MoodTrackerWidget.tsx",
     "src/components/admin/MoodAnalytics.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useNavigationGuard.ts",
