@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d1e04f8851490e3aec34aa1155f5c066fa3b952a",
+  "commit": "b8cc70b7a5d27aa636957a95dba1b7477a0ced17",
   "branch": "main",
-  "data_commit": "2026-12-12T15:22:47-03:00",
+  "data_commit": "2026-12-12T15:51:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8cc70b",
+    "data": "2026-12-12",
+    "assunto": "fix(db): corrige versao duplicada da migration de alerta de webhook (#780)"
+   },
    {
     "sha": "d1e04f8",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "7cf87c1",
     "data": "2026-12-12",
     "assunto": "fix(cron): remove job fantasma update-profile-name-daily (#743)"
-   },
-   {
-    "sha": "c0cbc67",
-    "data": "2026-12-12",
-    "assunto": "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)"
    }
   ],
-  "arquivos_mudados_7d": 2308,
+  "arquivos_mudados_7d": 2309,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "pasta": "src/tests/unit",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 8
    },
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 8
    },
    {
@@ -286,16 +286,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/AdminPanel.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Duels.tsx",
+    "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "docs/estado/07-infra-ci-testes.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [

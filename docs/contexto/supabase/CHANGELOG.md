@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 19:20 UTC
+
+- **functions** alterado (3): `public.auto_promote_expired_webhook_secrets()`, `public.bulk_rotate_webhook_secrets(p_rotations jsonb, p_grace_hours integer)`, `public.check_webhook_sla_and_alert(p_threshold_pct numeric, p_window_hours integer)`
+
 ## 2026-12-12 18:55 UTC
 
 - **constraints** alterado (1): `public.security_alerts.security_alerts_alert_type_check`
