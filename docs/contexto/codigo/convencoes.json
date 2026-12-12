@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)",
    "fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)",
    "docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)",
    "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)",
-   "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)",
-   "fix(migrations): corrige versao duplicada 20261249000000 (#757)"
+   "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

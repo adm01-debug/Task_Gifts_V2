@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f422f52cba` · branch `main` · 2026-12-12 13:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c063e0af7e` · branch `main` · 2026-12-12 14:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -266,7 +266,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 177 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 178 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -418,7 +418,7 @@
 - `supabase/migrations/20261224120000_dispatch_critical_alert_config.sql`
 - `supabase/migrations/20261226120000_revoga_execute_anon_security_definer.sql`
 - `supabase/migrations/20261226130000_reset_senha_por_email.sql`
-- … +27 (lista completa em `context.json`)
+- … +28 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -779,7 +779,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups` |
 | grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +99 |
 | grant | service_role | all | `runbook_executions`, `sla_targets`, `postmortems`, `postmortem_actions`, `executive_monthly_reports`, `ai_course_jobs`, `organizations`, `org_members`, `org_theme_history`, `sales_campaigns`, `campaign_participants`, `campaign_progress_events`, `push_subscriptions`, `push_notification_logs`, `engagement_factors` … +78 |
-| grant | service_role | execute | `cleanup_old_security_logs`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task`, `complete_external_task`, `apply_task_penalty` … +51 |
+| grant | service_role | execute | `cleanup_old_security_logs`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task`, `complete_external_task`, `apply_task_penalty` … +54 |
 | grant | service_role | select | `webhook_delivery_stats_24h`, `webhook_delivery_stats_24h`, `cron_job_watch_baseline` |
 | grant | service_role | select, insert, update, delete | `webhook_idempotency` |
 | grant | service_role, authenticated | execute | `get_security_stats`, `log_login_attempt`, `get_nine_box_distribution`, `get_department_metrics`, `get_monthly_trends`, `get_executive_metrics` |
@@ -796,6 +796,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon, authenticated | all | `push_quiet_hours_until`, `claim_push_outbox` |
 | revoke | anon, authenticated | execute | `cleanup_old_security_logs`, `trigger_dispatch_critical_alert`, `is_ip_whitelisted`, `is_ip_blocked` |
 | revoke | anon, authenticated | select | `webhook_delivery_stats_24h` |
+| revoke | anon, authenticated, PUBLIC | execute | `log_ip_access`, `is_ip_whitelisted`, `is_ip_blocked` |
 | revoke | authenticated | all | `profiles_public`, `_climate_recompute_pillar_scores` |
 | revoke | authenticated | delete | `action_plan_updates`, `ai_course_jobs`, `announcement_reads`, `api_request_logs`, `attendance_records`, `auction_admin_events`, `auction_bids`, `audit_logs`, `bingo_cards`, `bingo_marks`, `bitrix24_webhook_logs`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards` … +86 |
 | revoke | authenticated | execute | `approve_password_reset`, `reject_password_reset`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `apply_task_penalty`, `get_quiz_category_stats`, `spend_coins`, `lucky_drop_rewards`, `lucky_drop_limite_diario` |

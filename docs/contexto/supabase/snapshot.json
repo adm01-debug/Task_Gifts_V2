@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -60871,9 +60871,13 @@
             {
               "file": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60914,9 +60918,13 @@
             {
               "file": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61331,9 +61339,13 @@
             {
               "file": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],

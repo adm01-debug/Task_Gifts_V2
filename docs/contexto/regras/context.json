@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f422f52cbaba6f16c8884bdc65562a1b43f46e31",
+  "sha": "c063e0af7e023cc5c4596471e8fb5b155ad5b2ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 13:57 UTC",
-  "files_total": 2249,
-  "code_files": 2123,
-  "code_lines": 358977
+  "generated_at": "2026-12-12 14:09 UTC",
+  "files_total": 2250,
+  "code_files": 2124,
+  "code_lines": 359015
  },
  "version": "1.3.2",
- "facts_hash": "a364cfe974e19bae",
+ "facts_hash": "f23354c66585907e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 873,
    ".tsx": 833,
-   ".sql": 381,
+   ".sql": 382,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -38652,6 +38652,7 @@
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
+   "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -49982,6 +49983,54 @@
     "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "anon, authenticated, PUBLIC",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "anon, authenticated, PUBLIC",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "anon, authenticated, PUBLIC",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -60112,8 +60161,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 357,
-   "lines": 49381,
+   "files": 358,
+   "lines": 49419,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -137914,7 +137963,8 @@
    "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
    "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
-   "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+   "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -149315,6 +149365,54 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "anon, authenticated, PUBLIC",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "anon, authenticated, PUBLIC",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "anon, authenticated, PUBLIC",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
    },
    {
     "kind": "grant",
@@ -199309,6 +199407,11 @@
    "path": "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
    "lines": 28
   },
+  "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql": {
+   "path": "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+   "lines": 38,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -199426,10 +199529,21 @@
   }
  },
  "git": {
-  "sha": "f422f52cbaba6f16c8884bdc65562a1b43f46e31",
+  "sha": "c063e0af7e023cc5c4596471e8fb5b155ad5b2ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c063e0a",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/08-migrations.md",
+     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+    ]
+   },
    {
     "sha": "f422f52",
     "date": "2026-12-12",
@@ -199780,18 +199894,6 @@
      "docs/estado/02-componentes.md",
      "src/components/achievements/AchievementGrid.tsx"
     ]
-   },
-   {
-    "sha": "bb4a51b",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/admin/OrganizationSettings.tsx",
-     "src/test/colorContrastRoundTrip.test.ts",
-     "src/utils/colorContrast.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -199800,16 +199902,16 @@
     11
    ],
    [
+    "docs/estado/08-migrations.md",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
     3
    ],
    [
     "docs/estado/05-edge-functions.md",
     3
-   ],
-   [
-    "docs/estado/08-migrations.md",
-    2
    ],
    [
     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
@@ -199830,6 +199932,10 @@
    [
     "docs/estado/04-dados-e-runtime.md",
     2
+   ],
+   [
+    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+    1
    ],
    [
     "src/components/rbac/UserRolesTab.tsx",
@@ -199869,10 +199975,6 @@
    ],
    [
     "src/services/mentorshipService.ts",
-    1
-   ],
-   [
-    "src/services/salesCampaignsService.ts",
     1
    ]
   ]

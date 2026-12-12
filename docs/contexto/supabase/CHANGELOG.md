@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 14:09 UTC
+
+- **functions** alterado (3): `public.is_ip_blocked(p_ip_address inet)`, `public.is_ip_whitelisted(p_ip_address inet)`, `public.log_ip_access(p_ip_address inet, p_user_id uuid, p_endpoint text, p_was_allowed boolean, p_reason text, p_user_agent text)`
+
 ## 2026-12-12 13:57 UTC
 
 - **functions** alterado (1): `public.log_ip_access(p_ip_address inet, p_user_id uuid, p_endpoint text, p_was_allowed boolean, p_reason text, p_user_agent text)`
