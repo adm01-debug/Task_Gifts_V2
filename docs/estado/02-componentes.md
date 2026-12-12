@@ -540,9 +540,9 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 | **scratchcard/ScratchSurface** (136 l) | ✅ | `pages/ScratchCardPage.tsx:11,115` | `scratch_cards`, `scratch_card_prizes` | ✅ 8/7 | `scratchcard/ScratchSurface.tsx:17` — prêmio já sorteado no servidor | — |
 | **weekly/WeeklyMetricCards** (98 l) | ⬛ | **NENHUM** — zero importadores em todo o `src/` | nenhuma (recebe props) | n/a | `weekly/WeeklyMetricCards.tsx:34`; grep em `src/**/*.{ts,tsx}` retorna só a própria definição | Código morto: deletar ou ligar a `weekly_challenges` (3 linhas) |
 | **achievements/AchievementGrid** (227 l) | 🟨 | `pages/Achievements.tsx` | `achievements`, `user_achievements` | ✅ 15/13 | `achievements/AchievementGrid.tsx:229-230` `<button onClick={compartilhar} aria-label=...>` (revalidado em 2026-12-08); `:135` `.replace()` gera cor CSS inválida; ~~`:111` `bg-[#0A0C10]`~~ **Corrigido em 2026-12-12** (grep `0A0C10` em `src/` = zero) | ~~Bug de cor~~ cor resolvida; `:135` já usa `config.borderGlow` |
-| **shop/RewardCard** (185 l) | 🟨 | `pages/Shop.tsx`, `stories/gamification/XPRewards.stories.tsx` | `shop_rewards` → `shop_purchases` | rewards ✅ 12 · **compras ❌ 0** | `shop/RewardCard.tsx:162` `onPurchase`; `:42` `bg-[#0d0e14]` | Nenhuma compra jamais concluída |
-| **shop/PurchaseHistory** (146 l) | 🟨 | `Shop.tsx` | `shop_purchases` | ❌ 0 | `shop/PurchaseHistory.tsx:22,37` — sempre cai no empty-state | Idem; `:39,:81` cor fixa |
-| **shop/__tests__/ProductGridLoading.test.tsx** (139 l) | 🟨 | vitest | mocks | n/a | `shop/__tests__/ProductGridLoading.test.tsx:78` `expect(gridSkeletons.length).toBe(64)` | Asserção com número mágico 8×8; quebra a qualquer ajuste de skeleton |
+| **shop/RewardCard** (185 l) | 🟨 | `pages/Shop.tsx`, `stories/gamification/XPRewards.stories.tsx` | `shop_rewards` → `shop_purchases` | rewards ✅ 12 · **compras ✅ 1** (medido 2026-12-12) | `shop/RewardCard.tsx:162` `onPurchase`; `:42` `bg-[#0d0e14]` | Compra real registrada em 2026-11-20; `bg-[#…]` já corrigido para `bg-card` |
+| **shop/PurchaseHistory** (146 l) | 🟨 | `Shop.tsx` | `shop_purchases` | ✅ 1 | `shop/PurchaseHistory.tsx:22,37` | Deixa de cair no empty-state com a primeira compra; `:39,:81` cor fixa já corrigida |
+| **shop/__tests__/ProductGridLoading.test.tsx** (139 l) | ✅ | vitest | mocks | n/a | `shop/__tests__/ProductGridLoading.test.tsx:78` | ~~`expect(gridSkeletons.length).toBe(64)` — asserção com número mágico 8×8~~ **Corrigido em 2026-12-12 (PR #756)**: o teste passa a afirmar que existe skeleton, sem fixar a contagem interna |
 
 ---
 
@@ -578,7 +578,7 @@ Dormência "por baixo volume" (tabela com dado, mas 1 registro — pilotos que n
 Com `@radix-ui/react-select` ^2.2.5 (`package.json:37`) um `SelectItem` com `value=""` lança exceção ao montar o `SelectContent`. O formulário de criação/edição de perguntas — que alimenta a **única** feature de gamificação com conteúdo real (12 perguntas, 48 opções) — quebrava ao abrir o seletor de departamento. Corrigido com o mesmo padrão já usado em `auction/AuctionAdminForm.tsx:22-23` (`NO_REWARD = "none"`) e `board/BoardTileRow.tsx:29` (`NO_CHALLENGE = "__none__"`): `QuestionFormDialog.tsx` agora tem `const ALL_DEPARTMENTS = "__todos__"`, o `Select` usa `value={form.department_id || ALL_DEPARTMENTS}` e mapeia de volta para `""` no `onValueChange` — `form.department_id` continua `""` para "todos os departamentos" (contrato com `QuizAdmin.tsx:97` inalterado). Teste de regressão em `src/test/questionFormDialogDepartamento.test.tsx`. (Os casos fora do escopo — `admin/enps/ENPSSubComponents.tsx:114`, `admin/ENPSTrendChart.tsx:111` e `admin/NineBoxMatrix.tsx:120` — já foram corrigidos com o valor sentinela `todos`.)
 
 ### 3. ~~`shop_purchases = 0` — a economia de moedas não tem ralo~~ ✅ **Obsoleto, confirmado em 2026-12-11**
-`shop/RewardCard.tsx:217` (`onPurchase={reward => onPurchase(reward)}`) está totalmente conectado: `pages/Shop.tsx:234-260` (`handlePurchase`/`confirmPurchase`) abre um diálogo de confirmação e dispara `purchaseMutation`, que chama `shopService.purchaseReward` (`src/services/shopService.ts:208-233`) — uma transação real via RPC `purchase_shop_reward` (migration `20261232000000`) com idempotência por `request_id`, preço/estoque decididos no banco (nunca pelo cliente) e inserção em `shop_purchases`. O caminho de resgate existe e persiste; se `shop_purchases` ainda estiver em 0 em produção, é falta de uso real (ninguém resgatou ainda), não bug de código.
+`shop/RewardCard.tsx:217` (`onPurchase={reward => onPurchase(reward)}`) está totalmente conectado: `pages/Shop.tsx:234-260` (`handlePurchase`/`confirmPurchase`) abre um diálogo de confirmação e dispara `purchaseMutation`, que chama `shopService.purchaseReward` (`src/services/shopService.ts:208-233`) — uma transação real via RPC `purchase_shop_reward` (migration `20261232000000`) com idempotência por `request_id`, preço/estoque decididos no banco (nunca pelo cliente) e inserção em `shop_purchases`. O caminho de resgate existe e persiste. **Confirmado por medição em 2026-12-12: `shop_purchases` = 1 linha (2026-11-20)** — não é mais hipótese.
 
 ### 4. Antifraude e reconciliação estatística construídos sobre amostra inexistente
 - `wager/WagerIntegrityCard.tsx` — 387 linhas de triagem de anomalias (filtros por desfecho, notas persistidas, histórico de eventos, export CSV auditável) apontando para `wager_entries` = **0**.
@@ -597,7 +597,7 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 - ~~**`pages/DailyQuiz.tsx:98`** — `streak_bonus: score - (correctAnswers * 100)` assume 100 pontos por pergunta~~ ✅ **CORRIGIDO**: `DailyQuiz.tsx:102` recebe `totalPoints` do quiz e grava `streak_bonus: Math.max(0, score - totalPoints)`, com clamp que elimina bônus negativo quando há pontuação arbitrária por pergunta.
 - ~~**`quiz/MillionaireHelpers.tsx:12`** — `PRIZE_LADDER` até 1.000.000 poluindo o `total_score` do ranking diário~~ ✅ **CORRIGIDO**: `quizService.getDailyRanking` filtra por tipo (`quizTypes` padrão `['magic_cards']`, `src/services/quizService.ts:74-83`), com comentário explicando que a escala de prêmios do Show do Milhão é incompatível com a de Magic Cards. O prêmio continua sendo gravado (histórico do jogador), mas não entra no ranking compartilhado.
 - ~~**`pages/DailyQuiz.tsx:71-74,102,116`** — `completedToday` é estado React local~~ ✅ **CORRIGIDO**: `completedToday` (`DailyQuiz.tsx:73-76`) agora deriva de `useUserTodayScores()` (`quiz_scores` do dia), então "✓ Concluído hoje" resiste ao reload.
-- **`shop/__tests__/ProductGridLoading.test.tsx:78`** — `expect(gridSkeletons.length).toBe(64)` com comentário "8 cards * 8 animated elements each": teste acoplado à estrutura interna do skeleton.
+- ~~**`shop/__tests__/ProductGridLoading.test.tsx:78`** — `expect(gridSkeletons.length).toBe(64)` com comentário "8 cards * 8 animated elements each": teste acoplado à estrutura interna do skeleton.~~ ✅ **Corrigido em 2026-12-12 (PR #756)** — o teste volta a medir só a presença do skeleton.
 
 ---
 
@@ -638,13 +638,13 @@ Com 15 conquistas e 13 desbloqueios, é uma das poucas features com uso real —
 | **MANAGER** |
 | ManagerComponents (StatCard/TeamMemberRow/DepartmentCard/AtRiskAlert) | 🟨 | `pages/ManagerDashboard.tsx` | `profiles`(6), `departments`(4) | Sim (base) | `manager/ManagerComponents.tsx:106` — botão **"Ver Detalhes" sem `onClick`** | Botão morto no alerta de risco; `TeamMemberRow` divide por `questsTotal` sem guarda (`:41`) |
 | SuccessionPanel + PositionsList + PlanDetails | 🟨 | `pages/ManagerDashboard.tsx` | `positions`(**0**), `user_positions`(0) | Não | `manager/SuccessionPanel.tsx:76-80` — classes Tailwind **dinâmicas** `from-${stat.color}/10`, `bg-${stat.color}/20`, `text-${stat.color}` | JIT não gera essas classes → KPIs sem cor em prod (ver Achados #3) |
-| HighPotentialsPanel | 🟨 | `pages/ManagerDashboard.tsx` | `nine_box_evaluations`(0), `development_plans`(0), `kudos`(0), `mood_entries`(0), `trail_enrollments`(0), `attendance_records`(0), `checkins`(0), `user_certifications`(0), `mentorship_pairs`(0); só `goals`(3)/`profiles`(6) têm dado | Quase nada | `manager/HighPotentialsPanel.tsx:40-44`; `services/highPotentialService.ts` (12 tabelas, 10 vazias) | Score de 6 fatores calculado sobre zeros → ranking sem significado |
+| HighPotentialsPanel | 🟨 | `pages/ManagerDashboard.tsx` | `nine_box_evaluations`(0), `development_plans`(0), `kudos`(0), `mood_entries`(0), `trail_enrollments`(**2**), `attendance_records`(0), `checkins`(0), `user_certifications`(0), `mentorship_pairs`(0); só `goals`(3)/`profiles`(**8**) têm dado (medido 2026-12-12) | Quase nada | `manager/HighPotentialsPanel.tsx:40-44`; `services/highPotentialService.ts` (12 tabelas, 10 vazias) | Score de 6 fatores calculado sobre zeros → ranking sem significado |
 | TeamCompetencyDashboard + RecommendationsDialog | 🟨 | `pages/ManagerDashboard.tsx` | `module_progress`(0), `kudos`(0), `attendance_streaks`(0), `quest_assignments`(n/m), `user_achievements`(n/m) | Não | `manager/TeamCompetencyDashboard.tsx:68-70` (chave publicável como Bearer), `:43` (`getTopByLevel(20)` = top global, não a equipe) | Ver Achados #4 |
 | AICopilotDashboard (alertas + sugestões) | 🟨 | `pages/ManagerDashboard.tsx` | `development_plans`(0), `nine_box_evaluations`(0), `goals`(3), churn (derivado) | Quase nada | `manager/AICopilotDashboard.tsx:41-113`; dispensa só em estado local `:39,140` | Alertas descartados voltam no refresh (sem persistência) |
 | ManagerConsolidatedDashboard | 🟨 | `pages/ManagerDashboard.tsx` | idem acima | Não | `manager/ManagerConsolidatedDashboard.tsx:34-52` | Painel 9-Box sempre 0 em todas as 9 células |
 | QuestsList / QuestCard / QuestStatsModal / AtribuirQuestDialog | ✅ | `pages/ManagerDashboard.tsx:306` (aba Quests) | `useMyQuests`/`useActivateQuest`/`useArchiveQuest`/`useDeleteQuest`/`useAssignQuest`/`useQuestAssignments`/`useQuestStats` (`manager/QuestsList.tsx:9,27-30`) | Indeterminado | `manager/QuestsList.tsx`; `manager/AtribuirQuestDialog.tsx` | Acao **"Atribuir a participante"** no menu do card (`QuestCard.tsx`) abre o dialogo; a atribuicao grava em `quest_assignments`, notifica no sino e aparece em `/minhas-missoes` (`pages/MinhasMissoes.tsx`), onde o colaborador avanca etapa e conclui (XP creditado no servidor) |
 | **TRAILS / LMS** |
-| Catálogo de trilhas (TrailCard + TrailStatsCards) | 🟨 | `pages/LearningTrails.tsx` | `learning_trails`(**3**), `trail_enrollments`(**0**), `trail_prerequisites`(0) | Parcial — catálogo sim, matrícula **zero** | `trails/TrailCard.tsx:29-33`; `TrailStatsCards.tsx:12-18` | 3 trilhas publicadas, ninguém matriculado. UI de bloqueio por pré-requisito nunca dispara |
+| Catálogo de trilhas (TrailCard + TrailStatsCards) | 🟨 | `pages/LearningTrails.tsx` | `learning_trails`(**3**), `trail_enrollments`(**2**), `trail_prerequisites`(0) | Parcial — catálogo sim, matrícula **2** (medido 2026-12-12) | `trails/TrailCard.tsx:29-33`; `TrailStatsCards.tsx:12-18` | 3 trilhas publicadas; UI de bloqueio por pré-requisito nunca dispara |
 | Editor de módulos (TrailModuleEditor + ModuleDraftForm) | ✅ | `pages/TrailDetail.tsx` | `trail_modules`(**12**) | **Sim** | `trails/TrailModuleEditor.tsx:78-181`; `ModuleDraftForm.tsx:36` | Único fluxo de autoria com produção real comprovada (12 módulos) |
 | ModuleViewer (player: vídeo/texto/quiz/flashcard/checklist) | 🟨 | `pages/TrailDetail.tsx`, `TrailModuleEditor.tsx:358` (preview) | `module_progress`(**0**); retomada em localStorage | Não | `lms/ModuleViewer.tsx:559-605`; `lib/playerResume` | 854 linhas (a maior peça do escopo) sem um único módulo concluído |
 | AICourseBuilderDialog (gerar trilha por IA) | 🟨 | `pages/LearningTrails.tsx` | `ai_course_jobs`(**0**), edge function `triggerBuild` | Não | `trails/AICourseBuilderDialog.tsx:86-95`; polling `:52` | Nenhum job criado — a geração por IA nunca rodou em prod |
@@ -699,7 +699,7 @@ Código completo, rota registrada em `App.tsx`, zero linhas na tabela de destino
 6. **Coleta contínua de engajamento** — 24 perguntas atribuídas, 0 respostas: dormente **no meio do funil**.
 7. **Equipes + rateio coletivo de campanha** — painel, diagnóstico de saúde, auditoria e reversão prontos; `campaign_teams` = 0.
 8. **Importação/reconciliação de resultados de campanha** — parser CSV/XLSX, fuzzy match e reversão transacional; `campaign_result_imports` = 0.
-9. **Matrículas e player de trilha** — 3 trilhas e 12 módulos publicados, `trail_enrollments` = 0 e `module_progress` = 0.
+9. **Matrículas e player de trilha** — 3 trilhas e 12 módulos publicados, `trail_enrollments` = **2** (medido 2026-12-12) e `module_progress` = 0.
 10. **Geração de trilha por IA** — `ai_course_jobs` = 0.
 11. **Check-ins 1:1 + preparação por IA** (`App.tsx:273`) — `checkins` = 0, `checkin_templates` = 0.
 12. **Sucessão + cargos + tarefas por cargo** — `positions` = 0 e `user_positions` = 0 travam SuccessionPanel, PositionsManager e HighPotentials.
@@ -787,11 +787,11 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | `SecurityAlertsPanel.tsx` (416) | `pages/SecurityDashboard.tsx`, `pages/RateLimitDashboard.tsx` | `security_alerts` SELECT `:63-67`, UPDATE `:103-110`, realtime INSERT `:75-94` | Código completo (filtros, runbook, resolução). **`security_alerts` = 0 linhas em produção** → painel sempre vazio; realtime nunca dispara | 🟨 |
 | `PasskeysPanel.tsx` (353) | `pages/SecurityDashboard.tsx` | via `useWebAuthn` → `webauthn_credentials` (`services/webauthnService.ts:112,200,305,327,356,373,387`) | CRUD completo de passkeys. **`webauthn_credentials` = 0** → lista sempre vazia. Texto afirmativo "Não pode ser roubado por phishing" (`:261`) sobre um recurso sem verificação de assinatura no servidor (ver Achado #2) | 🟨 |
 | `BlockedIPsPanel.tsx` (285) | `SecurityAdminTab.tsx:6`, `pages/RateLimitDashboard.tsx`, `pages/SecurityDashboard.tsx` | `blocked_ips` via `securityService.getBlockedIPs/blockIP/unblockIP` (`services/securityService.ts:38,46,52`) | UI de bloqueio manual funcional. **`blocked_ips` = 0** → nenhum IP bloqueado; nenhum enforcement no cliente lê esta tabela | 🟨 |
-| `RateLimitRulesPanel.tsx` (272) | `SecurityAdminTab.tsx:8`, `pages/RateLimitDashboard.tsx`, `pages/SecurityDashboard.tsx` | `rate_limit_rules` (`services/securityService.ts:59,70,76,83,89`) | CRUD de regras completo. **`rate_limit_rules` = 0 e `rate_limit_logs` = 0** → nenhuma regra cadastrada, nenhum log. O switch "Ativo" (`:230-233`) liga uma regra que não existe | 🟨 |
+| `RateLimitRulesPanel.tsx` (272) | `SecurityAdminTab.tsx:8`, `pages/RateLimitDashboard.tsx`, `pages/SecurityDashboard.tsx` | `rate_limit_rules` (`services/securityService.ts:59,70,76,83,89`) | CRUD de regras completo. **`rate_limit_rules` = 5** (seed de `20251231115905…sql:120`: Login 5/min, API Geral 60/min, Password Reset 3/min, 2FA Verify 5/min, Edge Functions 30/min — medido 2026-12-12) e `rate_limit_logs` = 0. As regras existem, mas **nenhuma camada as aplica**; o switch "Ativo" (`:230-233`) liga uma regra que não muda comportamento | 🟨 |
 | `ReauthProvider.tsx` (244) | `components/Providers.tsx:21,121-133`, `components/auth/TwoFactorSetup.tsx:16,126,428` | `supabase.auth.signInWithPassword` `:70`; `useTwoFactor.verifyToken` `:104` | ~~Provider nunca montado~~ — **Revalidado 2026-12-11**: montado em `Providers.tsx:121` envolvendo toda a árvore de rotas. `requireReauth` chamado em `TwoFactorSetup:428` para desativar 2FA. Código funcional. | ✅ |
-| `SessionsPanel.tsx` (242) | `pages/SecurityDashboard.tsx`, `pages/RateLimitDashboard.tsx` | `session_logs` SELECT `:44-48`, UPDATE `:56-62`, `:77-84` | ~~"Encerrar sessão" apenas grava `is_active=false` em `session_logs`. **`session_logs` = 0** → tabela vazia~~. ✅ **Corrigido em 2026-12-12 (PR #734)**: `detect-new-device` agora insere linha em `session_logs` a cada login — `index.ts:48-61` (service role, contorna RLS). Migration `20261212080000` adiciona policy `INSERT ... WITH CHECK (user_id = auth.uid())`. Não-revogação de JWT é limitação documentada do Supabase; o componente já exibe aviso (`:197`): "o token continua válido até expirar" | 🟨 → ✅ (população); limitação JWT por design |
+| `SessionsPanel.tsx` (242) | `pages/SecurityDashboard.tsx`, `pages/RateLimitDashboard.tsx` | `session_logs` SELECT `:44-48`, UPDATE `:56-62`, `:77-84` | ~~"Encerrar sessão" apenas grava `is_active=false` em `session_logs`. **`session_logs` = 0** → tabela vazia~~. ✅ **Corrigido em 2026-12-12 (PR #734)**: `detect-new-device` agora insere linha em `session_logs` a cada login — `index.ts:48-61` (service role, contorna RLS). Migration `20261212080000` adiciona policy `INSERT ... WITH CHECK (user_id = auth.uid())`. Não-revogação de JWT é limitação documentada do Supabase; o componente já exibe aviso (`:197`): "o token continua válido até expirar". **Medição 2026-12-12: `session_logs` continua em 0.** O caminho de escrita funciona (insert como `service_role` devolve linha; probe com `ROLLBACK` confirmado), mas nenhum login real passou pelo fluxo — os logins de teste vão direto ao Supabase Auth e não passam por `useAuth.registerDevice`. É adoção, não defeito | 🟨 → ✅ (população); limitação JWT por design |
 | `DevicesPanel.tsx` (196) | `pages/SecurityDashboard.tsx` | `user_devices`, `new_device_alerts` via `hooks/useDeviceDetection.ts:124,139,155,167,182` | Confiar/remover dispositivo implementado. **`user_devices` = 0, `new_device_alerts` = 0** → sempre "Nenhum dispositivo registrado" | 🟨 |
-| `LoginAttemptsPanel.tsx` (149) | `SecurityAdminTab.tsx:7`, `pages/RateLimitDashboard.tsx`, `pages/SecurityDashboard.tsx` | `login_attempts` SELECT `:31-36`, `refetchInterval: 30000` `:39` | Único controle com dado real: **`login_attempts` = 1 linha**. Alimentado por `hooks/useLoginLockout.ts:54` (`log_login_attempt`) | 🟨 |
+| `LoginAttemptsPanel.tsx` (149) | `SecurityAdminTab.tsx:7`, `pages/RateLimitDashboard.tsx`, `pages/SecurityDashboard.tsx` | `login_attempts` SELECT `:31-36`, `refetchInterval: 30000` `:39` | **`login_attempts` = 1.312 linhas** (medido 2026-12-12), alimentado por `hooks/useLoginLockout.ts:54` (`log_login_attempt`). **Atenção:** todas as linhas recentes são de sondagem automatizada (`nao.existe.*@taskgifts.internal`, `attempt_type=password`, `error_message='Invalid login credentials'`) — não é tráfego humano, é o monitor de login testando a própria RPC | 🟨 |
 | `SecurityOverviewTab.tsx` (165) | `pages/SecurityDashboard.tsx` | Nenhuma — 100% props | Componente puramente apresentacional. **Problema: o score circular (`:36-46`) e o card "Sua conta está bem protegida!" (`:111-116`) derivam de contadores que hoje são todos 0** — a ausência de alertas é lida como segurança | ✅ (código) / ver Achado #4 |
 | `PushOutboxHealthPanel.tsx` (231) | `SecurityAdminTab.tsx:9` | RPC `get_push_outbox_health` `:56`, RPC `requeue_push_outbox` `:67` — ambas existem nas migrations | Painel completo e funcional, com mutation de reenfileiramento real. Não é controle de segurança (é saúde de fila de push) | ✅ |
 | `PushOutboxHealthTrend.tsx` (144) | `SecurityAdminTab.tsx:10` | RPC `get_push_outbox_health_trend` `:47` (existe) | Série 48h + regressão linear local (`:29-41`). Funcional | ✅ |
@@ -814,7 +814,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 ### Veredito dos 6 controles de segurança
 
-**1. 2FA / TOTP — 🟨 → ✅ no código (PR #746, 2026-12-12); aguarda DDL em produção**
+**1. 2FA / TOTP — ✅ no código e no banco (PR #746, 2026-12-12)**
 - UI existe: `auth/TwoFactorSetup.tsx` (setup), `auth/TwoFactorVerify.tsx` (verificação).
 - ~~Grava em **`user_two_factor`** (`services/twoFactorService.ts`) — `totp_secret` e `backup_codes` em texto puro~~ **Reescrito**: o serviço só fala com RPCs `two_factor_*` (`SECURITY DEFINER`, migração `20261250000000_two_factor_no_servidor.sql`). O segredo nunca sai do banco; `hmac(segredo, contador, 'sha256')` recalcula o TOTP no servidor e os backup codes são comparados por SHA-256.
 - Tabela é acessível ao cliente apenas por `GRANT SELECT` de colunas de estado (`is_enabled`, `verified_at`, ...); `REVOKE ALL` do resto.
@@ -846,7 +846,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 **4. Rate limiting — 🟨 → nada ativo**
 - UI: `security/RateLimitRulesPanel.tsx` (CRUD completo), `pages/RateLimitDashboard.tsx`.
 - Tabela: `rate_limit_rules` (`services/securityService.ts:59-93`).
-- **`rate_limit_rules` = 0 e `rate_limit_logs` = 0** → nenhuma regra cadastrada, nenhuma requisição jamais contabilizada.
+- **`rate_limit_rules` = 5** (seed de `20251231115905…sql:120`) e `rate_limit_logs` = 0 → as regras existem, mas nenhuma requisição jamais foi contabilizada.
 - Nenhum ponto do frontend consulta `rate_limit_rules` para aplicar limite; a tabela é só administrada.
   ~~Enforcement existiria em edge (`send-rate-limit-alert`, `cleanup-rate-limit-logs`)~~ — essas duas
   funções **não existem** (`ls supabase/functions` → 22 diretórios, nenhum com esses nomes; `grep -rn`
@@ -855,9 +855,9 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 **5. Audit logs / session logs / alertas — 🟨 → sem dado**
 - `security_alerts` = 0 → `SecurityAlertsPanel.tsx` e `AlertHeatmap.tsx` sempre vazios; o realtime `INSERT` (`SecurityAlertsPanel.tsx:75-94`) nunca dispara.
-- ~~`session_logs` = 0 → `SessionsPanel.tsx` sempre vazio~~ → ✅ **Corrigido em 2026-12-12 (PR #734)**: `detect-new-device` insere linha a cada login. "Encerrar Todas" (`:75-95`) ainda só marca flag — limitação do Supabase auth documentada em `SessionsPanel.tsx:197`.
+- ~~`session_logs` = 0 → `SessionsPanel.tsx` sempre vazio~~ → ✅ **Corrigido em 2026-12-12 (PR #734)**: `detect-new-device` insere linha a cada login — caminho de escrita verificado em produção (insert como `service_role` aceito). **Tabela ainda em 0 em 2026-12-12**: falta um login real pelo app, não código. "Encerrar Todas" (`:75-95`) ainda só marca flag — limitação do Supabase auth documentada em `SessionsPanel.tsx:197`.
 - `audit_logs` = 0 → consumido por `components/admin/AdminChangeHistory.tsx`, `services/auditService.ts` (fora do escopo), sem dado.
-- `login_attempts` = 1 → **único sinal vivo**, alimentado por `useLoginLockout`.
+- `login_attempts` = 1.312 → alimentado por `useLoginLockout`; **as linhas recentes são de sondagem automatizada** (`nao.existe.*@taskgifts.internal`, medido 2026-12-12), então o painel mostra tentativas do monitor, não de pessoas.
 
 **6. Devices / new-device alerts — 🟨 → sem dado**
 - UI: `security/DevicesPanel.tsx` + bloco "Acessos Recentes de Novos Dispositivos" em `SecurityOverviewTab.tsx:121-139`.
@@ -1051,3 +1051,31 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 
 ---
 
+
+## Medição de produção — 2026-12-12
+
+Contagens reais lidas do banco de produção (`eidsaqymojyuhprobfpn`), usadas para corrigir as afirmações de "tabela vazia" desta varredura. Onde o texto acima diz "populado" ou "0", o número abaixo é a fonte.
+
+| Tabela | Linhas | Observação |
+|---|---|---|
+| `profiles` | **8** | não 6 |
+| `departments` | 4 | ok |
+| `achievements` | 63 | ok |
+| `user_achievements` | 14 | ok |
+| `login_attempts` | **1.312** | não 1; linhas recentes são sondagem automatizada (`nao.existe.*@taskgifts.internal`) |
+| `rate_limit_rules` | **5** | não 0 — seed de `20251231115905…sql:120` (Login 5/min, API Geral 60/min, Password Reset 3/min, 2FA Verify 5/min, Edge Functions 30/min) |
+| `shop_purchases` | **1** | não 0 (compra de 2026-11-20) |
+| `trail_enrollments` | **2** | não 0 |
+| `user_devices` | 1 | ok |
+| `new_device_alerts` | 1 | ok |
+| `audit_logs` | 4 | ok |
+| `engagement_question_assignments` | 24 | ok |
+| `ip_access_logs` | 5 | escrito só por `log_ip_access` (agora `service_role`) |
+| `goals` | 3 | ok |
+| `learning_trails` | 3 | ok |
+| `session_logs` | **0** | caminho de escrita funciona (insert como `service_role` aceito); falta login real pelo app |
+| `security_alerts`, `rate_limit_logs`, `blocked_ips` | 0 | sem produtor em produção |
+| `user_two_factor`, `webauthn_credentials`, `webauthn_challenges` | 0 | MFA sem adoção |
+| `user_certifications`, `attendance_records`, `checkins`, `action_plans`, `opinions` | 0 | RH sem uso |
+| `campaign_teams`, `engagement_answers`, `wager_entries` | 0 | gamificação social sem uso |
+| `ip_whitelist` | 0 | `verify-ip` responde `allowed:true, reason:whitelist_empty` |
