@@ -186,9 +186,9 @@ corrompido: `profiles.display_name` da conta admin ainda era `Abner Pereira 25`.
 
 | Verificação | Medição de 2026-12-12 (registro) | Medição de 2026-12-14 |
 |---|---|---|
-| Existe `supabase_migrations.schema_migrations`? | **Não.** `relation does not exist` | **Sim**, tabela criada pelo `db-migrate.yml` e com **361** linhas — as 361 migrations versionadas no repo |
-| Migrations versionadas no repo | 262 | 361 |
-| Migrations rastreadas como aplicadas no banco | **0 — não há registro algum** | **361** (nenhuma pendente; a `20261263000000` é a única que ainda depende do merge da PR #784) |
+| Existe `supabase_migrations.schema_migrations`? | **Não.** `relation does not exist` | **Sim**, tabela criada pelo `db-migrate.yml` e com **362** linhas — as 362 migrations versionadas no repo |
+| Migrations versionadas no repo | 262 | 362 |
+| Migrations rastreadas como aplicadas no banco | **0 — não há registro algum** | **362** — nenhuma pendente. A `20261263000000` (REVOKE de `anon` em `validate_api_key`, `log_geo_access` e `is_country_allowed`) veio da PR #784, foi mergeada em `89d7e48c` e **aplicada em produção em 2026-12-12**, com a versão registrada no ledger; conferido: `has_function_privilege('anon', …)` = `false` nas três e `service_role` = `true` |
 | Jobs cron vivos no banco | 11 | **37** |
 | Jobs vivos **ausentes** do repo | 1 (`update-profile-name-daily`) | **0** — o job fantasma saiu de `cron.job`, o `display_name` da conta admin voltou a `Abner Pereira` (PR #743, mergeada), e o cruzamento dos 37 nomes vivos com as migrations mostra que todos têm origem versionada (os que não usam `cron.schedule('nome'` literal estão em `supabase/config.toml` ou em migrations com variável). O único sem origem versionada hoje é `varredura-brute-force`, criado pela PR #785 (ainda aberta) |
 | Jobs declarados no repo que **não** estão vivos | 12 | `cleanup-logs-daily`, que é a linha **comentada** de `20260520162624_…sql:21` — não é declaração ativa |
