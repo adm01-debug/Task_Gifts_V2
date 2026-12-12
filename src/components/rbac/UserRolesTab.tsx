@@ -24,22 +24,32 @@ interface UserWithRoles {
 export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
   const queryClient = useQueryClient();
   const { user: usuarioAtual } = useAuth();
-  const [remocaoPendente, setRemocaoPendente] = useState<{ userId: string; role: AppRole; nome: string } | null>(null);
+  const [remocaoPendente, setRemocaoPendente] = useState<{ userId: string; role: AppRole; nome: string; atuais: AppRole[] } | null>(null);
 
   const { data: users = [], isLoading: usersLoading } = useQuery<UserWithRoles[]>({
     queryKey: ["rbac-users-with-roles"],
     queryFn: () => rbacService.getUsersWithRoles() as Promise<UserWithRoles[]>,
   });
 
+  // A RPC `rbac_set_user_roles` recusa quem nao e admin e aplica DELETE+INSERT
+  // numa transacao. Antes o INSERT/DELETE iam direto na tabela: a unica defesa
+  // era a policy "Admins can manage all roles", e um erro no meio deixava o
+  // usuario sem papel nenhum.
+  const alterarPapeis = async (userId: string, roles: AppRole[]) => {
+    await rbacService.setUserRoles(userId, roles);
+    queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] });
+  };
+
   const assignMutation = useMutation({
-    mutationFn: ({ userId, role }: { userId: string; role: AppRole }) => rbacService.assignRoleToUser(userId, role),
-    onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }); toast.success("Perfil de acesso atribuído"); },
+    mutationFn: ({ userId, role, atuais }: { userId: string; role: AppRole; atuais: AppRole[] }) =>
+      alterarPapeis(userId, [...new Set([...atuais, role])]),
+    onSuccess: () => toast.success("Perfil de acesso atribuído"),
     onError: () => toast.error("Não foi possível atribuir o perfil de acesso"),
   });
 
   const removeMutation = useMutation({
-    mutationFn: ({ userId, role }: { userId: string; role: AppRole }) => rbacService.removeRoleFromUser(userId, role),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["rbac-users-with-roles"] }),
+    mutationFn: ({ userId, role, atuais }: { userId: string; role: AppRole; atuais: AppRole[] }) =>
+      alterarPapeis(userId, atuais.filter((r) => r !== role)),
     onError: () => toast.error("Não foi possível remover o cargo de acesso"),
   });
 
@@ -49,7 +59,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
 
   // Papel e acesso: remover sem rede de seguranca deixava o admin sem acesso
   // proprio (ou o sistema sem nenhum admin) por um clique errado no chip.
-  const pedirRemocao = (user: UserWithRoles, role: AppRole) => {
+  const pedirRemocao = (user: UserWithRoles, role: AppRole, atuais: AppRole[]) => {
     const nome = user.display_name ?? "usuário sem nome";
     if (user.id === usuarioAtual?.id) {
       toast.error(`Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora.`);
@@ -60,14 +70,14 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
       return;
     }
     if (role === "admin") {
-      setRemocaoPendente({ userId: user.id, role, nome });
+      setRemocaoPendente({ userId: user.id, role, nome, atuais });
       return;
     }
-    confirmarRemocao(user.id, role, nome);
+    confirmarRemocao(user.id, role, nome, atuais);
   };
 
-  const confirmarRemocao = (userId: string, role: AppRole, nome: string) => {
-    const vars = { userId, role };
+  const confirmarRemocao = (userId: string, role: AppRole, nome: string, atuais: AppRole[]) => {
+    const vars = { userId, role, atuais };
     removeMutation.mutate(vars, {
       onSuccess: () => {
         showUndoToast({
@@ -110,7 +120,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
                           aria-label={`Remover papel ${role} de ${user.display_name || user.email || "usuário sem nome"}`}
                           title={`Remover papel ${role}`}
                           disabled={removeMutation.isPending}
-                          onClick={() => pedirRemocao(user, role as AppRole)}
+                          onClick={() => pedirRemocao(user, role as AppRole, userRoles as AppRole[])}
                         >
                           {role}<X className="h-3 w-3 ml-1" />
                         </button>
@@ -118,7 +128,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
                     </div>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Select onValueChange={(role) => assignMutation.mutate({ userId: user.id, role: role as AppRole })}>
+                    <Select onValueChange={(role) => assignMutation.mutate({ userId: user.id, role: role as AppRole, atuais: userRoles as AppRole[] })}>
                       <SelectTrigger className="w-full sm:w-[140px]"><SelectValue placeholder="Adicionar..." /></SelectTrigger>
                       <SelectContent>
                         {(["admin", "manager", "employee"] as AppRole[]).filter(role => !userRoles.includes(role)).map((role) => (
@@ -141,7 +151,7 @@ export function UserRolesTab({ searchTerm }: { searchTerm: string }) {
         description={remocaoPendente ? `${remocaoPendente.nome} perde acesso total ao painel administrativo. Você pode desfazer em alguns segundos.` : ""}
         confirmText="Remover admin"
         onConfirm={() => {
-          if (remocaoPendente) confirmarRemocao(remocaoPendente.userId, remocaoPendente.role, remocaoPendente.nome);
+          if (remocaoPendente) confirmarRemocao(remocaoPendente.userId, remocaoPendente.role, remocaoPendente.nome, remocaoPendente.atuais);
           setRemocaoPendente(null);
         }}
       />
