@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95c6b2d3b646a515e106db65131160bf662d77fc",
+  "commit": "c976ec5264bccc7c98b13361ffe5e0a3705b1419",
   "branch": "main",
-  "data_commit": "2026-12-12T19:42:10-03:00",
+  "data_commit": "2026-12-12T20:17:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c976ec5",
+    "data": "2026-12-12",
+    "assunto": "fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)"
+   },
+   {
+    "sha": "301c4f4",
+    "data": "2026-12-12",
+    "assunto": "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)"
+   },
    {
     "sha": "95c6b2d",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "de198b0",
     "data": "2026-12-12",
     "assunto": "feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)"
-   },
-   {
-    "sha": "4f4b4b2",
-    "data": "2026-12-12",
-    "assunto": "feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)"
-   },
-   {
-    "sha": "095516e",
-    "data": "2026-12-12",
-    "assunto": "docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)"
    }
   ],
-  "arquivos_mudados_7d": 2325,
+  "arquivos_mudados_7d": 2327,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -144,16 +144,16 @@
     "mudancas": 101
    },
    {
+    "pasta": "docs/estado/02-componentes.md",
+    "mudancas": 56
+   },
+   {
     "pasta": "supabase/functions/_shared",
     "mudancas": 55
    },
    {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 54
-   },
-   {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "pasta": "src/components/security",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -226,6 +226,14 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/estado/07-infra-ci-testes.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 9
    },
@@ -242,15 +250,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 8
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/main.tsx",
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/BIDashboard.tsx",
+    "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2267,
+  "arquivos_total": 2269,
   "arquivos_codigo": 1759,
-  "linhas_codigo": 306928,
+  "linhas_codigo": 306990,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "cron_jobs": 43,
   "testes": 606,
   "workflows": 7,
-  "scripts": 45,
+  "scripts": 47,
   "docs_md": 69
  },
  "por_pasta": {
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24018
+   "linhas": 24039
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 577,
-   "linhas": 71805
+   "linhas": 71846
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1450,
+  "any": 1452,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -662,6 +662,7 @@
    "TeamChallenges"
   ],
   "scripts_orfaos": [
+   "scripts/db-tests/esquema-auditoria-ator.sql",
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",

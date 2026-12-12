@@ -533,11 +533,11 @@
   {
    "arquivo": "src/test/auditService.test.ts",
    "tipo": "unit",
-   "linhas": 221,
+   "linhas": 262,
    "testa": [
     "src/services/auditService.ts"
    ],
-   "casos": 23
+   "casos": 26
   },
   {
    "arquivo": "src/test/auth2faFailClosed.test.tsx",

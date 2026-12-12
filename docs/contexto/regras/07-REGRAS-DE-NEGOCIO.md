@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c6b2d3b6` · branch `main` · 2026-12-12 23:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c976ec5264` · branch `main` · 2026-12-12 23:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4002,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5929 testes em 589 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5932 testes em 589 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4037,6 +4037,7 @@ _nenhum item encontrado_
 | `src/test/engagementDiagnostics.simulation.test.ts` | 31 | scoreZone — invariantes de classificação · nunca lança e sempre devolve zona conhecida, mesmo com entrada hostil · é monotônica não-decrescente ao longo de 0..10 em 1001 passos · valores não finitos caem sempre em neutro (nunca em crítico falso) … |
 | `src/test/twoFactorService.test.ts` | 31 | twoFactorService.getSettings · lê o estado pela RPC do servidor, sem tocar na tabela · sem configuração devolve null · erro propaga com registro … |
 | `src/test/wagerMonthlyExposure.test.ts` | 31 | monthKeyOf · extrai o mês de uma data ISO · rejeita datas inválidas ou vazias · aceita timestamp completo … |
+| `src/test/auditService.test.ts` | 30 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/developmentPlanService.test.ts` | 30 | constantes de exibição · os 7 tipos de ação têm rótulo e ícone · as 4 prioridades têm cor · developmentPlanService — planos … |
 | `src/test/engagementDiagnosticsService.test.ts` | 30 | scoreZone · abaixo de 4 é crítico · de 4 até abaixo de 6 é atenção · de 6 até abaixo de 7,5 é neutro … |
 | `src/test/luckyWheelAudit.simulation.test.ts` | 30 | diffSnapshots — detecção de alterações · não reporta mudança quando os snapshots são idênticos · detecta exatamente o conjunto de campos alterados em 400 cenários · ignora ruído de serialização JSON (número como string, boolean como string) … |
@@ -4050,7 +4051,6 @@ _nenhum item encontrado_
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
 | `src/test/onboardingService.test.ts` | 28 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
-| `src/test/auditService.test.ts` | 27 | auditService.log · grava o evento com os campos informados · completa campos opcionais com null e objeto vazio · captura o navegador do usuário … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/trailsService.test.ts` | 27 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
 | `src/test/actionPlansService.test.ts` | 26 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
@@ -4667,4 +4667,4 @@ _nenhum item encontrado_
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
 | devolvendo apenas os inéditos. Espelha o `ON CONFLICT DO NOTHING` do banco. | `src/lib/warAutoHooks.ts` |
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
-| … +181 linhas — lista completa em `context.json` | |
+| … +182 linhas — lista completa em `context.json` | |

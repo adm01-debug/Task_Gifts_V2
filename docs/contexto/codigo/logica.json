@@ -5660,15 +5660,13 @@
     "auditService"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 264,
    "tabelas": [
     "audit_logs"
    ],
    "rpcs": [],
    "edges": [],
-   "env": [
-    "DEV"
-   ],
+   "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],

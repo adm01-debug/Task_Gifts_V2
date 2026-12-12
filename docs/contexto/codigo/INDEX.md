@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95c6b2d3b646a515e106db65131160bf662d77fc` (2026-12-12T19:42:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c976ec5264bccc7c98b13361ffe5e0a3705b1419` (2026-12-12T20:17:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1727), SQL (386), Markdown (69), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1727), SQL (388), Markdown (69), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2267 |
+| arquivos_total | 2269 |
 | arquivos_codigo | 1759 |
-| linhas_codigo | 306928 |
+| linhas_codigo | 306990 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 43 |
 | testes | 606 |
 | workflows | 7 |
-| scripts | 45 |
+| scripts | 47 |
 | docs_md | 69 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (579), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (22), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (24), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -297,32 +297,32 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 12 — ex.: src/components/ui/carousel.tsx, src/components/ui/context-menu.tsx, src/components/ui/daily-challenges.tsx
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SidebarFooter, SkeletonList
-- scripts_orfaos: 5 — ex.: scripts/db-tests/esquema-liga-xp.sql, scripts/db-tests/esquema-liga.sql, scripts/db-tests/esquema-ponto-no-servidor.sql
+- scripts_orfaos: 6 — ex.: scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-liga-xp.sql, scripts/db-tests/esquema-liga.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14607 nós · 38687 arestas · 1056 comunidades · grafo do commit `95c6b2d3`
-- comunidades maiores: card.tsx (365), button.tsx (301), vitest (192), lucide-react (187), routeChunks.ts (182), cn (158), @testing-library/react (139), AdminPanel.tsx (118), trackEventos.ts (104), react-router-dom (99), useRBAC.ts (98), contracts/index.ts (97)
+- 14612 nós · 38690 arestas · 1024 comunidades · grafo do commit `c976ec52`
+- comunidades maiores: lucide-react (330), vitest (276), button.tsx (267), react (199), @testing-library/react (189), skeleton.tsx (187), cn (138), trackEventos.ts (136), badge.tsx (132), react-router-dom (127), Anexo B — propostas descartadas na checagem (126), PageShell.tsx (119)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (54)
-- docs/estado/03-hooks-services-lib.md (36)
-- src/App.tsx (15)
+- docs/estado/02-componentes.md (56)
+- docs/estado/03-hooks-services-lib.md (38)
+- src/App.tsx (14)
 - src/integrations/supabase/types.ts (14)
 - docs/pendencias/_ordem.md (11)
 - package.json (11)
 - src/services/profilesService.ts (10)
+- docs/estado/07-infra-ci-testes.md (9)
+- docs/estado/09-validacao-e-errata.md (9)
 - src/components/GlobalSearch.tsx (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - docs/estado/05-edge-functions.md (8)
 - docs/estado/06-integracoes.md (8)
-- docs/estado/07-infra-ci-testes.md (8)
 - docs/estado/08-migrations.md (8)
-- docs/estado/09-validacao-e-errata.md (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
 
 ## Workflows
@@ -396,6 +396,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `c976ec5` fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)
+- 2026-12-12 `301c4f4` docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)
 - 2026-12-12 `95c6b2d` chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)
 - 2026-12-12 `c6cc18c` fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)
 - 2026-12-12 `d362d62` fix(deps): fixa @radix-ui/react-dialog em 1.3.2 para desbloquear 38 suites (#792)
@@ -409,8 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `89d7e48` fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)
 - 2026-12-12 `c0c5ec7` fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)
 - 2026-12-12 `c6a0639` perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)
-- 2026-12-12 `115b253` docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)
-- 2026-12-12 `b8cc70b` fix(db): corrige versao duplicada da migration de alerta de webhook (#780)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

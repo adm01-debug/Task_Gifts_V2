@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95c6b2d3b646a515e106db65131160bf662d77fc",
+  "sha": "c976ec5264bccc7c98b13361ffe5e0a3705b1419",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 23:01 UTC",
-  "files_total": 2280,
-  "code_files": 2151,
-  "code_lines": 362149
+  "generated_at": "2026-12-12 23:44 UTC",
+  "files_total": 2282,
+  "code_files": 2153,
+  "code_lines": 362289
  },
  "version": "1.3.2",
- "facts_hash": "4db67447993a0b91",
+ "facts_hash": "2a1db981b91b0be0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 883,
    ".tsx": 846,
-   ".sql": 386,
+   ".sql": 388,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -58627,8 +58627,8 @@
   },
   {
    "module": "scripts",
-   "files": 55,
-   "lines": 20392,
+   "files": 57,
+   "lines": 20470,
    "tables": [
     "a",
     "contacts",
@@ -58735,8 +58735,10 @@
     "scripts/db-audit/check-migration-drift.mjs",
     "scripts/db-audit/consultar-sql.mjs",
     "scripts/db-audit/consultas.sql",
+    "scripts/db-tests/auditoria-ator.sql",
     "scripts/db-tests/campanha-e-mentoria.sql",
     "scripts/db-tests/compra-da-loja.sql",
+    "scripts/db-tests/esquema-auditoria-ator.sql",
     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
@@ -59588,7 +59590,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24018,
+   "lines": 24039,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -59984,7 +59986,7 @@
   {
    "module": "src/test",
    "files": 577,
-   "lines": 71805,
+   "lines": 71846,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63578,7 +63580,6 @@
     "src/hooks/usePerformanceTrack.ts",
     "src/lib/envDeExecucao.ts",
     "src/pages/NotFound.tsx",
-    "src/services/auditService.ts",
     "src/services/loggingService.ts"
    ],
    "E2E_EMAIL": [
@@ -71281,6 +71282,10 @@
    {
     "file": "src/services/auctionService.ts",
     "text": "* Trilha auditável append-only (somente leitura, restrita a admins pela RLS). */"
+   },
+   {
+    "file": "src/services/auditService.ts",
+    "text": "Auditoria não pode derrubar o fluxo do usuário, mas também não pode"
    },
    {
     "file": "src/services/autoChallengesService.ts",
@@ -95753,6 +95758,18 @@
    },
    {
     "file": "src/test/auditService.test.ts",
+    "name": "evento sobre outra pessoa é gravado com o ator da sessão"
+   },
+   {
+    "file": "src/test/auditService.test.ts",
+    "name": "sem sessão legível mantém o user_id pedido"
+   },
+   {
+    "file": "src/test/auditService.test.ts",
+    "name": "falha de gravação deixa rastro no console em produção"
+   },
+   {
+    "file": "src/test/auditService.test.ts",
     "name": "auditService — consultas"
    },
    {
@@ -95821,7 +95838,7 @@
    },
    {
     "file": "src/test/auditService.test.ts",
-    "name": "kudos recebido registra o remetente"
+    "name": "kudos recebido grava o remetente como ator e o destinatário como sujeito"
    },
    {
     "file": "src/test/auditService.test.ts",
@@ -153144,6 +153161,10 @@
     "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,"
    ]
   },
+  "scripts/db-tests/auditoria-ator.sql": {
+   "path": "scripts/db-tests/auditoria-ator.sql",
+   "lines": 35
+  },
   "scripts/db-tests/campanha-e-mentoria.sql": {
    "path": "scripts/db-tests/campanha-e-mentoria.sql",
    "lines": 267
@@ -153154,6 +153175,10 @@
    "temporal": [
     "values ('33333333-3333-3333-3333-333333333333', 'Relampago 50%', 50, now() + interval '1 hour', 1, 0);"
    ]
+  },
+  "scripts/db-tests/esquema-auditoria-ator.sql": {
+   "path": "scripts/db-tests/esquema-auditoria-ator.sql",
+   "lines": 43
   },
   "scripts/db-tests/esquema-campanha-e-mentoria.sql": {
    "path": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
@@ -175860,7 +175885,7 @@
   },
   "src/services/auditService.ts": {
    "path": "src/services/auditService.ts",
-   "lines": 243,
+   "lines": 264,
    "exports": [
     "type AuditAction",
     "interface AuditLog",
@@ -175908,14 +175933,14 @@
      "user_id"
     ]
    },
-   "env": [
-    "DEV"
-   ],
    "enums": [
     {
      "name": "AuditAction",
      "values": "user_signup | user_login | profile_update | xp_gained | level_up | coins_earned | coins_spent | quest_created | quest_updated | quest_deleted | quest_assigned | quest_completed | kudos_given | kudos_received | achievement_unlocked | streak_updated | department_created | department_updated | team_member_added | team_member_removed | role_assigned | role_removed"
     }
+   ],
+   "rule_comments": [
+    "Auditoria não pode derrubar o fluxo do usuário, mas também não pode"
    ]
   },
   "src/services/autoChallengesService.ts": {
@@ -184570,7 +184595,7 @@
   },
   "src/test/auditService.test.ts": {
    "path": "src/test/auditService.test.ts",
-   "lines": 221,
+   "lines": 262,
    "is_test": true,
    "errors": [
     "quebrou"
@@ -184582,6 +184607,9 @@
     "captura o navegador do usuário",
     "falha ao gravar nunca quebra o fluxo do app",
     "exceção inesperada também é silenciada",
+    "evento sobre outra pessoa é gravado com o ator da sessão",
+    "sem sessão legível mantém o user_id pedido",
+    "falha de gravação deixa rastro no console em produção",
     "auditService — consultas",
     "busca por usuário, mais recentes primeiro",
     "limite padrão de 50",
@@ -184599,7 +184627,7 @@
     "subida de nível guarda antes e depois",
     "atualização de streak guarda antes e depois",
     "kudos enviado registra o destinatário",
-    "kudos recebido registra o remetente",
+    "kudos recebido grava o remetente como ator e o destinatário como sujeito",
     "quest criada",
     "quest concluída registra as recompensas",
     "atualização de perfil guarda antes e depois"
@@ -200770,10 +200798,37 @@
   }
  },
  "git": {
-  "sha": "95c6b2d3b646a515e106db65131160bf662d77fc",
+  "sha": "c976ec5264bccc7c98b13361ffe5e0a3705b1419",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c976ec5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/09-validacao-e-errata.md",
+     "scripts/db-tests/auditoria-ator.sql",
+     "scripts/db-tests/esquema-auditoria-ator.sql",
+     "src/services/auditService.ts",
+     "src/test/auditService.test.ts"
+    ]
+   },
+   {
+    "sha": "301c4f4",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/04-dados-e-runtime.md",
+     "docs/estado/07-infra-ci-testes.md"
+    ]
+   },
    {
     "sha": "95c6b2d",
     "date": "2026-12-12",
@@ -201114,34 +201169,19 @@
      "src/components/mobile/GestureHandler.tsx",
      "src/test/gestureHandlerPinch.test.tsx"
     ]
-   },
-   {
-    "sha": "8c8a5dc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)",
-    "files": [
-     "docs/estado/08-migrations.md",
-     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
-    ]
-   },
-   {
-    "sha": "6ca63cf",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(estado): corrige contagens de producao da varredura de componentes (#762)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    12
+    13
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
+    5
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
     4
    ],
    [
@@ -201149,11 +201189,19 @@
     4
    ],
    [
-    "docs/estado/08-migrations.md",
-    4
+    "docs/estado/04-dados-e-runtime.md",
+    3
+   ],
+   [
+    "docs/estado/07-infra-ci-testes.md",
+    3
    ],
    [
     "docs/estado/06-integracoes.md",
+    3
+   ],
+   [
+    "docs/estado/08-migrations.md",
     3
    ],
    [
@@ -201161,20 +201209,24 @@
     2
    ],
    [
-    "docs/estado/07-infra-ci-testes.md",
-    2
-   ],
-   [
-    "docs/estado/04-dados-e-runtime.md",
-    2
-   ],
-   [
     "docs/estado/05-edge-functions.md",
     2
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    2
+    "scripts/db-tests/auditoria-ator.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/esquema-auditoria-ator.sql",
+    1
+   ],
+   [
+    "src/services/auditService.ts",
+    1
+   ],
+   [
+    "src/test/auditService.test.ts",
+    1
    ],
    [
     "src/components/admin/OrganizationSettings.tsx",
@@ -201198,22 +201250,6 @@
    ],
    [
     "bun.lock",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "src/components/admin/GeoBlockingManager.tsx",
-    1
-   ],
-   [
-    "src/components/admin/IpWhitelistManager.tsx",
-    1
-   ],
-   [
-    "src/hooks/useGeoBlocking.ts",
     1
    ]
   ]

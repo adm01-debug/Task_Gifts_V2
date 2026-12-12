@@ -2573,7 +2573,6 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "DEV",
     "NODE_ENV",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -14485,7 +14484,7 @@
    "modulo": "services",
    "arquivos": 107,
    "testes": 0,
-   "linhas": 23448,
+   "linhas": 23469,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
