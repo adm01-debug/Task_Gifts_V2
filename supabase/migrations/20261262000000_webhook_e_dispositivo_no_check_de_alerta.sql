@@ -1,4 +1,4 @@
--- 20261260000000 — Alerta de webhook/novo dispositivo nunca chegava ao painel
+-- 20261262000000 — Alerta de webhook/novo dispositivo nunca chegava ao painel
 --
 -- Motivo: o CHECK security_alerts_alert_type_check (reaplicado em
 -- 20261114110500_fix_cron_campaigns_alert_check.sql) aceita apenas os tipos
