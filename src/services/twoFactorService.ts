@@ -1,14 +1,22 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/services/loggingService";
-import * as OTPAuth from "otpauth";
+
+/**
+ * 2FA com verificação no servidor.
+ *
+ * O segredo TOTP e os códigos de recuperação **nunca** chegam ao navegador: a
+ * leitura de `user_two_factor` foi revogada coluna a coluna e toda validação de
+ * código acontece nas RPCs `two_factor_*` (SECURITY DEFINER), que também
+ * aplicam bloqueio de 15 minutos após 5 tentativas erradas.
+ *
+ * Ver `supabase/migrations/20261250000000_two_factor_no_servidor.sql`.
+ */
 
 export interface TwoFactorSettings {
-  id: string;
-  user_id: string;
   is_enabled: boolean;
   verified_at: string | null;
-  created_at: string;
-  updated_at: string;
+  recovery_codes_left: number;
+  locked_until: string | null;
 }
 
 export interface TwoFactorSetupData {
@@ -17,212 +25,195 @@ export interface TwoFactorSetupData {
   backupCodes: string[];
 }
 
+/** Motivos devolvidos pelas RPCs quando a operação não conclui. */
+export type TwoFactorFailure =
+  | "already_enabled"
+  | "invalid_code"
+  | "locked"
+  | "reauth_required"
+  | "not_configured"
+  | "unknown";
+
+interface StatusPayload {
+  ok: boolean;
+  is_enabled?: boolean;
+  verified_at?: string | null;
+  recovery_codes_left?: number;
+  locked_until?: string | null;
+}
+
+interface SetupPayload {
+  ok: boolean;
+  error?: string;
+  secret?: string;
+  otpauth_uri?: string;
+  recovery_codes?: string[];
+}
+
+interface ConfirmPayload {
+  ok: boolean;
+  error?: string;
+  is_enabled?: boolean;
+}
+
+interface VerifyPayload {
+  ok: boolean;
+  error?: string;
+  two_factor_active?: boolean;
+  valid?: boolean;
+}
+
+interface DisablePayload {
+  ok: boolean;
+  error?: string;
+  was_enabled?: boolean;
+}
+
+const MENSAGENS: Record<TwoFactorFailure, string> = {
+  already_enabled: "A verificação em duas etapas já está ativa nesta conta.",
+  invalid_code: "Código inválido. Confira o aplicativo e tente de novo.",
+  locked: "Muitas tentativas erradas. Tente novamente em 15 minutos.",
+  reauth_required: "Confirme sua identidade para desativar a verificação em duas etapas.",
+  not_configured: "A verificação em duas etapas ainda não foi configurada.",
+  unknown: "Não foi possível concluir a operação. Tente novamente.",
+};
+
+function falha(error: string | undefined): Error {
+  const chave = (error && error in MENSAGENS ? error : "unknown") as TwoFactorFailure;
+  const err = new Error(MENSAGENS[chave]);
+  err.name = chave;
+  return err;
+}
+
 class TwoFactorService {
-  private generateSecret(): string {
-    const secret = new OTPAuth.Secret({ size: 20 });
-    return secret.base32;
-  }
-
-  private generateBackupCodes(count: number = 8): string[] {
-    const codes: string[] = [];
-    const alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    while (codes.length < count) {
-      const bytes = new Uint8Array(10);
-      crypto.getRandomValues(bytes);
-      // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio.
-      let codigo = "";
-      for (const byte of bytes) {
-        if (byte >= 256 - (256 % alfabeto.length)) continue;
-        codigo += alfabeto[byte % alfabeto.length];
-        if (codigo.length === 8) break;
-      }
-      if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo);
-    }
-    return codes;
-  }
-
-  async getSettings(userId: string): Promise<TwoFactorSettings | null> {
-    const { data, error } = await supabase
-      .from("user_two_factor")
-      .select("id, user_id, is_enabled, verified_at, created_at, updated_at")
-      .eq("user_id", userId)
-      .maybeSingle();
+  /**
+   * Estado do 2FA do usuário autenticado. O `userId` do parâmetro é ignorado de
+   * propósito: o servidor usa `auth.uid()`, então a sessão manda mais que o
+   * argumento. Mantido na assinatura para não quebrar os chamadores.
+   */
+  async getSettings(_userId?: string): Promise<TwoFactorSettings | null> {
+    const { data, error } = await supabase.rpc("two_factor_status");
 
     if (error) {
-      logger.apiError('getSettings', error, 'twoFactorService');
+      logger.apiError("getSettings", error, "twoFactorService");
       throw error;
     }
 
-    return data;
-  }
+    const payload = data as StatusPayload | null;
+    if (!payload?.ok) return null;
 
-  async setupTwoFactor(userId: string, email: string): Promise<TwoFactorSetupData> {
-    const secret = this.generateSecret();
-    const backupCodes = this.generateBackupCodes();
-
-    const totp = new OTPAuth.TOTP({
-      issuer: "GameficaRH",
-      label: email,
-      algorithm: "SHA1",
-      digits: 6,
-      period: 30,
-      secret: secret,
-    });
-
-    const qrCodeUrl = totp.toString();
-
-    // Check if record exists
-    const existing = await this.getSettings(userId);
-
-    if (existing) {
-      const { error } = await supabase
-        .from("user_two_factor")
-        .update({
-          totp_secret: secret,
-          backup_codes: backupCodes,
-          is_enabled: false,
-          verified_at: null,
-        })
-        .eq("user_id", userId);
-
-      if (error) throw error;
-    } else {
-      const { error } = await supabase
-        .from("user_two_factor")
-        .insert({
-          user_id: userId,
-          totp_secret: secret,
-          backup_codes: backupCodes,
-          is_enabled: false,
-        });
-
-      if (error) throw error;
-    }
-
-    return { secret, qrCodeUrl, backupCodes };
-  }
-
-  async verifyAndEnable(userId: string, token: string): Promise<boolean> {
-    // Get the secret from database
-    const { data, error } = await supabase
-      .from("user_two_factor")
-      .select("totp_secret")
-      .eq("user_id", userId)
-      // Etapa 36: conta sem 2FA é caso normal, não erro de infraestrutura.
-      .maybeSingle();
-
-    if (error || !data?.totp_secret) {
-      throw new Error("2FA não configurado.");
-    }
-
-    const totp = new OTPAuth.TOTP({
-      issuer: "GameficaRH",
-      label: "user",
-      algorithm: "SHA1",
-      digits: 6,
-      period: 30,
-      secret: OTPAuth.Secret.fromBase32(data.totp_secret),
-    });
-
-    const delta = totp.validate({ token, window: 1 });
-
-    if (delta === null) {
-      return false;
-    }
-
-    // Enable 2FA
-    const { error: updateError } = await supabase
-      .from("user_two_factor")
-      .update({
-        is_enabled: true,
-        verified_at: new Date().toISOString(),
-      })
-      .eq("user_id", userId);
-
-    if (updateError) throw updateError;
-
-    return true;
+    return {
+      is_enabled: payload.is_enabled === true,
+      verified_at: payload.verified_at ?? null,
+      recovery_codes_left: payload.recovery_codes_left ?? 0,
+      locked_until: payload.locked_until ?? null,
+    };
   }
 
   /**
-   * @param padraoSem2FA resultado quando a conta nao tem 2FA ativo.
-   *  - "liberar" (login por senha): sem 2FA, a senha ja basta;
-   *  - "negar" (reautenticacao, troca de senha): sem 2FA ativo o codigo
-   *    nao existe, entao aceitar qualquer coisa abriria a acao sensivel.
+   * Inicia a configuração: o servidor gera o segredo e os códigos de
+   * recuperação e devolve uma única vez (o texto claro dos códigos não fica
+   * gravado, só o SHA-256).
+   */
+  async setupTwoFactor(_userId?: string, _email?: string): Promise<TwoFactorSetupData> {
+    const { data, error } = await supabase.rpc("two_factor_begin_setup");
+
+    if (error) {
+      logger.apiError("setupTwoFactor", error, "twoFactorService");
+      throw error;
+    }
+
+    const payload = data as SetupPayload | null;
+    if (!payload?.ok || !payload.secret || !payload.otpauth_uri) {
+      throw falha(payload?.error);
+    }
+
+    return {
+      secret: payload.secret,
+      qrCodeUrl: payload.otpauth_uri,
+      backupCodes: payload.recovery_codes ?? [],
+    };
+  }
+
+  /** Ativa o 2FA depois que o usuário digitou o primeiro código válido. */
+  async verifyAndEnable(_userId?: string, token?: string): Promise<boolean> {
+    const { data, error } = await supabase.rpc("two_factor_confirm_setup", {
+      p_code: (token ?? "").trim(),
+    });
+
+    if (error) {
+      logger.apiError("verifyAndEnable", error, "twoFactorService");
+      throw error;
+    }
+
+    const payload = data as ConfirmPayload | null;
+    if (payload?.ok) return true;
+    // Código errado é retorno normal (`false`); bloqueio e configuração ausente
+    // viram erro para a tela mostrar o motivo certo em vez de "código inválido".
+    if (payload?.error === "invalid_code") return false;
+    throw falha(payload?.error);
+  }
+
+  /**
+   * @param padraoSem2FA resultado quando a conta não tem 2FA ativo.
+   *  - "liberar" (login por senha): sem 2FA, a senha já basta;
+   *  - "negar" (reautenticação, troca de senha): sem 2FA ativo o código não
+   *    existe, então aceitar qualquer coisa abriria a ação sensível.
    */
   async verifyToken(
-    userId: string,
+    _userId: string,
     token: string,
     padraoSem2FA: "liberar" | "negar" = "negar",
   ): Promise<boolean> {
-    const { data, error } = await supabase
-      .from("user_two_factor")
-      .select("totp_secret, backup_codes, is_enabled")
-      .eq("user_id", userId)
-      .maybeSingle();
+    const { data, error } = await supabase.rpc("two_factor_verify", {
+      p_code: (token ?? "").trim(),
+    });
 
+    // Erro de rede/RLS nega sempre: liberar por falha é o bug que isto corrigiu.
     if (error) {
       logger.apiError("verifyToken", error, "twoFactorService");
       return false;
     }
-    if (!data || !data.is_enabled) {
-      return padraoSem2FA === "liberar";
-    }
 
-    // Check if it's a backup code
-    if (data.backup_codes?.includes(token.toUpperCase())) {
-      // Remove used backup code
-      const newCodes = data.backup_codes.filter(
-        (code: string) => code !== token.toUpperCase()
-      );
-      await supabase
-        .from("user_two_factor")
-        .update({ backup_codes: newCodes })
-        .eq("user_id", userId);
-      return true;
-    }
-
-    // Verify TOTP
-    const totp = new OTPAuth.TOTP({
-      issuer: "GameficaRH",
-      label: "user",
-      algorithm: "SHA1",
-      digits: 6,
-      period: 30,
-      secret: (data.totp_secret || "") as string,
-    });
-
-    const delta = totp.validate({ token, window: 1 });
-    return delta !== null;
-  }
-
-  async disable(userId: string): Promise<void> {
-    const { error } = await supabase
-      .from("user_two_factor")
-      .update({
-        is_enabled: false,
-         totp_secret: "",
-         backup_codes: [],
-         verified_at: "",
-      })
-      .eq("user_id", userId);
-
-    if (error) throw error;
-  }
-
-  async isTwoFactorEnabled(userId: string): Promise<boolean> {
-    const { data, error } = await supabase
-      .from("user_two_factor")
-      .select("is_enabled")
-      .eq("user_id", userId)
-      .maybeSingle();
-
-    if (error) {
-      logger.apiError('isEnabled', error, 'twoFactorService');
+    const payload = data as VerifyPayload | null;
+    if (!payload?.ok) {
+      if (payload?.error === "locked") {
+        logger.warn("verifyToken: conta bloqueada por tentativas");
+      }
       return false;
     }
 
-    return data?.is_enabled ?? false;
+    if (payload.two_factor_active !== true) return padraoSem2FA === "liberar";
+    return payload.valid === true;
+  }
+
+  /**
+   * Desativa. Exige código válido — ou um código válido nos últimos 5 minutos,
+   * que é o que a tela produz ao passar por `requireReauth` antes de chamar.
+   */
+  async disable(_userId?: string, token?: string): Promise<void> {
+    const params = token ? { p_code: token.trim() } : {};
+    const { data, error } = await supabase.rpc("two_factor_disable", params);
+
+    if (error) {
+      logger.apiError("disable", error, "twoFactorService");
+      throw error;
+    }
+
+    const payload = data as DisablePayload | null;
+    if (!payload?.ok) throw falha(payload?.error);
+  }
+
+  async isTwoFactorEnabled(_userId?: string): Promise<boolean> {
+    try {
+      const settings = await this.getSettings();
+      return settings?.is_enabled ?? false;
+    } catch (err: unknown) {
+      // Sem estado legível o login segue sem 2FA; a verificação de código
+      // (`verifyToken`) é fail-closed e continua sendo o gate real.
+      logger.apiError("isEnabled", err, "twoFactorService");
+      return false;
+    }
   }
 }
 

@@ -899,7 +899,7 @@ Agrava: `.env.example:20` documenta o comportamento **oposto** ("Deixe vazio dur
 desenvolvimento local (todas liberadas)") enquanto `.env:14` diz "NENHUMA FUNÇÃO LISTADA =
 TODAS BLOQUEADAS". As 36 funções existem em `supabase/functions/`.
 
-### 2. 🔴 2FA verificável e forjável no cliente, com códigos de backup previsíveis
+### 2. ✅ RESOLVIDO em 2026-12-12 — 2FA verificável e forjável no cliente, com códigos de backup previsíveis
 
 `src/services/twoFactorService.ts`:
 
@@ -915,6 +915,35 @@ TODAS BLOQUEADAS". As 36 funções existem em `supabase/functions/`.
 - **Bug de tipo**: `disable()` grava `verified_at: ""` (:182) numa coluna timestamp — string vazia
   não é um timestamp válido em Postgres; a desativação do 2FA provavelmente falha em runtime.
 - Códigos de backup são armazenados em texto plano (:85,153-157).
+
+**Veredito (2026-12-12).** Dois itens já haviam sido corrigidos por agente anterior e foram
+mantidos: `generateBackupCodes` passou a usar `crypto.getRandomValues` com rejeição de viés
+(twoFactorService.ts:26-40) e `verifyToken` ganhou `padraoSem2FA: "liberar" | "negar"` com
+negação em erro (`logger.apiError` + `return false`). O que continuava aberto — segredo TOTP
+lido pelo navegador e o `verified_at: ""` que fazia a desativação falhar sempre — foi fechado
+movendo a verificação para o banco:
+
+- `supabase/migrations/20261250000000_two_factor_no_servidor.sql`: `REVOKE ALL` em
+  `public.user_two_factor` para `authenticated`/`anon` e `GRANT SELECT` **por coluna**
+  (`id, user_id, is_enabled, verified_at, created_at, updated_at`). Ler `totp_secret`,
+  `backup_codes` ou `recovery_codes_hashed` pelo cliente dá `permission denied`.
+- TOTP em PL/pgSQL (`_base32_decode`, `_totp_code`, `_totp_validate`) com `extensions.hmac`;
+  conferido contra os vetores da RFC 6238 (counter 1 → `287082`, counter 37037036 → `081804`).
+- RPCs `SECURITY DEFINER` com `auth.uid()`: `two_factor_status`, `two_factor_begin_setup`
+  (gera segredo base32 sem viés e 8 códigos de recuperação devolvidos **uma única vez**),
+  `two_factor_confirm_setup`, `two_factor_verify` e `two_factor_disable`.
+- Códigos de recuperação agora são gravados como SHA-256 hex em `recovery_codes_hashed` e
+  consumidos com `array_remove` sob `FOR UPDATE` — o mesmo código não serve duas vezes.
+- 5 tentativas erradas travam por 15 minutos (`locked_until`) e `disable()` deixou de gravar
+  `verified_at: ""`: a coluna vira `NULL`. Desativar exige código válido agora ou um código
+  válido nos últimos 5 minutos (o caminho que a tela já faz via `requireReauth`).
+- `src/services/twoFactorService.ts` passou a chamar as RPCs e não faz mais `SELECT` na tabela;
+  assinaturas públicas preservadas (`TwoFactorSettings` perdeu apenas `id`/`user_id`/timestamps,
+  que nenhuma tela usava). Erros de bloqueio e "não configurado" viram mensagem legível em vez
+  de "código inválido".
+
+Efeito colateral a observar: a dependência `otpauth` (`package.json`) ficou sem uso no
+cliente após a mudança — mantida por ora, remoção é limpeza separada.
 
 ### 3. 🔴 WebAuthn sem verificação criptográfica — cerimônia decorativa
 

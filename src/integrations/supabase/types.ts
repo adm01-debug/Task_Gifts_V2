@@ -13148,6 +13148,26 @@ export type Database = {
         Args: { p_token: string; p_password: string }
         Returns: Json
       }
+      two_factor_begin_setup: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      two_factor_confirm_setup: {
+        Args: { p_code: string }
+        Returns: Json
+      }
+      two_factor_disable: {
+        Args: { p_code?: string }
+        Returns: Json
+      }
+      two_factor_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      two_factor_verify: {
+        Args: { p_code: string }
+        Returns: Json
+      }
       verify_certificate: {
         Args: { _code: string }
         Returns: {

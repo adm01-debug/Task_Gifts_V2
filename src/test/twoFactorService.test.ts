@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import * as OTPAuth from "otpauth";
 import { twoFactorService } from "@/services/twoFactorService";
 
 const h = vi.hoisted(() => {
@@ -9,35 +8,29 @@ const h = vi.hoisted(() => {
     if (f && f.length > 0) return f.shift();
     return { data: null, error: null };
   };
-  const builder = (t: string) => {
-    const b: any = { then: (ok: any, err: any) => Promise.resolve(proxima(t)).then(ok, err) };
-    for (const op of ["select", "eq", "insert", "update"]) {
-      b[op] = (...a: any[]) => { state.calls.push({ op, args: a, tabela: t }); return b; };
-    }
-    b.single = async () => proxima(t);
-    b.maybeSingle = async () => proxima(t);
-    return b;
-  };
   return {
     state,
-    from: (t: string) => builder(t),
+    rpc: (t: string, params?: any) => {
+      state.calls.push({ fn: t, params });
+      return Promise.resolve(proxima(t));
+    },
     log: (...a: any[]) => state.logs.push(a),
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
-    tabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { rpc: h.rpc } }));
 vi.mock("@/services/loggingService", () => ({
-  logger: { apiError: (...a: any[]) => h.log(...a), error: vi.fn(), info: vi.fn(), warn: vi.fn() },
+  logger: {
+    apiError: (...a: any[]) => h.log(...a),
+    warn: (...a: any[]) => h.log(...a),
+    error: vi.fn(),
+    info: vi.fn(),
+  },
 }));
 
-const settings = (over: any = {}) => ({
-  id: "s1", user_id: "u1", is_enabled: true, verified_at: null,
-  created_at: "2026-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z", ...over });
-
-const codigoAtual = (secret: string) =>
-  new OTPAuth.TOTP({ algorithm: "SHA1", digits: 6, period: 30, secret: OTPAuth.Secret.fromBase32(secret) }).generate();
+const status = (over: any = {}) => ({
+  ok: true, is_enabled: true, verified_at: null, recovery_codes_left: 8, locked_until: null, ...over });
 
 beforeEach(() => {
   h.state.filas.clear();
@@ -46,33 +39,23 @@ beforeEach(() => {
 });
 
 describe("twoFactorService.getSettings", () => {
-  it("busca as configurações do usuário", async () => {
-    h.ler("user_two_factor", { data: settings(), error: null });
+  it("lê o estado pela RPC do servidor, sem tocar na tabela", async () => {
+    h.ler("two_factor_status", { data: status(), error: null });
 
     const r = await twoFactorService.getSettings("u1");
 
-    expect(h.tabela("user_two_factor").find((x: any) => x.op === "eq").args).toEqual(["user_id", "u1"]);
-    expect(r?.is_enabled).toBe(true);
-  });
-
-  it("não expõe segredo nem códigos de recuperação", async () => {
-    h.ler("user_two_factor", { data: settings(), error: null });
-
-    await twoFactorService.getSettings("u1");
-
-    const colunas = String(h.tabela("user_two_factor").find((x: any) => x.op === "select").args[0]);
-    expect(colunas).not.toContain("totp_secret");
-    expect(colunas).not.toContain("backup_codes");
+    expect(h.state.calls[0].fn).toBe("two_factor_status");
+    expect(r).toEqual({ is_enabled: true, verified_at: null, recovery_codes_left: 8, locked_until: null });
   });
 
   it("sem configuração devolve null", async () => {
-    h.ler("user_two_factor", { data: null, error: null });
+    h.ler("two_factor_status", { data: { ok: false }, error: null });
 
     await expect(twoFactorService.getSettings("u1")).resolves.toBeNull();
   });
 
   it("erro propaga com registro", async () => {
-    h.ler("user_two_factor", { data: null, error: { message: "rls" } });
+    h.ler("two_factor_status", { data: null, error: { message: "rls" } });
 
     await expect(twoFactorService.getSettings("u1")).rejects.toEqual({ message: "rls" });
     expect(h.state.logs[0][0]).toBe("getSettings");
@@ -80,198 +63,146 @@ describe("twoFactorService.getSettings", () => {
 });
 
 describe("twoFactorService.setupTwoFactor", () => {
-  it("cria configuração nova desativada", async () => {
-    h.ler("user_two_factor", { data: null, error: null }, { error: null });
-
-    const r = await twoFactorService.setupTwoFactor("u1", "ana@promo.com");
-
-    const ins = h.tabela("user_two_factor").find((x: any) => x.op === "insert");
-    expect(ins.args[0]).toMatchObject({ user_id: "u1", is_enabled: false });
-    expect(r.secret.length).toBeGreaterThan(20);
-  });
-
-  it("atualiza a configuração existente, desativando até a verificação", async () => {
-    h.ler("user_two_factor", { data: settings(), error: null }, { error: null });
-
-    await twoFactorService.setupTwoFactor("u1", "ana@promo.com");
-
-    const up = h.tabela("user_two_factor").find((x: any) => x.op === "update");
-    expect(up.args[0]).toMatchObject({ is_enabled: false, verified_at: null });
-    expect(h.tabela("user_two_factor").some((x: any) => x.op === "insert")).toBe(false);
-  });
-
-  it("gera 8 códigos de recuperação únicos de 8 caracteres", async () => {
-    h.ler("user_two_factor", { data: null, error: null }, { error: null });
-
-    const r = await twoFactorService.setupTwoFactor("u1", "ana@promo.com");
-
-    expect(r.backupCodes).toHaveLength(8);
-    expect(new Set(r.backupCodes).size).toBe(8);
-    r.backupCodes.forEach((c) => {
-      expect(c).toHaveLength(8);
-      expect(c).toMatch(/^[A-HJ-NP-Z2-9]{8}$/); // sem I, O, 0, 1
+  it("pede o segredo ao servidor e mapeia a resposta", async () => {
+    h.ler("two_factor_begin_setup", {
+      data: {
+        ok: true,
+        secret: "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+        otpauth_uri: "otpauth://totp/GameficaRH:ana@promo.com?secret=JBSWY3DPEHPK3PXP",
+        recovery_codes: ["abcdef1234", "1234567890"],
+      },
+      error: null,
     });
-  });
-
-  it("a URL do QR contém o emissor e o e-mail", async () => {
-    h.ler("user_two_factor", { data: null, error: null }, { error: null });
 
     const r = await twoFactorService.setupTwoFactor("u1", "ana@promo.com");
 
-    expect(r.qrCodeUrl.startsWith("otpauth://totp/")).toBe(true);
-    expect(decodeURIComponent(r.qrCodeUrl)).toContain("GameficaRH");
-    expect(decodeURIComponent(r.qrCodeUrl)).toContain("ana@promo.com");
-    expect(r.qrCodeUrl).toContain(`secret=${r.secret}`);
+    expect(h.state.calls[0].fn).toBe("two_factor_begin_setup");
+    expect(r.secret).toBe("JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP");
+    expect(r.qrCodeUrl).toBe("otpauth://totp/GameficaRH:ana@promo.com?secret=JBSWY3DPEHPK3PXP");
+    expect(r.backupCodes).toEqual(["abcdef1234", "1234567890"]);
   });
 
-  it("gera segredos diferentes a cada chamada", async () => {
-    h.ler("user_two_factor", { data: null, error: null }, { error: null }, { data: null, error: null }, { error: null });
+  it("2FA já ativo vira erro legível", async () => {
+    h.ler("two_factor_begin_setup", { data: { ok: false, error: "already_enabled" }, error: null });
 
-    const a = await twoFactorService.setupTwoFactor("u1", "a@b.com");
-    const b = await twoFactorService.setupTwoFactor("u1", "a@b.com");
-
-    expect(a.secret).not.toBe(b.secret);
-    expect(a.backupCodes).not.toEqual(b.backupCodes);
+    await expect(twoFactorService.setupTwoFactor("u1", "a@b.com"))
+      .rejects.toThrow("já está ativa");
   });
 
-  it("erro ao gravar propaga", async () => {
-    h.ler("user_two_factor", { data: null, error: null }, { error: { message: "check" } });
+  it("erro de rede propaga", async () => {
+    h.ler("two_factor_begin_setup", { data: null, error: { message: "check" } });
 
     await expect(twoFactorService.setupTwoFactor("u1", "a@b.com")).rejects.toEqual({ message: "check" });
   });
 });
 
 describe("twoFactorService.verifyAndEnable", () => {
-  it("aceita o código correto e ativa o 2FA", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor", { data: { totp_secret: secret }, error: null }, { error: null });
+  it("ativa quando o servidor confirma o código", async () => {
+    h.ler("two_factor_confirm_setup", { data: { ok: true, is_enabled: true }, error: null });
 
-    const r = await twoFactorService.verifyAndEnable("u1", codigoAtual(secret));
-
-    expect(r).toBe(true);
-    const up = h.tabela("user_two_factor").find((x: any) => x.op === "update");
-    expect(up.args[0].is_enabled).toBe(true);
-    expect(Number.isNaN(Date.parse(up.args[0].verified_at))).toBe(false);
+    await expect(twoFactorService.verifyAndEnable("u1", "123456")).resolves.toBe(true);
+    expect(h.state.calls[0]).toEqual({ fn: "two_factor_confirm_setup", params: { p_code: "123456" } });
   });
 
-  it("recusa código errado sem ativar", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor", { data: { totp_secret: secret }, error: null });
+  it("código errado devolve false sem lançar", async () => {
+    h.ler("two_factor_confirm_setup", { data: { ok: false, error: "invalid_code" }, error: null });
 
-    const r = await twoFactorService.verifyAndEnable("u1", "000000");
-
-    expect(r).toBe(false);
-    expect(h.tabela("user_two_factor").some((x: any) => x.op === "update")).toBe(false);
+    await expect(twoFactorService.verifyAndEnable("u1", "000000")).resolves.toBe(false);
   });
 
-  it("falha quando o 2FA nunca foi configurado", async () => {
-    h.ler("user_two_factor", { data: null, error: null });
+  it("bloqueio por tentativas vira erro com o motivo", async () => {
+    h.ler("two_factor_confirm_setup", { data: { ok: false, error: "locked" }, error: null });
 
-    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("2FA não configurado.");
+    await expect(twoFactorService.verifyAndEnable("u1", "000000")).rejects.toThrow("15 minutos");
   });
 
-  it("falha quando o segredo está vazio", async () => {
-    h.ler("user_two_factor", { data: { totp_secret: "" }, error: null });
+  it("sem configuração vira erro em vez de liberar", async () => {
+    h.ler("two_factor_confirm_setup", { data: { ok: false, error: "not_configured" }, error: null });
 
-    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("2FA não configurado.");
+    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toThrow("ainda não foi configurada");
   });
 
-  it("erro ao ativar propaga", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor", { data: { totp_secret: secret }, error: null }, { error: { message: "x" } });
+  it("erro de rede propaga", async () => {
+    h.ler("two_factor_confirm_setup", { data: null, error: { message: "x" } });
 
-    await expect(twoFactorService.verifyAndEnable("u1", codigoAtual(secret))).rejects.toEqual({ message: "x" });
+    await expect(twoFactorService.verifyAndEnable("u1", "123456")).rejects.toEqual({ message: "x" });
   });
 });
 
 describe("twoFactorService.verifyToken", () => {
   it("sem 2FA ativo nega por padrão (ação sensível)", async () => {
-    h.ler("user_two_factor", { data: settings({ is_enabled: false }), error: null });
+    h.ler("two_factor_verify", { data: { ok: false, error: "not_configured" }, error: null });
 
     await expect(twoFactorService.verifyToken("u1", "123456")).resolves.toBe(false);
   });
 
   it("sem 2FA ativo libera quando o fluxo é login por senha", async () => {
-    h.ler("user_two_factor", { data: settings({ is_enabled: false }), error: null });
+    h.ler("two_factor_verify", { data: { ok: true, two_factor_active: false }, error: null });
 
     await expect(twoFactorService.verifyToken("u1", "123456", "liberar")).resolves.toBe(true);
   });
 
-  it("sem registro nega por padrão e libera no login", async () => {
-    h.ler("user_two_factor", { data: null, error: null });
-    await expect(twoFactorService.verifyToken("u1", "1")).resolves.toBe(false);
+  it("aceita código válido", async () => {
+    h.ler("two_factor_verify", { data: { ok: true, two_factor_active: true, valid: true }, error: null });
 
-    h.state.calls.length = 0;
-    h.ler("user_two_factor", { data: null, error: null });
-    await expect(twoFactorService.verifyToken("u1", "1", "liberar")).resolves.toBe(true);
+    await expect(twoFactorService.verifyToken("u1", "123456")).resolves.toBe(true);
+    expect(h.state.calls[0].params).toEqual({ p_code: "123456" });
   });
 
-  it("aceita código TOTP válido", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor", { data: { totp_secret: secret, backup_codes: [], is_enabled: true }, error: null });
-
-    await expect(twoFactorService.verifyToken("u1", codigoAtual(secret))).resolves.toBe(true);
-  });
-
-  it("recusa código TOTP inválido", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor", { data: { totp_secret: secret, backup_codes: [], is_enabled: true }, error: null });
+  it("recusa código inválido e código de recuperação já usado", async () => {
+    h.ler("two_factor_verify", { data: { ok: true, two_factor_active: true, valid: false }, error: null });
 
     await expect(twoFactorService.verifyToken("u1", "000000")).resolves.toBe(false);
   });
 
-  it("aceita código de recuperação ignorando maiúsculas/minúsculas", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor",
-      { data: { totp_secret: secret, backup_codes: ["ABCDEFGH", "IJKLMNPQ"], is_enabled: true }, error: null },
-      { error: null });
+  it("bloqueio nega", async () => {
+    h.ler("two_factor_verify", { data: { ok: false, error: "locked" }, error: null });
 
-    await expect(twoFactorService.verifyToken("u1", "abcdefgh")).resolves.toBe(true);
-  });
-
-  it("consome o código de recuperação depois do uso", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor",
-      { data: { totp_secret: secret, backup_codes: ["ABCDEFGH", "IJKLMNPQ"], is_enabled: true }, error: null },
-      { error: null });
-
-    await twoFactorService.verifyToken("u1", "ABCDEFGH");
-
-    expect(h.tabela("user_two_factor").find((x: any) => x.op === "update").args[0]).toEqual({ backup_codes: ["IJKLMNPQ"] });
-  });
-
-  it("o mesmo código de recuperação não serve duas vezes", async () => {
-    const secret = new OTPAuth.Secret({ size: 20 }).base32;
-    h.ler("user_two_factor",
-      { data: { totp_secret: secret, backup_codes: ["ABCDEFGH"], is_enabled: true }, error: null },
-      { error: null },
-      { data: { totp_secret: secret, backup_codes: [], is_enabled: true }, error: null });
-
-    await expect(twoFactorService.verifyToken("u1", "ABCDEFGH")).resolves.toBe(true);
-    await expect(twoFactorService.verifyToken("u1", "ABCDEFGH")).resolves.toBe(false);
+    await expect(twoFactorService.verifyToken("u1", "123456")).resolves.toBe(false);
+    expect(h.state.logs.some((l: any[]) => String(l[0]).includes("bloqueada"))).toBe(true);
   });
 
   it("erro de consulta nega e registra, sem lançar", async () => {
-    h.ler("user_two_factor", { data: null, error: { message: "rede" } });
+    h.ler("two_factor_verify", { data: null, error: { message: "rede" } });
 
     await expect(twoFactorService.verifyToken("u1", "123456")).resolves.toBe(false);
     expect(h.state.logs[0][0]).toBe("verifyToken");
   });
+
+  it("normaliza espaços do código digitado", async () => {
+    h.ler("two_factor_verify", { data: { ok: true, two_factor_active: true, valid: true }, error: null });
+
+    await twoFactorService.verifyToken("u1", " 123456 ");
+
+    expect(h.state.calls[0].params).toEqual({ p_code: "123456" });
+  });
 });
 
 describe("twoFactorService.disable", () => {
-  it("desliga e limpa segredo e códigos", async () => {
-    h.ler("user_two_factor", { error: null });
+  it("desliga sem enviar código quando a reautenticação já confirmou", async () => {
+    h.ler("two_factor_disable", { data: { ok: true, was_enabled: true }, error: null });
 
     await twoFactorService.disable("u1");
 
-    const up = h.tabela("user_two_factor").find((x: any) => x.op === "update");
-    expect(up.args[0]).toEqual({ is_enabled: false, totp_secret: "", backup_codes: [], verified_at: "" });
-    expect(h.tabela("user_two_factor").find((x: any) => x.op === "eq").args).toEqual(["user_id", "u1"]);
+    expect(h.state.calls[0]).toEqual({ fn: "two_factor_disable", params: {} });
   });
 
-  it("erro propaga", async () => {
-    h.ler("user_two_factor", { error: { message: "x" } });
+  it("envia o código quando informado", async () => {
+    h.ler("two_factor_disable", { data: { ok: true, was_enabled: true }, error: null });
+
+    await twoFactorService.disable("u1", "123456");
+
+    expect(h.state.calls[0].params).toEqual({ p_code: "123456" });
+  });
+
+  it("sem reautenticação recente exige confirmação de identidade", async () => {
+    h.ler("two_factor_disable", { data: { ok: false, error: "reauth_required" }, error: null });
+
+    await expect(twoFactorService.disable("u1")).rejects.toThrow("Confirme sua identidade");
+  });
+
+  it("erro de rede propaga", async () => {
+    h.ler("two_factor_disable", { data: null, error: { message: "x" } });
 
     await expect(twoFactorService.disable("u1")).rejects.toEqual({ message: "x" });
   });
@@ -279,27 +210,21 @@ describe("twoFactorService.disable", () => {
 
 describe("twoFactorService.isTwoFactorEnabled", () => {
   it("verdadeiro quando ativo", async () => {
-    h.ler("user_two_factor", { data: { is_enabled: true }, error: null });
+    h.ler("two_factor_status", { data: status({ is_enabled: true }), error: null });
 
     await expect(twoFactorService.isTwoFactorEnabled("u1")).resolves.toBe(true);
   });
 
   it("falso quando desativado", async () => {
-    h.ler("user_two_factor", { data: { is_enabled: false }, error: null });
-
-    await expect(twoFactorService.isTwoFactorEnabled("u1")).resolves.toBe(false);
-  });
-
-  it("falso quando não há registro", async () => {
-    h.ler("user_two_factor", { data: null, error: null });
+    h.ler("two_factor_status", { data: status({ is_enabled: false }), error: null });
 
     await expect(twoFactorService.isTwoFactorEnabled("u1")).resolves.toBe(false);
   });
 
   it("erro de consulta assume desativado e registra", async () => {
-    h.ler("user_two_factor", { data: null, error: { message: "x" } });
+    h.ler("two_factor_status", { data: null, error: { message: "x" } });
 
     await expect(twoFactorService.isTwoFactorEnabled("u1")).resolves.toBe(false);
-    expect(h.state.logs[0][0]).toBe("isEnabled");
+    expect(h.state.logs.some((l: any[]) => l[0] === "isEnabled")).toBe(true);
   });
 });
