@@ -278,6 +278,23 @@ dos 3 nomes órfãos reaparecer em `public/`). A PWA volta para "o que está bom
 
 ---
 
+### 5.7 Grants de `anon` nas funções de IP — a afirmação "já revogado" era FALSA
+
+Na revalidação de 2026-12-13 registrei em `02-componentes.md` que o `EXECUTE` de `is_ip_whitelisted`,
+`is_ip_blocked` e `log_ip_access` havia sido revogado de `anon`/`authenticated` por
+`20261226120000_revoga_execute_anon_security_definer.sql`. **A medição direta no catálogo de produção
+(`pg_proc.proacl`, 2026-12-14) desmente**: as três respondem `anon=X` e `authenticated=X`.
+
+Causa do erro: a migration lista `is_ip_whitelisted` em `app_calls` (`:77`, que concede a `authenticated`)
+**e** em `anon_ok` (`:98`, que **reconcede** a `anon`). Ler a lista não substitui ler o laço que aplica a
+lista — o segundo `GRANT` desfaz o primeiro `REVOKE` da mesma execução.
+
+Impacto: com a anon key publicada no bundle, qualquer visitante testava se um IP está na allowlist (o dado
+que a policy de `ip_whitelist` esconde atrás de `has_role`) e forjava linhas em `ip_access_logs`. Nulo hoje
+(`ip_whitelist` = 0 linhas), real no dia em que o primeiro IP for cadastrado.
+
+Correção: `supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql`.
+
 ## 6. O que sobreviveu ao ataque
 
 Reproduzido e **confirmado**:
