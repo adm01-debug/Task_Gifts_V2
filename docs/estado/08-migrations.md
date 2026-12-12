@@ -865,7 +865,7 @@ Comando executado sobre todo o repositório:
 grep -rin "update-profile-name-daily\|update_profile_name_daily\|Abner" /home/user/task-gifts-v2
 → 0 resultados
 ```
-**Estado em 2026-12-13:** o job **já não está em `cron.job`** e `grep -rin "update-profile-name-daily\|Abner"` no repositório continua em **0 resultados** — o vetor de recorrência está fechado. O **dado**, porém, segue corrompido (`profiles.display_name` = `Abner Pereira 25`), e a correção do dado + `cron.unschedule` defensivo está na **PR #743**, aberta por ser DML em produção (regra 8) e aguardando o dono.
+**Estado em 2026-12-13:** o job **já não está em `cron.job`** e `grep -rin "update-profile-name-daily\|Abner"` no repositório continua em **0 resultados** — o vetor de recorrência está fechado. A correção do dado + `cron.unschedule` defensivo foi versionada e **aplicada em produção em 2026-12-12 (PR #743, merge `7cf87c10`)**: `cron.job` segue em 36 jobs, nenhum casando `%profile%`, e `profiles.display_name` do usuário `69cd2b25…` foi corrigido de `'Abner Pereira 25'` para `'Abner Pereira'`. A migration foi renumerada para `20261258000000` (PR #757) porque colidia com a versão `20261249000000` do #752 — a mesma versão em dois arquivos passa a ser barrada pelo job `quality`.
 
 **Conclusão:** se o job `update-profile-name-daily` existe no banco vivo e renomeia diariamente o perfil de um usuário específico para `'Abner Pereira N'`, ele foi criado **fora do controle de versão** — via SQL Editor do Supabase, via MCP, ou por outro canal. Isto significa que:
 - O banco tem código executando diariamente que **ninguém pode revisar pelo repositório**.
@@ -912,6 +912,22 @@ Medição atual sobre **350** migrations (`ls supabase/migrations/*.sql | wc -l`
 - **172 das 350 migrations (49%)** são de um único mês (julho/2026).
 
 Consequência prática: a ordem de aplicação importa muito e o estado final é difícil de prever a partir da leitura estática — o que amplifica o risco dos drifts G1/G4/G5.
+
+---
+
+## Registro de aplicação em produção (2026-12-12)
+
+Cinco migrations de segurança declaradas no repositório foram aplicadas no projeto `eidsaqymojyuhprobfpn` via Management API, uma por vez, com o catálogo conferido depois de cada uma:
+
+| Migration | PR | O que mudou no banco vivo | Conferido |
+|---|---|---|---|
+| `20261249000000_revoga_execute_anon_funcoes_de_sessao.sql` | #752 | `REVOKE EXECUTE FROM anon` em `is_ip_whitelisted`, `is_ip_blocked`, `log_ip_access` e 17 funções de sessão | `pg_proc.proacl` sem `anon` nas funções alvo |
+| `20261258000000_remove_job_fantasma_update_profile_name_daily.sql` | #743 / #757 | `cron.unschedule` defensivo + correção de `profiles.display_name` | 36 jobs, nenhum `%profile%`; `display_name` = `'Abner Pereira'` |
+| `20261250000000_two_factor_no_servidor.sql` | #746 | 5 RPCs `two_factor_*`, helpers `_base32_decode/_totp_code/_totp_validate`, tabela `user_two_factor` | `authenticated` só tem SELECT nas 6 colunas seguras; segredo e códigos de recuperação restritos a `postgres`/`service_role` |
+| `20261255000000_campanha_e_mentoria_no_servidor.sql` | #748 | 6 RPCs de economia/campanha/mentoria + remoção das policies de escrita direta em 3 tabelas | tabelas com SELECT de `authenticated` e sem INSERT/UPDATE/DELETE; `economy_reward_source` só `postgres`/`service_role` |
+| `20261211170000_rbac_set_roles_permissoes_atomico.sql` | #740 | `rbac_set_role_permissions` e `rbac_set_user_roles` (DELETE+INSERT transacional) | ambas com ACL `postgres, authenticated, service_role` — o `anon` concedido pelo `ALTER DEFAULT PRIVILEGES` do Supabase foi revogado na própria migration |
+
+**Quirk que vale para toda migration nova de função:** o Supabase concede `EXECUTE` a `anon` por `ALTER DEFAULT PRIVILEGES`. `REVOKE ... FROM PUBLIC` + `GRANT ... TO authenticated` **não** tira o `anon`; é preciso `REVOKE ... FROM anon` explícito. Aconteceu no #752 e no #740, e ambas foram corrigidas antes do merge. Conferir `pg_proc.proacl` depois de aplicar é obrigatório.
 
 ---
 
