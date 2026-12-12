@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6cc18cd81fb0115e9b6eeed5467c65724c8108a",
+  "commit": "95c6b2d3b646a515e106db65131160bf662d77fc",
   "branch": "main",
-  "data_commit": "2026-12-12T19:18:01-03:00",
+  "data_commit": "2026-12-12T19:42:10-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "95c6b2d",
+    "data": "2026-12-12",
+    "assunto": "chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)"
+   },
    {
     "sha": "c6cc18c",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "095516e",
     "data": "2026-12-12",
     "assunto": "docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)"
-   },
-   {
-    "sha": "a898737",
-    "data": "2026-12-12",
-    "assunto": "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)"
    }
   ],
   "arquivos_mudados_7d": 2325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/components/ui",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/lib/routes.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/trackEventos.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/main.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2267,
   "arquivos_codigo": 1759,
-  "linhas_codigo": 306906,
+  "linhas_codigo": 306928,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89244
+   "linhas": 89245
   },
   "src/constants": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 577,
-   "linhas": 71784
+   "linhas": 71805
   },
   "src/types": {
    "arquivos": 2,

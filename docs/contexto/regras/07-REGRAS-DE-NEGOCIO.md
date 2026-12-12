@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6cc18cd81` · branch `main` · 2026-12-12 22:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95c6b2d3b6` · branch `main` · 2026-12-12 23:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4002,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5925 testes em 589 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5929 testes em 589 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4224,6 +4224,7 @@ _nenhum item encontrado_
 | `src/test/authFormAcessivel.test.tsx` | 8 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
 | `src/test/certificationsService.test.ts` | 8 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
+| `src/test/colorContrastRoundTrip.test.ts` | 8 | toHexColor - normaliza cor do banco para o input type=color · converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l) · mantem um hex ja valido inalterado · usa o fallback quando o valor e nulo ou irreconhecivel … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
@@ -4305,7 +4306,6 @@ _nenhum item encontrado_
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
-| `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | … +289 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -4389,6 +4389,7 @@ _nenhum item encontrado_
 | * Configuração do geobloqueio. A regra vive no banco (`geo_settings` + | `src/components/admin/GeoBlockingManager.tsx` |
 | 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
+| Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra. | `src/components/admin/OrganizationSettings.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
 | Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |
 | e direciona o comportamento (entregar no prazo vale mais que entregar). | `src/components/boss/BossDamageSourcesCard.tsx` |
@@ -4666,5 +4667,4 @@ _nenhum item encontrado_
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
 | devolvendo apenas os inéditos. Espelha o `ON CONFLICT DO NOTHING` do banco. | `src/lib/warAutoHooks.ts` |
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
-| * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
-| … +180 linhas — lista completa em `context.json` | |
+| … +181 linhas — lista completa em `context.json` | |

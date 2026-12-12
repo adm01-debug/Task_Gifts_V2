@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c6cc18cd81fb0115e9b6eeed5467c65724c8108a",
+  "sha": "95c6b2d3b646a515e106db65131160bf662d77fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 22:29 UTC",
+  "generated_at": "2026-12-12 23:01 UTC",
   "files_total": 2280,
   "code_files": 2151,
-  "code_lines": 362127
+  "code_lines": 362149
  },
  "version": "1.3.2",
- "facts_hash": "924fe75b6171e8a0",
+ "facts_hash": "4db67447993a0b91",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58804,7 +58804,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89244,
+   "lines": 89245,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59984,7 +59984,7 @@
   {
    "module": "src/test",
    "files": 577,
-   "lines": 71784,
+   "lines": 71805,
    "tables": [
     "enps_responses",
     "kudos",
@@ -70049,6 +70049,10 @@
    {
     "file": "src/components/admin/IssuedCredentialDialog.tsx",
     "text": "momento — o banco guarda apenas o hash, então não há como recuperá-lo depois."
+   },
+   {
+    "file": "src/components/admin/OrganizationSettings.tsx",
+    "text": "Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra."
    },
    {
     "file": "src/components/admin/RolePermissionsManager.tsx",
@@ -100106,6 +100110,22 @@
    {
     "file": "src/test/colorContrastRoundTrip.test.ts",
     "name": "usa o fallback quando o valor e nulo ou irreconhecivel"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "meetsWCAG_AA - limiar de 4.5:1 usado no save da organizacao"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "aprova preto sobre branco (21:1) e reprova cinza claro sobre branco"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "aceita o formato HSL que o tema grava no banco"
+   },
+   {
+    "file": "src/test/colorContrastRoundTrip.test.ts",
+    "name": "reprova cor irreconhecivel em vez de aprovar por acidente"
    },
    {
     "file": "src/test/comboService.test.ts",
@@ -156598,7 +156618,7 @@
   },
   "src/components/admin/OrganizationSettings.tsx": {
    "path": "src/components/admin/OrganizationSettings.tsx",
-   "lines": 342,
+   "lines": 343,
    "exports": [
     "function OrganizationSettings"
    ],
@@ -156609,6 +156629,9 @@
     "Domínio inválido. Ex.: minhaempresa.com",
     "Não salvamos a identidade.",
     "Sem organização"
+   ],
+   "rule_comments": [
+    "Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra."
    ]
   },
   "src/components/admin/PDIAlertsPanel.tsx": {
@@ -186453,13 +186476,20 @@
   },
   "src/test/colorContrastRoundTrip.test.ts": {
    "path": "src/test/colorContrastRoundTrip.test.ts",
-   "lines": 38,
+   "lines": 59,
    "is_test": true,
+   "rule_comments": [
+    "* Regressao: a regra \"WCAG AA = 4.5:1\" existia em dois lugares — o helper"
+   ],
    "tests": [
     "toHexColor - normaliza cor do banco para o input type=color",
     "converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l)",
     "mantem um hex ja valido inalterado",
-    "usa o fallback quando o valor e nulo ou irreconhecivel"
+    "usa o fallback quando o valor e nulo ou irreconhecivel",
+    "meetsWCAG_AA - limiar de 4.5:1 usado no save da organizacao",
+    "aprova preto sobre branco (21:1) e reprova cinza claro sobre branco",
+    "aceita o formato HSL que o tema grava no banco",
+    "reprova cor irreconhecivel em vez de aprovar por acidente"
    ]
   },
   "src/test/comboService.test.ts": {
@@ -200740,10 +200770,20 @@
   }
  },
  "git": {
-  "sha": "c6cc18cd81fb0115e9b6eeed5467c65724c8108a",
+  "sha": "95c6b2d3b646a515e106db65131160bf662d77fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "95c6b2d",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)",
+    "files": [
+     "src/components/admin/OrganizationSettings.tsx",
+     "src/test/colorContrastRoundTrip.test.ts"
+    ]
+   },
    {
     "sha": "c6cc18c",
     "date": "2026-12-12",
@@ -201093,27 +201133,12 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "c063e0a",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/08-migrations.md",
-     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    13
-   ],
-   [
-    "docs/estado/08-migrations.md",
-    5
+    12
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
@@ -201121,6 +201146,10 @@
    ],
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    4
+   ],
+   [
+    "docs/estado/08-migrations.md",
     4
    ],
    [
@@ -201148,8 +201177,12 @@
     2
    ],
    [
-    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
-    2
+    "src/components/admin/OrganizationSettings.tsx",
+    1
+   ],
+   [
+    "src/test/colorContrastRoundTrip.test.ts",
+    1
    ],
    [
     ".impeccable/hook.cache.json",
@@ -201181,10 +201214,6 @@
    ],
    [
     "src/hooks/useGeoBlocking.ts",
-    1
-   ],
-   [
-    "src/services/geoBlockingService.ts",
     1
    ]
   ]

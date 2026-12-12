@@ -1369,11 +1369,11 @@
   {
    "arquivo": "src/test/colorContrastRoundTrip.test.ts",
    "tipo": "unit",
-   "linhas": 38,
+   "linhas": 59,
    "testa": [
     "src/utils/colorContrast.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/test/comboService.test.ts",

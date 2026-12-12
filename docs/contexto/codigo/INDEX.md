@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6cc18cd81fb0115e9b6eeed5467c65724c8108a` (2026-12-12T19:18:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95c6b2d3b646a515e106db65131160bf662d77fc` (2026-12-12T19:42:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2267 |
 | arquivos_codigo | 1759 |
-| linhas_codigo | 306906 |
+| linhas_codigo | 306928 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -303,15 +303,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14607 nós · 38684 arestas · 1061 comunidades · grafo do commit `c6cc18cd`
-- comunidades maiores: lucide-react (301), Button (282), badge.tsx (232), react (186), vitest (177), client.ts (176), cn (148), MobileDrawer.tsx (142), useProfiles.ts (137), react-router-dom (131), GlobalSearch.tsx (128), @tanstack/react-query (120)
+- 14607 nós · 38687 arestas · 1056 comunidades · grafo do commit `95c6b2d3`
+- comunidades maiores: card.tsx (365), button.tsx (301), vitest (192), lucide-react (187), routeChunks.ts (182), cn (158), @testing-library/react (139), AdminPanel.tsx (118), trackEventos.ts (104), react-router-dom (99), useRBAC.ts (98), contracts/index.ts (97)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (54)
 - docs/estado/03-hooks-services-lib.md (36)
-- src/App.tsx (16)
+- src/App.tsx (15)
 - src/integrations/supabase/types.ts (14)
 - docs/pendencias/_ordem.md (11)
 - package.json (11)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `95c6b2d` chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)
 - 2026-12-12 `c6cc18c` fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)
 - 2026-12-12 `d362d62` fix(deps): fixa @radix-ui/react-dialog em 1.3.2 para desbloquear 38 suites (#792)
 - 2026-12-12 `3255fc5` feat(admin): tela de geobloqueio com allowlist de países e histórico (#791)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `c6a0639` perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)
 - 2026-12-12 `115b253` docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)
 - 2026-12-12 `b8cc70b` fix(db): corrige versao duplicada da migration de alerta de webhook (#780)
-- 2026-12-12 `d1e04f8` security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
