@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800",
+  "commit": "7f06795a88f484f070b4cfc350b8d23d5fc4b2cb",
   "branch": "main",
-  "data_commit": "2026-12-12T08:46:59-03:00",
+  "data_commit": "2026-12-12T09:24:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7f06795",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): corrige versao duplicada 20261249000000 (#757)"
+   },
    {
     "sha": "a17fb21",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "2261089",
     "data": "2026-12-11",
     "assunto": "fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)"
-   },
-   {
-    "sha": "bb4a51b",
-    "data": "2026-12-11",
-    "assunto": "fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)"
    }
   ],
-  "arquivos_mudados_7d": 979,
+  "arquivos_mudados_7d": 975,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/test/unit-legado",
@@ -246,15 +246,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/navigation/PageShell.tsx",
     "mudancas": 8
    },
    {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800",
+  "sha": "7f06795a88f484f070b4cfc350b8d23d5fc4b2cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 12:14 UTC",
+  "generated_at": "2026-12-12 12:32 UTC",
   "files_total": 2246,
   "code_files": 2120,
   "code_lines": 358720
  },
  "version": "1.3.2",
- "facts_hash": "1da9cf3dd564a5c3",
+ "facts_hash": "b82614178716b5b0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38613,12 +38613,12 @@
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
    "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
-   "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
    "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
    "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+   "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -199031,10 +199031,6 @@
    "path": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
    "lines": 7
   },
-  "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql": {
-   "path": "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql",
-   "lines": 28
-  },
   "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql": {
    "path": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
    "lines": 87,
@@ -199076,6 +199072,10 @@
     "manager"
    ],
    "uses_service_role": true
+  },
+  "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql": {
+   "path": "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
+   "lines": 28
   },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
@@ -199194,10 +199194,19 @@
   }
  },
  "git": {
-  "sha": "a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800",
+  "sha": "7f06795a88f484f070b4cfc350b8d23d5fc4b2cb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7f06795",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): corrige versao duplicada 20261249000000 (#757)",
+    "files": [
+     "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql"
+    ]
+   },
    {
     "sha": "a17fb21",
     "date": "2026-12-12",
@@ -199553,21 +199562,12 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "c95422e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "docs(estado): achados de Raiz B ja resolvidos por outro agente",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    15
+    14
    ],
    [
     "docs/estado/05-edge-functions.md",
@@ -199596,6 +199596,10 @@
    [
     "docs/estado/04-dados-e-runtime.md",
     2
+   ],
+   [
+    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
+    1
    ],
    [
     "scripts/db-tests/campanha-e-mentoria.sql",
@@ -199639,10 +199643,6 @@
    ],
    [
     "src/test/unit-legado/twoFactor.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
     1
    ]
   ]

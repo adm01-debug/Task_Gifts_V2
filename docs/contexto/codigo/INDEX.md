@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800` (2026-12-12T08:46:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f06795a88f484f070b4cfc350b8d23d5fc4b2cb` (2026-12-12T09:24:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -301,7 +301,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14446 nós · 38245 arestas · 1021 comunidades · grafo do commit `a17fb21c`
+- 14446 nós · 38245 arestas · 1021 comunidades · grafo do commit `7f06795a`
 - comunidades maiores: button.tsx (348), lucide-react (323), vitest (226), Checkins.tsx (211), react (208), badge.tsx (195), client.ts (168), trackEventos.ts (148), ref_node_fs (143), Shop.tsx (138), cn (132), MobileBottomNav.tsx (127)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -319,9 +319,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/profilesService.ts (10)
 - src/components/MobileDrawer.tsx (9)
 - src/components/mobile/MobileBottomNav.tsx (9)
-- src/components/navigation/PageShell.tsx (9)
 - src/pages/Checkins.tsx (9)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
+- src/components/navigation/PageShell.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `7f06795` fix(migrations): corrige versao duplicada 20261249000000 (#757)
 - 2026-12-12 `a17fb21` fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)
 - 2026-12-12 `ab4cfef` fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)
 - 2026-12-12 `7cf87c1` fix(cron): remove job fantasma update-profile-name-daily (#743)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `7bdd0a6` docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)
 - 2026-12-11 `83a06e7` chore(docs): revalida vereditos de componentes com evidência de 12/12 (#745)
 - 2026-12-11 `7f46dc2` fix: conclui o aviso de bloqueio indisponivel e endurece o teste de RLS (#744)
-- 2026-12-11 `7fcf0b8` fix(bi): xpTotal em XP bruto no painel BI de departamentos (sem round /1000 *1000) (#742)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

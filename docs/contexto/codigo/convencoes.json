@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(migrations): corrige versao duplicada 20261249000000 (#757)",
    "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)",
    "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)",
    "fix(cron): remove job fantasma update-profile-name-daily (#743)",
-   "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)",
-   "fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)"
+   "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

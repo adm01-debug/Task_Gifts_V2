@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -86466,6 +86466,18 @@
         "version": "20261249000000"
       },
       {
+        "name": "two_factor_no_servidor",
+        "statements": 29,
+        "statements_sha": "140f85c8c6df2e38",
+        "version": "20261250000000"
+      },
+      {
+        "name": "campanha_e_mentoria_no_servidor",
+        "statements": 26,
+        "statements_sha": "02715f96fa0c61e5",
+        "version": "20261255000000"
+      },
+      {
         "name": "fecha_forjas_criticas_da_economia",
         "statements": null,
         "version": "20261256000000"
@@ -86475,6 +86487,12 @@
         "statements": 35,
         "statements_sha": "6977cda090e7e285",
         "version": "20261257000000"
+      },
+      {
+        "name": "remove_job_fantasma_update_profile_name_daily",
+        "statements": 2,
+        "statements_sha": "9b831e48f8e55e5c",
+        "version": "20261258000000"
       }
     ],
     "policies": [
