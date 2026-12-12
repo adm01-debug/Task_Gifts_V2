@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13474,
+   "linhas": 13521,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7220,7 +7220,7 @@
     "mentorshipService"
    ],
    "export_default": null,
-   "linhas": 664,
+   "linhas": 571,
    "tabelas": [
     "mentorship_mission_progress",
     "mentorship_missions",
@@ -7228,15 +7228,15 @@
     "mentorship_requests",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "mark_mentorship_mission_part"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
    "zod_schemas": 0,
    "flags": [],
-   "papeis": [
-    "mentor"
-   ],
+   "papeis": [],
    "usado_por": 2,
    "usado_por_modulos": [
     "hooks",
@@ -7867,7 +7867,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 17,
    "usado_por_modulos": [
     "components/profile",
     "hooks",
@@ -8196,18 +8196,19 @@
     "salesCampaignsService"
    ],
    "export_default": null,
-   "linhas": 513,
+   "linhas": 434,
    "tabelas": [
     "campaign_participants",
-    "campaign_progress_events",
     "notification_preferences",
     "notifications",
     "profiles_public",
-    "sales_campaigns",
-    "team_members"
+    "sales_campaigns"
    ],
    "rpcs": [
-    "recalc_campaign_progress",
+    "accept_campaign_goal",
+    "bulk_enroll_campaign",
+    "decline_campaign_goal",
+    "log_campaign_progress",
     "user_wants_in_app_notification"
    ],
    "edges": [
@@ -8690,21 +8691,24 @@
    "arquivo": "src/services/twoFactorService.ts",
    "camada": "services",
    "exports": [
+    "TwoFactorFailure",
     "TwoFactorSettings",
     "TwoFactorSetupData",
     "twoFactorService"
    ],
    "export_default": null,
-   "linhas": 230,
-   "tabelas": [
-    "user_two_factor"
+   "linhas": 220,
+   "tabelas": [],
+   "rpcs": [
+    "two_factor_begin_setup",
+    "two_factor_confirm_setup",
+    "two_factor_disable",
+    "two_factor_status",
+    "two_factor_verify"
    ],
-   "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [
-    "otpauth"
-   ],
+   "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],

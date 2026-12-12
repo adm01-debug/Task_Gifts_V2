@@ -6751,8 +6751,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts",
    "src/lib/requestId.ts",
-   "src/services/loggingService.ts",
-   "src/services/profilesService.ts"
+   "src/services/loggingService.ts"
   ],
   "src/services/saudeDaNavegacaoService.ts": [
    "src/integrations/supabase/client.ts"

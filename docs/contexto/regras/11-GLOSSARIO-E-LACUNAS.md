@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0cbc67490` · branch `main` · 2026-12-12 11:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a17fb21cdb` · branch `main` · 2026-12-12 12:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -238,7 +238,7 @@
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `user_seasonal_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `user_titles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `user_two_factor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `user_two_factor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `ux_events` | Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria. | 10 colunas | migration |
 | `ux_feedback` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ux_flow_events` | Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente. | 9 colunas | migration |
@@ -307,7 +307,7 @@
 | `BossPhase` (TS) | healthy \| wounded \| enraged \| critical \| defeated |  | `src/lib/bossBattle.ts` |
 | `PlanLevel` (TS) | error \| warning |  | `src/lib/bossBattlePlanner.ts` |
 | `BOSS_COMPARISON_CSV_HEADERS` (TS) | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", |  | `src/lib/bossDepartmentComparisonExport.ts` |
-| … +142 linhas — lista completa em `context.json` | | | |
+| … +143 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

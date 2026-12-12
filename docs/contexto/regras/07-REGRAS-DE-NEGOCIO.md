@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0cbc67490` · branch `main` · 2026-12-12 11:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a17fb21cdb` · branch `main` · 2026-12-12 12:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -100,11 +100,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `boss_battles` | boss_battles_user_select | SELECT | authenticated | permissive | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | `boss_win_rate_goals` | boss_win_rate_goals_admin_all | ALL | authenticated | permissive | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | `boss_win_rate_goals` | boss_win_rate_goals_select | SELECT | authenticated | permissive | `true` |  |
-| `campaign_participants` | participants_delete_admin | DELETE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `campaign_participants` | participants_insert_self_or_admin | INSERT | authenticated | permissive |  | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | `campaign_participants` | participants_select_authenticated | SELECT | authenticated | permissive | `true` |  |
-| `campaign_participants` | participants_update_self_or_admin | UPDATE | authenticated | permissive | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
-| `campaign_progress_events` | campaign_events_insert_self_or_admin | INSERT | authenticated | permissive |  | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | `campaign_progress_events` | campaign_events_select_authenticated | SELECT | authenticated | permissive | `true` |  |
 | `campaign_result_imports` | campaign_imports_admin_all | ALL | authenticated | permissive | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | `campaign_result_imports` | campaign_imports_creator_select | SELECT | authenticated | permissive | `(created_by = auth.uid())` |  |
@@ -297,8 +293,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `memory_pairs` | memory_pairs_user_select | SELECT | authenticated | permissive | `true` |  |
 | `memory_sessions` | memory_sessions_admin_all | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `memory_sessions` | memory_sessions_user_own | ALL | authenticated | permissive | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
-| `mentorship_mission_progress` | Users can insert progress for their pairs | INSERT | public | permissive |  | `(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |
-| `mentorship_mission_progress` | Users can update their pair progress | UPDATE | public | permissive | `(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |  |
 | `mentorship_mission_progress` | Users can view their pair progress | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |  |
 | `mentorship_missions` | Admins can manage missions | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `mentorship_missions` | Everyone can view active missions | SELECT | public | permissive | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
@@ -311,7 +305,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Users can manage own mood entries | ALL | public | permissive | `(user_id = auth.uid())` |  |
-| … +254 linhas — lista completa em `context.json` | | | | | | |
+| `new_device_alerts` | Authenticated insert device alerts | INSERT | authenticated | permissive |  | `(user_id = auth.uid())` |
+| `new_device_alerts` | Users can update their own alerts | UPDATE | public | permissive | `(auth.uid() = user_id)` |  |
+| `new_device_alerts` | Users can view their own alerts | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
+| `nine_box_evaluations` | Admins and managers can create evaluations | INSERT | public | permissive |  | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id)))))` |
+| `nine_box_evaluations` | Admins and managers can update evaluations | UPDATE | public | permissive | `(has_role(auth.uid(), 'admin'::app_role) OR (evaluator_id = auth.uid()))` |  |
+| `nine_box_evaluations` | Admins can view all evaluations | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| … +248 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -993,7 +993,29 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_league_weekly_xp` | add_league_weekly_xp: p_user_id obrigatorio | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `unlock_achievement_secure` | sessao expirada | `supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql` |
-| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
+| `_base32_decode` | segredo base32 inválido | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `two_factor_status` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `two_factor_begin_setup` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `two_factor_confirm_setup` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `two_factor_verify` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `two_factor_disable` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `accept_campaign_goal` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `accept_campaign_goal` | campanha nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `decline_campaign_goal` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `decline_campaign_goal` | campanha nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `log_campaign_progress` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `log_campaign_progress` | so o proprio participante pode registrar o seu progresso | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `log_campaign_progress` | campanha nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `bulk_enroll_campaign` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `bulk_enroll_campaign` | somente admin ou gestor pode inscrever a equipe | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `bulk_enroll_campaign` | campanha nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `mark_mentorship_mission_part` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `mark_mentorship_mission_part` | dupla de mentoria nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `mark_mentorship_mission_part` | voce nao faz parte desta dupla | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `mark_mentorship_mission_part` | dupla de mentoria nao esta ativa | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `mark_mentorship_mission_part` | missao nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `mark_mentorship_mission_part` | esta missao e do outro lado da dupla | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
 | `direct_duels_guarda_cliente` | so o proprio usuario desafia | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 | `direct_duels_guarda_cliente` | oponente invalido | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 | `direct_duels_guarda_cliente` | duracao do duelo fora de 1 a 168 horas | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
@@ -1229,7 +1251,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `assistant` | compara, escreve | `src/components/AICoachDialog.tsx`<br>`src/hooks/useAICoach.ts`<br>`supabase/functions/_shared/contracts/_fixtures/index.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `role` | `long` | compara, escreve | `src/pages/BurnRate.tsx` |
 | `role` | `manager` | compara | `supabase/functions/reward-approval-review/index.ts` |
-| `role` | `mentor` | compara | `src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
+| `role` | `mentor` | compara | `src/pages/Mentoria.tsx` |
 | `role` | `robot` | escreve | `supabase/functions/_shared/contracts/_fixtures/index.ts` |
 | `role` | `short` | escreve | `src/pages/BurnRate.tsx` |
 | `role` | `system` | escreve | `supabase/functions/ai-coach/index.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/churn-prediction/index.ts`<br>`supabase/functions/generate-quiz-questions/index.ts`<br>`supabase/functions/reward-approval-review/index.ts`<br>… +1 |
@@ -1568,6 +1590,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TournamentStatus | draft \| registration \| running \| finished \| cancelled | `src/services/tournamentService.ts` |
 | CardPackSource | task \| training \| quest \| campaign \| manual \| streak | `src/services/tradingCardsService.ts` |
 | CardTradeStatus | pending \| accepted \| declined \| cancelled \| expired | `src/services/tradingCardsService.ts` |
+| TwoFactorFailure | already_enabled \| invalid_code \| locked \| reauth_required \| not_configured \| unknown | `src/services/twoFactorService.ts` |
 | WagerReviewStatus | investigating \| confirmed \| false_positive | `src/services/wagerIntegrityReviewService.ts` |
 | EconomyHealth | healthy \| inflated \| stagnant \| unbalanced | `src/services/xpBalancingService.ts` |
 | VALIDATION_ERROR_CODES | "VALIDATION_ERROR", "INVALID_JSON", "UNSUPPORTED_VERSION" | `supabase/functions/_shared/validation.ts` |
@@ -2673,14 +2696,6 @@ _nenhum item encontrado_
   ```
   let score = 0; // Base score from HiPo assessment score += hipo.overallScore * 0.5; // Bonus for leadership readiness if (hipo.readyFor.some(r => r.toLowerCase().includes('liderança') || r.toLowerCase().includes('promoção'))) { score += 20; } // Bonus for high performance factor score += (hipo.factors.performance / 100) * 15; // Bonus for growth potential score += (hipo.factors.growth / 100) * 15; return Math.min(100, Math.round(score));
   ```
-- **generateSecret()** — `src/services/twoFactorService.ts`
-  ```
-  const secret = new OTPAuth.Secret({ size: 20 }); return secret.base32;
-  ```
-- **generateBackupCodes(count: number = 8)** — `src/services/twoFactorService.ts`
-  ```
-  const codes: string[] = []; const alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; while (codes.length < count) { const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio. let codigo = ""; for (const byte of bytes) { if (byte >= 256 - (256 % alfabeto.length)) continue; codigo += alfabeto[byte % alfabeto.length]; if (codigo.length === 8) break; } if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo); } …
-  ```
 - **generateChallenge()** — `src/services/webauthnService.ts`
   ```
   const array = new Uint8Array(32); crypto.getRandomValues(array); return base64URLEncode(array.buffer);
@@ -2969,7 +2984,6 @@ _nenhum item encontrado_
 | `const readinessScore = Math.round((hipo.overallScore * 0.6 + matchScore * 0.4));` | `src/services/successionService.ts` |
 | `const readinessScore = Math.round(hipo.overallScore * 0.6 + matchScore * 0.4);` | `src/services/successionService.ts` |
 | `score += hipo.overallScore * 0.5;` | `src/services/successionService.ts` |
-| `if (byte >= 256 - (256 % alfabeto.length)) continue;` | `src/services/twoFactorService.ts` |
 | `↑ 12% este mês` | `src/stories/components/Card.stories.tsx` |
 | `<span>67% concluído</span>` | `src/stories/components/Progress.stories.tsx` |
 | `<span>45%</span>` | `src/stories/feedback/LoadingStates.stories.tsx` |
@@ -3523,6 +3537,8 @@ _nenhum item encontrado_
 | `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `v_fim := v_inicio + interval '7 days';` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
 | `when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
+| `OR v_row.last_verified_at < now() - interval '5 minutes' THEN` | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
+| `WHEN coalesce(failed_attempts, 0) + 1 >= 5 THEN now() + interval '15 minutes'` | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
 | `v_fim := v_inicio + interval '7 days';` | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 
 ### H.3 Limites de paginação
@@ -3889,7 +3905,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +252 linhas — lista completa em `context.json` | |
+| … +247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3917,7 +3933,7 @@ _nenhum item encontrado_
 | `manager` | `src/pages/SalesCampaignDetail.tsx` |
 | `admin` | `src/pages/SalesCampaigns.tsx` |
 | `manager` | `src/pages/SalesCampaigns.tsx` |
-| `mentor` | `src/services/mentorshipService.ts` |
+| `result` | `src/services/mentorshipService.ts` |
 | `admin` | `src/services/rbacService.ts` |
 | `permissionKey` | `src/services/rbacService.ts` |
 | `admin` | `supabase/functions/churn-prediction/index.ts` |
@@ -3959,10 +3975,12 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
+| `admin` | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
+| `manager` | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5881 testes em 576 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5873 testes em 576 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3984,7 +4002,6 @@ _nenhum item encontrado_
 | `src/test/avatarService.test.ts` | 38 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
-| `src/test/twoFactorService.test.ts` | 36 | twoFactorService.getSettings · busca as configurações do usuário · não expõe segredo nem códigos de recuperação · sem configuração devolve null … |
 | `src/test/nr1RiskService.test.ts` | 35 | riskGrade · aplica a matriz probabilidade x severidade · clima perfeito zera o grau · prende o score no intervalo 0 a 10 … |
 | `src/test/highPotentialService.test.ts` | 34 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
@@ -3996,6 +4013,7 @@ _nenhum item encontrado_
 | `src/test/predictionMarketService.test.ts` | 32 | predictionMarketService — leitura · list ordena as opções por sort_order · list tolera mercado sem options · list devolve [] com data null … |
 | `src/test/celebrationsService.test.ts` | 31 | celebrationsService — consultas · celebrações de hoje filtram pela data local e por serem públicas · celebrações de hoje vêm da mais recente para a mais antiga · traz o perfil do homenageado junto … |
 | `src/test/engagementDiagnostics.simulation.test.ts` | 31 | scoreZone — invariantes de classificação · nunca lança e sempre devolve zona conhecida, mesmo com entrada hostil · é monotônica não-decrescente ao longo de 0..10 em 1001 passos · valores não finitos caem sempre em neutro (nunca em crítico falso) … |
+| `src/test/twoFactorService.test.ts` | 31 | twoFactorService.getSettings · lê o estado pela RPC do servidor, sem tocar na tabela · sem configuração devolve null · erro propaga com registro … |
 | `src/test/wagerMonthlyExposure.test.ts` | 31 | monthKeyOf · extrai o mês de uma data ISO · rejeita datas inválidas ou vazias · aceita timestamp completo … |
 | `src/test/developmentPlanService.test.ts` | 30 | constantes de exibição · os 7 tipos de ação têm rótulo e ícone · as 4 prioridades têm cor · developmentPlanService — planos … |
 | `src/test/engagementDiagnosticsService.test.ts` | 30 | scoreZone · abaixo de 4 é crítico · de 4 até abaixo de 6 é atenção · de 6 até abaixo de 7,5 é neutro … |
@@ -4048,7 +4066,6 @@ _nenhum item encontrado_
 | `src/test/bossBattleService.test.ts` | 19 | bossBattleService.dealDamage · envia dedupe, origem e multiplicador padrão · repetição do mesmo evento não soma dano de novo · dano excedente é contabilizado como desperdiçado … |
 | `src/test/oneOnOnePreparationService.test.ts` | 19 | oneOnOnePreparationService.generatePreparation · sempre oferece a conversa periódica de carreira · humor baixo entra na agenda com prioridade alta e gera alerta · humor bom não abre pauta de bem-estar e vira ponto positivo … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
-| `src/test/salesCampaignsService.test.ts` | 19 | salesCampaignsService · progresso abaixo da meta não conclui nem premia · atingir a meta pela primeira vez credita XP e moedas e notifica · split_rule por unidade rende mais que o prêmio fixo … |
 | `src/test/attendanceService.test.ts` | 18 | attendanceService · getSettings · devolve os padrões quando o departamento não tem configuração · filtra por departamento quando informado … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |
 | `src/test/demographicsService.test.ts` | 18 | helpers de atributo demografico · le opcoes em lista de strings e no formato {value,label} do Studio · reconhece a marca de preferir nao responder · so tipos de selecao usam a lista de opcoes … |
@@ -4066,7 +4083,7 @@ _nenhum item encontrado_
 | `src/test/external-db-bridge.test.ts` | 17 | formatDuration · mantem milissegundos abaixo de 1s · converte para segundos a partir de 1s com uma casa · formatTime … |
 | `src/test/kudosService.test.ts` | 17 | kudosService — leitura · lista badges e devolve [] quando o banco traz null · propaga erro ao listar badges · getBadgeById devolve null quando não existe … |
 | `src/test/memoryDeckAuthoring.simulation.test.ts` | 17 | normalização · colapsa espaços e remove pontas · compara ignorando caixa e acento · validateDeckDraft … |
-| `src/test/mentorshipService.test.ts` | 17 | markMyPart · não concede recompensa duas vezes para a mesma parte · usa o valor da missão do banco e não fecha a missão colaborativa com um lado só · liquida a missão e soma os totais da dupla quando todos os lados exigidos concluem … |
+| `src/test/mentorshipService.test.ts` | 17 | markMyPart · delega a gravação da parte e o crédito ao servidor · não concede recompensa duas vezes para a mesma parte · reporta a liquidação da missão decidida pelo servidor … |
 | `src/test/notificationTypePrefs.simulation.test.ts` | 17 | normalizeTypePrefs · trata entradas invalidas como objeto vazio · descarta canais nao booleanos e prioridade vazia · preserva prioridade valida … |
 | `src/test/organizationService.test.ts` | 17 | organizationService — domínio · normaliza hostname para minúsculas sem www · devolve null quando não há organização ou dá erro · organizationService — vínculo do usuário … |
 | `src/test/quizService.test.ts` | 17 | quizService — salvar pontuação · grava a jogada do dia sem sessão expirada · mantém os bônus informados · sem usuário logado falha em vez de fingir sucesso … |
@@ -4084,6 +4101,7 @@ _nenhum item encontrado_
 | `src/test/lightningQuizService.test.ts` | 16 | lightningQuizService — início · chama a RPC sem parâmetros e devolve a sessão · sem corpo devolve falha segura · erro propaga com registro … |
 | `src/test/nineBoxService.test.ts` | 16 | nineBoxService · os 9 quadrantes têm rótulo, cor e descrição · getEvaluations devolve [] quando o banco traz null · getEvaluations ordena por data e não filtra período quando não informado … |
 | `src/test/notificationUrl.test.ts` | 16 | resolveNotificationUrl · respeita a rota que a fonte gravou · navega o aviso antigo que so gravou o payload de negocio · leva o aviso ao lugar do assunto, nao a uma pagina vizinha … |
+| `src/test/salesCampaignsService.test.ts` | 16 | salesCampaignsService · progresso abaixo da meta não conclui nem premia · notifica o marco devolvido pelo servidor · atingir a meta notifica o prêmio creditado pelo servidor … |
 | `src/test/wagerIntegrityExport.test.ts` | 16 | wagerIntegrityExport · inclui metadados do relatório no cabeçalho · exporta anomalia sem apuração como Pendente · casa a apuração pela chave usuário+código+janela … |
 | `src/test/activityCommentsService.test.ts` | 15 | activityCommentsService — listagem · ordena do mais antigo e anexa o autor · busca os perfis sem repetir ids · sem perfil encontrado apenas deixa o autor vazio … |
 | `src/test/auctionAdmin.simulation.test.ts` | 15 | auctionAdmin — validação de rascunho · aceita um rascunho bem formado · rejeita título curto ou longo demais · rejeita valores econômicos inválidos … |

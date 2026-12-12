@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 353,
+ "migrations": 356,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -177,6 +177,7 @@
   "webhook_delivery_stats_24h"
  ],
  "funcoes": [
+  "_base32_decode",
   "_card_rarity_value",
   "_card_set_milestone_split",
   "_climate_recompute_pillar_scores",
@@ -184,6 +185,10 @@
   "_guard_manager_or_admin_if_user",
   "_require_admin",
   "_require_manager_or_admin",
+  "_totp_code",
+  "_totp_validate",
+  "_two_factor_consume",
+  "accept_campaign_goal",
   "achievement_condition_met",
   "acknowledge_security_alert",
   "acknowledge_security_digest",
@@ -215,6 +220,7 @@
   "boss_hook_task_scores",
   "boss_hook_trail_enrollments",
   "boss_phase_alert_hook",
+  "bulk_enroll_campaign",
   "bulk_rotate_webhook_secrets",
   "calculate_enps_score",
   "can_handle_opinion",
@@ -258,6 +264,7 @@
   "create_prediction_market",
   "db_health_check",
   "deal_boss_damage",
+  "decline_campaign_goal",
   "delete_board_trail",
   "delete_external_api_key",
   "detect_long_running_queries",
@@ -375,6 +382,7 @@
   "list_tournaments",
   "list_wager_questions",
   "log_auction_admin_event",
+  "log_campaign_progress",
   "log_geo_access",
   "log_ip_access",
   "log_login_attempt",
@@ -386,6 +394,7 @@
   "log_wager_integrity_review_event",
   "lucky_drop_limite_diario",
   "lucky_drop_rewards",
+  "mark_mentorship_mission_part",
   "mission_period",
   "notify_admins_of_monthly_report",
   "onboarding_step_rewards",
@@ -471,6 +480,11 @@
   "transition_prediction_market",
   "trigger_dispatch_critical_alert",
   "trim_push_sync_events",
+  "two_factor_begin_setup",
+  "two_factor_confirm_setup",
+  "two_factor_disable",
+  "two_factor_status",
+  "two_factor_verify",
   "unblock_board_players",
   "unlock_achievement_secure",
   "unlock_avatar_item",
@@ -6500,26 +6514,8 @@
    "rls": true,
    "policies": [
     {
-     "nome": "participants_delete_admin",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "participants_insert_self_or_admin",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "participants_select_authenticated",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "participants_update_self_or_admin",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -6645,12 +6641,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "campaign_events_insert_self_or_admin",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "campaign_events_select_authenticated",
      "comando": "select",
      "para": "authenticated",
@@ -6690,7 +6680,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -19203,18 +19193,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert progress for their pairs",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their pair progress",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view their pair progress",
      "comando": "select",
      "para": "public",
@@ -29310,7 +29288,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 8,
    "usada_em_edges": [
     "trail-recommendations"
    ],
@@ -32141,6 +32119,13 @@
      "default": "now()",
      "ref": null
     },
+    "failed_attempts": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
@@ -32153,6 +32138,27 @@
      "nn": true,
      "pk": false,
      "default": "false",
+     "ref": null
+    },
+    "last_verified_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "locked_until": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recovery_codes_hashed": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "totp_secret": {
@@ -32221,10 +32227,15 @@
     "verified_at": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "recovery_codes_hashed",
+     "failed_attempts",
+     "locked_until",
+     "last_verified_at"
+    ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [
     "passkey-auth"
    ],
@@ -34011,6 +34022,11 @@
  "tabelas_usadas_no_codigo_sem_definicao": [],
  "rpcs_usadas_no_codigo": [
   {
+   "nome": "accept_campaign_goal",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "acknowledge_security_alert",
    "definida": true,
    "usada_em": 1
@@ -34092,6 +34108,11 @@
   },
   {
    "nome": "award_campaign_team_split",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "bulk_enroll_campaign",
    "definida": true,
    "usada_em": 1
   },
@@ -34202,6 +34223,11 @@
   },
   {
    "nome": "deal_boss_damage",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "decline_campaign_goal",
    "definida": true,
    "usada_em": 1
   },
@@ -34621,12 +34647,22 @@
    "usada_em": 1
   },
   {
+   "nome": "log_campaign_progress",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_ip_access",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "log_runbook_step",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "mark_mentorship_mission_part",
    "definida": true,
    "usada_em": 1
   },
@@ -34682,11 +34718,6 @@
   },
   {
    "nome": "quiz_fifty_fifty",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "recalc_campaign_progress",
    "definida": true,
    "usada_em": 1
   },
@@ -34917,6 +34948,31 @@
   },
   {
    "nome": "transition_prediction_market",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "two_factor_begin_setup",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "two_factor_confirm_setup",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "two_factor_disable",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "two_factor_status",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "two_factor_verify",
    "definida": true,
    "usada_em": 1
   },

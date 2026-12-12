@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0cbc67490530fe3022de83879be61aa0e5e42a7",
+  "sha": "a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 11:51 UTC",
-  "files_total": 2241,
-  "code_files": 2115,
-  "code_lines": 357436
+  "generated_at": "2026-12-12 12:14 UTC",
+  "files_total": 2246,
+  "code_files": 2120,
+  "code_lines": 358720
  },
  "version": "1.3.2",
- "facts_hash": "42ccb53b50ce283a",
+ "facts_hash": "1da9cf3dd564a5c3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 873,
    ".tsx": 831,
-   ".sql": 375,
+   ".sql": 380,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -11180,6 +11180,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251231024756_983ec7a4-23bf-410d-b0f6-9d33d9a60fbc.sql"
+     },
+     {
+      "name": "recovery_codes_hashed",
+      "type": "text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
      }
     ],
     "constraints": [],
@@ -21827,26 +21834,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "participants_delete_admin",
-    "table": "campaign_participants",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "participants_insert_self_or_admin",
-    "table": "campaign_participants",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "participants_select_authenticated",
     "table": "campaign_participants",
     "cmd": "SELECT",
@@ -21854,26 +21841,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "participants_update_self_or_admin",
-    "table": "campaign_participants",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "campaign_events_insert_self_or_admin",
-    "table": "campaign_progress_events",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -23794,26 +23761,6 @@
     "mode": "permissive",
     "using": "(user_id = auth.uid())",
     "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert progress for their pairs",
-    "table": "mentorship_mission_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update their pair progress",
-    "table": "mentorship_mission_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -32160,9 +32107,9 @@
    },
    "economy_reward_source": {
     "args": "p_kind text, p_source_id text",
-    "returns": "table(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
+    "returns": "TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
@@ -32940,6 +32887,256 @@
      "v_linha"
     ]
    },
+   "_base32_decode": {
+    "args": "p_secret text",
+    "returns": "bytea",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_alphabet CONSTANT text := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; v_clean text := upper(regexp_replace(coalesce(p_secret, ''), '[^A-Za-z2-7]', '', 'g')); v_buffer bigint := 0; v_bits integer := 0; v_out bytea := ''::bytea; v_idx integer; i integer; BEGIN FOR i IN 1..length(v_clean) LOOP v_idx := strpos(v_alphabet, substr(v_clean, i, 1)) - 1; IF v_idx < 0 THEN RAISE EXCEPTION 'segredo base32 inválido'; END IF; v_buffer := (v_buffer << 5) | v_idx; v_bits := v_bits + 5; IF v_bits >= 8 THEN v_bits := v_bits - 8; v_out := v_out || set_byte('\\x00'::bytea, 0, ((v_buffer >> v_bits) & 255)::integer); v_buffer := v_buffer & ((1::bigint << v_bits) - 1); END IF; END LOOP; RETURN v_out; END;",
+    "raises": [
+     "segredo base32 inválido"
+    ],
+    "tables": []
+   },
+   "_totp_code": {
+    "args": "p_secret text, p_counter bigint",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_msg bytea := '\\x0000000000000000'::bytea; v_hash bytea; v_offset integer; v_bin bigint; i integer; BEGIN FOR i IN 0..7 LOOP v_msg := set_byte(v_msg, i, ((p_counter >> (8 * (7 - i))) & 255)::integer); END LOOP; v_hash := extensions.hmac(v_msg, public._base32_decode(p_secret), 'sha1'); v_offset := get_byte(v_hash, 19) & 15; v_bin := ((get_byte(v_hash, v_offset) & 127)::bigint << 24) | (get_byte(v_hash, v_offset + 1)::bigint << 16) | (get_byte(v_hash, v_offset + 2)::bigint << 8) | get_byte(v_hash, v_offset + 3)::bigint; RETURN lpad((v_bin % 1000000)::text, 6, '0'); END;",
+    "raises": [],
+    "tables": []
+   },
+   "_totp_validate": {
+    "args": "p_secret text, p_code text, p_window integer DEFAULT 1",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_counter bigint := floor(extract(epoch FROM now()) / 30)::bigint; i integer; BEGIN IF p_secret IS NULL OR p_secret = '' THEN RETURN false; END IF; IF coalesce(p_code, '') !~ '^[0-9]{6}$' THEN RETURN false; END IF; FOR i IN -p_window..p_window LOOP IF public._totp_code(p_secret, v_counter + i) = p_code THEN RETURN true; END IF; END LOOP; RETURN false; END;",
+    "raises": [],
+    "tables": [
+     "now"
+    ]
+   },
+   "_two_factor_consume": {
+    "args": "p_uid uuid, p_code text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_row public.user_two_factor%ROWTYPE; v_hash text; BEGIN SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = p_uid FOR UPDATE; IF NOT FOUND THEN RETURN 'none'; END IF; IF v_row.locked_until IS NOT NULL AND v_row.locked_until > now() THEN RETURN 'locked'; END IF; v_hash := encode(sha256(convert_to(upper(coalesce(p_code, '')), 'UTF8')), 'hex'); IF v_row.recovery_codes_hashed IS NOT NULL AND v_hash = ANY (v_row.recovery_codes_hashed) THEN UPDATE public.user_two_factor SET recovery_codes_hashed = array_remove(v_row.recovery_codes_hashed, v_hash), failed_attempts = 0, locked_until = NULL, last_verified_at = now() WHERE user_id = p_uid; RETURN 'ok'; END IF; IF public._totp_vali …",
+    "raises": [],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "two_factor_status": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND THEN RETURN jsonb_build_object('ok', true, 'is_enabled', false, 'verified_at', NULL, 'recovery_codes_left', 0); END IF; RETURN jsonb_build_object( 'ok', true, 'is_enabled', v_row.is_enabled, 'verified_at', v_row.verified_at, 'recovery_codes_left', coalesce(array_length(v_row.recovery_codes_hashed, 1), 0), 'locked_until', v_row.locked_until ); END;",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "two_factor_begin_setup": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_alphabet CONSTANT text := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; v_uid uuid := auth.uid(); v_secret text := ''; v_email text; v_codes text[] := '{}'; v_hashes text[] := '{}'; v_plain text; v_existing public.user_two_factor%ROWTYPE; i integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_existing FROM public.user_two_factor WHERE user_id = v_uid; IF FOUND AND v_existing.is_enabled THEN RETURN jsonb_build_object('ok', false, 'error', 'already_enabled'); END IF; FOR i IN 1..32 LOOP v_secret := v_secret || substr(v_alphabet, 1 + (get_byte(extensions.gen_random_bytes(1), 0) % 32), 1); END LOOP; FOR i IN 1..8 LOOP v_plain := …",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "SET",
+     "auth",
+     "user_two_factor",
+     "v_email",
+     "v_existing"
+    ]
+   },
+   "two_factor_confirm_setup": {
+    "args": "p_code text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'none' THEN RETURN jsonb_build_object('ok', false, 'error', 'not_configured'); END IF; IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; UPDATE public.user_two_factor SET is_enabled = true, verified_at = now() WHERE user_id = v_uid; RETURN jsonb_build_object('ok', true, 'is_enabled', true); END;",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor"
+    ]
+   },
+   "two_factor_verify": {
+    "args": "p_code text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'two_factor_active', false, 'valid', false); END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false); END IF; RETURN jsonb_build_object( 'ok', true, 'two_factor_active', true, 'valid', v_state = 'ok' ); END;",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "two_factor_disable": {
+    "args": "p_code text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'was_enabled', false); END IF; IF p_code IS NOT NULL AND p_code <> '' THEN v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; ELSIF v_row.last_verified_at IS NULL OR v_row.la …",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "accept_campaign_goal": {
+    "args": "p_campaign_id UUID, p_target NUMERIC DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_campaign public.sales_campaigns; v_target NUMERIC; v_row public.campaign_participants; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; SELECT * INTO v_campaign FROM public.sales_campaigns WHERE id = p_campaign_id; IF v_campaign.id IS NULL THEN RAISE EXCEPTION 'campanha nao encontrada'; END IF; v_target := COALESCE(NULLIF(p_target, 0), v_campaign.target_individual_default); IF v_target IS NULL OR v_target <= 0 THEN v_target := v_campaign.target_individual_default; END IF; IF v_campaign.target_global > 0 AND v_target > v_campaign.target_global THEN v_target := v_campaign.target_global; END IF; INSERT INTO public.campaign_participants ( …",
+    "raises": [
+     "nao autenticado",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "campaign_participants",
+     "sales_campaigns",
+     "v_campaign",
+     "v_row"
+    ]
+   },
+   "decline_campaign_goal": {
+    "args": "p_campaign_id UUID",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_row public.campaign_participants; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; IF NOT EXISTS (SELECT 1 FROM public.sales_campaigns WHERE id = p_campaign_id) THEN RAISE EXCEPTION 'campanha nao encontrada'; END IF; INSERT INTO public.campaign_participants (campaign_id, user_id, declined_at, accepted_at) VALUES (p_campaign_id, v_uid, now(), NULL) ON CONFLICT (campaign_id, user_id) DO UPDATE SET declined_at = now(), accepted_at = NULL RETURNING * INTO v_row; RETURN jsonb_build_object('success', TRUE, 'participant', to_jsonb(v_row)); END;",
+    "raises": [
+     "nao autenticado",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "campaign_participants",
+     "sales_campaigns",
+     "v_row"
+    ]
+   },
+   "log_campaign_progress": {
+    "args": "p_campaign_id UUID, p_delta NUMERIC, p_user_id UUID DEFAULT NULL, p_source TEXT DEFAULT 'manual', p_reference_id UUID DEFAULT NULL, p_note TEXT DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_target_uid UUID; v_campaign public.sales_campaigns; v_row public.campaign_participants; v_prev NUMERIC; v_next NUMERIC; v_prev_pct NUMERIC := 0; v_new_pct NUMERIC := 0; v_was_completed BOOLEAN := FALSE; v_just BOOLEAN := FALSE; v_milestone INTEGER := NULL; v_rule JSONB; v_xp INTEGER := 0; v_coins INTEGER := 0; v_credited INTEGER; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; v_target_uid := COALESCE(p_user_id, v_uid); IF v_target_uid <> v_uid AND NOT (public.has_role(v_uid, 'admin'::public.app_role) OR public.has_role(v_uid, 'manager'::public.app_role)) THEN RAISE EXCEPTION 'so o proprio participante pode registrar o seu progresso' …",
+    "raises": [
+     "nao autenticado",
+     "so o proprio participante pode registrar o seu progresso",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "campaign_participants",
+     "campaign_progress_events",
+     "economy_credit",
+     "sales_campaigns",
+     "v_campaign",
+     "v_credited",
+     "v_row"
+    ]
+   },
+   "bulk_enroll_campaign": {
+    "args": "p_campaign_id UUID",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_campaign public.sales_campaigns; v_count INTEGER := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; IF NOT (public.has_role(v_uid, 'admin'::public.app_role) OR public.has_role(v_uid, 'manager'::public.app_role)) THEN RAISE EXCEPTION 'somente admin ou gestor pode inscrever a equipe'; END IF; SELECT * INTO v_campaign FROM public.sales_campaigns WHERE id = p_campaign_id; IF v_campaign.id IS NULL THEN RAISE EXCEPTION 'campanha nao encontrada'; END IF; WITH alvo AS ( SELECT tm.user_id FROM public.team_members tm WHERE v_campaign.department_id IS NOT NULL AND tm.department_id = v_campaign.department_id AND tm.user_id IS NOT NULL UNION S …",
+    "raises": [
+     "nao autenticado",
+     "somente admin ou gestor pode inscrever a equipe",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "alvo",
+     "campaign_participants",
+     "inseridos",
+     "profiles_public",
+     "sales_campaigns",
+     "team_members",
+     "v_campaign",
+     "v_count"
+    ]
+   },
+   "mark_mentorship_mission_part": {
+    "args": "p_pair_id UUID, p_mission_id UUID",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_pair public.mentorship_pairs; v_mission public.mentorship_missions; v_progress public.mentorship_mission_progress; v_role TEXT; v_source TEXT; v_already BOOLEAN := FALSE; v_was_claimed BOOLEAN := FALSE; v_required BOOLEAN := FALSE; v_settled BOOLEAN := FALSE; v_xp INTEGER := 0; v_coins INTEGER := 0; v_credited INTEGER; v_settled_row public.mentorship_mission_progress; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; SELECT * INTO v_pair FROM public.mentorship_pairs WHERE id = p_pair_id; IF v_pair.id IS NULL THEN RAISE EXCEPTION 'dupla de mentoria nao encontrada'; END IF; IF v_uid = v_pair.mentor_id THEN v_role := 'mentor'; ELSIF v_uid …",
+    "raises": [
+     "nao autenticado",
+     "dupla de mentoria nao encontrada",
+     "voce nao faz parte desta dupla",
+     "dupla de mentoria nao esta ativa",
+     "missao nao encontrada",
+     "esta missao e do outro lado da dupla"
+    ],
+    "tables": [
+     "SET",
+     "economy_credit",
+     "mentorship_mission_progress",
+     "mentorship_missions",
+     "mentorship_pairs",
+     "v_credited",
+     "v_mission",
+     "v_pair",
+     "v_progress",
+     "v_settled_row"
+    ]
+   },
    "direct_duels_guarda_cliente": {
     "args": "",
     "returns": "trigger",
@@ -33011,7 +33208,7 @@
      "v_explanation"
     ]
    },
-   "Returns": {
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -33022,7 +33219,7 @@
     "raises": [],
     "tables": []
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -38416,7 +38613,10 @@
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
    "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
+   "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+   "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+   "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/tests/climate/assertions.sql",
@@ -49262,6 +49462,222 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "user_two_factor",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_base32_decode",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_totp_code",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_totp_validate",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_consume",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_begin_setup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_begin_setup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "economy_reward_source",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "economy_reward_source",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "accept_campaign_goal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "accept_campaign_goal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "decline_campaign_goal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "decline_campaign_goal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "log_campaign_progress",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_campaign_progress",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "bulk_enroll_campaign",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "bulk_enroll_campaign",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_mentorship_mission_part",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_mentorship_mission_part",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "apply_task_penalty",
     "objkind": "function",
@@ -50660,9 +51076,119 @@
     "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
    },
    {
+    "function": "_base32_decode",
+    "msg": "segredo base32 inválido",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_status",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_begin_setup",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_confirm_setup",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_verify",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_disable",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
     "function": "economy_reward_source",
     "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "accept_campaign_goal",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "accept_campaign_goal",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "decline_campaign_goal",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "decline_campaign_goal",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "log_campaign_progress",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "log_campaign_progress",
+    "msg": "so o proprio participante pode registrar o seu progresso",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "log_campaign_progress",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "bulk_enroll_campaign",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "bulk_enroll_campaign",
+    "msg": "somente admin ou gestor pode inscrever a equipe",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "bulk_enroll_campaign",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "dupla de mentoria nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "voce nao faz parte desta dupla",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "dupla de mentoria nao esta ativa",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "missao nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "esta missao e do outro lado da dupla",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
    },
    {
     "function": "direct_duels_guarda_cliente",
@@ -50778,7 +51304,10 @@
    "column:ux_events.viewport": "m abaixo de 768 px, d a partir disso. Relatorio nunca mistura os dois.",
    "column:profiles.tour_completed": "Quando o usuario concluiu (ou pulou) o tour de onboarding. NULL = ainda nao viu.",
    "table:ux_flow_events": "Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente.",
-   "table:lucky_drop_claims": "Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente."
+   "table:lucky_drop_claims": "Aberturas do lucky drop. O valor e a raridade sao decididos por open_lucky_drop, nunca pelo cliente.",
+   "column:user_two_factor.recovery_codes_hashed": "SHA-256 (hex) dos códigos de recuperação. Consumido uma vez por uso; o texto claro só é devolvido no setup.",
+   "column:user_two_factor.failed_attempts": "Tentativas de código inválidas desde o último sucesso. 5 falhas travam por 15 minutos.",
+   "column:user_two_factor.last_verified_at": "Último código válido apresentado. Desativar o 2FA exige um código válido nos 5 minutos anteriores."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -51074,12 +51603,16 @@
     "tables_transitive": [
      "new_device_alerts",
      "user_devices",
-     "user_two_factor",
      "webauthn_challenges",
      "webauthn_credentials"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "two_factor_begin_setup",
+     "two_factor_confirm_setup",
+     "two_factor_disable",
+     "two_factor_status",
+     "two_factor_verify",
      "user_has_passkeys"
     ],
     "deps_count": 45
@@ -51242,89 +51775,61 @@
     "file": "src/pages/CampaignTeamRanking.tsx",
     "component": "CampaignTeamRanking",
     "tables_transitive": [
-     "audit_logs",
      "campaign_participants",
-     "campaign_progress_events",
      "campaign_result_imports",
      "campaign_result_rows",
      "campaign_team_members",
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
-     "direct_duels",
-     "league_history",
-     "leagues",
      "notification_preferences",
      "notifications",
-     "profiles",
      "profiles_public",
-     "sales_campaigns",
-     "team_members",
-     "user_leagues"
+     "sales_campaigns"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "add_coins",
-     "add_league_weekly_xp",
-     "add_xp",
+     "accept_campaign_goal",
      "admin_profile_directory",
      "apply_campaign_import",
      "award_campaign_team_split",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
-     "get_my_profile_private",
-     "increment_quests_completed",
-     "increment_streak",
-     "recalc_campaign_progress",
+     "bulk_enroll_campaign",
+     "decline_campaign_goal",
+     "log_campaign_progress",
      "recalc_campaign_teams",
      "revert_campaign_import",
      "revert_campaign_team_split",
-     "settle_duel",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 46
+    "deps_count": 41
    },
    {
     "path": "",
     "file": "src/pages/CampaignTeamsDashboard.tsx",
     "component": "CampaignTeamsDashboard",
     "tables_transitive": [
-     "audit_logs",
      "campaign_participants",
-     "campaign_progress_events",
      "campaign_team_members",
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
-     "direct_duels",
-     "league_history",
-     "leagues",
      "notification_preferences",
      "notifications",
-     "profiles",
      "profiles_public",
-     "sales_campaigns",
-     "team_members",
-     "user_leagues"
+     "sales_campaigns"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "add_coins",
-     "add_league_weekly_xp",
-     "add_xp",
+     "accept_campaign_goal",
      "award_campaign_team_split",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
-     "get_my_profile_private",
-     "increment_quests_completed",
-     "increment_streak",
-     "recalc_campaign_progress",
+     "bulk_enroll_campaign",
+     "decline_campaign_goal",
+     "log_campaign_progress",
      "recalc_campaign_teams",
      "revert_campaign_team_split",
-     "settle_duel",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 38
+    "deps_count": 33
    },
    {
     "path": "",
@@ -52223,6 +52728,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "mark_mentorship_mission_part",
      "settle_duel"
     ],
     "deps_count": 112
@@ -52475,7 +52981,6 @@
     "component": "PredictionAdminPage",
     "tables_transitive": [
      "campaign_participants",
-     "campaign_progress_events",
      "new_device_alerts",
      "notification_preferences",
      "notifications",
@@ -52487,24 +52992,26 @@
      "role_permissions",
      "roles",
      "sales_campaigns",
-     "team_members",
      "user_devices",
      "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "accept_campaign_goal",
      "add_coins",
      "add_xp",
+     "bulk_enroll_campaign",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "create_prediction_market",
+     "decline_campaign_goal",
      "get_my_profile_private",
      "get_prediction_odds_history",
      "get_prediction_oracle_aggregates",
      "increment_quests_completed",
      "increment_streak",
+     "log_campaign_progress",
      "place_prediction_stake",
-     "recalc_campaign_progress",
      "settle_prediction_market",
      "transition_prediction_market",
      "user_wants_in_app_notification"
@@ -52518,7 +53025,6 @@
     "tables_transitive": [
      "audit_logs",
      "campaign_participants",
-     "campaign_progress_events",
      "direct_duels",
      "league_history",
      "leagues",
@@ -52533,26 +53039,28 @@
      "role_permissions",
      "roles",
      "sales_campaigns",
-     "team_members",
      "user_devices",
      "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "accept_campaign_goal",
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
+     "bulk_enroll_campaign",
      "claim_seasonal_reward",
      "complete_quest_assignment",
      "create_prediction_market",
+     "decline_campaign_goal",
      "get_my_profile_private",
      "get_prediction_odds_history",
      "get_prediction_oracle_aggregates",
      "increment_quests_completed",
      "increment_streak",
+     "log_campaign_progress",
      "place_prediction_stake",
-     "recalc_campaign_progress",
      "settle_duel",
      "settle_prediction_market",
      "transition_prediction_market",
@@ -52610,7 +53118,6 @@
      "user_leagues",
      "user_mission_progress",
      "user_roles",
-     "user_two_factor",
      "webauthn_challenges",
      "webauthn_credentials"
     ],
@@ -52635,6 +53142,11 @@
      "revoke_device_by_fingerprint",
      "revoke_push_device",
      "settle_duel",
+     "two_factor_begin_setup",
+     "two_factor_confirm_setup",
+     "two_factor_disable",
+     "two_factor_status",
+     "two_factor_verify",
      "unlock_achievement_secure",
      "unlock_avatar_item",
      "user_has_passkeys",
@@ -52764,7 +53276,6 @@
     "file": "src/pages/SalesCampaignDetail.tsx",
     "component": "SalesCampaignDetail",
     "tables_transitive": [
-     "audit_logs",
      "campaign_participants",
      "campaign_progress_events",
      "campaign_result_imports",
@@ -52773,93 +53284,68 @@
      "campaign_team_split_batches",
      "campaign_team_split_entries",
      "campaign_teams",
-     "direct_duels",
-     "league_history",
-     "leagues",
      "new_device_alerts",
      "notification_preferences",
      "notifications",
      "prediction_admin_events",
      "prediction_markets",
      "prediction_stakes",
-     "profiles",
      "profiles_public",
      "role_permissions",
      "roles",
      "sales_campaigns",
-     "team_members",
      "user_devices",
-     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "add_coins",
-     "add_league_weekly_xp",
-     "add_xp",
+     "accept_campaign_goal",
      "admin_profile_directory",
      "apply_campaign_import",
      "award_campaign_team_split",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
+     "bulk_enroll_campaign",
      "create_prediction_market",
-     "get_my_profile_private",
+     "decline_campaign_goal",
      "get_prediction_odds_history",
      "get_prediction_oracle_aggregates",
-     "increment_quests_completed",
-     "increment_streak",
+     "log_campaign_progress",
      "place_prediction_stake",
-     "recalc_campaign_progress",
      "recalc_campaign_teams",
      "revert_campaign_import",
      "revert_campaign_team_split",
-     "settle_duel",
      "settle_prediction_market",
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 117
+    "deps_count": 112
    },
    {
     "path": "",
     "file": "src/pages/SalesCampaigns.tsx",
     "component": "SalesCampaigns",
     "tables_transitive": [
-     "audit_logs",
      "campaign_participants",
-     "campaign_progress_events",
      "departments",
-     "direct_duels",
-     "league_history",
-     "leagues",
      "new_device_alerts",
      "notification_preferences",
      "notifications",
-     "profiles",
      "profiles_public",
      "role_permissions",
      "roles",
      "sales_campaigns",
      "team_members",
      "user_devices",
-     "user_leagues",
      "user_roles"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "add_coins",
-     "add_league_weekly_xp",
-     "add_xp",
-     "claim_seasonal_reward",
-     "complete_quest_assignment",
-     "get_my_profile_private",
-     "increment_quests_completed",
-     "increment_streak",
-     "recalc_campaign_progress",
-     "settle_duel",
+     "accept_campaign_goal",
+     "bulk_enroll_campaign",
+     "decline_campaign_goal",
+     "log_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 49
+    "deps_count": 43
    },
    {
     "path": "",
@@ -52896,7 +53382,6 @@
      "security_alerts",
      "session_logs",
      "user_devices",
-     "user_two_factor",
      "webauthn_challenges",
      "webauthn_credentials"
     ],
@@ -52908,6 +53393,11 @@
      "requeue_push_outbox",
      "revoke_device_by_fingerprint",
      "revoke_push_device",
+     "two_factor_begin_setup",
+     "two_factor_confirm_setup",
+     "two_factor_disable",
+     "two_factor_status",
+     "two_factor_verify",
      "user_has_passkeys"
     ],
     "deps_count": 74
@@ -57818,8 +58308,8 @@
   },
   {
    "module": "scripts",
-   "files": 53,
-   "lines": 19972,
+   "files": 55,
+   "lines": 20392,
    "tables": [
     "a",
     "contacts",
@@ -57926,7 +58416,9 @@
     "scripts/db-audit/check-migration-drift.mjs",
     "scripts/db-audit/consultar-sql.mjs",
     "scripts/db-audit/consultas.sql",
+    "scripts/db-tests/campanha-e-mentoria.sql",
     "scripts/db-tests/compra-da-loja.sql",
+    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
@@ -58421,7 +58913,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13530,
+   "lines": 13577,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -58777,7 +59269,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 24048,
+   "lines": 23866,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -58805,7 +59297,6 @@
     "boss_battles",
     "boss_win_rate_goals",
     "campaign_participants",
-    "campaign_progress_events",
     "campaign_result_imports",
     "campaign_result_rows",
     "campaign_team_members",
@@ -58938,7 +59429,6 @@
     "user_positions",
     "user_roles",
     "user_seasonal_progress",
-    "user_two_factor",
     "wager_budget_settings",
     "wager_entries",
     "wager_integrity_review_events",
@@ -58996,7 +59486,6 @@
    "deps": [
     "@sentry/react",
     "date-fns",
-    "otpauth",
     "sonner"
    ],
    "imports_modules": [
@@ -59173,7 +59662,7 @@
   {
    "module": "src/test",
    "files": 564,
-   "lines": 70650,
+   "lines": 70608,
    "tables": [
     "enps_responses",
     "kudos",
@@ -59203,7 +59692,6 @@
     "lucide-react",
     "node:fs",
     "node:path",
-    "otpauth",
     "path",
     "react",
     "react-router-dom",
@@ -59528,8 +60016,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 353,
-   "lines": 48253,
+   "files": 356,
+   "lines": 49294,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59903,20 +60391,11 @@
      "src/components/campaigns/MyCampaignBadgeCard.tsx",
      "src/pages/CampaignHistory.tsx",
      "src/services/salesCampaignsService.ts"
-    ],
-    "upsert": [
-     "src/services/salesCampaignsService.ts"
-    ],
-    "update": [
-     "src/services/salesCampaignsService.ts"
     ]
    },
    "campaign_progress_events": {
     "select": [
      "src/components/campaigns/CampaignProgressChart.tsx"
-    ],
-    "insert": [
-     "src/services/salesCampaignsService.ts"
     ]
    },
    "campaign_result_imports": {
@@ -60548,12 +61027,6 @@
    },
    "mentorship_mission_progress": {
     "select": [
-     "src/services/mentorshipService.ts"
-    ],
-    "insert": [
-     "src/services/mentorshipService.ts"
-    ],
-    "update": [
      "src/services/mentorshipService.ts"
     ]
    },
@@ -61297,7 +61770,6 @@
      "src/services/moodTrackerService.ts",
      "src/services/nineBoxService.ts",
      "src/services/pulseSurveysService.ts",
-     "src/services/salesCampaignsService.ts",
      "supabase/functions/trail-recommendations/index.ts"
     ],
     "insert": [
@@ -61511,14 +61983,7 @@
    },
    "user_two_factor": {
     "select": [
-     "src/services/twoFactorService.ts",
      "supabase/functions/passkey-auth/index.ts"
-    ],
-    "update": [
-     "src/services/twoFactorService.ts"
-    ],
-    "insert": [
-     "src/services/twoFactorService.ts"
     ]
    },
    "ux_events": {
@@ -62146,12 +62611,8 @@
     "xp_awarded"
    ],
    "mentorship_mission_progress": [
-    "completed_by_apprentice",
-    "completed_by_mentor",
-    "id",
     "mission_id",
-    "pair_id",
-    "rewards_claimed"
+    "pair_id"
    ],
    "mentorship_missions": [
     "id",
@@ -62161,9 +62622,7 @@
     "apprentice_id",
     "id",
     "mentor_id",
-    "status",
-    "total_missions_completed",
-    "total_xp_earned"
+    "status"
    ],
    "mentorship_requests": [
     "id",
@@ -62629,14 +63088,8 @@
     "user_id"
    ],
    "user_two_factor": [
-    "backup_codes",
-    "created_at",
-    "id",
     "is_enabled",
-    "totp_secret",
-    "updated_at",
-    "user_id",
-    "verified_at"
+    "user_id"
    ],
    "ux_events": [
     "event",
@@ -63077,6 +63530,9 @@
    ]
   },
   "rpc": {
+   "accept_campaign_goal": [
+    "src/services/salesCampaignsService.ts"
+   ],
    "acknowledge_security_alert": [
     "src/pages/BurnRate.tsx"
    ],
@@ -63130,6 +63586,9 @@
    ],
    "award_campaign_team_split": [
     "src/services/campaignTeamsService.ts"
+   ],
+   "bulk_enroll_campaign": [
+    "src/services/salesCampaignsService.ts"
    ],
    "bulk_rotate_webhook_secrets": [
     "src/components/webhooks/BulkRotateDialog.tsx"
@@ -63199,6 +63658,9 @@
    ],
    "deal_boss_damage": [
     "src/services/bossBattleService.ts"
+   ],
+   "decline_campaign_goal": [
+    "src/services/salesCampaignsService.ts"
    ],
    "delete_board_trail": [
     "src/services/boardTrailService.ts"
@@ -63477,11 +63939,17 @@
    "list_wager_questions": [
     "src/services/wagerAdminService.ts"
    ],
+   "log_campaign_progress": [
+    "src/services/salesCampaignsService.ts"
+   ],
    "log_ip_access": [
     "src/services/ipWhitelistService.ts"
    ],
    "log_runbook_step": [
     "src/pages/Runbook.tsx"
+   ],
+   "mark_mentorship_mission_part": [
+    "src/services/mentorshipService.ts"
    ],
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -63522,9 +63990,6 @@
    ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
-   ],
-   "recalc_campaign_progress": [
-    "src/services/salesCampaignsService.ts"
    ],
    "recalc_campaign_teams": [
     "src/services/campaignTeamsService.ts"
@@ -63670,6 +64135,21 @@
    ],
    "transition_prediction_market": [
     "src/services/predictionMarketService.ts"
+   ],
+   "two_factor_begin_setup": [
+    "src/services/twoFactorService.ts"
+   ],
+   "two_factor_confirm_setup": [
+    "src/services/twoFactorService.ts"
+   ],
+   "two_factor_disable": [
+    "src/services/twoFactorService.ts"
+   ],
+   "two_factor_status": [
+    "src/services/twoFactorService.ts"
+   ],
+   "two_factor_verify": [
+    "src/services/twoFactorService.ts"
    ],
    "unblock_board_players": [
     "src/services/boardTrailService.ts"
@@ -66565,6 +67045,11 @@
     "values": "pending | accepted | declined | cancelled | expired"
    },
    {
+    "file": "src/services/twoFactorService.ts",
+    "name": "TwoFactorFailure",
+    "values": "already_enabled | invalid_code | locked | reauth_required | not_configured | unknown"
+   },
+   {
     "file": "src/services/wagerIntegrityReviewService.ts",
     "name": "WagerReviewStatus",
     "values": "investigating | confirmed | false_positive"
@@ -67835,18 +68320,6 @@
    },
    {
     "file": "src/hooks/useTwoFactor.ts",
-    "msg": "Erro ao configurar 2FA"
-   },
-   {
-    "file": "src/hooks/useTwoFactor.ts",
-    "msg": "Erro ao desativar 2FA"
-   },
-   {
-    "file": "src/hooks/useTwoFactor.ts",
-    "msg": "Erro ao verificar código"
-   },
-   {
-    "file": "src/hooks/useTwoFactor.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
    },
    {
@@ -68471,10 +68944,6 @@
    },
    {
     "file": "src/services/mentorshipService.ts",
-    "msg": "Missão não encontrada."
-   },
-   {
-    "file": "src/services/mentorshipService.ts",
     "msg": "Não foi possível criar a dupla de mentoria."
    },
    {
@@ -68680,10 +69149,6 @@
    {
     "file": "src/services/trailsService.ts",
     "msg": "Trilha não encontrada ou sem permissão para alterar."
-   },
-   {
-    "file": "src/services/twoFactorService.ts",
-    "msg": "2FA não configurado."
    },
    {
     "file": "src/services/wagerIntegrityReviewService.ts",
@@ -68901,7 +69366,7 @@
    },
    {
     "file": "src/services/mentorshipService.ts",
-    "value": "mentor"
+    "value": "result"
    },
    {
     "file": "src/services/rbacService.ts",
@@ -69065,6 +69530,14 @@
    },
    {
     "file": "supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql",
+    "value": "manager"
+   },
+   {
+    "file": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
     "value": "manager"
    },
    {
@@ -70582,10 +71055,6 @@
     "text": "Extract unique permission keys"
    },
    {
-    "file": "src/services/salesCampaignsService.ts",
-    "text": "Milestone notifications (25/50/75%) — disparadas apenas na transição"
-   },
-   {
     "file": "src/services/saudeDaNavegacaoService.ts",
     "text": "proposito: KPI nao pode expor quem navegou."
    },
@@ -70632,6 +71101,10 @@
    {
     "file": "src/services/trailsService.ts",
     "text": "`module_progress` e somente leitura para o cliente (20261245010000)."
+   },
+   {
+    "file": "src/services/twoFactorService.ts",
+    "text": "leitura de `user_two_factor` foi revogada coluna a coluna e toda validação de"
    },
    {
     "file": "src/services/wagerAdminService.ts",
@@ -88913,30 +89386,6 @@
    },
    {
     "file": "src/services/mentorshipService.ts",
-    "field": "role",
-    "value": "mentor",
-    "kind": "compara"
-   },
-   {
-    "file": "src/services/mentorshipService.ts",
-    "field": "role",
-    "value": "mentor",
-    "kind": "compara"
-   },
-   {
-    "file": "src/services/mentorshipService.ts",
-    "field": "role",
-    "value": "mentor",
-    "kind": "compara"
-   },
-   {
-    "file": "src/services/mentorshipService.ts",
-    "field": "role",
-    "value": "mentor",
-    "kind": "compara"
-   },
-   {
-    "file": "src/services/mentorshipService.ts",
     "field": "status",
     "value": "pending",
     "kind": "filtra"
@@ -89221,12 +89670,6 @@
     "file": "src/services/salesCampaignsService.ts",
     "field": "type",
     "value": "campaign_enrolled",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/salesCampaignsService.ts",
-    "field": "type",
-    "value": "proportional",
     "kind": "escreve"
    },
    {
@@ -91458,18 +91901,6 @@
     "body": "let score = 0; // Base score from HiPo assessment score += hipo.overallScore * 0.5; // Bonus for leadership readiness if (hipo.readyFor.some(r => r.toLowerCase().includes('liderança') || r.toLowerCase().includes('promoção'))) { score += 20; } // Bonus for high performance factor score += (hipo.factors.performance / 100) * 15; // Bonus for growth potential score += (hipo.factors.growth / 100) * 15; return Math.min(100, Math.round(score));"
    },
    {
-    "file": "src/services/twoFactorService.ts",
-    "name": "generateSecret",
-    "params": "",
-    "body": "const secret = new OTPAuth.Secret({ size: 20 }); return secret.base32;"
-   },
-   {
-    "file": "src/services/twoFactorService.ts",
-    "name": "generateBackupCodes",
-    "params": "count: number = 8",
-    "body": "const codes: string[] = []; const alfabeto = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"; while (codes.length < count) { const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio. let codigo = \"\"; for (const byte of bytes) { if (byte >= 256 - (256 % alfabeto.length)) continue; codigo += alfabeto[byte % alfabeto.length]; if (codigo.length === 8) break; } if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo); } …"
-   },
-   {
     "file": "src/services/webauthnService.ts",
     "name": "generateChallenge",
     "params": "",
@@ -92490,6 +92921,14 @@
     "line": "when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date"
    },
    {
+    "file": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "line": "OR v_row.last_verified_at < now() - interval '5 minutes' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "line": "WHEN coalesce(failed_attempts, 0) + 1 >= 5 THEN now() + interval '15 minutes'"
+   },
+   {
     "file": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
     "line": "v_fim := v_inicio + interval '7 days';"
    }
@@ -93354,10 +93793,6 @@
    {
     "file": "src/services/successionService.ts",
     "line": "score += hipo.overallScore * 0.5;"
-   },
-   {
-    "file": "src/services/twoFactorService.ts",
-    "line": "if (byte >= 256 - (256 % alfabeto.length)) continue;"
    },
    {
     "file": "src/stories/components/Card.stories.tsx",
@@ -105323,19 +105758,19 @@
    },
    {
     "file": "src/test/mentorshipService.test.ts",
+    "name": "delega a gravação da parte e o crédito ao servidor"
+   },
+   {
+    "file": "src/test/mentorshipService.test.ts",
     "name": "não concede recompensa duas vezes para a mesma parte"
    },
    {
     "file": "src/test/mentorshipService.test.ts",
-    "name": "usa o valor da missão do banco e não fecha a missão colaborativa com um lado só"
+    "name": "reporta a liquidação da missão decidida pelo servidor"
    },
    {
     "file": "src/test/mentorshipService.test.ts",
-    "name": "liquida a missão e soma os totais da dupla quando todos os lados exigidos concluem"
-   },
-   {
-    "file": "src/test/mentorshipService.test.ts",
-    "name": "exige a missão real do banco antes de premiar"
+    "name": "propaga a recusa do servidor quando a missão não existe"
    },
    {
     "file": "src/test/mentorshipService.test.ts",
@@ -111047,23 +111482,15 @@
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "atingir a meta pela primeira vez credita XP e moedas e notifica"
+    "name": "notifica o marco devolvido pelo servidor"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "split_rule por unidade rende mais que o prêmio fixo"
+    "name": "atingir a meta notifica o prêmio creditado pelo servidor"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "meta já concluída antes não credita recompensa de novo"
-   },
-   {
-    "file": "src/test/salesCampaignsService.test.ts",
-    "name": "cruzamento de 50% devolve o marco atingido e notifica"
-   },
-   {
-    "file": "src/test/salesCampaignsService.test.ts",
-    "name": "um salto grande dispara o primeiro marco cruzado"
+    "name": "meta já concluída antes não notifica de novo"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
@@ -111071,7 +111498,7 @@
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "preferência de notificação indisponível não bloqueia o aviso"
+    "name": "erro da RPC de progresso é propagado"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
@@ -111079,15 +111506,11 @@
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "inscrição em massa usa o departamento e respeita quem desativou o aviso"
+    "name": "inscrição em massa respeita quem desativou o aviso"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "campanha sem departamento alcança todos os perfis"
-   },
-   {
-    "file": "src/test/salesCampaignsService.test.ts",
-    "name": "departamento vazio não grava inscrição"
+    "name": "campanha sem inscritos não notifica ninguém"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
@@ -111095,11 +111518,11 @@
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "aceitar a meta grava o alvo ajustado e limpa a recusa"
+    "name": "aceitar a meta delega o alvo ajustado à RPC"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
-    "name": "recusar a meta registra a recusa e limpa o aceite"
+    "name": "recusar a meta delega à RPC"
    },
    {
     "file": "src/test/salesCampaignsService.test.ts",
@@ -113795,11 +114218,7 @@
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "busca as configurações do usuário"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "não expõe segredo nem códigos de recuperação"
+    "name": "lê o estado pela RPC do servidor, sem tocar na tabela"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
@@ -113815,27 +114234,15 @@
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "cria configuração nova desativada"
+    "name": "pede o segredo ao servidor e mapeia a resposta"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "atualiza a configuração existente, desativando até a verificação"
+    "name": "2FA já ativo vira erro legível"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "gera 8 códigos de recuperação únicos de 8 caracteres"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "a URL do QR contém o emissor e o e-mail"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "gera segredos diferentes a cada chamada"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "erro ao gravar propaga"
+    "name": "erro de rede propaga"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
@@ -113843,23 +114250,23 @@
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "aceita o código correto e ativa o 2FA"
+    "name": "ativa quando o servidor confirma o código"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "recusa código errado sem ativar"
+    "name": "código errado devolve false sem lançar"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "falha quando o 2FA nunca foi configurado"
+    "name": "bloqueio por tentativas vira erro com o motivo"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "falha quando o segredo está vazio"
+    "name": "sem configuração vira erro em vez de liberar"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "erro ao ativar propaga"
+    "name": "erro de rede propaga"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
@@ -113875,27 +114282,15 @@
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "sem registro nega por padrão e libera no login"
+    "name": "aceita código válido"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "aceita código TOTP válido"
+    "name": "recusa código inválido e código de recuperação já usado"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "recusa código TOTP inválido"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "aceita código de recuperação ignorando maiúsculas/minúsculas"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "consome o código de recuperação depois do uso"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "o mesmo código de recuperação não serve duas vezes"
+    "name": "bloqueio nega"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
@@ -113903,15 +114298,27 @@
    },
    {
     "file": "src/test/twoFactorService.test.ts",
+    "name": "normaliza espaços do código digitado"
+   },
+   {
+    "file": "src/test/twoFactorService.test.ts",
     "name": "twoFactorService.disable"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "desliga e limpa segredo e códigos"
+    "name": "desliga sem enviar código quando a reautenticação já confirmou"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
-    "name": "erro propaga"
+    "name": "envia o código quando informado"
+   },
+   {
+    "file": "src/test/twoFactorService.test.ts",
+    "name": "sem reautenticação recente exige confirmação de identidade"
+   },
+   {
+    "file": "src/test/twoFactorService.test.ts",
+    "name": "erro de rede propaga"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
@@ -113924,10 +114331,6 @@
    {
     "file": "src/test/twoFactorService.test.ts",
     "name": "falso quando desativado"
-   },
-   {
-    "file": "src/test/twoFactorService.test.ts",
-    "name": "falso quando não há registro"
    },
    {
     "file": "src/test/twoFactorService.test.ts",
@@ -116595,7 +116998,7 @@
    },
    {
     "file": "src/test/unit-legado/twoFactor.test.ts",
-    "name": "twoFactorService.verifyToken"
+    "name": "twoFactorService.verifyToken (fail-closed)"
    },
    {
     "file": "src/test/unit-legado/twoFactor.test.ts",
@@ -116607,7 +117010,7 @@
    },
    {
     "file": "src/test/unit-legado/twoFactor.test.ts",
-    "name": "nega quando a leitura da configuracao falha"
+    "name": "nega quando a verificacao no servidor falha"
    },
    {
     "file": "src/test/unit-legado/twoFactor.test.ts",
@@ -118006,26 +118409,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "participants_delete_admin",
-    "table": "campaign_participants",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "has_role(auth.uid(), 'admin'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "participants_insert_self_or_admin",
-    "table": "campaign_participants",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "participants_select_authenticated",
     "table": "campaign_participants",
     "cmd": "SELECT",
@@ -118033,26 +118416,6 @@
     "mode": "permissive",
     "using": "true",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "participants_update_self_or_admin",
-    "table": "campaign_participants",
-    "cmd": "UPDATE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "campaign_events_insert_self_or_admin",
-    "table": "campaign_progress_events",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -119973,26 +120336,6 @@
     "mode": "permissive",
     "using": "(user_id = auth.uid())",
     "check": "(user_id = auth.uid())",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert progress for their pairs",
-    "table": "mentorship_mission_progress",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can update their pair progress",
-    "table": "mentorship_mission_progress",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -128339,9 +128682,9 @@
    },
    "economy_reward_source": {
     "args": "p_kind text, p_source_id text",
-    "returns": "table(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
+    "returns": "TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
@@ -129119,6 +129462,256 @@
      "v_linha"
     ]
    },
+   "_base32_decode": {
+    "args": "p_secret text",
+    "returns": "bytea",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_alphabet CONSTANT text := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; v_clean text := upper(regexp_replace(coalesce(p_secret, ''), '[^A-Za-z2-7]', '', 'g')); v_buffer bigint := 0; v_bits integer := 0; v_out bytea := ''::bytea; v_idx integer; i integer; BEGIN FOR i IN 1..length(v_clean) LOOP v_idx := strpos(v_alphabet, substr(v_clean, i, 1)) - 1; IF v_idx < 0 THEN RAISE EXCEPTION 'segredo base32 inválido'; END IF; v_buffer := (v_buffer << 5) | v_idx; v_bits := v_bits + 5; IF v_bits >= 8 THEN v_bits := v_bits - 8; v_out := v_out || set_byte('\\x00'::bytea, 0, ((v_buffer >> v_bits) & 255)::integer); v_buffer := v_buffer & ((1::bigint << v_bits) - 1); END IF; END LOOP; RETURN v_out; END;",
+    "raises": [
+     "segredo base32 inválido"
+    ],
+    "tables": []
+   },
+   "_totp_code": {
+    "args": "p_secret text, p_counter bigint",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_msg bytea := '\\x0000000000000000'::bytea; v_hash bytea; v_offset integer; v_bin bigint; i integer; BEGIN FOR i IN 0..7 LOOP v_msg := set_byte(v_msg, i, ((p_counter >> (8 * (7 - i))) & 255)::integer); END LOOP; v_hash := extensions.hmac(v_msg, public._base32_decode(p_secret), 'sha1'); v_offset := get_byte(v_hash, 19) & 15; v_bin := ((get_byte(v_hash, v_offset) & 127)::bigint << 24) | (get_byte(v_hash, v_offset + 1)::bigint << 16) | (get_byte(v_hash, v_offset + 2)::bigint << 8) | get_byte(v_hash, v_offset + 3)::bigint; RETURN lpad((v_bin % 1000000)::text, 6, '0'); END;",
+    "raises": [],
+    "tables": []
+   },
+   "_totp_validate": {
+    "args": "p_secret text, p_code text, p_window integer DEFAULT 1",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_counter bigint := floor(extract(epoch FROM now()) / 30)::bigint; i integer; BEGIN IF p_secret IS NULL OR p_secret = '' THEN RETURN false; END IF; IF coalesce(p_code, '') !~ '^[0-9]{6}$' THEN RETURN false; END IF; FOR i IN -p_window..p_window LOOP IF public._totp_code(p_secret, v_counter + i) = p_code THEN RETURN true; END IF; END LOOP; RETURN false; END;",
+    "raises": [],
+    "tables": [
+     "now"
+    ]
+   },
+   "_two_factor_consume": {
+    "args": "p_uid uuid, p_code text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_row public.user_two_factor%ROWTYPE; v_hash text; BEGIN SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = p_uid FOR UPDATE; IF NOT FOUND THEN RETURN 'none'; END IF; IF v_row.locked_until IS NOT NULL AND v_row.locked_until > now() THEN RETURN 'locked'; END IF; v_hash := encode(sha256(convert_to(upper(coalesce(p_code, '')), 'UTF8')), 'hex'); IF v_row.recovery_codes_hashed IS NOT NULL AND v_hash = ANY (v_row.recovery_codes_hashed) THEN UPDATE public.user_two_factor SET recovery_codes_hashed = array_remove(v_row.recovery_codes_hashed, v_hash), failed_attempts = 0, locked_until = NULL, last_verified_at = now() WHERE user_id = p_uid; RETURN 'ok'; END IF; IF public._totp_vali …",
+    "raises": [],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "two_factor_status": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND THEN RETURN jsonb_build_object('ok', true, 'is_enabled', false, 'verified_at', NULL, 'recovery_codes_left', 0); END IF; RETURN jsonb_build_object( 'ok', true, 'is_enabled', v_row.is_enabled, 'verified_at', v_row.verified_at, 'recovery_codes_left', coalesce(array_length(v_row.recovery_codes_hashed, 1), 0), 'locked_until', v_row.locked_until ); END;",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "two_factor_begin_setup": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_alphabet CONSTANT text := 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; v_uid uuid := auth.uid(); v_secret text := ''; v_email text; v_codes text[] := '{}'; v_hashes text[] := '{}'; v_plain text; v_existing public.user_two_factor%ROWTYPE; i integer; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_existing FROM public.user_two_factor WHERE user_id = v_uid; IF FOUND AND v_existing.is_enabled THEN RETURN jsonb_build_object('ok', false, 'error', 'already_enabled'); END IF; FOR i IN 1..32 LOOP v_secret := v_secret || substr(v_alphabet, 1 + (get_byte(extensions.gen_random_bytes(1), 0) % 32), 1); END LOOP; FOR i IN 1..8 LOOP v_plain := …",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "SET",
+     "auth",
+     "user_two_factor",
+     "v_email",
+     "v_existing"
+    ]
+   },
+   "two_factor_confirm_setup": {
+    "args": "p_code text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'none' THEN RETURN jsonb_build_object('ok', false, 'error', 'not_configured'); END IF; IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; UPDATE public.user_two_factor SET is_enabled = true, verified_at = now() WHERE user_id = v_uid; RETURN jsonb_build_object('ok', true, 'is_enabled', true); END;",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor"
+    ]
+   },
+   "two_factor_verify": {
+    "args": "p_code text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'two_factor_active', false, 'valid', false); END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false); END IF; RETURN jsonb_build_object( 'ok', true, 'two_factor_active', true, 'valid', v_state = 'ok' ); END;",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "two_factor_disable": {
+    "args": "p_code text DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'was_enabled', false); END IF; IF p_code IS NOT NULL AND p_code <> '' THEN v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; ELSIF v_row.last_verified_at IS NULL OR v_row.la …",
+    "raises": [
+     "não autenticado"
+    ],
+    "tables": [
+     "user_two_factor",
+     "v_row"
+    ]
+   },
+   "accept_campaign_goal": {
+    "args": "p_campaign_id UUID, p_target NUMERIC DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_campaign public.sales_campaigns; v_target NUMERIC; v_row public.campaign_participants; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; SELECT * INTO v_campaign FROM public.sales_campaigns WHERE id = p_campaign_id; IF v_campaign.id IS NULL THEN RAISE EXCEPTION 'campanha nao encontrada'; END IF; v_target := COALESCE(NULLIF(p_target, 0), v_campaign.target_individual_default); IF v_target IS NULL OR v_target <= 0 THEN v_target := v_campaign.target_individual_default; END IF; IF v_campaign.target_global > 0 AND v_target > v_campaign.target_global THEN v_target := v_campaign.target_global; END IF; INSERT INTO public.campaign_participants ( …",
+    "raises": [
+     "nao autenticado",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "campaign_participants",
+     "sales_campaigns",
+     "v_campaign",
+     "v_row"
+    ]
+   },
+   "decline_campaign_goal": {
+    "args": "p_campaign_id UUID",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_row public.campaign_participants; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; IF NOT EXISTS (SELECT 1 FROM public.sales_campaigns WHERE id = p_campaign_id) THEN RAISE EXCEPTION 'campanha nao encontrada'; END IF; INSERT INTO public.campaign_participants (campaign_id, user_id, declined_at, accepted_at) VALUES (p_campaign_id, v_uid, now(), NULL) ON CONFLICT (campaign_id, user_id) DO UPDATE SET declined_at = now(), accepted_at = NULL RETURNING * INTO v_row; RETURN jsonb_build_object('success', TRUE, 'participant', to_jsonb(v_row)); END;",
+    "raises": [
+     "nao autenticado",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "campaign_participants",
+     "sales_campaigns",
+     "v_row"
+    ]
+   },
+   "log_campaign_progress": {
+    "args": "p_campaign_id UUID, p_delta NUMERIC, p_user_id UUID DEFAULT NULL, p_source TEXT DEFAULT 'manual', p_reference_id UUID DEFAULT NULL, p_note TEXT DEFAULT NULL",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_target_uid UUID; v_campaign public.sales_campaigns; v_row public.campaign_participants; v_prev NUMERIC; v_next NUMERIC; v_prev_pct NUMERIC := 0; v_new_pct NUMERIC := 0; v_was_completed BOOLEAN := FALSE; v_just BOOLEAN := FALSE; v_milestone INTEGER := NULL; v_rule JSONB; v_xp INTEGER := 0; v_coins INTEGER := 0; v_credited INTEGER; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; v_target_uid := COALESCE(p_user_id, v_uid); IF v_target_uid <> v_uid AND NOT (public.has_role(v_uid, 'admin'::public.app_role) OR public.has_role(v_uid, 'manager'::public.app_role)) THEN RAISE EXCEPTION 'so o proprio participante pode registrar o seu progresso' …",
+    "raises": [
+     "nao autenticado",
+     "so o proprio participante pode registrar o seu progresso",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "campaign_participants",
+     "campaign_progress_events",
+     "economy_credit",
+     "sales_campaigns",
+     "v_campaign",
+     "v_credited",
+     "v_row"
+    ]
+   },
+   "bulk_enroll_campaign": {
+    "args": "p_campaign_id UUID",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_campaign public.sales_campaigns; v_count INTEGER := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; IF NOT (public.has_role(v_uid, 'admin'::public.app_role) OR public.has_role(v_uid, 'manager'::public.app_role)) THEN RAISE EXCEPTION 'somente admin ou gestor pode inscrever a equipe'; END IF; SELECT * INTO v_campaign FROM public.sales_campaigns WHERE id = p_campaign_id; IF v_campaign.id IS NULL THEN RAISE EXCEPTION 'campanha nao encontrada'; END IF; WITH alvo AS ( SELECT tm.user_id FROM public.team_members tm WHERE v_campaign.department_id IS NOT NULL AND tm.department_id = v_campaign.department_id AND tm.user_id IS NOT NULL UNION S …",
+    "raises": [
+     "nao autenticado",
+     "somente admin ou gestor pode inscrever a equipe",
+     "campanha nao encontrada"
+    ],
+    "tables": [
+     "SET",
+     "alvo",
+     "campaign_participants",
+     "inseridos",
+     "profiles_public",
+     "sales_campaigns",
+     "team_members",
+     "v_campaign",
+     "v_count"
+    ]
+   },
+   "mark_mentorship_mission_part": {
+    "args": "p_pair_id UUID, p_mission_id UUID",
+    "returns": "JSONB",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_pair public.mentorship_pairs; v_mission public.mentorship_missions; v_progress public.mentorship_mission_progress; v_role TEXT; v_source TEXT; v_already BOOLEAN := FALSE; v_was_claimed BOOLEAN := FALSE; v_required BOOLEAN := FALSE; v_settled BOOLEAN := FALSE; v_xp INTEGER := 0; v_coins INTEGER := 0; v_credited INTEGER; v_settled_row public.mentorship_mission_progress; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'nao autenticado'; END IF; SELECT * INTO v_pair FROM public.mentorship_pairs WHERE id = p_pair_id; IF v_pair.id IS NULL THEN RAISE EXCEPTION 'dupla de mentoria nao encontrada'; END IF; IF v_uid = v_pair.mentor_id THEN v_role := 'mentor'; ELSIF v_uid …",
+    "raises": [
+     "nao autenticado",
+     "dupla de mentoria nao encontrada",
+     "voce nao faz parte desta dupla",
+     "dupla de mentoria nao esta ativa",
+     "missao nao encontrada",
+     "esta missao e do outro lado da dupla"
+    ],
+    "tables": [
+     "SET",
+     "economy_credit",
+     "mentorship_mission_progress",
+     "mentorship_missions",
+     "mentorship_pairs",
+     "v_credited",
+     "v_mission",
+     "v_pair",
+     "v_progress",
+     "v_settled_row"
+    ]
+   },
    "direct_duels_guarda_cliente": {
     "args": "",
     "returns": "trigger",
@@ -129190,7 +129783,7 @@
      "v_explanation"
     ]
    },
-   "Returns": {
+   "Args": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -129201,7 +129794,7 @@
     "raises": [],
     "tables": []
    },
-   "Args": {
+   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -130673,9 +131266,119 @@
     "src": "supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql"
    },
    {
+    "function": "_base32_decode",
+    "msg": "segredo base32 inválido",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_status",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_begin_setup",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_confirm_setup",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_verify",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "function": "two_factor_disable",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
     "function": "economy_reward_source",
     "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "accept_campaign_goal",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "accept_campaign_goal",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "decline_campaign_goal",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "decline_campaign_goal",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "log_campaign_progress",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "log_campaign_progress",
+    "msg": "so o proprio participante pode registrar o seu progresso",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "log_campaign_progress",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "bulk_enroll_campaign",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "bulk_enroll_campaign",
+    "msg": "somente admin ou gestor pode inscrever a equipe",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "bulk_enroll_campaign",
+    "msg": "campanha nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "dupla de mentoria nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "voce nao faz parte desta dupla",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "dupla de mentoria nao esta ativa",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "missao nao encontrada",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "function": "mark_mentorship_mission_part",
+    "msg": "esta missao e do outro lado da dupla",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
    },
    {
     "function": "direct_duels_guarda_cliente",
@@ -132364,8 +133067,7 @@
       "escreve:src/pages/BurnRate.tsx"
      ],
      "mentor": [
-      "compara:src/pages/Mentoria.tsx",
-      "compara:src/services/mentorshipService.ts"
+      "compara:src/pages/Mentoria.tsx"
      ],
      "robot": [
       "escreve:supabase/functions/_shared/contracts/_fixtures/index.ts"
@@ -133143,6 +133845,7 @@
    "manager",
    "mentor",
    "permission",
+   "result",
    "user"
   ],
   "role_tables": [
@@ -133739,24 +134442,16 @@
     "SELECT": [
      "authenticated: true"
     ],
-    "INSERT": [
-     "authenticated: ((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
-    ],
-    "UPDATE": [
-     "authenticated: ((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
-    ],
-    "DELETE": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "campaign_progress_events": {
     "rls": "enabled",
     "SELECT": [
      "authenticated: true"
     ],
-    "INSERT": [
-     "authenticated: ((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -135129,12 +135824,8 @@
     "SELECT": [
      "public: (EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR"
     ],
-    "INSERT": [
-     "public: (EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR"
-    ],
-    "UPDATE": [
-     "public: (EXISTS ( SELECT 1 FROM mentorship_pairs mp WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR"
-    ],
+    "INSERT": [],
+    "UPDATE": [],
     "DELETE": []
    },
    "mentorship_missions": {
@@ -136883,6 +137574,7 @@
   "service_role_files": [
    "scripts/ai-context/cenarios.mjs",
    "scripts/ai-context/gerar.unit.mjs",
+   "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "scripts/db-tests/esquema-forjas-criticas.sql",
    "scripts/db-tests/esquema-privilegios.sql",
    "scripts/db-tests/esquema-segunda-leva.sql",
@@ -137053,6 +137745,7 @@
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
    "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+   "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
   ],
@@ -137062,6 +137755,8 @@
    "_guard_manager_or_admin_if_user",
    "_require_admin",
    "_require_manager_or_admin",
+   "_two_factor_consume",
+   "accept_campaign_goal",
    "achievement_condition_met",
    "acknowledge_security_alert",
    "acknowledge_security_digest",
@@ -137093,6 +137788,7 @@
    "boss_hook_task_scores",
    "boss_hook_trail_enrollments",
    "boss_phase_alert_hook",
+   "bulk_enroll_campaign",
    "bulk_rotate_webhook_secrets",
    "calculate_enps_score",
    "can_handle_opinion",
@@ -137135,6 +137831,7 @@
    "create_prediction_market",
    "db_health_check",
    "deal_boss_damage",
+   "decline_campaign_goal",
    "delete_board_trail",
    "delete_external_api_key",
    "detect_long_running_queries",
@@ -137246,6 +137943,7 @@
    "list_tournaments",
    "list_wager_questions",
    "log_auction_admin_event",
+   "log_campaign_progress",
    "log_geo_access",
    "log_ip_access",
    "log_login_attempt",
@@ -137255,6 +137953,7 @@
    "log_purchase_requested",
    "log_runbook_step",
    "log_wager_integrity_review_event",
+   "mark_mentorship_mission_part",
    "notify_admins_of_monthly_report",
    "open_card_pack",
    "open_lucky_drop",
@@ -137333,6 +138032,11 @@
    "transition_prediction_market",
    "trigger_dispatch_critical_alert",
    "trim_push_sync_events",
+   "two_factor_begin_setup",
+   "two_factor_confirm_setup",
+   "two_factor_disable",
+   "two_factor_status",
+   "two_factor_verify",
    "unblock_board_players",
    "unlock_achievement_secure",
    "unlock_avatar_item",
@@ -147957,6 +148661,222 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "user_two_factor",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_base32_decode",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_totp_code",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_totp_validate",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_consume",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_begin_setup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_begin_setup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "economy_reward_source",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "economy_reward_source",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "accept_campaign_goal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "accept_campaign_goal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "decline_campaign_goal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "decline_campaign_goal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "log_campaign_progress",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_campaign_progress",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "bulk_enroll_campaign",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "bulk_enroll_campaign",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "mark_mentorship_mission_part",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "mark_mentorship_mission_part",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "apply_task_penalty",
     "objkind": "function",
@@ -151120,12 +152040,21 @@
     "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,"
    ]
   },
+  "scripts/db-tests/campanha-e-mentoria.sql": {
+   "path": "scripts/db-tests/campanha-e-mentoria.sql",
+   "lines": 267
+  },
   "scripts/db-tests/compra-da-loja.sql": {
    "path": "scripts/db-tests/compra-da-loja.sql",
    "lines": 35,
    "temporal": [
     "values ('33333333-3333-3333-3333-333333333333', 'Relampago 50%', 50, now() + interval '1 hour', 1, 0);"
    ]
+  },
+  "scripts/db-tests/esquema-campanha-e-mentoria.sql": {
+   "path": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+   "lines": 153,
+   "uses_service_role": true
   },
   "scripts/db-tests/esquema-forjas-criticas.sql": {
    "path": "scripts/db-tests/esquema-forjas-criticas.sql",
@@ -164397,9 +165326,6 @@
    ],
    "errors": [
     "Código inválido",
-    "Erro ao configurar 2FA",
-    "Erro ao desativar 2FA",
-    "Erro ao verificar código",
     "Sessão expirada. Entre novamente para continuar."
    ],
    "hooks": [
@@ -164725,7 +165651,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13474,
+   "lines": 13521,
    "exports": [
     "type Json",
     "type Database",
@@ -177222,7 +178148,7 @@
   },
   "src/services/mentorshipService.ts": {
    "path": "src/services/mentorshipService.ts",
-   "lines": 664,
+   "lines": 571,
    "exports": [
     "type MentorshipRequestType",
     "type MentorshipRequestStatus",
@@ -177288,31 +178214,7 @@
     },
     {
      "table": "mentorship_mission_progress",
-     "op": "insert,select"
-    },
-    {
-     "table": "mentorship_mission_progress",
-     "op": "select,update"
-    },
-    {
-     "table": "mentorship_mission_progress",
-     "op": "select,update"
-    },
-    {
-     "table": "mentorship_mission_progress",
-     "op": "select,update"
-    },
-    {
-     "table": "mentorship_mission_progress",
      "op": "select"
-    },
-    {
-     "table": "mentorship_pairs",
-     "op": "select"
-    },
-    {
-     "table": "mentorship_pairs",
-     "op": "update"
     },
     {
      "table": "mentorship_requests",
@@ -177351,17 +178253,11 @@
     "mentorship_pairs": [
      "apprentice_id",
      "id",
-     "mentor_id",
-     "total_missions_completed",
-     "total_xp_earned"
+     "mentor_id"
     ],
     "mentorship_mission_progress": [
-     "completed_by_apprentice",
-     "completed_by_mentor",
-     "id",
      "mission_id",
-     "pair_id",
-     "rewards_claimed"
+     "pair_id"
     ],
     "mentorship_requests": [
      "id",
@@ -177373,12 +178269,14 @@
      "id"
     ]
    },
+   "rpc": [
+    "mark_mentorship_mission_part"
+   ],
    "errors": [
     "Escolha a pessoa para quem enviar a solicitação.",
     "Esta solicitação não está mais pendente.",
     "Esta solicitação não foi direcionada a você.",
     "Mentor e mentorado precisam ser pessoas diferentes.",
-    "Missão não encontrada.",
     "Não foi possível criar a dupla de mentoria.",
     "Não foi possível criar a missão.",
     "Não foi possível enviar a solicitação.",
@@ -177434,26 +178332,6 @@
      "kind": "escreve"
     },
     {
-     "field": "role",
-     "value": "mentor",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "mentor",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "mentor",
-     "kind": "compara"
-    },
-    {
-     "field": "role",
-     "value": "mentor",
-     "kind": "compara"
-    },
-    {
      "field": "status",
      "value": "pending",
      "kind": "filtra"
@@ -177470,7 +178348,7 @@
     }
    ],
    "role_checks": [
-    "mentor"
+    "result"
    ],
    "pagination": [
     "30"
@@ -179548,7 +180426,7 @@
   },
   "src/services/salesCampaignsService.ts": {
    "path": "src/services/salesCampaignsService.ts",
-   "lines": 513,
+   "lines": 434,
    "exports": [
     "interface SalesCampaign",
     "interface CampaignParticipant",
@@ -179594,43 +180472,11 @@
     },
     {
      "table": "campaign_participants",
-     "op": "select,upsert"
-    },
-    {
-     "table": "campaign_participants",
-     "op": "upsert"
-    },
-    {
-     "table": "team_members",
      "op": "select"
-    },
-    {
-     "table": "profiles_public",
-     "op": "select"
-    },
-    {
-     "table": "campaign_participants",
-     "op": "upsert"
     },
     {
      "table": "notifications",
      "op": "insert"
-    },
-    {
-     "table": "campaign_participants",
-     "op": "select"
-    },
-    {
-     "table": "campaign_participants",
-     "op": "select,upsert"
-    },
-    {
-     "table": "campaign_progress_events",
-     "op": "insert"
-    },
-    {
-     "table": "campaign_participants",
-     "op": "update"
     },
     {
      "table": "notifications",
@@ -179652,7 +180498,6 @@
     ],
     "campaign_participants": [
      "campaign_id",
-     "id",
      "user_id"
     ],
     "profiles_public": [
@@ -179660,14 +180505,13 @@
      "display_name",
      "id",
      "level"
-    ],
-    "team_members": [
-     "department_id",
-     "user_id"
     ]
    },
    "rpc": [
-    "recalc_campaign_progress",
+    "accept_campaign_goal",
+    "bulk_enroll_campaign",
+    "decline_campaign_goal",
+    "log_campaign_progress",
     "user_wants_in_app_notification"
    ],
    "errors": [
@@ -179692,11 +180536,6 @@
     },
     {
      "field": "type",
-     "value": "proportional",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
      "value": "campaign_completed",
      "kind": "escreve"
     },
@@ -179715,9 +180554,6 @@
      "value": "campaign_milestone",
      "kind": "escreve"
     }
-   ],
-   "rule_comments": [
-    "Milestone notifications (25/50/75%) — disparadas apenas na transição"
    ]
   },
   "src/services/saudeDaNavegacaoService.ts": {
@@ -180647,79 +181483,28 @@
   },
   "src/services/twoFactorService.ts": {
    "path": "src/services/twoFactorService.ts",
-   "lines": 230,
+   "lines": 220,
    "exports": [
     "interface TwoFactorSettings",
     "interface TwoFactorSetupData",
+    "type TwoFactorFailure",
     "const twoFactorService"
    ],
-   "tables": [
+   "rpc": [
+    "two_factor_begin_setup",
+    "two_factor_confirm_setup",
+    "two_factor_disable",
+    "two_factor_status",
+    "two_factor_verify"
+   ],
+   "enums": [
     {
-     "table": "user_two_factor",
-     "op": "select"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "update"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "insert"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "select"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "update"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "select"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "update"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "update"
-    },
-    {
-     "table": "user_two_factor",
-     "op": "select"
+     "name": "TwoFactorFailure",
+     "values": "already_enabled | invalid_code | locked | reauth_required | not_configured | unknown"
     }
    ],
-   "table_cols": {
-    "user_two_factor": [
-     "backup_codes",
-     "created_at",
-     "id",
-     "is_enabled",
-     "totp_secret",
-     "updated_at",
-     "user_id",
-     "verified_at"
-    ]
-   },
-   "errors": [
-    "2FA não configurado."
-   ],
-   "calc_fns": [
-    {
-     "name": "generateSecret",
-     "params": "",
-     "body": "const secret = new OTPAuth.Secret({ size: 20 }); return secret.base32;"
-    },
-    {
-     "name": "generateBackupCodes",
-     "params": "count: number = 8",
-     "body": "const codes: string[] = []; const alfabeto = \"ABCDEFGHJKLMNPQRSTUVWXYZ23456789\"; while (codes.length < count) { const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); // Rejeicao: 320 nao e multiplo de 32, aceitar tudo enviesaria o sorteio. let codigo = \"\"; for (const byte of bytes) { if (byte >= 256 - (256 % alfabeto.length)) continue; codigo += alfabeto[byte % alfabeto.length]; if (codigo.length === 8) break; } if (codigo.length === 8 && !codes.includes(codigo)) codes.push(codigo); } …"
-    }
-   ],
-   "percents": [
-    "if (byte >= 256 - (256 % alfabeto.length)) continue;"
+   "rule_comments": [
+    "leitura de `user_two_factor` foi revogada coluna a coluna e toda validação de"
    ]
   },
   "src/services/userDevicesService.ts": {
@@ -187247,14 +188032,14 @@
   },
   "src/test/mentorshipService.test.ts": {
    "path": "src/test/mentorshipService.test.ts",
-   "lines": 300,
+   "lines": 318,
    "is_test": true,
    "tests": [
     "markMyPart",
+    "delega a gravação da parte e o crédito ao servidor",
     "não concede recompensa duas vezes para a mesma parte",
-    "usa o valor da missão do banco e não fecha a missão colaborativa com um lado só",
-    "liquida a missão e soma os totais da dupla quando todos os lados exigidos concluem",
-    "exige a missão real do banco antes de premiar",
+    "reporta a liquidação da missão decidida pelo servidor",
+    "propaga a recusa do servidor quando a missão não existe",
     "respondRequest",
     "quem pediu um mentor vira mentorado ao ter o pedido aceito",
     "quem se ofereceu para mentorar vira mentor ao ter o pedido aceito",
@@ -190174,25 +190959,22 @@
   },
   "src/test/salesCampaignsService.test.ts": {
    "path": "src/test/salesCampaignsService.test.ts",
-   "lines": 274,
+   "lines": 278,
    "is_test": true,
    "tests": [
     "salesCampaignsService",
     "progresso abaixo da meta não conclui nem premia",
-    "atingir a meta pela primeira vez credita XP e moedas e notifica",
-    "split_rule por unidade rende mais que o prêmio fixo",
-    "meta já concluída antes não credita recompensa de novo",
-    "cruzamento de 50% devolve o marco atingido e notifica",
-    "um salto grande dispara o primeiro marco cruzado",
+    "notifica o marco devolvido pelo servidor",
+    "atingir a meta notifica o prêmio creditado pelo servidor",
+    "meta já concluída antes não notifica de novo",
     "chegar a 100% não dispara marco, só a conclusão",
-    "preferência de notificação indisponível não bloqueia o aviso",
+    "erro da RPC de progresso é propagado",
     "usuário que desativou a notificação não recebe aviso",
-    "inscrição em massa usa o departamento e respeita quem desativou o aviso",
-    "campanha sem departamento alcança todos os perfis",
-    "departamento vazio não grava inscrição",
+    "inscrição em massa respeita quem desativou o aviso",
+    "campanha sem inscritos não notifica ninguém",
     "campanha inexistente não inscreve ninguém",
-    "aceitar a meta grava o alvo ajustado e limpa a recusa",
-    "recusar a meta registra a recusa e limpa o aceite",
+    "aceitar a meta delega o alvo ajustado à RPC",
+    "recusar a meta delega à RPC",
     "participantes trazem o perfil junto e lista vazia não consulta perfis",
     "erro na consulta de progresso é propagado em vez de sumir",
     "listar campanhas com falha devolve lista vazia em vez de estourar a tela"
@@ -191578,44 +192360,39 @@
   },
   "src/test/twoFactorService.test.ts": {
    "path": "src/test/twoFactorService.test.ts",
-   "lines": 306,
+   "lines": 230,
    "is_test": true,
    "tests": [
     "twoFactorService.getSettings",
-    "busca as configurações do usuário",
-    "não expõe segredo nem códigos de recuperação",
+    "lê o estado pela RPC do servidor, sem tocar na tabela",
     "sem configuração devolve null",
     "erro propaga com registro",
     "twoFactorService.setupTwoFactor",
-    "cria configuração nova desativada",
-    "atualiza a configuração existente, desativando até a verificação",
-    "gera 8 códigos de recuperação únicos de 8 caracteres",
-    "a URL do QR contém o emissor e o e-mail",
-    "gera segredos diferentes a cada chamada",
-    "erro ao gravar propaga",
+    "pede o segredo ao servidor e mapeia a resposta",
+    "2FA já ativo vira erro legível",
+    "erro de rede propaga",
     "twoFactorService.verifyAndEnable",
-    "aceita o código correto e ativa o 2FA",
-    "recusa código errado sem ativar",
-    "falha quando o 2FA nunca foi configurado",
-    "falha quando o segredo está vazio",
-    "erro ao ativar propaga",
+    "ativa quando o servidor confirma o código",
+    "código errado devolve false sem lançar",
+    "bloqueio por tentativas vira erro com o motivo",
+    "sem configuração vira erro em vez de liberar",
+    "erro de rede propaga",
     "twoFactorService.verifyToken",
     "sem 2FA ativo nega por padrão (ação sensível)",
     "sem 2FA ativo libera quando o fluxo é login por senha",
-    "sem registro nega por padrão e libera no login",
-    "aceita código TOTP válido",
-    "recusa código TOTP inválido",
-    "aceita código de recuperação ignorando maiúsculas/minúsculas",
-    "consome o código de recuperação depois do uso",
-    "o mesmo código de recuperação não serve duas vezes",
+    "aceita código válido",
+    "recusa código inválido e código de recuperação já usado",
+    "bloqueio nega",
     "erro de consulta nega e registra, sem lançar",
+    "normaliza espaços do código digitado",
     "twoFactorService.disable",
-    "desliga e limpa segredo e códigos",
-    "erro propaga",
+    "desliga sem enviar código quando a reautenticação já confirmou",
+    "envia o código quando informado",
+    "sem reautenticação recente exige confirmação de identidade",
+    "erro de rede propaga",
     "twoFactorService.isTwoFactorEnabled",
     "verdadeiro quando ativo",
     "falso quando desativado",
-    "falso quando não há registro",
     "erro de consulta assume desativado e registra"
    ]
   },
@@ -192864,13 +193641,19 @@
   },
   "src/test/unit-legado/twoFactor.test.ts": {
    "path": "src/test/unit-legado/twoFactor.test.ts",
-   "lines": 46,
+   "lines": 58,
    "is_test": true,
+   "errors": [
+    "o cliente não pode mais escrever em user_two_factor"
+   ],
+   "rule_comments": [
+    "* Guardas de fail-closed do 2FA no lado do cliente. A validação do código roda"
+   ],
    "tests": [
-    "twoFactorService.verifyToken",
+    "twoFactorService.verifyToken (fail-closed)",
     "libera o login quando a conta nao tem 2FA (padrao liberar)",
     "nega a reautenticacao quando a conta nao tem 2FA",
-    "nega quando a leitura da configuracao falha",
+    "nega quando a verificacao no servidor falha",
     "nega codigo errado em conta com 2FA ativo"
    ]
   },
@@ -198248,9 +199031,30 @@
    "path": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
    "lines": 7
   },
+  "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql": {
+   "path": "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql",
+   "lines": 28
+  },
   "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql": {
    "path": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
    "lines": 87,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261250000000_two_factor_no_servidor.sql": {
+   "path": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+   "lines": 404,
+   "temporal": [
+    "OR v_row.last_verified_at < now() - interval '5 minutes' THEN",
+    "WHEN coalesce(failed_attempts, 0) + 1 >= 5 THEN now() + interval '15 minutes'"
+   ]
+  },
+  "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql": {
+   "path": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+   "lines": 609,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
    "uses_service_role": true
   },
   "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql": {
@@ -198390,10 +199194,51 @@
   }
  },
  "git": {
-  "sha": "c0cbc67490530fe3022de83879be61aa0e5e42a7",
+  "sha": "a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a17fb21",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)",
+    "files": [
+     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
+     "scripts/db-tests/campanha-e-mentoria.sql",
+     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+     "src/integrations/supabase/types.ts",
+     "src/services/mentorshipService.ts",
+     "src/services/salesCampaignsService.ts",
+     "src/test/mentorshipService.test.ts",
+     "src/test/salesCampaignsService.test.ts",
+     "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
+    ]
+   },
+   {
+    "sha": "ab4cfef",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/hooks/useTwoFactor.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/twoFactorService.ts",
+     "src/test/twoFactorService.test.ts",
+     "src/test/unit-legado/twoFactor.test.ts",
+     "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
+    ]
+   },
+   {
+    "sha": "7cf87c1",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(cron): remove job fantasma update-profile-name-daily (#743)",
+    "files": [
+     "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql"
+    ]
+   },
    {
     "sha": "c0cbc67",
     "date": "2026-12-12",
@@ -198717,47 +199562,28 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "95e52dc",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(attendance): relogio do ponto digital em tempo real",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/AttendanceModule.tsx",
-     "src/test/attendanceModuleRelogioVivo.test.tsx"
-    ]
-   },
-   {
-    "sha": "d046e1a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(scripts): testes removem o banco junto com o container (#722)",
-    "files": [
-     "scripts/climate-sql-check/run.sh"
-    ]
-   },
-   {
-    "sha": "f7b2ce5",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/quiz/QuestionFormDialog.tsx",
-     "src/test/questionFormDialogDepartamento.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    17
+    15
    ],
    [
     "docs/estado/05-edge-functions.md",
     3
+   ],
+   [
+    "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
+    2
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
@@ -198772,63 +199598,51 @@
     2
    ],
    [
-    "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+    "scripts/db-tests/campanha-e-mentoria.sql",
     1
    ],
    [
-    "src/components/security/SecurityOverviewTab.tsx",
+    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
     1
    ],
    [
-    "src/components/shop/__tests__/ProductGridLoading.test.tsx",
+    "src/services/mentorshipService.ts",
     1
    ],
    [
-    "src/pages/SecurityDashboard.tsx",
+    "src/services/salesCampaignsService.ts",
     1
    ],
    [
-    "src/test/securityOverviewTelemetria.test.tsx",
+    "src/test/mentorshipService.test.ts",
     1
    ],
    [
-    "scripts/db-tests/esquema-segunda-leva.sql",
+    "src/test/salesCampaignsService.test.ts",
     1
    ],
    [
-    "scripts/db-tests/segunda-leva.sql",
+    "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
     1
    ],
    [
-    "src/hooks/useLoginLockout.ts",
+    "src/hooks/useTwoFactor.ts",
     1
    ],
    [
-    "src/test/useLoginLockout.test.ts",
+    "src/services/twoFactorService.ts",
     1
    ],
    [
-    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "src/test/twoFactorService.test.ts",
     1
    ],
    [
-    "ESTADO_ATUAL.md",
+    "src/test/unit-legado/twoFactor.test.ts",
     1
    ],
    [
-    "docs/agentes/mapa-repo.md",
-    1
-   ],
-   [
-    "docs/api/openapi.yaml",
-    1
-   ],
-   [
-    "src/components/security/SessionsPanel.tsx",
-    1
-   ],
-   [
-    "docs/agentes/banco.md",
+    "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
     1
    ]
   ]

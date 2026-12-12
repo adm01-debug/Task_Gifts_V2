@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 43,
+ "total": 45,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -174,9 +174,27 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/campanha-e-mentoria.sql",
+   "descricao": null,
+   "linhas": 267,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/compra-da-loja.sql",
    "descricao": null,
    "linhas": 35,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
+   "descricao": null,
+   "linhas": 153,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

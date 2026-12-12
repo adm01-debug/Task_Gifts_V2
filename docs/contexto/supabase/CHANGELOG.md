@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 12:07 UTC
+
+- **functions** alterado (21): `public._base32_decode(p_secret text)`, `public._totp_code(p_secret text, p_counter bigint)`, `public._totp_validate(p_secret text, p_code text, p_window integer)`, `public._two_factor_consume(p_uid uuid, p_code text)`, `public.accept_campaign_goal(p_campaign_id uuid, p_target numeric)`, `public.bulk_enroll_campaign(p_campaign_id uuid)`, `public.decline_campaign_goal(p_campaign_id uuid)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.log_campaign_progress(p_campaign_id uuid, p_delta numeric, p_user_id uuid, p_source text, p_reference_id uuid, p_note text)`, `public.mark_mentorship_mission_part(p_pair_id uuid, p_mission_id uuid)`, `public.onboarding_step_rewards()`, `public.recalc_campaign_progress(_campaign_id uuid)`, `public.recalc_campaign_progress_impl(_campaign_id uuid)`, `public.recalc_campaign_teams(_campaign_id uuid)`, `public.two_factor_begin_setup()`, `public.two_factor_confirm_setup(p_code text)`, `public.two_factor_disable(p_code text)`, `public.two_factor_status()`, `public.two_factor_verify(p_code text)`
+
 ## 2026-12-12 11:54 UTC
 
 - **colunas** adicionado (4): `public.user_two_factor.failed_attempts`, `public.user_two_factor.last_verified_at`, `public.user_two_factor.locked_until`, `public.user_two_factor.recovery_codes_hashed`

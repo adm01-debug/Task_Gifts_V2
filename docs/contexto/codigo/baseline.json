@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0cbc67490530fe3022de83879be61aa0e5e42a7",
+  "commit": "a17fb21cdb1c89c30b47a7eda8e1a9ff3b437800",
   "branch": "main",
-  "data_commit": "2026-12-12T08:42:00-03:00",
+  "data_commit": "2026-12-12T08:46:59-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a17fb21",
+    "data": "2026-12-12",
+    "assunto": "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)"
+   },
+   {
+    "sha": "ab4cfef",
+    "data": "2026-12-12",
+    "assunto": "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)"
+   },
+   {
+    "sha": "7cf87c1",
+    "data": "2026-12-12",
+    "assunto": "fix(cron): remove job fantasma update-profile-name-daily (#743)"
+   },
    {
     "sha": "c0cbc67",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "bb4a51b",
     "data": "2026-12-11",
     "assunto": "fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)"
-   },
-   {
-    "sha": "8fd16fd",
-    "data": "2026-12-11",
-    "assunto": "fix(admin): CelebrationManager envia recompensa digitada + doc Admin/BI atualizada (#730)"
-   },
-   {
-    "sha": "e8e054f",
-    "data": "2026-12-11",
-    "assunto": "fix(admin): PermissionsManager reverte toggle quando mutation falha (#729)"
-   },
-   {
-    "sha": "c0a7cf1",
-    "data": "2026-12-11",
-    "assunto": "fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)"
    }
   ],
-  "arquivos_mudados_7d": 976,
+  "arquivos_mudados_7d": 979,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -152,12 +152,12 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 35
+    "pasta": "docs/estado/03-hooks-services-lib.md",
+    "mudancas": 34
    },
    {
-    "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 33
+    "pasta": "src/components/mobile",
+    "mudancas": 34
    },
    {
     "pasta": "src/components/security",
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/engagement",
@@ -188,11 +188,11 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 21
+    "pasta": "src/components/campaigns",
+    "mudancas": 19
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "src/components/sidebar",
     "mudancas": 19
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/App.tsx",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/trackEventos.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/main.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/AdminPanel.tsx",
     "mudancas": 7
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2230,
+  "arquivos_total": 2235,
   "arquivos_codigo": 1734,
-  "linhas_codigo": 304105,
+  "linhas_codigo": 303928,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 353,
+  "migrations": 356,
   "cron_jobs": 42,
   "testes": 593,
   "workflows": 7,
-  "scripts": 43,
+  "scripts": 45,
   "docs_md": 68
  },
  "por_pasta": {
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13530
+   "linhas": 13577
   },
   "src/lib": {
    "arquivos": 150,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 24048
+   "linhas": 23866
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 564,
-   "linhas": 70650
+   "linhas": 70608
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13474
+   "linhas": 13521
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -533,10 +533,6 @@
    "linhas": 705
   },
   {
-   "arquivo": "src/services/mentorshipService.ts",
-   "linhas": 664
-  },
-  {
    "arquivo": "src/components/ui/sidebar.tsx",
    "linhas": 644
   },
@@ -565,17 +561,21 @@
    "linhas": 579
   },
   {
+   "arquivo": "src/services/mentorshipService.ts",
+   "linhas": 571
+  },
+  {
    "arquivo": "src/pages/IncidentMetrics.tsx",
    "linhas": 569
   }
  ],
  "qualidade": {
-  "any": 1461,
+  "any": 1450,
   "console_log": 86,
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 35
+  "arquivos_acima_500_linhas": 34
  },
  "todos": [
   {
@@ -636,7 +636,8 @@
    "roles",
    "security_alerts",
    "shop_purchases",
-   "trail_modules"
+   "trail_modules",
+   "user_two_factor"
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [

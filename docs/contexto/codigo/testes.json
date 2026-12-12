@@ -2738,7 +2738,7 @@
   {
    "arquivo": "src/test/mentorshipService.test.ts",
    "tipo": "unit",
-   "linhas": 300,
+   "linhas": 318,
    "testa": [
     "src/services/mentorshipService.ts"
    ],
@@ -4040,11 +4040,11 @@
   {
    "arquivo": "src/test/salesCampaignsService.test.ts",
    "tipo": "unit",
-   "linhas": 274,
+   "linhas": 278,
    "testa": [
     "src/services/salesCampaignsService.ts"
    ],
-   "casos": 18
+   "casos": 15
   },
   {
    "arquivo": "src/test/salvarCriarOutro151.test.tsx",
@@ -4793,11 +4793,11 @@
   {
    "arquivo": "src/test/twoFactorService.test.ts",
    "tipo": "unit",
-   "linhas": 306,
+   "linhas": 230,
    "testa": [
     "src/services/twoFactorService.ts"
    ],
-   "casos": 30
+   "casos": 25
   },
   {
    "arquivo": "src/test/uiLibraryContracts.test.tsx",
@@ -5011,7 +5011,7 @@
   {
    "arquivo": "src/test/unit-legado/twoFactor.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 58,
    "testa": [
     "src/services/twoFactorService.ts"
    ],
