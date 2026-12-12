@@ -78,7 +78,7 @@ export function FlowFunnelCard() {
             variant="error"
             title="Não foi possível carregar o funil"
             description="A leitura de ux_flow_events falhou. Tente novamente."
-            action={{ label: isFetching ? "Carregando..." : "Tentar novamente", onClick: () => void refetch() }}
+            action={{ label: isFetching ? "Carregando…" : "Tentar novamente", onClick: () => void refetch() }}
             compact
           />
         ) : iniciados === 0 ? (
