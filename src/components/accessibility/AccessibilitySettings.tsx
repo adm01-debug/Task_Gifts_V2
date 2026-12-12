@@ -9,7 +9,8 @@ import {
   Vibrate,
   RotateCcw,
   Hand,
-  Keyboard
+  Keyboard,
+  Megaphone
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -69,6 +70,13 @@ export const AccessibilitySettings = memo(function AccessibilitySettings({
           label: "Alto contraste",
           description: "Aumenta o contraste entre cores",
           icon: <Eye className="h-4 w-4" />,
+          type: "toggle" as const,
+        },
+        {
+          id: "screenReaderMode",
+          label: "Modo leitor de tela",
+          description: "Mostra na tela os rótulos que hoje só o leitor de tela anuncia e pausa animações decorativas",
+          icon: <Megaphone className="h-4 w-4" />,
           type: "toggle" as const,
         },
         {

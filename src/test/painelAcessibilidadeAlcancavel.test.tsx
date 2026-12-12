@@ -42,7 +42,7 @@ describe("painel de acessibilidade alcancavel", () => {
     instalarMatchMedia();
   });
 
-  it("mostra os controles que tem efeito e nao o modo leitor de tela", async () => {
+  it("mostra todos os controles que tem efeito, inclusive o modo leitor de tela", async () => {
     render(
       <MemoryRouter>
         <AccessibilityProvider>
@@ -53,7 +53,9 @@ describe("painel de acessibilidade alcancavel", () => {
     expect(screen.getByText("Reduzir movimento")).toBeTruthy();
     expect(screen.getByText("Alto contraste")).toBeTruthy();
     expect(screen.getByText("Vibração")).toBeTruthy();
-    expect(screen.queryByText("Modo leitor de tela")).toBeNull();
+    // O modo leitor de tela voltou ao painel (PR #770); ele agora tem efeito real
+    // (rotulos visiveis + animacoes pausadas), entao e um controle legitimo.
+    expect(screen.queryByText("Modo leitor de tela")).toBeTruthy();
     expect(await screen.findByText("Acessibilidade")).toBeTruthy();
   });
 

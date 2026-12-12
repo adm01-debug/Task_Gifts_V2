@@ -10,6 +10,33 @@
   scroll-behavior: auto !important;
 }
 
+/* Screen reader mode — a classe é aplicada pelo AccessibilityProvider
+   (`AccessibilityProvider.tsx:161-165`). Sem regra aqui ela não fazia nada.
+   Efeito: (1) rótulos que existiam só para tecnologia assistiva passam a
+   aparecer na tela, para quem usa leitor casar o que ouve com o que vê;
+   (2) animações decorativas param, para o texto não mudar enquanto está
+   sendo lido. */
+.screen-reader-mode .sr-only:not(:focus):not(:focus-within) {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  padding: inherit !important;
+  margin: inherit !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  white-space: normal !important;
+}
+
+.screen-reader-mode *,
+.screen-reader-mode *::before,
+.screen-reader-mode *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* High Contrast Mode — só tokens, sem `filter` (ele vira bloco de contenção
    e desalinha barra inferior, modais e sidebar fixos). Todas as razões
    abaixo passam de 7:1 (WCAG 2.2 SC 1.4.6). */
