@@ -168,11 +168,14 @@ Os percentuais do documento executivo são **% de unidades**, não % de arquivos
 |---|---|---|
 | `warAutoHooks`, `bossAutoHooks`, `campaignTeamSplitRevert`, `bossAlerts`, `auctionEngine`, `cardPackNotifications` | 1 cada | 0 |
 | `cardPackTriggers`, `pushOutbox` | 2 cada | `pushOutbox`: 1 |
-| `exportReports` | **0** | **0** |
+| `exportReports` | 2 | **3 páginas** (`EngagementReports`, `BIDashboard`, `ManagerDashboard`) |
 
-**Correção:** a formulação certa é *"sem caminho de execução **em produção**"*. Consequência
-prática para o item 7 dos próximos passos: **apagar esses módulos quebra 8 arquivos de teste**. Só
-`exportReports.ts` (537 linhas) é removível sem efeito colateral.
+**Correção:** a formulação certa é *"sem caminho de execução **em produção**"* — exceto
+`exportReports.ts`, que **está em produção** via `exportReport` em três telas (revalidado 2026-12-13).
+Consequência prática para o item 7 dos próximos passos: **apagar esses módulos quebra 8 arquivos de teste**
+e, no caso de `exportReports`, quebra os três botões de exportar.
+`exportReports.ts` **não é removível**; do que sobra sem consumidor nele, apenas
+`createTeamPerformanceReport` e `createEngagementReport`.
 
 ### 5.2 Diagnóstico de clima "inalcançável por design" — EXAGERADO
 
