@@ -2,7 +2,16 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { moodTrackerService, MoodInsert } from "@/services/moodTrackerService";
 import { toast } from "@/components/ui/sonner";
 
-export function useMoodTracker() {
+type OpcoesMoodTracker = {
+  /** Janela do historico pessoal, em dias (default 30). */
+  diasHistorico?: number;
+  /** Janela das estatisticas de equipe e do humor medio, em dias (default 7). */
+  diasEquipe?: number;
+};
+
+export function useMoodTracker(opcoes: OpcoesMoodTracker = {}) {
+  const diasHistorico = opcoes.diasHistorico ?? 30;
+  const diasEquipe = opcoes.diasEquipe ?? 7;
   const queryClient = useQueryClient();
 
   const todayMoodQuery = useQuery({
@@ -11,18 +20,18 @@ export function useMoodTracker() {
   });
 
   const historyQuery = useQuery({
-    queryKey: ["mood", "history"],
-    queryFn: () => moodTrackerService.getMyMoodHistory(30),
+    queryKey: ["mood", "history", diasHistorico],
+    queryFn: () => moodTrackerService.getMyMoodHistory(diasHistorico),
   });
 
   const averageMoodQuery = useQuery({
-    queryKey: ["mood", "average"],
-    queryFn: () => moodTrackerService.getAverageMood(7),
+    queryKey: ["mood", "average", diasEquipe],
+    queryFn: () => moodTrackerService.getAverageMood(diasEquipe),
   });
 
   const teamStatsQuery = useQuery({
-    queryKey: ["mood", "team-stats"],
-    queryFn: () => moodTrackerService.getTeamMoodStats(undefined, 7),
+    queryKey: ["mood", "team-stats", diasEquipe],
+    queryFn: () => moodTrackerService.getTeamMoodStats(undefined, diasEquipe),
   });
 
   const submitMoodMutation = useMutation({
