@@ -340,6 +340,16 @@ teste algum.**
 
 ---
 
+## Fila do Actions (medido em 2026-12-12, 20:35Z)
+
+Depois dos merges das PRs #785/#786 a fila ficou entupida: na medição havia **9 runs em `queued`, 4 em `pending` e 1 em `in_progress`**, entre eles os `Deploy Edge Functions` dos dois merges e o `CI`/`Automação local` do merge da #786. O último run completo era `Edge Functions (Deno)` (`49022225564`, 20:26Z). Um `db-migrate.yml mode=check` disparado à mão com `gh workflow run` entrou em `queued` e não executou em 13 minutos de observação; as migrations dessa rodada foram aplicadas por `psql` e registradas no ledger manualmente por isso.
+
+Há também um **run fantasma**: `Deploy Edge Functions` (`44626029721`, `workflow_dispatch`) está `queued` desde **2026-11-19T22:10:28Z** — quase um mês parado, de um disparo manual antigo.
+
+Infra: `GET /repos/adm01-debug/Task_Gifts_V2/actions/runners` devolve `total_count = 0` (sem self-hosted runner), e `GET /users/adm01-debug/settings/billing/actions` responde **404** com o token atual — não é possível provar daqui se é limite de minutos do plano ou fila lenta do lado do GitHub.
+
+**Efeito no negócio:** o `db-migrate` e o `Deploy Edge Functions` automáticos não entregam o que o merge promete. As migrations desta rodada só entraram porque foram aplicadas por `psql`; as edge functions em produção estão na versão que subiu por `supabase functions deploy` em rodadas anteriores. Quem confiar no verde da CI pós-merge está confiando em nada.
+
 ## Estado de verificação
 
 | Verificação | Status |

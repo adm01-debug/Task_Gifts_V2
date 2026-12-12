@@ -39,6 +39,22 @@ de outro agente) ou **registrar como superado** (o autor já substituiu). Nada f
 | `utils/formatters.ts` | `formatCurrency` não existe em `lib/format.ts` e não tem consumidor (a Loja formata moeda por conta própria); `formatNumber`/`formatDate` duplicam `lib/format.ts` com assinatura diferente |
 | `utils/validators.ts` | `isValidEmail`/`isStrongPassword` duplicam o que `lib/validations.ts` faz com zod |
 
+## Decisões tomadas em 2026-12-12 (varredura exaustiva)
+
+O dono autorizou a decisão de engenharia. Os sete itens acima saíram de "pendente"
+para "decidido", **sem apagar nenhum arquivo**:
+
+| Arquivo | Decisão | Base medida |
+| --- | --- | --- |
+| `hooks/useViewTransition.ts` | **Não adotar por ora** — mantido no repo | `App.tsx:248-274` já tem transição de entrada por rota (`PageTransition` + `RotasBase key={location.pathname}`) e a decisão da etapa 53 é explícita no comentário: "sem AnimatePresence/mode='wait'". Trocar a transição global muda a sensação de uso do app inteiro — fica para uma rodada de UI com o dono |
+| `components/rbac/AccessControl.tsx` | **Não adotar por ora** — mantido | `rbac/ProtectedRoute.tsx:127` é o único consumidor de `canAccess` em produção (`git grep -c "canAccess(" src` = 4: 1 em `ProtectedRoute`, 3 em teste). Esconder botão por papel é escolha tela a tela, não decisão de código |
+| `components/dashboard/DashboardTabs.tsx` | **Superado** | o produto navega por rotas (`Sidebar` + `react-router`); nenhuma página lê `dashboard_active_tab` |
+| `components/mobile/MobileHidingHeader.tsx` | **Superado** | `dashboard/DashboardHeader.tsx` já faz hide-on-scroll e as telas mobile usam `navigation/PageShell.tsx` |
+| `constants/texts.ts` | **Superado** | i18n de dashboard sem consumidor; o app não tem seletor de idioma |
+| `utils/formatters.ts` | **Superado** | `formatNumber`/`formatDate` duplicam `lib/format.ts` com assinatura diferente; `formatCurrency` não tem consumidor |
+| `utils/validators.ts` | **Superado** | `isValidEmail`/`isStrongPassword` duplicam `lib/validations.ts` (zod) |
+| `components/ui/micro-interactions.tsx` | **Mantido como biblioteca** | 12 primitivos prontos; adotar em massa muda a sensação do produto — decisão estética do dono, não pendência técnica |
+
 ## Primitivos de UI e stories
 
 `components/ui/` tem 12 arquivos sem nenhum import: `aspect-ratio`, `carousel`,
