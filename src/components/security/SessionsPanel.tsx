@@ -75,7 +75,9 @@ export function SessionsPanel() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Sessão encerrada");
+      toast.success("Sessão marcada como encerrada no registro", {
+        description: "É auditoria: o token já emitido continua válido até expirar.",
+      });
       queryClient.invalidateQueries({ queryKey: ["session-logs"] });
       queryClient.invalidateQueries({ queryKey: ["security-stats"] });
     },
@@ -97,7 +99,9 @@ export function SessionsPanel() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Todas as sessões foram encerradas");
+      toast.success("Sessões dos outros usuários marcadas como encerradas no registro", {
+        description: "É auditoria: os tokens já emitidos continuam válidos até expirarem.",
+      });
       queryClient.invalidateQueries({ queryKey: ["session-logs"] });
       queryClient.invalidateQueries({ queryKey: ["security-stats"] });
     },
@@ -174,17 +178,19 @@ export function SessionsPanel() {
                 <AlertDialogHeader>
                   <AlertDialogTitle>Encerrar as sessões ativas dos outros usuários?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    Isso encerra {activeSessions.filter((s) => s.user_id !== user?.id).length}{" "}
+                    Encerrar aqui é auditoria: marca{" "}
+                    {activeSessions.filter((s) => s.user_id !== user?.id).length}{" "}
                     {activeSessions.filter((s) => s.user_id !== user?.id).length === 1
-                      ? "sessão registrada"
-                      : "sessões registradas"}{" "}
-                    de outros usuários. A sua própria sessão é mantida.
+                      ? "sessão registrada como encerrada"
+                      : "sessões registradas como encerradas"}{" "}
+                    de outros usuários, sem revogar o token já emitido a eles (continua válido até
+                    expirar). A sua própria sessão é mantida.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancelar</AlertDialogCancel>
                   <AlertDialogAction onClick={() => terminateAllMutation.mutate()}>
-                    Encerrar
+                    Marcar como encerradas
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>
@@ -260,7 +266,7 @@ export function SessionsPanel() {
                             variant="ghost"
                             size="icon"
                             onClick={() => terminateMutation.mutate(session.id)}
-                            aria-label="Encerrar sessão"
+                            aria-label="Marcar sessão como encerrada no registro"
                             disabled={terminateMutation.isPending}
                           >
                             <LogOut className="w-4 h-4 text-destructive" />
