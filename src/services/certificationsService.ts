@@ -323,37 +323,45 @@ export const certificationsService = {
           : { data: [] as { id: string; display_name: string | null }[] };
         const displayNameById = new Map((memberProfiles || []).map(p => [p.id, p.display_name]));
 
-    // Get mandatory certifications count
-    const { count: mandatoryCount } = await supabase
+    // Listas fixas: uma consulta cada, em vez de refazer as duas por membro.
+    const { data: mandatoryCerts } = await supabase
       .from('certifications')
-      .select('*', { count: 'exact', head: true })
+      .select('id')
       .eq('is_mandatory', true);
+    const mandatoryIds = (mandatoryCerts || []).map(c => c.id);
+
+    const { data: teamCerts, error: certsError } = memberIds.length
+      ? await supabase
+          .from('user_certifications')
+          .select('user_id, status, certification_id')
+          .in('user_id', memberIds)
+      : { data: [] as { user_id: string; status: string; certification_id: string }[], error: null };
+
+    if (certsError) throw certsError;
+
+    const certsByUser = new Map<string, { status: string; certification_id: string }[]>();
+    for (const uc of teamCerts || []) {
+      const lista = certsByUser.get(uc.user_id);
+      if (lista) lista.push(uc);
+      else certsByUser.set(uc.user_id, [uc]);
+    }
 
     const results = [];
 
     for (const member of teamMembers || []) {
-      const { data: userCerts } = await supabase
-        .from('user_certifications')
-        .select('status, certification_id')
-        .eq('user_id', member.user_id);
+      const userCerts = certsByUser.get(member.user_id) || [];
 
-      const activeCerts = userCerts?.filter(c => c.status === 'active') || [];
-      const expiringCerts = userCerts?.filter(c => c.status === 'expiring_soon') || [];
-      const expiredCerts = userCerts?.filter(c => c.status === 'expired') || [];
+      const activeCerts = userCerts.filter(c => c.status === 'active');
+      const expiringCerts = userCerts.filter(c => c.status === 'expiring_soon');
+      const expiredCerts = userCerts.filter(c => c.status === 'expired');
 
-      // Get mandatory certs the user has
-      const { data: mandatoryCerts } = await supabase
-        .from('certifications')
-        .select('id')
-        .eq('is_mandatory', true);
-
-      const userCertIds = new Set(userCerts?.map(c => c.certification_id) || []);
-      const mandatoryMissing = mandatoryCerts?.filter(c => !userCertIds.has(c.id)).length || 0;
+      const userCertIds = new Set(userCerts.map(c => c.certification_id));
+      const mandatoryMissing = mandatoryIds.filter(id => !userCertIds.has(id)).length;
 
       results.push({
         userId: member.user_id,
         displayName: displayNameById.get(member.user_id) || 'Usuário',
-        totalCertifications: userCerts?.length || 0,
+        totalCertifications: userCerts.length,
         activeCertifications: activeCerts.length,
         expiringCertifications: expiringCerts.length,
         expiredCertifications: expiredCerts.length,
