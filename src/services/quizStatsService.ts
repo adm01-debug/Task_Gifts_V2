@@ -22,26 +22,21 @@ export interface CategoryStats {
 }
 
 export const quizStatsService = {
+  // O acerto e decidido pela RPC: a tabela nao aceita INSERT do cliente, entao
+  // gravar aqui direto falhava em silencio e as estatisticas ficavam vazias.
   async recordAnswer(data: {
     question_id: string;
     selected_option_id?: string;
-    is_correct: boolean;
     time_spent_ms?: number;
   }): Promise<QuizAnswer | null> {
     const user = await usuarioDaSessao();
     if (!user) return null;
 
-    const { data: answer, error } = await supabase
-      .from('quiz_answers')
-      .insert({
-        user_id: user.id,
-        question_id: data.question_id,
-        selected_option_id: data.selected_option_id || null,
-        is_correct: data.is_correct,
-         time_spent_ms: data.time_spent_ms ?? 0,
-      })
-      .select()
-      .single();
+    const { data: answer, error } = await supabase.rpc('quiz_registrar_resposta', {
+      p_question_id: data.question_id,
+      p_option_id: data.selected_option_id || null,
+      p_time_spent_ms: data.time_spent_ms ?? 0,
+    });
 
     if (error) {
       logger.apiError('recordAnswer', error, 'quizStatsService');

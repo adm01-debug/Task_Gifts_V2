@@ -64,7 +64,7 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
       const result = await quizPlayService.gradeAnswer(currentQuestion.id, selectedOption);
       setCorrectOptionId(result.correct_option_id);
       setIsRevealed(true);
-      recordAnswer.mutate({ question_id: currentQuestion.id, selected_option_id: selectedOption, is_correct: result.is_correct, time_spent_ms: Date.now() - questionStartTime.current });
+      recordAnswer.mutate({ question_id: currentQuestion.id, selected_option_id: selectedOption, time_spent_ms: Date.now() - questionStartTime.current });
       if (result.is_correct) confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 }, colors: ['#fbbf24', '#f59e0b', '#d97706'] });
     } catch (err: unknown) {
       logger.apiError("grade_quiz_answer", err, "MillionaireQuiz");

@@ -209,7 +209,6 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
     recordAnswer.mutate({
       question_id: currentQuestion.id,
       selected_option_id: optionId,
-      is_correct: isCorrect,
       time_spent_ms: timeSpent,
     });
 

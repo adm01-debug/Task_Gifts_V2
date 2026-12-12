@@ -4,7 +4,7 @@ type Res = { data: unknown; error: unknown };
 const ok = (data: unknown): Res => ({ data, error: null });
 
 const db = vi.hoisted(() => {
-  const state = { rows: new Map<string, unknown>(), rpc: new Map<string, unknown>(), inserted: [] as unknown[] };
+  const state = { rows: new Map<string, unknown>(), rpc: new Map<string, unknown>(), inserted: [] as unknown[], rpcCalls: [] as { fn: string; args: unknown }[] };
   const builder = (table: string) => {
     const b = {
       select: () => b,
@@ -25,9 +25,12 @@ const db = vi.hoisted(() => {
     state,
     set: (t: string, r: unknown) => state.rows.set(t, r),
     setRpc: (fn: string, r: unknown) => state.rpc.set(fn, r),
-    reset: () => { state.rows.clear(); state.rpc.clear(); state.inserted.length = 0; },
+    reset: () => { state.rows.clear(); state.rpc.clear(); state.inserted.length = 0; state.rpcCalls.length = 0; },
     from: vi.fn((t: string) => builder(t)),
-    rpc: vi.fn(async (fn: string) => state.rpc.get(fn) ?? ok(null)),
+    rpc: vi.fn(async (fn: string, args?: unknown) => {
+      state.rpcCalls.push({ fn, args });
+      return state.rpc.get(fn) ?? ok(null);
+    }),
     user: { current: { id: "u1" } as { id: string } | null },
   };
 });
@@ -54,23 +57,32 @@ describe("quizStatsService", () => {
   it("não grava resposta sem sessão", async () => {
     db.user.current = null;
     await expect(
-      quizStatsService.recordAnswer({ question_id: "q1", is_correct: true }),
+      quizStatsService.recordAnswer({ question_id: "q1" }),
     ).resolves.toBeNull();
+    expect(db.state.rpcCalls).toEqual([]);
+  });
+
+  it("grava pela RPC que decide o acerto no servidor, sem mandar is_correct", async () => {
+    db.setRpc("quiz_registrar_resposta", ok({ id: "a1", is_correct: true }));
+    await quizStatsService.recordAnswer({ question_id: "q1", selected_option_id: "o2", time_spent_ms: 4200 });
+    expect(db.state.rpcCalls).toEqual([{
+      fn: "quiz_registrar_resposta",
+      args: { p_question_id: "q1", p_option_id: "o2", p_time_spent_ms: 4200 },
+    }]);
     expect(db.state.inserted).toEqual([]);
   });
 
   it("grava o tempo como zero quando não informado e a opção como nula", async () => {
-    db.set("quiz_answers", ok({ id: "a1", is_correct: true }));
-    await quizStatsService.recordAnswer({ question_id: "q1", is_correct: true });
-    expect(db.state.inserted[0]).toMatchObject({
-      table: "quiz_answers",
-      payload: { user_id: "u1", question_id: "q1", selected_option_id: null, time_spent_ms: 0 },
+    db.setRpc("quiz_registrar_resposta", ok({ id: "a1", is_correct: false }));
+    await quizStatsService.recordAnswer({ question_id: "q1" });
+    expect(db.state.rpcCalls[0].args).toEqual({
+      p_question_id: "q1", p_option_id: null, p_time_spent_ms: 0,
     });
   });
 
   it("devolve null em vez de estourar quando a gravação falha", async () => {
-    db.set("quiz_answers", { data: null, error: { message: "rls" } });
-    await expect(quizStatsService.recordAnswer({ question_id: "q1", is_correct: false })).resolves.toBeNull();
+    db.setRpc("quiz_registrar_resposta", { data: null, error: { message: "sessao ausente" } });
+    await expect(quizStatsService.recordAnswer({ question_id: "q1", selected_option_id: "o1" })).resolves.toBeNull();
   });
 
   it("converte os números do banco em número mesmo vindo como texto", async () => {
