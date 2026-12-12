@@ -18,15 +18,20 @@ interface SecurityOverviewTabProps {
   devicesLoading: boolean;
   stats: { active_sessions?: number; unresolved_alerts?: number; failed_logins?: number; rate_limit_violations?: number; blocked_ips?: number } | undefined;
   statsLoading: boolean;
+  /** `get_security_stats` falhou: zero não é medição, é ausência de dado. */
+  statsError?: boolean;
   deviceAlerts: Array<{ id: string; user_agent: string | null; ip_address: unknown; created_at: string; is_acknowledged: boolean }> | undefined;
   setActiveTab: (tab: string) => void;
 }
 
 export function SecurityOverviewTab({
-  securityScore, is2FAEnabled, is2FALoading, hasPasskeys, devices, devicesLoading, stats, statsLoading, deviceAlerts, setActiveTab,
+  securityScore, is2FAEnabled, is2FALoading, hasPasskeys, devices, devicesLoading, stats, statsLoading, statsError, deviceAlerts, setActiveTab,
 }: SecurityOverviewTabProps) {
   const getScoreColor = (score: number) => score >= 80 ? "text-success" : score >= 60 ? "text-warning-strong" : "text-destructive";
   const getScoreLabel = (score: number) => score >= 80 ? "Excelente" : score >= 60 ? "Bom" : score >= 40 ? "Regular" : "Crítico";
+  // Sem resposta da RPC o cartão diz "indisponível" em vez de "0 online"/"Nenhum
+  // pendente": zero inventado esconde telemetria quebrada como se estivesse tudo bem.
+  const semTelemetria = <span className="text-muted-foreground" title="Não foi possível consultar as estatísticas">Indisponível</span>;
 
   return (
     <>
@@ -69,12 +74,12 @@ export function SecurityOverviewTab({
               <div className="p-4 rounded-lg border bg-card">
                 <div className="flex items-center gap-2 mb-2"><div className="p-2 rounded-full bg-purple-500/10"><Users className="w-4 h-4 text-purple-500" /></div></div>
                 <p className="text-sm font-medium">Sessões ativas</p>
-                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : `${stats?.active_sessions || 0} online`}</p>
+                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : statsError || !stats ? semTelemetria : `${stats.active_sessions || 0} online`}</p>
               </div>
               <div className="p-4 rounded-lg border bg-card">
                 <div className="flex items-center gap-2 mb-2"><div className={`p-2 rounded-full ${stats?.unresolved_alerts ? 'bg-destructive/10' : 'bg-success/10'}`}><AlertTriangle className={`w-4 h-4 ${stats?.unresolved_alerts ? 'text-destructive' : 'text-success'}`} /></div></div>
                 <p className="text-sm font-medium">Alertas</p>
-                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : stats?.unresolved_alerts ? <span className="text-destructive">{stats.unresolved_alerts} pendentes</span> : <span className="text-success">Nenhum pendente</span>}</p>
+                <p className="text-xs text-muted-foreground">{statsLoading ? <Skeleton className="h-4 w-16" /> : statsError || !stats ? semTelemetria : stats.unresolved_alerts ? <span className="text-destructive">{stats.unresolved_alerts} pendentes</span> : <span className="text-success">Nenhum pendente</span>}</p>
               </div>
             </div>
           </CardContent>
@@ -156,7 +161,7 @@ export function SecurityOverviewTab({
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm text-muted-foreground">{item.label}</p>
-                  <p className="text-2xl font-bold">{statsLoading ? <Skeleton className="h-8 w-16" /> : item.value || 0}</p>
+                  <p className="text-2xl font-bold">{statsLoading ? <Skeleton className="h-8 w-16" /> : statsError || !stats ? <span className="text-base text-muted-foreground">—</span> : item.value || 0}</p>
                 </div>
                 {item.icon}
               </div>
