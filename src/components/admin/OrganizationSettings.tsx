@@ -12,7 +12,7 @@ import { useOrganization } from "@/hooks/useOrganization";
 import { useUrlDoArquivo } from "@/hooks/useArquivoDaOrganizacao";
 import { useAuth } from "@/hooks/useAuth";
 import { organizationService, type OrganizationUpdate } from "@/services/organizationService";
-import { getContrastRatio, hexToHslString, toHexColor } from "@/utils/colorContrast";
+import { getContrastRatio, hexToHslString, meetsWCAG_AA, toHexColor } from "@/utils/colorContrast";
 
 function ColorField({
   label,
@@ -72,7 +72,8 @@ export function OrganizationSettings() {
   }, [org]);
 
   const contrast = getContrastRatio(primary, "#ffffff");
-  const wcagOk = contrast >= 4.5;
+  // Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra.
+  const wcagOk = meetsWCAG_AA(primary, "#ffffff");
 
   // Etapa 123: o campo inválido recebe a mensagem ao lado e o foco, em vez de só um toast.
   const [erroCampo, setErroCampo] = useState<{ campo: "dominio" | "cor"; mensagem: string } | null>(null);
