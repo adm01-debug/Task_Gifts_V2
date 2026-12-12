@@ -48,12 +48,14 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
 
       <StaggeredItemLeft>
         <SectionErrorBoundary sectionName="Desafios Semanais">
-          <AutoChallengesWidget />
+          <div data-tour="daily-challenges">
+            <AutoChallengesWidget />
+          </div>
         </SectionErrorBoundary>
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid md:grid-cols-2 gap-4 md:gap-6" data-tour="quests">
           <SectionErrorBoundary sectionName="Quests Diárias">
             <DailyQuestsLazy />
           </SectionErrorBoundary>

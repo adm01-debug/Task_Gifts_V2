@@ -19,7 +19,7 @@ import { AtualizacaoDoApp } from "@/components/AtualizacaoDoApp";
 import { MobileBottomNav, NetworkStatusBar } from "@/components/mobile";
 import { ScrollToTopFABDaRota, AppShellSkeleton, IndicadorAtrasado } from "@/components/navigation";
 import { SkipLinks, useAccessibilityOpcoes } from "@/components/accessibility";
-import { TourSpotlight, TourLauncher } from "@/components/onboarding";
+import { TourSpotlight, TourLauncher, ToursPadraoRegistrar } from "@/components/onboarding";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FloatingCommandHint } from "@/components/ui/command-trigger";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -401,6 +401,7 @@ function Rotas() {
           <KeyboardShortcutsHelp />
           <CommandPalette />
           <FloatingCommandHint />
+          <ToursPadraoRegistrar />
           <TourSpotlight />
           <TourLauncher />
           <MobileGlobalComponents />

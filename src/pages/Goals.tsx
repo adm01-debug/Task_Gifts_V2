@@ -121,7 +121,7 @@ export default function Goals() {
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6" data-tour="goals-header">
             <div className="flex items-center gap-3">
               <div className="p-3 rounded-2xl bg-primary shadow-[0_0_20px_rgba(var(--primary),0.3)]">
                 <Target className="h-6 w-6 text-white" />
@@ -134,7 +134,7 @@ export default function Goals() {
 
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button className="h-14 px-8 rounded-2xl font-black uppercase tracking-[0.3em] text-caption bg-white text-black hover:bg-zinc-200 shadow-2xl transition-all hover:scale-105 active:scale-95">
+                <Button data-tour="create-goal-btn" className="h-14 px-8 rounded-2xl font-black uppercase tracking-[0.3em] text-caption bg-white text-black hover:bg-zinc-200 shadow-2xl transition-all hover:scale-105 active:scale-95">
                   <Plus className="h-4 w-4 mr-2" /> Novo objetivo
                 </Button>
               </DialogTrigger>
@@ -203,7 +203,7 @@ export default function Goals() {
               </TabsList>
             </div>
 
-            <div className="min-h-[400px]">
+            <div className="min-h-[400px]" data-tour="goal-progress">
               {isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {[1, 2, 3].map((i) => <div key={i} className="h-[400px] rounded-2xl bg-white/5 animate-pulse" />)}
