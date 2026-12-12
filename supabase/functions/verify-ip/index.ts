@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveClientIp } from "../_shared/clientIp.ts";
+import { consultarIpBloqueado } from "../_shared/blocklist.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -22,6 +23,42 @@ Deno.serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    // A blocklist vem antes de tudo, inclusive da whitelist vazia: um IP
+    // bloqueado por força bruta ou pelo painel não pode ser liberado por estar
+    // na allowlist nem pela allowlist estar desligada. Com a whitelist vazia o
+    // fluxo saía em "libera geral" antes desta checagem, e bloquear um IP não
+    // impedia nada — `blocked_ips` era decorativa até aqui.
+    const bloqueio = await consultarIpBloqueado(supabase, clientIp);
+
+    if (bloqueio.falhou) {
+      // Indisponibilidade da consulta não pode travar o acesso de toda a base
+      // (mesma política do restante do gate), mas fica registrada para auditoria.
+      console.error('[verify-ip] Error checking blocklist:', bloqueio.erro);
+    }
+
+    if (bloqueio.bloqueado) {
+      try {
+        await supabase.from('ip_access_logs').insert({
+          ip_address: clientIp,
+          endpoint: '/verify-ip',
+          was_allowed: false,
+          reason: 'ip_na_blocklist',
+          user_agent: req.headers.get('user-agent') || null,
+        });
+      } catch {
+        // log de falha é best-effort; o bloqueio vale mesmo sem registro
+      }
+      return new Response(
+        JSON.stringify({
+          allowed: false,
+          ip: clientIp,
+          reason: 'ip_blocked',
+          message: 'Este endereço de rede está bloqueado. Fale com o administrador.',
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 }
+      );
+    }
 
     // Whitelist vazia => recurso desligado (libera geral). Usamos `count`,
     // não `data.length`: com head:true o corpo vem nulo e a contagem antiga
@@ -114,8 +151,12 @@ Deno.serve(async (req) => {
     }
 
     // Check if entry exists and is not expired
-    const isAllowed = whitelistEntry && 
-      (!whitelistEntry.expires_at || new Date(whitelistEntry.expires_at) > new Date());
+    // `Boolean(...)` porque `whitelistEntry && ...` devolvia `null` quando não
+    // havia entrada e o contrato `IpVerificationResult.allowed: boolean` mentia.
+    const isAllowed = Boolean(
+      whitelistEntry &&
+      (!whitelistEntry.expires_at || new Date(whitelistEntry.expires_at) > new Date())
+    );
 
     // Log the access attempt
     const { error: logError } = await supabase
