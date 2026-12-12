@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1144,
- "arestas": 5325,
+ "nos": 1147,
+ "arestas": 5345,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 307
+   "importado_por": 308
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -21,12 +21,12 @@
    "importado_por": 223
   },
   {
-   "arquivo": "src/integrations/supabase/client.ts",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 189
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 188
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 189
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -37,11 +37,11 @@
    "importado_por": 119
   },
   {
-   "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 103
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 104
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
+   "arquivo": "src/components/ui/input.tsx",
    "importado_por": 103
   },
   {
@@ -54,23 +54,27 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 93
+   "importado_por": 94
   },
   {
    "arquivo": "src/components/navigation/index.ts",
    "importado_por": 66
   },
   {
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 62
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 62
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
+   "arquivo": "src/components/ui/spinner.tsx",
    "importado_por": 61
   },
   {
-   "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 60
+   "arquivo": "src/hooks/useRBAC.ts",
+   "importado_por": 50
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -79,10 +83,6 @@
   {
    "arquivo": "src/hooks/useProfiles.ts",
    "importado_por": 49
-  },
-  {
-   "arquivo": "src/hooks/useRBAC.ts",
-   "importado_por": 48
   },
   {
    "arquivo": "src/components/SEOHead.tsx",
@@ -162,7 +162,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 22
+   "importado_por": 23
   }
  ],
  "ciclos": {
@@ -245,11 +245,11 @@
   {
    "modulo": "hooks",
    "depende_de": 12,
-   "importado_por": 49
+   "importado_por": 50
   },
   {
    "modulo": "components/ui",
-   "depende_de": 3,
+   "depende_de": 4,
    "importado_por": 57
   },
   {
@@ -265,11 +265,11 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "modulo": "components",
-   "depende_de": 18,
+   "depende_de": 19,
    "importado_por": 19
   },
   {
@@ -323,6 +323,16 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/rbac",
+   "depende_de": 6,
+   "importado_por": 2
+  },
+  {
+   "modulo": "components/accessibility",
+   "depende_de": 2,
+   "importado_por": 5
+  },
+  {
    "modulo": "components/notifications",
    "depende_de": 5,
    "importado_por": 2
@@ -331,16 +341,6 @@
    "modulo": "components/prediction",
    "depende_de": 5,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/rbac",
-   "depende_de": 6,
-   "importado_por": 1
-  },
-  {
-   "modulo": "components/trails",
-   "depende_de": 6,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

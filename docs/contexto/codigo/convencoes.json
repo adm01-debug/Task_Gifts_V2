@@ -7,12 +7,12 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (465)",
+   "src/components (466)",
    "src/pages (89)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (152)",
+   "src/hooks (153)",
    "src/components (21)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (572)",
+   "co-localizado (*.test) (575)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (563)"
+  ".tsx (564)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)",
-   "docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)",
-   "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)",
-   "fix(security): alertas da Roleta abrem o playbook completo, nao o card generico (#766)",
-   "feat(mobile): implementa o pinch do GestureHandler e liga o zoom por gesto na arvore de dependencias (#764)"
+   "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)",
+   "feat(a11y): prende o foco do teclado dentro dos overlays base (#773)",
+   "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)",
+   "feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)",
+   "feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -546,6 +546,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFlow.ts",
    "src/hooks/useFuseSearch.ts",
    "src/hooks/useKudos.ts",
    "src/hooks/useProfiles.ts",
@@ -579,6 +580,7 @@
    "src/components/GlobalMessageProvider.tsx",
    "src/components/IpAccessGuard.tsx",
    "src/components/accessibility/index.ts",
+   "src/components/rbac/RBACProvider.tsx",
    "src/components/security/ReauthProvider.tsx",
    "src/components/theme/ThemeInjector.tsx",
    "src/components/ui/sonner.tsx",
@@ -1385,6 +1387,16 @@
   ],
   "src/components/analytics/AnalyticsStatsCards.tsx": [
    "src/components/ui/card.tsx"
+  ],
+  "src/components/analytics/FlowFunnelCard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useFlowFunnel.ts",
+   "src/services/flowService.ts"
   ],
   "src/components/analytics/MostActiveUsersCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -3085,7 +3097,11 @@
    "src/components/rbac/AccessControl.tsx",
    "src/components/rbac/ProtectedRoute.tsx",
    "src/components/rbac/RBACDashboard.tsx",
-   "src/components/rbac/RBACProvider.tsx"
+   "src/components/rbac/RBACProvider.tsx",
+   "src/components/rbac/useRBACContext.ts"
+  ],
+  "src/components/rbac/useRBACContext.ts": [
+   "src/hooks/useRBAC.ts"
   ],
   "src/components/scratchcard/ScratchSurface.tsx": [
    "src/lib/utils.ts"
@@ -3548,6 +3564,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/alert-dialog.tsx": [
+   "src/components/accessibility/FocusTrap.tsx",
    "src/components/ui/button.tsx",
    "src/hooks/useOverlayHistory.ts",
    "src/lib/utils.ts"
@@ -3618,6 +3635,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/dialog.tsx": [
+   "src/components/accessibility/FocusTrap.tsx",
    "src/components/ui/close-button.tsx",
    "src/hooks/useOverlayHistory.ts",
    "src/lib/utils.ts"
@@ -3731,6 +3749,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
+   "src/components/accessibility/FocusTrap.tsx",
    "src/components/ui/close-button.tsx",
    "src/hooks/useOverlayHistory.ts",
    "src/lib/utils.ts"
@@ -4158,6 +4177,9 @@
    "src/services/feedbackService.ts"
   ],
   "src/hooks/useFlow.ts": [
+   "src/services/flowService.ts"
+  ],
+  "src/hooks/useFlowFunnel.ts": [
    "src/services/flowService.ts"
   ],
   "src/hooks/useFormTelemetry.ts": [
@@ -4977,6 +4999,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useAttendance.ts",
+   "src/hooks/useFlow.ts",
    "src/hooks/useOnlineStatus.ts",
    "src/hooks/useSEO.ts"
   ],
@@ -5938,6 +5961,7 @@
    "src/contexts/NavigationGuardContext.tsx",
    "src/hooks/useAuth.tsx",
    "src/hooks/useDraftAutosave.ts",
+   "src/hooks/useFlow.ts",
    "src/hooks/useQuests.ts",
    "src/hooks/useRBAC.ts",
    "src/hooks/useUnsavedChanges.ts",
@@ -5973,6 +5997,7 @@
    "src/components/analytics/ActivityByTypeCard.tsx",
    "src/components/analytics/AnalyticsChartTabs.tsx",
    "src/components/analytics/AnalyticsStatsCards.tsx",
+   "src/components/analytics/FlowFunnelCard.tsx",
    "src/components/analytics/MostActiveUsersCard.tsx",
    "src/components/navigation/index.ts",
    "src/components/ui/badge.tsx",
@@ -6265,6 +6290,7 @@
    "src/components/ui/spinner.tsx",
    "src/contexts/BreadcrumbLabelContext.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useFlow.ts",
    "src/hooks/useRBAC.ts",
    "src/hooks/useTrails.ts",
    "src/services/trailsService.ts"

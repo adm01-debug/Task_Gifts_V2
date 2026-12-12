@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f4b4b2747` · branch `main` · 2026-12-12 17:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `51e4bce7b4` · branch `main` · 2026-12-12 18:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1115,6 +1115,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 ### E.2 Mapas de transição declarados no código
 
+- **ROTULO_DO_FLUXO** (`src/components/analytics/FlowFunnelCard.tsx`):
+  ```ts
+  resgate: "Resgate de recompensa", ponto: "Registro de ponto", kudos: "Envio de kudos", trilha_modulo: "Módulo de trilha", missao_criar: "Criação de quest",
+  ```
 - **nextState** (`src/lib/boardTrail.ts`):
   ```ts
   position: finalPosition, coins: Math.max(0, current.coins + coinsDelta), xp: Math.max(0, current.xp + xpDelta), checkpoints, finished,
@@ -3386,6 +3390,7 @@ _nenhum item encontrado_
 | `refetchInterval: 5 * 60 * 1000, // Auto-refresh every 5 minutes` | `src/hooks/useExecutiveMetrics.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useExecutiveMetrics.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useExecutiveMetrics.ts` |
+| `const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useFlowFunnel.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useHighPotentials.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useHighPotentials.ts` |
 | `const JANELA_MS = 30 * 60 * 1000;` | `src/hooks/useLoginLockout.ts` |
@@ -3768,7 +3773,6 @@ _nenhum item encontrado_
 | Não foi possível validar sua resposta. Tente novamente. | `src/components/quiz/MagicCardQuiz.tsx` |
 | Não foi possível usar a ajuda agora. | `src/components/quiz/MillionaireQuiz.tsx` |
 | Não foi possível validar sua resposta. Tente novamente. | `src/components/quiz/MillionaireQuiz.tsx` |
-| useRBACContext must be used within a RBACProvider | `src/components/rbac/RBACProvider.tsx` |
 | Erro ao atribuir permissão | `src/components/rbac/RolesTab.tsx` |
 | Erro ao remover permissão | `src/components/rbac/RolesTab.tsx` |
 | ${nome} não é mais admin. | `src/components/rbac/UserRolesTab.tsx` |
@@ -3776,6 +3780,7 @@ _nenhum item encontrado_
 | Não foi possível atribuir o perfil de acesso | `src/components/rbac/UserRolesTab.tsx` |
 | Não foi possível remover o cargo de acesso | `src/components/rbac/UserRolesTab.tsx` |
 | Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora. | `src/components/rbac/UserRolesTab.tsx` |
+| useRBACContext must be used within a RBACProvider | `src/components/rbac/useRBACContext.ts` |
 | Erro ao bloquear IP | `src/components/security/BlockedIPsPanel.tsx` |
 | Erro ao desbloquear IP | `src/components/security/BlockedIPsPanel.tsx` |
 | Este IP já está bloqueado | `src/components/security/BlockedIPsPanel.tsx` |
@@ -3982,7 +3987,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5895 testes em 582 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5907 testes em 585 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4286,7 +4291,7 @@ _nenhum item encontrado_
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
-| … +282 linhas — lista completa em `context.json` | | |
+| … +285 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

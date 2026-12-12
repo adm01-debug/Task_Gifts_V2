@@ -6794,6 +6794,7 @@
     "FaseDeFluxo",
     "Fluxo",
     "MINIMO_PARA_FUNIL",
+    "ResumoDeFluxo",
     "carregarFunil",
     "idDaSessao",
     "perdasDeEnvioDoFunil",
@@ -6803,7 +6804,7 @@
     "zerarPerdasDoFunil"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 176,
    "tabelas": [
     "ux_flow_events"
    ],
@@ -6814,8 +6815,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/analytics",
     "hooks"
    ],
    "coberto_por_testes": 1,

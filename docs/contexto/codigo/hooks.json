@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 179,
+ "total": 180,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -375,7 +375,7 @@
    "hooks_exportados": [
     "useRBACContext"
    ],
-   "linhas": 13,
+   "linhas": 14,
    "dominio": "components/rbac",
    "tabelas": [],
    "rpcs": [],
@@ -389,18 +389,17 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/rbac/RBACProvider.tsx",
+   "arquivo": "src/components/rbac/useRBACContext.ts",
    "hooks_exportados": [
     "useRBACContext"
    ],
-   "linhas": 53,
+   "linhas": 17,
    "dominio": "components/rbac",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useContext",
-    "useRBAC"
+    "useContext"
    ],
    "canais_realtime": [],
    "usado_por": 1,
@@ -2378,9 +2377,31 @@
     "useRef"
    ],
    "canais_realtime": [],
+   "usado_por": 5,
+   "usado_por_arquivos": [
+    "src/components/PeerRecognition.tsx",
+    "src/pages/Attendance.tsx",
+    "src/pages/QuestBuilder.tsx",
+    "src/pages/Shop.tsx",
+    "src/pages/TrailDetail.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useFlowFunnel.ts",
+   "hooks_exportados": [
+    "useFlowFunnel"
+   ],
+   "linhas": 20,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
    "usado_por": 1,
    "usado_por_arquivos": [
-    "src/pages/Shop.tsx"
+    "src/components/analytics/FlowFunnelCard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -3950,7 +3971,7 @@
     "useHasPermission",
     "useRBAC"
    ],
-   "linhas": 301,
+   "linhas": 326,
    "dominio": "hooks",
    "tabelas": [
     "role_permissions",
@@ -3962,11 +3983,13 @@
    "hooks_internos": [
     "useAuth",
     "useCallback",
+    "useContext",
     "useMemo",
-    "useQuery"
+    "useQuery",
+    "useRBACConsulta"
    ],
    "canais_realtime": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/AppSidebar.tsx",
@@ -3989,6 +4012,7 @@
     "src/components/rbac/ProtectedRoute.tsx",
     "src/components/rbac/RBACProvider.tsx",
     "src/components/rbac/UserRolesTab.tsx",
+    "src/components/rbac/useRBACContext.ts",
     "src/components/sidebar/SidebarFooter.tsx",
     "src/components/trails/TrailFormDialog.tsx",
     "src/hooks/useAdminUsers.ts",
@@ -3996,10 +4020,9 @@
     "src/pages/BoardTrailPage.tsx",
     "src/pages/BossBattlePage.tsx",
     "src/pages/ClimateDiagnostics.tsx",
-    "src/pages/ClimateSurveyAdmin.tsx",
-    "src/pages/ClimateSurveys.tsx"
+    "src/pages/ClimateSurveyAdmin.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useReducedMotion.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4f4b4b2747b96fa2f929255843b836507e1221ed",
+  "sha": "51e4bce7b4af2983c1d938f555b69a54308c2fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 17:31 UTC",
-  "files_total": 2255,
-  "code_files": 2129,
-  "code_lines": 359707
+  "generated_at": "2026-12-12 18:05 UTC",
+  "files_total": 2261,
+  "code_files": 2135,
+  "code_lines": 360193
  },
  "version": "1.3.2",
- "facts_hash": "699d5476067724b8",
+ "facts_hash": "c0fce6d82a338dd2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 874,
-   ".tsx": 837,
+   ".ts": 876,
+   ".tsx": 841,
    ".sql": 382,
    ".mjs": 28,
    ".py": 5,
@@ -51583,7 +51583,7 @@
     "rpc_transitive": [
      "increment_announcement_views"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -51602,7 +51602,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -51656,7 +51656,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 120
+    "deps_count": 122
    },
    {
     "path": "",
@@ -51695,7 +51695,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -51734,7 +51734,7 @@
      "publish_auction",
      "purchase_shop_reward"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -51862,7 +51862,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -51887,7 +51887,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -52052,7 +52052,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -52117,7 +52117,7 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -52215,7 +52215,7 @@
      "quiz_fifty_fifty",
      "settle_boss_battle"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -52272,7 +52272,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -52298,7 +52298,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -52331,7 +52331,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -52427,7 +52427,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -52455,7 +52455,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -52464,7 +52464,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -52548,7 +52548,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 270
+    "deps_count": 272
    },
    {
     "path": "",
@@ -52567,7 +52567,7 @@
     "rpc_transitive": [
      "add_league_weekly_xp"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -52633,7 +52633,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -52680,7 +52680,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -52789,7 +52789,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 171
+    "deps_count": 172
    },
    {
     "path": "",
@@ -52871,7 +52871,7 @@
      "mark_mentorship_mission_part",
      "settle_duel"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -52934,7 +52934,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -52992,7 +52992,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -53031,7 +53031,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -53051,7 +53051,7 @@
      "rbac_set_role_permissions",
      "rbac_set_user_roles"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -53118,7 +53118,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -53161,7 +53161,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -53211,7 +53211,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 152
+    "deps_count": 153
    },
    {
     "path": "",
@@ -53297,7 +53297,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 198
+    "deps_count": 199
    },
    {
     "path": "",
@@ -53363,7 +53363,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -53396,7 +53396,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 109
+    "deps_count": 116
    },
    {
     "path": "",
@@ -53453,7 +53453,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -53481,7 +53481,7 @@
      "log_campaign_progress",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 43
+    "deps_count": 44
    },
    {
     "path": "",
@@ -53536,7 +53536,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -53562,7 +53562,7 @@
     "rpc_transitive": [
      "get_alert_heatmap_30d"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -53646,7 +53646,7 @@
      "purchase_shop_reward",
      "settle_duel"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "",
@@ -53686,7 +53686,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -53808,7 +53808,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 120
+    "deps_count": 123
    },
    {
     "path": "",
@@ -53835,7 +53835,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -53844,7 +53844,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -53858,7 +53858,7 @@
      "promote_webhook_secret",
      "rotate_webhook_secret"
     ],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -53894,7 +53894,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "/audit",
@@ -53928,7 +53928,7 @@
      "increment_streak",
      "settle_duel"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "/eventos/:eventId",
@@ -54009,7 +54009,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 106
+    "deps_count": 109
    },
    {
     "path": "/reset-password",
@@ -55991,7 +55991,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 510,
+  "components_count": 512,
   "hooks": [
    {
     "name": "useContacts",
@@ -56055,7 +56055,7 @@
    },
    {
     "name": "useRBACContext",
-    "file": "src/components/rbac/RBACProvider.tsx"
+    "file": "src/components/rbac/useRBACContext.ts"
    },
    {
     "name": "useReauth",
@@ -57044,6 +57044,10 @@
    {
     "name": "useFlow",
     "file": "src/hooks/useFlow.ts"
+   },
+   {
+    "name": "useFlowFunnel",
+    "file": "src/hooks/useFlowFunnel.ts"
    },
    {
     "name": "useFormTelemetry",
@@ -58636,8 +58640,8 @@
   },
   {
    "module": "src/components",
-   "files": 504,
-   "lines": 88733,
+   "files": 506,
+   "lines": 88874,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58876,8 +58880,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 154,
-   "lines": 17750,
+   "files": 155,
+   "lines": 17795,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -59019,6 +59023,7 @@
     "src/hooks/useFeedback360.ts",
     "src/hooks/useFirstTimeIndicator.ts",
     "src/hooks/useFlow.ts",
+    "src/hooks/useFlowFunnel.ts",
     "src/hooks/useFormTelemetry.ts",
     "src/hooks/useFuseSearch.ts",
     "src/hooks/useGoalBetFilter.ts",
@@ -59038,8 +59043,7 @@
     "src/hooks/useLoginLockout.ts",
     "src/hooks/useLuckyDrop.ts",
     "src/hooks/useLuckyWheel.ts",
-    "src/hooks/useMemoryGame.ts",
-    "src/hooks/useMentorship.ts"
+    "src/hooks/useMemoryGame.ts"
    ]
   },
   {
@@ -59249,7 +59253,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27182,
+   "lines": 27216,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -59421,7 +59425,7 @@
   {
    "module": "src/services",
    "files": 109,
-   "lines": 23844,
+   "lines": 23845,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -59813,8 +59817,8 @@
   },
   {
    "module": "src/test",
-   "files": 570,
-   "lines": 71155,
+   "files": 573,
+   "lines": 71420,
    "tables": [
     "enps_responses",
     "kudos",
@@ -67883,10 +67887,6 @@
     "msg": "Não foi possível validar sua resposta. Tente novamente."
    },
    {
-    "file": "src/components/rbac/RBACProvider.tsx",
-    "msg": "useRBACContext must be used within a RBACProvider"
-   },
-   {
     "file": "src/components/rbac/RolesTab.tsx",
     "msg": "Erro ao atribuir permissão"
    },
@@ -67913,6 +67913,10 @@
    {
     "file": "src/components/rbac/UserRolesTab.tsx",
     "msg": "Você não pode remover o seu próprio cargo de acesso. Peça a outra pessoa administradora."
+   },
+   {
+    "file": "src/components/rbac/useRBACContext.ts",
+    "msg": "useRBACContext must be used within a RBACProvider"
    },
    {
     "file": "src/components/security/BlockedIPsPanel.tsx",
@@ -84141,6 +84145,11 @@
   ],
   "transition_maps": [
    {
+    "file": "src/components/analytics/FlowFunnelCard.tsx",
+    "name": "ROTULO_DO_FLUXO",
+    "body": "resgate: \"Resgate de recompensa\", ponto: \"Registro de ponto\", kudos: \"Envio de kudos\", trilha_modulo: \"Módulo de trilha\", missao_criar: \"Criação de quest\","
+   },
+   {
     "file": "src/lib/boardTrail.ts",
     "name": "nextState",
     "body": "position: finalPosition, coins: Math.max(0, current.coins + coinsDelta), xp: Math.max(0, current.xp + xpDelta), checkpoints, finished,"
@@ -92469,6 +92478,10 @@
    {
     "file": "src/hooks/useExecutiveMetrics.ts",
     "line": "staleTime: 5 * 60 * 1000, // 5 minutes"
+   },
+   {
+    "file": "src/hooks/useFlowFunnel.ts",
+    "line": "const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useHighPotentials.ts",
@@ -102951,6 +102964,26 @@
     "name": "trocar o filtro escreve na URL sem empilhar historico"
    },
    {
+    "file": "src/test/flowFunnelCard.test.tsx",
+    "name": "FlowFunnelCard (etapa 199)"
+   },
+   {
+    "file": "src/test/flowFunnelCard.test.tsx",
+    "name": "explica o vazio quando nenhum fluxo teve in\\u00edcio no per\\u00edodo"
+   },
+   {
+    "file": "src/test/flowFunnelCard.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "src/test/flowFunnelCard.test.tsx",
+    "name": "mostra conclus\\u00e3o, erro e mediana quando a amostra basta"
+   },
+   {
+    "file": "src/test/flowFunnelCard.test.tsx",
+    "name": "oferece nova tentativa quando a leitura falha"
+   },
+   {
     "file": "src/test/flowService199.test.ts",
     "name": "funil de fluxos (etapa 199)"
    },
@@ -102993,6 +103026,22 @@
    {
     "file": "src/test/focoForcedColors.test.ts",
     "name": "regras de foco específicas não vêm depois do override de cores forçadas"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "foco preso nos overlays base"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "dialog: Tab no ultimo elemento volta ao primeiro"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "dialog: Shift+Tab no primeiro vai ao ultimo"
+   },
+   {
+    "file": "src/test/focusTrapNosOverlays.test.tsx",
+    "name": "sheet: Tab cicla dentro da folha"
    },
    {
     "file": "src/test/fonteUnicaRotulos.test.ts",
@@ -111153,6 +111202,18 @@
    {
     "file": "src/test/rbacHierarquiaPapeis.test.tsx",
     "name": "sem papel nenhum nada é liberado"
+   },
+   {
+    "file": "src/test/rbacProviderGlobal.test.tsx",
+    "name": "RBACProvider global"
+   },
+   {
+    "file": "src/test/rbacProviderGlobal.test.tsx",
+    "name": "dois consumidores leem o mesmo estado e nao repetem a consulta"
+   },
+   {
+    "file": "src/test/rbacProviderGlobal.test.tsx",
+    "name": "sem provider o hook continua funcionando (fallback com consulta propria)"
    },
    {
     "file": "src/test/rbacService.test.ts",
@@ -154824,7 +154885,7 @@
   },
   "src/components/PeerRecognition.tsx": {
    "path": "src/components/PeerRecognition.tsx",
-   "lines": 235,
+   "lines": 244,
    "exports": [
     "const PeerRecognitionLazy",
     "const PeerRecognition"
@@ -154866,7 +154927,7 @@
   },
   "src/components/Providers.tsx": {
    "path": "src/components/Providers.tsx",
-   "lines": 145,
+   "lines": 150,
    "exports": [
     "function Providers"
    ],
@@ -155442,7 +155503,7 @@
   },
   "src/components/accessibility/FocusTrap.tsx": {
    "path": "src/components/accessibility/FocusTrap.tsx",
-   "lines": 123,
+   "lines": 126,
    "exports": [
     "const FocusTrap"
    ]
@@ -156452,6 +156513,19 @@
    "lines": 51,
    "exports": [
     "function AnalyticsStatsCards"
+   ]
+  },
+  "src/components/analytics/FlowFunnelCard.tsx": {
+   "path": "src/components/analytics/FlowFunnelCard.tsx",
+   "lines": 135,
+   "exports": [
+    "function FlowFunnelCard"
+   ],
+   "transition_maps": [
+    {
+     "name": "ROTULO_DO_FLUXO",
+     "body": "resgate: \"Resgate de recompensa\", ponto: \"Registro de ponto\", kudos: \"Envio de kudos\", trilha_modulo: \"Módulo de trilha\", missao_criar: \"Criação de quest\","
+    }
    ]
   },
   "src/components/analytics/MostActiveUsersCard.tsx": {
@@ -160062,16 +160136,9 @@
   },
   "src/components/rbac/RBACProvider.tsx": {
    "path": "src/components/rbac/RBACProvider.tsx",
-   "lines": 53,
+   "lines": 18,
    "exports": [
-    "function RBACProvider",
-    "function useRBACContext"
-   ],
-   "errors": [
-    "useRBACContext must be used within a RBACProvider"
-   ],
-   "hooks": [
-    "useRBACContext"
+    "function RBACProvider"
    ]
   },
   "src/components/rbac/RolesTab.tsx": {
@@ -160131,7 +160198,20 @@
   },
   "src/components/rbac/index.ts": {
    "path": "src/components/rbac/index.ts",
-   "lines": 13
+   "lines": 14
+  },
+  "src/components/rbac/useRBACContext.ts": {
+   "path": "src/components/rbac/useRBACContext.ts",
+   "lines": 17,
+   "exports": [
+    "function useRBACContext"
+   ],
+   "errors": [
+    "useRBACContext must be used within a RBACProvider"
+   ],
+   "hooks": [
+    "useRBACContext"
+   ]
   },
   "src/components/scratchcard/ScratchSurface.tsx": {
    "path": "src/components/scratchcard/ScratchSurface.tsx",
@@ -161302,7 +161382,7 @@
   },
   "src/components/ui/alert-dialog.tsx": {
    "path": "src/components/ui/alert-dialog.tsx",
-   "lines": 127,
+   "lines": 131,
    "rule_comments": [
     "Etapa 76: mesma regra do dialog — teto no no, rolagem so no corpo."
    ]
@@ -161464,7 +161544,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 154
+   "lines": 155
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -161797,7 +161877,7 @@
   },
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
-   "lines": 130
+   "lines": 131
   },
   "src/components/ui/sidebar.tsx": {
    "path": "src/components/ui/sidebar.tsx",
@@ -163902,6 +163982,19 @@
     "useFlow"
    ]
   },
+  "src/hooks/useFlowFunnel.ts": {
+   "path": "src/hooks/useFlowFunnel.ts",
+   "lines": 20,
+   "exports": [
+    "function useFlowFunnel"
+   ],
+   "hooks": [
+    "useFlowFunnel"
+   ],
+   "temporal": [
+    "const desde = new Date(Date.now() - dias * 24 * 60 * 60 * 1000).toISOString();"
+   ]
+  },
   "src/hooks/useFormTelemetry.ts": {
    "path": "src/hooks/useFormTelemetry.ts",
    "lines": 128,
@@ -165117,11 +165210,13 @@
   },
   "src/hooks/useRBAC.ts": {
    "path": "src/hooks/useRBAC.ts",
-   "lines": 301,
+   "lines": 326,
    "exports": [
     "type AppRole",
     "interface RoleInfo",
     "interface PermissionInfo",
+    "type RBACStateValue",
+    "const RBACStateContext",
     "function useRBAC",
     "interface AccessCheckOptions",
     "function useHasPermission",
@@ -172114,7 +172209,7 @@
   },
   "src/pages/Attendance.tsx": {
    "path": "src/pages/Attendance.tsx",
-   "lines": 232,
+   "lines": 243,
    "exports": [
     "default Attendance"
    ],
@@ -173594,7 +173689,7 @@
   },
   "src/pages/QuestBuilder.tsx": {
    "path": "src/pages/QuestBuilder.tsx",
-   "lines": 623,
+   "lines": 629,
    "exports": [
     "function QuestBuilder"
    ],
@@ -173677,7 +173772,7 @@
   },
   "src/pages/RealTimeAnalytics.tsx": {
    "path": "src/pages/RealTimeAnalytics.tsx",
-   "lines": 147,
+   "lines": 150,
    "exports": [
     "function RealTimeAnalytics"
    ],
@@ -174087,7 +174182,7 @@
   },
   "src/pages/TrailDetail.tsx": {
    "path": "src/pages/TrailDetail.tsx",
-   "lines": 630,
+   "lines": 644,
    "exports": [
     "function TrailDetail"
    ],
@@ -177536,7 +177631,7 @@
   },
   "src/services/flowService.ts": {
    "path": "src/services/flowService.ts",
-   "lines": 175,
+   "lines": 176,
    "exports": [
     "const FLUXOS",
     "type Fluxo",
@@ -177547,6 +177642,7 @@
     "function idDaSessao",
     "function viewportAtual",
     "function registrarFaseDoFluxo",
+    "interface ResumoDeFluxo",
     "function resumirFunil",
     "function carregarFunil"
    ],
@@ -187025,6 +187121,18 @@
     "trocar o filtro escreve na URL sem empilhar historico"
    ]
   },
+  "src/test/flowFunnelCard.test.tsx": {
+   "path": "src/test/flowFunnelCard.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "tests": [
+    "FlowFunnelCard (etapa 199)",
+    "explica o vazio quando nenhum fluxo teve in\\u00edcio no per\\u00edodo",
+    "mostra ",
+    "mostra conclus\\u00e3o, erro e mediana quando a amostra basta",
+    "oferece nova tentativa quando a leitura falha"
+   ]
+  },
   "src/test/flowService199.test.ts": {
    "path": "src/test/flowService199.test.ts",
    "lines": 89,
@@ -187051,6 +187159,17 @@
     "declara contorno de sistema dentro de forced-colors",
     "mantém o anel interno em containers que cortam o anel externo",
     "regras de foco específicas não vêm depois do override de cores forçadas"
+   ]
+  },
+  "src/test/focusTrapNosOverlays.test.tsx": {
+   "path": "src/test/focusTrapNosOverlays.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "foco preso nos overlays base",
+    "dialog: Tab no ultimo elemento volta ao primeiro",
+    "dialog: Shift+Tab no primeiro vai ao ultimo",
+    "sheet: Tab cicla dentro da folha"
    ]
   },
   "src/test/fonteUnicaRotulos.test.ts": {
@@ -190920,6 +191039,16 @@
     "canAccess com requiredRole manager libera o admin",
     "hasAllRoles usa a hierarquia",
     "sem papel nenhum nada é liberado"
+   ]
+  },
+  "src/test/rbacProviderGlobal.test.tsx": {
+   "path": "src/test/rbacProviderGlobal.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "RBACProvider global",
+    "dois consumidores leem o mesmo estado e nao repetem a consulta",
+    "sem provider o hook continua funcionando (fallback com consulta propria)"
    ]
   },
   "src/test/rbacService.test.ts": {
@@ -199670,10 +199799,63 @@
   }
  },
  "git": {
-  "sha": "4f4b4b2747b96fa2f929255843b836507e1221ed",
+  "sha": "51e4bce7b4af2983c1d938f555b69a54308c2fca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "51e4bce",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)",
+    "files": [
+     "src/components/Providers.tsx",
+     "src/components/rbac/RBACProvider.tsx",
+     "src/components/rbac/index.ts",
+     "src/components/rbac/useRBACContext.ts",
+     "src/hooks/useRBAC.ts",
+     "src/test/rbacProviderGlobal.test.tsx"
+    ]
+   },
+   {
+    "sha": "db0dd9c",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(a11y): prende o foco do teclado dentro dos overlays base (#773)",
+    "files": [
+     "src/components/accessibility/FocusTrap.tsx",
+     "src/components/ui/alert-dialog.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/test/focusTrapNosOverlays.test.tsx"
+    ]
+   },
+   {
+    "sha": "459c321",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "de198b0",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)",
+    "files": [
+     "src/components/PeerRecognition.tsx",
+     "src/components/analytics/FlowFunnelCard.tsx",
+     "src/hooks/useFlowFunnel.ts",
+     "src/pages/Attendance.tsx",
+     "src/pages/QuestBuilder.tsx",
+     "src/pages/RealTimeAnalytics.tsx",
+     "src/pages/TrailDetail.tsx",
+     "src/services/flowService.ts",
+     "src/test/flowFunnelCard.test.tsx"
+    ]
+   },
    {
     "sha": "4f4b4b2",
     "date": "2026-12-12",
@@ -199978,78 +200160,12 @@
      "docs/estado/05-edge-functions.md",
      "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md"
     ]
-   },
-   {
-    "sha": "7f46dc2",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix: conclui o aviso de bloqueio indisponivel e endurece o teste de RLS (#744)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/pages/Auth.tsx",
-     "src/test/authFormAcessivel.test.tsx",
-     "src/test/rls.test.ts"
-    ]
-   },
-   {
-    "sha": "7fcf0b8",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(bi): xpTotal em XP bruto no painel BI de departamentos (sem round /1000 *1000) (#742)",
-    "files": [
-     "src/components/GlobalSearch.tsx",
-     "src/components/bi/BIDepartmentsTab.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/services/pulseSurveysService.ts",
-     "src/test/mapaRotasPapel.test.tsx",
-     "src/test/menuMaisAcessivel.test.tsx",
-     "src/test/menusPorPapel148.test.tsx",
-     "src/test/mobileBottomNavGavetaVoltar.test.tsx",
-     "src/test/mobileBottomNavHistorico.test.tsx",
-     "src/test/mobilePageLayoutVolta.test.tsx",
-     "src/test/swipeVoltarUnicoDono.test.tsx"
-    ]
-   },
-   {
-    "sha": "a44b5d8",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(ui): bg-card/bg-popover + alertas gestor 24h + notification dot + a11y + admin-alerts + AnimatedCoins + PullToRefresh",
-    "files": [
-     "src/components/BehavioralBadgesWidget.tsx",
-     "src/components/StatsGrid.tsx",
-     "src/components/accessibility/AccessibilityProvider.tsx",
-     "src/components/effects/AnimatedCoinsIndicator.tsx",
-     "src/components/manager/AICopilotDashboard.tsx",
-     "src/components/mobile/MobileBottomNav.tsx",
-     "src/components/mobile/MobilePageLayout.tsx",
-     "src/components/shop-admin/PurchaseGovernanceDialog.tsx",
-     "src/components/ui/skeletons/catalogo.tsx",
-     "src/hooks/useAdminAlerts.ts",
-     "src/pages/Achievements.tsx",
-     "src/pages/Goals.tsx"
-    ]
-   },
-   {
-    "sha": "fd4191f",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop",
-    "files": [
-     "src/components/shop/PurchaseHistory.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/pages/DailyQuiz.tsx",
-     "src/pages/Shop.tsx",
-     "src/services/quizService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    11
+    12
    ],
    [
     "docs/estado/08-migrations.md",
@@ -200062,10 +200178,6 @@
    [
     "src/integrations/supabase/types.ts",
     3
-   ],
-   [
-    "src/pages/Goals.tsx",
-    2
    ],
    [
     "src/pages/LearningTrails.tsx",
@@ -200100,31 +200212,35 @@
     2
    ],
    [
-    "src/components/accessibility/AccessibilitySettings.tsx",
+    "src/components/Providers.tsx",
     1
    ],
    [
-    "src/styles/accessibility.css",
+    "src/components/rbac/RBACProvider.tsx",
     1
    ],
    [
-    "src/test/modoLeitorDeTela.test.ts",
+    "src/components/rbac/index.ts",
     1
    ],
    [
-    "src/test/painelAcessibilidadeAlcancavel.test.tsx",
+    "src/components/rbac/useRBACContext.ts",
     1
    ],
    [
-    "src/App.tsx",
+    "src/hooks/useRBAC.ts",
     1
    ],
    [
-    "src/components/dashboard/DashboardLeftColumn.tsx",
+    "src/test/rbacProviderGlobal.test.tsx",
     1
    ],
    [
-    "src/components/onboarding/ToursPadraoRegistrar.tsx",
+    "src/components/accessibility/FocusTrap.tsx",
+    1
+   ],
+   [
+    "src/components/ui/alert-dialog.tsx",
     1
    ]
   ]

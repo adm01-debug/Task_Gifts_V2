@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 563,
+ "total": 564,
  "orfaos": 12,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -88,12 +88,12 @@
     "FocusTrap"
    ],
    "export_default": null,
-   "linhas": 123,
+   "linhas": 126,
    "dominio": "components/accessibility",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -1146,6 +1146,22 @@
    "linhas": 51,
    "dominio": "components/analytics",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/analytics/FlowFunnelCard.tsx",
+   "exports": [
+    "FlowFunnelCard"
+   ],
+   "export_default": "FlowFunnelCard",
+   "linhas": 135,
+   "dominio": "components/analytics",
+   "hooks_locais": [
+    "useFlowFunnel"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4582,10 +4598,11 @@
     "PeerRecognitionLazy"
    ],
    "export_default": null,
-   "linhas": 235,
+   "linhas": 244,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
+    "useFlow",
     "useFuseSearch",
     "useGiveKudos",
     "useKudosBadges",
@@ -5009,7 +5026,7 @@
     "Providers"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 150,
    "dominio": "components",
    "hooks_locais": [
     "useI18n",
@@ -5455,15 +5472,14 @@
     "RBACProvider"
    ],
    "export_default": null,
-   "linhas": 53,
+   "linhas": 18,
    "dominio": "components/rbac",
    "hooks_locais": [
-    "useRBAC",
-    "useRBACContext"
+    "useRBAC"
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6467,7 +6483,7 @@
     "AlertDialogTrigger"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 131,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -6607,7 +6623,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 307,
+   "usado_por": 308,
    "orfao": false
   },
   {
@@ -6789,7 +6805,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 155,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -6864,7 +6880,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -7296,7 +7312,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -7328,7 +7344,7 @@
     "SheetTrigger"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 131,
    "dominio": "components/ui",
    "hooks_locais": [
     "useOverlayHistory"
@@ -7396,7 +7412,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 188,
+   "usado_por": 189,
    "orfao": false
   },
   {
@@ -7494,7 +7510,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -7545,7 +7561,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -8145,12 +8161,13 @@
     "Attendance"
    ],
    "export_default": "Attendance",
-   "linhas": 232,
+   "linhas": 243,
    "dominio": "pages",
    "hooks_locais": [
     "useAttendanceSettings",
     "useCheckIn",
     "useCheckOut",
+    "useFlow",
     "useIsMobile",
     "useOnlineStatus",
     "useRecentAttendance",
@@ -9259,12 +9276,13 @@
     "QuestBuilder"
    ],
    "export_default": "QuestBuilder",
-   "linhas": 623,
+   "linhas": 629,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useCreateQuest",
     "useDraftAutosave",
+    "useFlow",
     "useNavigationGuardContext",
     "useQuest",
     "useRBAC",
@@ -9305,7 +9323,7 @@
     "RealTimeAnalytics"
    ],
    "export_default": "RealTimeAnalytics",
-   "linhas": 147,
+   "linhas": 150,
    "dominio": "pages",
    "hooks_locais": [
     "useProfiles",
@@ -9636,12 +9654,13 @@
     "TrailDetail"
    ],
    "export_default": "TrailDetail",
-   "linhas": 630,
+   "linhas": 644,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useCompleteModule",
     "useEnrollInTrail",
+    "useFlow",
     "useModuleProgress",
     "useRBAC",
     "useStartModule",

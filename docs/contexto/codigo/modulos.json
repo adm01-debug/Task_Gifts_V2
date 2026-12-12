@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19672,
+   "linhas": 19686,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -251,6 +251,7 @@
     "useFinishMemorySession",
     "useFirstTimeIndicator",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -1078,6 +1079,7 @@
     "components/mobile",
     "components/navigation",
     "components/notifications",
+    "components/rbac",
     "components/search",
     "components/security",
     "components/sidebar",
@@ -1107,7 +1109,7 @@
    "modulo": "components/accessibility",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 692,
+   "linhas": 695,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1141,6 +1143,7 @@
    },
    "importado_por_outros_modulos": [
     "components",
+    "components/ui",
     "hooks",
     "pages",
     "stories"
@@ -1437,6 +1440,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -2231,30 +2235,38 @@
   },
   {
    "modulo": "components/analytics",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 0,
-   "linhas": 310,
+   "linhas": 445,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 5,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
+    "useFlowFunnel",
     "useSoundFeedback",
     "useSoundSettings"
    ],
    "hooks_definidos": [],
    "edges": [],
-   "tabelas": [],
+   "tabelas": [
+    "ux_flow_events"
+   ],
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
    "env": [
-    "NODE_ENV"
+    "DEV",
+    "NODE_ENV",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -2265,7 +2277,9 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "hooks",
     "lib",
+    "services",
     "types"
    ],
    "pacotes_externos": [
@@ -3542,6 +3556,7 @@
     "useEngagementSnapshots",
     "useEnrollInTrail",
     "useExclusaoAdiadaDeNotificacoes",
+    "useFlow",
     "useFormTelemetry",
     "useFuseSearch",
     "useGenerateSnapshot",
@@ -3700,6 +3715,7 @@
     "user_leagues",
     "user_mission_progress",
     "user_roles",
+    "ux_flow_events",
     "weekly_challenges"
    ],
    "rpcs": [
@@ -4988,6 +5004,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -6019,6 +6036,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -7581,9 +7599,9 @@
   },
   {
    "modulo": "components/rbac",
-   "arquivos": 9,
+   "arquivos": 10,
    "testes": 0,
-   "linhas": 942,
+   "linhas": 925,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7665,6 +7683,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components",
     "pages"
    ],
    "depende_de_modulos": [
@@ -8436,6 +8455,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -9659,7 +9679,7 @@
    "modulo": "components/ui",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 10097,
+   "linhas": 10103,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9817,6 +9837,7 @@
     "stories"
    ],
    "depende_de_modulos": [
+    "components/accessibility",
     "hooks",
     "lib",
     "services"
@@ -10247,9 +10268,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 152,
+   "arquivos": 153,
    "testes": 0,
-   "linhas": 17407,
+   "linhas": 17452,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10491,6 +10512,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormTelemetry",
     "useGenerateActionPlanFromFactor",
@@ -11040,6 +11062,7 @@
     "useFeedbackSummary",
     "useFirstTimeIndicator",
     "useFlow",
+    "useFlowFunnel",
     "useFormTelemetry",
     "useFuseSearch",
     "useGoalBetFilter",
@@ -11762,6 +11785,7 @@
     "components",
     "components/achievements",
     "components/admin",
+    "components/analytics",
     "components/attendance",
     "components/auction",
     "components/audit",
@@ -12211,6 +12235,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -13139,7 +13164,7 @@
    "modulo": "pages",
    "arquivos": 89,
    "testes": 0,
-   "linhas": 26995,
+   "linhas": 27029,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13482,6 +13507,7 @@
     "useFinishMemorySession",
     "useFirstTimeIndicator",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -14418,7 +14444,7 @@
    "modulo": "services",
    "arquivos": 106,
    "testes": 0,
-   "linhas": 23274,
+   "linhas": 23275,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15152,6 +15178,7 @@
    "importado_por_outros_modulos": [
     "components",
     "components/admin",
+    "components/analytics",
     "components/auction",
     "components/auth",
     "components/campaigns",
@@ -15510,6 +15537,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -16292,7 +16320,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 570,
+   "testes": 573,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

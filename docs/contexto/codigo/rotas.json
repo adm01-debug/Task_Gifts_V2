@@ -278,6 +278,7 @@
     "useFinishMemorySession",
     "useFirstTimeIndicator",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -441,6 +442,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -867,6 +869,7 @@
     "useFinishMemorySession",
     "useFirstTimeIndicator",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -1641,7 +1644,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 916
+   "arquivos_puxados": 920
   },
   {
    "protegida": false,
@@ -1956,6 +1959,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -2116,6 +2120,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -2521,6 +2526,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -3265,7 +3271,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -3521,6 +3527,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -3681,6 +3688,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -4086,6 +4094,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -4830,7 +4839,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -5086,6 +5095,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -5246,6 +5256,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -5651,6 +5662,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -6395,7 +6407,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -6682,7 +6694,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -6938,6 +6950,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -7098,6 +7111,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -7503,6 +7517,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -8247,7 +8262,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -8320,7 +8335,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -8599,6 +8614,7 @@
     "useQuery",
     "useQueryClient",
     "useRBAC",
+    "useRBACConsulta",
     "useRef",
     "useSoundFeedback",
     "useSoundSettings",
@@ -8635,7 +8651,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -8722,7 +8738,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -8793,7 +8809,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -8933,7 +8949,7 @@
     "button",
     "dialog"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -9189,6 +9205,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -9349,6 +9366,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -9754,6 +9772,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -10498,7 +10517,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -10754,6 +10773,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -10914,6 +10934,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -11319,6 +11340,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -12063,7 +12085,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -12319,6 +12341,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -12479,6 +12502,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -12884,6 +12908,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -13628,7 +13653,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -13884,6 +13909,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -14044,6 +14070,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -14449,6 +14476,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -15193,7 +15221,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -15488,6 +15516,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -15648,6 +15677,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -16053,6 +16083,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -16797,7 +16828,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -17053,6 +17084,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -17213,6 +17245,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -17618,6 +17651,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -18362,7 +18396,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -18406,6 +18440,7 @@
     "useQuery",
     "useQueryClient",
     "useRBAC",
+    "useRBACConsulta",
     "useRef",
     "useRemoveTeamMember",
     "useSalesCampaign",
@@ -18478,7 +18513,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 44
   },
   {
    "protegida": false,
@@ -18545,6 +18580,7 @@
     "useQuery",
     "useQueryClient",
     "useRBAC",
+    "useRBACConsulta",
     "useRef",
     "useSalesCampaign",
     "useSalesCampaigns",
@@ -18677,7 +18713,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 122
   },
   {
    "protegida": false,
@@ -19198,6 +19234,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -19358,6 +19395,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -19763,6 +19801,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -20507,7 +20546,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -20763,6 +20802,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -20923,6 +20963,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -21328,6 +21369,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -22072,7 +22114,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -22328,6 +22370,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -22488,6 +22531,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -22893,6 +22937,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -23637,7 +23682,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -23893,6 +23938,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -24053,6 +24099,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -24458,6 +24505,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -25202,7 +25250,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -25458,6 +25506,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -25618,6 +25667,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -26023,6 +26073,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -26767,7 +26818,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -27023,6 +27074,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -27183,6 +27235,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -27588,6 +27641,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -28332,7 +28386,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -28588,6 +28642,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -28748,6 +28803,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -29153,6 +29209,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -29897,7 +29954,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -30153,6 +30210,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -30313,6 +30371,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -30718,6 +30777,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -31462,7 +31522,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -31718,6 +31778,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -31878,6 +31939,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -32283,6 +32345,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -33027,7 +33090,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -33283,6 +33346,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -33443,6 +33507,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -33848,6 +33913,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -34592,7 +34658,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -34848,6 +34914,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -35008,6 +35075,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -35413,6 +35481,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -36157,7 +36226,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -36521,6 +36590,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -36681,6 +36751,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -37086,6 +37157,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -37830,7 +37902,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -38171,6 +38243,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -38331,6 +38404,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -38736,6 +38810,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -39480,7 +39555,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -39775,6 +39850,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -39935,6 +40011,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -40340,6 +40417,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -41084,7 +41162,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -41340,6 +41418,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -41500,6 +41579,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -41905,6 +41985,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -42649,7 +42730,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -42905,6 +42986,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -43065,6 +43147,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -43470,6 +43553,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -44214,7 +44298,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -44470,6 +44554,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -44630,6 +44715,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -45035,6 +45121,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -45779,7 +45866,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -46035,6 +46122,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -46195,6 +46283,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -46600,6 +46689,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -47344,7 +47434,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -47600,6 +47690,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -47760,6 +47851,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -48165,6 +48257,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -48909,7 +49002,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -49165,6 +49258,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -49325,6 +49419,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -49730,6 +49825,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -50474,7 +50570,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -50730,6 +50826,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -50890,6 +50987,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -51295,6 +51393,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -52039,7 +52138,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -52295,6 +52394,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -52455,6 +52555,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -52860,6 +52961,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -53604,7 +53706,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -53860,6 +53962,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -54020,6 +54123,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -54425,6 +54529,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -55169,7 +55274,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -55425,6 +55530,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -55585,6 +55691,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -55990,6 +56097,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -56734,7 +56842,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -56990,6 +57098,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -57150,6 +57259,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -57555,6 +57665,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -58299,7 +58410,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -58555,6 +58666,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -58715,6 +58827,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -59120,6 +59233,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -59864,7 +59978,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -60120,6 +60234,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -60280,6 +60395,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -60685,6 +60801,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -61429,7 +61546,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -61685,6 +61802,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -61845,6 +61963,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -62250,6 +62369,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -62994,7 +63114,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -63250,6 +63370,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -63410,6 +63531,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -63815,6 +63937,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -64559,7 +64682,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -64815,6 +64938,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -64975,6 +65099,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -65380,6 +65505,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -66124,7 +66250,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -66380,6 +66506,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -66540,6 +66667,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -66945,6 +67073,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -67689,7 +67818,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -67945,6 +68074,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -68105,6 +68235,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -68510,6 +68641,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -69254,7 +69386,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -69510,6 +69642,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -69670,6 +69803,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -70075,6 +70209,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -70819,7 +70954,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -71075,6 +71210,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -71235,6 +71371,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -71640,6 +71777,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -72384,7 +72522,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -72640,6 +72778,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -72800,6 +72939,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -73205,6 +73345,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -73949,7 +74090,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -74205,6 +74346,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -74365,6 +74507,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -74770,6 +74913,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -75514,7 +75658,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -75770,6 +75914,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -75930,6 +76075,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -76335,6 +76481,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -77079,7 +77226,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -77335,6 +77482,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -77495,6 +77643,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -77900,6 +78049,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -78644,7 +78794,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -78900,6 +79050,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -79060,6 +79211,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -79465,6 +79617,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -80209,7 +80362,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -80465,6 +80618,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -80625,6 +80779,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -81030,6 +81185,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -81774,7 +81930,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -82069,6 +82225,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -82229,6 +82386,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -82634,6 +82792,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -83378,7 +83537,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -83634,6 +83793,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -83794,6 +83954,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -84199,6 +84360,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -84943,7 +85105,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -85062,7 +85224,7 @@
     "separator",
     "status"
    ],
-   "arquivos_puxados": 75
+   "arquivos_puxados": 76
   },
   {
    "protegida": false,
@@ -85342,6 +85504,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -85502,6 +85665,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -85907,6 +86071,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -86651,7 +86816,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -86907,6 +87072,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -87067,6 +87233,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -87472,6 +87639,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -88216,7 +88384,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -88472,6 +88640,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -88632,6 +88801,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -89037,6 +89207,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -89781,7 +89952,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -90037,6 +90208,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -90197,6 +90369,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -90602,6 +90775,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -91346,7 +91520,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": true,
@@ -91602,6 +91776,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -91762,6 +91937,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -92167,6 +92343,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -92911,7 +93088,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -93167,6 +93344,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -93327,6 +93505,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -93732,6 +93911,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -94476,7 +94656,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -94732,6 +94912,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -94892,6 +95073,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -95297,6 +95479,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -96041,7 +96224,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 845
+   "arquivos_puxados": 849
   },
   {
    "protegida": false,
@@ -96298,6 +96481,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormContext",
     "useFormDirtyState",
     "useFormField",
@@ -96458,6 +96642,7 @@
     "useQuizQuestions",
     "useQuizQuestionsWithOptions",
     "useRBAC",
+    "useRBACConsulta",
     "useRBACContext",
     "useRealceDeNotificacao",
     "useReauth",
@@ -96863,6 +97048,7 @@
     "useFinishLightningRound",
     "useFinishMemorySession",
     "useFlow",
+    "useFlowFunnel",
     "useFormDirtyState",
     "useFormField",
     "useFormTelemetry",
@@ -97607,7 +97793,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 851
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
