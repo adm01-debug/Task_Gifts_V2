@@ -114,12 +114,13 @@ Quem instalasse com `npm` montava uma árvore diferente da que o CI monta.
 > `bun.lockb` e `package-lock.json` não existem mais no repositório, e `package.json:6` declara
 > `"packageManager": "bun@1.4.4"`. Não há mais árvore divergente possível.
 
-### 3.3 `docs/api/openapi.yaml` — **AINDA ABERTO (revalidado 2026-12-13)**
+### 3.3 `docs/api/openapi.yaml` — **RESOLVIDO 2026-12-12 (PR #754, merge `5ecacb58`)**
 
-39 linhas, título de outro produto (`Dashboard Elite Edge Functions API`, linha 3), documenta 2 dos
+39 linhas, título de outro produto (`Dashboard Elite Edge Functions API`, linha 3), documentava 2 dos
 **22** endpoints atuais, e um deles (`/auth-email-hook`) **não existe** em `supabase/functions/`
-(`ls supabase/functions | grep -i auth-email` → vazio). É o mesmo padrão de evidência fabricada que o
-executivo denuncia — e ficou fora da lista de documentos obsoletos.
+(`ls supabase/functions | grep -i auth-email` → vazio). O arquivo foi **removido** por não descrever a
+API real; `docs/agentes/mapa-repo.md:42` agora aponta para `docs/estado/05-edge-functions.md`, que é o
+inventário verificado das funções.
 
 ### 3.4 Bundle e assets (nunca medidos)
 
