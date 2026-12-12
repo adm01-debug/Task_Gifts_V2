@@ -376,109 +376,38 @@ export const mentorshipService = {
     missionId: string,
     role: MentorshipRole,
   ): Promise<MarkMissionPartResult> {
-    const mission = await this.getMissionById(missionId);
-    if (!mission) throw new Error("Missão não encontrada.");
+    // O fato (flag do lado, credito de quem concluiu, `rewards_claimed` e os
+    // totais da dupla) e decidido pela RPC; o cliente so exibe o resultado.
+    const { data, error } = await supabase.rpc("mark_mentorship_mission_part", {
+      p_pair_id: pair.id,
+      p_mission_id: missionId,
+    });
+    if (error) throw error;
 
-    const now = new Date().toISOString();
-    let progress = await this.getMissionProgress(pair.id, missionId);
+    const result = data as {
+      progress: MentorshipMissionProgress;
+      role: MentorshipRole;
+      already: boolean;
+      xp_awarded: number;
+      coins_awarded: number;
+      mission_settled: boolean;
+    } | null;
+    if (!result?.progress) throw new Error("Não foi possível registrar a conclusão da missão.");
 
-    const alreadyDone = role === "mentor" ? progress?.completed_by_mentor : progress?.completed_by_apprentice;
-    if (progress && alreadyDone) {
-      return { progress, xpAwarded: 0, coinsAwarded: 0, missionSettled: progress.rewards_claimed };
+    if (!result.already && role !== result.role) {
+      logger.apiError(
+        "Parte registrada em nome de outro papel da dupla",
+        new Error(`esperado ${role}, servidor registrou ${result.role}`),
+        "mentorshipService",
+      );
     }
 
-    if (!progress) {
-      const { data, error } = await supabase
-        .from("mentorship_mission_progress")
-        .insert(
-          role === "mentor"
-            ? { pair_id: pair.id, mission_id: mission.id, completed_by_mentor: true, mentor_completed_at: now }
-            : { pair_id: pair.id, mission_id: mission.id, completed_by_apprentice: true, apprentice_completed_at: now },
-        )
-        .select(PROGRESS_COLUMNS)
-        .maybeSingle();
-
-      if (error) {
-        if (!duplicateKey(error)) throw error;
-        const raced = await this.getMissionProgress(pair.id, mission.id);
-        if (!raced) throw error;
-        if (raced.completed_by_mentor || raced.completed_by_apprentice) {
-          return { progress: raced, xpAwarded: 0, coinsAwarded: 0, missionSettled: raced.rewards_claimed };
-        }
-        return this.markMyPart(pair, missionId, role);
-      }
-
-      if (!data) throw new Error("Não foi possível registrar a conclusão da missão.");
-      progress = data as MentorshipMissionProgress;
-    } else {
-      const { data, error } =
-        role === "mentor"
-          ? await supabase
-              .from("mentorship_mission_progress")
-              .update({ completed_by_mentor: true, mentor_completed_at: now })
-              .eq("id", progress.id)
-              .eq("completed_by_mentor", false)
-              .select(PROGRESS_COLUMNS)
-              .maybeSingle()
-          : await supabase
-              .from("mentorship_mission_progress")
-              .update({ completed_by_apprentice: true, apprentice_completed_at: now })
-              .eq("id", progress.id)
-              .eq("completed_by_apprentice", false)
-              .select(PROGRESS_COLUMNS)
-              .maybeSingle();
-
-      if (error) throw error;
-      if (!data) {
-        // Outra aba/aba do parceiro registrou a mesma conclusão antes.
-        return { progress, xpAwarded: 0, coinsAwarded: 0, missionSettled: progress.rewards_claimed };
-      }
-      progress = data as MentorshipMissionProgress;
-    }
-
-    const actorId = role === "mentor" ? pair.mentor_id : pair.apprentice_id;
-    let xpAwarded = 0;
-    let coinsAwarded = 0;
-
-    try {
-      if (mission.xp_reward > 0) {
-        await profilesService.addXp(actorId, mission.xp_reward, `mentorship_mission_${mission.id}`, { kind: 'mentoring', sourceId: progress.id });
-        xpAwarded = mission.xp_reward;
-      }
-      if (mission.coin_reward > 0) {
-        await profilesService.addCoins(actorId, mission.coin_reward, { kind: 'mentoring', sourceId: progress.id });
-        coinsAwarded = mission.coin_reward;
-      }
-    } catch (error) {
-      logger.apiError("Falha ao conceder recompensa de mentoria", error, "mentorshipService");
-    }
-
-    const bothDone = progress.completed_by_mentor && progress.completed_by_apprentice;
-    const requiredDone =
-      mission.mission_type === "mentor_only"
-        ? progress.completed_by_mentor
-        : mission.mission_type === "apprentice_only"
-          ? progress.completed_by_apprentice
-          : bothDone;
-
-    let missionSettled = false;
-    if (requiredDone && !progress.rewards_claimed) {
-      const { data: settled } = await supabase
-        .from("mentorship_mission_progress")
-        .update({ rewards_claimed: true })
-        .eq("id", progress.id)
-        .eq("rewards_claimed", false)
-        .select(PROGRESS_COLUMNS)
-        .maybeSingle();
-
-      if (settled) {
-        missionSettled = true;
-        progress = settled as MentorshipMissionProgress;
-        await this.bumpPairTotals(pair, mission);
-      }
-    }
-
-    return { progress, xpAwarded, coinsAwarded, missionSettled };
+    return {
+      progress: result.progress,
+      xpAwarded: Number(result.xp_awarded ?? 0),
+      coinsAwarded: Number(result.coins_awarded ?? 0),
+      missionSettled: !!result.mission_settled,
+    };
   },
 
   async getMissionProgress(pairId: string, missionId: string): Promise<MentorshipMissionProgress | null> {
@@ -491,28 +420,6 @@ export const mentorshipService = {
 
     if (error) throw error;
     return (data as MentorshipMissionProgress | null) ?? null;
-  },
-
-  async bumpPairTotals(pair: MentorshipPair, mission: MentorshipMission): Promise<void> {
-    const { data: fresh } = await supabase
-      .from("mentorship_pairs")
-      .select("total_xp_earned, total_missions_completed")
-      .eq("id", pair.id)
-      .maybeSingle();
-
-    const currentXp = fresh?.total_xp_earned ?? pair.total_xp_earned;
-    const currentMissions = fresh?.total_missions_completed ?? pair.total_missions_completed;
-    const xpPerSide = mission.xp_reward * (mission.mission_type === "collaborative" ? 2 : 1);
-
-    const { error } = await supabase
-      .from("mentorship_pairs")
-      .update({
-        total_xp_earned: currentXp + xpPerSide,
-        total_missions_completed: currentMissions + 1,
-      })
-      .eq("id", pair.id);
-
-    if (error) throw error;
   },
 
   // ---------------------------------------------------------- solicitações

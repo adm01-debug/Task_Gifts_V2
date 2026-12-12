@@ -11497,6 +11497,10 @@ export type Database = {
       }
     }
     Functions: {
+      accept_campaign_goal: {
+        Args: { p_campaign_id: string; p_target?: number }
+        Returns: Json
+      }
       attendance_check_in: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -11516,6 +11520,29 @@ export type Database = {
       achievement_condition_met: {
         Args: { p_user_id: string; p_key: string }
         Returns: boolean
+      }
+      bulk_enroll_campaign: {
+        Args: { p_campaign_id: string }
+        Returns: Json
+      }
+      decline_campaign_goal: {
+        Args: { p_campaign_id: string }
+        Returns: Json
+      }
+      log_campaign_progress: {
+        Args: {
+          p_campaign_id: string
+          p_delta: number
+          p_user_id?: string
+          p_source?: string
+          p_reference_id?: string
+          p_note?: string
+        }
+        Returns: Json
+      }
+      mark_mentorship_mission_part: {
+        Args: { p_pair_id: string; p_mission_id: string }
+        Returns: Json
       }
       unlock_achievement_secure: {
         Args: { p_key: string }
