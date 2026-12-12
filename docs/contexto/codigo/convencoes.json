@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (466)",
+   "src/components (467)",
    "src/pages (89)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (153)",
+   "src/hooks (154)",
    "src/components (21)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (150)",
-   "src/services (109)",
+   "src/services (110)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (577)",
+   "co-localizado (*.test) (578)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (564)"
+  ".tsx (565)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)",
-   "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)",
-   "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)",
-   "perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)",
-   "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)"
+   "fix(deps): fixa @radix-ui/react-dialog em 1.3.2 para desbloquear 38 suites (#792)",
+   "feat(admin): tela de geobloqueio com allowlist de países e histórico (#791)",
+   "docs(estado): registrar o geobloqueio aplicado e fechar a varredura (#790)",
+   "feat(security): geobloqueio passa a ser aplicado no gate de IP (#789)",
+   "docs(estado): registra o deploy manual de verify-ip v14 e as provas ao vivo (#788)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

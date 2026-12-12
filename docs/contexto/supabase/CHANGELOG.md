@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 21:32 UTC
+
+- **functions** alterado (2): `public.is_country_allowed(p_country_code character varying)`, `public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)`
+
 ## 2026-12-12 21:15 UTC
 
 - **edge functions** alterado (1): `verify-ip`

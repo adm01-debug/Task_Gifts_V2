@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6d2e722644a164d381aa58eaf0b0a995729d3f82",
+  "sha": "d362d62cd7b5927bb0f2023c92f5f2cbb1925fc6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 21:20 UTC",
-  "files_total": 2270,
-  "code_files": 2144,
-  "code_lines": 361135
+  "generated_at": "2026-12-12 21:28 UTC",
+  "files_total": 2279,
+  "code_files": 2150,
+  "code_lines": 362039
  },
  "version": "1.3.2",
- "facts_hash": "4b42070984ccd045",
+ "facts_hash": "5e67c4aafd01d3ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 879,
-   ".tsx": 843,
+   ".ts": 883,
+   ".tsx": 845,
    ".sql": 386,
    ".mjs": 28,
    ".py": 5,
@@ -56146,7 +56146,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 512,
+  "components_count": 513,
   "hooks": [
    {
     "name": "useContacts",
@@ -57211,6 +57211,10 @@
    {
     "name": "useFuseSearch",
     "file": "src/hooks/useFuseSearch.ts"
+   },
+   {
+    "name": "useGeoBlocking",
+    "file": "src/hooks/useGeoBlocking.ts"
    },
    {
     "name": "useGoalBetFilter",
@@ -58799,8 +58803,8 @@
   },
   {
    "module": "src/components",
-   "files": 506,
-   "lines": 88872,
+   "files": 507,
+   "lines": 89246,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59039,8 +59043,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 155,
-   "lines": 17804,
+   "files": 156,
+   "lines": 17897,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -59185,6 +59189,7 @@
     "src/hooks/useFlowFunnel.ts",
     "src/hooks/useFormTelemetry.ts",
     "src/hooks/useFuseSearch.ts",
+    "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGoalBetFilter.ts",
     "src/hooks/useGoalBetSuggestion.ts",
     "src/hooks/useGoalBetUrlSync.ts",
@@ -59201,8 +59206,7 @@
     "src/hooks/useListenToRankChanges.ts",
     "src/hooks/useLoginLockout.ts",
     "src/hooks/useLuckyDrop.ts",
-    "src/hooks/useLuckyWheel.ts",
-    "src/hooks/useMemoryGame.ts"
+    "src/hooks/useLuckyWheel.ts"
    ]
   },
   {
@@ -59583,8 +59587,8 @@
   },
   {
    "module": "src/services",
-   "files": 109,
-   "lines": 23862,
+   "files": 110,
+   "lines": 24018,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -59649,6 +59653,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_updates",
     "goals",
     "ip_access_logs",
@@ -59853,6 +59860,7 @@
     "src/services/executiveService.ts",
     "src/services/feedbackService.ts",
     "src/services/flowService.ts",
+    "src/services/geoBlockingService.ts",
     "src/services/goalsService.ts",
     "src/services/highPotentialService.ts",
     "src/services/ipWhitelistService.ts",
@@ -59887,8 +59895,7 @@
     "src/services/pushHistoryService.ts",
     "src/services/pushSubscriptionService.ts",
     "src/services/questsService.ts",
-    "src/services/quizQuestionsService.ts",
-    "src/services/quizService.ts"
+    "src/services/quizQuestionsService.ts"
    ]
   },
   {
@@ -59976,8 +59983,8 @@
   },
   {
    "module": "src/test",
-   "files": 575,
-   "lines": 71587,
+   "files": 576,
+   "lines": 71694,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60155,8 +60162,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 76,
-   "lines": 10408,
+   "files": 78,
+   "lines": 10582,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -60199,6 +60206,7 @@
     "cache.ts: getCache, setCache",
     "campaignPush.ts: CampaignPushDedupeInput, MAX_CAMPAIGN_DEDUPE_BASE, truncateCodePoints, campaignPushDedupeKey",
     "clientIp.ts: ResolvedClientIp, isValidIp, resolveClientIp, clientIpForLogging",
+    "geoBlock.ts: ConsultaGeo, paisDoCliente, consultarPaisBloqueado",
     "rate-limit.ts: checkRateLimit",
     "rate-limiter.ts: checkRateLimit, getRateLimitIdentifier, createRateLimitResponse, RATE_LIMITS, RegraRateLimit, limparCacheDeRegras",
     "security.ts: corsHeaders, getCorsHeaders, HttpError, errorResponse, verifyUser, verifyServiceRole",
@@ -60233,8 +60241,7 @@
     "webhook-ping.ts: webhookPingContract",
     "index.ts: emptyBodyFixtures, fixturesFor, FIXTURE_NAMES",
     "responses.ts: ResponseFixtures, responsesFor",
-    "types.ts: InvalidCase, ValidCase, ContractFixtures, UUID_A, UUID_B",
-    "uxRegression.ts: LinhaDeUx, AlertaDeUx, LIMIARES, avaliarRegressaoDeUx"
+    "types.ts: InvalidCase, ValidCase, ContractFixtures, UUID_A, UUID_B"
    ],
    "docs": [
     "blocklist.ts: Aplicação da blocklist de IPs (`public.blocked_ips`) no gate de acesso. `blocked_ips` é alimentada pelo painel administrativo e por `auto_block_ip` (força bruta). Até esta versão nenhuma camada consultava a tabela: bloquear um IP na tela não impedia nenhum acesso, e `is_ip_blocked` era uma função ór …",
@@ -60242,7 +60249,7 @@
     "cache.ts: Shared Cache Utility using Upstash Redis Essential for high-performance rankings and dashboards.",
     "campaignPush.ts: Chave de dedupe dos avisos de campanha de vendas. O `campaign_id` sozinho nao identifica o aviso: os marcos de 25/50/75% e a conclusao saem na mesma campanha, com o mesmo tipo, e `push_outbox.dedupe_key` e' unica — o segundo aviso seria descartado em silencio. Por isso a chave usa a identidade do av …",
     "campaignPush_test.ts: Testes Deno da chave de dedupe dos avisos de campanha. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
-    "rate-limit.ts: Shared Rate Limiting Utility using Upstash Redis Recommended for high-traffic or sensitive Edge Functions."
+    "geoBlock.ts: Aplicação do geobloqueio (`public.geo_settings` + `public.geo_allowed_countries`). O banco tem a regra pronta desde 2026-08 (`geo_settings`, 10 países na allowlist, `is_country_allowed` e `log_geo_access`), mas nenhuma camada de aplicação consultava nada disso: `geo_access_logs` nunca teve uma linha …"
    ],
    "deps": [
     "https:",
@@ -60260,6 +60267,8 @@
     "supabase/functions/_shared/campaignPush.ts",
     "supabase/functions/_shared/campaignPush_test.ts",
     "supabase/functions/_shared/clientIp.ts",
+    "supabase/functions/_shared/geoBlock.ts",
+    "supabase/functions/_shared/geoBlock_test.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/rate-limit_test.ts",
     "supabase/functions/_shared/rate-limiter.ts",
@@ -61102,6 +61111,36 @@
    "fixture_table": {
     "select": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   "geo_access_logs": {
+    "select": [
+     "src/services/geoBlockingService.ts"
+    ]
+   },
+   "geo_allowed_countries": {
+    "select": [
+     "src/services/geoBlockingService.ts"
+    ],
+    "insert": [
+     "src/services/geoBlockingService.ts"
+    ],
+    "update": [
+     "src/services/geoBlockingService.ts"
+    ],
+    "delete": [
+     "src/services/geoBlockingService.ts"
+    ]
+   },
+   "geo_settings": {
+    "select": [
+     "src/services/geoBlockingService.ts"
+    ],
+    "insert": [
+     "src/services/geoBlockingService.ts"
+    ],
+    "update": [
+     "src/services/geoBlockingService.ts"
     ]
    },
    "ghost_table": {
@@ -62759,6 +62798,12 @@
    "feedback_responses": [
     "request_id"
    ],
+   "geo_allowed_countries": [
+    "id"
+   ],
+   "geo_settings": [
+    "id"
+   ],
    "goal_templates": [
     "coin_reward",
     "description",
@@ -64235,6 +64280,9 @@
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
+   "is_country_allowed": [
+    "supabase/functions/_shared/geoBlock.ts"
+   ],
    "is_ip_blocked": [
     "supabase/functions/_shared/blocklist.ts"
    ],
@@ -64258,6 +64306,9 @@
    ],
    "log_campaign_progress": [
     "src/services/salesCampaignsService.ts"
+   ],
+   "log_geo_access": [
+    "supabase/functions/verify-ip/index.ts"
    ],
    "log_ip_access": [
     "src/services/ipWhitelistService.ts"
@@ -65007,10 +65058,7 @@
    "feedback_questions",
    "feedback_results",
    "gamification_themes",
-   "geo_access_logs",
-   "geo_allowed_countries",
    "geo_blocking_rules",
-   "geo_settings",
    "level_configs",
    "lightning_quiz_answers",
    "lightning_quiz_questions",
@@ -65819,6 +65867,11 @@
     "file": "src/components/admin/FeedbackCycleManager.tsx",
     "field": "ends_at",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/admin/GeoBlockingManager.tsx",
+    "field": "geo-novo-codigo",
+    "rules": "max"
    },
    {
     "file": "src/components/admin/GoalsManager.tsx",
@@ -67710,6 +67763,10 @@
     "msg": "Erro ao salvar departamento"
    },
    {
+    "file": "src/components/admin/GeoBlockingManager.tsx",
+    "msg": ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
+   },
+   {
     "file": "src/components/admin/GoalsManager.tsx",
     "msg": "Erro ao duplicar: ${(e as Error).message}"
    },
@@ -68502,6 +68559,26 @@
     "msg": "Erro ao excluir ciclo"
    },
    {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "msg": "Erro ao alterar o país"
+   },
+   {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "msg": "Erro ao liberar o país"
+   },
+   {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "msg": "Erro ao remover o país"
+   },
+   {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "msg": "Erro ao salvar a configuração de geobloqueio"
+   },
+   {
+    "file": "src/hooks/useGeoBlocking.ts",
+    "msg": "Este país já está na lista"
+   },
+   {
     "file": "src/hooks/useGoals.ts",
     "msg": "Erro ao atualizar meta"
    },
@@ -69212,6 +69289,22 @@
    {
     "file": "src/services/feedbackService.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
+   },
+   {
+    "file": "src/services/geoBlockingService.ts",
+    "msg": "Configuração de geobloqueio não encontrada."
+   },
+   {
+    "file": "src/services/geoBlockingService.ts",
+    "msg": "Não foi possível criar a configuração de geobloqueio."
+   },
+   {
+    "file": "src/services/geoBlockingService.ts",
+    "msg": "Não foi possível liberar o país."
+   },
+   {
+    "file": "src/services/geoBlockingService.ts",
+    "msg": "País não encontrado."
    },
    {
     "file": "src/services/goalsService.ts",
@@ -69948,6 +70041,10 @@
    {
     "file": "src/components/admin/DemographicAttributesManager.tsx",
     "text": "trocar apenas os numeros deixaria dois atributos empatados parados — o que"
+   },
+   {
+    "file": "src/components/admin/GeoBlockingManager.tsx",
+    "text": "* Configuração do geobloqueio. A regra vive no banco (`geo_settings` +"
    },
    {
     "file": "src/components/admin/GoalsManager.tsx",
@@ -71478,6 +71575,18 @@
     "text": "* Cadeia bruta, apenas para auditoria/diagnóstico — nunca para decisão. */"
    },
    {
+    "file": "supabase/functions/_shared/geoBlock.ts",
+    "text": "* O banco tem a regra pronta desde 2026-08 (`geo_settings`, 10 países na"
+   },
+   {
+    "file": "supabase/functions/_shared/geoBlock.ts",
+    "text": "a regra de `block_unknown_countries` e de \"recurso desligado\"."
+   },
+   {
+    "file": "supabase/functions/_shared/geoBlock.ts",
+    "text": "* Só `cf-ipcountry` é sobrescrito pelo proxy — mesma regra de `clientIp.ts`."
+   },
+   {
     "file": "supabase/functions/_shared/rate-limit.ts",
     "text": "TTL 0 = expira em menos de um segundo; anunciar a janela inteira faria a"
    },
@@ -71744,6 +71853,14 @@
    {
     "file": "supabase/functions/verify-ip/index.ts",
     "text": "Indisponibilidade da consulta não pode travar o acesso de toda a base"
+   },
+   {
+    "file": "supabase/functions/verify-ip/index.ts",
+    "text": "senão ligar `geo_settings.is_enabled` nao mudaria nada. A regra de"
+   },
+   {
+    "file": "supabase/functions/verify-ip/index.ts",
+    "text": "Indisponibilidade da consulta nao pode travar a base inteira (mesma"
    },
    {
     "file": "supabase/functions/webhook-dispatcher/index.ts",
@@ -92245,6 +92362,12 @@
     "body": "let totalRating = 0; let ratingCount = 0; const byRelationship: Record<string, { count: number; totalRating: number }> = {}; const strengths: string[] = []; const improvements: string[] = []; rows.forEach(row => { // O anonimato vale para o avaliado: um admin consegue ler respostas anônimas // (policy \"Admins can view all responses\"), mas o resumo dele não pode desfazer // o anonimato — é exatamente o que o card promete na tela. O descarte vem antes do // dedupe: se o mesmo pedido tem uma respos …"
    },
    {
+    "file": "src/services/geoBlockingService.ts",
+    "name": "validateCountryCode",
+    "params": "code: string",
+    "body": "return /^[A-Za-z]{2}$/.test(code.trim());"
+   },
+   {
     "file": "src/services/highPotentialService.ts",
     "name": "calculateOverallScore",
     "params": "factors: HighPotentialScore['factors']",
@@ -92363,6 +92486,12 @@
     "name": "formatCurrency",
     "params": "value: number",
     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);"
+   },
+   {
+    "file": "supabase/functions/_shared/geoBlock.ts",
+    "name": "paisDoCliente",
+    "params": "req: Request",
+    "body": "const bruto = req.headers.get(\"cf-ipcountry\")?.trim().toUpperCase() ?? \"\"; if (bruto === \"XX\" || bruto === \"T1\") return null; if (!/^[A-Z]{2}$/.test(bruto)) return null; return bruto;"
    },
    {
     "file": "supabase/functions/_shared/rate-limiter.ts",
@@ -103393,6 +103522,30 @@
    {
     "file": "src/test/formatacaoPtBr.test.tsx",
     "name": "nenhum arquivo do app formata numero ou data sem locale"
+   },
+   {
+    "file": "src/test/geoBlockingAdmin.test.tsx",
+    "name": "GeoBlockingManager"
+   },
+   {
+    "file": "src/test/geoBlockingAdmin.test.tsx",
+    "name": "com o recurso desligado, avisa que nenhum país é bloqueado"
+   },
+   {
+    "file": "src/test/geoBlockingAdmin.test.tsx",
+    "name": "ligar a chave grava is_enabled no servidor"
+   },
+   {
+    "file": "src/test/geoBlockingAdmin.test.tsx",
+    "name": "lista os países com a quantidade de permitidos"
+   },
+   {
+    "file": "src/test/geoBlockingAdmin.test.tsx",
+    "name": "recusa aparece no histórico com o motivo"
+   },
+   {
+    "file": "src/test/geoBlockingAdmin.test.tsx",
+    "name": "erro ao ler a configuração não deixa a tela em branco"
    },
    {
     "file": "src/test/gestoEAtalhosDesligaveis.test.tsx",
@@ -132331,6 +132484,10 @@
     "limit": "20000"
    },
    {
+    "file": "src/services/geoBlockingService.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/services/highPotentialService.ts",
     "limit": "1"
    },
@@ -156260,6 +156417,25 @@
     "transition={{ delay: index * 0.05 }}"
    ]
   },
+  "src/components/admin/GeoBlockingManager.tsx": {
+   "path": "src/components/admin/GeoBlockingManager.tsx",
+   "lines": 365,
+   "exports": [
+    "function GeoBlockingManager"
+   ],
+   "errors": [
+    ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "geo-novo-codigo",
+     "rules": "max"
+    }
+   ],
+   "rule_comments": [
+    "* Configuração do geobloqueio. A regra vive no banco (`geo_settings` +"
+   ]
+  },
   "src/components/admin/GoalsManager.tsx": {
    "path": "src/components/admin/GoalsManager.tsx",
    "lines": 443,
@@ -156324,7 +156500,7 @@
   },
   "src/components/admin/IpWhitelistManager.tsx": {
    "path": "src/components/admin/IpWhitelistManager.tsx",
-   "lines": 352,
+   "lines": 361,
    "exports": [
     "function IpWhitelistManager"
    ],
@@ -164487,6 +164663,23 @@
    ],
    "hooks": [
     "useFuseSearch"
+   ]
+  },
+  "src/hooks/useGeoBlocking.ts": {
+   "path": "src/hooks/useGeoBlocking.ts",
+   "lines": 93,
+   "exports": [
+    "function useGeoBlocking"
+   ],
+   "errors": [
+    "Erro ao alterar o país",
+    "Erro ao liberar o país",
+    "Erro ao remover o país",
+    "Erro ao salvar a configuração de geobloqueio",
+    "Este país já está na lista"
+   ],
+   "hooks": [
+    "useGeoBlocking"
    ]
   },
   "src/hooks/useGoalBetFilter.ts": {
@@ -178158,6 +178351,75 @@
     "20000"
    ]
   },
+  "src/services/geoBlockingService.ts": {
+   "path": "src/services/geoBlockingService.ts",
+   "lines": 156,
+   "exports": [
+    "interface GeoSettings",
+    "interface GeoAllowedCountry",
+    "interface GeoAccessLog",
+    "interface UpdateGeoSettingsInput",
+    "const geoBlockingService"
+   ],
+   "tables": [
+    {
+     "table": "geo_settings",
+     "op": "select"
+    },
+    {
+     "table": "geo_settings",
+     "op": "insert,select"
+    },
+    {
+     "table": "geo_settings",
+     "op": "select,update"
+    },
+    {
+     "table": "geo_allowed_countries",
+     "op": "select"
+    },
+    {
+     "table": "geo_allowed_countries",
+     "op": "insert,select"
+    },
+    {
+     "table": "geo_allowed_countries",
+     "op": "select,update"
+    },
+    {
+     "table": "geo_allowed_countries",
+     "op": "delete"
+    },
+    {
+     "table": "geo_access_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "geo_settings": [
+     "id"
+    ],
+    "geo_allowed_countries": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Configuração de geobloqueio não encontrada.",
+    "Não foi possível criar a configuração de geobloqueio.",
+    "Não foi possível liberar o país.",
+    "País não encontrado."
+   ],
+   "calc_fns": [
+    {
+     "name": "validateCountryCode",
+     "params": "code: string",
+     "body": "return /^[A-Za-z]{2}$/.test(code.trim());"
+    }
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "src/services/goalsService.ts": {
    "path": "src/services/goalsService.ts",
    "lines": 265,
@@ -187688,6 +187950,19 @@
     "nenhum arquivo do app formata numero ou data sem locale"
    ]
   },
+  "src/test/geoBlockingAdmin.test.tsx": {
+   "path": "src/test/geoBlockingAdmin.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "GeoBlockingManager",
+    "com o recurso desligado, avisa que nenhum país é bloqueado",
+    "ligar a chave grava is_enabled no servidor",
+    "lista os países com a quantidade de permitidos",
+    "recusa aparece no histórico com o motivo",
+    "erro ao ler a configuração não deixa a tela em branco"
+   ]
+  },
   "src/test/gestoEAtalhosDesligaveis.test.tsx": {
    "path": "src/test/gestoEAtalhosDesligaveis.test.tsx",
    "lines": 192,
@@ -194927,6 +195202,36 @@
     "* Cadeia bruta, apenas para auditoria/diagnóstico — nunca para decisão. */"
    ]
   },
+  "supabase/functions/_shared/geoBlock.ts": {
+   "path": "supabase/functions/_shared/geoBlock.ts",
+   "lines": 52,
+   "exports": [
+    "interface ConsultaGeo",
+    "function paisDoCliente",
+    "function consultarPaisBloqueado"
+   ],
+   "rpc": [
+    "is_country_allowed"
+   ],
+   "rule_comments": [
+    "* O banco tem a regra pronta desde 2026-08 (`geo_settings`, 10 países na",
+    "a regra de `block_unknown_countries` e de \"recurso desligado\".",
+    "* Só `cf-ipcountry` é sobrescrito pelo proxy — mesma regra de `clientIp.ts`."
+   ],
+   "doc": "Aplicação do geobloqueio (`public.geo_settings` + `public.geo_allowed_countries`). O banco tem a regra pronta desde 2026-08 (`geo_settings`, 10 países na allowlist, `is_country_allowed` e `log_geo_access`), mas nenhuma camada de aplicação consultava nada disso: `geo_access_logs` nunca teve uma linha …",
+   "calc_fns": [
+    {
+     "name": "paisDoCliente",
+     "params": "req: Request",
+     "body": "const bruto = req.headers.get(\"cf-ipcountry\")?.trim().toUpperCase() ?? \"\"; if (bruto === \"XX\" || bruto === \"T1\") return null; if (!/^[A-Z]{2}$/.test(bruto)) return null; return bruto;"
+    }
+   ]
+  },
+  "supabase/functions/_shared/geoBlock_test.ts": {
+   "path": "supabase/functions/_shared/geoBlock_test.ts",
+   "lines": 68,
+   "doc": "Testes Deno do geobloqueio no gate de IP. Rodam no CI pelo job \"Tipos e testes das Edge Functions\"; local: `bun run test:edge`."
+  },
   "supabase/functions/_shared/rate-limit.ts": {
    "path": "supabase/functions/_shared/rate-limit.ts",
    "lines": 69,
@@ -198268,8 +198573,12 @@
   },
   "supabase/functions/verify-ip/index.ts": {
    "path": "supabase/functions/verify-ip/index.ts",
-   "lines": 203,
+   "lines": 257,
    "tables": [
+    {
+     "table": "ip_access_logs",
+     "op": "insert"
+    },
     {
      "table": "ip_access_logs",
      "op": "insert"
@@ -198304,13 +198613,18 @@
      "is_active"
     ]
    },
+   "rpc": [
+    "log_geo_access"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "rule_comments": [
     "bloqueado por força bruta ou pelo painel não pode ser liberado por estar",
-    "Indisponibilidade da consulta não pode travar o acesso de toda a base"
+    "Indisponibilidade da consulta não pode travar o acesso de toda a base",
+    "senão ligar `geo_settings.is_enabled` nao mudaria nada. A regra de",
+    "Indisponibilidade da consulta nao pode travar a base inteira (mesma"
    ],
    "uses_service_role": true
   },
@@ -200394,10 +200708,99 @@
   }
  },
  "git": {
-  "sha": "6d2e722644a164d381aa58eaf0b0a995729d3f82",
+  "sha": "d362d62cd7b5927bb0f2023c92f5f2cbb1925fc6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d362d62",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(deps): fixa @radix-ui/react-dialog em 1.3.2 para desbloquear 38 suites (#792)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "3255fc5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(admin): tela de geobloqueio com allowlist de países e histórico (#791)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/admin/GeoBlockingManager.tsx",
+     "src/components/admin/IpWhitelistManager.tsx",
+     "src/hooks/useGeoBlocking.ts",
+     "src/services/geoBlockingService.ts",
+     "src/test/geoBlockingAdmin.test.tsx"
+    ]
+   },
+   {
+    "sha": "1cc36cd",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(estado): registrar o geobloqueio aplicado e fechar a varredura (#790)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/06-integracoes.md",
+     "docs/estado/09-validacao-e-errata.md",
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "supabase/.temp/cli-latest",
+     "supabase/.temp/linked-project.json"
+    ]
+   },
+   {
+    "sha": "30dd173",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(security): geobloqueio passa a ser aplicado no gate de IP (#789)",
+    "files": [
+     "supabase/functions/_shared/geoBlock.ts",
+     "supabase/functions/_shared/geoBlock_test.ts",
+     "supabase/functions/verify-ip/index.ts"
+    ]
+   },
+   {
+    "sha": "cae074b",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(estado): registra o deploy manual de verify-ip v14 e as provas ao vivo (#788)",
+    "files": [
+     "docs/estado/06-integracoes.md",
+     "docs/estado/07-infra-ci-testes.md",
+     "docs/estado/08-migrations.md",
+     "docs/estado/09-validacao-e-errata.md"
+    ]
+   },
+   {
+    "sha": "1cd21df",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(docs): fecha decisões de órfãos e atualiza estado do banco e da CI (#787)",
+    "files": [
+     "docs/estado/04-dados-e-runtime.md",
+     "docs/estado/06-integracoes.md",
+     "docs/estado/07-infra-ci-testes.md",
+     "docs/estado/08-migrations.md",
+     "docs/estado/09-validacao-e-errata.md",
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md"
+    ]
+   },
+   {
+    "sha": "b171347",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): triagem dos 29 itens do backlog herdado e errata (#786)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/04-dados-e-runtime.md",
+     "docs/estado/05-edge-functions.md",
+     "docs/estado/09-validacao-e-errata.md",
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/backlog-herdado-02-12.md"
+    ]
+   },
    {
     "sha": "6d2e722",
     "date": "2026-12-12",
@@ -200668,112 +201071,47 @@
      "src/components/rbac/UserRolesTab.tsx",
      "src/test/userRolesTabRpcAtomica.test.tsx"
     ]
-   },
-   {
-    "sha": "ec33d66",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/08-migrations.md"
-    ]
-   },
-   {
-    "sha": "ee001ae",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)",
-    "files": [
-     "src/components/admin/RolePermissionsManager.tsx",
-     "src/test/rolePermissionsSalvamentoAtomico.test.tsx"
-    ]
-   },
-   {
-    "sha": "b9f7185",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)",
-    "files": [
-     "src/integrations/supabase/types.ts",
-     "src/services/rbacService.ts",
-     "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql"
-    ]
-   },
-   {
-    "sha": "7f06795",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(migrations): corrige versao duplicada 20261249000000 (#757)",
-    "files": [
-     "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql"
-    ]
-   },
-   {
-    "sha": "a17fb21",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)",
-    "files": [
-     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-     "scripts/db-tests/campanha-e-mentoria.sql",
-     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
-     "src/integrations/supabase/types.ts",
-     "src/services/mentorshipService.ts",
-     "src/services/salesCampaignsService.ts",
-     "src/test/mentorshipService.test.ts",
-     "src/test/salesCampaignsService.test.ts",
-     "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "ab4cfef",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/hooks/useTwoFactor.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/twoFactorService.ts",
-     "src/test/twoFactorService.test.ts",
-     "src/test/unit-legado/twoFactor.test.ts",
-     "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-    ]
-   },
-   {
-    "sha": "7cf87c1",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(cron): remove job fantasma update-profile-name-daily (#743)",
-    "files": [
-     "supabase/migrations/20261249000000_remove_job_fantasma_update_profile_name_daily.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    11
+    13
    ],
    [
     "docs/estado/08-migrations.md",
+    5
+   ],
+   [
+    "docs/estado/09-validacao-e-errata.md",
     4
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    4
+   ],
+   [
+    "docs/estado/06-integracoes.md",
+    3
+   ],
+   [
+    "supabase/functions/verify-ip/index.ts",
     2
    ],
    [
-    "src/services/rbacService.ts",
+    "docs/estado/07-infra-ci-testes.md",
+    2
+   ],
+   [
+    "docs/estado/04-dados-e-runtime.md",
+    2
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    2
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
     2
    ],
    [
@@ -200781,55 +201119,39 @@
     2
    ],
    [
-    "supabase/functions/_shared/blocklist.ts",
+    "bun.lock",
     1
    ],
    [
-    "supabase/functions/_shared/blocklist_test.ts",
+    "package.json",
     1
    ],
    [
-    "supabase/functions/verify-ip/index.ts",
+    "src/components/admin/GeoBlockingManager.tsx",
     1
    ],
    [
-    "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
+    "src/components/admin/IpWhitelistManager.tsx",
     1
    ],
    [
-    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
+    "src/hooks/useGeoBlocking.ts",
     1
    ],
    [
-    "src/components/admin/MoodAnalytics.tsx",
+    "src/services/geoBlockingService.ts",
     1
    ],
    [
-    "src/hooks/useMoodTracker.ts",
+    "src/test/geoBlockingAdmin.test.tsx",
     1
    ],
    [
-    "src/test/moodAnalyticsPeriodo.test.tsx",
+    "supabase/.temp/cli-latest",
     1
    ],
    [
-    "src/test/useMoodTrackerDias.test.tsx",
-    1
-   ],
-   [
-    "src/components/rbac/PermissionMatrixTab.tsx",
-    1
-   ],
-   [
-    "src/test/rbacService.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+    "supabase/.temp/linked-project.json",
     1
    ]
   ]

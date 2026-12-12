@@ -53,6 +53,8 @@
   "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
   "supabase/functions/_shared/contracts/webhook-ping.ts",
   "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+  "supabase/functions/_shared/geoBlock.ts",
+  "supabase/functions/_shared/geoBlock_test.ts",
   "supabase/functions/_shared/rate-limit.ts",
   "supabase/functions/_shared/rate-limit_test.ts",
   "supabase/functions/_shared/rate-limiter.ts",
@@ -759,7 +761,7 @@
    "nome": "verify-ip",
    "entrada": "supabase/functions/verify-ip/index.ts",
    "arquivos": 1,
-   "linhas": 203,
+   "linhas": 257,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -768,7 +770,9 @@
     "ip_access_logs",
     "ip_whitelist"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "log_geo_access"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -778,7 +782,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "blocklist.ts",
-    "clientIp.ts"
+    "clientIp.ts",
+    "geoBlock.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/ipAccess.ts"

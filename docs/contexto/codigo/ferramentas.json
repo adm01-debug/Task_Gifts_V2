@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1720)",
+   "TypeScript (1726)",
    "SQL (386)",
-   "Markdown (68)",
+   "Markdown (69)",
    "JavaScript (28)",
    "JSON (16)",
    "YAML (9)",
@@ -471,11 +471,11 @@
  ],
  "docs_em_subpastas": [
   {
-   "pasta": "docs/estado",
-   "arquivos_md": 11
+   "pasta": "docs/pendencias",
+   "arquivos_md": 12
   },
   {
-   "pasta": "docs/pendencias",
+   "pasta": "docs/estado",
    "arquivos_md": 11
   },
   {
@@ -1050,6 +1050,7 @@
   "rpcs_de_autorizacao": [
    "admin_profile_directory",
    "has_role",
+   "is_country_allowed",
    "is_ip_blocked",
    "is_ip_whitelisted",
    "rbac_set_role_permissions",

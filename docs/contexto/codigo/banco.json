@@ -15442,11 +15442,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "geo_allowed_countries": {
    "colunas": {
@@ -15544,11 +15544,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "geo_blocking_rules": {
    "colunas": {
@@ -15737,11 +15737,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "goal_templates": {
    "colunas": {
@@ -34627,6 +34627,11 @@
    "usada_em": 1
   },
   {
+   "nome": "is_country_allowed",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "is_ip_blocked",
    "definida": true,
    "usada_em": 1
@@ -34663,6 +34668,11 @@
   },
   {
    "nome": "log_campaign_progress",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "log_geo_access",
    "definida": true,
    "usada_em": 1
   },

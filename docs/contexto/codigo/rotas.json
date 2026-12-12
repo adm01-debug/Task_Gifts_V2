@@ -288,6 +288,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -879,6 +880,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -1256,6 +1258,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -1646,7 +1651,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 921
+   "arquivos_puxados": 924
   },
   {
    "protegida": false,
@@ -1971,6 +1976,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -2538,6 +2544,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -2906,6 +2913,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -3275,7 +3285,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -3541,6 +3551,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -4108,6 +4119,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -4476,6 +4488,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -4845,7 +4860,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -5111,6 +5126,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -5678,6 +5694,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -6046,6 +6063,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -6415,7 +6435,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -6968,6 +6988,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -7535,6 +7556,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -7903,6 +7925,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -8272,7 +8297,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -9225,6 +9250,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -9792,6 +9818,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -10160,6 +10187,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -10529,7 +10559,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -10795,6 +10825,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -11362,6 +11393,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -11730,6 +11762,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -12099,7 +12134,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -12365,6 +12400,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -12932,6 +12968,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -13300,6 +13337,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -13669,7 +13709,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -13935,6 +13975,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -14502,6 +14543,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -14870,6 +14912,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -15239,7 +15284,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -15544,6 +15589,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -16111,6 +16157,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -16479,6 +16526,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -16848,7 +16898,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -17114,6 +17164,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -17681,6 +17732,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -18049,6 +18101,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -18418,7 +18473,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -19266,6 +19321,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -19833,6 +19889,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -20201,6 +20258,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -20570,7 +20630,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -20836,6 +20896,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -21403,6 +21464,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -21771,6 +21833,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -22140,7 +22205,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -22406,6 +22471,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -22973,6 +23039,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -23341,6 +23408,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -23710,7 +23780,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -23976,6 +24046,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -24543,6 +24614,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -24911,6 +24983,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -25280,7 +25355,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -25546,6 +25621,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -26113,6 +26189,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -26481,6 +26558,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -26850,7 +26930,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -27116,6 +27196,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -27683,6 +27764,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -28051,6 +28133,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -28420,7 +28505,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -28686,6 +28771,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -29253,6 +29339,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -29621,6 +29708,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -29990,7 +30080,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -30256,6 +30346,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -30823,6 +30914,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -31191,6 +31283,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -31560,7 +31655,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -31826,6 +31921,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -32393,6 +32489,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -32761,6 +32858,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -33130,7 +33230,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -33396,6 +33496,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -33963,6 +34064,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -34331,6 +34433,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -34700,7 +34805,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -34966,6 +35071,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -35533,6 +35639,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -35901,6 +36008,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -36270,7 +36380,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -36644,6 +36754,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -37211,6 +37322,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -37579,6 +37691,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -37948,7 +38063,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -38299,6 +38414,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -38866,6 +38982,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -39234,6 +39351,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -39603,7 +39723,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -39908,6 +40028,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -40475,6 +40596,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -40843,6 +40965,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -41212,7 +41337,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -41478,6 +41603,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -42045,6 +42171,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -42413,6 +42540,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -42782,7 +42912,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -43048,6 +43178,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -43615,6 +43746,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -43983,6 +44115,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -44352,7 +44487,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -44618,6 +44753,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -45185,6 +45321,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -45553,6 +45690,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -45922,7 +46062,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -46188,6 +46328,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -46755,6 +46896,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -47123,6 +47265,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -47492,7 +47637,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -47758,6 +47903,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -48325,6 +48471,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -48693,6 +48840,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -49062,7 +49212,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -49328,6 +49478,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -49895,6 +50046,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -50263,6 +50415,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -50632,7 +50787,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -50898,6 +51053,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -51465,6 +51621,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -51833,6 +51990,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -52202,7 +52362,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -52468,6 +52628,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -53035,6 +53196,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -53403,6 +53565,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -53772,7 +53937,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -54038,6 +54203,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -54605,6 +54771,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -54973,6 +55140,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -55342,7 +55512,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -55608,6 +55778,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -56175,6 +56346,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -56543,6 +56715,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -56912,7 +57087,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -57178,6 +57353,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -57745,6 +57921,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -58113,6 +58290,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -58482,7 +58662,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -58748,6 +58928,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -59315,6 +59496,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -59683,6 +59865,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -60052,7 +60237,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -60318,6 +60503,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -60885,6 +61071,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -61253,6 +61440,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -61622,7 +61812,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -61888,6 +62078,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -62455,6 +62646,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -62823,6 +63015,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -63192,7 +63387,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -63458,6 +63653,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -64025,6 +64221,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -64393,6 +64590,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -64762,7 +64962,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -65028,6 +65228,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -65595,6 +65796,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -65963,6 +66165,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -66332,7 +66537,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -66598,6 +66803,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -67165,6 +67371,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -67533,6 +67740,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -67902,7 +68112,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -68168,6 +68378,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -68735,6 +68946,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -69103,6 +69315,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -69472,7 +69687,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -69738,6 +69953,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -70305,6 +70521,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -70673,6 +70890,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -71042,7 +71262,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -71308,6 +71528,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -71875,6 +72096,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -72243,6 +72465,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -72612,7 +72837,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -72878,6 +73103,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -73445,6 +73671,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -73813,6 +74040,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -74182,7 +74412,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -74448,6 +74678,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -75015,6 +75246,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -75383,6 +75615,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -75752,7 +75987,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -76018,6 +76253,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -76585,6 +76821,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -76953,6 +77190,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -77322,7 +77562,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -77588,6 +77828,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -78155,6 +78396,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -78523,6 +78765,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -78892,7 +79137,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -79158,6 +79403,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -79725,6 +79971,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -80093,6 +80340,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -80462,7 +80712,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -80728,6 +80978,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -81295,6 +81546,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -81663,6 +81915,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -82032,7 +82287,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -82337,6 +82592,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -82904,6 +83160,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -83272,6 +83529,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -83641,7 +83901,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -83907,6 +84167,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -84474,6 +84735,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -84842,6 +85104,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -85211,7 +85476,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -85620,6 +85885,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -86187,6 +86453,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -86555,6 +86822,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -86924,7 +87194,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -87190,6 +87460,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -87757,6 +88028,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -88125,6 +88397,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -88494,7 +88769,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -88760,6 +89035,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -89327,6 +89603,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -89695,6 +89972,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -90064,7 +90344,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -90330,6 +90610,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -90897,6 +91178,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -91265,6 +91547,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -91634,7 +91919,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": true,
@@ -91900,6 +92185,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -92467,6 +92753,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -92835,6 +93122,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -93204,7 +93494,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -93470,6 +93760,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -94037,6 +94328,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -94405,6 +94697,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -94774,7 +95069,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -95040,6 +95335,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -95607,6 +95903,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -95975,6 +96272,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -96344,7 +96644,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 850
+   "arquivos_puxados": 853
   },
   {
    "protegida": false,
@@ -96611,6 +96911,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -97178,6 +97479,7 @@
     "useGenerateNr1ActionPlan",
     "useGenerateOpinionActionPlan",
     "useGenerateSnapshot",
+    "useGeoBlocking",
     "useGiveKudos",
     "useGlobalMessage",
     "useGoalBetFilter",
@@ -97546,6 +97848,9 @@
     "feedback_cycles",
     "feedback_requests",
     "feedback_responses",
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings",
     "goal_templates",
     "goal_updates",
     "goals",
@@ -97915,7 +98220,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 859
   },
   {
    "protegida": false,

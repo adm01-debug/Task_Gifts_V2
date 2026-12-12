@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 564,
+ "total": 565,
  "orfaos": 12,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -540,6 +540,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/GeoBlockingManager.tsx",
+   "exports": [
+    "GeoBlockingManager"
+   ],
+   "export_default": null,
+   "linhas": 365,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useGeoBlocking"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/GoalsManager.tsx",
    "exports": [
     "GoalsManager"
@@ -564,7 +580,7 @@
     "IpWhitelistManager"
    ],
    "export_default": null,
-   "linhas": 352,
+   "linhas": 361,
    "dominio": "components/admin",
    "hooks_locais": [
     "useIpWhitelist"
@@ -6491,7 +6507,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -6507,7 +6523,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -6552,7 +6568,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -6589,7 +6605,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 321,
+   "usado_por": 322,
    "orfao": false
   },
   {
@@ -6813,7 +6829,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 87,
+   "usado_por": 88,
    "orfao": false
   },
   {
@@ -6980,7 +6996,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -6994,7 +7010,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 97,
+   "usado_por": 98,
    "orfao": false
   },
   {
@@ -7413,7 +7429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 189,
+   "usado_por": 190,
    "orfao": false
   },
   {
@@ -7541,7 +7557,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 49,
+   "usado_por": 50,
    "orfao": false
   },
   {
@@ -7562,7 +7578,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {

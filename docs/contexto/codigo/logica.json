@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 268,
+ "total": 269,
  "por_camada": {
   "integrations": 3,
   "lib": 150,
   "python": 3,
-  "services": 109,
+  "services": 110,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -471,7 +471,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 26,
+   "usado_por": 27,
    "usado_por_modulos": [
     "services"
    ],
@@ -6821,6 +6821,38 @@
     "hooks"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/geoBlockingService.ts",
+   "camada": "services",
+   "exports": [
+    "GeoAccessLog",
+    "GeoAllowedCountry",
+    "GeoSettings",
+    "UpdateGeoSettingsInput",
+    "geoBlockingService"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "tabelas": [
+    "geo_access_logs",
+    "geo_allowed_countries",
+    "geo_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

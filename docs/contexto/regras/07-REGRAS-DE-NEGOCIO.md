@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d2e722644` · branch `main` · 2026-12-12 21:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d362d62cd7` · branch `main` · 2026-12-12 21:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1976,6 +1976,7 @@ _nenhum item encontrado_
 | `attr-order` | type=number | `src/components/admin/DemographicAttributesManager.tsx` |
 | `starts_at` | type=date | `src/components/admin/FeedbackCycleManager.tsx` |
 | `ends_at` | type=date | `src/components/admin/FeedbackCycleManager.tsx` |
+| `geo-novo-codigo` | max | `src/components/admin/GeoBlockingManager.tsx` |
 | `xp_reward` | type=number, min=0 | `src/components/admin/GoalsManager.tsx` |
 | `coin_reward` | type=number, min=0 | `src/components/admin/GoalsManager.tsx` |
 | `expires` | type=datetime-local | `src/components/admin/IpWhitelistManager.tsx` |
@@ -2647,6 +2648,10 @@ _nenhum item encontrado_
   ```
   let totalRating = 0; let ratingCount = 0; const byRelationship: Record<string, { count: number; totalRating: number }> = {}; const strengths: string[] = []; const improvements: string[] = []; rows.forEach(row => { // O anonimato vale para o avaliado: um admin consegue ler respostas anônimas // (policy "Admins can view all responses"), mas o resumo dele não pode desfazer // o anonimato — é exatamente o que o card promete na tela. O descarte vem antes do // dedupe: se o mesmo pedido tem uma respos …
   ```
+- **validateCountryCode(code: string)** — `src/services/geoBlockingService.ts`
+  ```
+  return /^[A-Za-z]{2}$/.test(code.trim());
+  ```
 - **calculateOverallScore(factors: HighPotentialScore['factors'])** — `src/services/highPotentialService.ts`
   ```
   return Math.round( factors.performance * WEIGHTS.performance + factors.learning * WEIGHTS.learning + factors.engagement * WEIGHTS.engagement + factors.consistency * WEIGHTS.consistency + factors.collaboration * WEIGHTS.collaboration + factors.growth * WEIGHTS.growth );
@@ -2726,6 +2731,10 @@ _nenhum item encontrado_
 - **formatCurrency(value: number)** — `src/utils/formatters.ts`
   ```
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', }).format(value);
+  ```
+- **paisDoCliente(req: Request)** — `supabase/functions/_shared/geoBlock.ts`
+  ```
+  const bruto = req.headers.get("cf-ipcountry")?.trim().toUpperCase() ?? ""; if (bruto === "XX" || bruto === "T1") return null; if (!/^[A-Z]{2}$/.test(bruto)) return null; return bruto;
   ```
 - **aplicarLimiteDeTaxa(req: Request, nomeDaFuncao: string, corsHeaders: Record<string, string>, configPadrao: RateLimitConfig = RATE_LIMITS.sta)** — `supabase/functions/_shared/rate-limiter.ts`
   ```
@@ -3587,6 +3596,7 @@ _nenhum item encontrado_
 | 1 | `src/services/duelsService.ts` |
 | 20 | `src/services/duelsService.ts` |
 | 20000 | `src/services/flowService.ts` |
+| 1 | `src/services/geoBlockingService.ts` |
 | 1 | `src/services/highPotentialService.ts` |
 | 1 | `src/services/leaguesService.ts` |
 | 10 | `src/services/lightningQuizService.ts` |
@@ -3692,6 +3702,7 @@ _nenhum item encontrado_
 | Erro ao excluir departamento | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao remover membro | `src/components/admin/DepartmentsManager.tsx` |
 | Erro ao salvar departamento | `src/components/admin/DepartmentsManager.tsx` |
+| ; import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from  | `src/components/admin/GeoBlockingManager.tsx` |
 | Erro ao duplicar: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | Erro ao remover: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
 | Erro: ${(e as Error).message} | `src/components/admin/GoalsManager.tsx` |
@@ -3890,6 +3901,11 @@ _nenhum item encontrado_
 | Erro ao criar pedido de feedback | `src/hooks/useFeedback360.ts` |
 | Erro ao enviar feedback | `src/hooks/useFeedback360.ts` |
 | Erro ao excluir ciclo | `src/hooks/useFeedback360.ts` |
+| Erro ao alterar o país | `src/hooks/useGeoBlocking.ts` |
+| Erro ao liberar o país | `src/hooks/useGeoBlocking.ts` |
+| Erro ao remover o país | `src/hooks/useGeoBlocking.ts` |
+| Erro ao salvar a configuração de geobloqueio | `src/hooks/useGeoBlocking.ts` |
+| Este país já está na lista | `src/hooks/useGeoBlocking.ts` |
 | Erro ao atualizar meta | `src/hooks/useGoals.ts` |
 | Erro ao criar meta | `src/hooks/useGoals.ts` |
 | useI18nContext must be used within an I18nProvider | `src/hooks/useI18n.ts` |
@@ -3911,13 +3927,7 @@ _nenhum item encontrado_
 | Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
 | Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao enviar resposta | `src/hooks/usePulseSurveys.ts` |
-| Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
-| Erro ao reabrir pesquisa | `src/hooks/usePulseSurveys.ts` |
-| Erro ao solicitar permissão de notificações | `src/hooks/usePushNotifications.ts` |
-| Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
-| Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
-| Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +247 linhas — lista completa em `context.json` | |
+| … +257 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3992,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5915 testes em 587 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5921 testes em 588 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4277,6 +4287,7 @@ _nenhum item encontrado_
 | `src/test/flowService199.test.ts` | 6 | funil de fluxos (etapa 199) · calcula conclusao e taxa de erro sobre os iniciados · mediana de tempo usa o primeiro start e o primeiro done da mesma sessao · amostra pequena vira null em vez de porcentagem enganosa … |
 | `src/test/fonteUnicaRotulos.test.ts` | 6 | fonte única de nomes de tela (etapa 79) · todo rótulo de menu sai do manifesto · a barra inferior é derivada do manifesto · barra inferior tem no máximo 5 itens e nunca duplica rota … |
 | `src/test/formatacaoPtBr.test.tsx` | 6 | formatacao unica em pt-BR (etapa 75) · usa ponto de milhar e virgula decimal mesmo com o aparelho em en-US · formatCoins concorda singular e plural · formatDate cobre curta, longa, data e hora … |
+| `src/test/geoBlockingAdmin.test.tsx` | 6 | GeoBlockingManager · com o recurso desligado, avisa que nenhum país é bloqueado · ligar a chave grava is_enabled no servidor · lista os países com a quantidade de permitidos … |
 | `src/test/hooksDados178.test.tsx` | 6 | Hooks de dados do dia a dia (etapa 178) · useQuests repassa o status para o servico · useDepartmentMissions casa o progresso de cada missao com a missao certa · useUpdateMissionProgress invalida as missoes depois de atualizar … |
 | `src/test/indicadorAtrasado.test.tsx` | 6 | fallback atrasado (etapa 70) · nada vai para o DOM antes de 150 ms · rota em cache (conteudo em 80 ms) nunca mostra o indicador · useMinimoVisivel segura o indicador por 400 ms … |
 | `src/test/invokeEdgeSafe.simulation.test.ts` | 6 | backoffDelayMs · cresce exponencialmente e respeita o teto (500 amostras) · normaliza tentativas inválidas para a primeira · política de retry … |
@@ -4295,8 +4306,7 @@ _nenhum item encontrado_
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
-| … +287 linhas — lista completa em `context.json` | | |
+| … +288 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4376,6 +4386,7 @@ _nenhum item encontrado_
 | Somente os canais que estes lembretes realmente usam. Os dois tipos chamam | `src/components/SurveyNotificationPreferences.tsx` |
 | Evita disparos concorrentes que estouram o rate limit da edge function. | `src/components/TrailRecommendations.tsx` |
 | trocar apenas os numeros deixaria dois atributos empatados parados — o que | `src/components/admin/DemographicAttributesManager.tsx` |
+| * Configuração do geobloqueio. A regra vive no banco (`geo_settings` + | `src/components/admin/GeoBlockingManager.tsx` |
 | 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
@@ -4656,5 +4667,4 @@ _nenhum item encontrado_
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
-| * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +173 linhas — lista completa em `context.json` | |
+| … +179 linhas — lista completa em `context.json` | |
