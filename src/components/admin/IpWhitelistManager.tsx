@@ -11,7 +11,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Shield, Plus, Trash2, Edit, RefreshCw, Clock, CheckCircle, XCircle, Globe } from "lucide-react";
+import { Shield, Plus, Trash2, Edit, RefreshCw, Clock, CheckCircle, XCircle, Globe, MapPin } from "lucide-react";
+import { GeoBlockingManager } from "@/components/admin/GeoBlockingManager";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -160,6 +161,10 @@ export function IpWhitelistManager() {
             <TabsTrigger value="logs" className="gap-2">
               <Clock className="h-4 w-4" />
               Logs de acesso
+            </TabsTrigger>
+            <TabsTrigger value="geo" className="gap-2">
+              <MapPin className="h-4 w-4" />
+              Países
             </TabsTrigger>
           </TabsList>
 
@@ -343,6 +348,10 @@ export function IpWhitelistManager() {
                 </TableBody>
               </Table>
             )}
+          </TabsContent>
+
+          <TabsContent value="geo" className="space-y-4">
+            <GeoBlockingManager />
           </TabsContent>
         </Tabs>
       </CardContent>
