@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { hexToHslString, toHexColor } from "@/utils/colorContrast";
+import { hexToHslString, meetsWCAG_AA, toHexColor } from "@/utils/colorContrast";
 
 /**
  * Regressao: `OrganizationSettings` grava a cor como tripla HSL ("H S% L%", o
@@ -33,5 +33,26 @@ describe("toHexColor - normaliza cor do banco para o input type=color", () => {
   it("usa o fallback quando o valor e nulo ou irreconhecivel", () => {
     expect(toHexColor(null, "#10b981")).toBe("#10b981");
     expect(toHexColor("not-a-color", "#10b981")).toBe("#10b981");
+  });
+});
+
+/**
+ * Regressao: a regra "WCAG AA = 4.5:1" existia em dois lugares — o helper
+ * `meetsWCAG_AA` (sem nenhum importador) e um `contrast >= 4.5` inline em
+ * `OrganizationSettings`. Agora o componente usa o helper; estes casos prendem
+ * o limiar para os dois nao divergirem de novo.
+ */
+describe("meetsWCAG_AA - limiar de 4.5:1 usado no save da organizacao", () => {
+  it("aprova preto sobre branco (21:1) e reprova cinza claro sobre branco", () => {
+    expect(meetsWCAG_AA("#000000", "#ffffff")).toBe(true);
+    expect(meetsWCAG_AA("#cccccc", "#ffffff")).toBe(false);
+  });
+
+  it("aceita o formato HSL que o tema grava no banco", () => {
+    expect(meetsWCAG_AA("0 0% 0%", "0 0% 100%")).toBe(true);
+  });
+
+  it("reprova cor irreconhecivel em vez de aprovar por acidente", () => {
+    expect(meetsWCAG_AA("not-a-color", "#ffffff")).toBe(false);
   });
 });
