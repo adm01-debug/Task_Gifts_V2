@@ -8,5 +8,6 @@ export {
 } from "./AccessControl";
 
 export { ProtectedRoute } from "./ProtectedRoute";
-export { RBACProvider, useRBACContext } from "./RBACProvider";
+export { RBACProvider } from "./RBACProvider";
+export { useRBACContext } from "./useRBACContext";
 export { RBACDashboard } from "./RBACDashboard";
