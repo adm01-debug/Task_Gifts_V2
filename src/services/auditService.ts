@@ -49,32 +49,53 @@ export interface AuditLogInsert {
   metadata?: Record<string, unknown>;
 }
 
+/**
+ * `audit_logs.user_id` identifica quem sofreu o evento, mas a policy de INSERT
+ * só aceita `user_id = auth.uid()` — eventos sobre outra pessoa (kudos recebido,
+ * ponto lançado pelo gestor) chegavam aqui com o id do alvo e o banco recusava
+ * sem devolver nada ao usuário. Grava-se o ator da sessão e o alvo fica em
+ * `metadata.subject_user_id`.
+ */
+async function resolverAtor(userIdPedido: string): Promise<{ userId: string; metadata: Record<string, unknown> }> {
+  let atorId: string | null = null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    atorId = data?.session?.user?.id ?? null;
+  } catch {
+    // Sem sessão legível o insert segue com o id pedido e a policy decide.
+  }
+  if (!atorId || atorId === userIdPedido) return { userId: userIdPedido, metadata: {} };
+  return { userId: atorId, metadata: { subject_user_id: userIdPedido } };
+}
+
 export const auditService = {
   async log(data: AuditLogInsert): Promise<void> {
     try {
+      const { userId, metadata: metadataDoAtor } = await resolverAtor(data.user_id);
+
       const insertData = {
-        user_id: data.user_id,
+        user_id: userId,
         action: data.action,
         entity_type: data.entity_type,
         entity_id: data.entity_id ?? null,
         old_data: data.old_data ?? null,
         new_data: data.new_data ?? null,
-        metadata: data.metadata ?? {},
+        metadata: { ...(data.metadata ?? {}), ...metadataDoAtor },
         user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
       };
 
       const { error } = await supabase
         .from("audit_logs")
         .insert(insertData as Database["public"]["Tables"]["audit_logs"]["Insert"]);
-      
-      if (error && import.meta.env.DEV) {
-        console.error("[auditService] insert failed:", error.message);
+
+      if (error) {
+        // Auditoria não pode derrubar o fluxo do usuário, mas também não pode
+        // sumir calada: "Entrar na conta" e "dar kudos" perdiam o registro sem
+        // nenhum sinal em produção.
+        console.warn("[auditService] insert failed:", error.message);
       }
     } catch (err) {
-      if (import.meta.env.DEV) {
-        console.error("[auditService] unexpected error:", err);
-      }
-      // Silently fail in production
+      console.warn("[auditService] unexpected error:", err);
     }
   },
 

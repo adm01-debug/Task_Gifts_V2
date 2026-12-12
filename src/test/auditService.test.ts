@@ -18,16 +18,20 @@ const h = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
+    auth: {
+      getSession: async () => ({ data: { session: state.atorId ? { user: { id: state.atorId } } : null }, error: null }),
+    },
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
     tabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from, auth: h.auth } }));
 
 beforeEach(() => {
   h.state.filas.clear();
   h.state.calls.length = 0;
+  h.state.atorId = "u1";
 });
 
 describe("auditService.log", () => {
@@ -69,6 +73,37 @@ describe("auditService.log", () => {
     h.ler("audit_logs", { data: { get boom() { throw new Error("quebrou"); } } });
 
     await expect(auditService.log({ user_id: "u1", action: "user_login", entity_type: "auth" })).resolves.toBeUndefined();
+  });
+
+  it("evento sobre outra pessoa é gravado com o ator da sessão", async () => {
+    h.ler("audit_logs", { error: null });
+
+    await auditService.log({ user_id: "u2", action: "kudos_received", entity_type: "kudos", entity_id: "k1" });
+
+    const ins = h.tabela("audit_logs").find((x: any) => x.op === "insert").args[0];
+    expect(ins.user_id).toBe("u1");
+    expect(ins.metadata.subject_user_id).toBe("u2");
+  });
+
+  it("sem sessão legível mantém o user_id pedido", async () => {
+    h.state.atorId = null;
+    h.ler("audit_logs", { error: null });
+
+    await auditService.log({ user_id: "u2", action: "kudos_received", entity_type: "kudos" });
+
+    const ins = h.tabela("audit_logs").find((x: any) => x.op === "insert").args[0];
+    expect(ins.user_id).toBe("u2");
+    expect(ins.metadata.subject_user_id).toBeUndefined();
+  });
+
+  it("falha de gravação deixa rastro no console em produção", async () => {
+    h.ler("audit_logs", { error: { message: "new row violates row-level security policy" } });
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    await auditService.log({ user_id: "u1", action: "user_login", entity_type: "auth" });
+
+    expect(warn).toHaveBeenCalledWith("[auditService] insert failed:", expect.stringContaining("row-level security"));
+    warn.mockRestore();
   });
 });
 
@@ -194,10 +229,16 @@ describe("auditService — eventos prontos", () => {
     expect(p).toMatchObject({ user_id: "u1", action: "kudos_given", entity_type: "kudos", entity_id: "k1", new_data: { to_user_id: "u2", badge_id: "b1" } });
   });
 
-  it("kudos recebido registra o remetente", async () => {
+  it("kudos recebido grava o remetente como ator e o destinatário como sujeito", async () => {
     const p = await capturar(() => auditService.logKudosReceived("u2", "u1", "k1"));
 
-    expect(p).toMatchObject({ user_id: "u2", action: "kudos_received", new_data: { from_user_id: "u1", badge_id: undefined } });
+    // A policy de INSERT exige user_id = auth.uid(); quem dá o kudos é "u1".
+    expect(p).toMatchObject({
+      user_id: "u1",
+      action: "kudos_received",
+      new_data: { from_user_id: "u1", badge_id: undefined },
+      metadata: { subject_user_id: "u2" },
+    });
   });
 
   it("quest criada", async () => {

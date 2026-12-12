@@ -332,6 +332,13 @@ Reproduzido e **confirmado**:
 em produção. Confirma pela via de runtime o achado estático de `auditService.ts:66-73`
 (`catch {}` comentado como `// Silently fail`) — duas evidências independentes convergindo.
 
+> **Errata (medido 2026-12-12):** a contagem de `audit_logs` é **4**, não 0 (linhas entre 18/11 e
+> 09/12). As 4 são justamente eventos em que `user_id` é o próprio autor. A causa raiz do resto estar
+> faltando é o RLS: a policy de INSERT exige `user_id = auth.uid()`, e os chamadores gravavam o **alvo**
+> do evento (`kudos_received`, ponto de outro colaborador), então o banco recusava e o `catch` vazio
+> escondia. Corrigido em `auditService.log` (ator de `auth.getSession()`, alvo em
+> `metadata.subject_user_id`) — ver `03-hooks-services-lib.md`, achado 3.
+
 ### Pontos positivos que a auditoria original não registrou
 
 - **Zero chaves hardcoded em `src/`**, zero `eval`, 3 `console.log` sem dado sensível.
