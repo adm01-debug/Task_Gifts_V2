@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0c5ec76c75fe23a50edd9b065202dcb9e4fd52a",
+  "commit": "89d7e48ccf23b85d0543aceb733987008812191a",
   "branch": "main",
-  "data_commit": "2026-12-12T16:22:11-03:00",
+  "data_commit": "2026-12-12T17:04:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "89d7e48",
+    "data": "2026-12-12",
+    "assunto": "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)"
+   },
    {
     "sha": "c0c5ec7",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "b9f7185",
     "data": "2026-12-12",
     "assunto": "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)"
-   },
-   {
-    "sha": "7f06795",
-    "data": "2026-12-12",
-    "assunto": "fix(migrations): corrige versao duplicada 20261249000000 (#757)"
    }
   ],
-  "arquivos_mudados_7d": 2311,
+  "arquivos_mudados_7d": 2312,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",

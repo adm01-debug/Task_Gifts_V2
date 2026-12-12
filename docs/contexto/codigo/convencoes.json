@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)",
    "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)",
    "perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)",
    "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)",
-   "fix(db): corrige versao duplicada da migration de alerta de webhook (#780)",
-   "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)"
+   "fix(db): corrige versao duplicada da migration de alerta de webhook (#780)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

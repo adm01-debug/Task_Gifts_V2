@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0c5ec76c75fe23a50edd9b065202dcb9e4fd52a` (2026-12-12T16:22:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89d7e48ccf23b85d0543aceb733987008812191a` (2026-12-12T17:04:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -302,7 +302,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14552 nós · 38521 arestas · 1042 comunidades · grafo do commit `c0c5ec76`
+- 14552 nós · 38521 arestas · 1042 comunidades · grafo do commit `89d7e48c`
 - comunidades maiores: lucide-react (419), button.tsx (314), vitest (249), badge.tsx (179), react (168), MobileDrawer.tsx (135), client.ts (135), ref_node_fs (131), cn (126), LuckyWheelWindowComparison.tsx (125), NotificationCenter.tsx (113), AccessibilityProvider.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `89d7e48` fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)
 - 2026-12-12 `c0c5ec7` fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)
 - 2026-12-12 `c6a0639` perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)
 - 2026-12-12 `115b253` docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `de198b0` feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)
 - 2026-12-12 `4f4b4b2` feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)
 - 2026-12-12 `095516e` docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)
-- 2026-12-12 `a898737` feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

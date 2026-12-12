@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0c5ec76c75fe23a50edd9b065202dcb9e4fd52a",
+  "sha": "89d7e48ccf23b85d0543aceb733987008812191a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 19:40 UTC",
+  "generated_at": "2026-12-12 20:33 UTC",
   "files_total": 2267,
   "code_files": 2141,
-  "code_lines": 360839
+  "code_lines": 360843
  },
  "version": "1.3.2",
- "facts_hash": "3dcea2ae0b06726a",
+ "facts_hash": "e0534b71d91b7041",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -38681,8 +38681,8 @@
    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
-   "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
    "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql",
+   "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50130,7 +50130,7 @@
     "object": "validate_api_key",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "revoke",
@@ -50138,7 +50138,7 @@
     "object": "log_geo_access",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "revoke",
@@ -50146,7 +50146,7 @@
     "object": "is_country_allowed",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "grant",
@@ -60296,7 +60296,7 @@
   {
    "module": "supabase/migrations",
    "files": 361,
-   "lines": 49600,
+   "lines": 49604,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -138370,7 +138370,7 @@
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
-   "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -149892,7 +149892,7 @@
     "object": "validate_api_key",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "revoke",
@@ -149900,7 +149900,7 @@
     "object": "log_geo_access",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "revoke",
@@ -149908,7 +149908,7 @@
     "object": "is_country_allowed",
     "objkind": "function",
     "roles": "anon",
-    "src": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
     "kind": "grant",
@@ -200136,14 +200136,14 @@
    "lines": 128,
    "uses_service_role": true
   },
-  "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql": {
-   "path": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
-   "lines": 16,
-   "uses_service_role": true
-  },
   "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql": {
    "path": "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql",
    "lines": 37
+  },
+  "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql": {
+   "path": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
+   "lines": 20,
+   "uses_service_role": true
   },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
@@ -200262,10 +200262,19 @@
   }
  },
  "git": {
-  "sha": "c0c5ec76c75fe23a50edd9b065202dcb9e4fd52a",
+  "sha": "89d7e48ccf23b85d0543aceb733987008812191a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "89d7e48",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)",
+    "files": [
+     "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
+    ]
+   },
    {
     "sha": "c0c5ec7",
     "date": "2026-12-12",
@@ -200606,25 +200615,12 @@
      "docs/estado/09-validacao-e-errata.md",
      "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
     ]
-   },
-   {
-    "sha": "88fc4fc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/security/SecurityOverviewTab.tsx",
-     "src/components/shop/__tests__/ProductGridLoading.test.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/test/securityOverviewTelemetria.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    12
+    11
    ],
    [
     "docs/estado/08-migrations.md",
@@ -200649,6 +200645,10 @@
    [
     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
     2
+   ],
+   [
+    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
+    1
    ],
    [
     "src/components/admin/MoodAnalytics.tsx",
@@ -200696,10 +200696,6 @@
    ],
    [
     "supabase/functions/_shared/rate-limiter_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-coach/index.ts",
     1
    ]
   ]

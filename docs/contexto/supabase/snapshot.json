@@ -60813,7 +60813,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+              "file": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
               "hits": 1
             }
           ],
@@ -60829,7 +60829,7 @@
         ],
         "definition": null,
         "definition_sha": "71a8eac38816f1f3",
-        "execute_api_roles": "anon, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -61326,7 +61326,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+              "file": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
               "hits": 1
             }
           ],
@@ -61342,7 +61342,7 @@
         ],
         "definition": null,
         "definition_sha": "a9237e701006f3c2",
-        "execute_api_roles": "anon, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -66104,7 +66104,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql",
+              "file": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
               "hits": 1
             }
           ],
@@ -66120,7 +66120,7 @@
         ],
         "definition": null,
         "definition_sha": "a2c4600bd8dbe209",
-        "execute_api_roles": "anon, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -84762,19 +84762,7 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.is_country_allowed(p_country_code character varying)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.is_department_manager(_user_id uuid, _department_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)",
         "severity": "INFO"
       },
       {
@@ -84823,12 +84811,6 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.user_has_passkeys(p_user_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.validate_api_key(p_api_key text, p_api_secret text)",
         "severity": "INFO"
       },
       {
@@ -86682,6 +86664,11 @@
         "statements": 2,
         "statements_sha": "042531b6f372bbd8",
         "version": "20261262000000"
+      },
+      {
+        "name": "revoga_anon_em_oraculo_e_log_geo",
+        "statements": [],
+        "version": "20261263000000"
       }
     ],
     "policies": [

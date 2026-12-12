@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 20:34 UTC
+
+- **functions** alterado (3): `public.is_country_allowed(p_country_code character varying)`, `public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)`, `public.validate_api_key(p_api_key text, p_api_secret text)`
+- **lints** removido (3): `rpc_anon_executable:public.is_country_allowed(p_country_code character varying)`, `rpc_anon_executable:public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)`, `rpc_anon_executable:public.validate_api_key(p_api_key text, p_api_secret text)`
+- **migrations** adicionado (1): `20261263000000_revoga_anon_em_oraculo_e_log_geo`
+
 ## 2026-12-12 19:20 UTC
 
 - **functions** alterado (3): `public.auto_promote_expired_webhook_secrets()`, `public.bulk_rotate_webhook_secrets(p_rotations jsonb, p_grace_hours integer)`, `public.check_webhook_sla_and_alert(p_threshold_pct numeric, p_window_hours integer)`

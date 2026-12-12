@@ -365,3 +365,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261260000000 | [produtor_rate_limit_logs_e_regras_efetivas](migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql) | 1 |
 | 20261261000000 | [blocklist_aplicada_e_varredura_brute_force](migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql) | 0 |
 | 20261262000000 | [webhook_e_dispositivo_no_check_de_alerta](migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql) | 2 |
+| 20261263000000 | [revoga_anon_em_oraculo_e_log_geo](migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql) | 0 |
