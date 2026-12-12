@@ -1,10 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
@@ -16,14 +14,10 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting
-  const identifier = getRateLimitIdentifier(req, "generate-quiz-questions");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.ai);
-  
-  if (!rateLimitResult.allowed) {
-    console.log(`Rate limit exceeded for ${identifier}`);
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
-  }
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "generate-quiz-questions", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) return respostaLimite;
 
   try {
     // Verify user JWT
