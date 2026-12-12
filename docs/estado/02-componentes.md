@@ -151,9 +151,9 @@ não retornou nenhum dos órfãos listados).
 | MyDevelopmentPlanWidget | ✅ | `src/pages/Profile.tsx:28,225` | `useMyDevelopmentPlans`, `useDevelopmentPlan`, `useUpdatePlanAction` | `src/components/MyDevelopmentPlanWidget.tsx:44`, `:122-123` | — |
 | MyNineBoxWidget | ✅ | `src/pages/Profile.tsx:27,224` | `useLatestNineBoxEvaluation(user.id)` | `src/components/MyNineBoxWidget.tsx:41` | — |
 | NotificationCenter | ✅ | `src/components/dashboard/DashboardHeader.tsx:13,123,202` | `useNotifications` + mutations (mark/delete/clear) | `src/components/NotificationCenter.tsx:171-175` | — |
-| OfflineIndicator | ⬛ | **0 usos em JSX** — importado sem ser renderizado | hook `useOnlineStatus` | import em `src/App.tsx:7`; `grep -rn "OfflineIndicator" src` retorna **apenas** essa linha, nenhum `<OfflineIndicator />` | Banner offline nunca aparece; o import é dead code |
+| OfflineIndicator | ✅ | `src/App.tsx:15,399` | hook `useOnlineStatus` | `src/components/OfflineIndicator.tsx:14` | ~~Banner offline nunca aparece; o import é dead code~~ **Revalidado 2026-12-13**: renderizado em `App.tsx:399`, coberto por `src/test/modoOfflineExplicito.test.tsx:52` e `regioesVivasRede.test.tsx:65` |
 | PWAInstallPrompt | ✅ | `src/App.tsx:8`, renderizado em `src/App.tsx:199` | hook `usePWAInstall` + localStorage | `src/components/PWAInstallPrompt.tsx:14`, `:22-23` | — |
-| PageTransition (raiz) | ⬛ | **0 importadores** | `useLocation`, `useIsMobile`, `useReducedMotion` | `src/components/PageTransition.tsx:71`; `grep -rn '"@/components/PageTransition"' src` → nada. Todo o app usa `src/components/navigation/PageTransition.tsx` (`src/App.tsx:4`, `navigation/PageShell.tsx:7`) | Arquivo duplicado de 146 linhas, mais completo (reduced-motion, variantes mobile/desktop, focus mgmt `:91-100`) que o que está em uso |
+| ~~PageTransition (raiz)~~ | — | — | — | — | **Arquivo removido** em `b1e3f3b9e` (PR #378, "remove PageTransition duplicado (etapa 72)"); todo o app usa `src/components/navigation/PageTransition.tsx` (`App.tsx:10`) |
 | PageWrapper | ✅ | `src/pages/Duels.tsx:11`, `AdminTelemetria.tsx:18`, `Attendance.tsx:5`, `PersonalStats.tsx:15`, `Announcements.tsx:3`, `Surveys.tsx:3`, `Achievements.tsx:10` | props + `usePerformanceTrack` | `src/components/PageWrapper.tsx:21` | `SectionWrapper` (`:44`) é usado só em `src/pages/Index.tsx:14,180-207` |
 | PasswordStrengthIndicator | ✅ | `src/components/auth/AuthFormContent.tsx:6,183`; `src/pages/ResetPassword.tsx:16,277` | `lib/authValidations` (`getPasswordStrength`, `checkPasswordLeaked` — HIBP) | `src/components/PasswordStrengthIndicator.tsx:51,65` | — |
 | PeerRecognition | 🟨 | `src/components/dashboard/DashboardLeftColumn.tsx:5,100` (via `PeerRecognitionLazy`) | `useKudosBadges`, `useRecentKudos`, `useGiveKudos`, `useProfiles`, `useFuseSearch` | `src/components/PeerRecognition.tsx:26-28`, `:96-97` | `import { Card... }` colocado **no fim do arquivo**, depois do uso — `PeerRecognition.tsx:133`. UI reduzida a `<input>` cru sem label/nome de badge (`:74-79`); imports mortos (`Send`, `Sparkles`, `X`, `AlertCircle`, `DialogHeader`, `DialogTitle`, `motion`, `AnimatePresence`) em `:1-6` |
@@ -200,8 +200,8 @@ não retornou nenhum dos órfãos listados).
 | profile/ProfileAchievements | ✅ | `src/pages/Profile.tsx:30,220` | `useAllAchievements`, `useUserAchievements` | `src/components/profile/ProfileAchievements.tsx:38-39` | Exibe só as 18 primeiras conquistas (`:90`) enquanto o contador usa o total (`:61`) |
 | profile/ProfileActivityTimeline | 🟨 | `src/pages/Profile.tsx:29,226` | hook `useRecentAuditLogs(10)` | `src/components/profile/ProfileActivityTimeline.tsx:32-33` | Filtro quebrado: busca os **10 logs mais recentes globais** e só depois filtra por `log.user_id === userId` (`:33`). `src/hooks/useAudit.ts:35-39` não recebe filtro de usuário e o `queryKey` (`auditKeys.recent()`) ignora o `limit`. Resultado: a timeline fica vazia para quase todo usuário. Botão "Expandir Log Completo" **sem onClick** — `:168-174` |
 | ~~social/ActivityItem~~ | ⬛ | removido em 2026-12-10: `src/pages/SocialFeed.tsx` já renderiza cada atividade inline com reações persistidas (`ActivityReactions`), comentários (`ActivityComments`), realce por `?highlight=kudos:<id>` e badge de XP — itens que o componente não tinha | props | — | Código superado, não órfão pendente |
-| social/FeedFilters | ⬛ | **0 importadores**; `grep -rn "components/social" src` → nenhum resultado | props | `src/components/social/FeedFilters.tsx:42` | `src/pages/SocialFeed.tsx` **reimplementa** `activityTypeConfig` (`:55`) e `periodConfig` (`:66`) inline em vez de importar daqui |
-| social/FeedStatsBar | ⬛ | **0 importadores** | props (`stats`) | `src/components/social/FeedStatsBar.tsx:22` | — |
+| social/FeedFilters | ✅ | `src/pages/SocialFeed.tsx:54-59,146` | props | `src/components/social/FeedFilters.tsx:42` | ~~0 importadores~~ **Revalidado 2026-12-13**: a página importa o componente **e** `activityTypeConfig`/`periodConfig` do mesmo módulo (`SocialFeed.tsx:55-56`), sem reimplementação |
+| social/FeedStatsBar | ✅ | `src/pages/SocialFeed.tsx:60,157` | props (`stats`) | `src/components/social/FeedStatsBar.tsx:22` | ~~0 importadores~~ **Revalidado 2026-12-13** |
 | notifications/BulkChannelActions | ✅ | `src/components/CampaignNotificationPreferences.tsx:6,83`; `src/components/GameNotificationPreferences.tsx:6,112` | props | `src/components/notifications/BulkChannelActions.tsx:23-27` | — |
 
 ---
@@ -328,7 +328,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | admin/positions/AssignmentsTab.tsx | ✅ | admin/PositionsManager.tsx | `user_positions` (via props) | `admin/positions/AssignmentsTab.tsx:31-36`, remove `:103` | — |
 | admin/telemetry/TelemetryCharts.tsx | ✅ | pages/AdminTelemetria.tsx, test/telemetry.test.tsx | `query_telemetry` (via props da página) | `admin/telemetry/TelemetryCharts.tsx:30-86` | `SEVERITY_COLORS` (`:21-26`) declarado e nunca usado |
 | admin/telemetry/TelemetryStatsCards.tsx | ✅ | pages/AdminTelemetria.tsx | idem (props) | `admin/telemetry/TelemetryStatsCards.tsx:12-18` | — |
-| admin/telemetry/TelemetryTable.tsx | ⬛ | **NENHUM** | — | `admin/telemetry/TelemetryTable.tsx:13` (zero importadores; a página renderiza a tabela inline) | Remover |
+| admin/telemetry/TelemetryTable.tsx | ✅ | `src/pages/AdminTelemetria.tsx:16,325` | — (props) | `admin/telemetry/TelemetryTable.tsx:13` | ~~Zero importadores~~ **Revalidado 2026-12-13**: a página importa e renderiza o componente; não há tabela inline |
 | admin/telemetry/TopOffendersCard.tsx | ✅ | pages/AdminTelemetria.tsx | idem (props) | `admin/telemetry/TopOffendersCard.tsx:9-31` | — |
 | admin/users/BulkActionsBar.tsx | ✅ | admin/UsersManager.tsx:187 | — (apresentacional) | `admin/users/BulkActionsBar.tsx:26-37` | — |
 | admin/users/UserDialogs.tsx | ✅ | admin/users/index.ts → UsersManager | — (apresentacional) | `admin/users/UserDialogs.tsx:31-35`, handlers vêm do pai | — |
@@ -538,7 +538,7 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 | **memory/MemoryBoard** (70 l) | 🟨 | `pages/MemoryGamePage.tsx` | `memory_decks`, `memory_pairs` | ✅ 2/16 · sessões ⚠️1 | `memory/MemoryBoard.tsx:16` | 1 partida concluída |
 | **memory/MemoryLeaderboard** (85 l) | 🟨 | `MemoryGamePage.tsx` | `memory_sessions` | ⚠️ 1 | `memory/MemoryLeaderboard.tsx:27,42` | Ranking de 1 |
 | **scratchcard/ScratchSurface** (136 l) | ✅ | `pages/ScratchCardPage.tsx:11,115` | `scratch_cards`, `scratch_card_prizes` | ✅ 8/7 | `scratchcard/ScratchSurface.tsx:17` — prêmio já sorteado no servidor | — |
-| **weekly/WeeklyMetricCards** (98 l) | ⬛ | **NENHUM** — zero importadores em todo o `src/` | nenhuma (recebe props) | n/a | `weekly/WeeklyMetricCards.tsx:34`; grep em `src/**/*.{ts,tsx}` retorna só a própria definição | Código morto: deletar ou ligar a `weekly_challenges` (3 linhas) |
+| ~~weekly/WeeklyMetricCards~~ | — | — | — | — | **Arquivo removido** em `242c3a2f6` (PR #589, "remover 5 componentes duplicados sem uso"); não é órfão pendente |
 | **achievements/AchievementGrid** (227 l) | 🟨 | `pages/Achievements.tsx` | `achievements`, `user_achievements` | ✅ 15/13 | `achievements/AchievementGrid.tsx:229-230` `<button onClick={compartilhar} aria-label=...>` (revalidado em 2026-12-08); `:135` `.replace()` gera cor CSS inválida; ~~`:111` `bg-[#0A0C10]`~~ **Corrigido em 2026-12-12** (grep `0A0C10` em `src/` = zero) | ~~Bug de cor~~ cor resolvida; `:135` já usa `config.borderGlow` |
 | **shop/RewardCard** (185 l) | 🟨 | `pages/Shop.tsx`, `stories/gamification/XPRewards.stories.tsx` | `shop_rewards` → `shop_purchases` | rewards ✅ 12 · **compras ✅ 1** (medido 2026-12-12) | `shop/RewardCard.tsx:162` `onPurchase`; `:42` `bg-[#0d0e14]` | Compra real registrada em 2026-11-20; `bg-[#…]` já corrigido para `bg-card` |
 | **shop/PurchaseHistory** (146 l) | 🟨 | `Shop.tsx` | `shop_purchases` | ✅ 1 | `shop/PurchaseHistory.tsx:22,37` | Deixa de cair no empty-state com a primeira compra; `:39,:81` cor fixa já corrigida |
@@ -868,27 +868,27 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 ## Mobile / Effects / Acessibilidade
 
-### `mobile/` (15 arquivos, 1.815 linhas)
+### `mobile/` (15 arquivos, 2.011 linhas)
 
 | Arquivo | Consumidores (grep, exclui stories) | Estado | Cls |
 |---|---|---|---|
-| `MobileBottomNav.tsx` (285) | `App.tsx`, `pages/Index.tsx`, `MobilePageLayout.tsx:12` | Nav + bottom sheet arrastável. ~~Rotas hardcoded (`:15-31`) sem checagem de permissão — "Painel Admin" `/admin` (`:29`) aparece para todo usuário~~ **Corrigido**: as abas vêm do manifesto (`mainNavItems` = `rotasDaBarraInferior()`, `lib/routes.ts:295-299`), e as **5** rotas com `bottomNav: true` (`/leagues`, `/loja`, `/goals`, `/quiz`, `/feed`) não têm `minRole` — nenhuma delas é admin. `/admin` não está na barra (`grep '"/admin"' MobileBottomNav.tsx` → 0). ~~Dot de notificação sempre visível~~ **Corrigido**: `{unreadCount > 0 && ...}` (`:353-360`) | ✅ |
-| `MobilePageLayout.tsx` (206) | 14 páginas (`Profile`, `SocialFeed`, `Leagues`, `DailyQuiz`, …) | Layout mobile completo. `PullToRefresh` faz `window.location.reload()` (`:184`) com comentário `"Simple reload for now"` — refresh não-granular | 🟨 |
-| `PullToRefresh.tsx` (103) | `components/navigation/PageShell.tsx`, `MobilePageLayout.tsx:10` | Funcional, com háptico | ✅ |
-| `ScrollToTopFAB.tsx` (54) | `App.tsx`, `MobilePageLayout.tsx:13` | Funcional | ✅ |
-| `NetworkStatusBar.tsx` (66) | `App.tsx` | Funcional via `useNetworkPendingIndicator` | ✅ |
-| `SwipeableCard.tsx` (187) | **só stories** | Componente completo, sem uso em produção | 🟦 |
-| `SwipeableListItem.tsx` (163) | **só stories** | Idem | 🟦 |
-| `GestureHandler.tsx` (145) | **NENHUM** | Órfão. Prop `onPinch` declarada (`:18`) e **nunca desestruturada nem implementada**. Exporta um `useSwipeBack` próprio (`:137-145`) que **colide conceitualmente** com `@/hooks/useSwipeBack` (o realmente usado) | ⬛ |
+| `MobileBottomNav.tsx` (376) | `App.tsx`, `pages/Index.tsx`, `MobilePageLayout.tsx:12` | Nav + bottom sheet arrastável. ~~Rotas hardcoded (`:15-31`) sem checagem de permissão — "Painel Admin" `/admin` (`:29`) aparece para todo usuário~~ **Corrigido**: as abas vêm do manifesto (`mainNavItems` = `rotasDaBarraInferior()`, `lib/routes.ts:295-299`), e as **5** rotas com `bottomNav: true` (`/leagues`, `/loja`, `/goals`, `/quiz`, `/feed`) não têm `minRole` — nenhuma delas é admin. `/admin` não está na barra (`grep '"/admin"' MobileBottomNav.tsx` → 0). ~~Dot de notificação sempre visível~~ **Corrigido**: `{unreadCount > 0 && ...}` (`:353-360`) | ✅ |
+| `MobilePageLayout.tsx` (208) | 14 páginas (`Profile`, `SocialFeed`, `Leagues`, `DailyQuiz`, …) | Layout mobile completo. `PullToRefresh` faz `window.location.reload()` (`:184`) com comentário `"Simple reload for now"` — refresh não-granular | 🟨 |
+| `PullToRefresh.tsx` (126) | `components/navigation/PageShell.tsx`, `MobilePageLayout.tsx:10` | Funcional, com háptico | ✅ |
+| `ScrollToTopFAB.tsx` (65) | `App.tsx`, `MobilePageLayout.tsx:13` | Funcional | ✅ |
+| `NetworkStatusBar.tsx` (74) | `App.tsx` | Funcional via `useNetworkPendingIndicator` | ✅ |
+| `SwipeableCard.tsx` (187) | **só stories** | Componente completo, sem uso em produção | ⬛ |
+| `SwipeableListItem.tsx` (163) | **só stories** | Idem | ⬛ |
+| `GestureHandler.tsx` (206) | `TrailDependencyTree.tsx:14` | Pinch implementado (`:67-98`, handlers `:185-190`) e ligado ao zoom por gesto da árvore de dependências — PR #764 (`90317c08`) | ✅ |
 | `LazyImage.tsx` (156) | **NENHUM** | Órfão. Com `nativeLazy=true` (default) o IntersectionObserver é curto-circuitado (`:53-56`) — a lógica de observer é código morto no caminho padrão | ⬛ |
 | `MobileSkeleton.tsx` (145) | **NENHUM** (6 presets exportados) | Órfão completo — `ui/skeleton.tsx` cobre o caso | ⬛ |
 | `SwipeablePage.tsx` (92) | **NENHUM** | Órfão; `MobilePageLayout` reimplementou o swipe-back inline (`:72-107`) | ⬛ |
 | `MobileHidingHeader.tsx` (71) | **NENHUM** | Órfão | ⬛ |
 | `MobileInput.tsx` (51) | **NENHUM** | Órfão | ⬛ |
 | `HapticWrapper.tsx` (68) | **NENHUM** | `withHapticFeedback` e `useHapticClick` sem nenhum consumidor | ⬛ |
-| `index.ts` (23) | **NENHUM** | Barrel sem importadores; todos usam caminho direto | ⬛ |
+| `index.ts` (23) | ✅ 15 arquivos | Barrel real: `App.tsx:19`, `navigation/ScrollToTopFABDaRota.tsx:3` e 13 páginas importam `@/components/mobile` | ✅ |
 
-**Resumo mobile: 5 ✅ / 1 🟨 / 0 🟦 / 9 ⬛** (recontado em 2026-12-13: `MobileBottomNav` subiu a ✅; `SwipeableCard`/`SwipeableListItem` **rebaixados a ⬛** — o único "importador" é `mobile/index.ts:7,12`, um barrel que por sua vez não tem importadores; os demais hits são stories). Órfãos somam **1.038 linhas** (`GestureHandler` 145, `LazyImage` 156, `MobileSkeleton` 145, `SwipeableCard` 187, `SwipeableListItem` 163, `SwipeablePage` 92, `MobileHidingHeader` 71, `MobileInput` 51, `HapticWrapper` 68) — mais da metade do diretório.
+**Resumo mobile: 6 ✅ / 1 🟨 / 0 🟦 / 8 ⬛** (recontado em 2026-12-13: `GestureHandler` (206 l, pinch implementado e ligado na PR #764) e o barrel `index.ts` subiram a ✅; `MobilePageLayout` segue 🟨 pelo `window.location.reload()`; `SwipeableCard`/`SwipeableListItem` nunca saíram de ⬛ — só aparecem em barrel e stories). Órfãos somam **933 linhas** (`SwipeableCard` 187, `SwipeableListItem` 163, `LazyImage` 156, `MobileSkeleton` 145, `SwipeablePage` 92, `MobileHidingHeader` 71, `HapticWrapper` 68, `MobileInput` 51) — 46% do diretório.
 
 ### `effects/` (8 arquivos, 1.883 linhas)
 
@@ -1029,7 +1029,7 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 - **`components/security/index.ts` tem zero importadores** — o barrel é morto; os 11 componentes que ele reexporta têm importador direto (revalidado 2026-12-12: `grep 'from "@/components/security"'` em `src/` ⇒ 0, e cada um dos 11 tem ≥1 import por caminho direto).
 - ~~**`auth/PasskeyLogin` (95 ln) código morto**~~ — **Revalidado em 2026-12-13**: montado em `pages/Auth.tsx:361` (`<PasskeyLogin defaultEmail={email} onSuccess={...} />`, dentro do fluxo de login), com teste que o mocka (`src/test/auth2faFailClosed.test.tsx:46`). Não é órfão.
 - ~~**`accessibility/AccessibilitySettings.tsx` sem rota**~~ — **Revalidado em 2026-12-12**: montado em `pages/Profile.tsx:305-306` (`id="acessibilidade"`, `scroll-mt-24`, dentro de `SectionErrorBoundary`). Alcançável em `/profile`; não é órfão.
-- ~~**~3.150 linhas mortas no meu escopo**: ~2.259 em `ui/` (12 órfãos) + ~750 em `mobile/` (7 órfãos) + `ReauthProvider` (244) + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).~~ **Correção (2026-12-11): `ReauthProvider` (244 ln) não é mais código morto** (ver acima) — total revisado para **~2.906 linhas mortas**: ~2.259 em `ui/` + ~750 em `mobile/` + `PasskeyLogin` (95) + `FocusTrap` (122) + ~~`AccessibilitySettings` (201)~~ **−201 em 2026-12-12: montado em `Profile.tsx`**, total atualizado para **~2.705 linhas**; **−95 em 2026-12-13: `PasskeyLogin` montado em `Auth.tsx:361`**, total atual **~2.610 linhas mortas** (~2.259 `ui/` + ~750 `mobile/` + `FocusTrap` 122, este ainda só exportado por `accessibility/index.ts:3`).
+- ~~**~3.150 linhas mortas no meu escopo**: ~2.259 em `ui/` (12 órfãos) + ~750 em `mobile/` (7 órfãos) + `ReauthProvider` (244) + `PasskeyLogin` (95) + `FocusTrap` (122) + `AccessibilitySettings` (201).~~ **Correção (2026-12-11): `ReauthProvider` (244 ln) não é mais código morto** (ver acima) — total revisado para **~2.906 linhas mortas**: ~2.259 em `ui/` + ~750 em `mobile/` + `PasskeyLogin` (95) + `FocusTrap` (122) + ~~`AccessibilitySettings` (201)~~ **−201 em 2026-12-12: montado em `Profile.tsx`**, total atualizado para **~2.705 linhas**; **−95 em 2026-12-13: `PasskeyLogin` montado em `Auth.tsx:361`**, total atual **~3.314 linhas mortas** (~2.259 `ui/` + 933 `mobile/` + `FocusTrap` 122, este ainda só exportado por `accessibility/index.ts:3`).
 
 ---
 
@@ -1040,12 +1040,12 @@ Os sete widgets montados sem props tinham defaults hardcoded e nenhum toca o Sup
 
 | Classificação | security | auth | effects | mobile | a11y | ui (custom) | Total |
 |---|---|---|---|---|---|---|---|
-| ✅ IMPLEMENTADO_TOTAL | 5 | 3 | 8 | 5 | 2 | 5 | **28** |
+| ✅ IMPLEMENTADO_TOTAL | 5 | 3 | 8 | **6** | 2 | 5 | **29** |
 | 🟨 IMPLEMENTADO_PARCIAL | 9 | 3 | 0 | 1 | 1 | 9 | **23** |
-| 🟦 SUGERIDO_OU_INICIADO | 0 | 0 | 0 | 2 | 0 | 1 | **3** |
-| ⬛ MORTO_OU_ABANDONADO | 2 | 1 | 0 | 7 | 2 | 3 | **15** |
+| 🟦 SUGERIDO_OU_INICIADO | 0 | 0 | 0 | **0** | 0 | 1 | **1** |
+| ⬛ MORTO_OU_ABANDONADO | 2 | 1 | 0 | **8** | 2 | 3 | **16** |
 
-*(Recontado em 2026-12-13: `MobileBottomNav` e `AccessibilitySettings` subiram a ✅; 28+23+3+15 = 69 = 16+7+8+15+5+18.)*
+*(Recontado em 2026-12-13: `MobileBottomNav`, `AccessibilitySettings`, `GestureHandler` e o barrel `mobile/index.ts` subiram a ✅; 29+23+1+16 = 69 = 16+7+8+15+5+18.)*
 
 (Coluna `ui (custom)` cobre os 18 componentes não-shadcn; os 12 órfãos shadcn estão listados na seção de órfãos e não entram nesta tabela.)
 
