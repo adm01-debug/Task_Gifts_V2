@@ -229,7 +229,7 @@ Não há motivo para alarme nesta dimensão, e seria desonesto fabricar um:
 | Tabelas com RLS ligado e **sem nenhuma policy** (bloqueio acidental total) | **0** |
 | Políticas abertas (`USING true`) para `anon`/`public` em **escrita** | **0** |
 | Políticas abertas para `anon`/`public` em **leitura** | 31 |
-| Funções `SECURITY DEFINER` sem `search_path` fixado | **1 de 250** (`audit_lucky_wheel_prize`) |
+| Funções `SECURITY DEFINER` sem `search_path` fixado | **0 de 322** (medido 2026-12-12) |
 
 As 31 leituras públicas incidem quase todas sobre tabelas de catálogo/referência (`achievements`,
 `departments`, `leagues`, `positions`, `competencies`, `level_configs`…), o que é legítimo. Dois
@@ -240,8 +240,19 @@ subconjuntos merecem revisão, sem urgência:
 - **Modelo de permissões legível por anônimo:** `roles`, `permissions`, `role_permissions`,
   `permission_groups` — revela a estrutura de RBAC.
 
-`audit_lucky_wheel_prize` é o único `SECURITY DEFINER` sem `search_path` fixado — endurecimento
-barato e recomendado, mas não é uma brecha explorável por si só.
+**Correção 2026-12-12:** a linha acima dizia "1 de 250 (`audit_lucky_wheel_prize`)" e o parágrafo
+seguinte recomendava fixar o `search_path` dela. As duas coisas **não se sustentam** quando medidas no
+banco: `pg_proc.proconfig` está preenchido nas **322** funções `SECURITY DEFINER` de `public` — zero sem
+fixação. `audit_lucky_wheel_prize` recebeu `SET search_path = public, extensions` em
+`20260905120000_onda1_security_fixes.sql:10`, migration anterior à medição; o relatório original mediu
+antes dela ou ignorou o delta. Endurecimento já feito, nada a fazer.
+
+O que sobra de real é outra coisa: `audit_lucky_wheel_prize` é **trigger function órfã**. O trigger
+`lucky_wheel_prizes_audit` foi reapontado para `log_lucky_wheel_prize_change` em
+`20261228200000_alinha_triggers_department_war_e_auditoria.sql:32-35` — a função nova é superior (ignora
+`UPDATE` que só mexeu em `updated_at`, então não polui a trilha). A antiga ficou sem trigger, ainda com
+`EXECUTE` para `authenticated`, inofensiva (trigger function chamada fora de trigger só dá erro), mas é
+código morto confirmado. **Removida no PR #797** (migration `20261265000000_remove_audit_lucky_wheel_prize_orfao.sql`, `DROP FUNCTION IF EXISTS` sem `CASCADE`), com teste em Postgres descartável provando que o trigger continua na função nova e a trilha continua gravando.
 
 ---
 
