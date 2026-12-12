@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   GitBranch, ChevronDown, ChevronRight, CheckCircle2, 
@@ -11,6 +11,7 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { GestureHandler } from "@/components/mobile/GestureHandler";
 import { usePublishedTrails, useUserEnrollments, useTrailPrerequisites } from "@/hooks/useTrails";
 import type { LearningTrail, TrailEnrollment, TrailPrerequisite } from "@/services/trailsService";
 
@@ -284,6 +285,20 @@ export function TrailDependencyTree() {
   const handleZoomOut = useCallback(() => setZoom(prev => Math.max(0.5, prev - 0.1)), []);
   const handleZoomIn = useCallback(() => setZoom(prev => Math.min(1.5, prev + 0.1)), []);
 
+  // A escala do pinch é cumulativa desde o início do gesto; guardamos o último valor
+  // reportado para aplicar só o incremento e manter os botões de zoom coerentes.
+  const ultimaEscalaPinch = useRef(1);
+  const handlePinch = useCallback((escala: number) => {
+    const ultima = ultimaEscalaPinch.current;
+    ultimaEscalaPinch.current = escala;
+    if (ultima <= 0) return;
+    const fator = escala / ultima;
+    setZoom(prev => Math.min(1.5, Math.max(0.5, prev * fator)));
+  }, []);
+  const handlePinchEnd = useCallback(() => {
+    ultimaEscalaPinch.current = 1;
+  }, []);
+
   const { data: trails = [], isLoading: isLoadingTrails } = usePublishedTrails();
   const { data: enrollments = [], isLoading: isLoadingEnrollments } = useUserEnrollments();
   const { data: prerequisites = [], isLoading: isLoadingPrerequisites } = useTrailPrerequisites();
@@ -380,7 +395,9 @@ export function TrailDependencyTree() {
 
       {/* Tree */}
       <ScrollArea className="h-[500px] pr-4">
-        <TreeVisualization roots={treeRoots} zoom={zoom} />
+        <GestureHandler onPinch={handlePinch} onPinchEnd={handlePinchEnd}>
+          <TreeVisualization roots={treeRoots} zoom={zoom} />
+        </GestureHandler>
         <ScrollBar orientation="horizontal" />
       </ScrollArea>
     </>
@@ -404,7 +421,10 @@ export function TrailDependencyTree() {
 
           <div className="flex items-center gap-2">
             {/* Zoom controls */}
-            <div className="flex items-center gap-1 bg-muted/50 rounded-lg p-1">
+            <div
+              className="flex items-center gap-1 bg-muted/50 rounded-lg p-1"
+              title="Use os botões ou pinça com dois dedos para ajustar o zoom"
+            >
               <Button
                 variant="ghost"
                 size="icon"
