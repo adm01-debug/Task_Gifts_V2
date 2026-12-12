@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 22:12 UTC
+
+- **edge functions** alterado (7): `ai-coach`, `ai-course-builder`, `churn-prediction`, `competency-alerts`, `generate-quiz-questions`, `send-campaign-push`, `trail-recommendations`
+
 ## 2026-12-12 21:32 UTC
 
 - **functions** alterado (2): `public.is_country_allowed(p_country_code character varying)`, `public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)`

@@ -4,9 +4,9 @@
 |---|---|
 | nome | churn-prediction |
 | status | ACTIVE |
-| versão | 15 |
+| versão | 16 |
 | verify_jwt | sim |
-| entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
+| entrypoint | file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
 | import_map |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/churn-prediction |
 | fonte no repo | `supabase/functions/churn-prediction/` |

@@ -4,9 +4,9 @@
 |---|---|
 | nome | competency-alerts |
 | status | ACTIVE |
-| versão | 16 |
+| versão | 17 |
 | verify_jwt | sim |
-| entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/competency-alerts/index.ts |
+| entrypoint | file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/competency-alerts/index.ts |
 | import_map |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/competency-alerts |
 | fonte no repo | `supabase/functions/competency-alerts/` |

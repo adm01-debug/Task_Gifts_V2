@@ -305,27 +305,27 @@
       },
       {
         "created_at": 1785958692086,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/ai-coach/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1797007212669,
+        "updated_at": 1797111452769,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1785958694074,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-course-builder/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/ai-course-builder/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "ai-course-builder",
         "slug": "ai-course-builder",
         "status": "ACTIVE",
-        "updated_at": 1797007212669,
+        "updated_at": 1797111481421,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1795376887800,
@@ -341,27 +341,27 @@
       },
       {
         "created_at": 1785958695900,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1796962833567,
+        "updated_at": 1797111457325,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785958697631,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/competency-alerts/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/competency-alerts/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1796962833567,
+        "updated_at": 1797111463405,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1794660083462,
@@ -401,15 +401,15 @@
       },
       {
         "created_at": 1794660085774,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/generate-quiz-questions/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/generate-quiz-questions/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1796962833567,
+        "updated_at": 1797111468910,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1795514302582,
@@ -485,27 +485,27 @@
       },
       {
         "created_at": 1794660101904,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "send-campaign-push",
         "slug": "send-campaign-push",
         "status": "ACTIVE",
-        "updated_at": 1797007212669,
+        "updated_at": 1797111487519,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1794660104303,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1796962833567,
+        "updated_at": 1797111474676,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1794660106179,
