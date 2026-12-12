@@ -627,9 +627,12 @@ mesmo padrão que `auctionService`, `luckyWheelService`, `boardTrailService`, `d
 - `src/services/comboService.ts` — **resolvido**: `registerAction` não grava mais em `user_combos`; o
   contador e o multiplicador são decididos dentro de `economy_credit` (20261232060000) e o serviço só
   devolve o estado do dia para a UI.
-- `src/services/leaguesService.ts:236-263` — `addWeeklyXP` (chamado por `profilesService.addXp`) lê
-  `weekly_xp` e regrava `lido + xpAmount`; dois créditos simultâneos do mesmo usuário perdem uma soma.
-  Único read-modify-write de economia que restou.
+- ~~`src/services/leaguesService.ts:236-263` — `addWeeklyXP` lê `weekly_xp` e regrava `lido + xpAmount`;
+  dois créditos simultâneos do mesmo usuário perdem uma soma. Único read-modify-write de economia que
+  restou.~~ **Resolvido (medido 2026-12-12):** `addWeeklyXP` (`:235-259`) chama a RPC
+  `add_league_weekly_xp`; desde `20261242000000` a RPC **ignora o `p_xp` do cliente** e recalcula
+  `weekly_xp` da soma de `economy_grants` (`credit='xp'`) da semana, porque o parâmetro deixava qualquer
+  autenticado forjar a própria pontuação de liga. Sem read-modify-write e sem parâmetro forjável.
 
 ### 3. Auditoria falha em silêncio absoluto
 
