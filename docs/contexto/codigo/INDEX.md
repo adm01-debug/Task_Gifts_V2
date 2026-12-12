@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b8cc70b7a5d27aa636957a95dba1b7477a0ced17` (2026-12-12T15:51:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6a0639d4254598d19bf82582341143a7a9eb10c` (2026-12-12T16:21:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2254 |
 | arquivos_codigo | 1748 |
-| linhas_codigo | 305587 |
+| linhas_codigo | 305617 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -302,13 +302,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14540 nós · 38503 arestas · 1048 comunidades · grafo do commit `b8cc70b7`
+- 14540 nós · 38504 arestas · 1048 comunidades · grafo do commit `c6a0639d`
 - comunidades maiores: lucide-react (280), sonner (277), vitest (261), react (230), badge.tsx (159), @tanstack/react-query (154), Badge (154), cn (136), ref_node_fs (136), trackEventos.ts (122), Mentoria.tsx (121), profilesService.ts (115)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (48)
+- docs/estado/02-componentes.md (50)
 - docs/estado/03-hooks-services-lib.md (36)
 - src/App.tsx (16)
 - src/integrations/supabase/types.ts (14)
@@ -317,12 +317,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (10)
 - src/services/profilesService.ts (10)
 - docs/estado/01-paginas-e-rotas.md (8)
-- src/components/Providers.tsx (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
 - src/pages/Auth.tsx (8)
 - src/pages/Checkins.tsx (8)
 - src/pages/Profile.tsx (8)
 - src/pages/Shop.tsx (8)
+- src/services/leaguesService.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -395,6 +395,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `c6a0639` perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)
+- 2026-12-12 `115b253` docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)
 - 2026-12-12 `b8cc70b` fix(db): corrige versao duplicada da migration de alerta de webhook (#780)
 - 2026-12-12 `d1e04f8` security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)
 - 2026-12-12 `3560768` fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)
@@ -408,8 +410,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `095516e` docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)
 - 2026-12-12 `a898737` feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)
 - 2026-12-12 `afa6160` fix(security): alertas da Roleta abrem o playbook completo, nao o card generico (#766)
-- 2026-12-12 `90317c0` feat(mobile): implementa o pinch do GestureHandler e liga o zoom por gesto na arvore de dependencias (#764)
-- 2026-12-12 `8c8a5dc` fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

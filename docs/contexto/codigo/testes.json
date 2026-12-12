@@ -3854,11 +3854,11 @@
   {
    "arquivo": "src/test/rbacService.test.ts",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 116,
    "testa": [
     "src/services/rbacService.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/test/realtimeFiltros30.test.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b8cc70b7a5` · branch `main` · 2026-12-12 19:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6a0639d42` · branch `main` · 2026-12-12 19:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3991,7 +3991,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5908 testes em 585 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5910 testes em 585 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4168,6 +4168,7 @@ _nenhum item encontrado_
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
+| `src/test/rbacService.test.ts` | 11 | rbacService.getRolePermissionsMatrix · monta role x permissao com uma consulta so · rbacService.getUsersWithRoles · junta papéis e e-mail do diretório em cada perfil … |
 | `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/scratchCardService.test.ts` | 11 | scratchCardService — listagem · list ordena por criação e limita a 50 · list devolve [] sem dado e propaga erro · scratchCardService — concessão … |
 | `src/test/seasonalEventsService.test.ts` | 11 | seasonalEventsService.incrementProgress · delega o incremento à RPC do banco · não escreve progresso pelo cliente · evento fora da janela não gera erro … |
@@ -4204,7 +4205,6 @@ _nenhum item encontrado_
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
 | `src/test/questBuilderEdicao.test.tsx` | 9 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
 | `src/test/rbacHierarquiaPapeis.test.tsx` | 9 | hierarquia de papéis no RBAC · admin satisfaz manager e employee · manager NÃO satisfaz admin · employee só satisfaz employee … |
-| `src/test/rbacService.test.ts` | 9 | rbacService.getUsersWithRoles · junta papéis e e-mail do diretório em cada perfil · deixa o e-mail nulo para quem não está no diretório de gestão · devolve lista vazia em vez de estourar quando o banco falha … |
 | `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
@@ -4656,4 +4656,4 @@ _nenhum item encontrado_
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
 | * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
 | * Regra do web.dev: <= bom, <= aceitavel conta como "precisa melhorar", acima e "ruim". */ | `src/lib/webVitals.ts` |
-| … +168 linhas — lista completa em `context.json` | |
+| … +169 linhas — lista completa em `context.json` | |

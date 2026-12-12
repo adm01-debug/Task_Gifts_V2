@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8cc70b7a5d27aa636957a95dba1b7477a0ced17",
+  "commit": "c6a0639d4254598d19bf82582341143a7a9eb10c",
   "branch": "main",
-  "data_commit": "2026-12-12T15:51:52-03:00",
+  "data_commit": "2026-12-12T16:21:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c6a0639",
+    "data": "2026-12-12",
+    "assunto": "perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)"
+   },
+   {
+    "sha": "115b253",
+    "data": "2026-12-12",
+    "assunto": "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)"
+   },
    {
     "sha": "b8cc70b",
     "data": "2026-12-12",
@@ -121,16 +131,6 @@
     "sha": "a17fb21",
     "data": "2026-12-12",
     "assunto": "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)"
-   },
-   {
-    "sha": "ab4cfef",
-    "data": "2026-12-12",
-    "assunto": "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)"
-   },
-   {
-    "sha": "7cf87c1",
-    "data": "2026-12-12",
-    "assunto": "fix(cron): remove job fantasma update-profile-name-daily (#743)"
    }
   ],
   "arquivos_mudados_7d": 2309,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 48
+    "mudancas": 50
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/mobile",
@@ -192,14 +192,14 @@
     "mudancas": 19
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 17
+    "pasta": "src/components/rbac",
+    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 48
+    "mudancas": 50
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -234,10 +234,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/Providers.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 8
    },
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/Providers.tsx",
     "mudancas": 7
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2254,
   "arquivos_codigo": 1748,
-  "linhas_codigo": 305587,
+  "linhas_codigo": 305617,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 506,
-   "linhas": 88870
+   "linhas": 88863
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 109,
-   "linhas": 23845
+   "linhas": 23862
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 573,
-   "linhas": 71461
+   "linhas": 71481
   },
   "src/types": {
    "arquivos": 2,

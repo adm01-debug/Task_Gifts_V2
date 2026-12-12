@@ -8165,7 +8165,7 @@
     "rbacService"
    ],
    "export_default": null,
-   "linhas": 385,
+   "linhas": 402,
    "tabelas": [
     "permissions",
     "profiles",

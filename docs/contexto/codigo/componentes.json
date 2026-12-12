@@ -5409,7 +5409,7 @@
     "PermissionMatrixTab"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 87,
    "dominio": "components/rbac",
    "hooks_locais": [],
    "tabelas": [],
