@@ -1,6 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { logger } from "@/services/loggingService";
 
 interface LockoutStatus {
   is_locked: boolean;
@@ -10,98 +8,102 @@ interface LockoutStatus {
   lockout_minutes?: number;
 }
 
+// S16: o contador de falhas mora SO neste navegador. Antes ele ia para o banco
+// por RPC de anon (log_login_attempt/check_login_lockout), e qualquer pessoa
+// travava a tela de login de outra registrando falhas no e-mail dela. Faixas
+// iguais as de check_login_lockout: janela de 30 min; 5 falhas -> 5 min,
+// 7 -> 15 min, 10 -> 30 min, contados da ultima falha.
+const CHAVE_FALHAS = "tg:login-falhas";
+const JANELA_MS = 30 * 60 * 1000;
+
+function lerMapa(): Record<string, number[]> {
+  try {
+    const bruto = JSON.parse(localStorage.getItem(CHAVE_FALHAS) || "{}");
+    return bruto && typeof bruto === "object" && !Array.isArray(bruto) ? bruto : {};
+  } catch {
+    return {};
+  }
+}
+
+function falhasRecentes(email: string): number[] {
+  const lista = lerMapa()[email];
+  const agora = Date.now();
+  return Array.isArray(lista) ? lista.filter((t) => typeof t === "number" && agora - t < JANELA_MS) : [];
+}
+
+function gravarFalhas(email: string, lista: number[]) {
+  try {
+    const mapa = lerMapa();
+    const agora = Date.now();
+    // Aproveita para descartar e-mails sem falha na janela.
+    for (const k of Object.keys(mapa)) {
+      if (!Array.isArray(mapa[k]) || !mapa[k].some((t) => agora - t < JANELA_MS)) delete mapa[k];
+    }
+    if (lista.length) mapa[email] = lista; else delete mapa[email];
+    localStorage.setItem(CHAVE_FALHAS, JSON.stringify(mapa));
+  } catch {
+    // localStorage indisponivel (modo privado/cota): sem aviso local, login segue.
+  }
+}
+
+function calcularStatus(lista: number[]): LockoutStatus {
+  const n = lista.length;
+  const minutos = n >= 10 ? 30 : n >= 7 ? 15 : n >= 5 ? 5 : 0;
+  if (!minutos) {
+    return { is_locked: false, failed_attempts: n, remaining_seconds: 0, lockout_until: null, lockout_minutes: 0 };
+  }
+  const ate = Math.max(...lista) + minutos * 60 * 1000;
+  const restante = Math.max(0, Math.ceil((ate - Date.now()) / 1000));
+  return {
+    is_locked: restante > 0,
+    failed_attempts: n,
+    remaining_seconds: restante,
+    lockout_until: new Date(ate).toISOString(),
+    lockout_minutes: minutos,
+  };
+}
+
 export function useLoginLockout(email: string) {
-  // O bloqueio NAO e controle de seguranca: `log_login_attempt` e
-  // `check_login_lockout` sao chamadas do proprio navegador, que qualquer
-  // pessoa pode pular (curl no /auth/v1/token). Quem barra a senha errada e o
-  // Supabase Auth, no servidor. O que este hook entrega e a experiencia: dizer
-  // antes de tentar, sem deixar o formulario "morto" se a RPC falhar.
-  // Por isso, quando o status nao puder ser lido, a tela AVISA e segue
-  // tentando — o servidor continua sendo o juiz.
+  // O bloqueio NAO e controle de seguranca (qualquer um pula com curl no
+  // /auth/v1/token): quem barra senha errada e o Supabase Auth. Este hook so
+  // entrega a experiencia de avisar quem esta errando NESTE navegador.
   const [lockoutStatus, setLockoutStatus] = useState<LockoutStatus | null>(null);
-  const [statusIndisponivel, setStatusIndisponivel] = useState(false);
+  // Mantido na interface (AuthFormContent.lockoutIndisponivel); sem RPC, nunca fica indisponivel.
+  const statusIndisponivel = false;
   const [remainingTime, setRemainingTime] = useState(0);
   const [isChecking, setIsChecking] = useState(false);
 
-  // Check lockout status
   const checkLockout = useCallback(async () => {
     if (!email || email.length < 3) {
       setLockoutStatus(null);
       setRemainingTime(0);
       return null;
     }
-
     setIsChecking(true);
-    try {
-      const { data, error } = await supabase.rpc("check_login_lockout", {
-        p_email: email.toLowerCase().trim(),
-      });
-
-      if (error) {
-        logger.apiError('checkLockout', error, 'useLoginLockout');
-        // Sem status confiavel: nao libera nem trava (null), mas o login
-        // continua valendo o que o servidor responder.
-        setStatusIndisponivel(true);
-        return null;
-      }
-
-      const status = data as unknown as LockoutStatus;
-      setStatusIndisponivel(false);
-      setLockoutStatus(status);
-      setRemainingTime(status?.remaining_seconds || 0);
-      return status;
-    } catch (err: unknown) {
-      logger.apiError('checkLockout', err, 'useLoginLockout');
-      return null;
-    } finally {
-      setIsChecking(false);
-    }
+    const status = calcularStatus(falhasRecentes(email.toLowerCase().trim()));
+    setLockoutStatus(status);
+    setRemainingTime(status.remaining_seconds);
+    setIsChecking(false);
+    return status;
   }, [email]);
 
-  // Log failed login attempt
-  const logFailedAttempt = useCallback(async (errorMessage: string) => {
+  // Mesmo criterio do banco: qualquer erro do signInWithPassword conta.
+  const logFailedAttempt = useCallback(async (_errorMessage: string) => {
     if (!email) return null;
-
-    try {
-      const { data, error } = await supabase.rpc("log_login_attempt", {
-        p_email: email.toLowerCase().trim(),
-        p_ip_address: null,
-        p_user_agent: navigator.userAgent,
-        p_attempt_type: "password",
-        p_error_message: errorMessage,
-      });
-
-      if (error) {
-        logger.apiError('logFailedAttempt', error, 'useLoginLockout');
-        return null;
-      }
-
-      const result = data as unknown as { log_id: string; lockout_status: LockoutStatus };
-      if (result?.lockout_status) {
-        setLockoutStatus(result.lockout_status);
-        setRemainingTime(result.lockout_status.remaining_seconds || 0);
-        return result.lockout_status;
-      }
-      return null;
-    } catch (err: unknown) {
-      logger.apiError('logFailedAttempt', err, 'useLoginLockout');
-      return null;
-    }
+    const chave = email.toLowerCase().trim();
+    const lista = [...falhasRecentes(chave), Date.now()];
+    gravarFalhas(chave, lista);
+    const status = calcularStatus(lista);
+    setLockoutStatus(status);
+    setRemainingTime(status.remaining_seconds);
+    return status;
   }, [email]);
 
-  // Reset attempts after successful login
   const resetAttempts = useCallback(async () => {
     if (!email) return;
-
-    try {
-      await supabase.rpc("reset_login_attempts", {
-        p_email: email.toLowerCase().trim(),
-      });
-      setLockoutStatus(null);
-      setRemainingTime(0);
-    } catch (err: unknown) {
-      logger.apiError('resetAttempts', err, 'useLoginLockout');
-    }
+    gravarFalhas(email.toLowerCase().trim(), []);
+    setLockoutStatus(null);
+    setRemainingTime(0);
   }, [email]);
 
   // Countdown timer
@@ -142,7 +144,7 @@ export function useLoginLockout(email: string) {
     isLocked: lockoutStatus?.is_locked ?? false,
     failedAttempts: lockoutStatus?.failed_attempts ?? 0,
     isChecking,
-    /** A RPC de bloqueio falhou: a tela avisa e o login segue para o servidor. */
+    /** Sempre false: o status e calculado no navegador (S16), nao ha RPC que possa falhar. */
     statusIndisponivel,
     checkLockout,
     logFailedAttempt,
