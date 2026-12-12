@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveClientIp } from "../_shared/clientIp.ts";
-import { consultarIpBloqueado } from "../_shared/blocklist.ts";
+import { consultarIpBloqueado, ipConsultavel } from "../_shared/blocklist.ts";
+import { consultarPaisBloqueado, paisDoCliente } from "../_shared/geoBlock.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -55,6 +56,59 @@ Deno.serve(async (req) => {
           ip: clientIp,
           reason: 'ip_blocked',
           message: 'Este endereço de rede está bloqueado. Fale com o administrador.',
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 }
+      );
+    }
+
+    // Geobloqueio: mesma ordem da blocklist — vale ANTES do "whitelist vazia",
+    // senão ligar `geo_settings.is_enabled` nao mudaria nada. A regra de
+    // "recurso desligado" e de `block_unknown_countries` fica na RPC
+    // `is_country_allowed`; aqui so a aplicacao.
+    const pais = paisDoCliente(req);
+    const geo = await consultarPaisBloqueado(supabase, pais);
+
+    if (geo.falhou) {
+      // Indisponibilidade da consulta nao pode travar a base inteira (mesma
+      // politica da blocklist), mas fica registrada para auditoria.
+      console.error('[verify-ip] Error checking geo block:', geo.erro);
+    }
+
+    if (geo.bloqueado) {
+      const ipGeoLog = ipConsultavel(clientIp);
+      if (ipGeoLog) {
+        try {
+          await supabase.rpc('log_geo_access', {
+            p_ip_address: ipGeoLog,
+            p_country_code: geo.pais,
+            p_country_name: null,
+            p_user_id: null,
+            p_was_allowed: false,
+            p_reason: 'pais fora da allowlist',
+            p_user_agent: req.headers.get('user-agent') || null,
+            p_endpoint: '/verify-ip',
+          });
+        } catch {
+          // log de falha é best-effort; o bloqueio vale mesmo sem registro
+        }
+      }
+      try {
+        await supabase.from('ip_access_logs').insert({
+          ip_address: clientIp,
+          endpoint: '/verify-ip',
+          was_allowed: false,
+          reason: 'pais_nao_permitido',
+          user_agent: req.headers.get('user-agent') || null,
+        });
+      } catch {
+        // idem
+      }
+      return new Response(
+        JSON.stringify({
+          allowed: false,
+          ip: clientIp,
+          reason: 'country_blocked',
+          message: 'Acesso nao permitido a partir deste pais. Fale com o administrador.',
         }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 }
       );
