@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (567)",
+   "co-localizado (*.test) (568)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)",
+   "docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)",
    "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)",
    "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)",
-   "fix(migrations): corrige versao duplicada 20261249000000 (#757)",
-   "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)",
-   "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)"
+   "fix(migrations): corrige versao duplicada 20261249000000 (#757)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

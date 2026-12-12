@@ -5488,7 +5488,7 @@
     "UserRolesTab"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 161,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",

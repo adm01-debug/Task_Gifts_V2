@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 13:57 UTC
+
+- **functions** alterado (1): `public.log_ip_access(p_ip_address inet, p_user_id uuid, p_endpoint text, p_was_allowed boolean, p_reason text, p_user_agent text)`
+
 ## 2026-12-12 12:45 UTC
 
 - **functions** alterado (3): `public.has_role(_user_id uuid, _role app_role)`, `public.rbac_set_role_permissions(p_role_id uuid, p_permission_ids uuid[])`, `public.rbac_set_user_roles(p_user_id uuid, p_roles app_role[])`

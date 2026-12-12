@@ -61345,7 +61345,7 @@
         ],
         "definition": null,
         "definition_sha": "46f131cf684c8816",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",

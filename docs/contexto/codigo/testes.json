@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 594,
+ "total": 595,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 582
+  "unit": 583
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 567
+   "arquivos": 568
   },
   {
    "padrao": "outro",
@@ -5081,6 +5081,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/userRolesTabRpcAtomica.test.tsx",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/components/rbac/UserRolesTab.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/test/useTempoEsgotado.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -5614,6 +5623,7 @@
   "src/components/profile/ProfileActivityTimeline.tsx": 1,
   "src/components/quiz/QuestionFormDialog.tsx": 1,
   "src/components/rbac/ProtectedRoute.tsx": 2,
+  "src/components/rbac/UserRolesTab.tsx": 1,
   "src/components/search/destinosDaBusca.ts": 1,
   "src/components/search/searchUtils.ts": 3,
   "src/components/security/PasskeysPanel.tsx": 1,

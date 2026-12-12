@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee001aebf257fe8078b52cd781e5e84b3ec1e63e",
+  "commit": "f422f52cbaba6f16c8884bdc65562a1b43f46e31",
   "branch": "main",
-  "data_commit": "2026-12-12T10:14:06-03:00",
+  "data_commit": "2026-12-12T10:53:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f422f52",
+    "data": "2026-12-12",
+    "assunto": "fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)"
+   },
+   {
+    "sha": "ec33d66",
+    "data": "2026-12-12",
+    "assunto": "docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)"
+   },
    {
     "sha": "ee001ae",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "fa1c779",
     "data": "2026-12-11",
     "assunto": "fix(sidebar): corrige congelamento de prevXP e adiciona GRANT INSERT em audit_logs"
-   },
-   {
-    "sha": "668474e",
-    "data": "2026-12-11",
-    "assunto": "fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT"
-   },
-   {
-    "sha": "847b411",
-    "data": "2026-12-11",
-    "assunto": "docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)"
    }
   ],
-  "arquivos_mudados_7d": 973,
+  "arquivos_mudados_7d": 974,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 101
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -192,14 +192,14 @@
     "mudancas": 19
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 19
+    "pasta": "src/components/dashboard",
+    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -210,12 +210,12 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -223,10 +223,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 10
    },
    {
@@ -238,16 +234,20 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2237,
-  "arquivos_codigo": 1735,
-  "linhas_codigo": 304011,
+  "arquivos_total": 2238,
+  "arquivos_codigo": 1736,
+  "linhas_codigo": 304098,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 357,
   "cron_jobs": 42,
-  "testes": 594,
+  "testes": 595,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88606
+   "linhas": 88616
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 565,
-   "linhas": 70711
+   "arquivos": 566,
+   "linhas": 70788
   },
   "src/types": {
    "arquivos": 2,
