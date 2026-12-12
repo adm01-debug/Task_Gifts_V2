@@ -38,11 +38,11 @@ describe("MoodAnalytics — periodo do seletor", () => {
     const user = userEvent.setup();
     render(<MoodAnalytics />);
 
-    expect(opcoesRecebidas.at(-1)).toEqual({ diasHistorico: 7, diasEquipe: 7 });
+    expect(opcoesRecebidas[opcoesRecebidas.length - 1]).toEqual({ diasHistorico: 7, diasEquipe: 7 });
 
     await user.click(screen.getByRole("combobox", { name: /per[ií]odo da an[aá]lise de humor/i }));
     await user.click(screen.getByRole("option", { name: /Este trimestre/i }));
 
-    expect(opcoesRecebidas.at(-1)).toEqual({ diasHistorico: 90, diasEquipe: 90 });
+    expect(opcoesRecebidas[opcoesRecebidas.length - 1]).toEqual({ diasHistorico: 90, diasEquipe: 90 });
   });
 });
