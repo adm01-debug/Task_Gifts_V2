@@ -53581,11 +53581,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 7
+            },
+            {
               "file": "src/services/passwordResetService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53596,7 +53600,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "277e05d4253d5d38",
+        "definition_sha": "c6ca4fdd7342e1a0",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54716,8 +54720,12 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useLoginLockout.ts",
+              "file": "scripts/db-tests/esquema-segunda-leva.sql",
               "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 3
             },
             {
               "file": "supabase/migrations/20251231132501_16dec958-b341-45b7-b632-36ffa08237a1.sql",
@@ -54726,9 +54734,13 @@
             {
               "file": "supabase/migrations/20260306003959_871e1149-cbcc-4b3d-867a-3e74a16db3ea.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.log_login_attempt"
@@ -54736,13 +54748,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "S16: so service_role (e chamada interna de log_login_attempt). O aviso de bloqueio da tela e local ao navegador.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "67effd8bd83eb0ed",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -58724,11 +58736,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 3
+            },
+            {
               "file": "src/services/passwordResetService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58739,7 +58755,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6b61d7abbb5ab453",
+        "definition_sha": "c08de7dbd3b41051",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -58934,8 +58950,47 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 4
+            },
+            {
               "file": "src/services/quizQuestionsService.ts",
               "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f10f1e145c777f14",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "get_quiz_lifeline",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_question_ids uuid[]",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 4
             }
           ],
           "code_total_files": 1,
@@ -58949,14 +59004,14 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e3314f176288e0ec",
+        "definition_sha": "03c3df0b225fd021",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
         "leakproof": false,
-        "name": "get_quiz_lifeline",
+        "name": "get_quiz_options_admin",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -59136,9 +59191,13 @@
             {
               "file": "src/services/sequenceGameService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59578,15 +59637,19 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_question_id uuid, p_option_id uuid",
+        "args": "p_question_id uuid, p_option_id uuid, p_time_spent_ms integer",
         "callers": {
           "code": [
+            {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 5
+            },
             {
               "file": "src/services/quizQuestionsService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59597,7 +59660,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ccd46131f5ef32f1",
+        "definition_sha": "a784ffbbe059a2b2",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59610,7 +59673,7 @@
         "schema": "public",
         "security_definer": true,
         "strict": false,
-        "volatility": "stable"
+        "volatility": "volatile"
       },
       {
         "args": "p_source text, p_source_ref text, p_size integer, p_user_id uuid",
@@ -59865,6 +59928,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/db-tests/esquema-segunda-leva.sql",
+              "hits": 26
+            },
+            {
               "file": "supabase/functions/admin-alerts/index.ts",
               "hits": 1
             },
@@ -59971,13 +60038,9 @@
             {
               "file": "supabase/migrations/20251225192828_0004b3a0-0a25-47a3-a965-13e4afaef232.sql",
               "hits": 5
-            },
-            {
-              "file": "supabase/migrations/20251225223108_0cefeb56-0f31-454b-8422-7dad048d070f.sql",
-              "hits": 34
             }
           ],
-          "code_total_files": 151,
+          "code_total_files": 153,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -59986,7 +60049,6 @@
             "public.acknowledge_security_digest",
             "public.add_league_weekly_xp",
             "public.apply_campaign_import",
-            "public.approve_password_reset",
             "public.auto_promote_expired_webhook_secrets",
             "public.bulk_rotate_webhook_secrets",
             "public.can_handle_opinion",
@@ -60019,9 +60081,9 @@
             "public.get_incident_metrics",
             "public.get_leaderboard_api",
             "public.get_opinion_feed",
-            "public.get_pending_password_reset_requests",
             "public.get_push_outbox_health",
             "public.get_push_outbox_health_trend",
+            "public.get_quiz_options_admin",
             "public.get_reliability_slo",
             "public.get_tournament_bracket",
             "public.get_user_stats_api",
@@ -60036,9 +60098,9 @@
             "public.list_tournaments",
             "public.list_wager_questions",
             "public.log_runbook_step",
+            "public.pode_revisar_reset_senha",
             "public.promote_webhook_secret",
             "public.publish_auction",
-            "public.reject_password_reset",
             "public.report_tournament_match",
             "public.request_password_reset",
             "public.requeue_push_outbox",
@@ -60431,6 +60493,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-segunda-leva.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20251213160546_d0b80c57-1d55-49bb-b72b-bb422b011a2a.sql",
               "hits": 1
             },
@@ -60439,7 +60505,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60918,23 +60984,27 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useLoginLockout.ts",
-              "hits": 1
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "S16: so service_role. O navegador nao registra mais tentativa (e-mail/IP vinham do cliente e permitiam bloquear terceiros e forjar blocked_ips).",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "8142e96ad3fdde34",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -61591,6 +61661,49 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_alvo uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.approve_password_reset",
+            "public.get_pending_password_reset_requests",
+            "public.reject_password_reset"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "a823794f1f337688",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "pode_revisar_reset_senha",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_external_task_id uuid",
         "callers": {
           "code": [
@@ -61835,11 +61948,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/quizQuestionsService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -61850,7 +61967,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ddeadecf93786c80",
+        "definition_sha": "e65ec9338c31933a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62181,11 +62298,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 2
+            },
+            {
               "file": "src/services/passwordResetService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62196,7 +62317,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a20d2828a6428cd9",
+        "definition_sha": "e851ba8c48b75c8e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62251,11 +62372,23 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-segunda-leva.sql",
+              "hits": 1
+            },
+            {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 6
+            },
+            {
               "file": "src/services/passwordResetService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62267,7 +62400,7 @@
         ],
         "definition": null,
         "definition_sha": "9520149d5eb81636",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -62286,11 +62419,19 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/segunda-leva.sql",
+              "hits": 2
+            },
+            {
               "file": "src/pages/ForgotPassword.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62356,7 +62497,7 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/useLoginLockout.ts",
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
               "hits": 1
             }
           ],
@@ -62393,9 +62534,13 @@
             {
               "file": "src/pages/ResetPassword.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64719,6 +64864,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-segunda-leva.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20251212191618_c4be8585-0081-43e5-b20c-b46286802027.sql",
               "hits": 1
             },
@@ -64833,13 +64982,9 @@
             {
               "file": "supabase/migrations/20260723101331_463fe946-3615-4294-ad69-fb70cdde9cf2.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260723130236_da0342cf-1997-49db-a628-16fd5a79d305.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 50,
+          "code_total_files": 51,
           "cron": [],
           "db": [],
           "triggers": [
@@ -65689,6 +65834,83 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "profiles"
+        },
+        {
+          "column": "base_multiplier",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "created_by",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "difficulty",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "is_active",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "max_stake",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "options",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "question",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "scheduled_date",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "wager_questions"
         }
       ],
       "default_privileges": [
@@ -67920,7 +68142,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, SELECT",
           "schema": "public",
           "table": "password_reset_requests"
         },
@@ -68298,7 +68520,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, SELECT, UPDATE",
           "schema": "public",
           "table": "quiz_answers"
         },
@@ -69036,7 +69258,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, INSERT, UPDATE",
           "schema": "public",
           "table": "wager_questions"
         },
@@ -82541,18 +82763,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.password_reset_requests.Managers can update team password reset requests",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.password_reset_requests.Managers can view team password reset requests",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.password_reset_requests.Users can create own password reset requests",
         "severity": "BAIXA"
       },
@@ -82860,12 +83070,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.quest_steps.Quest creators can manage steps",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.quiz_answers.Users can insert own answers",
         "severity": "BAIXA"
       },
       {
@@ -83681,12 +83885,6 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.check_login_lockout(p_email text)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.claim_onboarding_step_reward(p_step_id text)",
         "severity": "INFO"
       },
@@ -83777,19 +83975,7 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.log_login_attempt(p_email text, p_ip_address inet, p_user_agent text, p_attempt_type text, p_error_message text)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.open_mission_progress(p_mission_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.request_password_reset(p_user_id uuid)",
         "severity": "INFO"
       },
       {
@@ -85632,6 +85818,12 @@
         "name": "fecha_forjas_criticas_da_economia",
         "statements": null,
         "version": "20261256000000"
+      },
+      {
+        "name": "segunda_leva_seguranca",
+        "statements": 35,
+        "statements_sha": "6977cda090e7e285",
+        "version": "20261257000000"
       }
     ],
     "policies": [
@@ -89668,27 +89860,15 @@
         "with_check": null
       },
       {
-        "cmd": "UPDATE",
-        "name": "Managers can update team password reset requests",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "password_reset_requests",
-        "using": "((EXISTS ( SELECT 1\n   FROM (team_members tm1\n     JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))\n  WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))",
-        "with_check": null
-      },
-      {
         "cmd": "SELECT",
         "name": "Managers can view team password reset requests",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "password_reset_requests",
-        "using": "((EXISTS ( SELECT 1\n   FROM (team_members tm1\n     JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))\n  WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))",
+        "using": "pode_revisar_reset_senha(user_id)",
         "with_check": null
       },
       {
@@ -90400,18 +90580,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert own answers",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "quiz_answers",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
         "cmd": "SELECT",
         "name": "Users can view own quiz answers",
         "permissive": "PERMISSIVE",
@@ -90842,18 +91010,6 @@
         "table": "sequence_steps",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "sequence_steps_user_select",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "sequence_steps",
-        "using": "true",
-        "with_check": null
       },
       {
         "cmd": "INSERT",

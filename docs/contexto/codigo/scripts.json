@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 41,
+ "total": 43,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -255,6 +255,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-segunda-leva.sql",
+   "descricao": null,
+   "linhas": 446,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/forjas-criticas.sql",
    "descricao": null,
    "linhas": 354,
@@ -330,6 +339,15 @@
    "arquivo": "scripts/db-tests/rodar.sh",
    "descricao": "Sobe um Postgres descartável, aplica o esquema mínimo + a migration pedida e roda o arquivo de teste. Nunca toca o banco de produção.",
    "linhas": 38,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/segunda-leva.sql",
+   "descricao": null,
+   "linhas": 396,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

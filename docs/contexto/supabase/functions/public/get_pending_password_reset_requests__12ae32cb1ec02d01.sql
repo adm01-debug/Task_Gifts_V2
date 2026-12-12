@@ -25,17 +25,7 @@ BEGIN
   LEFT JOIN public.profiles p ON p.id = r.user_id
   LEFT JOIN auth.users u ON u.id = r.user_id
   WHERE r.status = 'pending'
-    AND (
-      has_role(v_uid, 'admin'::app_role)
-      OR EXISTS (
-        SELECT 1
-        FROM team_members tm1
-        JOIN team_members tm2 ON tm1.department_id = tm2.department_id
-        WHERE tm1.user_id = v_uid
-          AND tm1.is_manager = true
-          AND tm2.user_id = r.user_id
-      )
-    )
+    AND public.pode_revisar_reset_senha(r.user_id)
   ORDER BY r.requested_at ASC;
 END;
 $function$

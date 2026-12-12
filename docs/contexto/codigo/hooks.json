@@ -2837,14 +2837,10 @@
    "hooks_exportados": [
     "useLoginLockout"
    ],
-   "linhas": 153,
+   "linhas": 155,
    "dominio": "hooks",
    "tabelas": [],
-   "rpcs": [
-    "check_login_lockout",
-    "log_login_attempt",
-    "reset_login_attempts"
-   ],
+   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useCallback",
@@ -2856,7 +2852,7 @@
    "usado_por_arquivos": [
     "src/pages/Auth.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useLuckyDrop.ts",

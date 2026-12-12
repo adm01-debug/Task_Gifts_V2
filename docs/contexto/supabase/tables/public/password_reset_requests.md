@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -54,24 +54,14 @@
 
 ## Policies (RLS)
 
-### `Managers can update team password reset requests`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `((EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))` |
-| WITH CHECK |  |
-
 ### `Managers can view team password reset requests`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `((EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))` |
+| roles | authenticated |
+| USING | `pode_revisar_reset_senha(user_id)` |
 | WITH CHECK |  |
 
 ### `Users can create own password reset requests`
@@ -106,5 +96,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE, SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 351,
+ "migrations": 352,
  "seeds": [],
  "avisos": [
-  "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -329,6 +329,7 @@
   "get_push_outbox_health_trend",
   "get_quiz_category_stats",
   "get_quiz_lifeline",
+  "get_quiz_options_admin",
   "get_quiz_play_set",
   "get_reliability_slo",
   "get_reliability_timeline",
@@ -393,6 +394,7 @@
   "open_mission_progress",
   "place_auction_bid",
   "place_prediction_stake",
+  "pode_revisar_reset_senha",
   "process_external_task",
   "promote_webhook_secret",
   "propose_card_trade",
@@ -21709,15 +21711,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Managers can update team password reset requests",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Managers can view team password reset requests",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -25516,12 +25512,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can insert own answers",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can view own quiz answers",
      "comando": "select",
      "para": "authenticated",
@@ -27995,12 +27985,6 @@
     {
      "nome": "sequence_steps_admin_all",
      "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "sequence_steps_user_select",
-     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
@@ -34132,11 +34116,6 @@
    "usada_em": 1
   },
   {
-   "nome": "check_login_lockout",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "claim_card_set_reward",
    "definida": true,
    "usada_em": 1
@@ -34647,11 +34626,6 @@
    "usada_em": 1
   },
   {
-   "nome": "log_login_attempt",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "log_runbook_step",
    "definida": true,
    "usada_em": 1
@@ -34753,11 +34727,6 @@
   },
   {
    "nome": "requeue_push_outbox",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "reset_login_attempts",
    "definida": true,
    "usada_em": 1
   },

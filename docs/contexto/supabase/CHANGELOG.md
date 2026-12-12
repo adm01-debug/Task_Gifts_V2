@@ -2,6 +2,17 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 02:58 UTC
+
+- **functions** adicionado (3): `public.get_quiz_options_admin(p_question_ids uuid[])`, `public.grade_quiz_answer(p_question_id uuid, p_option_id uuid, p_time_spent_ms integer)`, `public.pode_revisar_reset_senha(p_alvo uuid)`
+- **functions** removido (1): `public.grade_quiz_answer(p_question_id uuid, p_option_id uuid)`
+- **functions** alterado (15): `public.approve_password_reset(p_request_id uuid, p_notes text)`, `public.check_login_lockout(p_email text)`, `public.get_pending_password_reset_requests()`, `public.get_quiz_lifeline(p_question_id uuid, p_kind text)`, `public.get_sequence_play_set(p_procedure_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_department_manager(_user_id uuid, _department_id uuid)`, `public.log_login_attempt(p_email text, p_ip_address inet, p_user_agent text, p_attempt_type text, p_error_message text)`, `public.quiz_fifty_fifty(p_question_id uuid)`, `public.reject_password_reset(p_request_id uuid, p_notes text)`, `public.request_password_reset(p_user_id uuid)`, `public.request_password_reset_by_email(p_email text)`, `public.reset_login_attempts(p_email text)`, `public.reset_password_with_token(p_token uuid, p_password text)`, `public.update_updated_at_column()`
+- **grants** alterado (3): `public.password_reset_requests:authenticated`, `public.quiz_answers:authenticated`, `public.wager_questions:authenticated`
+- **lints** removido (6): `policy_auth_fn_not_wrapped:public.password_reset_requests.Managers can update team password reset requests`, `policy_auth_fn_not_wrapped:public.password_reset_requests.Managers can view team password reset requests`, `policy_auth_fn_not_wrapped:public.quiz_answers.Users can insert own answers`, `rpc_anon_executable:public.check_login_lockout(p_email text)`, `rpc_anon_executable:public.log_login_attempt(p_email text, p_ip_address inet, p_user_agent text, p_attempt_type text, p_error_message text)`, `rpc_anon_executable:public.request_password_reset(p_user_id uuid)`
+- **migrations** adicionado (1): `20261257000000_segunda_leva_seguranca`
+- **policies (RLS)** removido (3): `public.password_reset_requests.Managers can update team password reset requests`, `public.quiz_answers.Users can insert own answers`, `public.sequence_steps.sequence_steps_user_select`
+- **policies (RLS)** alterado (1): `public.password_reset_requests.Managers can view team password reset requests`
+
 ## 2026-12-12 02:09 UTC
 
 - **constraints** adicionado (1): `public.task_penalties.task_penalties_valores_nao_negativos`

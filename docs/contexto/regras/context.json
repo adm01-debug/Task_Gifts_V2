@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4e446faa157073b78707bbb5a97dc29a1212eaf8",
+  "sha": "e570b965a4b21ff403e42e44eb224df0a3fd00f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 02:25 UTC",
-  "files_total": 2236,
-  "code_files": 2109,
-  "code_lines": 355837
+  "generated_at": "2026-12-12 02:57 UTC",
+  "files_total": 2239,
+  "code_files": 2113,
+  "code_lines": 357302
  },
  "version": "1.3.2",
- "facts_hash": "720a9e1951eaac01",
+ "facts_hash": "d4a5acf05f620e6a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 872,
+   ".ts": 873,
    ".tsx": 830,
-   ".sql": 371,
+   ".sql": 374,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -24267,26 +24267,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Managers can update team password reset requests",
-    "table": "password_reset_requests",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Managers can view team password reset requests",
-    "table": "password_reset_requests",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can create own password reset requests",
     "table": "password_reset_requests",
     "cmd": "INSERT",
@@ -24877,16 +24857,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own answers",
-    "table": "quiz_answers",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own quiz answers",
     "table": "quiz_answers",
     "cmd": "SELECT",
@@ -25244,16 +25214,6 @@
     "mode": "permissive",
     "using": "has_role(auth.uid(), 'admin'::app_role)",
     "check": "has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "sequence_steps_user_select",
-    "table": "sequence_steps",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -26365,6 +26325,16 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+   },
+   {
+    "name": "Managers can view team password reset requests",
+    "table": "password_reset_requests",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.pode_revisar_reset_senha(user_id)",
+    "check": "",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -28132,14 +28102,13 @@
     "args": "p_request_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226195000_reset_senha_consistencia.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id uuid; v_expires_at timestamptz; v_reset_token uuid := gen_random_uuid(); v_updated integer; BEGIN SELECT user_id, expires_at INTO v_user_id, v_expires_at FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT ( has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM team_members tm1 JOIN team_members tm2 ON tm1.department_id = tm2.department_id WHERE tm1.user_id = auth.uid() AND tm1.is_manager = true AND tm2.user_id = v_user_id ) ) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para aprovar esta solicitação'); END IF …",
+    "body": "DECLARE v_user_id uuid; v_expires_at timestamptz; v_reset_token uuid := gen_random_uuid(); v_updated integer; BEGIN SELECT user_id, expires_at INTO v_user_id, v_expires_at FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT public.pode_revisar_reset_senha(v_user_id) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para aprovar esta solicitação'); END IF; IF v_expires_at < now() THEN UPDATE password_reset_requests SET status = 'expired', updated_at = now() WHERE id = p_request_id AND status = 'pending'; RETURN jsonb_build_object('success', fals …",
     "raises": [],
     "tables": [
      "password_reset_requests",
-     "team_members",
      "v_user_id"
     ]
    },
@@ -28147,14 +28116,13 @@
     "args": "p_request_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226195000_reset_senha_consistencia.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id uuid; v_updated integer; BEGIN SELECT user_id INTO v_user_id FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT ( has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM team_members tm1 JOIN team_members tm2 ON tm1.department_id = tm2.department_id WHERE tm1.user_id = auth.uid() AND tm1.is_manager = true AND tm2.user_id = v_user_id ) ) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para rejeitar esta solicitação'); END IF; UPDATE password_reset_requests SET status = 'rejected', reviewed_by = auth.uid(), reviewed …",
+    "body": "DECLARE v_user_id uuid; v_updated integer; BEGIN SELECT user_id INTO v_user_id FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT public.pode_revisar_reset_senha(v_user_id) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para rejeitar esta solicitação'); END IF; UPDATE password_reset_requests SET status = 'rejected', reviewed_by = auth.uid(), reviewed_at = now(), review_notes = p_notes, updated_at = now() WHERE id = p_request_id AND status = 'pending'; GET DIAGNOSTICS v_updated = ROW_COUNT; IF v_updated = 0 THEN RETURN jsonb_build_object('su …",
     "raises": [],
     "tables": [
      "password_reset_requests",
-     "team_members",
      "v_user_id"
     ]
    },
@@ -31517,33 +31485,14 @@
      "quiz_questions"
     ]
    },
-   "grade_quiz_answer": {
-    "args": "p_question_id uuid, p_option_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_correct_id uuid; v_explanation text; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; SELECT qq.explanation INTO v_explanation FROM public.quiz_questions qq WHERE qq.id = p_question_id AND qq.is_active = true; IF NOT FOUND THEN RAISE EXCEPTION 'Pergunta inválida'; END IF; SELECT o.id INTO v_correct_id FROM public.quiz_options o WHERE o.question_id = p_question_id AND o.is_correct LIMIT 1; RETURN jsonb_build_object( 'is_correct', (p_option_id IS NOT NULL AND p_option_id = v_correct_id), 'correct_option_id', v_correct_id, 'explanation', v_explanation ); END;",
-    "raises": [
-     "Não autenticado",
-     "Pergunta inválida"
-    ],
-    "tables": [
-     "quiz_options",
-     "quiz_questions",
-     "v_correct_id",
-     "v_explanation"
-    ]
-   },
    "quiz_fifty_fifty": {
     "args": "p_question_id uuid",
     "returns": "uuid[]",
     "lang": "sql",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(array_agg(x.id), ARRAY[]::uuid[]) FROM ( SELECT o.id FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id AND o.is_correct = false AND auth.uid() IS NOT NULL ORDER BY random() LIMIT 2 ) x;",
+    "body": "SELECT COALESCE(array_agg(x.id), ARRAY[]::uuid[]) FROM (SELECT o.id FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id AND o.is_correct = false AND auth.uid() IS NOT NULL ORDER BY md5(o.id::text || auth.uid()::text) LIMIT 2) x;",
     "raises": [],
     "tables": [
      "quiz_options",
@@ -31554,10 +31503,10 @@
     "args": "p_question_id uuid, p_kind text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_correct uuid; v_ids uuid[]; v_result jsonb := '[]'::jsonb; v_correct_pct integer; v_rest integer; v_n integer; v_id uuid; v_share integer; v_used integer := 0; v_others uuid[]; v_i integer := 0; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; IF p_kind NOT IN ('audience', 'phone') THEN RAISE EXCEPTION 'Ajuda inválida'; END IF; SELECT array_agg(o.id ORDER BY o.order_index) INTO v_ids FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id; IF v_ids IS NULL OR array_length(v_ids, 1) IS NULL THEN RAISE EXCEPTION 'Pergunta inválida'; END IF; SELECT o.id INTO v_correct FROM public. …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_seed text; v_correct uuid; v_ids uuid[]; v_result jsonb := '[]'::jsonb; v_correct_pct integer; v_rest integer; v_id uuid; v_share integer; v_used integer := 0; v_others uuid[]; v_i integer := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; IF p_kind NOT IN ('audience', 'phone') THEN RAISE EXCEPTION 'Ajuda inválida'; END IF; v_seed := v_uid::text || ':' || p_question_id::text || ':' || p_kind || ':'; SELECT array_agg(o.id ORDER BY o.order_index) INTO v_ids FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id; IF v_ids IS NULL OR array_length(v_ids, 1) …",
     "raises": [
      "Não autenticado",
      "Ajuda inválida",
@@ -31978,18 +31927,17 @@
    },
    "get_pending_password_reset_requests": {
     "args": "",
-    "returns": "TABLE (\n  id uuid,\n  user_id uuid,\n  email text,\n  display_name text,\n  requested_at timestamptz,\n  expires_at timestamptz\n)",
+    "returns": "TABLE(id uuid, user_id uuid, email text, display_name text, requested_at timestamp with time zone, expires_at timestamp with time zone)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226195000_reset_senha_consistencia.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RETURN; END IF; RETURN QUERY SELECT r.id, r.user_id, u.email::text AS email, COALESCE( NULLIF(p.display_name, ''), NULLIF(split_part(coalesce(u.email, ''), '@', 1), '') ) AS display_name, r.requested_at, r.expires_at FROM public.password_reset_requests r LEFT JOIN public.profiles p ON p.id = r.user_id LEFT JOIN auth.users u ON u.id = r.user_id WHERE r.status = 'pending' AND ( has_role(v_uid, 'admin'::app_role) OR EXISTS ( SELECT 1 FROM team_members tm1 JOIN team_members tm2 ON tm1.department_id = tm2.department_id WHERE tm1.user_id = v_uid AND tm1.is_manager = true AND tm2.user_id = r.user_id ) ) ORDER BY r.requested_at ASC; END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RETURN; END IF; RETURN QUERY SELECT r.id, r.user_id, u.email::text AS email, COALESCE( NULLIF(p.display_name, ''), NULLIF(split_part(coalesce(u.email, ''), '@', 1), '') ) AS display_name, r.requested_at, r.expires_at FROM public.password_reset_requests r LEFT JOIN public.profiles p ON p.id = r.user_id LEFT JOIN auth.users u ON u.id = r.user_id WHERE r.status = 'pending' AND public.pode_revisar_reset_senha(r.user_id) ORDER BY r.requested_at ASC; END;",
     "raises": [],
     "tables": [
      "auth",
      "password_reset_requests",
-     "profiles",
-     "team_members"
+     "profiles"
     ]
    },
    "guard_engagement_answer_assignment": {
@@ -33010,6 +32958,57 @@
     "tables": [
      "profiles_public",
      "v_uid"
+    ]
+   },
+   "pode_revisar_reset_senha": {
+    "args": "p_alvo uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND p_alvo IS NOT NULL AND ( public.has_role(auth.uid(), 'admin'::app_role) OR ( p_alvo <> auth.uid() AND NOT public.has_role(p_alvo, 'admin'::app_role) AND NOT public.has_role(p_alvo, 'manager'::app_role) AND NOT EXISTS ( SELECT 1 FROM public.team_members tx WHERE tx.user_id = p_alvo AND tx.is_manager = true) AND EXISTS ( SELECT 1 FROM public.team_members tm1 JOIN public.team_members tm2 ON tm2.department_id = tm1.department_id WHERE tm1.user_id = auth.uid() AND tm1.is_manager = true AND tm2.user_id = p_alvo) ) );",
+    "raises": [],
+    "tables": [
+     "team_members"
+    ]
+   },
+   "get_quiz_options_admin": {
+    "args": "p_question_ids uuid[]",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(v_uid, 'admin'::app_role) OR public.has_role(v_uid, 'manager'::app_role)) THEN RAISE EXCEPTION 'Sem permissão' USING ERRCODE = '42501'; END IF; RETURN COALESCE(( SELECT jsonb_agg(jsonb_build_object( 'id', o.id, 'question_id', o.question_id, 'text', o.text, 'is_correct', o.is_correct, 'order_index', o.order_index, 'created_at', o.created_at) ORDER BY o.question_id, o.order_index) FROM public.quiz_options o WHERE o.question_id = ANY (COALESCE(p_question_ids, ARRAY[]::uuid[])) ), '[]'::jsonb); END;",
+    "raises": [
+     "Não autenticado",
+     "Sem permissão"
+    ],
+    "tables": [
+     "quiz_options"
+    ]
+   },
+   "grade_quiz_answer": {
+    "args": "p_question_id uuid, p_option_id uuid, p_time_spent_ms integer DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_correct_id uuid; v_explanation text; v_is_correct boolean; v_answer_id uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; SELECT qq.explanation INTO v_explanation FROM public.quiz_questions qq WHERE qq.id = p_question_id AND qq.is_active = true; IF NOT FOUND THEN RAISE EXCEPTION 'Pergunta inválida'; END IF; IF p_option_id IS NULL OR NOT EXISTS ( SELECT 1 FROM public.quiz_options o WHERE o.id = p_option_id AND o.question_id = p_question_id) THEN RAISE EXCEPTION 'Alternativa inválida'; END IF; SELECT o.id INTO v_correct_id FROM public.quiz_options o WHERE o.question_id = p_question_id AND o.is_correct LIMIT 1; v_is_correct := COALES …",
+    "raises": [
+     "Não autenticado",
+     "Pergunta inválida",
+     "Alternativa inválida"
+    ],
+    "tables": [
+     "quiz_answers",
+     "quiz_options",
+     "quiz_questions",
+     "v_answer_id",
+     "v_correct_id",
+     "v_explanation"
     ]
    },
    "Returns": {
@@ -38418,6 +38417,7 @@
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
    "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
+   "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -49028,6 +49028,142 @@
     "src": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_revisar_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_revisar_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "approve_password_reset",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reject_password_reset",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pending_password_reset_requests",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "approve_password_reset",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reject_password_reset",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pending_password_reset_requests",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "request_password_reset",
+    "objkind": "function",
+    "roles": "anon, PUBLIC",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "request_password_reset",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update",
+    "object": "password_reset_requests",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "wager_questions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_quiz_options_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_quiz_options_admin",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "grade_quiz_answer",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "grade_quiz_answer",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "quiz_answers",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -49486,31 +49622,6 @@
     "function": "delete_board_trail",
     "msg": "Permissao negada",
     "src": "supabase/migrations/20260728173213_69cdcc82-666c-4eac-b349-ee744ff418b2.sql"
-   },
-   {
-    "function": "grade_quiz_answer",
-    "msg": "Não autenticado",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql"
-   },
-   {
-    "function": "grade_quiz_answer",
-    "msg": "Pergunta inválida",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql"
-   },
-   {
-    "function": "get_quiz_lifeline",
-    "msg": "Não autenticado",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql"
-   },
-   {
-    "function": "get_quiz_lifeline",
-    "msg": "Ajuda inválida",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql"
-   },
-   {
-    "function": "get_quiz_lifeline",
-    "msg": "Pergunta inválida",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql"
    },
    {
     "function": "create_external_api_key",
@@ -50286,6 +50397,46 @@
     "function": "grant_scratch_card",
     "msg": "módulo não concluído",
     "src": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql"
+   },
+   {
+    "function": "get_quiz_options_admin",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_options_admin",
+    "msg": "Sem permissão",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_lifeline",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_lifeline",
+    "msg": "Ajuda inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_lifeline",
+    "msg": "Pergunta inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "grade_quiz_answer",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "grade_quiz_answer",
+    "msg": "Pergunta inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "grade_quiz_answer",
+    "msg": "Alternativa inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
    }
   ],
   "seed": [],
@@ -50608,9 +50759,6 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "check_login_lockout",
-     "log_login_attempt",
-     "reset_login_attempts",
      "user_has_passkeys"
     ],
     "deps_count": 45
@@ -57349,8 +57497,8 @@
   },
   {
    "module": "scripts",
-   "files": 51,
-   "lines": 19130,
+   "files": 53,
+   "lines": 19972,
    "tables": [
     "a",
     "contacts",
@@ -57466,6 +57614,7 @@
     "scripts/db-tests/esquema-ponto-e-trilha.sql",
     "scripts/db-tests/esquema-ponto-no-servidor.sql",
     "scripts/db-tests/esquema-privilegios.sql",
+    "scripts/db-tests/esquema-segunda-leva.sql",
     "scripts/db-tests/forjas-criticas.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
@@ -57474,6 +57623,7 @@
     "scripts/db-tests/ponto-unico-por-dia.sql",
     "scripts/db-tests/privilegios-minimos.sql",
     "scripts/db-tests/progresso-de-trilha.sql",
+    "scripts/db-tests/segunda-leva.sql",
     "scripts/maintenance/lib.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/maintenance/run.mjs",
@@ -57762,7 +57912,7 @@
   {
    "module": "src/hooks",
    "files": 154,
-   "lines": 17748,
+   "lines": 17750,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -58701,8 +58851,8 @@
   },
   {
    "module": "src/test",
-   "files": 562,
-   "lines": 70443,
+   "files": 563,
+   "lines": 70611,
    "tables": [
     "enps_responses",
     "kudos",
@@ -59057,8 +59207,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 351,
-   "lines": 47713,
+   "files": 352,
+   "lines": 48166,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -62672,9 +62822,6 @@
    "cancel_webhook_secret_rotation": [
     "src/components/webhooks/EditWebhookDialog.tsx"
    ],
-   "check_login_lockout": [
-    "src/hooks/useLoginLockout.ts"
-   ],
    "claim_card_set_reward": [
     "src/services/tradingCardsService.ts"
    ],
@@ -63012,9 +63159,6 @@
    "log_ip_access": [
     "src/services/ipWhitelistService.ts"
    ],
-   "log_login_attempt": [
-    "src/hooks/useLoginLockout.ts"
-   ],
    "log_runbook_step": [
     "src/pages/Runbook.tsx"
    ],
@@ -63084,9 +63228,6 @@
    ],
    "requeue_push_outbox": [
     "src/components/security/PushOutboxHealthPanel.tsx"
-   ],
-   "reset_login_attempts": [
-    "src/hooks/useLoginLockout.ts"
    ],
    "reset_password_with_token": [
     "src/pages/ResetPassword.tsx"
@@ -68342,6 +68483,10 @@
    {
     "file": "supabase/migrations/20261224120000_dispatch_critical_alert_config.sql",
     "msg": ",\n    headers := jsonb_build_object(\n      "
+   },
+   {
+    "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "msg": "medium"
    }
   ],
   "role_checks": [
@@ -68599,6 +68744,14 @@
    },
    {
     "file": "supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql",
+    "value": "manager"
+   },
+   {
+    "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "value": "manager"
    }
   ],
@@ -81736,6 +81889,16 @@
     "value": "4000"
    },
    {
+    "file": "src/hooks/useLoginLockout.ts",
+    "name": "CHAVE_FALHAS",
+    "value": "\"tg:login-falhas\""
+   },
+   {
+    "file": "src/hooks/useLoginLockout.ts",
+    "name": "JANELA_MS",
+    "value": "30"
+   },
+   {
     "file": "src/hooks/useNavigationHelpers.ts",
     "name": "ESPERA_CONTEUDO_MS",
     "value": "1000"
@@ -90314,6 +90477,12 @@
     "body": "try { localStorage.setItem(`${RANK_STORAGE_KEY}_${userId}`, rank.toString()); } catch { // Ignore storage errors }"
    },
    {
+    "file": "src/hooks/useLoginLockout.ts",
+    "name": "calcularStatus",
+    "params": "lista: number[]",
+    "body": "const n = lista.length; const minutos = n >= 10 ? 30 : n >= 7 ? 15 : n >= 5 ? 5 : 0; if (!minutos) { return { is_locked: false, failed_attempts: n, remaining_seconds: 0, lockout_until: null, lockout_minutes: 0 }; } const ate = Math.max(...lista) + minutos * 60 * 1000; const restante = Math.max(0, Math.ceil((ate - Date.now()) / 1000)); return { is_locked: restante > 0, failed_attempts: n, remaining_seconds: restante, lockout_until: new Date(ate).toISOString(), lockout_minutes: minutos, };"
+   },
+   {
     "file": "src/hooks/useNavigationHelpers.ts",
     "name": "podeRolar",
     "params": "alvoWindow: number, alvoContainer: number",
@@ -91394,6 +91563,10 @@
    {
     "file": "src/hooks/useHighPotentials.ts",
     "line": "staleTime: 10 * 60 * 1000, // 10 minutes"
+   },
+   {
+    "file": "src/hooks/useLoginLockout.ts",
+    "line": "const JANELA_MS = 30 * 60 * 1000;"
    },
    {
     "file": "src/hooks/useLuckyWheel.ts",
@@ -113572,6 +113745,54 @@
     "name": "reconstrói quando as chaves de busca mudam de verdade"
    },
    {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "useLoginLockout (contador local, S16)"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "até 4 falhas não bloqueia; a 5a bloqueia por 5 min"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "7 falhas -> 15 min e 10 falhas -> 30 min"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "o prazo conta a partir da ÚLTIMA falha"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "só conta falhas dos últimos 30 min"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "normaliza o e-mail (maiúsculas e espaços contam como o mesmo)"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "resetAttempts zera o contador e limpa o e-mail do localStorage"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "não chama nenhuma RPC e nunca fica "
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "e-mail curto ou vazio não consulta nada"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "localStorage indisponível não quebra o login"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "conteúdo corrompido no localStorage é ignorado"
+   },
+   {
+    "file": "src/test/useLoginLockout.test.ts",
+    "name": "lista JSON na raiz do localStorage vira mapa vazio e o contador persiste"
+   },
+   {
     "file": "src/test/useTempoEsgotado.test.ts",
     "name": "useTempoEsgotado"
    },
@@ -119892,26 +120113,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Managers can update team password reset requests",
-    "table": "password_reset_requests",
-    "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Managers can view team password reset requests",
-    "table": "password_reset_requests",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "((EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can create own password reset requests",
     "table": "password_reset_requests",
     "cmd": "INSERT",
@@ -120502,16 +120703,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Users can insert own answers",
-    "table": "quiz_answers",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can view own quiz answers",
     "table": "quiz_answers",
     "cmd": "SELECT",
@@ -120869,16 +121060,6 @@
     "mode": "permissive",
     "using": "has_role(auth.uid(), 'admin'::app_role)",
     "check": "has_role(auth.uid(), 'admin'::app_role)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "sequence_steps_user_select",
-    "table": "sequence_steps",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -121990,6 +122171,16 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql"
+   },
+   {
+    "name": "Managers can view team password reset requests",
+    "table": "password_reset_requests",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.pode_revisar_reset_senha(user_id)",
+    "check": "",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -123757,14 +123948,13 @@
     "args": "p_request_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226195000_reset_senha_consistencia.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id uuid; v_expires_at timestamptz; v_reset_token uuid := gen_random_uuid(); v_updated integer; BEGIN SELECT user_id, expires_at INTO v_user_id, v_expires_at FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT ( has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM team_members tm1 JOIN team_members tm2 ON tm1.department_id = tm2.department_id WHERE tm1.user_id = auth.uid() AND tm1.is_manager = true AND tm2.user_id = v_user_id ) ) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para aprovar esta solicitação'); END IF …",
+    "body": "DECLARE v_user_id uuid; v_expires_at timestamptz; v_reset_token uuid := gen_random_uuid(); v_updated integer; BEGIN SELECT user_id, expires_at INTO v_user_id, v_expires_at FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT public.pode_revisar_reset_senha(v_user_id) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para aprovar esta solicitação'); END IF; IF v_expires_at < now() THEN UPDATE password_reset_requests SET status = 'expired', updated_at = now() WHERE id = p_request_id AND status = 'pending'; RETURN jsonb_build_object('success', fals …",
     "raises": [],
     "tables": [
      "password_reset_requests",
-     "team_members",
      "v_user_id"
     ]
    },
@@ -123772,14 +123962,13 @@
     "args": "p_request_id uuid, p_notes text DEFAULT NULL::text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226195000_reset_senha_consistencia.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_user_id uuid; v_updated integer; BEGIN SELECT user_id INTO v_user_id FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT ( has_role(auth.uid(), 'admin'::app_role) OR EXISTS ( SELECT 1 FROM team_members tm1 JOIN team_members tm2 ON tm1.department_id = tm2.department_id WHERE tm1.user_id = auth.uid() AND tm1.is_manager = true AND tm2.user_id = v_user_id ) ) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para rejeitar esta solicitação'); END IF; UPDATE password_reset_requests SET status = 'rejected', reviewed_by = auth.uid(), reviewed …",
+    "body": "DECLARE v_user_id uuid; v_updated integer; BEGIN SELECT user_id INTO v_user_id FROM password_reset_requests WHERE id = p_request_id; IF v_user_id IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada'); END IF; IF NOT public.pode_revisar_reset_senha(v_user_id) THEN RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para rejeitar esta solicitação'); END IF; UPDATE password_reset_requests SET status = 'rejected', reviewed_by = auth.uid(), reviewed_at = now(), review_notes = p_notes, updated_at = now() WHERE id = p_request_id AND status = 'pending'; GET DIAGNOSTICS v_updated = ROW_COUNT; IF v_updated = 0 THEN RETURN jsonb_build_object('su …",
     "raises": [],
     "tables": [
      "password_reset_requests",
-     "team_members",
      "v_user_id"
     ]
    },
@@ -127142,33 +127331,14 @@
      "quiz_questions"
     ]
    },
-   "grade_quiz_answer": {
-    "args": "p_question_id uuid, p_option_id uuid",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_correct_id uuid; v_explanation text; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; SELECT qq.explanation INTO v_explanation FROM public.quiz_questions qq WHERE qq.id = p_question_id AND qq.is_active = true; IF NOT FOUND THEN RAISE EXCEPTION 'Pergunta inválida'; END IF; SELECT o.id INTO v_correct_id FROM public.quiz_options o WHERE o.question_id = p_question_id AND o.is_correct LIMIT 1; RETURN jsonb_build_object( 'is_correct', (p_option_id IS NOT NULL AND p_option_id = v_correct_id), 'correct_option_id', v_correct_id, 'explanation', v_explanation ); END;",
-    "raises": [
-     "Não autenticado",
-     "Pergunta inválida"
-    ],
-    "tables": [
-     "quiz_options",
-     "quiz_questions",
-     "v_correct_id",
-     "v_explanation"
-    ]
-   },
    "quiz_fifty_fifty": {
     "args": "p_question_id uuid",
     "returns": "uuid[]",
     "lang": "sql",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT COALESCE(array_agg(x.id), ARRAY[]::uuid[]) FROM ( SELECT o.id FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id AND o.is_correct = false AND auth.uid() IS NOT NULL ORDER BY random() LIMIT 2 ) x;",
+    "body": "SELECT COALESCE(array_agg(x.id), ARRAY[]::uuid[]) FROM (SELECT o.id FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id AND o.is_correct = false AND auth.uid() IS NOT NULL ORDER BY md5(o.id::text || auth.uid()::text) LIMIT 2) x;",
     "raises": [],
     "tables": [
      "quiz_options",
@@ -127179,10 +127349,10 @@
     "args": "p_question_id uuid, p_kind text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_correct uuid; v_ids uuid[]; v_result jsonb := '[]'::jsonb; v_correct_pct integer; v_rest integer; v_n integer; v_id uuid; v_share integer; v_used integer := 0; v_others uuid[]; v_i integer := 0; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; IF p_kind NOT IN ('audience', 'phone') THEN RAISE EXCEPTION 'Ajuda inválida'; END IF; SELECT array_agg(o.id ORDER BY o.order_index) INTO v_ids FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id; IF v_ids IS NULL OR array_length(v_ids, 1) IS NULL THEN RAISE EXCEPTION 'Pergunta inválida'; END IF; SELECT o.id INTO v_correct FROM public. …",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_seed text; v_correct uuid; v_ids uuid[]; v_result jsonb := '[]'::jsonb; v_correct_pct integer; v_rest integer; v_id uuid; v_share integer; v_used integer := 0; v_others uuid[]; v_i integer := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; IF p_kind NOT IN ('audience', 'phone') THEN RAISE EXCEPTION 'Ajuda inválida'; END IF; v_seed := v_uid::text || ':' || p_question_id::text || ':' || p_kind || ':'; SELECT array_agg(o.id ORDER BY o.order_index) INTO v_ids FROM public.quiz_options o JOIN public.quiz_questions qq ON qq.id = o.question_id AND qq.is_active WHERE o.question_id = p_question_id; IF v_ids IS NULL OR array_length(v_ids, 1) …",
     "raises": [
      "Não autenticado",
      "Ajuda inválida",
@@ -127603,18 +127773,17 @@
    },
    "get_pending_password_reset_requests": {
     "args": "",
-    "returns": "TABLE (\n  id uuid,\n  user_id uuid,\n  email text,\n  display_name text,\n  requested_at timestamptz,\n  expires_at timestamptz\n)",
+    "returns": "TABLE(id uuid, user_id uuid, email text, display_name text, requested_at timestamp with time zone, expires_at timestamp with time zone)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261226195000_reset_senha_consistencia.sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RETURN; END IF; RETURN QUERY SELECT r.id, r.user_id, u.email::text AS email, COALESCE( NULLIF(p.display_name, ''), NULLIF(split_part(coalesce(u.email, ''), '@', 1), '') ) AS display_name, r.requested_at, r.expires_at FROM public.password_reset_requests r LEFT JOIN public.profiles p ON p.id = r.user_id LEFT JOIN auth.users u ON u.id = r.user_id WHERE r.status = 'pending' AND ( has_role(v_uid, 'admin'::app_role) OR EXISTS ( SELECT 1 FROM team_members tm1 JOIN team_members tm2 ON tm1.department_id = tm2.department_id WHERE tm1.user_id = v_uid AND tm1.is_manager = true AND tm2.user_id = r.user_id ) ) ORDER BY r.requested_at ASC; END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RETURN; END IF; RETURN QUERY SELECT r.id, r.user_id, u.email::text AS email, COALESCE( NULLIF(p.display_name, ''), NULLIF(split_part(coalesce(u.email, ''), '@', 1), '') ) AS display_name, r.requested_at, r.expires_at FROM public.password_reset_requests r LEFT JOIN public.profiles p ON p.id = r.user_id LEFT JOIN auth.users u ON u.id = r.user_id WHERE r.status = 'pending' AND public.pode_revisar_reset_senha(r.user_id) ORDER BY r.requested_at ASC; END;",
     "raises": [],
     "tables": [
      "auth",
      "password_reset_requests",
-     "profiles",
-     "team_members"
+     "profiles"
     ]
    },
    "guard_engagement_answer_assignment": {
@@ -128637,6 +128806,57 @@
      "v_uid"
     ]
    },
+   "pode_revisar_reset_senha": {
+    "args": "p_alvo uuid",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT auth.uid() IS NOT NULL AND p_alvo IS NOT NULL AND ( public.has_role(auth.uid(), 'admin'::app_role) OR ( p_alvo <> auth.uid() AND NOT public.has_role(p_alvo, 'admin'::app_role) AND NOT public.has_role(p_alvo, 'manager'::app_role) AND NOT EXISTS ( SELECT 1 FROM public.team_members tx WHERE tx.user_id = p_alvo AND tx.is_manager = true) AND EXISTS ( SELECT 1 FROM public.team_members tm1 JOIN public.team_members tm2 ON tm2.department_id = tm1.department_id WHERE tm1.user_id = auth.uid() AND tm1.is_manager = true AND tm2.user_id = p_alvo) ) );",
+    "raises": [],
+    "tables": [
+     "team_members"
+    ]
+   },
+   "get_quiz_options_admin": {
+    "args": "p_question_ids uuid[]",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(v_uid, 'admin'::app_role) OR public.has_role(v_uid, 'manager'::app_role)) THEN RAISE EXCEPTION 'Sem permissão' USING ERRCODE = '42501'; END IF; RETURN COALESCE(( SELECT jsonb_agg(jsonb_build_object( 'id', o.id, 'question_id', o.question_id, 'text', o.text, 'is_correct', o.is_correct, 'order_index', o.order_index, 'created_at', o.created_at) ORDER BY o.question_id, o.order_index) FROM public.quiz_options o WHERE o.question_id = ANY (COALESCE(p_question_ids, ARRAY[]::uuid[])) ), '[]'::jsonb); END;",
+    "raises": [
+     "Não autenticado",
+     "Sem permissão"
+    ],
+    "tables": [
+     "quiz_options"
+    ]
+   },
+   "grade_quiz_answer": {
+    "args": "p_question_id uuid, p_option_id uuid, p_time_spent_ms integer DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_correct_id uuid; v_explanation text; v_is_correct boolean; v_answer_id uuid; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF; SELECT qq.explanation INTO v_explanation FROM public.quiz_questions qq WHERE qq.id = p_question_id AND qq.is_active = true; IF NOT FOUND THEN RAISE EXCEPTION 'Pergunta inválida'; END IF; IF p_option_id IS NULL OR NOT EXISTS ( SELECT 1 FROM public.quiz_options o WHERE o.id = p_option_id AND o.question_id = p_question_id) THEN RAISE EXCEPTION 'Alternativa inválida'; END IF; SELECT o.id INTO v_correct_id FROM public.quiz_options o WHERE o.question_id = p_question_id AND o.is_correct LIMIT 1; v_is_correct := COALES …",
+    "raises": [
+     "Não autenticado",
+     "Pergunta inválida",
+     "Alternativa inválida"
+    ],
+    "tables": [
+     "quiz_answers",
+     "quiz_options",
+     "quiz_questions",
+     "v_answer_id",
+     "v_correct_id",
+     "v_explanation"
+    ]
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -129403,31 +129623,6 @@
     "function": "delete_board_trail",
     "msg": "Permissao negada",
     "src": "supabase/migrations/20260728173213_69cdcc82-666c-4eac-b349-ee744ff418b2.sql"
-   },
-   {
-    "function": "grade_quiz_answer",
-    "msg": "Não autenticado",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql"
-   },
-   {
-    "function": "grade_quiz_answer",
-    "msg": "Pergunta inválida",
-    "src": "supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql"
-   },
-   {
-    "function": "get_quiz_lifeline",
-    "msg": "Não autenticado",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql"
-   },
-   {
-    "function": "get_quiz_lifeline",
-    "msg": "Ajuda inválida",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql"
-   },
-   {
-    "function": "get_quiz_lifeline",
-    "msg": "Pergunta inválida",
-    "src": "supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql"
    },
    {
     "function": "create_external_api_key",
@@ -130203,6 +130398,46 @@
     "function": "grant_scratch_card",
     "msg": "módulo não concluído",
     "src": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql"
+   },
+   {
+    "function": "get_quiz_options_admin",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_options_admin",
+    "msg": "Sem permissão",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_lifeline",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_lifeline",
+    "msg": "Ajuda inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "get_quiz_lifeline",
+    "msg": "Pergunta inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "grade_quiz_answer",
+    "msg": "Não autenticado",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "grade_quiz_answer",
+    "msg": "Pergunta inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "function": "grade_quiz_answer",
+    "msg": "Alternativa inválida",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
    }
   ],
   "db_generated": [
@@ -132621,7 +132856,8 @@
   "policy_fns": [
    "has_role",
    "is_department_manager",
-   "is_org_admin"
+   "is_org_admin",
+   "pode_revisar_reset_senha"
   ],
   "matrix": {
    "_internal.dispatch_config": {
@@ -134839,15 +135075,13 @@
    "password_reset_requests": {
     "rls": "enabled",
     "SELECT": [
-     "public: ((EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id =",
-     "public: (auth.uid() = user_id)"
+     "public: (auth.uid() = user_id)",
+     "authenticated: public.pode_revisar_reset_senha(user_id)"
     ],
     "INSERT": [
      "public: (auth.uid() = user_id)"
     ],
-    "UPDATE": [
-     "public: ((EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id ="
-    ],
+    "UPDATE": [],
     "DELETE": []
    },
    "pdi_checkins": {
@@ -135260,9 +135494,7 @@
     "SELECT": [
      "authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -135521,8 +135753,7 @@
    "sequence_steps": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: has_role(auth.uid(), 'admin'::app_role)",
-     "authenticated: true"
+     "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ],
     "INSERT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
@@ -136274,6 +136505,13 @@
     ]
    },
    {
+    "table": "quiz_answers",
+    "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "files": [
+     "src/services/quizStatsService.ts"
+    ]
+   },
+   {
     "table": "roles",
     "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "files": [
@@ -136314,10 +136552,13 @@
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/db-tests/esquema-forjas-criticas.sql",
    "scripts/db-tests/esquema-privilegios.sql",
+   "scripts/db-tests/esquema-segunda-leva.sql",
    "scripts/db-tests/forjas-criticas.sql",
    "scripts/db-tests/privilegios-minimos.sql",
+   "scripts/db-tests/segunda-leva.sql",
    "scripts/regras_negocio/generate.py",
    "scripts/supabase_snapshot/snapshot.py",
+   "src/test/useLoginLockout.test.ts",
    "supabase/functions/_shared/contracts/common.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/admin-alerts/index.ts",
@@ -136478,7 +136719,8 @@
    "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
-   "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql"
+   "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
+   "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -136626,6 +136868,7 @@
    "get_push_outbox_health_trend",
    "get_quiz_category_stats",
    "get_quiz_lifeline",
+   "get_quiz_options_admin",
    "get_quiz_play_set",
    "get_reliability_slo",
    "get_reliability_timeline",
@@ -136684,6 +136927,7 @@
    "open_mission_progress",
    "place_auction_bid",
    "place_prediction_stake",
+   "pode_revisar_reset_senha",
    "process_external_task",
    "promote_webhook_secret",
    "propose_card_trade",
@@ -147146,6 +147390,142 @@
     "src": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_revisar_reset_senha",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_revisar_reset_senha",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "approve_password_reset",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reject_password_reset",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_pending_password_reset_requests",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "approve_password_reset",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reject_password_reset",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_pending_password_reset_requests",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "request_password_reset",
+    "objkind": "function",
+    "roles": "anon, PUBLIC",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "request_password_reset",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update",
+    "object": "password_reset_requests",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "wager_questions",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_quiz_options_admin",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_quiz_options_admin",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "grade_quiz_answer",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "grade_quiz_answer",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "quiz_answers",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -148955,6 +149335,13 @@
    },
    {
     "kind": "rls",
+    "msg": "`quiz_answers`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
+    "where": [
+     "src/services/quizStatsService.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`roles`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "where": [
      "src/services/rbacService.ts"
@@ -150120,6 +150507,19 @@
    "lines": 60,
    "uses_service_role": true
   },
+  "scripts/db-tests/esquema-segunda-leva.sql": {
+   "path": "scripts/db-tests/esquema-segunda-leva.sql",
+   "lines": 446,
+   "role_checks": [
+    "admin"
+   ],
+   "temporal": [
+    "expires_at timestamptz not null default (now() + interval '48 hours'),",
+    "reset_token = v_reset_token, reset_token_expires_at = now() + interval '1 hour', updated_at = now()",
+    "where user_id = v_user_id and created_at > now() - interval '1 hour';"
+   ],
+   "uses_service_role": true
+  },
   "scripts/db-tests/forjas-criticas.sql": {
    "path": "scripts/db-tests/forjas-criticas.sql",
    "lines": 354,
@@ -150169,6 +150569,14 @@
   "scripts/db-tests/progresso-de-trilha.sql": {
    "path": "scripts/db-tests/progresso-de-trilha.sql",
    "lines": 98
+  },
+  "scripts/db-tests/segunda-leva.sql": {
+   "path": "scripts/db-tests/segunda-leva.sql",
+   "lines": 396,
+   "temporal": [
+    "values (auth.uid(), 'approved', gen_random_uuid(), now() + interval '1 hour');"
+   ],
+   "uses_service_role": true
   },
   "scripts/maintenance/lib.mjs": {
    "path": "scripts/maintenance/lib.mjs",
@@ -161810,17 +162218,32 @@
   },
   "src/hooks/useLoginLockout.ts": {
    "path": "src/hooks/useLoginLockout.ts",
-   "lines": 153,
+   "lines": 155,
    "exports": [
     "function useLoginLockout"
    ],
-   "rpc": [
-    "check_login_lockout",
-    "log_login_attempt",
-    "reset_login_attempts"
+   "params": [
+    {
+     "name": "CHAVE_FALHAS",
+     "value": "\"tg:login-falhas\""
+    },
+    {
+     "name": "JANELA_MS",
+     "value": "30"
+    }
    ],
    "hooks": [
     "useLoginLockout"
+   ],
+   "calc_fns": [
+    {
+     "name": "calcularStatus",
+     "params": "lista: number[]",
+     "body": "const n = lista.length; const minutos = n >= 10 ? 30 : n >= 7 ? 15 : n >= 5 ? 5 : 0; if (!minutos) { return { is_locked: false, failed_attempts: n, remaining_seconds: 0, lockout_until: null, lockout_minutes: 0 }; } const ate = Math.max(...lista) + minutos * 60 * 1000; const restante = Math.max(0, Math.ceil((ate - Date.now()) / 1000)); return { is_locked: restante > 0, failed_attempts: n, remaining_seconds: restante, lockout_until: new Date(ate).toISOString(), lockout_minutes: minutos, };"
+    }
+   ],
+   "temporal": [
+    "const JANELA_MS = 30 * 60 * 1000;"
    ]
   },
   "src/hooks/useLuckyDrop.ts": {
@@ -190609,6 +191032,43 @@
     "reconstrói quando as chaves de busca mudam de verdade"
    ]
   },
+  "src/test/useLoginLockout.test.ts": {
+   "path": "src/test/useLoginLockout.test.ts",
+   "lines": 168,
+   "is_test": true,
+   "errors": [
+    "QuotaExceededError",
+    "SecurityError"
+   ],
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"tg:login-falhas\""
+    },
+    {
+     "name": "MIN",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "S16: o hook não pode mais falar com o banco (log_login_attempt/check_login_lockout"
+   ],
+   "tests": [
+    "useLoginLockout (contador local, S16)",
+    "até 4 falhas não bloqueia; a 5a bloqueia por 5 min",
+    "7 falhas -> 15 min e 10 falhas -> 30 min",
+    "o prazo conta a partir da ÚLTIMA falha",
+    "só conta falhas dos últimos 30 min",
+    "normaliza o e-mail (maiúsculas e espaços contam como o mesmo)",
+    "resetAttempts zera o contador e limpa o e-mail do localStorage",
+    "não chama nenhuma RPC e nunca fica ",
+    "e-mail curto ou vazio não consulta nada",
+    "localStorage indisponível não quebra o login",
+    "conteúdo corrompido no localStorage é ignorado",
+    "lista JSON na raiz do localStorage vira mapa vazio e o contador persiste"
+   ],
+   "uses_service_role": true
+  },
   "src/test/useTempoEsgotado.test.ts": {
    "path": "src/test/useTempoEsgotado.test.ts",
    "lines": 31,
@@ -197132,6 +197592,18 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261257000000_segunda_leva_seguranca.sql": {
+   "path": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+   "lines": 453,
+   "errors": [
+    "medium"
+   ],
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -197249,10 +197721,35 @@
   }
  },
  "git": {
-  "sha": "4e446faa157073b78707bbb5a97dc29a1212eaf8",
+  "sha": "e570b965a4b21ff403e42e44eb224df0a3fd00f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e570b96",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)",
+    "files": [
+     "scripts/db-tests/README.md",
+     "scripts/db-tests/esquema-segunda-leva.sql",
+     "scripts/db-tests/segunda-leva.sql",
+     "src/hooks/useLoginLockout.ts",
+     "src/test/useLoginLockout.test.ts",
+     "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+    ]
+   },
+   {
+    "sha": "5ecacb5",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(docs): remove contrato obsoleto da API externa removida (#754)",
+    "files": [
+     "ESTADO_ATUAL.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/api/openapi.yaml"
+    ]
+   },
    {
     "sha": "4e446fa",
     "date": "2026-12-11",
@@ -197577,54 +198074,19 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "e9080e4",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): corrige achado gate de IP sempre libera - ja resolvido (#720)",
-    "files": [
-     "ESTADO_ATUAL.md",
-     "docs/estado/01-paginas-e-rotas.md",
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/05-edge-functions.md",
-     "docs/estado/06-integracoes.md"
-    ]
-   },
-   {
-    "sha": "d7643ff",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): corrige referencias restantes as edge functions removidas na PR #54 (#719)",
-    "files": [
-     "ESTADO_ATUAL.md",
-     "INVENTARIO_FUNCIONALIDADES.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/agentes/regras-dominio.md",
-     "docs/estado/03-hooks-services-lib.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    17
+    16
    ],
    [
     "docs/estado/05-edge-functions.md",
-    4
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
     3
    ],
    [
-    "docs/estado/06-integracoes.md",
-    3
-   ],
-   [
-    "docs/estado/01-paginas-e-rotas.md",
+    "scripts/db-tests/README.md",
     2
    ],
    [
@@ -197632,12 +198094,44 @@
     2
    ],
    [
+    "docs/estado/06-integracoes.md",
+    2
+   ],
+   [
     "docs/estado/09-validacao-e-errata.md",
     2
    ],
    [
+    "scripts/db-tests/esquema-segunda-leva.sql",
+    1
+   ],
+   [
+    "scripts/db-tests/segunda-leva.sql",
+    1
+   ],
+   [
+    "src/hooks/useLoginLockout.ts",
+    1
+   ],
+   [
+    "src/test/useLoginLockout.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
+    1
+   ],
+   [
     "ESTADO_ATUAL.md",
-    2
+    1
+   ],
+   [
+    "docs/agentes/mapa-repo.md",
+    1
+   ],
+   [
+    "docs/api/openapi.yaml",
+    1
    ],
    [
     "src/components/security/SessionsPanel.tsx",
@@ -197645,10 +198139,6 @@
    ],
    [
     "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "scripts/db-tests/README.md",
     1
    ],
    [
@@ -197664,27 +198154,7 @@
     1
    ],
    [
-    "docs/estado/07-infra-ci-testes.md",
-    1
-   ],
-   [
-    "docs/estado/08-migrations.md",
-    1
-   ],
-   [
-    "docs/estado/README.md",
-    1
-   ],
-   [
-    "docs/estado/anexo-citacoes-inexistentes.md",
-    1
-   ],
-   [
-    "src/pages/LearningTrails.tsx",
-    1
-   ],
-   [
-    "src/test/learningTrailsProgressaoSemTrilhas.test.tsx",
+    "docs/estado/01-paginas-e-rotas.md",
     1
    ]
   ]

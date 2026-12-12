@@ -10190,7 +10190,7 @@
    "modulo": "hooks",
    "arquivos": 152,
    "testes": 0,
-   "linhas": 17405,
+   "linhas": 17407,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11493,7 +11493,6 @@
     "award_campaign_team_split",
     "calculate_enps_score",
     "cancel_auction",
-    "check_login_lockout",
     "claim_card_set_reward",
     "claim_mission_reward",
     "claim_onboarding_step_reward",
@@ -11572,7 +11571,6 @@
     "list_tournaments",
     "list_wager_questions",
     "log_ip_access",
-    "log_login_attempt",
     "open_card_pack",
     "open_lucky_drop",
     "open_mission_progress",
@@ -11586,7 +11584,6 @@
     "recalc_campaign_teams",
     "refresh_weekly_challenges",
     "report_tournament_match",
-    "reset_login_attempts",
     "reset_weekly_challenges",
     "resolve_board_challenge",
     "respond_card_trade",
@@ -11693,10 +11690,7 @@
      "user_roles"
     ],
     "rpcs": [
-     "check_login_lockout",
-     "get_user_department_id",
-     "log_login_attempt",
-     "reset_login_attempts"
+     "get_user_department_id"
     ]
    },
    "importado_por_outros_modulos": [
@@ -13960,7 +13954,6 @@
     "calculate_enps_score",
     "cancel_auction",
     "cancel_webhook_secret_rotation",
-    "check_login_lockout",
     "claim_card_set_reward",
     "claim_mission_reward",
     "claim_onboarding_step_reward",
@@ -14057,7 +14050,6 @@
     "list_tournaments",
     "list_wager_questions",
     "log_ip_access",
-    "log_login_attempt",
     "log_runbook_step",
     "open_card_pack",
     "open_lucky_drop",
@@ -14077,7 +14069,6 @@
     "request_password_reset",
     "request_password_reset_by_email",
     "requeue_push_outbox",
-    "reset_login_attempts",
     "reset_password_with_token",
     "reset_weekly_challenges",
     "resolve_board_challenge",
@@ -16192,7 +16183,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 562,
+   "testes": 563,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

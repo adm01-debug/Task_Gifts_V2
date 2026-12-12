@@ -102,5 +102,22 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE, INSERT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| base_multiplier | authenticated | SELECT |
+| created_at | authenticated | SELECT |
+| created_by | authenticated | SELECT |
+| difficulty | authenticated | SELECT |
+| id | authenticated | SELECT |
+| is_active | authenticated | SELECT |
+| max_stake | authenticated | SELECT |
+| options | authenticated | SELECT |
+| question | authenticated | SELECT |
+| scheduled_date | authenticated | SELECT |
+| updated_at | authenticated | SELECT |

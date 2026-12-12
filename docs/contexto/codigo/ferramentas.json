@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1700)",
-   "SQL (371)",
+   "TypeScript (1701)",
+   "SQL (374)",
    "Markdown (68)",
    "JavaScript (28)",
    "JSON (16)",
-   "YAML (10)",
+   "YAML (9)",
    "Shell (6)",
    "Python (5)"
   ],
@@ -401,7 +401,7 @@
   {
    "arquivo": "ESTADO_ATUAL.md",
    "titulo": "Estado Atual do Sistema — TaskGifts v2",
-   "linhas": 509
+   "linhas": 512
   },
   {
    "arquivo": "GAMIFICATION_AUDIT_REPORT.md",

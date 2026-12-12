@@ -156,7 +156,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.org_members](tables/public/org_members.md) | table | sim | 2 | 5 | não |  |
 | [public.org_theme_history](tables/public/org_theme_history.md) | table | sim | 2 | 5 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 2 | 12 | não |  |
-| [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 13 | não |  |
+| [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 3 | 13 | não |  |
 | [public.pdi_checkins](tables/public/pdi_checkins.md) | table | sim | 2 | 10 | não |  |
 | [public.pdi_mentors](tables/public/pdi_mentors.md) | table | sim | 3 | 7 | não |  |
 | [public.pdi_templates](tables/public/pdi_templates.md) | table | sim | 4 | 12 | não |  |
@@ -184,7 +184,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 3 | 13 | não |  |
 | [public.quest_assignments](tables/public/quest_assignments.md) | table | sim | 4 | 6 | não |  |
 | [public.quest_steps](tables/public/quest_steps.md) | table | sim | 2 | 7 | não |  |
-| [public.quiz_answers](tables/public/quiz_answers.md) | table | sim | 2 | 7 | não |  |
+| [public.quiz_answers](tables/public/quiz_answers.md) | table | sim | 1 | 7 | não |  |
 | [public.quiz_options](tables/public/quiz_options.md) | table | sim | 2 | 6 | não |  |
 | [public.quiz_questions](tables/public/quiz_questions.md) | table | sim | 2 | 12 | não |  |
 | [public.quiz_scores](tables/public/quiz_scores.md) | table | sim | 2 | 10 | não |  |
@@ -202,7 +202,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.security_alerts](tables/public/security_alerts.md) | table | sim | 1 | 18 | não | Alertas de seguranca gerados automaticamente — inclui SLA tracking, MTTR e runbook execution. |
 | [public.sequence_attempts](tables/public/sequence_attempts.md) | table | sim | 2 | 12 | não |  |
 | [public.sequence_procedures](tables/public/sequence_procedures.md) | table | sim | 2 | 8 | não |  |
-| [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 2 | 7 | não |  |
+| [public.sequence_steps](tables/public/sequence_steps.md) | table | sim | 1 | 7 | não |  |
 | [public.session_logs](tables/public/session_logs.md) | table | sim | 3 | 15 | não |  |
 | [public.shop_promotions](tables/public/shop_promotions.md) | table | sim | 3 | 13 | não |  |
 | [public.shop_purchases](tables/public/shop_purchases.md) | table | sim | 3 | 22 | não | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. |

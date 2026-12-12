@@ -4213,10 +4213,6 @@
    "src/services/loggingService.ts",
    "src/services/notificationsService.ts"
   ],
-  "src/hooks/useLoginLockout.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/services/loggingService.ts"
-  ],
   "src/hooks/useLuckyDrop.ts": [
    "src/hooks/useProfiles.ts",
    "src/services/luckyDropService.ts"

@@ -16,17 +16,7 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Solicitação não encontrada');
   END IF;
 
-  IF NOT (
-    has_role(auth.uid(), 'admin'::app_role)
-    OR EXISTS (
-      SELECT 1
-      FROM team_members tm1
-      JOIN team_members tm2 ON tm1.department_id = tm2.department_id
-      WHERE tm1.user_id = auth.uid()
-        AND tm1.is_manager = true
-        AND tm2.user_id = v_user_id
-    )
-  ) THEN
+  IF NOT public.pode_revisar_reset_senha(v_user_id) THEN
     RETURN jsonb_build_object('success', false, 'error', 'Sem permissão para rejeitar esta solicitação');
   END IF;
 

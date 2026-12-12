@@ -330,7 +330,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.organizations | anon | SELECT |
 | public.organizations | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.organizations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.password_reset_requests | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.password_reset_requests | authenticated | DELETE, SELECT |
 | public.password_reset_requests | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pdi_checkins | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.pdi_checkins | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -393,7 +393,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.quest_assignments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.quest_steps | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.quest_steps | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.quiz_answers | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.quiz_answers | authenticated | DELETE, SELECT, UPDATE |
 | public.quiz_answers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.quiz_options | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.quiz_options | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -516,7 +516,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.wager_integrity_review_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.wager_integrity_reviews | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.wager_integrity_reviews | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.wager_questions | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.wager_questions | authenticated | DELETE, INSERT, UPDATE |
 | public.wager_questions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.webauthn_challenges | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.webauthn_challenges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -577,6 +577,17 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.profiles.tour_completed | authenticated | SELECT, UPDATE |
 | public.profiles.updated_at | authenticated | SELECT |
 | public.profiles.xp | authenticated | SELECT |
+| public.wager_questions.base_multiplier | authenticated | SELECT |
+| public.wager_questions.created_at | authenticated | SELECT |
+| public.wager_questions.created_by | authenticated | SELECT |
+| public.wager_questions.difficulty | authenticated | SELECT |
+| public.wager_questions.id | authenticated | SELECT |
+| public.wager_questions.is_active | authenticated | SELECT |
+| public.wager_questions.max_stake | authenticated | SELECT |
+| public.wager_questions.options | authenticated | SELECT |
+| public.wager_questions.question | authenticated | SELECT |
+| public.wager_questions.scheduled_date | authenticated | SELECT |
+| public.wager_questions.updated_at | authenticated | SELECT |
 
 
 ## Sequences (roles da API)

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4e446faa157073b78707bbb5a97dc29a1212eaf8",
+  "commit": "e570b965a4b21ff403e42e44eb224df0a3fd00f1",
   "branch": "main",
-  "data_commit": "2026-12-11T23:17:53-03:00",
+  "data_commit": "2026-12-11T23:53:36-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e570b96",
+    "data": "2026-12-11",
+    "assunto": "security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)"
+   },
+   {
+    "sha": "5ecacb5",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): remove contrato obsoleto da API externa removida (#754)"
+   },
    {
     "sha": "4e446fa",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "c95422e",
     "data": "2026-12-11",
     "assunto": "docs(estado): achados de Raiz B ja resolvidos por outro agente"
-   },
-   {
-    "sha": "95e52dc",
-    "data": "2026-12-11",
-    "assunto": "fix(attendance): relogio do ponto digital em tempo real"
-   },
-   {
-    "sha": "d046e1a",
-    "data": "2026-12-11",
-    "assunto": "fix(scripts): testes removem o banco junto com o container (#722)"
    }
   ],
-  "arquivos_mudados_7d": 2277,
+  "arquivos_mudados_7d": 2281,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -207,15 +207,11 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 15
-   },
-   {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -230,7 +226,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 10
    },
    {
@@ -254,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/Checkins.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 8
    },
@@ -263,10 +263,6 @@
    },
    {
     "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/PersonalStats.tsx",
     "mudancas": 8
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/lib/trackEventos.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/main.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2225,
-  "arquivos_codigo": 1732,
-  "linhas_codigo": 303888,
+  "arquivos_total": 2228,
+  "arquivos_codigo": 1733,
+  "linhas_codigo": 304058,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 351,
+  "migrations": 352,
   "cron_jobs": 42,
-  "testes": 591,
+  "testes": 592,
   "workflows": 7,
-  "scripts": 41,
+  "scripts": 43,
   "docs_md": 68
  },
  "por_pasta": {
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 154,
-   "linhas": 17748
+   "linhas": 17750
   },
   "src/i18n": {
    "arquivos": 2,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 562,
-   "linhas": 70443
+   "arquivos": 563,
+   "linhas": 70611
   },
   "src/types": {
    "arquivos": 2,

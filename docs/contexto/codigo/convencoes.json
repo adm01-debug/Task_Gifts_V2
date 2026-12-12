@@ -22,14 +22,14 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (564)",
+   "co-localizado (*.test) (565)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (18)",
+   "scripts/db-tests (20)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)",
+   "chore(docs): remove contrato obsoleto da API externa removida (#754)",
    "fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)",
    "fix(economia): fecha forjas críticas de pontos feitas pelo navegador (#751)",
-   "docs(estado): revalida vereditos dos lotes A e B contra o codigo e producao (#749)",
-   "fix(trails): evita NaN na progressao global quando nao ha trilhas (#750)",
-   "docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)"
+   "docs(estado): revalida vereditos dos lotes A e B contra o codigo e producao (#749)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

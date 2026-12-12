@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4e446faa15` · branch `main` · 2026-12-12 02:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e570b965a4` · branch `main` · 2026-12-12 02:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `module_progress` | Users can view own progress | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Managers and admins can view team mood data | SELECT | authenticated | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `mood_entries` | Users can manage own mood entries | ALL | public | permissive | `(user_id = auth.uid())` |  |
-| … +257 linhas — lista completa em `context.json` | | | | | | |
+| … +254 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -850,11 +850,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `settle_boss_battle` | battle not found | `supabase/migrations/20260728125833_b6b2c15a-1960-4e13-9c2a-0cdff052ea01.sql` |
 | `save_sequence_procedure` | hint_too_long | `supabase/migrations/20260728161526_6f32f879-b9a2-4792-bbb5-9ddea5f271ba.sql` |
 | `delete_board_trail` | Permissao negada | `supabase/migrations/20260728173213_69cdcc82-666c-4eac-b349-ee744ff418b2.sql` |
-| `grade_quiz_answer` | Não autenticado | `supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql` |
-| `grade_quiz_answer` | Pergunta inválida | `supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql` |
-| `get_quiz_lifeline` | Não autenticado | `supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql` |
-| `get_quiz_lifeline` | Ajuda inválida | `supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql` |
-| `get_quiz_lifeline` | Pergunta inválida | `supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql` |
 | `create_external_api_key` | Nome da chave é obrigatório | `supabase/migrations/20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql` |
 | `create_external_api_key` | rate_limit_per_minute deve estar entre 1 e 10000 | `supabase/migrations/20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql` |
 | `rotate_external_api_secret` | Chave de API não encontrada | `supabase/migrations/20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql` |
@@ -1010,6 +1005,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `grant_scratch_card` | raspadinha desta origem só é concedida pelo servidor | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 | `grant_scratch_card` | referência de origem inválida | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 | `grant_scratch_card` | módulo não concluído | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `get_quiz_options_admin` | Não autenticado | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `get_quiz_options_admin` | Sem permissão | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `get_quiz_lifeline` | Não autenticado | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `get_quiz_lifeline` | Ajuda inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `get_quiz_lifeline` | Pergunta inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `grade_quiz_answer` | Não autenticado | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `grade_quiz_answer` | Pergunta inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `grade_quiz_answer` | Alternativa inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2230,6 +2233,10 @@ _nenhum item encontrado_
   ```
   try { localStorage.setItem(`${RANK_STORAGE_KEY}_${userId}`, rank.toString()); } catch { // Ignore storage errors }
   ```
+- **calcularStatus(lista: number[])** — `src/hooks/useLoginLockout.ts`
+  ```
+  const n = lista.length; const minutos = n >= 10 ? 30 : n >= 7 ? 15 : n >= 5 ? 5 : 0; if (!minutos) { return { is_locked: false, failed_attempts: n, remaining_seconds: 0, lockout_until: null, lockout_minutes: 0 }; } const ate = Math.max(...lista) + minutos * 60 * 1000; const restante = Math.max(0, Math.ceil((ate - Date.now()) / 1000)); return { is_locked: restante > 0, failed_attempts: n, remaining_seconds: restante, lockout_until: new Date(ate).toISOString(), lockout_minutes: minutos, };
+  ```
 - **podeRolar(alvoWindow: number, alvoContainer: number)** — `src/hooks/useNavigationHelpers.ts`
   ```
   // O conteudo chegou quando a pagina ja tem altura para a posicao salva. if (alvoWindow > 0 && document.documentElement.scrollHeight < alvoWindow + window.innerHeight) { return false; } // So espera o container quando ele realmente rola; marcado mas sem sobra // (conteudo curto) nao pode segurar a restauracao ate o timeout. const container = containerRolavel(); if ( alvoContainer > 0 && container && container.scrollHeight > container.clientHeight && container.scrollHeight < alvoContainer + conta …
@@ -3051,6 +3058,8 @@ _nenhum item encontrado_
 | `FNV_PRIME` | `0` | `src/hooks/useExperiment.ts` |
 | `CHAVE_DA_ENTRADA` | `"tgModal"` | `src/hooks/useHistoryModal.ts` |
 | `JANELA_DO_G_MS` | `4000` | `src/hooks/useKeyboardShortcuts.ts` |
+| `CHAVE_FALHAS` | `"tg:login-falhas"` | `src/hooks/useLoginLockout.ts` |
+| `JANELA_MS` | `30` | `src/hooks/useLoginLockout.ts` |
 | `ESPERA_CONTEUDO_MS` | `1000` | `src/hooks/useNavigationHelpers.ts` |
 | `JANELA_AGRUPAMENTO_MS` | `10` | `src/hooks/useNotifications.ts` |
 | `TEMPO_DESFAZER_MS` | `8000` | `src/hooks/useNotifications.ts` |
@@ -3279,9 +3288,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
-| `CHAVE_ULTIMO_PROMPT` | `"ux_feedback:ultimo_prompt"` | `src/services/uxFeedbackService.ts` |
-| … +28 linhas — lista completa em `context.json` | | |
+| … +30 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3365,6 +3372,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useExecutiveMetrics.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useHighPotentials.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 minutes` | `src/hooks/useHighPotentials.ts` |
+| `const JANELA_MS = 30 * 60 * 1000;` | `src/hooks/useLoginLockout.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLuckyWheel.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useMemoryGame.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useNr1Risk.ts` |
@@ -3881,7 +3889,7 @@ _nenhum item encontrado_
 | Notificações foram bloqueadas. Habilite nas configurações do navegador. | `src/hooks/usePushNotifications.ts` |
 | Seu navegador não suporta notificações | `src/hooks/usePushNotifications.ts` |
 | Falha no enrollment | `src/hooks/useSalesCampaigns.ts` |
-| … +251 linhas — lista completa em `context.json` | |
+| … +252 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3951,8 +3959,10 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `admin` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
 | `manager` | `supabase/migrations/20261228300000_fecha_corridas_da_exclusao_de_departamento_e_da_aposta_diaria.sql` |
+| `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5866 testes em 574 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5878 testes em 575 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4117,6 +4127,7 @@ _nenhum item encontrado_
 | `src/test/slaTargets.simulation.test.ts` | 12 | slaTargets — parseMinutes · rejeita entradas não numéricas · aceita vírgula decimal e espaços · slaTargets — validação hostil (cartesiano) … |
 | `src/test/socialFeedService.test.ts` | 12 | socialFeedService · getRecentActivities · devolve vazio sem consultar perfis quando não há evento · junta o nome do autor ao evento de auditoria … |
 | `src/test/sus187.test.ts` | 12 | etapa 187 - SUS (System Usability Scale) · todas as notas 5 nas impares e 1 nas pares da 100 · todas as notas 1 nas impares e 5 nas pares da 0 · respostas neutras (3 em tudo) dao 50 … |
+| `src/test/useLoginLockout.test.ts` | 12 | useLoginLockout (contador local, S16) · até 4 falhas não bloqueia; a 5a bloqueia por 5 min · 7 falhas -> 15 min e 10 falhas -> 30 min · o prazo conta a partir da ÚLTIMA falha … |
 | `src/test/wagerIntegrityReviewEventService.test.ts` | 12 | wagerIntegrityReviewEventService — leitura · filtra a janela, ordena do mais recente e limita · limite %s vira %s · normaliza a janela quando o banco devolve valor inesperado … |
 | `src/test/webVitals185.test.ts` | 12 | etapa 185 - Web Vitals por rota · classifica cada metrica pelas metas do Google · segmenta mobile e desktop pela largura · arredonda tempo em ms inteiro e CLS em 3 casas … |
 | `supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts` | 12 | trail-recommendations — parsing da resposta do modelo · extrai o JSON de um bloco markdown · devolve o texto puro quando nao ha bloco · trail-recommendations — normalizacao para o contrato … |
@@ -4255,8 +4266,7 @@ _nenhum item encontrado_
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
-| `src/test/roletaResponsivaESeo.test.ts` | 6 | roleta escala no espaco disponivel (etapa 139) · nao fixa largura/altura em px no container nem no svg · mantem o viewBox com o sistema de coordenadas dos setores · descoberta das rotas publicas (etapa 155) … |
-| … +274 linhas — lista completa em `context.json` | | |
+| … +275 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -341,8 +341,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.org_theme_history | Org admins view history | SELECT | PERMISSIVE | authenticated | `is_org_admin(auth.uid(), org_id)` |  |
 | public.organizations | Org admins can update | UPDATE | PERMISSIVE | authenticated | `is_org_admin(auth.uid(), id)` | `is_org_admin(auth.uid(), id)` |
 | public.organizations | Public can read org branding | SELECT | PERMISSIVE | public | `true` |  |
-| public.password_reset_requests | Managers can update team password reset requests | UPDATE | PERMISSIVE | public | `((EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| public.password_reset_requests | Managers can view team password reset requests | SELECT | PERMISSIVE | public | `((EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = password_reset_requests.user_id)))) OR has_role(auth.uid(), 'admin'::app_role))` |  |
+| public.password_reset_requests | Managers can view team password reset requests | SELECT | PERMISSIVE | authenticated | `pode_revisar_reset_senha(user_id)` |  |
 | public.password_reset_requests | Users can create own password reset requests | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.password_reset_requests | Users can view own password reset requests | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.pdi_checkins | pdi_checkins_insert | INSERT | PERMISSIVE | public |  | `(auth.uid() = created_by)` |
@@ -402,7 +401,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.quest_assignments | Users can view their own assignments | SELECT | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.quest_steps | Everyone can view steps of active quests | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM custom_quests q   WHERE ((q.id = quest_steps.quest_id) AND (q.status = 'active'::quest_status))))` |  |
 | public.quest_steps | Quest creators can manage steps | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM custom_quests q   WHERE ((q.id = quest_steps.quest_id) AND ((q.created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
-| public.quiz_answers | Users can insert own answers | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.quiz_answers | Users can view own quiz answers | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.quiz_options | Admins and managers can manage options | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM quiz_questions q   WHERE ((q.id = quiz_options.question_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |  |
 | public.quiz_options | Everyone can view options of active questions | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM quiz_questions q   WHERE ((q.id = quiz_options.question_id) AND ((q.is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |  |
@@ -439,7 +437,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sequence_procedures | sequence_procedures_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sequence_procedures | sequence_procedures_user_select | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.sequence_steps | sequence_steps_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.sequence_steps | sequence_steps_user_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.session_logs | Users can insert own sessions | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.session_logs | Users can update own sessions | UPDATE | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.session_logs | Users can view own sessions | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
