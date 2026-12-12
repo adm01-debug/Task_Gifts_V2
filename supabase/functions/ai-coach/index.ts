@@ -1,10 +1,8 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.87.0";
-import { 
-  checkRateLimit, 
-  getRateLimitIdentifier, 
-  createRateLimitResponse,
-  RATE_LIMITS 
+import {
+  aplicarLimiteDeTaxa,
+  RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { withSentry, addBreadcrumb, captureException } from "../_shared/sentry.ts";
@@ -53,13 +51,12 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // Apply rate limiting
-  const identifier = getRateLimitIdentifier(req, "ai-coach");
-  const rateLimitResult = await checkRateLimit(identifier, RATE_LIMITS.ai);
-  
-  if (!rateLimitResult.allowed) {
-    addBreadcrumb("ai-coach:rate-limited", { identifier, requestId }, "warning");
-    return createRateLimitResponse(rateLimitResult.retryAfter || 60, corsHeaders);
+  // Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio
+  // grava o evento em rate_limit_logs para o painel do administrador.
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "ai-coach", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) {
+    addBreadcrumb("ai-coach:rate-limited", { endpoint: "/functions/ai-coach", requestId }, "warning");
+    return respostaLimite;
   }
 
   try {
