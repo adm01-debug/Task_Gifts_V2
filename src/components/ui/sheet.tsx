@@ -5,6 +5,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { CloseButton } from "@/components/ui/close-button";
+import { FocusTrap } from "@/components/accessibility/FocusTrap";
 
 interface SheetRaizProps extends React.ComponentPropsWithoutRef<typeof SheetPrimitive.Root> {
   /** Desliga o Voltar do sistema fechando a folha. */
@@ -79,7 +80,7 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
-        {children}
+        <FocusTrap>{children}</FocusTrap>
         <SheetPrimitive.Close asChild>
           <CloseButton className="absolute right-3 top-3" />
         </SheetPrimitive.Close>

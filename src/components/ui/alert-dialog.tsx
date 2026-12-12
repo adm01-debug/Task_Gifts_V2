@@ -4,6 +4,7 @@ import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
 import { cn } from "@/lib/utils";
 import { useOverlayHistory } from "@/hooks/useOverlayHistory";
 import { buttonVariants } from "@/components/ui/button";
+import { FocusTrap } from "@/components/accessibility/FocusTrap";
 
 interface AlertDialogRaizProps extends React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Root> {
   /** Desliga o Voltar do sistema fechando a confirmacao. */
@@ -49,7 +50,7 @@ AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName;
 const AlertDialogContent = React.forwardRef<
   React.ElementRef<typeof AlertDialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content>
->(({ className, ...props }, ref) => (
+>(({ className, children, ...props }, ref) => (
   <AlertDialogPortal>
     <AlertDialogOverlay />
     <AlertDialogPrimitive.Content
@@ -60,7 +61,10 @@ const AlertDialogContent = React.forwardRef<
         className,
       )}
       {...props}
-    />
+    >
+      {/* AlertDialog: abrir no botao de confirmacao deixaria o Enter repetindo a acao de risco. */}
+      <FocusTrap initialFocus="button:not([disabled]):last-of-type">{children}</FocusTrap>
+    </AlertDialogPrimitive.Content>
   </AlertDialogPortal>
 ));
 AlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName;
