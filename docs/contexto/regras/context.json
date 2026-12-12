@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c063e0af7e023cc5c4596471e8fb5b155ad5b2ee",
+  "sha": "8c8a5dc6d15a94c56f5b0a8dda9b0a547add3c3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 14:09 UTC",
+  "generated_at": "2026-12-12 14:41 UTC",
   "files_total": 2250,
   "code_files": 2124,
   "code_lines": 359015
@@ -199529,10 +199529,29 @@
   }
  },
  "git": {
-  "sha": "c063e0af7e023cc5c4596471e8fb5b155ad5b2ee",
+  "sha": "8c8a5dc6d15a94c56f5b0a8dda9b0a547add3c3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8c8a5dc",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)",
+    "files": [
+     "docs/estado/08-migrations.md",
+     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql"
+    ]
+   },
+   {
+    "sha": "6ca63cf",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(estado): corrige contagens de producao da varredura de componentes (#762)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
    {
     "sha": "c063e0a",
     "date": "2026-12-12",
@@ -199871,39 +199890,16 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "ccdee3a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/security/SecurityNotificationsToggle.tsx",
-     "src/hooks/useSecurityPushNotifications.ts",
-     "src/lib/securityNotificationPrefs.ts",
-     "src/test/securityNotificationPrefsGating.test.ts"
-    ]
-   },
-   {
-    "sha": "2261089",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/achievements/AchievementGrid.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    11
+    10
    ],
    [
     "docs/estado/08-migrations.md",
-    3
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -199912,6 +199908,10 @@
    [
     "docs/estado/05-edge-functions.md",
     3
+   ],
+   [
+    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
+    2
    ],
    [
     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
@@ -199932,10 +199932,6 @@
    [
     "docs/estado/04-dados-e-runtime.md",
     2
-   ],
-   [
-    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
-    1
    ],
    [
     "src/components/rbac/UserRolesTab.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c063e0af7e023cc5c4596471e8fb5b155ad5b2ee` (2026-12-12T11:04:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c8a5dc6d15a94c56f5b0a8dda9b0a547add3c3b` (2026-12-12T11:31:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -301,24 +301,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14463 nós · 38274 arestas · 1031 comunidades · grafo do commit `c063e0af`
+- 14463 nós · 38274 arestas · 1031 comunidades · grafo do commit `8c8a5dc6`
 - comunidades maiores: lucide-react (444), react (286), select.tsx (277), vitest (202), cn (144), supabase (127), Mentoria.tsx (120), @tanstack/react-query (107), App.tsx (106), react-router-dom (103), @testing-library/user-event (101), @testing-library/react (99)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (42)
+- docs/estado/02-componentes.md (43)
 - docs/estado/03-hooks-services-lib.md (34)
-- src/App.tsx (17)
+- src/App.tsx (16)
 - src/integrations/supabase/types.ts (14)
 - src/components/GlobalSearch.tsx (13)
 - docs/pendencias/_ordem.md (10)
 - package.json (10)
-- src/pages/Shop.tsx (10)
 - src/services/profilesService.ts (10)
 - src/components/mobile/MobileBottomNav.tsx (9)
 - src/pages/Checkins.tsx (9)
 - src/pages/Profile.tsx (9)
+- src/pages/Shop.tsx (9)
 - src/components/MobileDrawer.tsx (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
 - src/lib/routes.ts (8)
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `8c8a5dc` fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)
+- 2026-12-12 `6ca63cf` docs(estado): corrige contagens de producao da varredura de componentes (#762)
 - 2026-12-12 `c063e0a` fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)
 - 2026-12-12 `f422f52` fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)
 - 2026-12-12 `ec33d66` docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `88fc4fc` fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)
 - 2026-12-11 `e570b96` security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)
 - 2026-12-11 `5ecacb5` chore(docs): remove contrato obsoleto da API externa removida (#754)
-- 2026-12-11 `4e446fa` fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)
-- 2026-12-11 `0d33582` fix(economia): fecha forjas críticas de pontos feitas pelo navegador (#751)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

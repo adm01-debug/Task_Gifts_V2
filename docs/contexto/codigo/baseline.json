@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c063e0af7e023cc5c4596471e8fb5b155ad5b2ee",
+  "commit": "8c8a5dc6d15a94c56f5b0a8dda9b0a547add3c3b",
   "branch": "main",
-  "data_commit": "2026-12-12T11:04:34-03:00",
+  "data_commit": "2026-12-12T11:31:44-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8c8a5dc",
+    "data": "2026-12-12",
+    "assunto": "fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)"
+   },
+   {
+    "sha": "6ca63cf",
+    "data": "2026-12-12",
+    "assunto": "docs(estado): corrige contagens de producao da varredura de componentes (#762)"
+   },
    {
     "sha": "c063e0a",
     "data": "2026-12-12",
@@ -121,16 +131,6 @@
     "sha": "fd4191f",
     "data": "2026-12-11",
     "assunto": "fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop"
-   },
-   {
-    "sha": "784c432",
-    "data": "2026-12-11",
-    "assunto": "fix(dashboard): substitui strings placeholder em AnalyticsWidget e corrige docs"
-   },
-   {
-    "sha": "df75118",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): restricao de papel em send-campaign-push, ai-course-builder e generate-quiz-questions"
    }
   ],
   "arquivos_mudados_7d": 975,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -172,16 +172,16 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 25
-   },
-   {
     "pasta": "src/components/engagement",
     "mudancas": 24
    },
    {
     "pasta": "src/components/prediction",
     "mudancas": 24
+   },
+   {
+    "pasta": "src/components/navigation",
+    "mudancas": 23
    },
    {
     "pasta": "src/tests/unit",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 10
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 9
    },
    {
@@ -282,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/navigation/PageShell.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/lib/trackEventos.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/AdminPanel.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
    }
   ],

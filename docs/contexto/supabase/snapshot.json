@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -86521,6 +86521,12 @@
         "statements": 2,
         "statements_sha": "9b831e48f8e55e5c",
         "version": "20261258000000"
+      },
+      {
+        "name": "log_ip_access_so_service_role",
+        "statements": 7,
+        "statements_sha": "30ae62ce3e1e486e",
+        "version": "20261259000000"
       }
     ],
     "policies": [

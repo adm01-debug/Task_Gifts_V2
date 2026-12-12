@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(migrations): prosa de verificacao vira comentario na migration do log_ip_access (#763)",
+   "docs(estado): corrige contagens de producao da varredura de componentes (#762)",
    "fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)",
    "fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)",
-   "docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)",
-   "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)",
-   "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)"
+   "docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

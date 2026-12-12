@@ -361,3 +361,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261256000000 | [fecha_forjas_criticas_da_economia](migrations/20261256000000_fecha_forjas_criticas_da_economia.sql) | 0 |
 | 20261257000000 | [segunda_leva_seguranca](migrations/20261257000000_segunda_leva_seguranca.sql) | 35 |
 | 20261258000000 | [remove_job_fantasma_update_profile_name_daily](migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql) | 2 |
+| 20261259000000 | [log_ip_access_so_service_role](migrations/20261259000000_log_ip_access_so_service_role.sql) | 7 |
