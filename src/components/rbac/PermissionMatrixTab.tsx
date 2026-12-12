@@ -19,14 +19,7 @@ export function PermissionMatrixTab() {
 
   const { data: allRolePermissions = {}, isLoading: matrixLoading } = useQuery({
     queryKey: ["rbac-permission-matrix", roles.map(r => r.id)],
-    queryFn: async () => {
-      const matrix: Record<string, Set<string>> = {};
-      for (const role of roles) {
-        const perms = await rbacService.getRolePermissions(role.id);
-        matrix[role.id] = new Set(perms.map(p => p.id));
-      }
-      return matrix;
-    },
+    queryFn: () => rbacService.getRolePermissionsMatrix(),
     enabled: roles.length > 0,
   });
 

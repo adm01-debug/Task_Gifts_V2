@@ -35,6 +35,26 @@ vi.mock("@/services/loggingService", () => ({
 
 const { rbacService } = await import("@/services/rbacService");
 
+describe("rbacService.getRolePermissionsMatrix", () => {
+  beforeEach(() => db.reset());
+
+  it("monta role x permissao com uma consulta so", async () => {
+    db.set("role_permissions", ok([
+      { role_id: "r1", permission_id: "p1" },
+      { role_id: "r1", permission_id: "p2" },
+      { role_id: "r2", permission_id: "p2" },
+    ]));
+    db.from.mockClear();
+
+    const matrix = await rbacService.getRolePermissionsMatrix();
+
+    expect(db.from.mock.calls.filter(([t]) => t === "role_permissions")).toHaveLength(1);
+    expect([...matrix.r1].sort()).toEqual(["p1", "p2"]);
+    expect([...matrix.r2]).toEqual(["p2"]);
+    expect(matrix.r3).toBeUndefined();
+  });
+});
+
 describe("rbacService.getUsersWithRoles", () => {
   beforeEach(() => db.reset());
 
