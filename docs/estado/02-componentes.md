@@ -402,11 +402,11 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 
 9. ~~**"Ano anterior: null%".**~~ ✅ **Resolvido (2026-12-11):** `pages/ExecutiveDashboard.tsx:139` agora usa `peopleMetrics.turnover.previousYear !== null ? ... : "Sem dados históricos"`.
 
-10. **Filtro de período do BI é decorativo.**
-    `pages/BIDashboard.tsx:27` `selectedPeriod` e o `<Select>` em `:103-111` (7d/30d/90d/12m) nunca entram em nenhuma query — `useExecutiveMetrics()/useMonthlyTrends()/useDepartmentMetrics()` (`:30-32`) não recebem parâmetro. Mesmo padrão em `admin/MoodAnalytics.tsx:25,71-80` (`period` nunca usado).
+10. ~~**Filtro de período do BI é decorativo.**~~ **BI corrigido; humor ainda real (2026-12-12).**
+    `pages/BIDashboard.tsx:34-38` define `PERIODOS_TREND` (3m/6m/12m — o recorte que a fonte `get_monthly_trends` consegue entregar, porque agrega por mês) e `:104` fatia a série antes dos gráficos; o seletor mudou de 7d/30d/90d/12m para meses justamente para não prometer granularidade inexistente.
+    **Continua real** em `admin/MoodAnalytics.tsx:25,67-75`: o `<Select>` grava `period` (`week`/`month`/`quarter`) mas o valor nunca é lido por consulta nenhuma — `useMoodTracker()` busca histórico fixo de 30 dias e equipe de 7 dias.
 
-11. **Botão "Exportar" do BI sem handler.**
-    `pages/BIDashboard.tsx:115` `<Button variant="outline" size="sm"><Download …/>Exportar</Button>` — sem `onClick`.
+11. ~~**Botão "Exportar" do BI sem handler.**~~ **Corrigido**: `pages/BIDashboard.tsx:78-99` monta as seções (métricas, tendências, departamentos, OKRs) e chama `exportReport(...)` de `lib/exportReports` com `format: "csv"` e nome datado; `:100` confirma por toast. Nenhum `<Button>` do cabeçalho fica sem `onClick`.
 
 12. **`|| 0` / `?? 0` mascarando ausência de dado (não é fraude, mas é indistinguível de zero real).**
     `bi/BITrainingTab.tsx:70,77,84,91,96`; `pages/BIDashboard.tsx:128-139`; `pages/ExecutiveDashboard.tsx:49-66`. Contraste: `executive/ExecutiveMetricCard.tsx:72-73` faz certo (`null` → "Não disponível").
