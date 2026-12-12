@@ -39,7 +39,7 @@ dela que você vá usar como base de um fix precisa ser reconfirmada no código/
 | `scripts/regras_negocio/` | produtor `regras/` do contexto + `indice.py`, que monta `docs/contexto/00-INDEX.md` |
 | `scripts/db-audit/` | guarda das migrations: idempotência (ratchet) + drift das tabelas contra o snapshot do banco |
 | `scripts/graphify/` | setup do grafo de código (`setup.sh` + README) |
-| `docs/api/openapi.yaml` | contrato da API externa `external-api`, **removida na PR #54** (histórico) |
+| `docs/api/` | **removido em 2026-12-12** — continha o contrato da API externa `external-api` (removida na PR #54) com endpoints que nunca existiram; superfície real em `docs/estado/05-edge-functions.md` e `supabase/functions/*/index.ts` |
 | `.claude/` | `settings.json` (hooks), `hooks/session-start.sh`, `skills/task-gifts-v2/`, `prompts/` |
 | `.codex/`, `.agents/` | mesma instrução para Codex/OpenCode — ver `AGENTS.md` |
 

@@ -473,7 +473,10 @@ lugares.
 Some-se à lista de obsoletos `docs/api/openapi.yaml`: 39 linhas, título de outro produto
 ("Dashboard Elite Edge Functions API"), documenta 2 dos 36 endpoints e um deles
 (`/auth-email-hook`) não existe em `supabase/functions/`. *(Achado na validação; a auditoria
-original não o abriu.)*
+original não o abriu.)* **Removido em 2026-12-12**: nenhuma função `bitrix24-webhook`,
+`auth-email-hook` ou `external-api` existe em `supabase/functions/` (22 funções, conferidas em
+2026-12-12), nada no CI valida o arquivo e a superfície real está documentada em
+`docs/estado/05-edge-functions.md`. Conteúdo preservado no histórico (`git log --follow`).
 
 ---
 
