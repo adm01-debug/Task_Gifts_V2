@@ -350,6 +350,14 @@ Infra: `GET /repos/adm01-debug/Task_Gifts_V2/actions/runners` devolve `total_cou
 
 **Efeito no negócio:** o `db-migrate` e o `Deploy Edge Functions` automáticos não entregam o que o merge promete. As migrations desta rodada só entraram porque foram aplicadas por `psql`; as edge functions em produção estão na versão que subiu por `supabase functions deploy` em rodadas anteriores. Quem confiar no verde da CI pós-merge está confiando em nada.
 
+### O que a fila travada custou nesta rodada
+
+A PR #785 (mergeada em `6d2e7226`) **não chegou à produção pelo workflow**: o `Deploy Edge Functions` dela seguiu `queued`. Medido na Management API em 2026-12-12: as 22 funções estavam todas com `updated_at` de **2026-12-11 ou anterior**, e `verify-ip` ainda era a **v13** (2026-12-11 04:20) — a versão sem blocklist. Ou seja, o merge de segurança estava aplicado no repositório e **ausente no runtime**.
+
+Corrigido à mão: `supabase functions deploy verify-ip --project-ref eidsaqymojyuhprobfpn` → **v14**, 2026-12-12 20:37Z. Prova de que a versão nova está de pé: com uma linha em `blocked_ips` para o IP do cliente, `verify-ip` responde **403** `{"allowed":false,"reason":"ip_blocked"}` e grava `ip_access_logs`; sem a linha, `200 {"allowed":true,"reason":"whitelist_empty"}`.
+
+**A branch `contexto` também está presa.** A automação `contexto.yml` (de hora em hora) republica `docs/contexto/{codigo,supabase,regras}` em `origin/contexto`, e o `ci.yml:126-135` **depende dessa branch** para a fase 2 do snapshot (sem ela, a fase é pulada com aviso). O último commit de `contexto` é `7eb48a40` (`@ main c0c5ec7`) enquanto a `main` está em `1cd21dff` — a branch está congelada porque os runs da automação não saem da fila. Ela **não pode ser apagada**: é dependência declarada do CI.
+
 ## Estado de verificação
 
 | Verificação | Status |
