@@ -72,7 +72,7 @@
     "AccessibilitySettings"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 247,
    "dominio": "components/accessibility",
    "hooks_locais": [
     "useAccessibility"

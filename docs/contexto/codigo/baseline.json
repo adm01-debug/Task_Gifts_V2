@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a898737f52de5c8273f00716efff4edf5343259c",
+  "commit": "4f4b4b2747b96fa2f929255843b836507e1221ed",
   "branch": "main",
-  "data_commit": "2026-12-12T13:32:20-03:00",
+  "data_commit": "2026-12-12T14:30:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f4b4b2",
+    "data": "2026-12-12",
+    "assunto": "feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)"
+   },
+   {
+    "sha": "095516e",
+    "data": "2026-12-12",
+    "assunto": "docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)"
+   },
    {
     "sha": "a898737",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "7bdd0a6",
     "data": "2026-12-11",
     "assunto": "docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)"
-   },
-   {
-    "sha": "83a06e7",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): revalida vereditos de componentes com evidência de 12/12 (#745)"
-   },
-   {
-    "sha": "7f46dc2",
-    "data": "2026-12-11",
-    "assunto": "fix: conclui o aviso de bloqueio indisponivel e endurece o teste de RLS (#744)"
    }
   ],
-  "arquivos_mudados_7d": 975,
+  "arquivos_mudados_7d": 974,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 44
+    "mudancas": 46
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 44
+    "mudancas": 46
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2243,
-  "arquivos_codigo": 1740,
-  "linhas_codigo": 304739,
+  "arquivos_total": 2244,
+  "arquivos_codigo": 1741,
+  "linhas_codigo": 304790,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 358,
   "cron_jobs": 42,
-  "testes": 598,
+  "testes": 599,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 504,
-   "linhas": 88725
+   "linhas": 88733
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 569,
-   "linhas": 71112
+   "arquivos": 570,
+   "linhas": 71155
   },
   "src/types": {
    "arquivos": 2,

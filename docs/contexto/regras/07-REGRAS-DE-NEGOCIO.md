@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a898737f52` · branch `main` · 2026-12-12 16:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f4b4b2747` · branch `main` · 2026-12-12 17:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3982,7 +3982,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5891 testes em 581 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5895 testes em 582 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4286,7 +4286,7 @@ _nenhum item encontrado_
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
-| … +281 linhas — lista completa em `context.json` | | |
+| … +282 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

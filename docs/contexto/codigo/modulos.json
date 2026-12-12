@@ -1107,7 +1107,7 @@
    "modulo": "components/accessibility",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 684,
+   "linhas": 692,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16292,7 +16292,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 569,
+   "testes": 570,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
