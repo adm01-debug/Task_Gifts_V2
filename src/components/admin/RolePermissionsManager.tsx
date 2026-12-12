@@ -16,6 +16,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { usePermissions } from "@/hooks/usePermissions";
+import { rbacService } from "@/services/rbacService";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   Shield,
@@ -99,9 +101,8 @@ export function RolePermissionsManager() {
     roles,
     isLoading,
     getRolePermissions,
-    assignPermission,
-    removePermission,
   } = usePermissions();
+  const queryClient = useQueryClient();
 
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [rolePermissions, setRolePermissions] = useState<Set<string>>(new Set());
@@ -234,25 +235,18 @@ export function RolePermissionsManager() {
 
     setIsSaving(true);
     try {
-      // Find permissions to add and remove
-      const toAdd = [...rolePermissions].filter((id) => !originalPermissions.has(id));
-      const toRemove = [...originalPermissions].filter((id) => !rolePermissions.has(id));
+      // Uma única RPC substitui o conjunto inteiro do papel dentro de uma
+      // transação. Antes era um Promise.all de add/remove individuais: se uma
+      // falhasse, o papel ficava com parte das permissões (podia zerar tudo)
+      // e o usuário só via os toasts de sucesso das chamadas que passaram.
+      await rbacService.setRolePermissions(selectedRole, [...rolePermissions]);
 
-      // Apply changes
-      await Promise.all([
-        ...toAdd.map((permId) =>
-          assignPermission({ roleId: selectedRole, permissionId: permId })
-        ),
-        ...toRemove.map((permId) =>
-          removePermission({ roleId: selectedRole, permissionId: permId })
-        ),
-      ]);
-
+      queryClient.invalidateQueries({ queryKey: ["rbac-role-permissions", selectedRole] });
       setOriginalPermissions(new Set(rolePermissions));
       setHasChanges(false);
       toast.success("Permissões atualizadas com sucesso!");
     } catch {
-      toast.error("Erro ao salvar permissões");
+      toast.error("Erro ao salvar permissões. Nada foi alterado.");
     } finally {
       setIsSaving(false);
     }
