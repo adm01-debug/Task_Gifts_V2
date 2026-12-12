@@ -356,6 +356,20 @@ A PR #785 (mergeada em `6d2e7226`) **não chegou à produção pelo workflow**: 
 
 Corrigido à mão: `supabase functions deploy verify-ip --project-ref eidsaqymojyuhprobfpn` → **v14**, 2026-12-12 20:37Z. Prova de que a versão nova está de pé: com uma linha em `blocked_ips` para o IP do cliente, `verify-ip` responde **403** `{"allowed":false,"reason":"ip_blocked"}` e grava `ip_access_logs`; sem a linha, `200 {"allowed":true,"reason":"whitelist_empty"}`.
 
+### Causa raiz de o deploy de Edge Functions nunca publicar (2026-12-12, PR #794)
+
+O deploy parado **não era** só a fila de runners. O `.github/workflows/deploy-edge-functions.yml` tinha uma segunda barreira que, combinada com o `ci.yml`, **impedia o deploy por desenho**:
+
+1. `ci.yml:15-17` usa `concurrency.cancel-in-progress: true`. Todo push novo na `main` **cancela** o check-run `quality` do commit anterior.
+2. O job `aguardar-quality` só aceitava `completed/success`; `completed/cancelled` caía em `completed/*) desistir ...`.
+3. `desistir()` desistia **de propósito** quando a `main` já tinha avançado ("quality de `<sha>` não vale mais como barreira — deploy deste commit não será feito").
+
+Numa `main` ativa, o `quality` quase nunca fechava `success` → nenhum deploy. Medido: **nenhuma edge function publicada entre 2026-12-11 04:20Z e 2026-12-12**; as 7 funções (`ai-coach`, `churn-prediction`, `competency-alerts`, `generate-quiz-questions`, `trail-recommendations`, `ai-course-builder`, `send-campaign-push`) só subiram porque foram deployadas à mão nesta sessão.
+
+**Correção (PR #794)**: `cancelled` passou a publicar (não é falha, e a barreira real para função é o `deno.yml`, que já passou antes desse workflow rodar), `desistir()` virou `falhar()` (falha real e timeout de 20 min continuam abortando) e o `concurrency.group` deixou de ser por sha — com grupo por commit dois runs rodavam em paralelo e o mais lento sobrescrevia o deploy do mais novo.
+
+**Mitigação da fila aplicada nesta sessão**: 4 runs `queued` que não importavam foram cancelados e o CI da PR #793 passou a rodar em ~3 min. O run fantasma `44626029721` (2026-11-19) **não é cancelável** — a API responde "Cannot cancel a workflow run that is completed", embora ele apareça como `queued`. Cancelar runs antigos libera o pool: é a mitigação prática enquanto o limite de minutos do Actions não for resolvido pelo dono.
+
 **A branch `contexto` também está presa.** A automação `contexto.yml` (de hora em hora) republica `docs/contexto/{codigo,supabase,regras}` em `origin/contexto`, e o `ci.yml:126-135` **depende dessa branch** para a fase 2 do snapshot (sem ela, a fase é pulada com aviso). O último commit de `contexto` é `7eb48a40` (`@ main c0c5ec7`) enquanto a `main` está em `1cd21dff` — a branch está congelada porque os runs da automação não saem da fila. Ela **não pode ser apagada**: é dependência declarada do CI.
 
 ## Estado de verificação
