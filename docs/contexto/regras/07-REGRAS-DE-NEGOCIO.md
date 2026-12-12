@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d362d62cd7` · branch `main` · 2026-12-12 21:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c6cc18cd81` · branch `main` · 2026-12-12 22:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3789,8 +3789,7 @@ _nenhum item encontrado_
 | Não foi possível validar sua resposta. Tente novamente. | `src/components/quiz/MagicCardQuiz.tsx` |
 | Não foi possível usar a ajuda agora. | `src/components/quiz/MillionaireQuiz.tsx` |
 | Não foi possível validar sua resposta. Tente novamente. | `src/components/quiz/MillionaireQuiz.tsx` |
-| Erro ao atribuir permissão | `src/components/rbac/RolesTab.tsx` |
-| Erro ao remover permissão | `src/components/rbac/RolesTab.tsx` |
+| Erro ao salvar permissões | `src/components/rbac/RolesTab.tsx` |
 | ${nome} não é mais admin. | `src/components/rbac/UserRolesTab.tsx` |
 | Este é o único admin. Promova outra pessoa antes de remover. | `src/components/rbac/UserRolesTab.tsx` |
 | Não foi possível atribuir o perfil de acesso | `src/components/rbac/UserRolesTab.tsx` |
@@ -3927,7 +3926,8 @@ _nenhum item encontrado_
 | Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
 | Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
 | Erro ao enviar resposta | `src/hooks/usePulseSurveys.ts` |
-| … +257 linhas — lista completa em `context.json` | |
+| Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
+| … +256 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4002,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5921 testes em 588 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5925 testes em 589 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4306,7 +4306,7 @@ _nenhum item encontrado_
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
-| … +288 linhas — lista completa em `context.json` | | |
+| … +289 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4428,6 +4428,7 @@ _nenhum item encontrado_
 | // Requer nível mínimo 60 | `src/components/rbac/ProtectedRoute.tsx` |
 | Check if user has required access | `src/components/rbac/ProtectedRoute.tsx` |
 | nao pode ver. Oferece caminho de volta em vez de um beco sem saida. | `src/components/rbac/ProtectedRoute.tsx` |
+| entre as duas operações o papel ficava sem permissão alguma. | `src/components/rbac/RolesTab.tsx` |
 | nivel e papel minimo — assim uma rota nova aparece na busca sem tocar aqui. | `src/components/search/destinosDaBusca.ts` |
 | (`rotaLiberadaPara`), a mesma regra do menu lateral. | `src/components/search/destinosDaBusca.ts` |
 | o que o gestor buscou (nome de colaborador e dado de RH) nao pode aparecer | `src/components/search/searchUtils.ts` |
@@ -4666,5 +4667,4 @@ _nenhum item encontrado_
 | devolvendo apenas os inéditos. Espelha o `ON CONFLICT DO NOTHING` do banco. | `src/lib/warAutoHooks.ts` |
 | * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
 | * O placar vem do banco (fonte de verdade). Este modulo apenas compara dois | `src/lib/warLeadership.ts` |
-| * Momento da captura (ISO). Usado apenas para exibicao/debug. */ | `src/lib/warLeadership.ts` |
-| … +179 linhas — lista completa em `context.json` | |
+| … +180 linhas — lista completa em `context.json` | |

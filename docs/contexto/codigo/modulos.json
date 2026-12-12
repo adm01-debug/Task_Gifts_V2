@@ -7621,7 +7621,7 @@
    "modulo": "components/rbac",
    "arquivos": 10,
    "testes": 0,
-   "linhas": 914,
+   "linhas": 912,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16372,7 +16372,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 576,
+   "testes": 577,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d362d62cd7b5927bb0f2023c92f5f2cbb1925fc6",
+  "commit": "c6cc18cd81fb0115e9b6eeed5467c65724c8108a",
   "branch": "main",
-  "data_commit": "2026-12-12T18:20:46-03:00",
+  "data_commit": "2026-12-12T19:18:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c6cc18c",
+    "data": "2026-12-12",
+    "assunto": "fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)"
+   },
    {
     "sha": "d362d62",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "a898737",
     "data": "2026-12-12",
     "assunto": "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)"
-   },
-   {
-    "sha": "afa6160",
-    "data": "2026-12-12",
-    "assunto": "fix(security): alertas da Roleta abrem o playbook completo, nao o card generico (#766)"
    }
   ],
-  "arquivos_mudados_7d": 2324,
+  "arquivos_mudados_7d": 2325,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 18
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2266,
-  "arquivos_codigo": 1758,
-  "linhas_codigo": 306818,
+  "arquivos_total": 2267,
+  "arquivos_codigo": 1759,
+  "linhas_codigo": 306906,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 362,
   "cron_jobs": 43,
-  "testes": 605,
+  "testes": 606,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 69
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89246
+   "linhas": 89244
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 576,
-   "linhas": 71694
+   "arquivos": 577,
+   "linhas": 71784
   },
   "src/types": {
    "arquivos": 2,
