@@ -865,20 +865,15 @@ Comando executado sobre todo o repositório:
 grep -rin "update-profile-name-daily\|update_profile_name_daily\|Abner" /home/user/task-gifts-v2
 → 0 resultados
 ```
-Verificação cruzada: os 22 jobs de `cron.schedule` declarados estão listados na seção anterior — nenhum manipula `profiles.display_name`. Nenhuma migration contém a string `Abner` em nenhum lugar do repositório (busca em todos os arquivos, não só `.sql`).
+**Estado em 2026-12-13:** o job **já não está em `cron.job`** e `grep -rin "update-profile-name-daily\|Abner"` no repositório continua em **0 resultados** — o vetor de recorrência está fechado. O **dado**, porém, segue corrompido (`profiles.display_name` = `Abner Pereira 25`), e a correção do dado + `cron.unschedule` defensivo está na **PR #743**, aberta por ser DML em produção (regra 8) e aguardando o dono.
 
 **Conclusão:** se o job `update-profile-name-daily` existe no banco vivo e renomeia diariamente o perfil de um usuário específico para `'Abner Pereira N'`, ele foi criado **fora do controle de versão** — via SQL Editor do Supabase, via MCP, ou por outro canal. Isto significa que:
 - O banco tem código executando diariamente que **ninguém pode revisar pelo repositório**.
 - Um `supabase db reset` ou reprovisionamento a partir das migrations **não recriaria** esse job — e nem revelaria sua existência.
 - É um job que escreve em `profiles` de forma hardcoded para um único usuário: perfil de comportamento de backdoor/pegadinha, não de feature.
 
-### G2 — Migration concede `admin` + `manager` a um UUID hardcoded, sem qualquer condição
-`supabase/migrations/20260306012145_1621918a-fb50-4f2d-8af2-799429f5c8ea.sql:1-2`
-```sql
-INSERT INTO public.user_roles (user_id, role) VALUES ('2ad6e986-5a6c-4173-8d39-40de4287bba7', 'admin') ON CONFLICT (user_id, role) DO NOTHING;
-INSERT INTO public.user_roles (user_id, role) VALUES ('2ad6e986-5a6c-4173-8d39-40de4287bba7', 'manager') ON CONFLICT (user_id, role) DO NOTHING;
-```
-Migration de 2 linhas, sem comentário, sem verificação de existência do usuário. Escalação de privilégio permanente e versionada para um indivíduo específico. Vale cruzar este UUID com o usuário-alvo do job do achado G1.
+### G2 — ~~Migration concede `admin` + `manager` a um UUID hardcoded, sem qualquer condição~~ — **PARCIALMENTE REFUTADO (revalidado 2026-12-13)**
+`supabase/migrations/20260306012145_1621918a-fb50-4f2d-8af2-799429f5c8ea.sql` **não** é um `INSERT` cego de 2 linhas: hoje a migration está embrulhada em `DO $$ ... $$` e a concessão só acontece **se o usuário existir** (`:6 IF EXISTS (SELECT 1 FROM auth.users WHERE id = '2ad6e986-...')`), com `ON CONFLICT DO NOTHING` (`:7-8`). O que resta é o defeito de origem: um UUID individual recebe `admin`+`manager` por migration versionada, mantendo escalação de privilégio permanente e não auditável. **Não é mais escalação incondicional**; segue como dívida de governança até o papel ser tratado por dado operacional, não por migration.
 
 ### G3 — Senha de usuário admin em texto claro versionada no repositório
 `supabase/migrations/20260306011941_220c1381-806a-40d8-8510-d2558ac0369d.sql:18`
@@ -887,20 +882,18 @@ crypt('QaTest2026!', gen_salt('bf')),
 ```
 O usuário `qa-test@taskgifts.com` recebe role `admin` na linha 33. A migration seguinte (`20260306012041_...sql`) apaga o usuário, mas **a senha continua no histórico git para sempre**. Se o padrão `QaTest2026!` for reutilizado em outras contas, é credencial comprometida.
 
-### G4 — Funções referenciam objetos que não existem no repositório (esquema incompleto/divergente)
-Três referências a objetos nunca criados por nenhuma migration:
+### G4 — Funções referenciam objetos que não existem no repositório (esquema incompleto/divergente) — **REDUZIDO A 1 CASO (revalidado 2026-12-13)**
+Das três tabelas apontadas antes, **duas são falso positivo**: `geo_access_logs` e `geo_blocking_rules` são criadas em `supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql` (`CREATE TABLE`), então as `CREATE POLICY`/`REVOKE` posteriores têm alvo legítimo. Resta **uma** referência órfã:
 
 | Objeto ausente | Onde é referenciado | Evidência |
 |---|---|---|
-| tabela `public.security_logs` | `20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql:10` (`DELETE FROM public.security_logs`) | zero `CREATE TABLE ... security_logs` no repo |
-| tabela `geo_access_logs` | `20260306000318_cc14b254-e622-48a0-a219-de592646bf75.sql:20` (`CREATE POLICY ... ON geo_access_logs`) e `20260728190509_...sql:1` (`REVOKE`) | zero `CREATE TABLE` |
-| tabela `geo_blocking_rules` | `CREATE POLICY` sem `CREATE TABLE` correspondente | zero `CREATE TABLE` |
+| tabela `public.security_logs` | `20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql:10` (`DELETE FROM public.security_logs`) | `grep -rn "CREATE TABLE.*security_logs" supabase/migrations` ⇒ **0 resultados** em 350 migrations |
 
 A própria base admite o problema em `supabase/migrations/20260728180424_040c01ed-24d7-4c7e-af93-4ad3cbf536dc.sql:58`:
 ```
 -- 2) Remove a sobrecarga sem argumentos de cleanup_old_security_logs (ambígua e apontando para tabela inexistente)
 ```
-Ou seja: **o repositório sozinho não reconstrói o banco.** Existem objetos no banco vivo (ou esperados por ele) que só existem lá.
+Ou seja: **o repositório sozinho não reconstrói o banco**; `security_logs` (e o `cleanup_old_security_logs` que a usa) só existe no banco vivo.
 
 ### G5 — Migration que limpa artefato nunca criado pelo repo: chave de API `tg_probe`
 `supabase/migrations/20260728205625_eef465d5-b0c9-4c52-81a9-0e870313599d.sql:1` (arquivo de uma linha só)
@@ -909,11 +902,14 @@ DELETE FROM public.external_api_keys WHERE api_key = 'tg_probe';
 ```
 Não existe nenhum `INSERT` de `tg_probe` em nenhuma migration. Alguém criou uma chave de API de teste chamada `tg_probe` **diretamente no banco de produção** e depois versionou apenas a limpeza. É a mesma assinatura de drift do achado G1: escrita direta no banco vivo, repositório usado só para o remendo.
 
-### G6 (adicional) — Nível alto de retrabalho: 137 `DROP` e 5 funções redefinidas 4×
-- 81 `DROP POLICY`, 31 `DROP TRIGGER`, 13 `DROP FUNCTION` em 262 migrations.
-- 5 funções (`answer_lightning_question`, `cleanup_old_security_logs`, `close_expired_sales_campaigns`, `settle_auction`, `unblock_board_players`) foram redefinidas 4 vezes cada; 8 outras 3 vezes; 30 duas vezes.
-- Pares de migrations quase idênticas com minutos de diferença, ex.: `20260728180043_71553ac9-...sql` e `20260728180133_93c53b2d-...sql` (50s de diferença, ambas com `DELETE FROM _unblocked_board_players`); `20260728180424_040c01ed-...sql` e `20260728180730_1d09218b-...sql` (3min, ambas redefinem `cleanup_old_security_logs`); `20260711192623_...sql` e `20260711192652_...sql` (29s, ambas criam a view `profiles_public`).
-- 172 das 262 migrations (66%) são de um único mês (julho/2026).
+### G6 (adicional) — Nível alto de retrabalho: `DROP`s massivos e funções redefinidas 4× — **remedido em 2026-12-13**
+Medição atual sobre **350** migrations (`ls supabase/migrations/*.sql | wc -l`):
+- **833** linhas `DROP POLICY` (em 55 arquivos), **57** `DROP TRIGGER`, **19** `DROP FUNCTION`.
+- **482** comandos `CREATE [OR REPLACE] FUNCTION` para 244 funções distintas.
+- **49** chamadas `cron.schedule` declaradas.
+- 5 funções (`answer_lightning_question`, `cleanup_old_security_logs`, `close_expired_sales_campaigns`, `settle_auction`, `unblock_board_players`) redefinidas 4 vezes cada; 8 outras 3 vezes; 30 duas vezes.
+- Pares de migrations quase idênticas com minutos de diferença, ex.: `20260728180043_71553ac9-...sql` e `20260728180133_93c53b2d-...sql` (50s, ambas `DELETE FROM _unblocked_board_players`); `20260728180424_040c01ed-...sql` e `20260728180730_1d09218b-...sql` (3min, ambas redefinem `cleanup_old_security_logs`); `20260711192623_...sql` e `20260711192652_...sql` (29s, ambas criam a view `profiles_public`).
+- **172 das 350 migrations (49%)** são de um único mês (julho/2026).
 
 Consequência prática: a ordem de aplicação importa muito e o estado final é difícil de prever a partir da leitura estática — o que amplifica o risco dos drifts G1/G4/G5.
 
