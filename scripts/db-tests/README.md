@@ -37,6 +37,14 @@ scripts/db-tests/rodar.sh supabase/migrations/20261256000000_fecha_forjas_critic
                           scripts/db-tests/forjas-criticas.sql esquema-forjas-criticas.sql
 ```
 
+Segunda leva de segurança (S10 reset de senha por hierarquia, S15/S22/S21-A gabaritos
+dos jogos, S16 bloqueio de login só para service_role):
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261257000000_segunda_leva_seguranca.sql \
+                          scripts/db-tests/segunda-leva.sql esquema-segunda-leva.sql
+```
+
 Cada arquivo de teste termina em `=== TODOS OS CASOS PASSARAM ===`; qualquer caso
 que falhe aborta com `FALHOU: ...` por causa do `\set ON_ERROR_STOP on`.
 
