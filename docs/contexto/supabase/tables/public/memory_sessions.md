@@ -64,15 +64,15 @@
 | USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
-### `memory_sessions_user_own`
+### `memory_sessions_user_select`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `(user_id = auth.uid())` |
-| WITH CHECK | `(user_id = auth.uid())` |
+| WITH CHECK |  |
 
 
 ## Triggers
@@ -86,5 +86,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

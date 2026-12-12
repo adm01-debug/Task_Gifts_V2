@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fa3cda7fc0b7114e1c2bef119563583a232109ee",
+  "commit": "0d3358212373008ae1fabd0a6b309043b4f762a0",
   "branch": "main",
-  "data_commit": "2026-12-11T22:09:50-03:00",
+  "data_commit": "2026-12-11T23:00:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d33582",
+    "data": "2026-12-11",
+    "assunto": "fix(economia): fecha forjas críticas de pontos feitas pelo navegador (#751)"
+   },
+   {
+    "sha": "23b00c0",
+    "data": "2026-12-11",
+    "assunto": "docs(estado): revalida vereditos dos lotes A e B contra o codigo e producao (#749)"
+   },
    {
     "sha": "fa3cda7",
     "data": "2026-12-11",
@@ -121,23 +131,13 @@
     "sha": "f7b2ce5",
     "data": "2026-12-11",
     "assunto": "fix(quiz): corrige crash no seletor de departamento (Radix Select value vazio)"
-   },
-   {
-    "sha": "72f6eb1",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): corrige achado de colisao de service workers (ja resolvido) (#723)"
-   },
-   {
-    "sha": "7e2c603",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)"
    }
   ],
-  "arquivos_mudados_7d": 2274,
+  "arquivos_mudados_7d": 2277,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 135
+    "mudancas": 130
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/components/mobile",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 32
-   },
-   {
-    "pasta": "src/components/manager",
-    "mudancas": 30
+    "mudancas": 33
    },
    {
     "pasta": "src/components/security",
     "mudancas": 30
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 29
    },
    {
     "pasta": "src/components/navigation",
@@ -188,22 +188,22 @@
     "mudancas": 22
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "src/components/sidebar",
     "mudancas": 21
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 21
+    "pasta": "src/components/campaigns",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "src/App.tsx",
@@ -254,15 +254,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/lib/routes.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 8
    },
    {
@@ -282,11 +282,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/Providers.tsx",
+    "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/auth/AuthFormContent.tsx",
+    "arquivo": "src/components/Providers.tsx",
     "mudancas": 7
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2222,
+  "arquivos_total": 2225,
   "arquivos_codigo": 1732,
   "linhas_codigo": 303882,
   "rotas": 92,
@@ -322,11 +322,11 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 350,
+  "migrations": 351,
   "cron_jobs": 42,
   "testes": 591,
   "workflows": 7,
-  "scripts": 39,
+  "scripts": 41,
   "docs_md": 68
  },
  "por_pasta": {

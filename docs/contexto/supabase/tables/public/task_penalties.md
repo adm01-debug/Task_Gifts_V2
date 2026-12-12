@@ -33,6 +33,7 @@
 |---|---|---|---|---|---|
 | task_penalties_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | task_penalties_task_score_id_fkey | FOREIGN KEY | `FOREIGN KEY (task_score_id) REFERENCES task_scores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| task_penalties_valores_nao_negativos | CHECK | `CHECK (COALESCE(xp_deducted, 0) >= 0 AND COALESCE(coins_deducted, 0) >= 0)` |  |  | sim |
 
 
 ## Índices

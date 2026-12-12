@@ -87,6 +87,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| direct_duels_guarda_cliente | BEFORE | INSERT OR UPDATE | ROW | enabled | public.direct_duels_guarda_cliente |
 | update_direct_duels_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -94,5 +95,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

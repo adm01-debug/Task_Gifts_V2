@@ -44,7 +44,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.attendance_streaks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auction_admin_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auction_admin_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.auction_bids | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.auction_bids | authenticated | SELECT |
 | public.auction_bids | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.auctions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.auctions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -56,9 +56,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.bingo_board_tasks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.bingo_boards | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.bingo_boards | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.bingo_cards | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.bingo_cards | authenticated | SELECT |
 | public.bingo_cards | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.bingo_marks | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.bingo_marks | authenticated | SELECT |
 | public.bingo_marks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.bitrix24_sync_mappings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.bitrix24_sync_mappings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -104,7 +104,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.card_definitions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.card_packs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.card_packs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.card_set_claims | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.card_set_claims | authenticated | SELECT |
 | public.card_set_claims | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.card_trades | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.card_trades | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -173,7 +173,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.development_plan_actions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.development_plans | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.development_plans | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.direct_duels | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.direct_duels | authenticated | INSERT, SELECT, UPDATE |
 | public.direct_duels | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.economy_grants | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.economy_grants | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -285,7 +285,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.memory_decks | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.memory_pairs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.memory_pairs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.memory_sessions | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.memory_sessions | authenticated | SELECT |
 | public.memory_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mentorship_mission_progress | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mentorship_mission_progress | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -364,11 +364,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.prediction_markets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.prediction_options | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.prediction_options | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.prediction_stakes | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.prediction_stakes | authenticated | SELECT |
 | public.prediction_stakes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.profiles | authenticated | DELETE, INSERT |
 | public.profiles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.profiles_public | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.profiles_public | authenticated | SELECT |
 | public.profiles_public | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.pulse_responses | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.pulse_responses | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -428,7 +428,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.seasonal_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.security_alerts | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.security_alerts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.sequence_attempts | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.sequence_attempts | authenticated | SELECT |
 | public.sequence_attempts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.sequence_procedures | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sequence_procedures | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -471,7 +471,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_avatar_items | anon | SELECT |
 | public.user_avatar_items | authenticated | SELECT |
 | public.user_avatar_items | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.user_cards | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.user_cards | authenticated | SELECT |
 | public.user_cards | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_certifications | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_certifications | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

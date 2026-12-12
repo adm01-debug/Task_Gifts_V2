@@ -45,7 +45,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.attendance_streaks | Users can view own streaks | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.auction_admin_events | auction_admin_events_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.auction_bids | auction_bids_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.auction_bids | auction_bids_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.auction_bids | auction_bids_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.auctions | auctions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.auctions | auctions_user_select | SELECT | PERMISSIVE | authenticated | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.audit_logs | Admins can view all audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -59,9 +59,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.bingo_boards | bingo_boards_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.bingo_boards | bingo_boards_user_select | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.bingo_cards | bingo_cards_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.bingo_cards | bingo_cards_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.bingo_cards | bingo_cards_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.bingo_marks | bingo_marks_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.bingo_marks | bingo_marks_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.bingo_marks | bingo_marks_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.bitrix24_sync_mappings | Admins and managers can view sync mappings | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'manager'::app_role])))))` |  |
 | public.bitrix24_sync_mappings | Admins can manage sync mappings | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
 | public.bitrix24_tokens | Admins can manage bitrix tokens | ALL | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = auth.uid()) AND (user_roles.role = 'admin'::app_role))))` |  |
@@ -105,7 +105,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.card_packs | card_packs_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.card_packs | card_packs_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.card_set_claims | card_set_claims_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.card_set_claims | card_set_claims_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.card_set_claims | card_set_claims_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.card_trades | card_trades_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.card_trades | card_trades_participants_select | SELECT | PERMISSIVE | authenticated | `((proposer_id = auth.uid()) OR (responder_id = auth.uid()))` |  |
 | public.card_trades | card_trades_participants_update | UPDATE | PERMISSIVE | authenticated | `((proposer_id = auth.uid()) OR (responder_id = auth.uid()))` |  |
@@ -293,7 +293,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.memory_pairs | memory_pairs_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.memory_pairs | memory_pairs_user_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.memory_sessions | memory_sessions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.memory_sessions | memory_sessions_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.memory_sessions | memory_sessions_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.mentorship_mission_progress | Users can insert progress for their pairs | INSERT | PERMISSIVE | public |  | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |
 | public.mentorship_mission_progress | Users can update their pair progress | UPDATE | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |  |
 | public.mentorship_mission_progress | Users can view their pair progress | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |  |
@@ -374,7 +374,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.prediction_options | prediction_options_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.prediction_options | prediction_options_user_select | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM prediction_markets pm   WHERE ((pm.id = prediction_options.market_id) AND ((pm.status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role)))))` |  |
 | public.prediction_stakes | prediction_stakes_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.prediction_stakes | prediction_stakes_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.prediction_stakes | prediction_stakes_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.profiles | Authenticated users can view profiles | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.profiles | Users can insert their own profile | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = id)` |
 | public.profiles | Users can update own profile | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = id)` | `(auth.uid() = id)` |
@@ -435,7 +435,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.seasonal_events | Everyone can view active events | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.security_alerts | Admins can manage security alerts | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sequence_attempts | sequence_attempts_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| public.sequence_attempts | sequence_attempts_user_own | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.sequence_attempts | sequence_attempts_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.sequence_procedures | sequence_procedures_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.sequence_procedures | sequence_procedures_user_select | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.sequence_steps | sequence_steps_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -482,7 +482,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_avatar_items | Users can view others avatar items for display | SELECT | PERMISSIVE | public | `true` |  |
 | public.user_avatar_items | Users can view own avatar items | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_cards | user_cards_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.user_cards | user_cards_user_all | ALL | PERMISSIVE | authenticated | `(user_id = auth.uid())` | `(user_id = auth.uid())` |
+| public.user_cards | user_cards_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.user_certifications | Authenticated insert certifications | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | public.user_certifications | Managers can update certifications | UPDATE | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_certifications | Managers can view team certifications | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |

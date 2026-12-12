@@ -49266,6 +49266,24 @@
       },
       {
         "columns": [
+          "xp_deducted",
+          "coins_deducted"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (COALESCE(xp_deducted, 0) >= 0 AND COALESCE(coins_deducted, 0) >= 0)",
+        "name": "task_penalties_valores_nao_negativos",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "task_penalties",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -53306,11 +53324,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 3
+            },
+            {
               "file": "src/services/autoChallengesService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53322,8 +53344,8 @@
         ],
         "definition": null,
         "definition_sha": "5eb4e3aa477b6d01",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -53520,11 +53542,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 4
+            },
+            {
               "file": "src/services/positionsService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53536,7 +53562,7 @@
         ],
         "definition": null,
         "definition_sha": "4cd18eb76e2abc0a",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -55963,6 +55989,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.direct_duels.direct_duels_guarda_cliente"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "550954f3e601612e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "direct_duels_guarda_cliente",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer",
         "callers": {
           "code": [
@@ -56627,11 +56690,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/memoryGameService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56642,7 +56709,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d4418a5cebf22f91",
+        "definition_sha": "14f83c0bbc83dc55",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59580,6 +59647,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 8
+            },
+            {
               "file": "src/services/scratchCardService.ts",
               "hits": 1
             },
@@ -59588,7 +59659,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59599,7 +59670,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c16ee0bc6ebd1ba8",
+        "definition_sha": "fe1262e21f732a17",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62006,11 +62077,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 4
+            },
+            {
               "file": "src/services/autoChallengesService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62021,9 +62096,9 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ce14c7804617ea20",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "definition_sha": "3dc3ccca5b469592",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -62386,11 +62461,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 3
+            },
+            {
               "file": "src/services/autoChallengesService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62402,8 +62481,8 @@
         ],
         "definition": null,
         "definition_sha": "47628c0f48fa348d",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -63731,11 +63810,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/forjas-criticas.sql",
+              "hits": 1
+            },
+            {
               "file": "src/services/memoryGameService.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66121,7 +66204,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "auction_bids"
         },
@@ -66193,7 +66276,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "bingo_cards"
         },
@@ -66205,7 +66288,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "bingo_marks"
         },
@@ -66481,7 +66564,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "card_set_claims"
         },
@@ -66895,7 +66978,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "direct_duels"
         },
@@ -67567,7 +67650,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "memory_sessions"
         },
@@ -68041,7 +68124,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "prediction_stakes"
         },
@@ -68065,7 +68148,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "profiles_public"
         },
@@ -68425,7 +68508,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "sequence_attempts"
         },
@@ -68683,7 +68766,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "user_cards"
         },
@@ -80898,7 +80981,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.auction_bids.auction_bids_user_own",
+        "object": "public.auction_bids.auction_bids_user_select",
         "severity": "BAIXA"
       },
       {
@@ -80976,7 +81059,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.bingo_cards.bingo_cards_user_own",
+        "object": "public.bingo_cards.bingo_cards_user_select",
         "severity": "BAIXA"
       },
       {
@@ -80988,7 +81071,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.bingo_marks.bingo_marks_user_own",
+        "object": "public.bingo_marks.bingo_marks_user_select",
         "severity": "BAIXA"
       },
       {
@@ -81216,7 +81299,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.card_set_claims.card_set_claims_user_own",
+        "object": "public.card_set_claims.card_set_claims_user_select",
         "severity": "BAIXA"
       },
       {
@@ -82200,7 +82283,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.memory_sessions.memory_sessions_user_own",
+        "object": "public.memory_sessions.memory_sessions_user_select",
         "severity": "BAIXA"
       },
       {
@@ -82626,7 +82709,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.prediction_stakes.prediction_stakes_user_own",
+        "object": "public.prediction_stakes.prediction_stakes_user_select",
         "severity": "BAIXA"
       },
       {
@@ -82956,7 +83039,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sequence_attempts.sequence_attempts_user_own",
+        "object": "public.sequence_attempts.sequence_attempts_user_select",
         "severity": "BAIXA"
       },
       {
@@ -83196,7 +83279,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_cards.user_cards_user_all",
+        "object": "public.user_cards.user_cards_user_select",
         "severity": "BAIXA"
       },
       {
@@ -83586,12 +83669,6 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.advance_challenge(p_type text, p_increment integer)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.advance_mission(p_user_id uuid, p_metric_key text, p_increment integer)",
         "severity": "INFO"
       },
@@ -83712,12 +83789,6 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.refresh_weekly_challenges()",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.request_password_reset(p_user_id uuid)",
         "severity": "INFO"
       },
@@ -83731,12 +83802,6 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.reset_password_with_token(p_token uuid, p_password text)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.reset_weekly_challenges()",
         "severity": "INFO"
       },
       {
@@ -85562,6 +85627,11 @@
         "statements": 1,
         "statements_sha": "e239e16969cd6c5b",
         "version": "20261248000000"
+      },
+      {
+        "name": "fecha_forjas_criticas_da_economia",
+        "statements": null,
+        "version": "20261256000000"
       }
     ],
     "policies": [
@@ -86046,8 +86116,8 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "auction_bids_user_own",
+        "cmd": "SELECT",
+        "name": "auction_bids_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -86055,7 +86125,7 @@
         "schema": "public",
         "table": "auction_bids",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -86214,8 +86284,8 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "bingo_cards_user_own",
+        "cmd": "SELECT",
+        "name": "bingo_cards_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -86223,7 +86293,7 @@
         "schema": "public",
         "table": "bingo_cards",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -86238,8 +86308,8 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "bingo_marks_user_own",
+        "cmd": "SELECT",
+        "name": "bingo_marks_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -86247,7 +86317,7 @@
         "schema": "public",
         "table": "bingo_marks",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -86766,8 +86836,8 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "card_set_claims_user_own",
+        "cmd": "SELECT",
+        "name": "card_set_claims_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -86775,7 +86845,7 @@
         "schema": "public",
         "table": "card_set_claims",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -89022,8 +89092,8 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "memory_sessions_user_own",
+        "cmd": "SELECT",
+        "name": "memory_sessions_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -89031,7 +89101,7 @@
         "schema": "public",
         "table": "memory_sessions",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -89994,8 +90064,8 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "prediction_stakes_user_own",
+        "cmd": "SELECT",
+        "name": "prediction_stakes_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -90003,7 +90073,7 @@
         "schema": "public",
         "table": "prediction_stakes",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -90726,8 +90796,8 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
-        "cmd": "ALL",
-        "name": "sequence_attempts_user_own",
+        "cmd": "SELECT",
+        "name": "sequence_attempts_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -90735,7 +90805,7 @@
         "schema": "public",
         "table": "sequence_attempts",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -91290,8 +91360,8 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "user_cards_user_all",
+        "cmd": "SELECT",
+        "name": "user_cards_user_select",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
@@ -91299,7 +91369,7 @@
         "schema": "public",
         "table": "user_cards",
         "using": "(user_id = auth.uid())",
-        "with_check": "(user_id = auth.uid())"
+        "with_check": null
       },
       {
         "cmd": "INSERT",
@@ -96609,6 +96679,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "departments",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER direct_duels_guarda_cliente BEFORE INSERT OR UPDATE ON direct_duels FOR EACH ROW EXECUTE FUNCTION direct_duels_guarda_cliente()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.direct_duels_guarda_cliente",
+        "level": "ROW",
+        "name": "direct_duels_guarda_cliente",
+        "schema": "public",
+        "status": "enabled",
+        "table": "direct_duels",
         "timing": "BEFORE"
       },
       {

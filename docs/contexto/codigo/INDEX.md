@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fa3cda7fc0b7114e1c2bef119563583a232109ee` (2026-12-11T22:09:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d3358212373008ae1fabd0a6b309043b4f762a0` (2026-12-11T23:00:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1700), SQL (368), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
+- linguagens: TypeScript (1700), SQL (371), Markdown (68), JavaScript (28), JSON (16), YAML (10), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2222 |
+| arquivos_total | 2225 |
 | arquivos_codigo | 1732 |
 | linhas_codigo | 303882 |
 | rotas | 92 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 179 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 350 |
+| migrations | 351 |
 | cron_jobs | 42 |
 | testes | 591 |
 | workflows | 7 |
-| scripts | 39 |
+| scripts | 41 |
 | docs_md | 68 |
 
 ## Onde ficam as coisas
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: co-localizado (*.test) (564), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (16), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (18), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -301,14 +301,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14304 nós · 38073 arestas · 1021 comunidades · grafo do commit `fa3cda7f`
-- comunidades maiores: Button (329), react (281), card.tsx (252), vitest (195), badge.tsx (194), cn (180), client.ts (161), lucide-react (149), ref_node_fs (135), profilesService.ts (129), App.tsx (125), react-router-dom (111)
+- 14343 nós · 38111 arestas · 1030 comunidades · grafo do commit `0d335821`
+- comunidades maiores: lucide-react (364), button.tsx (290), @testing-library/react (201), vitest (197), react (197), select.tsx (192), date-fns (149), useRBAC (138), cn (119), Pdi.tsx (118), Mentoria.tsx (115), PageShell.tsx (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (37)
-- docs/estado/03-hooks-services-lib.md (32)
+- docs/estado/02-componentes.md (38)
+- docs/estado/03-hooks-services-lib.md (33)
 - src/App.tsx (18)
 - src/components/GlobalSearch.tsx (15)
 - src/components/mobile/MobileBottomNav.tsx (11)
@@ -321,7 +321,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/profilesService.ts (10)
 - src/components/MobileDrawer.tsx (9)
 - src/components/navigation/PageShell.tsx (9)
-- src/pages/Auth.tsx (9)
+- src/components/admin/enps/ENPSSubComponents.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -394,6 +394,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-11 `0d33582` fix(economia): fecha forjas críticas de pontos feitas pelo navegador (#751)
+- 2026-12-11 `23b00c0` docs(estado): revalida vereditos dos lotes A e B contra o codigo e producao (#749)
 - 2026-12-11 `fa3cda7` fix(trails): evita NaN na progressao global quando nao ha trilhas (#750)
 - 2026-12-11 `7bdd0a6` docs(estado): revalida vereditos de segurança e gamificação contra o código atual (#747)
 - 2026-12-11 `83a06e7` chore(docs): revalida vereditos de componentes com evidência de 12/12 (#745)
@@ -407,8 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `668474e` fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT
 - 2026-12-11 `847b411` docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)
 - 2026-12-11 `ccdee3a` fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)
-- 2026-12-11 `2261089` fix(gamificacao): AchievementGrid - cor de brilho valida e tema claro (#732)
-- 2026-12-11 `bb4a51b` fix(admin): round-trip de cor em OrganizationSettings (HSL salvo vira preto ao reabrir) (#731)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

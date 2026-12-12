@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 350,
+ "migrations": 351,
  "seeds": [],
  "avisos": [
-  "19 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "20 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -261,6 +261,7 @@
   "delete_board_trail",
   "delete_external_api_key",
   "detect_long_running_queries",
+  "direct_duels_guarda_cliente",
   "economy_credit",
   "economy_reward_source",
   "enforce_campaign_team_consistency",
@@ -771,6 +772,13 @@
    "evento": "update",
    "tabela": "departments",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "direct_duels_guarda_cliente",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "direct_duels",
+   "funcao": "direct_duels_guarda_cliente"
   },
   {
    "nome": "update_direct_duels_updated_at",
@@ -12251,6 +12259,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "direct_duels_guarda_cliente",
     "update_direct_duels_updated_at"
    ],
    "sem_rls": false,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 39,
+ "total": 41,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -183,6 +183,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-forjas-criticas.sql",
+   "descricao": null,
+   "linhas": 197,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-liga-xp.sql",
    "descricao": null,
    "linhas": 50,
@@ -240,6 +249,15 @@
    "arquivo": "scripts/db-tests/esquema-privilegios.sql",
    "descricao": null,
    "linhas": 60,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/forjas-criticas.sql",
+   "descricao": null,
+   "linhas": 354,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fa3cda7fc0` · branch `main` · 2026-12-12 01:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d33582123` · branch `main` · 2026-12-12 02:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -754,6 +754,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_card_pack_attendance_streaks | AFTER INSERT OR UPDATE OF CURRENT_STREAK | `attendance_streaks` | `card_pack_hook_attendance_streaks` |  |
 | trg_log_wager_integrity_review_event | AFTER INSERT OR UPDATE | `wager_integrity_reviews` | `log_wager_integrity_review_event` |  |
 | trail_enrollments_progresso_real | BEFORE INSERT OR UPDATE | `trail_enrollments` | `trail_enrollment_progresso_real` |  |
+| direct_duels_guarda_cliente | BEFORE INSERT OR UPDATE | `direct_duels` | `direct_duels_guarda_cliente` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -809,9 +810,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `enforce_campaign_team_consistency` | team_campaign_mismatch | `supabase/migrations/20260727171415_85c57bb0-f886-41ab-bd07-e3a1688256ec.sql` |
 | `spin_lucky_wheel` | Não autenticado | `supabase/migrations/20260727200825_a3b9b0a2-130f-4aee-a611-8b630bd0437a.sql` |
 | `spin_lucky_wheel` | dedupe_key inválida | `supabase/migrations/20260727200825_a3b9b0a2-130f-4aee-a611-8b630bd0437a.sql` |
-| `grant_scratch_card` | Não autenticado | `supabase/migrations/20260727221231_aacc3a8b-99f9-4836-85f0-f639d99184f1.sql` |
-| `grant_scratch_card` | origem inválida | `supabase/migrations/20260727221231_aacc3a8b-99f9-4836-85f0-f639d99184f1.sql` |
-| `grant_scratch_card` | referência de origem muito longa | `supabase/migrations/20260727221231_aacc3a8b-99f9-4836-85f0-f639d99184f1.sql` |
 | `reveal_scratch_card` | Não autenticado | `supabase/migrations/20260727221231_aacc3a8b-99f9-4836-85f0-f639d99184f1.sql` |
 | `validate_department_war` | O titulo da guerra deve ter ao menos 3 caracteres | `supabase/migrations/20260727231219_b4770959-c004-447c-b266-91453472af70.sql` |
 | `validate_department_war` | O titulo da guerra deve ter no maximo 120 caracteres | `supabase/migrations/20260727231219_b4770959-c004-447c-b266-91453472af70.sql` |
@@ -869,7 +867,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_or_create_bingo_card` | Não autenticado | `supabase/migrations/20260806232000_bingo_rpcs_only.sql` |
 | `sync_bingo_card` | Não autenticado | `supabase/migrations/20260806232000_bingo_rpcs_only.sql` |
 | `start_memory_session` | Não autenticado | `supabase/migrations/20260806233000_memory_rpcs_only.sql` |
-| `finish_memory_session` | Não autenticado | `supabase/migrations/20260806233000_memory_rpcs_only.sql` |
 | `get_memory_leaderboard` | Não autenticado | `supabase/migrations/20260806233000_memory_rpcs_only.sql` |
 | `advance_board_trail` | Autenticação obrigatória | `supabase/migrations/20260807010000_board_trail_rpcs.sql` |
 | `advance_board_trail` | Chave de idempotência inválida | `supabase/migrations/20260807010000_board_trail_rpcs.sql` |
@@ -1002,6 +999,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_league_weekly_xp` | add_league_weekly_xp: so o proprio usuario ou admin | `supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql` |
 | `unlock_achievement_secure` | sessao expirada | `supabase/migrations/20261243010000_conquista_desbloqueada_no_servidor.sql` |
 | `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
+| `direct_duels_guarda_cliente` | so o proprio usuario desafia | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `direct_duels_guarda_cliente` | oponente invalido | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `direct_duels_guarda_cliente` | duracao do duelo fora de 1 a 168 horas | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `direct_duels_guarda_cliente` | so o oponente aceita o duelo | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `direct_duels_guarda_cliente` | mudanca de status % -> % so pelo servidor | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `finish_memory_session` | Não autenticado | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `grant_scratch_card` | Não autenticado | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `grant_scratch_card` | origem inválida | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `grant_scratch_card` | raspadinha desta origem só é concedida pelo servidor | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `grant_scratch_card` | referência de origem inválida | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
+| `grant_scratch_card` | módulo não concluído | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3507,6 +3515,7 @@ _nenhum item encontrado_
 | `AND k.created_at >= now() - interval '7 days';` | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `v_fim := v_inicio + interval '7 days';` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
 | `when p_cadence = 'weekly' then (date_trunc('week', (now() at time zone 'America/Sao_Paulo')) + interval '6 days')::date` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
+| `v_fim := v_inicio + interval '7 days';` | `supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql` |
 
 ### H.3 Limites de paginação
 

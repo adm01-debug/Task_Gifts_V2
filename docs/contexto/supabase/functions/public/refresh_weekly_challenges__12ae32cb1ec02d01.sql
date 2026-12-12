@@ -32,6 +32,13 @@ begin
     return jsonb_build_object('success', true, 'created', 0, 'reason', 'already_active');
   end if;
 
+  if exists (
+    select 1 from public.user_challenges uc
+     where uc.user_id = v_user and uc.created_at >= v_inicio
+  ) then
+    return jsonb_build_object('success', true, 'created', 0, 'reason', 'already_drawn_this_week');
+  end if;
+
   foreach v_dif in array array['easy', 'medium', 'hard'] loop
     select * into v_tpl
       from public.challenge_templates ct

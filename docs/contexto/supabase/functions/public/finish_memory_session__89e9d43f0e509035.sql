@@ -13,8 +13,12 @@ DECLARE
   v_perfect_bonus INTEGER := 50;
   v_coins INTEGER := 0;
   v_xp INTEGER := 0;
+  v_daily_limit CONSTANT INTEGER := 3;
+  v_rewarded_today INTEGER := 0;
 BEGIN
   IF v_user IS NULL THEN RAISE EXCEPTION 'Não autenticado'; END IF;
+
+  PERFORM pg_advisory_xact_lock(hashtext('memory_finish:' || v_user::text));
 
   SELECT * INTO v_session FROM public.memory_sessions
    WHERE id = p_session_id AND user_id = v_user FOR UPDATE;
@@ -24,7 +28,14 @@ BEGIN
   v_duration_ms := GREATEST(0, (EXTRACT(EPOCH FROM (now() - v_session.created_at)) * 1000)::int);
   v_perfect := (p_matched_pairs = v_session.pairs_total);
 
-  IF p_matched_pairs >= 1 THEN
+  SELECT count(*) INTO v_rewarded_today
+    FROM public.memory_sessions ms
+   WHERE ms.user_id = v_user
+     AND ms.status = 'finished'
+     AND (ms.finished_at AT TIME ZONE 'utc')::date = (now() AT TIME ZONE 'utc')::date
+     AND (ms.coins_awarded > 0 OR ms.xp_awarded > 0);
+
+  IF p_matched_pairs >= 1 AND v_rewarded_today < v_daily_limit THEN
     v_coins := v_base_coins + (LEAST(p_matched_pairs, v_session.pairs_total) * 5);
     IF v_perfect AND p_moves <= v_session.pairs_total * 2 THEN
       v_coins := v_coins + v_perfect_bonus;
@@ -55,7 +66,8 @@ BEGIN
     'duration_ms', v_duration_ms,
     'coins_awarded', v_coins,
     'xp_awarded', v_xp,
-    'perfect', v_perfect
+    'perfect', v_perfect,
+    'daily_limit_reached', v_rewarded_today >= v_daily_limit
   );
 END;
 $function$
