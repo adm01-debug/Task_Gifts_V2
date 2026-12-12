@@ -77,4 +77,10 @@ GRANT EXECUTE ON FUNCTION public.skip_onboarding() TO authenticated, service_rol
 GRANT EXECUTE ON FUNCTION public.start_trail_module(uuid) TO authenticated, service_role;
 GRANT EXECUTE ON FUNCTION public.sync_trail_progress(uuid) TO authenticated, service_role;
 
+-- APLICADA EM PRODUCAO em 2026-12-12 (Management API, HTTP 201).
+-- Verificacao pos-aplicacao em `pg_proc.proacl`:
+--   is_ip_whitelisted(inet) | postgres=X, service_role=X
+--   is_ip_blocked(inet)     | postgres=X, service_role=X
+--   log_ip_access(...)      | postgres=X, authenticated=X, service_role=X
+-- 0 das 17 funcoes de sessao ainda tem `anon=X`; as 17 mantem `authenticated=X`.
 NOTIFY pgrst, 'reload schema';

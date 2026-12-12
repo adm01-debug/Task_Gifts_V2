@@ -294,7 +294,7 @@ Impacto: com a anon key publicada no bundle, qualquer visitante testava se um IP
 que a policy de `ip_whitelist` esconde atrás de `has_role`) e forjava linhas em `ip_access_logs`. Nulo hoje
 (`ip_whitelist` = 0 linhas), real no dia em que o primeiro IP for cadastrado.
 
-Correção: `supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql`.
+Correção: `supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql` — **aplicada em produção em 2026-12-12** (PR #752). Conferido no catálogo depois da aplicação: `is_ip_whitelisted` e `is_ip_blocked` ficaram só com `postgres`/`service_role`; `log_ip_access` mantém `authenticated` (a decisão de acesso roda na edge com service role) e perdeu `anon`; nas 17 funções de sessão, **0** ainda têm `anon=X` e todas mantêm `authenticated=X`.
 
 ## 6. O que sobreviveu ao ataque
 
