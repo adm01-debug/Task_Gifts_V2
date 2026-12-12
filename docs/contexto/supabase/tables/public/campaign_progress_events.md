@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -48,16 +48,6 @@
 
 ## Policies (RLS)
 
-### `campaign_events_insert_self_or_admin`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
-
 ### `campaign_events_select_authenticated`
 
 | campo | valor |
@@ -78,5 +68,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

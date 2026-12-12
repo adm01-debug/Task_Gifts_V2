@@ -85,11 +85,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.boss_battles | boss_battles_user_select | SELECT | PERMISSIVE | authenticated | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.boss_win_rate_goals | boss_win_rate_goals_admin_all | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.boss_win_rate_goals | boss_win_rate_goals_select | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.campaign_participants | participants_delete_admin | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.campaign_participants | participants_insert_self_or_admin | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.campaign_participants | participants_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.campaign_participants | participants_update_self_or_admin | UPDATE | PERMISSIVE | authenticated | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
-| public.campaign_progress_events | campaign_events_insert_self_or_admin | INSERT | PERMISSIVE | authenticated |  | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.campaign_progress_events | campaign_events_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.campaign_result_imports | campaign_imports_admin_all | ALL | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
 | public.campaign_result_imports | campaign_imports_creator_select | SELECT | PERMISSIVE | authenticated | `(created_by = auth.uid())` |  |
@@ -294,8 +290,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.memory_pairs | memory_pairs_user_select | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.memory_sessions | memory_sessions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.memory_sessions | memory_sessions_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
-| public.mentorship_mission_progress | Users can insert progress for their pairs | INSERT | PERMISSIVE | public |  | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |
-| public.mentorship_mission_progress | Users can update their pair progress | UPDATE | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |  |
 | public.mentorship_mission_progress | Users can view their pair progress | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM mentorship_pairs mp   WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))` |  |
 | public.mentorship_missions | Admins can manage missions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.mentorship_missions | Everyone can view active missions | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |

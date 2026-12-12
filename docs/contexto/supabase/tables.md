@@ -42,8 +42,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.boss_battle_rewards](tables/public/boss_battle_rewards.md) | table | sim | 2 | 8 | não |  |
 | [public.boss_battles](tables/public/boss_battles.md) | table | sim | 2 | 20 | não |  |
 | [public.boss_win_rate_goals](tables/public/boss_win_rate_goals.md) | table | sim | 2 | 9 | não |  |
-| [public.campaign_participants](tables/public/campaign_participants.md) | table | sim | 4 | 14 | não |  |
-| [public.campaign_progress_events](tables/public/campaign_progress_events.md) | table | sim | 2 | 10 | não |  |
+| [public.campaign_participants](tables/public/campaign_participants.md) | table | sim | 1 | 14 | não |  |
+| [public.campaign_progress_events](tables/public/campaign_progress_events.md) | table | sim | 1 | 10 | não |  |
 | [public.campaign_result_imports](tables/public/campaign_result_imports.md) | table | sim | 2 | 18 | não |  |
 | [public.campaign_result_rows](tables/public/campaign_result_rows.md) | table | sim | 1 | 15 | não |  |
 | [public.campaign_team_members](tables/public/campaign_team_members.md) | table | sim | 2 | 5 | não |  |
@@ -135,7 +135,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.memory_decks](tables/public/memory_decks.md) | table | sim | 2 | 8 | não |  |
 | [public.memory_pairs](tables/public/memory_pairs.md) | table | sim | 2 | 6 | não |  |
 | [public.memory_sessions](tables/public/memory_sessions.md) | table | sim | 2 | 15 | não |  |
-| [public.mentorship_mission_progress](tables/public/mentorship_mission_progress.md) | table | sim | 3 | 10 | não |  |
+| [public.mentorship_mission_progress](tables/public/mentorship_mission_progress.md) | table | sim | 1 | 10 | não |  |
 | [public.mentorship_missions](tables/public/mentorship_missions.md) | table | sim | 2 | 11 | não |  |
 | [public.mentorship_pairs](tables/public/mentorship_pairs.md) | table | sim | 3 | 10 | não |  |
 | [public.mentorship_requests](tables/public/mentorship_requests.md) | table | sim | 3 | 8 | não |  |
@@ -234,7 +234,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 4 | não |  |
 | [public.user_seasonal_progress](tables/public/user_seasonal_progress.md) | table | sim | 2 | 8 | não |  |
 | [public.user_titles](tables/public/user_titles.md) | table | sim | 2 | 6 | não |  |
-| [public.user_two_factor](tables/public/user_two_factor.md) | table | sim | 3 | 8 | não |  |
+| [public.user_two_factor](tables/public/user_two_factor.md) | table | sim | 3 | 12 | não |  |
 | [public.ux_events](tables/public/ux_events.md) | table | sim | 3 | 10 | não | Evento de navegacao do front (page_view por rota). Escrita em lote pelo hook useRouteTelemetry; leitura na aba Navegacao de /admin/telemetria. |
 | [public.ux_feedback](tables/public/ux_feedback.md) | table | sim | 3 | 8 | não |  |
 | [public.ux_flow_events](tables/public/ux_flow_events.md) | table | sim | 3 | 9 | não | Funil de fluxos (etapa 199). Nenhuma PII: so flow/phase/step/sessao/viewport. Abandono e calculado no relatorio (timeout 30 min), nunca no cliente. |

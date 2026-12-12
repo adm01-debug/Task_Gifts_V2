@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -33789,6 +33789,58 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "SHA-256 (hex) dos códigos de recuperação. Consumido uma vez por uso; o texto claro só é devolvido no setup.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recovery_codes_hashed",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "user_two_factor",
+        "type": "text[]"
+      },
+      {
+        "comment": "Tentativas de código inválidas desde o último sucesso. 5 falhas travam por 15 minutos.",
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "failed_attempts",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "user_two_factor",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "locked_until",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "user_two_factor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Último código válido apresentado. Desativar o 2FA exige um código válido nos 5 minutos anteriores.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_verified_at",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "user_two_factor",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "nextval('ux_events_id_seq'::regclass)",
         "generated": null,
@@ -52590,6 +52642,38 @@
     "foreign_servers": [],
     "functions": [
       {
+        "args": "p_secret text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public._totp_code"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2b291273487e717a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_base32_decode",
+        "owner": "postgres",
+        "returns": "bytea",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_rarity text",
         "callers": {
           "code": [
@@ -52976,6 +53060,134 @@
         "volatility": "stable"
       },
       {
+        "args": "p_secret text, p_counter bigint",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public._totp_validate"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0699934529d8b204",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_totp_code",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_secret text, p_code text, p_window integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public._two_factor_consume"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "908b7ebb430fae94",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_totp_validate",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_uid uuid, p_code text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.two_factor_confirm_setup",
+            "public.two_factor_disable",
+            "public.two_factor_verify"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "53d6662322ad91e3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_two_factor_consume",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_campaign_id uuid, p_target numeric",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "00a1c148c5d2f8c1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "accept_campaign_goal",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid, p_key text",
         "callers": {
           "code": [
@@ -53344,7 +53556,7 @@
         ],
         "definition": null,
         "definition_sha": "5eb4e3aa477b6d01",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -54190,6 +54402,36 @@
         "name": "boss_phase_alert_hook",
         "owner": "postgres",
         "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_campaign_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b2dc1527df90a041",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "bulk_enroll_campaign",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -55901,6 +56143,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_campaign_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "5ac746a1c61d8ddb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "decline_campaign_goal",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_trail_id uuid",
         "callers": {
           "code": [
@@ -56062,6 +56334,8 @@
             "public.claim_seasonal_reward",
             "public.complete_quest_assignment",
             "public.give_kudos",
+            "public.log_campaign_progress",
+            "public.mark_mentorship_mission_part",
             "public.settle_duel"
           ],
           "triggers": [],
@@ -56118,7 +56392,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "610f723f48799f53",
+        "definition_sha": "a3952379007271d6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60040,7 +60314,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 153,
+          "code_total_files": 154,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -60050,6 +60324,7 @@
             "public.add_league_weekly_xp",
             "public.apply_campaign_import",
             "public.auto_promote_expired_webhook_secrets",
+            "public.bulk_enroll_campaign",
             "public.bulk_rotate_webhook_secrets",
             "public.can_handle_opinion",
             "public.cancel_auction",
@@ -60097,10 +60372,13 @@
             "public.list_stuck_board_players",
             "public.list_tournaments",
             "public.list_wager_questions",
+            "public.log_campaign_progress",
             "public.log_runbook_step",
             "public.pode_revisar_reset_senha",
             "public.promote_webhook_secret",
             "public.publish_auction",
+            "public.rbac_set_role_permissions",
+            "public.rbac_set_user_roles",
             "public.report_tournament_match",
             "public.request_password_reset",
             "public.requeue_push_outbox",
@@ -60538,9 +60816,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60552,7 +60834,7 @@
         ],
         "definition": null,
         "definition_sha": "b2f8d89a71eab2bf",
-        "execute_api_roles": "anon, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -60577,9 +60859,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60591,7 +60877,7 @@
         ],
         "definition": null,
         "definition_sha": "5568dabb3e5fac94",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -60906,6 +61192,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_campaign_id uuid, p_delta numeric, p_user_id uuid, p_source text, p_reference_id uuid, p_note text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "185bd0c380747be1",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "log_campaign_progress",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text",
         "callers": {
           "code": [
@@ -60951,9 +61267,13 @@
             {
               "file": "supabase/migrations/20260711153125_3080af6a-d23d-4b9b-ba1f-02dba6d44dd4.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60965,7 +61285,7 @@
         ],
         "definition": null,
         "definition_sha": "46f131cf684c8816",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -61351,6 +61671,36 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_pair_id uuid, p_mission_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "49d12f05eaea29c5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mark_mentorship_mission_part",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_cadence text",
@@ -62020,6 +62370,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_role_id uuid, p_permission_ids uuid[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6025cfc8b1b4326b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "rbac_set_role_permissions",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user_id uuid, p_roles app_role[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "fd43b67766c1890b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "rbac_set_user_roles",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_campaign_id uuid",
         "callers": {
           "code": [
@@ -62077,6 +62487,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.log_campaign_progress",
             "public.recalc_campaign_progress"
           ],
           "triggers": [],
@@ -62626,7 +63037,7 @@
         ],
         "definition": null,
         "definition_sha": "47628c0f48fa348d",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -64618,6 +65029,156 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e0dda22b68003832",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "two_factor_begin_setup",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_code text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "fbb6d25ba3244e2a",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "two_factor_confirm_setup",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_code text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "6d78f2ffdb889182",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "two_factor_disable",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "d545702388c1cf26",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "two_factor_status",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_code text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "af223203a806db15",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "two_factor_verify",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_max_hours integer, p_trail_id uuid",
         "callers": {
           "code": [
@@ -65836,6 +66397,48 @@
           "table": "profiles"
         },
         {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_two_factor"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_two_factor"
+        },
+        {
+          "column": "is_enabled",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_two_factor"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_two_factor"
+        },
+        {
+          "column": "user_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_two_factor"
+        },
+        {
+          "column": "verified_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "user_two_factor"
+        },
+        {
           "column": "base_multiplier",
           "grantee": "authenticated",
           "privileges": "SELECT",
@@ -66666,7 +67269,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "campaign_participants"
         },
@@ -66678,7 +67281,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "campaign_progress_events"
         },
@@ -67884,7 +68487,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "mentorship_mission_progress"
         },
@@ -69159,12 +69762,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "user_titles"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
-          "schema": "public",
-          "table": "user_two_factor"
         },
         {
           "grantee": "service_role",
@@ -81425,30 +82022,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.campaign_participants.participants_delete_admin",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.campaign_participants.participants_insert_self_or_admin",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.campaign_participants.participants_update_self_or_admin",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.campaign_progress_events.campaign_events_insert_self_or_admin",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.campaign_result_imports.campaign_imports_admin_all",
         "severity": "BAIXA"
       },
@@ -82506,18 +83079,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.memory_sessions.memory_sessions_user_select",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.mentorship_mission_progress.Users can insert progress for their pairs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.mentorship_mission_progress.Users can update their pair progress",
         "severity": "BAIXA"
       },
       {
@@ -83951,25 +84512,7 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.is_ip_blocked(p_ip_address inet)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.is_ip_whitelisted(p_ip_address inet)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.log_geo_access(p_ip_address inet, p_country_code character varying, p_country_name character varying, p_user_id uuid, p_was_allowed boolean, p_reason text, p_user_agent text, p_endpoint text)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.log_ip_access(p_ip_address inet, p_user_id uuid, p_endpoint text, p_was_allowed boolean, p_reason text, p_user_agent text)",
         "severity": "INFO"
       },
       {
@@ -85815,6 +86358,12 @@
         "version": "20261248000000"
       },
       {
+        "name": "revoga_execute_anon_funcoes_de_sessao",
+        "statements": 41,
+        "statements_sha": "45e22f816a64be9d",
+        "version": "20261249000000"
+      },
+      {
         "name": "fecha_forjas_criticas_da_economia",
         "statements": null,
         "version": "20261256000000"
@@ -86788,30 +87337,6 @@
         "with_check": null
       },
       {
-        "cmd": "DELETE",
-        "name": "participants_delete_admin",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "campaign_participants",
-        "using": "has_role(auth.uid(), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "participants_insert_self_or_admin",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "campaign_participants",
-        "using": null,
-        "with_check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
-      },
-      {
         "cmd": "SELECT",
         "name": "participants_select_authenticated",
         "permissive": "PERMISSIVE",
@@ -86822,30 +87347,6 @@
         "table": "campaign_participants",
         "using": "true",
         "with_check": null
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "participants_update_self_or_admin",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "campaign_participants",
-        "using": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
-        "with_check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
-      },
-      {
-        "cmd": "INSERT",
-        "name": "campaign_events_insert_self_or_admin",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "campaign_progress_events",
-        "using": null,
-        "with_check": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
       },
       {
         "cmd": "SELECT",
@@ -89293,30 +89794,6 @@
         "schema": "public",
         "table": "memory_sessions",
         "using": "(user_id = auth.uid())",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Users can insert progress for their pairs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "mentorship_mission_progress",
-        "using": null,
-        "with_check": "(EXISTS ( SELECT 1\n   FROM mentorship_pairs mp\n  WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))"
-      },
-      {
-        "cmd": "UPDATE",
-        "name": "Users can update their pair progress",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "mentorship_mission_progress",
-        "using": "(EXISTS ( SELECT 1\n   FROM mentorship_pairs mp\n  WHERE ((mp.id = mentorship_mission_progress.pair_id) AND ((mp.mentor_id = auth.uid()) OR (mp.apprentice_id = auth.uid())))))",
         "with_check": null
       },
       {

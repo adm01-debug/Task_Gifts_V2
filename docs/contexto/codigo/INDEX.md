@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `88fc4fced8aa191faff4ad8c122c1790a798f7a9` (2026-12-12T00:14:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0cbc67490530fe3022de83879be61aa0e5e42a7` (2026-12-12T08:42:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1702), SQL (374), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1702), SQL (375), Markdown (68), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2229 |
+| arquivos_total | 2230 |
 | arquivos_codigo | 1734 |
 | linhas_codigo | 304105 |
 | rotas | 92 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 179 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 352 |
+| migrations | 353 |
 | cron_jobs | 42 |
 | testes | 593 |
 | workflows | 7 |
@@ -301,16 +301,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14401 nós · 38197 arestas · 1038 comunidades · grafo do commit `88fc4fce`
+- 14402 nós · 38197 arestas · 1039 comunidades · grafo do commit `c0cbc674`
 - comunidades maiores: lucide-react (312), react (270), skeleton.tsx (241), select.tsx (208), vitest (199), cn (198), badge.tsx (192), date-fns (153), button.tsx (129), AccessibilityProvider.tsx (103), NotificationCenter.tsx (100), App.tsx (97)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (39)
+- docs/estado/02-componentes.md (40)
 - docs/estado/03-hooks-services-lib.md (33)
 - src/App.tsx (17)
-- src/components/GlobalSearch.tsx (15)
+- src/components/GlobalSearch.tsx (14)
 - src/integrations/supabase/types.ts (11)
 - docs/pendencias/_ordem.md (10)
 - package.json (10)
@@ -394,6 +394,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `c0cbc67` security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)
 - 2026-12-12 `88fc4fc` fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)
 - 2026-12-11 `e570b96` security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)
 - 2026-12-11 `5ecacb5` chore(docs): remove contrato obsoleto da API externa removida (#754)
@@ -408,7 +409,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `a44b5d8` fix(ui): bg-card/bg-popover + alertas gestor 24h + notification dot + a11y + admin-alerts + AnimatedCoins + PullToRefres
 - 2026-12-11 `fd4191f` fix(quiz): ranking diario filtra so magic_cards; bg-card substitui hex fixo no shop
 - 2026-12-11 `784c432` fix(dashboard): substitui strings placeholder em AnalyticsWidget e corrige docs
-- 2026-12-11 `df75118` fix(seguranca): restricao de papel em send-campaign-push, ai-course-builder e generate-quiz-questions
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

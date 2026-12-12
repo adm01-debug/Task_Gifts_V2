@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "88fc4fced8aa191faff4ad8c122c1790a798f7a9",
+  "commit": "c0cbc67490530fe3022de83879be61aa0e5e42a7",
   "branch": "main",
-  "data_commit": "2026-12-12T00:14:29-03:00",
+  "data_commit": "2026-12-12T08:42:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0cbc67",
+    "data": "2026-12-12",
+    "assunto": "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)"
+   },
    {
     "sha": "88fc4fc",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "c0a7cf1",
     "data": "2026-12-11",
     "assunto": "fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)"
-   },
-   {
-    "sha": "0b22ece",
-    "data": "2026-12-11",
-    "assunto": "docs(estado): risca achado do IpAccessGuard, ja confirmado resolvido"
    }
   ],
-  "arquivos_mudados_7d": 2282,
+  "arquivos_mudados_7d": 976,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/components/mobile",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2229,
+  "arquivos_total": 2230,
   "arquivos_codigo": 1734,
   "linhas_codigo": 304105,
   "rotas": 92,
@@ -322,7 +322,7 @@
   "hooks": 179,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 352,
+  "migrations": 353,
   "cron_jobs": 42,
   "testes": 593,
   "workflows": 7,

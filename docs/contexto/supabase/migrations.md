@@ -354,5 +354,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261246010000 | [lucky_drop_catalogo_privado](migrations/20261246010000_lucky_drop_catalogo_privado.sql) | 0 |
 | 20261247000000 | [conquista_rpc_so_do_proprio_usuario](migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql) | 0 |
 | 20261248000000 | [audit_logs_grant_insert](migrations/20261248000000_audit_logs_grant_insert.sql) | 1 |
+| 20261249000000 | [revoga_execute_anon_funcoes_de_sessao](migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql) | 41 |
 | 20261256000000 | [fecha_forjas_criticas_da_economia](migrations/20261256000000_fecha_forjas_criticas_da_economia.sql) | 0 |
 | 20261257000000 | [segunda_leva_seguranca](migrations/20261257000000_segunda_leva_seguranca.sql) | 35 |

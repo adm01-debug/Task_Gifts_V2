@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)",
    "fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)",
    "security: segunda leva — reset de senha por hierarquia, gabaritos fechados e lockout sem anon (#755)",
    "chore(docs): remove contrato obsoleto da API externa removida (#754)",
-   "fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)",
-   "fix(economia): fecha forjas críticas de pontos feitas pelo navegador (#751)"
+   "fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

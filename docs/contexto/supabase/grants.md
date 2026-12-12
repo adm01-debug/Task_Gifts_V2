@@ -84,9 +84,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.boss_battles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.boss_win_rate_goals | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.boss_win_rate_goals | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.campaign_participants | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.campaign_participants | authenticated | SELECT |
 | public.campaign_participants | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.campaign_progress_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.campaign_progress_events | authenticated | SELECT |
 | public.campaign_progress_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.campaign_result_imports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.campaign_result_imports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -287,7 +287,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.memory_pairs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.memory_sessions | authenticated | SELECT |
 | public.memory_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.mentorship_mission_progress | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.mentorship_mission_progress | authenticated | SELECT |
 | public.mentorship_mission_progress | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.mentorship_missions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.mentorship_missions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -500,7 +500,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_seasonal_progress | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_titles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_titles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.user_two_factor | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_two_factor | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ux_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.ux_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -577,6 +576,12 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.profiles.tour_completed | authenticated | SELECT, UPDATE |
 | public.profiles.updated_at | authenticated | SELECT |
 | public.profiles.xp | authenticated | SELECT |
+| public.user_two_factor.created_at | authenticated | SELECT |
+| public.user_two_factor.id | authenticated | SELECT |
+| public.user_two_factor.is_enabled | authenticated | SELECT |
+| public.user_two_factor.updated_at | authenticated | SELECT |
+| public.user_two_factor.user_id | authenticated | SELECT |
+| public.user_two_factor.verified_at | authenticated | SELECT |
 | public.wager_questions.base_multiplier | authenticated | SELECT |
 | public.wager_questions.created_at | authenticated | SELECT |
 | public.wager_questions.created_by | authenticated | SELECT |

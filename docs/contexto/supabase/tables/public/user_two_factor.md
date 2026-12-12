@@ -24,6 +24,10 @@
 | 6 | `verified_at` | `timestamp with time zone` | sim |  |  |  |
 | 7 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 8 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 9 | `recovery_codes_hashed` | `text[]` | sim |  |  | SHA-256 (hex) dos códigos de recuperação. Consumido uma vez por uso; o texto claro só é devolvido no setup. |
+| 10 | `failed_attempts` | `integer` | não | `0` |  | Tentativas de código inválidas desde o último sucesso. 5 falhas travam por 15 minutos. |
+| 11 | `locked_until` | `timestamp with time zone` | sim |  |  |  |
+| 12 | `last_verified_at` | `timestamp with time zone` | sim |  |  | Último código válido apresentado. Desativar o 2FA exige um código válido nos 5 minutos anteriores. |
 
 
 ## Constraints
@@ -87,5 +91,16 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| created_at | authenticated | SELECT |
+| id | authenticated | SELECT |
+| is_enabled | authenticated | SELECT |
+| updated_at | authenticated | SELECT |
+| user_id | authenticated | SELECT |
+| verified_at | authenticated | SELECT |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "88fc4fced8aa191faff4ad8c122c1790a798f7a9",
+  "sha": "c0cbc67490530fe3022de83879be61aa0e5e42a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 03:25 UTC",
-  "files_total": 2240,
-  "code_files": 2114,
-  "code_lines": 357349
+  "generated_at": "2026-12-12 11:51 UTC",
+  "files_total": 2241,
+  "code_files": 2115,
+  "code_lines": 357436
  },
  "version": "1.3.2",
- "facts_hash": "d3e0a679c9f44837",
+ "facts_hash": "42ccb53b50ce283a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 873,
    ".tsx": 831,
-   ".sql": 374,
+   ".sql": 375,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -38416,6 +38416,7 @@
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
    "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
+   "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
    "supabase/tests/climate/assertions.sql",
@@ -48942,6 +48943,326 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_mission",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_seasonal_challenge",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "claim_onboarding_step_reward",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_onboarding_step",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_trail_module",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "enroll_in_trail",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "ensure_mission_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "ensure_onboarding_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "guard_engagement_answer_assignment",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "init_onboarding_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "open_mission_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_weekly_challenges",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "skip_onboarding",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "start_trail_module",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sync_trail_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_mission",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_seasonal_challenge",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_onboarding_step_reward",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "complete_onboarding_step",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "complete_trail_module",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enroll_in_trail",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ensure_mission_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ensure_onboarding_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "guard_engagement_answer_assignment",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "init_onboarding_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "open_mission_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_weekly_challenges",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "skip_onboarding",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "start_trail_module",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sync_trail_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "apply_task_penalty",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -59207,8 +59528,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 352,
-   "lines": 48166,
+   "files": 353,
+   "lines": 48253,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -136731,6 +137052,7 @@
    "supabase/migrations/20261238060000_duelos_encerrados_no_servidor.sql",
    "supabase/migrations/20261246010000_lucky_drop_catalogo_privado.sql",
    "supabase/migrations/20261247000000_conquista_rpc_so_do_proprio_usuario.sql",
+   "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
   ],
@@ -147312,6 +147634,326 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_whitelisted",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "is_ip_blocked",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "log_ip_access",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_mission",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_seasonal_challenge",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "claim_onboarding_step_reward",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_onboarding_step",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_trail_module",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "enroll_in_trail",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "ensure_mission_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "ensure_onboarding_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "guard_engagement_answer_assignment",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "init_onboarding_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "open_mission_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "refresh_weekly_challenges",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "skip_onboarding",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "start_trail_module",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "sync_trail_progress",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_mission",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_seasonal_challenge",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_onboarding_step_reward",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "complete_onboarding_step",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "complete_trail_module",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enroll_in_trail",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ensure_mission_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ensure_onboarding_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "guard_engagement_answer_assignment",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "init_onboarding_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "open_mission_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "refresh_weekly_challenges",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "skip_onboarding",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "start_trail_module",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sync_trail_progress",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
    },
    {
     "kind": "revoke",
@@ -197606,6 +198248,11 @@
    "path": "supabase/migrations/20261248000000_audit_logs_grant_insert.sql",
    "lines": 7
   },
+  "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql": {
+   "path": "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+   "lines": 87,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql": {
    "path": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
    "lines": 368,
@@ -197743,10 +198390,21 @@
   }
  },
  "git": {
-  "sha": "88fc4fced8aa191faff4ad8c122c1790a798f7a9",
+  "sha": "c0cbc67490530fe3022de83879be61aa0e5e42a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c0cbc67",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "security(db): revoga execute anon do oraculo de IP e das funcoes de sessao (#752)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "docs/estado/09-validacao-e-errata.md",
+     "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql"
+    ]
+   },
    {
     "sha": "88fc4fc",
     "date": "2026-12-12",
@@ -198090,26 +198748,20 @@
      "src/components/quiz/QuestionFormDialog.tsx",
      "src/test/questionFormDialogDepartamento.test.tsx"
     ]
-   },
-   {
-    "sha": "72f6eb1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): corrige achado de colisao de service workers (ja resolvido) (#723)",
-    "files": [
-     "docs/estado/06-integracoes.md",
-     "docs/estado/09-validacao-e-errata.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    16
+    17
    ],
    [
     "docs/estado/05-edge-functions.md",
     3
+   ],
+   [
+    "docs/estado/09-validacao-e-errata.md",
+    2
    ],
    [
     "scripts/db-tests/README.md",
@@ -198120,12 +198772,8 @@
     2
    ],
    [
-    "docs/estado/06-integracoes.md",
-    2
-   ],
-   [
-    "docs/estado/09-validacao-e-errata.md",
-    2
+    "supabase/migrations/20261249000000_revoga_execute_anon_funcoes_de_sessao.sql",
+    1
    ],
    [
     "src/components/security/SecurityOverviewTab.tsx",

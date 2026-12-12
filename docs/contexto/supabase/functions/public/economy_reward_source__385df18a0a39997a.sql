@@ -117,8 +117,24 @@ begin
        where te.id::text = p_source_id
          and te.user_id = auth.uid()
          and te.completed_at is not null;
+  ELSIF p_kind = 'mentoring_part' THEN
+    -- Fato: o proprio lado (mentor ou mentorado) concluiu a sua parte da missao.
+    -- `p_source_id` carrega o papel: '<progress_id>:mentor' ou '<progress_id>:apprentice'.
+    RETURN QUERY
+      SELECT 'mentoring_part'::text,
+             CASE WHEN split_part(p_source_id, ':', 2) = 'mentor' THEN mp.mentor_id ELSE mp.apprentice_id END,
+             mm.xp_reward,
+             mm.coin_reward
+        FROM public.mentorship_mission_progress p
+        JOIN public.mentorship_pairs mp ON mp.id = p.pair_id
+        JOIN public.mentorship_missions mm ON mm.id = p.mission_id
+       WHERE p.id::text = split_part(p_source_id, ':', 1)
+         AND CASE WHEN split_part(p_source_id, ':', 2) = 'mentor'
+                  THEN p.completed_by_mentor AND auth.uid() = mp.mentor_id
+                  ELSE p.completed_by_apprentice AND auth.uid() = mp.apprentice_id
+             END;
   else
     raise exception 'evento de economia desconhecido: %', p_kind
-      using hint = 'use achiev, seasonal, quest, mission, checkin, kudos, duel, onboard, trail ou trail_finish';
+      using hint = 'use achiev, seasonal, quest, mission, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
   end if;
 end $function$
