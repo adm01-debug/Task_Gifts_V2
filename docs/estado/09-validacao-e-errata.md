@@ -86,39 +86,58 @@ Isto **fortalece** o achado original sobre fail-open do HIBP: não é degradaç�
 permanente por configuração.
 
 > **ERRATA (2026-11-24).** A CSP acima **não é a efetiva**. `index.html` não contém nenhum `meta` de
-> Content-Security-Policy; a CSP que vale em produção é a de `vercel.json:18`, e ela declara
-> `frame-src https://www.youtube.com` e `connect-src … https://api.pwnedpasswords.com`. Portanto:
-> **os dois primeiros bloqueios desta seção não acontecem em produção** (HIBP e o embed do YouTube), e a
-> métrica de "falha permanente por configuração" não se aplica a eles. O fail-open do HIBP continua sendo
-> uma decisão declarada do código (`authValidations.ts:95-116`, timeout de 4s), não um efeito de CSP.
+> Content-Security-Policy (reconferido em 2026-12-13: `grep -c Content-Security-Policy index.html` = 0);
+> a CSP que vale em produção é a de `vercel.json:79`, e ela declara
+> `frame-src https://www.youtube-nocookie.com` e `connect-src … https://api.pwnedpasswords.com`.
+> **Os dois primeiros bloqueios desta seção não acontecem em produção**: o HIBP é alcançável
+> (`authValidations.ts:134`) e o embed do YouTube usa exatamente o host liberado
+> (`ModuleViewer.tsx:136` monta `https://www.youtube-nocookie.com/embed/...`, e `:120` só reconhece
+> `youtube.com`, `m.youtube.com` e `youtube-nocookie.com`). A métrica de "falha permanente por
+> configuração" não se aplica a eles; o fail-open do HIBP continua sendo uma decisão declarada do
+> código (`authValidations.ts:135-156`, timeout de 4s), não um efeito de CSP.
 >
 > **O terceiro item continua valendo, com outro alcance.** A CSP de produção restringe `media-src` a
 > `'self' blob: https://*.supabase.co`, e o editor de trilhas aceita URL HTTP(S) de qualquer domínio
-> (`src/lib/trailAuthoring.ts:68-82`), que o player usa direto (`src/components/lms/ModuleViewer.tsx:128-133`).
-> Vídeo hospedado fora de `*.supabase.co` é bloqueado de fato — não por "faltar `media-src`" (a diretiva
-> existe), mas porque a allowlist não cobre o domínio escolhido.
+> (`src/lib/trailAuthoring.ts:74-84` → `isSafeMediaUrl`), que o player usa direto
+> (`src/components/lms/ModuleViewer.tsx:176-181`, `<video src={videoUrl}>`). Vídeo hospedado fora de
+> `*.supabase.co` é bloqueado de fato — não por "faltar `media-src`" (a diretiva existe), mas porque a
+> allowlist não cobre o domínio escolhido. **Revalidado 2026-12-13.**
 
 ### 3.2 Três lockfiles versionados, sem `packageManager`
 
-`bun.lock` (349 KB), `bun.lockb` (199 KB) e `package-lock.json` (615 KB) coexistem; `package.json`
-não declara `packageManager`. O CI (quando rodar) usa `bun install`, então o `package-lock.json` é
-decorativo e divergente — o pior caso relatado é `@sentry/core` 10.53.1 (bun) contra 7.120.4 (npm).
-Quem instalar com `npm` monta uma árvore diferente da que o CI monta.
+`bun.lock` (349 KB), `bun.lockb` (199 KB) e `package-lock.json` (615 KB) coexistiam; `package.json`
+não declarava `packageManager`. O CI (quando rodar) usa `bun install`, então o `package-lock.json` era
+decorativo e divergente — o pior caso relatado era `@sentry/core` 10.53.1 (bun) contra 7.120.4 (npm).
+Quem instalasse com `npm` montava uma árvore diferente da que o CI monta.
 
-### 3.3 `docs/api/openapi.yaml`
+> **RESOLVIDO (revalidado 2026-12-13).** Hoje existe **um único** lockfile: `bun.lock` (313.895 bytes).
+> `bun.lockb` e `package-lock.json` não existem mais no repositório, e `package.json:6` declara
+> `"packageManager": "bun@1.4.4"`. Não há mais árvore divergente possível.
 
-39 linhas, título de outro produto ("Dashboard Elite Edge Functions API"), documenta 2 dos 36
-endpoints, e um deles (`/auth-email-hook`) **não existe** em `supabase/functions/`. É o mesmo padrão
-de evidência fabricada que o executivo denuncia — e ficou fora da lista de documentos obsoletos.
+### 3.3 `docs/api/openapi.yaml` — **AINDA ABERTO (revalidado 2026-12-13)**
+
+39 linhas, título de outro produto (`Dashboard Elite Edge Functions API`, linha 3), documenta 2 dos
+**22** endpoints atuais, e um deles (`/auth-email-hook`) **não existe** em `supabase/functions/`
+(`ls supabase/functions | grep -i auth-email` → vazio). É o mesmo padrão de evidência fabricada que o
+executivo denuncia — e ficou fora da lista de documentos obsoletos.
 
 ### 3.4 Bundle e assets (nunca medidos)
 
-- `vite.config.ts:157-164` usa `manualChunks: { ui: ["lucide-react"] }`, nomeando o barril inteiro
-  como entrada de chunk — o que anula o tree-shaking de ~1.500 ícones. `App.tsx:17` importa eager.
-- `public/pwa-192x192.png` pesa **916 KB** (46× o ícone de 512×512) e o `globPatterns` do Workbox o
-  pré-cacheia para todo usuário.
-- `xlsx@0.18.5` está pinado sem caret (`package.json:99`), então o dependabot semanal nunca poderá
+- `vite.config.ts:157-164` usava `manualChunks: { ui: ["lucide-react"] }`, nomeando o barril inteiro
+  como entrada de chunk — o que anulava o tree-shaking de ~1.500 ícones. `App.tsx:17` importava eager.
+- `public/pwa-192x192.png` pesava **916 KB** (46× o ícone de 512×512) e o `globPatterns` do Workbox o
+  pré-cacheava para todo usuário.
+- `xlsx@0.18.5` estava pinado sem caret (`package.json:99`), então o dependabot semanal nunca poderia
   atualizá-lo. Marcado como **indício**: não consultei base de CVE.
+
+> **RESOLVIDO (revalidado 2026-12-13).**
+> - `vite.config.ts:208` hoje usa `manualChunks(id)` como função, casando por **pasta** do pacote e
+>   separando `charts` / `pdf` / `excel` (`:212-214`) — não há mais barril `lucide-react` como chunk
+>   único. `App.tsx:31` importa só `{ Shield }`, não o barril.
+> - `public/pwa-192x192.png` = **37.762 bytes** (0,37 MB, contra 916 KB antes) e
+>   `public/pwa-512x512.png` = 230.790 bytes. O ícone pequeno voltou a ser menor que o grande.
+> - `xlsx` **não está mais em `package.json`** (`grep -n xlsx package.json` → vazio): a dependência foi
+>   removida, o que torna o item do dependabot inaplicável.
 
 ---
 
@@ -155,6 +174,20 @@ agrupamento e leitura em altitude, e a diferença reconcilia exatamente:
 ```
 
 Os percentuais do documento executivo são **% de unidades**, não % de arquivos.
+
+> **ERRATA (2026-12-13) — os denominadores de Edge Functions do §4 estão obsoletos.** Os números da
+> tabela acima e do rollup foram apurados quando `supabase/functions` tinha 36 funções (45 arquivos).
+> A poda posterior deixou **22 funções** (+ `_shared/`), e as 22 deployadas em produção batem 1:1 com
+> os 22 diretórios (`05-edge-functions.md:17`, revalidado via Management API). Consequências:
+> - "18 call sites cobrindo 13 das 36 funções" → hoje há **20** call sites de `await invokeEdgeSafe`
+>   em `src/` sobre **22** funções; o número de funções cobertas precisa ser recontado, não extrapolado.
+> - "18 Edge Functions sem chamador" e "36 unidades de edge" não têm mais base: o universo caiu para 22,
+>   e boa parte das sem chamador de cliente é acionada por `pg_cron`/trigger/webhook (ver
+>   `05-edge-functions.md:16`).
+> - **O rollup de 828 unidades fecha para o snapshot da auditoria, não para o repo de hoje.** O total
+>   atual de arquivos de código é maior (`docs/estado/README.md`), então as % de unidades do executivo
+>   devem ser lidas como retrato datado, não como métrica corrente.
+> Nenhum dos achados materiais de §3 e §5 depende desses denominadores.
 
 ---
 
@@ -204,12 +237,25 @@ mecânicas".
 
 ### 5.4 Bitrix24 "zero chamadores em qualquer camada" — IMPRECISO
 
-As 3 Edge Functions (1.017 linhas) têm zero invocações a partir de `src/` — isso se confirma. Mas
-há superfície viva não mencionada: `src/services/positionsService.ts:451-489` tem 39 linhas de
-métodos Bitrix (`createBitrixTaskScore`, `getBitrixTaskScore`, ambos com 0 chamadores), e existe
-uma **entrada de menu ativa** em `src/components/MobileDrawer.tsx:53` mais breadcrumb em
-`src/components/navigation/GlobalBreadcrumbs.tsx:95` apontando para `/bitrix24` — rota que não
-existe entre as 83. O usuário clica e cai no `NotFound`.
+Na data da auditoria, as 3 Edge Functions (1.017 linhas) tinham zero invocações a partir de `src/` —
+isso se confirmava. Mas havia superfície viva não mencionada: `src/services/positionsService.ts:451-489`
+com 39 linhas de métodos Bitrix (`createBitrixTaskScore`, `getBitrixTaskScore`, ambos com 0 chamadores),
+e uma **entrada de menu ativa** em `src/components/MobileDrawer.tsx:53` mais breadcrumb em
+`src/components/navigation/GlobalBreadcrumbs.tsx:95` apontando para `/bitrix24` — rota que não existia,
+levando o usuário ao `NotFound`.
+
+> **PARCIALMENTE RESOLVIDO (revalidado 2026-12-13).**
+> - As **3 Edge Functions `bitrix24-*` foram podadas**: `supabase/functions` tem 22 diretórios e
+>   nenhum `bitrix24-*`; a produção também não as tem (`05-edge-functions.md:17`).
+> - A **entrada de menu morta foi removida**: `grep -n bitrix24 src/components/MobileDrawer.tsx
+>   src/components/navigation/GlobalBreadcrumbs.tsx` → **0 resultados** em ambos, e `src/App.tsx` não
+>   tem nenhuma rota `/bitrix24`. Não há mais caminho de UI que caia em `NotFound`.
+> - **O que resta é código morto inofensivo:** `positionsService.ts:461,488` (`createBitrixTaskScore`,
+>   `getBitrixTaskScore`) seguem com **0 chamadores** fora do próprio arquivo, e restos de esquema em
+>   `src/integrations/supabase/types.ts:1139,1178,1214` (`bitrix24_sync_mappings`, `bitrix24_tokens`,
+>   `bitrix24_webhook_logs`). Nenhum é referenciado por `src/` — são resíduo de integração abandonada,
+>   não funcionalidade perdida. Registrado como candidato a limpeza, **não apagado** (regra de zero
+>   perda de trabalho).
 
 ### 5.5 Autocontradição interna sobre `Math.random()`
 
