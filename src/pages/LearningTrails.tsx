@@ -203,6 +203,7 @@ export default function LearningTrails() {
                         animate={{ opacity: 1 }} 
                         exit={{ opacity: 0 }} 
                         className="grid gap-6 sm:grid-cols-2"
+                        data-tour="trails-grid"
                       >
                         {filteredTrails.map((trail, index) => {
                           const lockedInfo = getLockedInfo(trail.id);
@@ -212,6 +213,7 @@ export default function LearningTrails() {
                               initial={{ opacity: 0, y: 20 }} 
                               animate={{ opacity: 1, y: 0 }} 
                               transition={{ delay: index * 0.05 }}
+                              data-tour={index === 0 ? "trail-card" : undefined}
                             >
                               <TrailCard 
                                 trail={trail} 
