@@ -20,27 +20,36 @@ const moodEmojis = ["😢", "😕", "😐", "🙂", "😄"];
 const moodLabels = ["Muito mal", "Mal", "Neutro", "Bem", "Muito bem"];
 const moodColors = ["#ef4444", "#f97316", "#eab308", "#84cc16", "#22c55e"];
 
+type PeriodoHumor = "week" | "month" | "quarter";
+
+/** Janela, em dias, que cada opcao do seletor pede as consultas. */
+const DIAS_POR_PERIODO: Record<PeriodoHumor, number> = { week: 7, month: 30, quarter: 90 };
+
 export function MoodAnalytics() {
-  const { moodHistory: weeklyMoods, isLoading, teamStats } = useMoodTracker();
-  const [period, setPeriod] = useState("week");
+  const [period, setPeriod] = useState<PeriodoHumor>("week");
+  const diasDoPeriodo = DIAS_POR_PERIODO[period];
+  const { moodHistory: moodsDoPeriodo, isLoading, teamStats } = useMoodTracker({
+    diasHistorico: diasDoPeriodo,
+    diasEquipe: diasDoPeriodo,
+  });
 
   // Calculate average mood
-  const avgMood = weeklyMoods.length > 0
-    ? weeklyMoods.reduce((sum, m) => sum + m.mood_score, 0) / weeklyMoods.length
+  const avgMood = moodsDoPeriodo.length > 0
+    ? moodsDoPeriodo.reduce((sum, m) => sum + m.mood_score, 0) / moodsDoPeriodo.length
     : 0;
 
   // Calculate mood distribution
   const moodDistribution = [1, 2, 3, 4, 5].map((score) => ({
     score,
-    count: weeklyMoods.filter((m) => m.mood_score === score).length,
-    percentage: weeklyMoods.length > 0
-      ? (weeklyMoods.filter((m) => m.mood_score === score).length / weeklyMoods.length) * 100
+    count: moodsDoPeriodo.filter((m) => m.mood_score === score).length,
+    percentage: moodsDoPeriodo.length > 0
+      ? (moodsDoPeriodo.filter((m) => m.mood_score === score).length / moodsDoPeriodo.length) * 100
       : 0,
   }));
 
   // Calculate trend
-  const recentMoods = weeklyMoods.slice(0, 3);
-  const olderMoods = weeklyMoods.slice(3, 6);
+  const recentMoods = moodsDoPeriodo.slice(0, 3);
+  const olderMoods = moodsDoPeriodo.slice(3, 6);
   const recentAvg = recentMoods.length > 0
     ? recentMoods.reduce((sum, m) => sum + m.mood_score, 0) / recentMoods.length
     : 0;
@@ -64,8 +73,8 @@ export function MoodAnalytics() {
           <h2 className="text-2xl font-bold">Analytics de humor</h2>
           <p className="text-muted-foreground">Acompanhe o bem-estar da equipe</p>
         </div>
-        <Select value={period} onValueChange={setPeriod}>
-          <SelectTrigger className="w-40">
+        <Select value={period} onValueChange={(v) => setPeriod(v as PeriodoHumor)}>
+          <SelectTrigger className="w-40" aria-label="Período da análise de humor">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -137,7 +146,7 @@ export function MoodAnalytics() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground mb-1">Registros</p>
-                  <p className="text-2xl font-bold">{weeklyMoods.length}</p>
+                  <p className="text-2xl font-bold">{moodsDoPeriodo.length}</p>
                 </div>
                 <Calendar className="w-8 h-8 text-primary/20" />
               </div>
@@ -244,7 +253,7 @@ export function MoodAnalytics() {
           <CardDescription>Últimos registros de humor da equipe</CardDescription>
         </CardHeader>
         <CardContent>
-          {weeklyMoods.length === 0 ? (
+          {moodsDoPeriodo.length === 0 ? (
             <EmptyState
               icon={Heart}
               title="Nenhum registro de humor ainda"
@@ -252,7 +261,7 @@ export function MoodAnalytics() {
             />
           ) : (
             <div className="space-y-3">
-              {weeklyMoods.slice(0, 10).map((mood, index) => (
+              {moodsDoPeriodo.slice(0, 10).map((mood, index) => (
                 <motion.div
                   key={mood.id}
                   initial={{ opacity: 0, y: 10 }}
