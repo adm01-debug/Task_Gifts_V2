@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9f7185856` · branch `main` · 2026-12-12 12:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee001aebf2` · branch `main` · 2026-12-12 13:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3697,7 +3697,7 @@ _nenhum item encontrado_
 | Erro ao aprovar solicitação | `src/components/admin/PasswordResetApprovalPanel.tsx` |
 | Erro ao rejeitar solicitação | `src/components/admin/PasswordResetApprovalPanel.tsx` |
 | Erro ao carregar permissões | `src/components/admin/RolePermissionsManager.tsx` |
-| Erro ao salvar permissões | `src/components/admin/RolePermissionsManager.tsx` |
+| Erro ao salvar permissões. Nada foi alterado. | `src/components/admin/RolePermissionsManager.tsx` |
 | Data de término é obrigatória | `src/components/admin/SurveyCreator.tsx` |
 | Erro ao carregar resultados | `src/components/admin/SurveyCreator.tsx` |
 | Erro ao criar pesquisa | `src/components/admin/SurveyCreator.tsx` |
@@ -3982,7 +3982,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5873 testes em 576 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5876 testes em 577 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4286,7 +4286,7 @@ _nenhum item encontrado_
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
-| … +276 linhas — lista completa em `context.json` | | |
+| … +277 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

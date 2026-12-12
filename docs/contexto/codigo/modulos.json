@@ -1206,7 +1206,7 @@
    "modulo": "components/admin",
    "arquivos": 51,
    "testes": 0,
-   "linhas": 11964,
+   "linhas": 11958,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16292,7 +16292,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 564,
+   "testes": 565,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

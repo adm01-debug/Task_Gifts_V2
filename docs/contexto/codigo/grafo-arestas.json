@@ -1150,7 +1150,8 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/usePermissions.ts"
+   "src/hooks/usePermissions.ts",
+   "src/services/rbacService.ts"
   ],
   "src/components/admin/SurveyCreator.tsx": [
    "src/components/ConfirmDialog.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9f7185856fa64bca672a3e85a39afb96a2f11b9",
+  "sha": "ee001aebf257fe8078b52cd781e5e84b3ec1e63e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 12:46 UTC",
-  "files_total": 2247,
-  "code_files": 2121,
-  "code_lines": 358793
+  "generated_at": "2026-12-12 13:24 UTC",
+  "files_total": 2248,
+  "code_files": 2122,
+  "code_lines": 358890
  },
  "version": "1.3.2",
- "facts_hash": "d8280dfd57072b0a",
+ "facts_hash": "fc49858a51d1b51e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 873,
-   ".tsx": 831,
+   ".tsx": 832,
    ".sql": 381,
    ".mjs": 28,
    ".py": 5,
@@ -52991,13 +52991,18 @@
     "tables_transitive": [
      "new_device_alerts",
      "permissions",
+     "profiles",
      "role_permissions",
      "roles",
      "user_devices"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 93
+    "rpc_transitive": [
+     "admin_profile_directory",
+     "rbac_set_role_permissions",
+     "rbac_set_user_roles"
+    ],
+    "deps_count": 94
    },
    {
     "path": "",
@@ -58576,7 +58581,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88612,
+   "lines": 88606,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59752,8 +59757,8 @@
   },
   {
    "module": "src/test",
-   "files": 564,
-   "lines": 70608,
+   "files": 565,
+   "lines": 70711,
    "tables": [
     "enps_responses",
     "kudos",
@@ -67539,7 +67544,7 @@
    },
    {
     "file": "src/components/admin/RolePermissionsManager.tsx",
-    "msg": "Erro ao salvar permissões"
+    "msg": "Erro ao salvar permissões. Nada foi alterado."
    },
    {
     "file": "src/components/admin/SurveyCreator.tsx",
@@ -111490,6 +111495,18 @@
    {
     "file": "src/test/rolagemMovimentoReduzido.test.tsx",
     "name": "tocar na aba ja ativa usa rolagem sem animacao quando reduzido"
+   },
+   {
+    "file": "src/test/rolePermissionsSalvamentoAtomico.test.tsx",
+    "name": "RolePermissionsManager - salvamento atomico"
+   },
+   {
+    "file": "src/test/rolePermissionsSalvamentoAtomico.test.tsx",
+    "name": "salva o conjunto final numa unica chamada"
+   },
+   {
+    "file": "src/test/rolePermissionsSalvamentoAtomico.test.tsx",
+    "name": "avisa que nada foi alterado quando a RPC falha e mantem as alteracoes na tela"
    },
    {
     "file": "src/test/roletaResponsivaESeo.test.ts",
@@ -155801,13 +155818,13 @@
   },
   "src/components/admin/RolePermissionsManager.tsx": {
    "path": "src/components/admin/RolePermissionsManager.tsx",
-   "lines": 441,
+   "lines": 435,
    "exports": [
     "function RolePermissionsManager"
    ],
    "errors": [
     "Erro ao carregar permissões",
-    "Erro ao salvar permissões"
+    "Erro ao salvar permissões. Nada foi alterado."
    ],
    "rule_comments": [
     "Toggle permission"
@@ -191066,6 +191083,19 @@
     ".add(\"reduce-motion\""
    ]
   },
+  "src/test/rolePermissionsSalvamentoAtomico.test.tsx": {
+   "path": "src/test/rolePermissionsSalvamentoAtomico.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "rule_comments": [
+    "permissao via Promise.all. Se uma chamada falhasse no meio, o papel ficava"
+   ],
+   "tests": [
+    "RolePermissionsManager - salvamento atomico",
+    "salva o conjunto final numa unica chamada",
+    "avisa que nada foi alterado quando a RPC falha e mantem as alteracoes na tela"
+   ]
+  },
   "src/test/roletaResponsivaESeo.test.ts": {
    "path": "src/test/roletaResponsivaESeo.test.ts",
    "lines": 46,
@@ -199374,10 +199404,20 @@
   }
  },
  "git": {
-  "sha": "b9f7185856fa64bca672a3e85a39afb96a2f11b9",
+  "sha": "ee001aebf257fe8078b52cd781e5e84b3ec1e63e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ee001ae",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)",
+    "files": [
+     "src/components/admin/RolePermissionsManager.tsx",
+     "src/test/rolePermissionsSalvamentoAtomico.test.tsx"
+    ]
+   },
    {
     "sha": "b9f7185",
     "date": "2026-12-12",
@@ -199733,23 +199773,12 @@
      "src/components/admin/PermissionsManager.tsx",
      "src/test/permissionsManagerToggleRevert.test.tsx"
     ]
-   },
-   {
-    "sha": "c0a7cf1",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): limpeza do ActivityHeatmap + doc atualizada (#728)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/ActivityHeatmap.tsx",
-     "src/components/dashboard/DashboardRightColumn.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    13
+    12
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -199778,6 +199807,14 @@
    [
     "docs/estado/04-dados-e-runtime.md",
     2
+   ],
+   [
+    "src/components/admin/RolePermissionsManager.tsx",
+    1
+   ],
+   [
+    "src/test/rolePermissionsSalvamentoAtomico.test.tsx",
+    1
    ],
    [
     "src/services/rbacService.ts",
@@ -199817,14 +199854,6 @@
    ],
    [
     "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
-    1
-   ],
-   [
-    "src/hooks/useTwoFactor.ts",
-    1
-   ],
-   [
-    "src/services/twoFactorService.ts",
     1
    ]
   ]

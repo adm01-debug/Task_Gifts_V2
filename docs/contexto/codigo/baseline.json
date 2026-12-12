@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b9f7185856fa64bca672a3e85a39afb96a2f11b9",
+  "commit": "ee001aebf257fe8078b52cd781e5e84b3ec1e63e",
   "branch": "main",
-  "data_commit": "2026-12-12T09:42:11-03:00",
+  "data_commit": "2026-12-12T10:14:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ee001ae",
+    "data": "2026-12-12",
+    "assunto": "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)"
+   },
    {
     "sha": "b9f7185",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "847b411",
     "data": "2026-12-11",
     "assunto": "docs: SecurityNotificationsToggle e session_logs marcados como corrigidos (#735)"
-   },
-   {
-    "sha": "ccdee3a",
-    "data": "2026-12-11",
-    "assunto": "fix(seguranca): preferencias de notificacao push de seguranca agora sao respeitadas (#733)"
    }
   ],
-  "arquivos_mudados_7d": 976,
+  "arquivos_mudados_7d": 973,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/components/ui",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2236,
-  "arquivos_codigo": 1734,
-  "linhas_codigo": 303914,
+  "arquivos_total": 2237,
+  "arquivos_codigo": 1735,
+  "linhas_codigo": 304011,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 357,
   "cron_jobs": 42,
-  "testes": 593,
+  "testes": 594,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88612
+   "linhas": 88606
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 564,
-   "linhas": 70608
+   "arquivos": 565,
+   "linhas": 70711
   },
   "src/types": {
    "arquivos": 2,

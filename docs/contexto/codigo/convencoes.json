@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (566)",
+   "co-localizado (*.test) (567)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)",
    "fix(rbac): DELETE+INSERT atômico via RPC para setUserRoles e setRolePermissions (#740)",
    "fix(migrations): corrige versao duplicada 20261249000000 (#757)",
    "fix(economia): fecha a forja de progresso de campanha e de mentoria no servidor (#748)",
-   "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)",
-   "fix(cron): remove job fantasma update-profile-name-daily (#743)"
+   "fix: verifica 2FA no servidor e para de expor o segredo ao navegador (#746)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

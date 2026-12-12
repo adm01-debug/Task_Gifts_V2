@@ -894,7 +894,7 @@
     "RolePermissionsManager"
    ],
    "export_default": null,
-   "linhas": 441,
+   "linhas": 435,
    "dominio": "components/admin",
    "hooks_locais": [
     "usePermissions"
