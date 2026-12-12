@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 16
+   "coberto_por_testes": 17
   },
   {
    "arquivo": "src/components/accessibility/index.ts",

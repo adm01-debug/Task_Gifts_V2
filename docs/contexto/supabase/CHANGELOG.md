@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-12 15:50 UTC
+
+- **cron jobs** adicionado (1): `68:varredura-brute-force`
+- **functions** adicionado (1): `public.varrer_brute_force_e_bloquear(p_min_falhas integer, p_janela_minutos integer)`
+- **functions** alterado (2): `public.auto_block_ip(p_ip_address inet, p_reason text, p_block_type text, p_duration_minutes integer)`, `public.is_ip_blocked(p_ip_address inet)`
+- **migrations** adicionado (1): `20261261000000_blocklist_aplicada_e_varredura_brute_force`
+
 ## 2026-12-12 15:33 UTC
 
 - **functions** adicionado (2): `public.rate_limit_registrar(p_ip text, p_user_id uuid, p_endpoint text, p_method text, p_request_count integer, p_window_seconds integer, p_user_agent text)`, `public.rate_limit_regra_efetiva(p_endpoint text)`

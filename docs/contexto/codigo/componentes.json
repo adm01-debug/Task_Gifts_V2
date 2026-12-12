@@ -5751,7 +5751,7 @@
     "SecurityAlertsPanel"
    ],
    "export_default": null,
-   "linhas": 418,
+   "linhas": 424,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [

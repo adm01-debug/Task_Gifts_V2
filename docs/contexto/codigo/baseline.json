@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "90317c08155554a230d8691855a98feb989d5fa2",
+  "commit": "afa6160794d62ab3ea607eba41a6f01f5521758d",
   "branch": "main",
-  "data_commit": "2026-12-12T12:26:55-03:00",
+  "data_commit": "2026-12-12T12:27:15-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "afa6160",
+    "data": "2026-12-12",
+    "assunto": "fix(security): alertas da Roleta abrem o playbook completo, nao o card generico (#766)"
+   },
    {
     "sha": "90317c0",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "7fcf0b8",
     "data": "2026-12-11",
     "assunto": "fix(bi): xpTotal em XP bruto no painel BI de departamentos (sem round /1000 *1000) (#742)"
-   },
-   {
-    "sha": "a44b5d8",
-    "data": "2026-12-11",
-    "assunto": "fix(ui): bg-card/bg-popover + alertas gestor 24h + notification dot + a11y + admin-alerts + AnimatedCoins + PullToRefres"
    }
   ],
-  "arquivos_mudados_7d": 973,
+  "arquivos_mudados_7d": 975,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/manager",
@@ -192,8 +192,8 @@
     "mudancas": 19
    },
    {
-    "pasta": "src/components/sidebar",
-    "mudancas": 18
+    "pasta": "src/components/quiz",
+    "mudancas": 17
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "src/App.tsx",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 9
    },
@@ -242,7 +238,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/estado/01-paginas-e-rotas.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 8
    },
    {
@@ -264,14 +268,6 @@
    {
     "arquivo": "src/services/missionsService.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/01-paginas-e-rotas.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/MobileDrawer.tsx",
-    "mudancas": 7
    },
    {
     "arquivo": "src/components/Providers.tsx",
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Duels.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2240,
-  "arquivos_codigo": 1737,
-  "linhas_codigo": 304263,
+  "arquivos_total": 2241,
+  "arquivos_codigo": 1738,
+  "linhas_codigo": 304651,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 358,
   "cron_jobs": 42,
-  "testes": 596,
+  "testes": 597,
   "workflows": 7,
   "scripts": 45,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88697
+   "linhas": 88703
   },
   "src/constants": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 150,
-   "linhas": 25454
+   "linhas": 25659
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 567,
-   "linhas": 70872
+   "arquivos": 568,
+   "linhas": 71049
   },
   "src/types": {
    "arquivos": 2,

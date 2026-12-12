@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `90317c0815` · branch `main` · 2026-12-12 15:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `afa6160794` · branch `main` · 2026-12-12 15:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3982,7 +3982,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5883 testes em 579 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5888 testes em 580 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4286,7 +4286,7 @@ _nenhum item encontrado_
 | `src/test/regraDeNomeELimiteDeLogin.test.ts` | 6 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/rewardCard.test.tsx` | 6 | RewardCard · sem saldo: mostra quanto falta, progresso e liga o motivo ao botao · saldo carregando: nao acusa saldo insuficiente · sem estoque: explica o motivo em fluxo … |
 | `src/test/rodapeFixoFormulario162.test.tsx` | 6 | rodape fixo em formulario de dialogo (etapa 162) · o rodape fica preso na base do corpo rolavel · o rodape nao cria rolagem lateral · o rodape continua dentro do corpo que rola … |
-| … +279 linhas — lista completa em `context.json` | | |
+| … +280 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4552,8 +4552,8 @@ _nenhum item encontrado_
 | * Número máximo de setores legíveis na roleta. */ | `src/lib/luckyWheelOdds.ts` |
 | negativo como -2.5 não pode ser prefixado, senão vira texto na planilha. | `src/lib/luckyWheelPayout.ts` |
 | * Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir | `src/lib/luckyWheelPayoutAlerts.ts` |
-| um registro em `security_alerts`. A mesma regra é reimplementada na função | `src/lib/luckyWheelPayoutAlerts.ts` |
-| especificação executável e testável dessa regra. | `src/lib/luckyWheelPayoutAlerts.ts` |
+| um registro em `security_alerts`. A mesma regra é reimplementada na rotina | `src/lib/luckyWheelPayoutAlerts.ts` |
+| — este módulo é a especificação executável e testável dessa regra. | `src/lib/luckyWheelPayoutAlerts.ts` |
 | * Mínimo de dias com snapshot em cada janela para julgar. Padrão: 3. */ | `src/lib/luckyWheelPayoutComparison.ts` |
 | * Mínimo de giros em cada janela para julgar. Padrão: 30. */ | `src/lib/luckyWheelPayoutComparison.ts` |
 | * Limite de atenção de χ² para os graus de liberdade do dia (0 se indefinido). */ | `src/lib/luckyWheelPayoutHistory.ts` |

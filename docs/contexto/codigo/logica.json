@@ -3028,7 +3028,7 @@
     "lib",
     "pages"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -3066,7 +3066,7 @@
     "lib",
     "services"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -3094,7 +3094,7 @@
    "usado_por_modulos": [
     "lib"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4215,7 +4215,7 @@
     "getRunbook"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 467,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4224,12 +4224,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/prediction",
+    "components/security",
     "pages"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

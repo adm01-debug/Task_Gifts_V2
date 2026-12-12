@@ -363,3 +363,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261258000000 | [remove_job_fantasma_update_profile_name_daily](migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql) | 2 |
 | 20261259000000 | [log_ip_access_so_service_role](migrations/20261259000000_log_ip_access_so_service_role.sql) | 7 |
 | 20261260000000 | [produtor_rate_limit_logs_e_regras_efetivas](migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql) | 1 |
+| 20261261000000 | [blocklist_aplicada_e_varredura_brute_force](migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql) | 0 |

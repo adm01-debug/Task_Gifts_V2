@@ -3225,7 +3225,8 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/textarea.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/runbooks.ts"
   ],
   "src/components/security/SecurityNotificationsToggle.tsx": [
    "src/components/ui/badge.tsx",

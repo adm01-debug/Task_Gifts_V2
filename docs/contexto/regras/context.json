@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "90317c08155554a230d8691855a98feb989d5fa2",
+  "sha": "afa6160794d62ab3ea607eba41a6f01f5521758d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 15:35 UTC",
-  "files_total": 2251,
-  "code_files": 2125,
-  "code_lines": 359180
+  "generated_at": "2026-12-12 15:45 UTC",
+  "files_total": 2252,
+  "code_files": 2126,
+  "code_lines": 359568
  },
  "version": "1.3.2",
- "facts_hash": "2320e8b5bfd6ca93",
+ "facts_hash": "fdfb68755168ad62",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 873,
-   ".tsx": 834,
+   ".tsx": 835,
    ".sql": 382,
    ".mjs": 28,
    ".py": 5,
@@ -53409,15 +53409,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/Runbook.tsx",
-    "component": "Runbook",
-    "tables_transitive": [],
-    "invokes_transitive": [],
-    "rpc_transitive": [],
-    "deps_count": 28
-   },
-   {
-    "path": "",
     "file": "src/pages/SalesCampaignDetail.tsx",
     "component": "SalesCampaignDetail",
     "tables_transitive": [
@@ -53545,7 +53536,7 @@
      "two_factor_verify",
      "user_has_passkeys"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -53886,6 +53877,15 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 19
+   },
+   {
+    "path": "/admin/runbook/:type",
+    "file": "src/pages/Runbook.tsx",
+    "component": "Runbook",
+    "tables_transitive": [],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 28
    },
    {
     "path": "/admin/webhooks/new",
@@ -54996,6 +54996,13 @@
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/admin/runbook/:type",
+    "component": "Runbook",
+    "guard": "",
+    "roles": [],
+    "file": "src/test/securityAlertsRunbook.test.tsx"
    },
    {
     "path": "/admin/saude-navegacao",
@@ -58630,7 +58637,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88697,
+   "lines": 88703,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59083,7 +59090,7 @@
   {
    "module": "src/lib",
    "files": 150,
-   "lines": 25454,
+   "lines": 25659,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -59806,8 +59813,8 @@
   },
   {
    "module": "src/test",
-   "files": 567,
-   "lines": 70872,
+   "files": 568,
+   "lines": 71049,
    "tables": [
     "enps_responses",
     "kudos",
@@ -70517,11 +70524,11 @@
    },
    {
     "file": "src/lib/luckyWheelPayoutAlerts.ts",
-    "text": "um registro em `security_alerts`. A mesma regra é reimplementada na função"
+    "text": "um registro em `security_alerts`. A mesma regra é reimplementada na rotina"
    },
    {
     "file": "src/lib/luckyWheelPayoutAlerts.ts",
-    "text": "especificação executável e testável dessa regra."
+    "text": "— este módulo é a especificação executável e testável dessa regra."
    },
    {
     "file": "src/lib/luckyWheelPayoutComparison.ts",
@@ -111944,6 +111951,26 @@
    {
     "file": "src/test/seasonalEventsService.test.ts",
     "name": "devolve o crédito calculado no banco"
+   },
+   {
+    "file": "src/test/securityAlertsRunbook.test.tsx",
+    "name": "alertas da Roleta chegam a um runbook executavel"
+   },
+   {
+    "file": "src/test/securityAlertsRunbook.test.tsx",
+    "name": "todo alert_type que o produtor emite resolve para um playbook com passos"
+   },
+   {
+    "file": "src/test/securityAlertsRunbook.test.tsx",
+    "name": "o painel aponta o alerta da Roleta para o playbook detalhado, e nao para o card generico"
+   },
+   {
+    "file": "src/test/securityAlertsRunbook.test.tsx",
+    "name": "alertas sem playbook continuam caindo no card do runbook de seguranca"
+   },
+   {
+    "file": "src/test/securityAlertsRunbook.test.tsx",
+    "name": "a rota /admin/runbook/:type renderiza o playbook da Roleta em vez de "
    },
    {
     "file": "src/test/securityNotificationPrefsGating.test.ts",
@@ -160442,7 +160469,7 @@
   },
   "src/components/security/SecurityAlertsPanel.tsx": {
    "path": "src/components/security/SecurityAlertsPanel.tsx",
-   "lines": 418,
+   "lines": 424,
    "exports": [
     "function SecurityAlertsPanel"
    ],
@@ -169163,10 +169190,10 @@
    ],
    "rule_comments": [
     "* Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir",
-    "um registro em `security_alerts`. A mesma regra é reimplementada na função",
-    "especificação executável e testável dessa regra."
+    "um registro em `security_alerts`. A mesma regra é reimplementada na rotina",
+    "— este módulo é a especificação executável e testável dessa regra."
    ],
-   "doc": "Decisão de alerta estatístico da Roleta da sorte. Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir de um `PayoutReport` já reconciliado, se o desvio observado justifica abrir um registro em `security_alerts`. A mesma regra é reimplementada na função SQL agendada (`raise_l …"
+   "doc": "Decisão de alerta estatístico da Roleta da sorte. Motor PURO: não toca no banco, não dispara nada. Ele apenas decide, a partir de um `PayoutReport` já reconciliado, se o desvio observado justifica abrir um registro em `security_alerts`. A mesma regra é reimplementada na rotina SQL agendada (`snapsho …"
   },
   "src/lib/luckyWheelPayoutComparison.ts": {
    "path": "src/lib/luckyWheelPayoutComparison.ts",
@@ -170623,7 +170650,7 @@
   },
   "src/lib/runbooks.ts": {
    "path": "src/lib/runbooks.ts",
-   "lines": 262,
+   "lines": 467,
    "exports": [
     "interface RunbookStep",
     "interface Runbook",
@@ -191448,6 +191475,26 @@
     "devolve o crédito calculado no banco"
    ]
   },
+  "src/test/securityAlertsRunbook.test.tsx": {
+   "path": "src/test/securityAlertsRunbook.test.tsx",
+   "lines": 177,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/admin/runbook/:type",
+     "component": "Runbook",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "alertas da Roleta chegam a um runbook executavel",
+    "todo alert_type que o produtor emite resolve para um playbook com passos",
+    "o painel aponta o alerta da Roleta para o playbook detalhado, e nao para o card generico",
+    "alertas sem playbook continuam caindo no card do runbook de seguranca",
+    "a rota /admin/runbook/:type renderiza o playbook da Roleta em vez de "
+   ]
+  },
   "src/test/securityNotificationPrefsGating.test.ts": {
    "path": "src/test/securityNotificationPrefsGating.test.ts",
    "lines": 106,
@@ -199556,10 +199603,24 @@
   }
  },
  "git": {
-  "sha": "90317c08155554a230d8691855a98feb989d5fa2",
+  "sha": "afa6160794d62ab3ea607eba41a6f01f5521758d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "afa6160",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(security): alertas da Roleta abrem o playbook completo, nao o card generico (#766)",
+    "files": [
+     "docs/estado/01-paginas-e-rotas.md",
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/security/SecurityAlertsPanel.tsx",
+     "src/lib/luckyWheelPayoutAlerts.ts",
+     "src/lib/runbooks.ts",
+     "src/test/securityAlertsRunbook.test.tsx"
+    ]
+   },
    {
     "sha": "90317c0",
     "date": "2026-12-12",
@@ -199909,16 +199970,6 @@
      "src/components/sidebar/SidebarUserStats.tsx",
      "supabase/migrations/20261248000000_audit_logs_grant_insert.sql"
     ]
-   },
-   {
-    "sha": "668474e",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(session-logs): popula session_logs no detect-new-device e cria policy INSERT",
-    "files": [
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/migrations/20261212080000_session_logs_insert_policy.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -199931,6 +199982,10 @@
     4
    ],
    [
+    "docs/estado/03-hooks-services-lib.md",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
     3
    ],
@@ -199939,15 +199994,15 @@
     3
    ],
    [
+    "docs/estado/01-paginas-e-rotas.md",
+    2
+   ],
+   [
     "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
     2
    ],
    [
     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-    2
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
     2
    ],
    [
@@ -199961,6 +200016,22 @@
    [
     "docs/estado/04-dados-e-runtime.md",
     2
+   ],
+   [
+    "src/components/security/SecurityAlertsPanel.tsx",
+    1
+   ],
+   [
+    "src/lib/luckyWheelPayoutAlerts.ts",
+    1
+   ],
+   [
+    "src/lib/runbooks.ts",
+    1
+   ],
+   [
+    "src/test/securityAlertsRunbook.test.tsx",
+    1
    ],
    [
     "src/components/TrailDependencyTree.tsx",
@@ -199980,26 +200051,6 @@
    ],
    [
     "src/test/userRolesTabRpcAtomica.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/RolePermissionsManager.tsx",
-    1
-   ],
-   [
-    "src/test/rolePermissionsSalvamentoAtomico.test.tsx",
-    1
-   ],
-   [
-    "src/services/rbacService.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261258000000_remove_job_fantasma_update_profile_name_daily.sql",
     1
    ]
   ]

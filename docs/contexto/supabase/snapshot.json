@@ -52580,6 +52580,15 @@
           "jobname": "liga-fechamento-semanal",
           "schedule": "0 7 * * 1",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.varrer_brute_force_e_bloquear(10, 15);",
+          "database": "postgres",
+          "jobid": 68,
+          "jobname": "varredura-brute-force",
+          "schedule": "*/15 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -54031,7 +54040,8 @@
           "code_total_files": 4,
           "cron": [],
           "db": [
-            "public.log_login_attempt"
+            "public.log_login_attempt",
+            "public.varrer_brute_force_e_bloquear"
           ],
           "triggers": [],
           "views": []
@@ -60879,7 +60889,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.varrer_brute_force_e_bloquear"
+          ],
           "triggers": [],
           "views": []
         },
@@ -66191,6 +66203,38 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_min_falhas integer, p_janela_minutos integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "68:varredura-brute-force"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Roda a cada 15 min: bloqueia IPs com >= p_min_falhas falhas de login reais (exclui o placeholder 0.0.0.0) na janela. Substitui o chamador log_login_attempt, que ficou órfão no cliente.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1396b1e606e1265a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "varrer_brute_force_e_bloquear",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "_code text",
@@ -86593,6 +86637,11 @@
         "statements": 1,
         "statements_sha": "d8cf8f29bfa96955",
         "version": "20261260000000"
+      },
+      {
+        "name": "blocklist_aplicada_e_varredura_brute_force",
+        "statements": [],
+        "version": "20261261000000"
       }
     ],
     "policies": [
