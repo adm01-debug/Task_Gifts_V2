@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `51e4bce7b4af2983c1d938f555b69a54308c2fca` (2026-12-12T14:30:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d2c219d68ff175fc32235514eb4e119deac6ee1` (2026-12-12T15:05:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2250 |
 | arquivos_codigo | 1747 |
-| linhas_codigo | 305276 |
+| linhas_codigo | 305313 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 552 | 15 | 180 |
+| components | 1 | 1 | 84 | 553 | 15 | 180 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 51 | 535 | 14 | 178 |
+| components/admin | 0 | 0 | 51 | 536 | 14 | 178 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 4 |
@@ -85,24 +85,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 11 | 87 | 4 | 43 |
-| components/mobile | 0 | 0 | 16 | 535 | 14 | 178 |
-| components/navigation | 0 | 7 | 14 | 535 | 14 | 178 |
+| components/mobile | 0 | 0 | 16 | 536 | 14 | 178 |
+| components/navigation | 0 | 7 | 14 | 536 | 14 | 178 |
 | components/onboarding | 0 | 0 | 7 | 30 | 2 | 11 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 16 |
 | components/profile | 0 | 0 | 5 | 45 | 2 | 21 |
 | components/quiz | 0 | 0 | 9 | 45 | 3 | 30 |
-| components/rbac | 0 | 0 | 10 | 26 | 1 | 7 |
+| components/rbac | 0 | 0 | 10 | 27 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
-| components/sidebar | 0 | 0 | 8 | 535 | 14 | 178 |
+| components/sidebar | 0 | 0 | 8 | 536 | 14 | 178 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
 | components/ui | 0 | 0 | 71 | 30 | 2 | 11 |
 | contexts | 0 | 0 | 6 | 29 | 2 | 10 |
 | hooks | 0 | 0 | 153 | 549 | 10 | 161 |
-| lib | 0 | 0 | 149 | 535 | 15 | 178 |
-| pages | 12 | 81 | 89 | 562 | 15 | 183 |
+| lib | 0 | 0 | 149 | 536 | 15 | 178 |
+| pages | 12 | 81 | 89 | 563 | 15 | 183 |
 | services | 0 | 0 | 106 | 8 | 9 | 169 |
-| stories | 0 | 0 | 30 | 535 | 14 | 178 |
+| stories | 0 | 0 | 30 | 536 | 14 | 178 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -302,8 +302,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14516 nós · 38472 arestas · 1062 comunidades · grafo do commit `51e4bce7`
-- comunidades maiores: lucide-react (425), Button (277), vitest (194), client.ts (177), AdminPanel.tsx (176), react (173), useAuth (148), routeChunks.ts (145), trackEventos.ts (141), PageShell (140), @testing-library/react (136), toast (133)
+- 14518 nós · 38481 arestas · 1057 comunidades · grafo do commit `0d2c219d`
+- comunidades maiores: lucide-react (346), cn (235), Button (232), react (224), badge.tsx (189), vitest (179), PageShell (172), react-router-dom (146), sonner (145), @testing-library/react (136), useAuth (125), client.ts (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -317,12 +317,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (10)
 - src/services/profilesService.ts (10)
 - src/pages/Checkins.tsx (9)
-- src/pages/Shop.tsx (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - src/components/Providers.tsx (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
 - src/pages/Auth.tsx (8)
 - src/pages/Profile.tsx (8)
+- src/pages/Shop.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -395,6 +395,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `0d2c219` fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)
 - 2026-12-12 `51e4bce` feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)
 - 2026-12-12 `db0dd9c` feat(a11y): prende o foco do teclado dentro dos overlays base (#773)
 - 2026-12-12 `459c321` docs: revalida orfaos de 02-componentes contra o codigo atual (#772)
@@ -409,7 +410,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `c063e0a` fix(security): log_ip_access deixa de ser executavel por usuario logado (#761)
 - 2026-12-12 `f422f52` fix(rbac): troca de papel do usuario passa pela RPC guardada (#760)
 - 2026-12-12 `ec33d66` docs(estado): registra aplicacao em producao das 5 migrations e fecha o achado #4 (#759)
-- 2026-12-12 `ee001ae` fix(rbac): tela de permissoes salva o conjunto inteiro numa unica RPC atomica (#758)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

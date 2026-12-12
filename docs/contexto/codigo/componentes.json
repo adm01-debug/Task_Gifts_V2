@@ -5439,10 +5439,11 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 179,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
+    "useMinimoVisivel",
     "useParentRoute",
     "useRBAC",
     "useSmartBack"

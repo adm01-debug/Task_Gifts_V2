@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "51e4bce7b4af2983c1d938f555b69a54308c2fca",
+  "sha": "0d2c219d68ff175fc32235514eb4e119deac6ee1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 18:05 UTC",
+  "generated_at": "2026-12-12 18:14 UTC",
   "files_total": 2261,
   "code_files": 2135,
-  "code_lines": 360193
+  "code_lines": 360230
  },
  "version": "1.3.2",
- "facts_hash": "c0fce6d82a338dd2",
+ "facts_hash": "fcf7ce202b234fea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51536,7 +51536,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -51564,7 +51564,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -53363,7 +53363,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -58370,6 +58370,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/test/indicadorAtrasado.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/test/unit-legado/access.test.tsx"
    },
    {
@@ -58641,7 +58645,7 @@
   {
    "module": "src/components",
    "files": 506,
-   "lines": 88874,
+   "lines": 88870,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59818,7 +59822,7 @@
   {
    "module": "src/test",
    "files": 573,
-   "lines": 71420,
+   "lines": 71461,
    "tables": [
     "enps_responses",
     "kudos",
@@ -69937,10 +69941,6 @@
    {
     "file": "src/components/rbac/ProtectedRoute.tsx",
     "text": "// Requer nível mínimo 60"
-   },
-   {
-    "file": "src/components/rbac/ProtectedRoute.tsx",
-    "text": "Se não precisa de verificação RBAC, apenas autenticação"
    },
    {
     "file": "src/components/rbac/ProtectedRoute.tsx",
@@ -104106,6 +104106,10 @@
    {
     "file": "src/test/indicadorAtrasado.test.tsx",
     "name": "App, ProtectedRoute e o esqueleto usam o indicador atrasado"
+   },
+   {
+    "file": "src/test/indicadorAtrasado.test.tsx",
+    "name": "ProtectedRoute segura o quadro de rota em cache por 400 ms"
    },
    {
     "file": "src/test/integridadeRotaMenu188.test.ts",
@@ -149612,6 +149616,10 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/test/indicadorAtrasado.test.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
     "file": "src/test/unit-legado/access.test.tsx"
    },
    {
@@ -160108,7 +160116,7 @@
   },
   "src/components/rbac/ProtectedRoute.tsx": {
    "path": "src/components/rbac/ProtectedRoute.tsx",
-   "lines": 183,
+   "lines": 179,
    "exports": [
     "function ProtectedRoute"
    ],
@@ -160122,7 +160130,6 @@
     "// Apenas autenticado",
     "// Requer permissão específica",
     "// Requer nível mínimo 60",
-    "Se não precisa de verificação RBAC, apenas autenticação",
     "Check if user has required access",
     "nao pode ver. Oferece caminho de volta em vez de um beco sem saida."
    ]
@@ -185331,7 +185338,7 @@
   },
   "src/test/cargaUnica.test.ts": {
    "path": "src/test/cargaUnica.test.ts",
-   "lines": 45,
+   "lines": 47,
    "is_test": true,
    "tests": [
     "carga unica do primeiro acesso (etapa 59)",
@@ -187704,14 +187711,18 @@
   },
   "src/test/indicadorAtrasado.test.tsx": {
    "path": "src/test/indicadorAtrasado.test.tsx",
-   "lines": 85,
+   "lines": 124,
    "is_test": true,
+   "guards": [
+    "ProtectedRoute"
+   ],
    "tests": [
     "fallback atrasado (etapa 70)",
     "nada vai para o DOM antes de 150 ms",
     "rota em cache (conteudo em 80 ms) nunca mostra o indicador",
     "useMinimoVisivel segura o indicador por 400 ms",
-    "App, ProtectedRoute e o esqueleto usam o indicador atrasado"
+    "App, ProtectedRoute e o esqueleto usam o indicador atrasado",
+    "ProtectedRoute segura o quadro de rota em cache por 400 ms"
    ]
   },
   "src/test/integridadeRotaMenu188.test.ts": {
@@ -199799,10 +199810,22 @@
   }
  },
  "git": {
-  "sha": "51e4bce7b4af2983c1d938f555b69a54308c2fca",
+  "sha": "0d2c219d68ff175fc32235514eb4e119deac6ee1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0d2c219",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)",
+    "files": [
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/test/cargaUnica.test.ts",
+     "src/test/indicadorAtrasado.test.tsx"
+    ]
+   },
    {
     "sha": "51e4bce",
     "date": "2026-12-12",
@@ -200148,24 +200171,12 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "83a06e7",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): revalida vereditos de componentes com evidência de 12/12 (#745)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/04-dados-e-runtime.md",
-     "docs/estado/05-edge-functions.md",
-     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    12
+    11
    ],
    [
     "docs/estado/08-migrations.md",
@@ -200192,10 +200203,6 @@
     2
    ],
    [
-    "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-    2
-   ],
-   [
     "docs/estado/09-validacao-e-errata.md",
     2
    ],
@@ -200204,12 +200211,20 @@
     2
    ],
    [
-    "docs/estado/04-dados-e-runtime.md",
-    2
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    1
    ],
    [
-    "docs/estado/05-edge-functions.md",
-    2
+    "src/components/rbac/ProtectedRoute.tsx",
+    1
+   ],
+   [
+    "src/test/cargaUnica.test.ts",
+    1
+   ],
+   [
+    "src/test/indicadorAtrasado.test.tsx",
+    1
    ],
    [
     "src/components/Providers.tsx",
@@ -200237,10 +200252,6 @@
    ],
    [
     "src/components/accessibility/FocusTrap.tsx",
-    1
-   ],
-   [
-    "src/components/ui/alert-dialog.tsx",
     1
    ]
   ]

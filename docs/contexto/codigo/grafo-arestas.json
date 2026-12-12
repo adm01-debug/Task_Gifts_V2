@@ -3053,6 +3053,7 @@
    "src/components/ui/error-state.tsx",
    "src/components/ui/sonner.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useMinimoVisivel.ts",
    "src/hooks/useNavigationHelpers.ts",
    "src/hooks/useRBAC.ts",
    "src/lib/routes.ts"

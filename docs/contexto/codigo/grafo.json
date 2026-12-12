@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1147,
- "arestas": 5345,
+ "arestas": 5346,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -229,7 +229,6 @@
   "src/components/ui/toaster.tsx",
   "src/components/ui/weekly-goals-tracker.tsx",
   "src/constants/texts.ts",
-  "src/hooks/useMinimoVisivel.ts",
   "src/lib/auctionEngine.ts",
   "src/lib/bossAlerts.ts",
   "src/lib/bossAutoHooks.ts",

@@ -350,6 +350,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -929,6 +930,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -1644,7 +1646,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 920
+   "arquivos_puxados": 921
   },
   {
    "protegida": false,
@@ -2030,6 +2032,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -2585,6 +2588,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -3271,7 +3275,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -3598,6 +3602,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -4153,6 +4158,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -4839,7 +4845,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -5166,6 +5172,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -5721,6 +5728,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -6407,7 +6415,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -7021,6 +7029,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -7576,6 +7585,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -8262,7 +8272,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -9276,6 +9286,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -9831,6 +9842,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -10517,7 +10529,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -10844,6 +10856,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -11399,6 +11412,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -12085,7 +12099,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -12412,6 +12426,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -12967,6 +12982,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -13653,7 +13669,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -13980,6 +13996,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -14535,6 +14552,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -15221,7 +15239,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -15587,6 +15605,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -16142,6 +16161,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -16828,7 +16848,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -17155,6 +17175,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -17710,6 +17731,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -18396,7 +18418,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -19305,6 +19327,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -19860,6 +19883,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -20546,7 +20570,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -20873,6 +20897,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -21428,6 +21453,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -22114,7 +22140,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -22441,6 +22467,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -22996,6 +23023,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -23682,7 +23710,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -24009,6 +24037,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -24564,6 +24593,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -25250,7 +25280,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -25577,6 +25607,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -26132,6 +26163,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -26818,7 +26850,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -27145,6 +27177,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -27700,6 +27733,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -28386,7 +28420,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -28713,6 +28747,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -29268,6 +29303,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -29954,7 +29990,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -30281,6 +30317,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -30836,6 +30873,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -31522,7 +31560,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -31849,6 +31887,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -32404,6 +32443,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -33090,7 +33130,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -33417,6 +33457,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -33972,6 +34013,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -34658,7 +34700,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -34985,6 +35027,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -35540,6 +35583,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -36226,7 +36270,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -36661,6 +36705,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -37216,6 +37261,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -37902,7 +37948,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -38314,6 +38360,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -38869,6 +38916,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -39555,7 +39603,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -39921,6 +39969,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -40476,6 +40525,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -41162,7 +41212,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -41489,6 +41539,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -42044,6 +42095,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -42730,7 +42782,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -43057,6 +43109,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -43612,6 +43665,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -44298,7 +44352,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -44625,6 +44679,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -45180,6 +45235,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -45866,7 +45922,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -46193,6 +46249,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -46748,6 +46805,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -47434,7 +47492,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -47761,6 +47819,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -48316,6 +48375,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -49002,7 +49062,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -49329,6 +49389,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -49884,6 +49945,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -50570,7 +50632,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -50897,6 +50959,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -51452,6 +51515,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -52138,7 +52202,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -52465,6 +52529,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -53020,6 +53085,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -53706,7 +53772,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -54033,6 +54099,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -54588,6 +54655,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -55274,7 +55342,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -55601,6 +55669,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -56156,6 +56225,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -56842,7 +56912,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -57169,6 +57239,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -57724,6 +57795,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -58410,7 +58482,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -58737,6 +58809,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -59292,6 +59365,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -59978,7 +60052,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -60305,6 +60379,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -60860,6 +60935,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -61546,7 +61622,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -61873,6 +61949,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -62428,6 +62505,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -63114,7 +63192,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -63441,6 +63519,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -63996,6 +64075,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -64682,7 +64762,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -65009,6 +65089,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -65564,6 +65645,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -66250,7 +66332,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -66577,6 +66659,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -67132,6 +67215,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -67818,7 +67902,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -68145,6 +68229,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -68700,6 +68785,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -69386,7 +69472,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -69713,6 +69799,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -70268,6 +70355,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -70954,7 +71042,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -71281,6 +71369,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -71836,6 +71925,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -72522,7 +72612,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -72849,6 +72939,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -73404,6 +73495,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -74090,7 +74182,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -74417,6 +74509,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -74972,6 +75065,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -75658,7 +75752,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -75985,6 +76079,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -76540,6 +76635,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -77226,7 +77322,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -77553,6 +77649,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -78108,6 +78205,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -78794,7 +78892,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -79121,6 +79219,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -79676,6 +79775,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -80362,7 +80462,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -80689,6 +80789,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -81244,6 +81345,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -81930,7 +82032,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -82296,6 +82398,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -82851,6 +82954,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -83537,7 +83641,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -83864,6 +83968,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -84419,6 +84524,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -85105,7 +85211,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -85575,6 +85681,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -86130,6 +86237,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -86816,7 +86924,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -87143,6 +87251,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -87698,6 +87807,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -88384,7 +88494,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -88711,6 +88821,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -89266,6 +89377,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -89952,7 +90064,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -90279,6 +90391,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -90834,6 +90947,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -91520,7 +91634,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": true,
@@ -91847,6 +91961,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -92402,6 +92517,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -93088,7 +93204,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -93415,6 +93531,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -93970,6 +94087,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -94656,7 +94774,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -94983,6 +95101,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -95538,6 +95657,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -96224,7 +96344,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 849
+   "arquivos_puxados": 850
   },
   {
    "protegida": false,
@@ -96552,6 +96672,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -97107,6 +97228,7 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinimoVisivel",
     "useModuleProgress",
     "useMonthlyTrends",
     "useMoodTracker",
@@ -97793,7 +97915,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,

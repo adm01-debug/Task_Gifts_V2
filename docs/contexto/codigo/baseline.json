@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "51e4bce7b4af2983c1d938f555b69a54308c2fca",
+  "commit": "0d2c219d68ff175fc32235514eb4e119deac6ee1",
   "branch": "main",
-  "data_commit": "2026-12-12T14:30:27-03:00",
+  "data_commit": "2026-12-12T15:05:35-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d2c219",
+    "data": "2026-12-12",
+    "assunto": "fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)"
+   },
    {
     "sha": "51e4bce",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "5ecacb5",
     "data": "2026-12-11",
     "assunto": "chore(docs): remove contrato obsoleto da API externa removida (#754)"
-   },
-   {
-    "sha": "4e446fa",
-    "data": "2026-12-11",
-    "assunto": "fix(security): deixa explicito que encerrar sessao e registro de auditoria (#753)"
    }
   ],
   "arquivos_mudados_7d": 2304,
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 8
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "src/pages/Profile.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 8
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2250,
   "arquivos_codigo": 1747,
-  "linhas_codigo": 305276,
+  "linhas_codigo": 305313,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 506,
-   "linhas": 88874
+   "linhas": 88870
   },
   "src/constants": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 573,
-   "linhas": 71420
+   "linhas": 71461
   },
   "src/types": {
    "arquivos": 2,
