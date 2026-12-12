@@ -81,7 +81,8 @@ export async function registrarFaseDoFluxo({ flow, phase, step }: RegistroDeFlux
     perdasDeEnvio += 1;
     if (!jaAvisouPerda) {
       jaAvisouPerda = true;
-      logger.warn(
+      // Telemetria nunca pode derrubar o fluxo: o logger chega mockado sem `warn` em testes.
+      (logger as { warn?: (...args: unknown[]) => void }).warn?.(
         "[funil] evento nao gravado — conclusao e mediana ficam subcontadas",
         `perdas=${perdasDeEnvio}`,
         erro,
@@ -91,7 +92,7 @@ export async function registrarFaseDoFluxo({ flow, phase, step }: RegistroDeFlux
   }
 }
 
-interface ResumoDeFluxo {
+export interface ResumoDeFluxo {
   fluxo: Fluxo;
   iniciados: number;
   concluidos: number;

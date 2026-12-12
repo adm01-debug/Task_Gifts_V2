@@ -8,6 +8,7 @@ import { AnalyticsChartTabs } from "@/components/analytics/AnalyticsChartTabs";
 import { AnalyticsStatsCards } from "@/components/analytics/AnalyticsStatsCards";
 import { ActivityByTypeCard } from "@/components/analytics/ActivityByTypeCard";
 import { MostActiveUsersCard } from "@/components/analytics/MostActiveUsersCard";
+import { FlowFunnelCard } from "@/components/analytics/FlowFunnelCard";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { PageWrapper } from "@/components/PageWrapper";
@@ -134,6 +135,8 @@ export default function RealTimeAnalytics() {
 
            <AnalyticsStatsCards stats={stats} />
            <AnalyticsChartTabs hourlyData={hourlyData} dailyData={dailyData} categoryColors={categoryColors} categoryLabels={categoryLabels} />
+
+           <FlowFunnelCard />
  
            <div className="grid lg:grid-cols-2 gap-6">
              <ActivityByTypeCard activityByType={activityByType} />
