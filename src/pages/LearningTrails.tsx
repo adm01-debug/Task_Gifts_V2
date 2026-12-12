@@ -265,7 +265,7 @@ export default function LearningTrails() {
                           <span>{completedCount}/{trails.length} Concluídas</span>
                         </div>
                         <Progress
-            aria-label="Progresso: Progressão global" value={(completedCount / trails.length) * 100} className="h-2" />
+            aria-label="Progresso: Progressão global" value={trails.length > 0 ? (completedCount / trails.length) * 100 : 0} className="h-2" />
                       </div>
                     </CardContent>
                   </Card>
