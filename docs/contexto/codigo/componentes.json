@@ -5783,7 +5783,7 @@
     "SecurityOverviewTab"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 176,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [],
@@ -9443,7 +9443,7 @@
     "SecurityDashboard"
    ],
    "export_default": "SecurityDashboard",
-   "linhas": 153,
+   "linhas": 154,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

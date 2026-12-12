@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e570b965a4b21ff403e42e44eb224df0a3fd00f1",
+  "sha": "88fc4fced8aa191faff4ad8c122c1790a798f7a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-12 02:57 UTC",
-  "files_total": 2239,
-  "code_files": 2113,
-  "code_lines": 357302
+  "generated_at": "2026-12-12 03:25 UTC",
+  "files_total": 2240,
+  "code_files": 2114,
+  "code_lines": 357349
  },
  "version": "1.3.2",
- "facts_hash": "d4a5acf05f620e6a",
+ "facts_hash": "d3e0a679c9f44837",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 873,
-   ".tsx": 830,
+   ".tsx": 831,
    ".sql": 374,
    ".mjs": 28,
    ".py": 5,
@@ -57672,7 +57672,7 @@
   {
    "module": "src/components",
    "files": 503,
-   "lines": 88605,
+   "lines": 88612,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -58284,7 +58284,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27179,
+   "lines": 27180,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -58851,8 +58851,8 @@
   },
   {
    "module": "src/test",
-   "files": 563,
-   "lines": 70611,
+   "files": 564,
+   "lines": 70650,
    "tables": [
     "enps_responses",
     "kudos",
@@ -111049,6 +111049,18 @@
     "name": "não notifica novo dispositivo quando o usuário desligou essa categoria"
    },
    {
+    "file": "src/test/securityOverviewTelemetria.test.tsx",
+    "name": "SecurityOverviewTab — telemetria indisponível"
+   },
+   {
+    "file": "src/test/securityOverviewTelemetria.test.tsx",
+    "name": "mostra "
+   },
+   {
+    "file": "src/test/securityOverviewTelemetria.test.tsx",
+    "name": "continua mostrando zero real quando a consulta respondeu"
+   },
+   {
     "file": "src/test/securityService.test.ts",
     "name": "securityService — IPs bloqueados"
    },
@@ -158620,7 +158632,7 @@
   },
   "src/components/security/SecurityOverviewTab.tsx": {
    "path": "src/components/security/SecurityOverviewTab.tsx",
-   "lines": 171,
+   "lines": 176,
    "exports": [
     "function SecurityOverviewTab"
    ]
@@ -158728,7 +158740,7 @@
   },
   "src/components/shop/__tests__/ProductGridLoading.test.tsx": {
    "path": "src/components/shop/__tests__/ProductGridLoading.test.tsx",
-   "lines": 140,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "Shop Skeleton and Loading State",
@@ -171857,7 +171869,7 @@
   },
   "src/pages/SecurityDashboard.tsx": {
    "path": "src/pages/SecurityDashboard.tsx",
-   "lines": 153,
+   "lines": 154,
    "exports": [
     "function SecurityDashboard"
    ],
@@ -189683,6 +189695,16 @@
     "não notifica novo dispositivo quando o usuário desligou essa categoria"
    ]
   },
+  "src/test/securityOverviewTelemetria.test.tsx": {
+   "path": "src/test/securityOverviewTelemetria.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "SecurityOverviewTab — telemetria indisponível",
+    "mostra ",
+    "continua mostrando zero real quando a consulta respondeu"
+   ]
+  },
   "src/test/securityService.test.ts": {
    "path": "src/test/securityService.test.ts",
    "lines": 146,
@@ -197721,10 +197743,23 @@
   }
  },
  "git": {
-  "sha": "e570b965a4b21ff403e42e44eb224df0a3fd00f1",
+  "sha": "88fc4fced8aa191faff4ad8c122c1790a798f7a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "88fc4fc",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/security/SecurityOverviewTab.tsx",
+     "src/components/shop/__tests__/ProductGridLoading.test.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/test/securityOverviewTelemetria.test.tsx"
+    ]
+   },
    {
     "sha": "e570b96",
     "date": "2026-12-11",
@@ -198065,15 +198100,6 @@
      "docs/estado/06-integracoes.md",
      "docs/estado/09-validacao-e-errata.md"
     ]
-   },
-   {
-    "sha": "7e2c603",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "chore(docs): corrige achado flash sale nao cobrado (ja resolvido) (#721)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -198100,6 +198126,22 @@
    [
     "docs/estado/09-validacao-e-errata.md",
     2
+   ],
+   [
+    "src/components/security/SecurityOverviewTab.tsx",
+    1
+   ],
+   [
+    "src/components/shop/__tests__/ProductGridLoading.test.tsx",
+    1
+   ],
+   [
+    "src/pages/SecurityDashboard.tsx",
+    1
+   ],
+   [
+    "src/test/securityOverviewTelemetria.test.tsx",
+    1
    ],
    [
     "scripts/db-tests/esquema-segunda-leva.sql",
@@ -198139,22 +198181,6 @@
    ],
    [
     "docs/agentes/banco.md",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-forjas-criticas.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/forjas-criticas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
-    1
-   ],
-   [
-    "docs/estado/01-paginas-e-rotas.md",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e570b965a4b21ff403e42e44eb224df0a3fd00f1",
+  "commit": "88fc4fced8aa191faff4ad8c122c1790a798f7a9",
   "branch": "main",
-  "data_commit": "2026-12-11T23:53:36-03:00",
+  "data_commit": "2026-12-12T00:14:29-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "88fc4fc",
+    "data": "2026-12-12",
+    "assunto": "fix(security): mostra telemetria indisponivel em vez de zero inventado (#756)"
+   },
    {
     "sha": "e570b96",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "0b22ece",
     "data": "2026-12-11",
     "assunto": "docs(estado): risca achado do IpAccessGuard, ja confirmado resolvido"
-   },
-   {
-    "sha": "c95422e",
-    "data": "2026-12-11",
-    "assunto": "docs(estado): achados de Raiz B ja resolvidos por outro agente"
    }
   ],
-  "arquivos_mudados_7d": 2281,
+  "arquivos_mudados_7d": 2282,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "pasta": "src/components/manager",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 10
    },
@@ -243,6 +239,10 @@
    },
    {
     "arquivo": "src/components/MobileDrawer.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 9
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2228,
-  "arquivos_codigo": 1733,
-  "linhas_codigo": 304058,
+  "arquivos_total": 2229,
+  "arquivos_codigo": 1734,
+  "linhas_codigo": 304105,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 246,
   "migrations": 352,
   "cron_jobs": 42,
-  "testes": 592,
+  "testes": 593,
   "workflows": 7,
   "scripts": 43,
   "docs_md": 68
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 503,
-   "linhas": 88605
+   "linhas": 88612
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27179
+   "linhas": 27180
   },
   "src/services": {
    "arquivos": 109,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 563,
-   "linhas": 70611
+   "arquivos": 564,
+   "linhas": 70650
   },
   "src/types": {
    "arquivos": 2,
