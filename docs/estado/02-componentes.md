@@ -1077,7 +1077,8 @@ Contagens reais lidas do banco de produção (`eidsaqymojyuhprobfpn`), usadas pa
 | `learning_trails` | 3 | ok |
 | `session_logs` | **0** | caminho de escrita funciona (insert como `service_role` aceito); falta login real pelo app |
 | `rate_limit_logs` | **0** | produtor criado em 2026-12-12 (`rate_limit_registrar` via `_shared/rate-limiter.ts`); grava só bloqueio, nenhum limite estourou desde então |
-| `security_alerts`, `blocked_ips` | 0 | sem produtor em produção |
+| `security_alerts` | 0 | **tem produtor** (`raise_lucky_wheel_window_alerts` e `check_boss_win_rate_alerts` por cron, `snapshot_lucky_wheel_payout` diário e os monitores `burn-rate-monitor`/`error-budget-monitor`); nenhuma condição disparou até hoje — `snapshot_lucky_wheel_payout('2026-08-06')` executado em 2026-12-12 devolveu `alerts_raised: 0` com 1 giro no dia (gates: ≥50 giros, duplicata>0, prêmio não configurado>0) |
+| `blocked_ips` | 0 | sem produtor: nenhuma rotina bloqueia IP em produção |
 | `user_two_factor`, `webauthn_credentials`, `webauthn_challenges` | 0 | MFA sem adoção |
 | `user_certifications`, `attendance_records`, `checkins`, `action_plans`, `opinions` | 0 | RH sem uso |
 | `campaign_teams`, `engagement_answers`, `wager_entries` | 0 | gamificação social sem uso |
