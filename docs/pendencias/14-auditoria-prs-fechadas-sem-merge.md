@@ -83,3 +83,19 @@ arquivo/2026-12-13/busca-recompensa-flaky   -> 7e8019ac
   (424 refs locais de espelho do vigia, 173 refs de `pull/<N>/head`). Sao copias de refs que o GitHub
   mantem: conferido por sha em amostra (`pull/126/head` local `ca5fac46` = `origin` `ca5fac46`). Nada
   exclusivo do disco. O acervo fica como backup local; empurrar 424 refs de bundle nao agrega.
+
+## Reverificacao de 2026-12-15
+
+As PRs fechadas sem merge depois da varredura anterior foram conferidas pelo mesmo metodo (conteudo,
+nao historico). Para cada uma: `git fetch origin pull/<N>/head`, merge-base real, arquivos criados
+comparados por `sha256` e cada linha `+` do patch procurada na `main`.
+
+| PR | Arquivos criados | Linhas `+` ausentes na `main` | Veredito |
+| --- | --- | --- | --- |
+| `#707` (fatos da economia) | 1 migration + 11 `service`/`test` | 1 | a linha existe na `main` com indentacao de 3 espacos em vez de 4 (`docs/pendencias/_ordem.md:23`); a migration `20261245010000` e os servicos estao identicos |
+| `#767` (blocklist) | `_shared/blocklist.ts`, `blocklist_test.ts`, migration `20261261000000` | 1 | `verify-ip/index.ts` da `main` importa `consultarIpBloqueado, ipConsultavel` - o import da PR esta contido e ampliado |
+| `#779` (humor por periodo) | 2 testes | 0 | `MoodAnalytics.tsx` e `useMoodTracker.ts` contem todas as linhas da PR |
+| `#848` (pendencia do 2FA) | nenhum (so JSON) | 3 | o bloco `public.two_factor_sessions` de `migration-pendentes.json` esta na branch da **#827** (aberta), com texto melhor; nada exclusivo |
+
+**Nenhuma linha de codigo de agente ficou so em PR fechada.** Fechar uma PR nao apaga o ref
+`refs/pull/<N>/head`, entao o conteudo continua recuperavel mesmo que a branch seja apagada.

@@ -32,9 +32,30 @@ nao aparecem em `gh pr list`, nao recebem push, existem para que nenhum conteudo
 
 ## Branches de trabalho (fora `main` e `arquivo/**`)
 
-Levantadas em 2026-12-13: **5 com PR aberta**, todas desta sessao de trabalho
-(2FA #827, badges #822, celebracao #825, workflow #794, permissoes #832) ? a branch da doc `#831`
-foi mergeada e apagada no mesmo dia. Nao existe branch de outro agente sem PR.
+Varredura de 2026-12-15: **12 branches remotas** fora a `main`, conferidas uma a uma por conteudo
+(`git diff origin/main...<branch>` + `sha256sum` arquivo a arquivo).
+
+| Branch | Situacao | Trabalho |
+| --- | --- | --- |
+| `claude/fix-2fa-exigido-na-sessao-261213-0301` | PR #827 aberta | 2FA exigido na sessao |
+| `claude/fix-grant-badge-fechado-261213-1530` | PR #843 aberta | badge deixa de ser concedivel por qualquer um |
+| `claude/feat-sre-mede-automacao-261213-1600` | PR #844 aberta | error budget mede automacao |
+| `claude/feat-liga-notification-templates-261214-1500` | PR #850 aberta | 7 modelos de notificacao ligados |
+| `claude/fix-ligas-e-rankings-so-logado-261214-1930` | PR #855 aberta | ligas e rankings so para quem esta logado |
+| `claude/fix-placar-quiz-no-servidor-261215-1200` | PR #858 aberta | placar do quiz calculado no servidor |
+| `claude/feat-produtor-telemetria-queries-261215-1400` | PR #860 aberta | produtor de `query_telemetry` |
+| `origin/contexto` | bot, sem PR | 1058 arquivos gerados em `docs/contexto/**` |
+
+Duas branches nao tem PR aberta e foram conferidas byte a byte:
+
+- `claude/fix-edges-autodescobertas-261213-1130` ? **mergeada em #839**. Os cinco arquivos de codigo
+  (`src/lib/edgeAvailability.ts`, `vite.config.ts`, `vitest.config.ts`, `src/test/edgeAvailability.test.ts`,
+  `docs/estado/06-integracoes.md`) estao **identicos** a `main`; `src/vite-env.d.ts` esta **a frente** na
+  `main` (la explica por que as diretivas `/// <reference>` precisam vir primeiro). Nada exclusivo dela.
+- `claude/chore-2fa-pendencia-declarada-261214-1300` ? **PR #848 fechada sem merge**. Continha 1 linha em
+  `scripts/db-audit/migration-pendentes.json` (`public.two_factor_sessions`). O mesmo dado, com texto mais
+  completo, esta na branch da **#827** ? a informacao nao se perdeu e, na pior hipotese, e uma linha
+  reconstruivel.
 
 ## Nota de operacao
 
