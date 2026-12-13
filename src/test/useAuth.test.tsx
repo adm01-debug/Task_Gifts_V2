@@ -17,8 +17,9 @@ const supa = vi.hoisted(() => ({
 }));
 const avisos = vi.hoisted(() => ({ showMessage: vi.fn() }));
 const dispositivo = vi.hoisted(() => ({ registerDevice: vi.fn().mockResolvedValue(undefined) }));
+const rpc = vi.hoisted(() => vi.fn().mockResolvedValue({ data: null, error: null }));
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: supa } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: supa, rpc } }));
 vi.mock("@/components/GlobalMessageProvider", () => ({
   useGlobalMessage: () => avisos,
   GlobalMessageProvider: ({ children }: { children: ReactNode }) => children,
@@ -51,6 +52,7 @@ describe("useAuth", () => {
       aoMudarAuth = cb;
       return { data: { subscription: { unsubscribe: vi.fn() } } };
     });
+    rpc.mockClear();
   });
 
   it("sem sessão: user nulo e loading termina", async () => {
@@ -106,5 +108,20 @@ describe("useAuth", () => {
       await result.current.signIn("a@b.c", "senha");
     });
     expect(dispositivo.registerDevice).toHaveBeenCalledWith("u1");
+  });
+
+  it("registra o último acesso no servidor uma vez por sessão", async () => {
+    // `profiles.last_access_at` alimenta o painel do gestor e o KPI de adesão.
+    supa.getSession.mockResolvedValue({ data: { session: sessaoFalsa } });
+    const { result } = montar();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith("registrar_meu_acesso"));
+
+    // Eventos seguintes da mesma sessão (token refresh, foco) não repetem.
+    await act(async () => {
+      aoMudarAuth?.("TOKEN_REFRESHED", sessaoFalsa);
+      aoMudarAuth?.("TOKEN_REFRESHED", sessaoFalsa);
+    });
+    expect(rpc).toHaveBeenCalledTimes(1);
   });
 });

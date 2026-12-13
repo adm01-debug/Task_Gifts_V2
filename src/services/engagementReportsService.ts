@@ -429,10 +429,14 @@ export const engagementReportsService = {
       .select("*", { count: "exact", head: true });
 
     // Engagement score (composite)
+    // Adesão = pessoas distintas que acessaram o sistema no último mês.
+    // Contar linhas de `attendance_records` somava a mesma pessoa uma vez por
+    // dia (22 pontos = 22 "usuários ativos") e inflava a taxa acima de 100% da
+    // base, empurrando o score para o teto.
     const { count: activeUsers } = await supabase
-      .from("attendance_records")
-      .select("user_id", { count: "exact", head: true })
-      .gte("check_in", subMonths(new Date(), 1).toISOString());
+      .from("profiles")
+      .select("id", { count: "exact", head: true })
+      .gte("last_access_at", subMonths(new Date(), 1).toISOString());
 
     const { count: totalUsers } = await supabase
       .from("profiles")
