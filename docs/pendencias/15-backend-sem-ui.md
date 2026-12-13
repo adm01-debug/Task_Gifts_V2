@@ -39,9 +39,24 @@ sem UI** de **estrutura planejada que nunca foi ligada**.
 | `feedback_results` | 0 | resultados agregados de feedback |
 | `geo_blocking_rules` | 0 | bloqueio por pais/regiao |
 | `opinion_tags` | 0 | tags de enquetes de opiniao |
-| `position_competencies` | 0 | competencias exigidas por cargo |
-| `user_competency_assessments` | 0 | avaliacao de competencia por pessoa |
-| `user_permission_groups` | 0 | grupos de permissoes por usuario |
+| `position_competencies` | 0 | competencias exigidas por cargo ? `positions` tem 10 cargos, `competencies` tem **0 linhas**: a tabela nasceu sem catalogo de competencia |
+| `user_competency_assessments` | 0 | avaliacao de competencia por pessoa ? mesma dependencia de `competencies` |
+| `user_permission_groups` | 0 | grupos de permissoes por usuario ? `permission_groups` tem 0 linhas |
+
+### `competencies`: o catalogo vazio descoberto em 2026-12-14
+
+Tres tabelas (`position_competencies`, `user_competency_assessments` e o vinculo de
+`development_plan_actions.competency_id`) dependem de `public.competencies`, que tinha **0 linhas** e
+**nenhuma tela de administracao**: `createCompetency` existia em `developmentPlanService` com o hook
+`useCreateCompetency`, mas ninguem chamava. O formulario de acao do PDI nem oferecia o campo, entao
+toda acao de PDI nascia sem competencia e o 1:1 lia `competency_id` sempre nulo.
+
+**Ligado em 2026-12-14**: rota `/competencias/admin` (papel `admin`,
+`src/pages/CompetenciasAdmin.tsx`) com CRUD completo (`getCompetenciesForAdmin`, `updateCompetency`,
+`deleteCompetency` + hooks), e o formulario de acao do PDI (`components/admin/pdi/PlanDetailView.tsx`)
+passou a ter o seletor de competencia, que mostra o nome na lista de acoes (join
+`competencies(name, category)` em `getPlan`). As duas outras tabelas seguem vazias porque dependem de
+decisao de negocio (nivel exigido por cargo e ciclo de avaliacao), nao de tela.
 
 ### Os dois casos com dados reais
 

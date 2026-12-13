@@ -105,7 +105,7 @@ export const developmentPlanService = {
     // Get actions separately
     const { data: actions } = await supabase
       .from("development_plan_actions")
-      .select("*")
+      .select("*, competencies(name, category)")
       .eq("plan_id", planId)
       .order("created_at");
     
@@ -220,6 +220,16 @@ export const developmentPlanService = {
     return (data ?? []) as Competency[];
   },
 
+  async getCompetenciesForAdmin(): Promise<Competency[]> {
+    const { data, error } = await supabase
+      .from("competencies")
+      .select("*")
+      .order("name");
+
+    if (error) throw error;
+    return (data ?? []) as Competency[];
+  },
+
   async createCompetency(competency: {
     name: string;
     description?: string;
@@ -234,5 +244,26 @@ export const developmentPlanService = {
 
     if (error) throw error;
     return data;
+  },
+
+  async updateCompetency(
+    id: string,
+    updates: Partial<Pick<Competency, "name" | "description" | "category" | "department_id" | "is_active">>,
+  ) {
+    const { data, error } = await supabase
+      .from("competencies")
+      .update(updates)
+      .eq("id", id)
+      .select()
+      .single();
+
+    if (error) throw error;
+    return data;
+  },
+
+  async deleteCompetency(id: string) {
+    const { error } = await supabase.from("competencies").delete().eq("id", id);
+
+    if (error) throw error;
   },
 };

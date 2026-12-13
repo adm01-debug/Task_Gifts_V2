@@ -141,3 +141,46 @@ export function useCreateCompetency() {
     },
   });
 }
+
+export function useCompetenciesForAdmin() {
+  return useQuery({
+    queryKey: ["competencies", "admin"],
+    queryFn: () => developmentPlanService.getCompetenciesForAdmin(),
+  });
+}
+
+export function useUpdateCompetency() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      updates,
+    }: {
+      id: string;
+      updates: Parameters<typeof developmentPlanService.updateCompetency>[1];
+    }) => developmentPlanService.updateCompetency(id, updates),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["competencies"] });
+      toast.success("Competência atualizada!");
+    },
+    onError: (error: Error) => {
+      toast.error(`Erro ao atualizar: ${error.message}`);
+    },
+  });
+}
+
+export function useDeleteCompetency() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: developmentPlanService.deleteCompetency,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["competencies"] });
+      toast.success("Competência removida!");
+    },
+    onError: (error: Error) => {
+      toast.error(`Erro ao remover: ${error.message}`);
+    },
+  });
+}
