@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(rh): seed com cargos base e modelos de tarefa (#854)",
    "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)",
    "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)",
    "chore(telemetria): remove a duplicata morta TopOffenders (#852)",
-   "docs(estado): revalida Gamificacao, RH/Gestao e UI/Seguranca linha a linha (#849)",
-   "chore(docs): registra auditoria do RBAC, cores e metas do BI (#847)"
+   "docs(estado): revalida Gamificacao, RH/Gestao e UI/Seguranca linha a linha (#849)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

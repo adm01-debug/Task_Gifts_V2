@@ -7,7 +7,9 @@
   "supabase/migrations"
  ],
  "migrations": 371,
- "seeds": [],
+ "seeds": [
+  "supabase/seed.sql"
+ ],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],

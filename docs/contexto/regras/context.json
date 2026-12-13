@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2395a47a86ac63efa3cad14c1f2c2b353e1763d8",
+  "sha": "6b64596c5565d5fc3be8cf974773d9c17eb1a995",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 13:50 UTC",
-  "files_total": 2314,
-  "code_files": 2175,
-  "code_lines": 365603
+  "generated_at": "2026-12-13 14:07 UTC",
+  "files_total": 2315,
+  "code_files": 2176,
+  "code_lines": 365670
  },
  "version": "1.3.2",
- "facts_hash": "42fda1cef20b7873",
+ "facts_hash": "09345a885e67a756",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 889,
    ".tsx": 849,
-   ".sql": 401,
+   ".sql": 402,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -38899,6 +38899,7 @@
    "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
    "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql",
    "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+   "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -60696,6 +60697,19 @@
     "src/utils/colorContrast.ts",
     "src/utils/formatters.ts",
     "src/utils/validators.ts"
+   ]
+  },
+  {
+   "module": "supabase",
+   "files": 1,
+   "lines": 67,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/seed.sql"
    ]
   },
   {
@@ -196809,6 +196823,10 @@
    ],
    "doc": "Validators for the application"
   },
+  "supabase/seed.sql": {
+   "path": "supabase/seed.sql",
+   "lines": 67
+  },
   "supabase/functions/_shared/apiMetrics.ts": {
    "path": "supabase/functions/_shared/apiMetrics.ts",
    "lines": 116,
@@ -202488,10 +202506,19 @@
   }
  },
  "git": {
-  "sha": "2395a47a86ac63efa3cad14c1f2c2b353e1763d8",
+  "sha": "6b64596c5565d5fc3be8cf974773d9c17eb1a995",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6b64596",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(rh): seed com cargos base e modelos de tarefa (#854)",
+    "files": [
+     "supabase/seed.sql"
+    ]
+   },
    {
     "sha": "2395a47",
     "date": "2026-12-13",
@@ -202808,17 +202835,6 @@
     "files": [
      "docs/estado/06-integracoes.md"
     ]
-   },
-   {
-    "sha": "c7173a6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(guerra): seletor de departamentos mostra efetivo real (#819)",
-    "files": [
-     "src/components/war/DepartmentWarConfigDialog.tsx",
-     "src/services/departmentWarAdminService.ts",
-     "src/test/departmentWarAdminService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -202867,6 +202883,10 @@
     2
    ],
    [
+    "supabase/seed.sql",
+    1
+   ],
+   [
     "src/components/admin/PositionsManager.tsx",
     1
    ],
@@ -202896,10 +202916,6 @@
    ],
    [
     "src/components/TeamChallenges.tsx",
-    1
-   ],
-   [
-    "src/components/ui/team-challenges.tsx",
     1
    ]
   ]
