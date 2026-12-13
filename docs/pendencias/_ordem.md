@@ -50,6 +50,14 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
    `{public}`). O front passou a ler o gabarito por `get_quiz_options_admin` e a
    `20261268000000` revoga o SELECT de tabela, reconcedendo so as 5 colunas da tela.
    Ver `docs/pendencias/09-gabarito-do-quiz-fechado.md`.
+10. **10-2fa-sem-enforcement-no-servidor** — ABERTO (sem DDL pendente). A verificacao do
+   codigo ja e server-side e fail-closed (`src/services/twoFactorService.ts:163` chama a RPC
+   `two_factor_verify`), mas nenhuma policy checa `auth.jwt()->>'aal'` e o TOTP e proprio
+   (`user_two_factor`), nao MFA nativo — quem tem a senha entra. Correcao em duas fases:
+   Fase A, policy RESTRICTIVE condicional (so vale para quem tem fator, para nao trancar o
+   admin); Fase B, migrar para `supabase.auth.mfa` com reenrolamento. Detalhe em
+   `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md`.
+
 
 Nota de aplicacao (2026-12-11): os REVOKE/TRUNCATE das migrations de fato
 (`20261243010000`, `20261245010000`) e o `p_xp` ignorado da
