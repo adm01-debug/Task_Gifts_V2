@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Target, Clock, CheckCircle2, Flame, Sparkles } from "lucide-react";
+import { Target, Clock, CheckCircle2, Flame, Sparkles, Coins } from "lucide-react";
 import { useState, useMemo, useCallback, memo, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { useAllMissions, useClaimMissionReward } from "@/hooks/useMissions";
@@ -187,6 +187,12 @@ const DailyQuestsComponent = () => {
                         </h4>
                         <div className="flex items-center gap-2">
                           <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
+                          {mission.coin_reward > 0 && (
+                            <span className="inline-flex items-center gap-0.5 text-caption font-black text-muted-foreground italic">
+                              <Coins className="h-3 w-3" aria-hidden />
+                              {mission.coin_reward}
+                            </span>
+                          )}
                         </div>
                       </div>
 

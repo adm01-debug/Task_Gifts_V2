@@ -48,6 +48,21 @@ export interface DepartmentRanking {
   created_at: string;
 }
 
+/** Campos editaveis de uma missao de departamento (tela de administracao). */
+export interface MissionAdminInput {
+  title: string;
+  description: string | null;
+  department_id: string | null;
+  frequency: DepartmentMission["frequency"];
+  metric_key: string;
+  target_value: number;
+  xp_reward: number;
+  coin_reward: number;
+  icon: string;
+  order_index: number;
+  is_active: boolean;
+}
+
 /** Linha devolvida por get_department_rankings (XP do periodo, calculado na leitura). */
 interface RankingLinhaRpc {
   user_id: string;
@@ -89,6 +104,49 @@ export const missionsService = {
 
     if (error) throw error;
     return (data || []) as DepartmentMission[];
+  },
+
+  // Tela de administracao: inclui missoes inativas e sem filtro de departamento
+  async getMissionsForAdmin(): Promise<DepartmentMission[]> {
+    const { data, error } = await supabase
+      .from("department_missions")
+      .select("*")
+      .order("department_id", { nullsFirst: true })
+      .order("order_index");
+
+    if (error) throw error;
+    return (data || []) as DepartmentMission[];
+  },
+
+  async createMission(input: MissionAdminInput): Promise<DepartmentMission> {
+    const { data, error } = await supabase
+      .from("department_missions")
+      .insert(input)
+      .select("*")
+      .single();
+
+    if (error) throw error;
+    return data as DepartmentMission;
+  },
+
+  async updateMission(
+    id: string,
+    input: Partial<MissionAdminInput>
+  ): Promise<DepartmentMission> {
+    const { data, error } = await supabase
+      .from("department_missions")
+      .update(input)
+      .eq("id", id)
+      .select("*")
+      .single();
+
+    if (error) throw error;
+    return data as DepartmentMission;
+  },
+
+  async deleteMission(id: string): Promise<void> {
+    const { error } = await supabase.from("department_missions").delete().eq("id", id);
+    if (error) throw error;
   },
 
   // Get user's progress for missions
