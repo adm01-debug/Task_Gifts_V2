@@ -128,7 +128,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
             <CardTitle className="text-sm flex items-center gap-2">
               <AlertTriangle className="h-4 w-4" />
               Risco de Desengajamento
-              <Badge variant="outline" className="text-[10px] font-normal">
+              <Badge variant="outline" className="text-xs font-normal">
                 estimativa heurística
               </Badge>
             </CardTitle>
