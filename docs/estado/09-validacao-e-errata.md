@@ -527,7 +527,7 @@ outro agente parado nelas. As exceções estão na seção "Lacunas que permanec
 | 59/60/186 — boundary e chunk lazy | cumpridas | `src/main.tsx:159` (`vite:preloadError`), `src/lib/lazyWithRetry.ts:83` |
 | 61/62/159/160 — service workers | cumpridas | `public/` só tem `push-handlers.js`; `vite.config.ts:116` (`importScripts`); regressão em `src/test/pushServiceWorker.test.ts` |
 | 63 — runbook de alerta | cumprida | `src/lib/runbooks.ts:36` → `/admin/security-runbook`; rota em `src/App.tsx:333` |
-| 64 — SEO por rota | cumprida (com órfão) | `src/hooks/useSEO.ts:18+` com `/goals`, `/leagues`, `/conquistas`. `useCanonicalUrl` (`:143`) tem **0 chamadores** — ver lacunas |
+| 64 — SEO por rota | cumprida | `src/hooks/useSEO.ts` (título/descrição por rota) e `src/components/SEOHead.tsx` (canonical + `noindex`, BASE_URL de produção) com `/goals`, `/leagues`, `/conquistas`. O órfão `useCanonicalUrl` (e o `useShouldIndex`) apontava para `taskgifts.app`, domínio que não serve o app, e foi **removido** — duplicava o `SEOHead` com base errada |
 | 65 — badge fixo | cumprida | `grep "badge: [0-9]" src/components/` = **0** |
 | 66 — Loja na barra inferior | cumprida | `src/lib/routes.ts:90` (`bottomNav: true`); `MobileBottomNav.tsx` monta de `rotasDaBarraInferior()` |
 | 67 — "Voltar" do 404 | cumprida | `src/pages/NotFound.tsx` com `ErrorState` (`homeTo="/"`, `homeLabel="Ir para o Dashboard"`) |

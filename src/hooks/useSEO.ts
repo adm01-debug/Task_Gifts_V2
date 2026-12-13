@@ -138,23 +138,9 @@ export function useSEO() {
 }
 
 /**
- * Generate canonical URL for current page
+ * O canonical por rota e o controle de `noindex` não moram aqui:
+ * `src/components/SEOHead.tsx` é a fonte única (BASE_URL real de produção e
+ * `noindex` padrão). Os antigos `useCanonicalUrl` (base `taskgifts.app`, domínio
+ * que não serve o app) e `useShouldIndex` nunca tiveram chamador e foram removidos
+ * para não gerar canonical errado se alguém os ligasse.
  */
-export function useCanonicalUrl(baseUrl = 'https://taskgifts.app') {
-  const location = useLocation();
-  return useMemo(() => `${baseUrl}${location.pathname}`, [baseUrl, location.pathname]);
-}
-
-/**
- * Check if current page should be indexed
- */
-export function useShouldIndex() {
-  const location = useLocation();
-  
-  // Pages that should not be indexed
-  const noIndexPaths = ['/admin', '/auth'];
-  
-  return useMemo(() => {
-    return !noIndexPaths.some(path => location.pathname.startsWith(path));
-  }, [location.pathname]);
-}
