@@ -83,10 +83,10 @@ do dono. Nada deste backlog segue como divida de codigo.
    Agora `weekly_challenge_start`/`weekly_challenge_settle`/`weekly_challenges_settle_vencidos` rodam
    no servidor, com cron diário às 03:10 UTC. Ver `docs/pendencias/11-duelo-semanal-sem-apuracao.md`.
 12. **12-resposta-do-quiz-nao-gravava** — FECHADO e aplicado em produção (`20261269000000`, ledger
-   2026-12-13, PR #810). `quizStatsService.recordAnswer` nunca era chamado, então `quiz_answers` tinha
-   só 5 linhas e a estatística do quiz ficava vazia; agora a RPC `quiz_registrar_resposta` grava a
-   resposta (inclusive a em branco por tempo esgotado) e o INSERT direto foi revogado.
-   Ver `docs/pendencias/12-resposta-do-quiz-nao-gravava.md`.
+   2026-12-13, PR #810). `quizStatsService.recordAnswer` era código morto que faria INSERT direto sem
+   grant (falharia em silêncio), e a resposta em branco por tempo esgotado não era gravada por ninguém;
+   agora a RPC `quiz_registrar_resposta` grava as duas formas decidindo o acerto no servidor e o INSERT
+   direto foi revogado. Ver `docs/pendencias/12-resposta-do-quiz-nao-gravava.md`.
 
 Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em produção —
 `ultimo_acesso_registrado`, `credito_junto_do_fato_missao_e_ponto`, `quiz_options_sem_gabarito_aberto`,

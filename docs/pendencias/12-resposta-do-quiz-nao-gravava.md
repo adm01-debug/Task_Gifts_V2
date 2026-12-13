@@ -1,32 +1,45 @@
-# 12 — A resposta do quiz nao era gravada e a estatistica ficava vazia
+# 12 — A resposta em branco do quiz nao era gravada e a escrita direta estava quebrada
 
 **Estado:** fechado e aplicado em producao — `20261269000000_quiz_resposta_no_servidor.sql`
 (ledger 2026-12-13), PR #810 squash `d5230fdf`. Recuperado da PR #802, que estava CONFLICTING.
 
 ## Sintoma medido no banco
 
-`quiz_answers` tinha **5 linhas** e `quiz_scores` 1, com **zero** respostas nos 7 dias anteriores —
-num sistema em uso. As telas de estatistica do quiz (`quizStatsService`) liam essa tabela e mostravam
-numeros vazios ou congelados.
+`quiz_answers` tinha **5 linhas**, `quiz_scores` **1 linha**, ambas de **2026-08-07** e do mesmo usuario
+(`69cd2b25-...`): uma unica partida `magic_cards`, 4/5, 420 pontos. Zero respostas depois disso.
+As telas de estatistica (`QuizCategoryStats`, `QuestionStatsInline`, `HardestQuestionsRanking`) mostram
+o retrato acumulado dessa tabela — e o retrato ficou congelado em agosto.
 
-## Causa
+## Causa (corrigida a leitura do diagnostico original)
 
-`quizStatsService.recordAnswer` fazia um `insert` direto em `quiz_answers` **e nunca era chamado** por
-nenhum componente: `MagicCardQuiz` e `MillionaireQuiz` so chamavam `grade_quiz_answer`, que corrige a
-alternativa mas nao guardava o tempo de resposta. Resultado: resposta respondida nao virava estatistica,
-e a resposta em branco (tempo esgotado) nao virava nada.
+O caminho normal **sempre gravou**: `grade_quiz_answer` e `SECURITY DEFINER` e insere em `quiz_answers`
+com `is_correct` decidido em `quiz_options.is_correct` e `time_spent_ms`. As 5 linhas existentes sao
+desse caminho.
+
+O que estava quebrado eram tres coisas:
+
+1. `quizStatsService.recordAnswer` fazia `insert` **direto** em `quiz_answers`. A tabela nunca deu
+   INSERT para `authenticated` nem policy de INSERT — ou seja, se fosse chamado, falharia e o servico
+   devolveria `null` em silencio.
+2. **Nenhum componente chamava `recordAnswer`**: era codigo morto, e o `insert` direto ficou como uma
+   porta que um dia alguem reabriria com um GRANT ingenuo, devolvendo ao cliente a decisao de `is_correct`.
+3. A **resposta em branco** (tempo esgotado no `MillionaireQuiz`) nao era registrada por ninguem: a
+   questao simplesmente desaparecia do total, entao `total_questions` subcontava.
+
+Nao ha bug de perda de estatistica no caminho com alternativa — o dado congelado em agosto reflete
+que **so uma partida de quiz foi jogada** no sistema, nao que a gravacao falhava.
 
 ## Correcao
 
-- `20261269000000` cria `quiz_registrar_resposta(p_question_id, p_time_spent_ms)`, `SECURITY DEFINER`,
-  que decide `is_correct` no servidor comparando com `quiz_options.is_correct` (gabarito segue fechado
-  para o cliente, item 09) e revoga o INSERT direto de `authenticated` em `quiz_answers`.
-- `quizStatsService.recordAnswer` passa a chamar a RPC, com `usuarioDaSessao` como identidade.
-- `MillionaireQuiz` registra a **resposta em branco** quando `timeLeft` chega a zero, com
+- `20261269000000` cria `quiz_registrar_resposta(p_question_id, p_option_id, p_time_spent_ms)`,
+  `SECURITY DEFINER`, que decide `is_correct` no servidor e aceita `p_option_id` nulo (resposta em
+  branco = erro), e **revoga** `insert/update/delete` de `authenticated` em `quiz_answers`.
+- `quizStatsService.recordAnswer` passa a chamar a RPC (com `usuarioDaSessao`).
+- `MillionaireQuiz` registra a resposta em branco quando `timeLeft` chega a zero, com
   `respostaEmBrancoRegistrada` (`useRef`) para nao duplicar no mesmo nivel; o ref e resetado em
   `useEffect [currentLevel]`.
-- Nao ha duplicacao em `MagicCardQuiz`/`MillionaireQuiz` no caminho normal: `grade_quiz_answer` ja
-  insere a linha com `time_spent_ms`, entao o registro pela RPC ficou restrito ao caso sem alternativa.
+- `MagicCardQuiz` segue com `grade_quiz_answer` (que ja grava); chamar a RPC no caminho normal
+  duplicaria a linha.
 
 ## Verificado em producao
 
@@ -34,3 +47,8 @@ e a resposta em branco (tempo esgotado) nao virava nada.
 - `set role anon; select quiz_registrar_resposta(...)` → `permission denied`.
 - Bundle servido em producao contem `quiz_registrar_resposta` (chunk `quizStatsService-*.js`).
 - `vitest` de `quizStatsService.test.ts` + `MillionaireQuiz`: 41 testes passando.
+
+## Impacto honesto
+
+Hoje o efeito visivel e pequeno (uma partida no sistema). O ganho e estrutural: a resposta em branco
+passa a contar, o acerto deixa de poder vir do cliente e a escrita direta fica fechada.
