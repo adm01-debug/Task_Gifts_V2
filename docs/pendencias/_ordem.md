@@ -114,6 +114,10 @@ Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em
 - `origin/contexto` foi conferida **por conteudo** em 2026-12-13 (diff com rename detection): os 842
   arquivos exclusivos dela sao todos `docs/contexto/**`; nenhum arquivo de codigo existe so nela.
   Medicao reproduzivel em `docs/pendencias/11-auditoria-branches-remotas.md`.
+- PRs fechadas sem merge: **auditoria completa das 47 em 2026-12-13** `docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md`
+  ? os 71 arquivos criados pelas 25 PRs de codigo fechadas existem na `main` (0 ausente); as 13 do
+  Dependabot sao bumps regeneraveis. Detalhe das duas unicas ausencias (migrate-helper, `src/tests/unit/shop.test.ts`):
+  remocao intencional de seguranca e pasta renomeada.
 - PRs fechadas sem merge `#802` (resposta do quiz no servidor) e `#803` (duelo semanal no servidor)
   foram substituidas por `#810` e `#811` e conferidas arquivo a arquivo em 2026-12-13:
   `src/services/weeklyChallengesService.ts` na `main` e identico ao head da `#803`
