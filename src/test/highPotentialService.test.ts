@@ -1,25 +1,40 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const db = vi.hoisted(() => {
-  const state: any = { respostas: new Map<string, any[]>(), erro: null as any };
+  const state: any = { linhas: new Map<string, any[] | null>(), erro: null as any };
   const builder = (table: string) => {
+    const filtros: Array<[string, any]> = [];
+    const casa = (linha: any) =>
+      filtros.every(([op, args]) =>
+        op === "eq" ? linha[args[0]] === args[1] : op === "in" ? args[1].includes(linha[args[0]]) : true,
+      );
+    const resposta = () => {
+      if (state.erro) return { data: null, error: state.erro };
+      const linhas = state.linhas.get(table);
+      return { data: linhas == null ? null : linhas.filter(casa), error: null };
+    };
     const b: any = {
-      select: () => b, eq: () => b, in: () => b, gte: () => b, lte: () => b, order: () => b, limit: () => b,
+      select: () => b,
+      eq: (...a: any[]) => { filtros.push(["eq", a]); return b; },
+      in: (...a: any[]) => { filtros.push(["in", a]); return b; },
+      neq: () => b, gte: () => b, lte: () => b, order: () => b, limit: () => b,
       not: () => b, is: () => b, or: () => b,
-      maybeSingle: async () => state.erro ? { data: null, error: state.erro } : (state.respostas.get(table)?.shift() ?? { data: null, error: null }),
-      single: async () => state.erro ? { data: null, error: state.erro } : (state.respostas.get(table)?.shift() ?? { data: null, error: null }),
-      then: (r: any) => {
-        if (state.erro) return Promise.resolve({ data: null, error: state.erro }).then(r);
-        return Promise.resolve(state.respostas.get(table)?.shift() ?? { data: [], error: null }).then(r);
-      },
+      maybeSingle: async () => { const r = resposta(); return { ...r, data: r.data?.[0] ?? null }; },
+      single: async () => { const r = resposta(); return { ...r, data: r.data?.[0] ?? null }; },
+      then: (r: any) => Promise.resolve(resposta()).then(r),
     };
     return b;
   };
   return {
     state,
-    set: (t: string, ...rs: any[]) => state.respostas.set(t, rs.map((d) => ({ data: d, error: null }))),
+    // Uma resposta por tabela, ja com todas as linhas: os filtros eq/in do
+    // cliente sao aplicados aqui, como no PostgREST.
+    set: (t: string, ...rs: any[]) => {
+      const lista = rs.flatMap((r) => (Array.isArray(r) ? r : [r]));
+      state.linhas.set(t, lista);
+    },
     fail: (e: any) => { state.erro = e; },
-    reset: () => { state.respostas.clear(); state.erro = null; },
+    reset: () => { state.linhas.clear(); state.erro = null; },
     from: vi.fn((t: string) => builder(t)),
   };
 });
@@ -157,8 +172,8 @@ describe("highPotentialService", () => {
     beforeEach(() => db.reset());
 
     it("taxa de entrega no prazo usa as tarefas concluídas reais", async () => {
-      db.set("profiles", perfil);
-      db.set("task_scores", [{ is_late: false }, { is_late: false }, { is_late: true }, { is_late: false }]);
+      db.set("profiles", [{ ...perfil, user_id: "u1" }]);
+      db.set("task_scores", [false, false, true, false].map((is_late) => ({ user_id: "u1", is_late, status: "on_time" })));
 
       const metricas = await highPotentialService.getUserMetrics("u1");
 
@@ -166,15 +181,15 @@ describe("highPotentialService", () => {
     });
 
     it("sem tarefa concluída a taxa é 0, não um valor fixo", async () => {
-      db.set("profiles", perfil);
+      db.set("profiles", [{ ...perfil, user_id: "u1" }]);
       db.set("task_scores", []);
 
       await expect(highPotentialService.getUserMetrics("u1")).resolves.toMatchObject({ taskOnTimeRate: 0 });
     });
 
     it("feedbacks enviados entram no engagement", async () => {
-      db.set("profiles", perfil);
-      db.set("feedback_requests", [{ id: "f1" }, { id: "f2" }]);
+      db.set("profiles", [{ ...perfil, user_id: "u1" }]);
+      db.set("feedback_requests", [{ id: "f1", from_user_id: "u1", status: "submitted" }, { id: "f2", from_user_id: "u1", status: "submitted" }]);
 
       const metricas = await highPotentialService.getUserMetrics("u1");
       const fatores = highPotentialService.calculateFactorScores(metricas);
@@ -185,10 +200,75 @@ describe("highPotentialService", () => {
     });
 
     it("XP dos últimos 30 dias vem do extrato, ignorando o que é mais antigo", async () => {
-      db.set("profiles", perfil);
-      db.set("economy_grants", [{ amount: 40, created_at: haSeteDias }, { amount: 60, created_at: haQuarentaDias }]);
+      db.set("profiles", [{ ...perfil, user_id: "u1" }]);
+      db.set("economy_grants", [{ user_id: "u1", credit: "xp", amount: 40, created_at: haSeteDias }, { user_id: "u1", credit: "xp", amount: 60, created_at: haQuarentaDias }]);
 
       await expect(highPotentialService.getUserMetrics("u1")).resolves.toMatchObject({ xpGained30Days: 40 });
+    });
+  });
+
+  describe("métricas em lote", () => {
+    const haSeteDias = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const perfis = new Map([
+      ["u1", { id: "u1", display_name: "Ana", quests_completed: 3, streak: 4, best_streak: 9 }],
+      ["u2", { id: "u2", display_name: "Bia", quests_completed: 1, streak: 2, best_streak: 5 }],
+    ]);
+
+    beforeEach(() => { db.reset(); db.from.mockClear(); });
+
+    it("uma consulta por tabela para o lote inteiro", async () => {
+      db.set("economy_grants", [
+        { user_id: "u1", credit: "xp", amount: 40, created_at: haSeteDias },
+        { user_id: "u2", credit: "xp", amount: 10, created_at: haSeteDias },
+      ]);
+      db.set("goals", [{ user_id: "u1", status: "completed" }, { user_id: "u2", status: "in_progress" }]);
+      db.set("task_scores", [{ user_id: "u1", is_late: false, status: "on_time" }, { user_id: "u2", is_late: true, status: "late" }]);
+
+      await highPotentialService.getUserMetricsBatch(["u1", "u2"], perfis as any);
+
+      expect(db.from.mock.calls.filter(([t]: [string]) => t === "economy_grants")).toHaveLength(1);
+      expect(db.from.mock.calls.filter(([t]: [string]) => t === "goals")).toHaveLength(1);
+      expect(db.from.mock.calls.filter(([t]: [string]) => t === "task_scores")).toHaveLength(1);
+      // o perfil vem do chamador: nao ha leitura de profiles no lote
+      expect(db.from.mock.calls.filter(([t]: [string]) => t === "profiles")).toHaveLength(0);
+    });
+
+    it("separa as métricas de cada pessoa do lote", async () => {
+      db.set("economy_grants", [
+        { user_id: "u1", credit: "xp", amount: 40, created_at: haSeteDias },
+        { user_id: "u2", credit: "xp", amount: 10, created_at: haSeteDias },
+      ]);
+      db.set("goals", [{ user_id: "u1", status: "completed" }, { user_id: "u2", status: "in_progress" }]);
+      db.set("task_scores", [{ user_id: "u1", is_late: false, status: "on_time" }, { user_id: "u2", is_late: true, status: "late" }]);
+
+      const metricas = await highPotentialService.getUserMetricsBatch(["u1", "u2"], perfis as any);
+
+      expect(metricas.size).toBe(2);
+      expect(metricas.get("u1")).toMatchObject({ questsCompleted: 3, goalsAchieved: 1, xpGained30Days: 40, taskOnTimeRate: 100 });
+      expect(metricas.get("u2")).toMatchObject({ questsCompleted: 1, goalsAchieved: 0, xpGained30Days: 10, taskOnTimeRate: 0 });
+    });
+
+    it("lote sem perfil devolve zeros de perfil, sem perder as tabelas", async () => {
+      db.set("economy_grants", [{ user_id: "u1", credit: "xp", amount: 25, created_at: haSeteDias }]);
+
+      const metricas = await highPotentialService.getUserMetricsBatch(["u1"]);
+
+      expect(metricas.get("u1")).toMatchObject({ questsCompleted: 0, streak: 0, bestStreak: 0, xpGained30Days: 25 });
+    });
+
+    it("lote vazio não consulta nada", async () => {
+      const metricas = await highPotentialService.getUserMetricsBatch([]);
+
+      expect(metricas.size).toBe(0);
+      expect(db.from).not.toHaveBeenCalled();
+    });
+
+    it("erro em uma consulta do lote derruba a métrica para zero, não o lote inteiro", async () => {
+      db.fail({ message: "boom" });
+
+      const metricas = await highPotentialService.getUserMetricsBatch(["u1"], perfis as any);
+
+      expect(metricas.get("u1")).toMatchObject({ xpGained30Days: 0, questsCompleted: 3 });
     });
   });
 
