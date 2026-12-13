@@ -896,13 +896,11 @@ Exports órfãos e campos de contrato **revalidados em 2026-12-13** (a maior par
 - `trailsService` — `xp_reward`/`coin_reward` **são creditados** na conclusão: `complete_trail_module`
   credita o evento `trail` (XP do módulo) e `sync_trail_progress` credita `trail_finish`; ambos passam por
   `economy_credit` → `economy_reward_source`, que lê `learning_trails.xp_reward/coin_reward`.
-  `badge_name` é exibido como insígnia (`TrailCard.tsx:84`, `TrailDetail.tsx:508,591`) e **nunca é
-  concedido** a `user_achievements` — pendência real, não órfão de export.
+  `badge_name` é exibido como insígnia (`TrailCard.tsx:84`, `TrailDetail.tsx:508,591`) e, desde a `20261271000000`, **é concedido** a `user_achievements` pelo trigger `badge_hook_trail_enrollments` (chave `trail_badge:<id>`, idempotente, notificação `badge_unlocked`) — pendência resolvida, não é órfão de export.
 - `oneOnOnePreparationService.OneOnOneContext.churnRisk` (`oneOnOnePreparationService.ts:48`) — declarado
   e nunca preenchido nem lido: contrato que ficou pela metade, sem efeito em nenhuma tela.
   → **resolvido em 2026-12-13**: `computeChurnRisk` popula o campo e o painel mostra o score.
-- `seasonalEventsService` — `badge_name`/`badge_icon` são exibidos (`SeasonalEventDetail.tsx:263-265`),
-  mas nada é concedido como conquista: mesma pendência do badge de trilha.
+- `seasonalEventsService` — `badge_name`/`badge_icon` são exibidos (`SeasonalEventDetail.tsx:263-265`) e, desde a `20261271000000`, são concedidos pelo trigger `badge_hook_user_seasonal_progress` (chave `challenge_badge:<id>`) quando `completed_at` é preenchido; antes nada era gravado em `user_achievements` e o badge da tela não existia no perfil.
 
 ---
 
