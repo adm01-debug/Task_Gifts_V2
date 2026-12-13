@@ -23,9 +23,9 @@ de outro agente) ou **registrar como superado** (o autor já substituiu). Nada f
 | `components/admin/metrics/AdminMetricsCharts.tsx` | `components/admin/metrics/MetricsCharts.tsx` | `MetricsCharts` tem as **3 mesmas props** mais `userGrowthData` e `dailyActivityData`; usado em `admin/AdminMetricsDashboard.tsx:139` ← `pages/AdminPanel.tsx:191` |
 | `components/analytics/AnalyticsBottomSection.tsx` | `analytics/ActivityByTypeCard.tsx` + `analytics/MostActiveUsersCard.tsx` | as duas cards são a versão granulada do mesmo conteúdo; usadas em `pages/RealTimeAnalytics.tsx:136-137` |
 | `components/weekly/WeeklyMetricCards.tsx` | `components/WeeklyPerformanceComparison.tsx` | contém `calculateChange` idêntico e o mesmo cartão ("anterior:"); usado em `dashboard/DashboardRightColumn.tsx:122` e `pages/PersonalStats.tsx:201` |
-| `components/admin/telemetry/TelemetryTable.tsx` → `TopOffenders` | `components/admin/telemetry/TopOffendersCard.tsx` | mesma grade e mesmos textos; o vivo usa `CardHeader`/`CardTitle`. A tabela do mesmo arquivo **foi ligada**; só `TopOffenders` ficou sem uso |
+| ~~`components/admin/telemetry/TelemetryTable.tsx` → `TopOffenders`~~ | `components/admin/telemetry/TopOffendersCard.tsx` | mesma grade e mesmos textos; o vivo usa `CardHeader`/`CardTitle`. A tabela do mesmo arquivo continua ligada e a duplicata foi **removida** em 14/12/2026 (PR #852) |
 | `components/MobilePullToRefresh.tsx` | `components/mobile/PullToRefresh.tsx` | o vivo já é usado em `navigation/PageShell.tsx:224` e `mobile/MobilePageLayout.tsx:175` |
-| `hooks/usePullToRefresh.ts` | `components/mobile/PullToRefresh.tsx` | revalidado em 12/12/2026: o componente vivo faz o gesto completo (resistência, haptics, estado de falha com "tentar de novo"); o hook, que só era importado pelo `MobilePullToRefresh.tsx` já removido, tem **0 importadores** hoje (`git grep -n usePullToRefresh origin/main -- src` só acha o próprio arquivo) |
+| ~~`hooks/usePullToRefresh.ts`~~ | `components/mobile/PullToRefresh.tsx` | o componente vivo faz o gesto completo (resistência, haptics, estado de falha com "tentar de novo"). Em 14/12/2026 o hook já **não existe** em `main` (`git show origin/main:src/hooks/usePullToRefresh.ts` → "path does not exist"); não havia o que remover |
 
 ## Pendentes de decisão de produto (não ligar sem o dono)
 

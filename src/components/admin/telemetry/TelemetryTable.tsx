@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Activity, Database, Gauge } from "lucide-react";
+import { Activity, Gauge } from "lucide-react";
 import { type TelemetryRow, formatDuration, formatTime } from "@/pages/AdminTelemetria";
 import { EmptyState } from "@/components/ui/empty-state";
 
@@ -61,38 +61,6 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
             </table>
           </div>
         )}
-      </CardContent>
-    </Card>
-  );
-}
-
-interface TopOffendersProps {
-  offenders: [string, { count: number; totalMs: number; maxMs: number }][];
-}
-
-export function TopOffenders({ offenders }: TopOffendersProps) {
-  if (offenders.length === 0) return null;
-
-  return (
-    <Card>
-      <div className="p-4 pb-3">
-        <h3 className="text-base font-semibold flex items-center gap-2">
-          <Database className="h-4 w-4" />Tabelas mais problemáticas
-        </h3>
-      </div>
-      <CardContent className="pt-0">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {offenders.map(([name, stats]) => (
-            <div key={name} className="p-3 rounded-lg border border-border/50 bg-muted/30">
-              <p className="font-mono text-sm font-medium truncate" title={name}>{name}</p>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-xs text-muted-foreground">{stats.count}× alertas</span>
-                <span className="text-xs text-destructive">max {formatDuration(stats.maxMs)}</span>
-              </div>
-              <p className="text-caption text-muted-foreground mt-0.5">média: {formatDuration(Math.round(stats.totalMs / stats.count))}</p>
-            </div>
-          ))}
-        </div>
       </CardContent>
     </Card>
   );
