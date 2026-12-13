@@ -9,7 +9,7 @@ vi.mock("@/integrations/supabase/client", () => ({
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() } }));
 vi.mock("@/services/profilesService", () => ({ PROFILE_SAFE_COLUMNS: "id, display_name, avatar_url, level, xp" }));
 
-const { oneOnOnePreparationService } = await import("@/services/oneOnOnePreparationService");
+const { oneOnOnePreparationService, computeChurnRisk } = await import("@/services/oneOnOnePreparationService");
 
 type Ctx = Parameters<typeof oneOnOnePreparationService.generatePreparation>[0];
 
@@ -204,5 +204,61 @@ describe("oneOnOnePreparationService.generatePreparation", () => {
     });
     const carreira = topicos(ctx).filter((t) => t === "Crescimento e Carreira");
     expect(carreira).toHaveLength(1);
+  });
+});
+
+describe("risco de desengajamento (heurística local)", () => {
+  it("colaborador sem contato e sem reconhecimento já pontua", () => {
+    const risco = computeChurnRisk(contexto());
+    expect(risco.score).toBeGreaterThanOrEqual(30);
+    expect(risco.factors.some((f) => f.includes("Nenhum 1:1"))).toBe(true);
+    expect(risco.factors.some((f) => f.includes("reconhecimento"))).toBe(true);
+  });
+
+  it("humor muito baixo em queda com PDI atrasado satura o alerta alto", () => {
+    const risco = computeChurnRisk(contexto({
+      recentPulses: [
+        { date: diasAtras(1), mood: 1 },
+        { date: diasAtras(8), mood: 5 },
+      ],
+      pdiProgress: { planTitle: "Liderança", completedActions: 1, totalActions: 5, overdueActions: 4 },
+      goals: [
+        { title: "Meta A", progress: 0, status: "active" },
+        { title: "Meta B", progress: 5, status: "active" },
+      ],
+    }));
+
+    expect(risco.score).toBeGreaterThanOrEqual(60);
+    expect(risco.factors.some((f) => f.includes("Humor em queda"))).toBe(true);
+  });
+
+  it("contexto saudável fica abaixo do limiar e não abre pauta", () => {
+    const ctx = contexto({
+      recentPulses: [{ date: diasAtras(1), mood: 5 }, { date: diasAtras(4), mood: 5 }],
+      lastCheckin: { date: diasAtras(3), mood: 5, actionItems: [] },
+      goals: [{ title: "Meta ok", progress: 100, status: "completed" }],
+      recentKudos: [{ message: "Bom trabalho", from: "Gestor", date: diasAtras(2) }],
+    });
+
+    expect(computeChurnRisk(ctx).score).toBe(0);
+    expect(topicos(ctx)).not.toContain("Risco de Desengajamento");
+  });
+
+  it("risco alto entra na agenda como prioridade alta e vira alerta", () => {
+    const ctx = contexto({ churnRisk: { score: 78, factors: ["Humor em queda", "45 dias sem 1:1"] } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    const pauta = p.suggestedAgenda.find((a) => a.topic === "Risco de Desengajamento");
+
+    expect(pauta?.priority).toBe("high");
+    expect(p.warningFlags.some((f) => f.includes("78/100"))).toBe(true);
+  });
+
+  it("risco médio entra como prioridade média e não vira alerta", () => {
+    const ctx = contexto({ churnRisk: { score: 42, factors: ["3 metas abaixo do esperado"] } });
+    const p = oneOnOnePreparationService.generatePreparation(ctx);
+    const pauta = p.suggestedAgenda.find((a) => a.topic === "Risco de Desengajamento");
+
+    expect(pauta?.priority).toBe("medium");
+    expect(p.warningFlags.some((f) => f.includes("desengajamento"))).toBe(false);
   });
 });
