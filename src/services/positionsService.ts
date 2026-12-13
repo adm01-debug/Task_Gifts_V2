@@ -75,6 +75,7 @@ export interface TaskScore {
   bitrix_metadata: Record<string, unknown> | null;
   created_at: string;
   updated_at: string;
+  position_task_templates?: { title: string; position_id: string } | null;
 }
 
 export interface TaskPenalty {
@@ -281,7 +282,7 @@ export const positionsService = {
   async getTaskScores(userId?: string, status?: string): Promise<TaskScore[]> {
     let query = supabase
       .from("task_scores")
-      .select("*")
+      .select("*, position_task_templates(title, position_id)")
       .order("assigned_at", { ascending: false });
     
     if (userId) {

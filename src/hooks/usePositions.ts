@@ -172,6 +172,22 @@ export function useMyTaskScores() {
   });
 }
 
+export function useCreateTaskScore() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (taskScore: Parameters<typeof positionsService.createTaskScore>[0]) =>
+      positionsService.createTaskScore(taskScore),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["task-scores"] });
+      toast.success("Tarefa atribuída");
+    },
+    onError: (error: Error) => {
+      showErrorToast(error, "atribuir tarefa");
+    },
+  });
+}
+
 export function useCompleteTaskScore() {
   const queryClient = useQueryClient();
   

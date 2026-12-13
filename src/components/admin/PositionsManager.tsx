@@ -10,9 +10,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Plus, Edit, Trash2, Briefcase, ListTodo, Users, Building2 } from "lucide-react";
+import { Plus, Edit, Trash2, Briefcase, ListTodo, Users, Building2, ClipboardCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition } from "@/hooks/usePositions";
+import { usePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition, useTaskScores, useCreateTaskScore, useCompleteTaskScore } from "@/hooks/usePositions";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,6 +20,7 @@ import { Position, PositionTaskTemplate } from "@/services/positionsService";
 import { PositionFormDialog } from "@/components/positions/PositionFormDialog";
 import { TaskTemplateFormDialog } from "@/components/positions/TaskTemplateFormDialog";
 import { AssignmentsTab } from "@/components/admin/positions/AssignmentsTab";
+import { TaskExecutionTab } from "@/components/admin/positions/TaskExecutionTab";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 
 /**
@@ -49,6 +50,7 @@ export const PositionsManager = () => {
   const { data: taskTemplates = [] } = useTaskTemplates();
   const { data: userPositions = [] } = useUserPositions();
   const { data: profiles = [] } = useProfiles();
+  const { data: taskScores = [] } = useTaskScores();
   
   const createPosition = useCreatePosition();
   const updatePosition = useUpdatePosition();
@@ -58,6 +60,8 @@ export const PositionsManager = () => {
   const deleteTemplate = useDeleteTaskTemplate();
   const assignPosition = useAssignUserPosition();
   const removeUserPosition = useRemoveUserPosition();
+  const createTaskScore = useCreateTaskScore();
+  const completeTaskScore = useCompleteTaskScore();
   
   const [activeTab, setActiveTab] = useState("positions");
   const [isPositionDialogOpen, setIsPositionDialogOpen] = useState(false);
@@ -188,18 +192,22 @@ export const PositionsManager = () => {
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
           <TabsTrigger value="positions" className="gap-2">
             <Briefcase className="h-4 w-4" />
             Cargos ({positions.length})
           </TabsTrigger>
           <TabsTrigger value="tasks" className="gap-2">
             <ListTodo className="h-4 w-4" />
-            Tarefas ({taskTemplates.length})
+            Templates ({taskTemplates.length})
           </TabsTrigger>
           <TabsTrigger value="assignments" className="gap-2">
             <Users className="h-4 w-4" />
             Vínculos ({userPositions.length})
+          </TabsTrigger>
+          <TabsTrigger value="execution" className="gap-2">
+            <ClipboardCheck className="h-4 w-4" />
+            Execução ({taskScores.length})
           </TabsTrigger>
         </TabsList>
 
@@ -417,6 +425,26 @@ export const PositionsManager = () => {
             }}
             onRemove={(id) => removeUserPosition.mutate(id)}
             isAssigning={assignPosition.isPending}
+          />
+        </TabsContent>
+        <TabsContent value="execution" className="mt-4">
+          <TaskExecutionTab
+            taskScores={taskScores}
+            profiles={profiles}
+            taskTemplates={taskTemplates}
+            onAssign={async (data) => {
+              await createTaskScore.mutateAsync({
+                user_id: data.user_id,
+                title: data.title,
+                task_template_id: data.task_template_id,
+                deadline_at: data.deadline_at,
+              });
+            }}
+            onComplete={async (data) => {
+              await completeTaskScore.mutateAsync({ taskScoreId: data.id, status: data.status });
+            }}
+            isAssigning={createTaskScore.isPending}
+            isCompleting={completeTaskScore.isPending}
           />
         </TabsContent>
       </Tabs>
