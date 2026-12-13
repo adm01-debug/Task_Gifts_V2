@@ -644,14 +644,15 @@ empilhar o modal ao abrir). O teste passou a usar `fireEvent.click` (s?ncrono, b
 `waitFor` no assert. Medido: 15 execu??es seguidas, 5/5 verdes em todas; su?te completa local
 `585 passed | 2 skipped`, `5482 passed`.
 
-### `PARSE_ERROR` no relat?rio de cobertura (n?o ? erro de teste)
+### `PARSE_ERROR` no relatório de cobertura — CORRIGIDO em 2026-12-15
 
-O log registra 9 vezes `Failed to parse .../supabase/functions/<funcao>/index.ts. Excluding it from
-coverage.` O `coverage.include` do `vitest.config.ts` cobre `supabase/functions/**/*.ts`, mas o remap
+O log registrava 9 vezes `Failed to parse .../supabase/functions/<funcao>/index.ts. Excluding it from
+coverage.` O `coverage.include` do `vitest.config.ts` cobria `supabase/functions/**/*.ts`, mas o remap
 do `@vitest/coverage-v8` parseia os arquivos **sem teste** como JavaScript puro, e a sintaxe TypeScript
-(`interface`, `Deno.env`) quebra o parser. Efeito pr?tico: essas 9 fun??es ficam **fora da conta de
-cobertura sem aviso**, e o relat?rio mede menos do que aparenta. N?o afeta o resultado dos testes nem
-os thresholds (o denominador diminui junto). Fica registrado como pend?ncia de infraestrutura de
-teste; a corre??o ? excluir `supabase/functions/*/index.ts` do `coverage.include` e manter
-`_shared/**` (que tem teste de contrato), decis?o que muda a base medida e por isso n?o foi tomada
-nesta rodada.
+(`interface`, `Deno.env`) quebrava o parser — esses arquivos ficavam fora da conta sem aviso.
+
+Correção aplicada: `supabase/functions/*/index.ts` entrou no `coverage.exclude`
+(`vitest.config.ts`). Eles nunca rodam sob o vitest — o teste deles é `deno test` (`deno.yml`) — e
+`_shared/**` continua medido, porque tem teste de contrato em Node. Medido antes e depois:
+avisos `Failed to parse` 9 -> **0**; cobertura 49.79/43.11/39.32/50.84 -> **50.83/43.90/39.56/51.97**
+(statements/branches/functions/lines), e os thresholds subiram junto (22/20/14/22 -> 46/40/35/47).

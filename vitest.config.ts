@@ -54,16 +54,23 @@ export default defineConfig({
         "src/tests/**",
         "supabase/functions/**/*_test.ts",
         "supabase/functions/**/_fixtures/**",
+        // Entrypoints Deno das edge functions: o remap do v8 os le como JS puro e
+        // 9 deles quebram no parse (avisos "Failed to parse" no log da CI), sendo
+        // descartados da conta sem aviso. Eles nunca rodam sob o vitest ? o teste
+        // deles e `deno test` (workflow deno.yml). `_shared/**` continua medido,
+        // porque tem teste de contrato em Node.
+        "supabase/functions/*/index.ts",
       ],
-      // Piso real do projeto inteiro, medido com o `include` acima. Os valores
-      // antigos (30/25/25/30) pareciam maiores porque a conta ignorava todo
-      // arquivo sem teste: a cobertura não caiu, a medição ficou honesta.
-      // Catraca: só sobe, nunca desce.
+      // Piso real do projeto inteiro, medido com o `include` acima. Desde
+      // 2026-12-15 os entrypoints Deno (`supabase/functions/*/index.ts`) saem da
+      // conta: medido depois da exclusao, 50.83 / 43.90 / 39.56 / 51.97 (antes
+      // 49.79 / 43.11 / 39.32 / 50.84 com 9 arquivos descartados no parse).
+      // Catraca: so sobe, nunca desce.
       thresholds: {
-        statements: 22,
-        branches: 20,
-        functions: 14,
-        lines: 22,
+        statements: 46,
+        branches: 40,
+        functions: 35,
+        lines: 47,
       },
     },
   },
