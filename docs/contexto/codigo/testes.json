@@ -2229,11 +2229,11 @@
   {
    "arquivo": "src/test/highPotentialService.test.ts",
    "tipo": "unit",
-   "linhas": 218,
+   "linhas": 298,
    "testa": [
     "src/services/highPotentialService.ts"
    ],
-   "casos": 26
+   "casos": 31
   },
   {
    "arquivo": "src/test/historicoBuscaPorUsuario168.test.ts",

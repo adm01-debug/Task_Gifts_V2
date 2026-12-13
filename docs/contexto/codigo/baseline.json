@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "887d307fe9a6d1e125f587a37866eaadd8fda35f",
+  "commit": "479189bff6cf69d31d3c8bfe7acbea2366692312",
   "branch": "main",
-  "data_commit": "2026-12-12T20:17:32-03:00",
+  "data_commit": "2026-12-12T21:02:34-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "479189b",
+    "data": "2026-12-12",
+    "assunto": "perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)"
+   },
    {
     "sha": "887d307",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "db0dd9c",
     "data": "2026-12-12",
     "assunto": "feat(a11y): prende o foco do teclado dentro dos overlays base (#773)"
-   },
-   {
-    "sha": "459c321",
-    "data": "2026-12-12",
-    "assunto": "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)"
    }
   ],
   "arquivos_mudados_7d": 2327,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/components/security",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": "src/App.tsx",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 8
    },
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "docs/estado/08-migrations.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 8
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2269,
   "arquivos_codigo": 1759,
-  "linhas_codigo": 307051,
+  "linhas_codigo": 307206,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24047
+   "linhas": 24122
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 577,
-   "linhas": 71899
+   "linhas": 71979
   },
   "src/types": {
    "arquivos": 2,
@@ -557,20 +557,20 @@
    "linhas": 599
   },
   {
+   "arquivo": "src/services/highPotentialService.ts",
+   "linhas": 590
+  },
+  {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
    "linhas": 579
   },
   {
    "arquivo": "src/services/mentorshipService.ts",
    "linhas": 571
-  },
-  {
-   "arquivo": "src/pages/IncidentMetrics.tsx",
-   "linhas": 569
   }
  ],
  "qualidade": {
-  "any": 1452,
+  "any": 1458,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

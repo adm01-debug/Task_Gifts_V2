@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `887d307fe9a6d1e125f587a37866eaadd8fda35f` (2026-12-12T20:17:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `479189bff6cf69d31d3c8bfe7acbea2366692312` (2026-12-12T21:02:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2269 |
 | arquivos_codigo | 1759 |
-| linhas_codigo | 307051 |
+| linhas_codigo | 307206 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -303,14 +303,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14613 nós · 38692 arestas · 1052 comunidades · grafo do commit `887d307f`
-- comunidades maiores: lucide-react (471), button.tsx (333), Mentoria.tsx (220), @tanstack/react-query (205), vitest (191), Shop.tsx (173), AdminPanel.tsx (138), PeerRecognition.tsx (134), cn (132), profilesService.ts (122), MobileBottomNav.tsx (121), trackEventos.ts (121)
+- 14616 nós · 38696 arestas · 1063 comunidades · grafo do commit `479189bf`
+- comunidades maiores: dialog.tsx (300), vitest (264), card.tsx (240), skeleton.tsx (215), react (196), Badge (182), select.tsx (178), client.ts (148), cn (144), ref_node_fs (143), useAuth.tsx (122), MobileBottomNav.tsx (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (56)
-- docs/estado/03-hooks-services-lib.md (39)
+- docs/estado/03-hooks-services-lib.md (40)
 - src/App.tsx (14)
 - src/integrations/supabase/types.ts (14)
 - docs/pendencias/_ordem.md (11)
@@ -318,11 +318,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/profilesService.ts (10)
 - docs/estado/07-infra-ci-testes.md (9)
 - docs/estado/09-validacao-e-errata.md (9)
-- src/components/GlobalSearch.tsx (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - docs/estado/05-edge-functions.md (8)
 - docs/estado/06-integracoes.md (8)
 - docs/estado/08-migrations.md (8)
+- src/components/GlobalSearch.tsx (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
 
 ## Workflows
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `479189b` perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)
 - 2026-12-12 `887d307` perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)
 - 2026-12-12 `c976ec5` fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)
 - 2026-12-12 `301c4f4` docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `b171347` docs(pendencias): triagem dos 29 itens do backlog herdado e errata (#786)
 - 2026-12-12 `6d2e722` fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)
 - 2026-12-12 `89d7e48` fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)
-- 2026-12-12 `c0c5ec7` fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
