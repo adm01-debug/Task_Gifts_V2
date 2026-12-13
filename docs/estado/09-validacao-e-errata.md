@@ -626,3 +626,32 @@ falsos positivos por causa dos `index.ts` de pasta). **23 órfãos reais**, clas
 | Fachada mantida por caminho antigo | `ui/toaster.tsx` | **Mantido** (etapa 67); `Providers.tsx:18` usa `ui/sonner` |
 | Já decididos como superados | `constants/texts.ts`, `utils/formatters.ts`, `utils/validators.ts` | decisão registrada em `docs/pendencias/06-orfaos-frontend-etapa-164.md` |
 | Tipos do Vite | `src/vite-env.d.ts` | necessário ao `tsc` |
+
+---
+
+## Valida??o da su?te e da cobertura ? 2026-12-13
+
+Duas coisas que o log da CI mostrava e que n?o eram o que pareciam.
+
+### Falha intermitente do teste da busca (corrigida na #830)
+
+O run [49078941990](https://github.com/adm01-debug/Task_Gifts_V2/actions/runs/49078941990) reprovou
+`src/test/buscaTelasAcoes173.test.tsx` com `Received: navigate("/", { state: { tgModal: "busca-global" } })`
+em vez de `/loja?reward=r-1`. N?o era regress?o de produto: o `cmdk` re-renderiza a lista quando as
+consultas da busca terminam de carregar, e o `pointerdown`/`click` do `userEvent` podiam cair em n?s
+diferentes, de modo que o `CommandItem` n?o recebia o clique e o assert lia a chamada anterior (a de
+empilhar o modal ao abrir). O teste passou a usar `fireEvent.click` (s?ncrono, borbulha no mesmo tick) e
+`waitFor` no assert. Medido: 15 execu??es seguidas, 5/5 verdes em todas; su?te completa local
+`585 passed | 2 skipped`, `5482 passed`.
+
+### `PARSE_ERROR` no relat?rio de cobertura (n?o ? erro de teste)
+
+O log registra 9 vezes `Failed to parse .../supabase/functions/<funcao>/index.ts. Excluding it from
+coverage.` O `coverage.include` do `vitest.config.ts` cobre `supabase/functions/**/*.ts`, mas o remap
+do `@vitest/coverage-v8` parseia os arquivos **sem teste** como JavaScript puro, e a sintaxe TypeScript
+(`interface`, `Deno.env`) quebra o parser. Efeito pr?tico: essas 9 fun??es ficam **fora da conta de
+cobertura sem aviso**, e o relat?rio mede menos do que aparenta. N?o afeta o resultado dos testes nem
+os thresholds (o denominador diminui junto). Fica registrado como pend?ncia de infraestrutura de
+teste; a corre??o ? excluir `supabase/functions/*/index.ts` do `coverage.include` e manter
+`_shared/**` (que tem teste de contrato), decis?o que muda a base medida e por isso n?o foi tomada
+nesta rodada.

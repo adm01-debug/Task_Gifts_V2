@@ -116,3 +116,23 @@ Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em
   `src/services/weeklyChallengesService.ts` na `main` e identico ao head da `#803`
   (`08c4ce35`), e `quizStatsService.ts` na `main` esta a frente do head da `#802` (`fff1818d`),
   com o comentario corrigido sobre `grade_quiz_answer`. Nenhum trabalho ficou apenas na branch.
+
+## Revalidacao das secoes marcadas (2026-12-13)
+
+Varredura linha a linha das tres ultimas secoes de `docs/estado/02-componentes.md` que ainda
+nao tinham revisao registrada. Nenhuma delas gerou trabalho pendente de agente de IA.
+
+- **Gamificacao** (`02-componentes.md` 464-611): os 5 achados estao corrigidos ou superados no
+  codigo atual, e as mencoes honrosas (grade de conquistas, cor CSS invalida, teto de moedas)
+  tambem. Nada a executar.
+- **RH e Gestao** (697-774): as 15 features dormentes estao sem uso por **falta de adocao** do
+  cliente, nao por defeito; os 5 achados (aniversario com `MIN_RESPONDENTS=5`, funil de
+  engajamento, entre outros) estao resolvidos e o funil foi exercitado ao vivo pela RPC.
+- **UI, Seguranca, Auth e Mobile** (1040-1095): mencoes honrosas revalidadas uma a uma
+  (`PasskeyLogin` em `Auth.tsx:361`, `AccessibilitySettings` em `Profile.tsx:305`, `FocusTrap`
+  nos tres overlays base, `GestureHandler` em `TrailDependencyTree.tsx:398`); o barrel
+  `components/security/index.ts` segue sem importador, mas e inofensivo (os 11 componentes tem
+  import direto). A contagem final da secao (29/23/1/16 = 69) confere com o numero de arquivos.
+
+O item "Implementar as telas faltantes" do backlog herdado (`backlog-herdado-02-12.md`, item 22)
+continua fechado por esta mesma varredura.
