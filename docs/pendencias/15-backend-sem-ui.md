@@ -107,3 +107,42 @@ As cinco têm `EXECUTE` para `service_role` e **nenhum** para `authenticated` (m
 apagadas: são preservação do trabalho anterior e helpers de diagnóstico. A única que pode valer
 a pena ligar é `search_all`, quando o catálogo passar do que cabe em memória — hoje exigiria
 grant novo para `authenticated` além da troca do Fuse.
+
+## Mapa das 22 edge functions por camada que chama (2026-12-13)
+
+Levantado no commit da `main` em 2026-12-13, cruzando cada pasta de `supabase/functions/`
+com `src/` (qualquer referencia fora de `types.ts`/`edgeAvailability.ts`), com
+`cron.job` e com `supabase/migrations/`. O `webhook-ping` e a ponte autenticada
+(`supabase/functions/webhook-ping/index.ts:9-12`) que delega ao `webhook-dispatcher`, entao
+"sem chamada de front" nao significa orfao.
+
+| funcao | chamador | observacao |
+| --- | --- | --- |
+| `admin-alerts` | front | `useAdminAlerts.ts` |
+| `ai-coach` | front | `useAICoach.ts` |
+| `ai-course-builder` | front | criador de curso com IA |
+| `burn-rate-monitor` | **cron** | job `*/15`; painel le RPC, nao a funcao |
+| `churn-prediction` | front | componente de risco de churn |
+| `competency-alerts` | front | dashboard do gestor |
+| `detect-new-device` | front | `useDeviceDetection.ts:95` |
+| `dispatch-critical-alert` | **cron/trigger** | `20261224120000_dispatch_critical_alert_config.sql` |
+| `error-budget-monitor` | **cron** | job `*/15` |
+| `generate-quiz-questions` | front | `AIQuestionGenerator.tsx:57` |
+| `passkey-auth` | front | `Auth.tsx:360` |
+| `push-device-revoked` | front | `pushSubscriptionService.ts:393` |
+| `push-outbox-dispatcher` | **cron + front** | job `*/5`; `pushOutbox.ts` |
+| `push-public-key` | front | registro de push |
+| `reward-approval-review` | front | `purchaseGovernanceService.ts:84` |
+| `security-weekly-digest` | **cron** | semanal |
+| `send-campaign-push` | front | `salesCampaignsService.ts:142` |
+| `trail-recommendations` | front | `TrailRecommendations.tsx:57` |
+| `verify-ip` | front | `IpAccessGuard.tsx` / `ipAccess.ts` |
+| `webhook-dispatcher` | **indireto** | so `webhook-ping` (`webhook-ping/index.ts:69`), que e `verifyServiceRole` |
+| `webhook-health-monitor` | **cron** | job `*/15` |
+| `webhook-ping` | front | reenvio em `WebhooksAdmin` / `WebhookSubscriptionDetail` |
+
+Resultado: **nenhuma das 22 esta orfa**. As 5 sem referencia no front (`burn-rate-monitor`,
+`error-budget-monitor`, `push-outbox-dispatcher`, `security-weekly-digest`,
+`webhook-health-monitor`) + `dispatch-critical-alert` sao jobs de servidor; o `webhook-dispatcher`
+e alcancado pelo `webhook-ping`. A contagem de 22 bate com `docs/estado/05-edge-functions.md:38`
+e com a lista ACTIVE do projeto.
