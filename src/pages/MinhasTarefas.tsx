@@ -70,7 +70,7 @@ function CartaoDaTarefa({ tarefa }: { tarefa: TaskScore }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button size="sm" disabled={concluir.isPending}>
-                {concluir.isPending ? "Enviando..." : "Entregar tarefa"}
+                {concluir.isPending ? "Enviando…" : "Entregar tarefa"}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">

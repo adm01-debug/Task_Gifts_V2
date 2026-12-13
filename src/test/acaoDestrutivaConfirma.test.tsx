@@ -26,6 +26,7 @@ vi.mock("@/hooks/usePositions", () => ({
   useTaskScores: () => ({ data: [] }),
   useCreateTaskScore: () => ({ mutateAsync: vi.fn(), isPending: false }),
   useCompleteTaskScore: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useApplyPenalty: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 vi.mock("@/components/positions/PositionFormDialog", () => ({ PositionFormDialog: () => null }));
 vi.mock("@/components/positions/TaskTemplateFormDialog", () => ({ TaskTemplateFormDialog: () => null }));
