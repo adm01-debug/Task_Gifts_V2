@@ -1028,7 +1028,7 @@
   {
    "arquivo": "src/test/buscaTelasAcoes173.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 111,
    "testa": [
     "src/components/GlobalSearch.tsx",
     "src/components/search/destinosDaBusca.ts"

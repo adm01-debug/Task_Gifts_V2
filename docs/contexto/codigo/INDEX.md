@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `13b69a104529222cab8e35991dd6a6b65813429a` (2026-12-13T03:19:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d2b5f739153be80277a4533d02b11ba60a31c03` (2026-12-13T04:36:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2287 |
 | arquivos_codigo | 1760 |
-| linhas_codigo | 307586 |
+| linhas_codigo | 307592 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14705 nós · 38791 arestas · 1081 comunidades · grafo do commit `13b69a10`
-- comunidades maiores: lucide-react (412), button.tsx (363), skeleton.tsx (311), vitest (187), @tanstack/react-query (153), cn (143), react-router-dom (116), react (105), profilesService.ts (101), client.ts (100), AdminPanel.tsx (99), App.tsx (97)
+- 14706 nós · 38792 arestas · 1052 comunidades · grafo do commit `3d2b5f73`
+- comunidades maiores: react (361), card.tsx (259), vitest (250), lucide-react (228), badge.tsx (212), ref_node_fs (152), empty-state.tsx (145), react-router-dom (134), cn (127), Shop.tsx (122), App.tsx (112), trackEventos.ts (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -313,7 +313,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/02-componentes.md (59)
 - docs/estado/03-hooks-services-lib.md (45)
 - src/integrations/supabase/types.ts (18)
-- docs/pendencias/_ordem.md (16)
+- docs/pendencias/_ordem.md (17)
 - docs/estado/09-validacao-e-errata.md (12)
 - package.json (11)
 - docs/estado/06-integracoes.md (10)
@@ -397,6 +397,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `3d2b5f7` fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)
+- 2026-12-13 `09ccc6e` docs(pendencias): registra origem das refs contexto e vigia para nao reabrir varredura (#828)
 - 2026-12-13 `13b69a1` feat(rh): risco de desengajamento na preparacao do 1:1 (#824)
 - 2026-12-13 `50014bb` docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)
 - 2026-12-13 `9faacd0` fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)
@@ -410,8 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `59aebba` docs(pendencias): prova a execucao da RPC do quiz como usuario autenticado (#814)
 - 2026-12-13 `e7d8481` fix(ci): teto de warnings do lint sobe para 1823 (#813)
 - 2026-12-13 `a8df017` docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)
-- 2026-12-12 `53329f2` fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)
-- 2026-12-12 `d5230fd` fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

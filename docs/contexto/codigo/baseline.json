@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13b69a104529222cab8e35991dd6a6b65813429a",
+  "commit": "3d2b5f739153be80277a4533d02b11ba60a31c03",
   "branch": "main",
-  "data_commit": "2026-12-13T03:19:08-03:00",
+  "data_commit": "2026-12-13T04:36:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d2b5f7",
+    "data": "2026-12-13",
+    "assunto": "fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)"
+   },
+   {
+    "sha": "09ccc6e",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): registra origem das refs contexto e vigia para nao reabrir varredura (#828)"
+   },
    {
     "sha": "13b69a1",
     "data": "2026-12-13",
@@ -121,16 +131,6 @@
     "sha": "8aac7f5",
     "data": "2026-12-12",
     "assunto": "perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)"
-   },
-   {
-    "sha": "479189b",
-    "data": "2026-12-12",
-    "assunto": "perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)"
-   },
-   {
-    "sha": "887d307",
-    "data": "2026-12-12",
-    "assunto": "perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)"
    }
   ],
   "arquivos_mudados_7d": 2345,
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2287,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307586,
+  "linhas_codigo": 307592,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72216
+   "linhas": 72222
   },
   "src/types": {
    "arquivos": 2,
