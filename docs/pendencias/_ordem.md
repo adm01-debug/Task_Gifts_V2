@@ -143,3 +143,20 @@ nao tinham revisao registrada. Nenhuma delas gerou trabalho pendente de agente d
 
 O item "Implementar as telas faltantes" do backlog herdado (`backlog-herdado-02-12.md`, item 22)
 continua fechado por esta mesma varredura.
+
+## Varredura de orfaos por importador (2026-12-14)
+
+Medicao sobre `origin/main` depois do merge de #851 (aba Execucao das tarefas do cargo) e
+#852 (remocao da duplicata morta `TopOffenders`):
+
+- `src/services/*.ts`: nenhuma funcao exportada sem consumidor. As 3 ocorrencias do
+  script sao helpers internos (`flowService`, `webauthnService.passkeyFailureMessage`).
+- `src/hooks/*.ts(x)`: **0 hooks sem importador**. `useGoalBetFilter` tem consumidor em
+  `useGoalBetUrlSync.ts:9`.
+- `src/components/*.tsx` e subpastas (fora de `ui/`): **0 componentes orfaos**; as 3
+  ocorrencias restantes sao arquivos de teste em `__tests__/`.
+- `supabase/migrations/`: **371 arquivos = 371 versoes** no ledger de producao, 0 pendentes.
+- `supabase/functions/`: **22 pastas = 22 funcoes** publicadas.
+
+Nao ha trabalho parcial de agente de IA fora da `main` nesta data. A fila aberta e de
+aprovacao humana (regra 8: #827, #843, #844, #850) e rotacao de segredos no painel.
