@@ -100,7 +100,33 @@ O que era trabalho parcial de verdade: `PermissionsManager` salvava cada switch 
 `assignPermission`/`removePermission` isolado, sem transação — a RPC atômica criada para o
 `RolePermissionsManager` ficava sem uso nessa aba. Agora as duas abas mandam o **conjunto final**
 via `rbac_set_role_permissions`, com rollback visual e aviso de erro quando a RPC falha
-(`src/test/permissionsManagerRpcAtomica.test.tsx`).
+(`src/test/permissionsManagerToggleRevert.test.tsx`, reescrito para o caminho da RPC).
 
 A consolidação das duas abas numa só é decisão de produto (a aba 2 é mais rápida para
 ajustes pontuais; a aba 1 mostra o diff do conjunto inteiro) e não foi feita.
+
+## Componentes sem nenhuma referencia (2026-12-13)
+
+Varredura de **504** arquivos `.ts/.tsx` em `src/components`: 6 nao sao importados por nada.
+
+| Arquivo | Linhas | Veredito |
+| --- | --- | --- |
+| `ui/daily-challenges.tsx` | 343 | substituido por `components/DailyQuests.tsx` (em uso no dashboard) |
+| `ui/weekly-goals-tracker.tsx` | 292 | substituido por `components/WeeklyChallengeCard.tsx` + `components/goals/GoalCard.tsx` (ambos em uso) |
+| `ui/team-challenges.tsx` | ~330 | substituido por `components/TeamChallenges.tsx` (em uso em `DashboardLeftColumn`) |
+| `ui/micro-quest-card.tsx` | ~300 | substituido por `components/manager/QuestsList` / `QuestCard` / `components/DailyQuests.tsx` (em uso) |
+| `ui/power-ups.tsx` | ~350 | **sem equivalente e sem backend**: nenhuma tabela, RPC ou regra de negocio de power-up existe |
+| `ui/carousel.tsx` | 224 | boilerplate shadcn/embla, nunca adotado |
+
+Os quatro primeiros sao prototipos apresentacionais (so props, sem fetch) que foram superados pelas
+versoes integradas ? a funcionalidade **vive** nas telas atuais, nada se perdeu.
+
+`power-ups.tsx` e o unico caso de funcionalidade sem lastro: monta uma loja de multiplicadores de XP
+com duracao e custo em moedas, mas **nao existe motor de power-up** no banco (nenhuma tabela, nenhuma
+RPC). Ligar isso criaria regra de negocio nova e mexeria na economia do jogo ? decisao de produto, nao
+de codigo. Fica intacto e registrado.
+
+`carousel.tsx` e boilerplate; inofensivo. Nenhum arquivo foi apagado (zero churn).
+
+Confirmacao de backend: busca por tabela/RPC com `power`, `team_challenge`, `daily_challenge` ou
+`weekly_goal` em `public` devolveu 0 objetos correspondentes.
