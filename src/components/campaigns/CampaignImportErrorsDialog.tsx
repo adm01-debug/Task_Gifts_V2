@@ -8,16 +8,13 @@ import {
 } from "@/components/ui/dialog";
 import { Spinner } from "@/components/ui/spinner";
 import { useCampaignImportRows } from "@/hooks/useCampaignImports";
+import { formatCurrency } from "@/utils/formatters";
 import type { CampaignImport } from "@/services/campaignImportService";
 
 export interface CampaignImportErrorsDialogProps {
   /** Lote cujas linhas serão inspecionadas; `null` mantém o diálogo fechado. */
   lote: CampaignImport | null;
   onOpenChange: (open: boolean) => void;
-}
-
-function formatarValor(valor: number): string {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 /**
@@ -64,7 +61,7 @@ export function CampaignImportErrorsDialog({ lote, onOpenChange }: CampaignImpor
                 <div className="min-w-0 space-y-1">
                   <p className="text-sm font-medium">
                     Linha {linha.row_number} · {linha.seller_identifier || "sem identificador"}
-                    {linha.amount ? ` · ${formatarValor(linha.amount)}` : ""}
+                    {linha.amount ? ` · ${formatCurrency(linha.amount)}` : ""}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {linha.error_reason || "Sem motivo registrado."}

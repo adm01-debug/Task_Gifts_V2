@@ -4,6 +4,7 @@
  */
 
 import { format } from "date-fns";
+import { formatCurrency } from "@/utils/formatters";
 import { ptBR } from "date-fns/locale";
 
 // ============================================
@@ -64,9 +65,7 @@ function formatValue(
     case "number":
       return typeof value === "number" ? value.toLocaleString("pt-BR") : String(value);
     case "currency":
-      return typeof value === "number" 
-        ? value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
-        : String(value);
+      return typeof value === "number" ? formatCurrency(value) : String(value);
     case "percent":
       return typeof value === "number" ? `${value.toFixed(1)}%` : String(value);
     case "date":
