@@ -102,6 +102,9 @@ class IpWhitelistService {
     return (data || []) as IpAccessLog[];
   }
 
+  // A ACL de `is_ip_whitelisted`/`log_ip_access` é `service_role` desde
+  // `20261259000000`: chamada do cliente recebe 42501. O gate real de IP é a
+  // edge `verify-ip` (`src/lib/ipAccess.ts`), que roda com service role.
   async checkIpWhitelisted(ipAddress: string): Promise<boolean> {
     const { data, error } = await supabase
       .rpc('is_ip_whitelisted', { p_ip_address: ipAddress });

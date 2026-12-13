@@ -9,6 +9,7 @@ vi.mock("@/hooks/useDepartments", () => ({ useDepartments: () => ({ data: [{ id:
 vi.mock("@/hooks/useProfiles", () => ({ useProfiles: () => ({ data: [] }) }));
 vi.mock("@/hooks/usePositions", () => ({
   usePositions: () => ({ data: [], isLoading: false }),
+  useActivePositions: () => ({ data: [] }),
   useTaskTemplates: () => ({ data: [] }),
   useUserPositions: () => ({ data: [] }),
   useCreatePosition: () => ({ mutateAsync: criarSpy, isPending: false }),

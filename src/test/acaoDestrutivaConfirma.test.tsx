@@ -12,6 +12,7 @@ vi.mock("@/hooks/usePositions", () => ({
     data: [{ id: "p1", name: "Analista de Vendas", description: null, department_id: null, level: 1, is_active: true }],
     isLoading: false,
   }),
+  useActivePositions: () => ({ data: [{ id: "p1", name: "Analista de Vendas" }] }),
   useTaskTemplates: () => ({ data: [] }),
   useUserPositions: () => ({ data: [{ user_id: "a", position_id: "p1" }, { user_id: "b", position_id: "p1" }] }),
   useCreatePosition: () => ({ mutate: vi.fn(), isPending: false }),

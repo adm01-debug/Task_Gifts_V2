@@ -12,7 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Plus, Edit, Trash2, Briefcase, ListTodo, Users, Building2, ClipboardCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition, useTaskScores, useCreateTaskScore, useCompleteTaskScore } from "@/hooks/usePositions";
+import { usePositions, useActivePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition, useTaskScores, useCreateTaskScore, useCompleteTaskScore } from "@/hooks/usePositions";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
@@ -46,6 +46,7 @@ const TEMPLATE_FORM_PADRAO = {
 export const PositionsManager = () => {
   const { user } = useAuth();
   const { data: positions = [], isLoading: _loadingPositions } = usePositions();
+  const { data: cargosAtivos = [] } = useActivePositions();
   const { data: departments = [] } = useDepartments();
   const { data: taskTemplates = [] } = useTaskTemplates();
   const { data: userPositions = [] } = useUserPositions();
@@ -418,7 +419,7 @@ export const PositionsManager = () => {
         <TabsContent value="assignments" className="mt-4">
           <AssignmentsTab
             userPositions={userPositions}
-            positions={positions}
+            positions={cargosAtivos}
             profiles={profiles}
             onAssign={async (data) => {
               await assignPosition.mutateAsync({ userId: data.user_id, positionId: data.position_id, isPrimary: data.is_primary });
