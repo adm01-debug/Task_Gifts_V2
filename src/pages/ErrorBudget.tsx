@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Flame, Webhook, Zap, Download, AlertTriangle, BookOpen } from "lucide-react";
+import { Flame, Webhook, Zap, Download, AlertTriangle, BookOpen, Clock } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend, ReferenceLine } from "recharts";
 import { toCSV, downloadCSV } from "@/lib/csvExport";
 import { BackLink } from "@/components/navigation/BackLink";
@@ -38,6 +38,10 @@ interface ErrorBudgetData {
   api_slo_pct: number;
   webhooks: BudgetBlock;
   external_api: BudgetBlock;
+  automation_slo_pct?: number;
+  // Opcional de proposito: se o front deployar antes da migration que adiciona o
+  // bloco, a tela mostra os 2 cards antigos em vez de quebrar.
+  automation?: BudgetBlock;
   timeline: TimelineRow[];
 }
 
@@ -60,11 +64,13 @@ function BudgetCard({
   icon,
   slo,
   block,
+  unidade = "eventos",
 }: {
   title: string;
   icon: React.ReactNode;
   slo: number;
   block: BudgetBlock;
+  unidade?: string;
 }) {
   const badge = STATUS_COPY[block.status];
   const semDados = block.total === 0;
@@ -114,7 +120,7 @@ function BudgetCard({
           <span className="text-xs text-muted-foreground">
             {semDados
               ? "Nenhum evento registrado em 30d"
-              : `Sucesso ${block.success_rate_pct}% · ${block.total.toLocaleString("pt-BR")} eventos`}
+              : `Sucesso ${block.success_rate_pct}% · ${block.total.toLocaleString("pt-BR")} ${unidade}`}
           </span>
           {runbookSlug && !semDados && (
             <Link to={`/admin/runbook/${runbookSlug}`} className="ml-auto">
@@ -170,9 +176,11 @@ export default function ErrorBudget() {
   };
 
   const anyCritical =
-    data && (data.webhooks.status === "critical" || data.external_api.status === "critical");
+    data && (data.webhooks.status === "critical" || data.external_api.status === "critical" ||
+      data.automation?.status === "critical");
   const anyHigh =
-    data && (data.webhooks.status === "high" || data.external_api.status === "high");
+    data && (data.webhooks.status === "high" || data.external_api.status === "high" ||
+      data.automation?.status === "high");
 
   return (
     <div className="p-4 md:p-8">
@@ -226,7 +234,7 @@ export default function ErrorBudget() {
               </Card>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <BudgetCard
                 title="Integrações"
                 icon={<Webhook className="w-4 h-4 text-primary" />}
@@ -239,6 +247,15 @@ export default function ErrorBudget() {
                 slo={data.api_slo_pct}
                 block={data.external_api}
               />
+              {data.automation && (
+                <BudgetCard
+                  title="Automação (cron)"
+                  icon={<Clock className="w-4 h-4 text-primary" />}
+                  slo={data.automation_slo_pct ?? 99}
+                  block={data.automation}
+                  unidade="execuções"
+                />
+              )}
             </div>
 
             {chart.length > 0 && (
