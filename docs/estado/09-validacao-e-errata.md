@@ -459,7 +459,7 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 
 ### Etapas ainda não verificadas
 
-PLANO-190: 36, 49 e 53 (P2) — ver §11.
+PLANO-190: 36 e 49 (P2) — ver §11.
 PLANO-200: 1, 2, 6, 9 e 10–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
@@ -496,8 +496,8 @@ registro é esse, e nada foi reimplementado.
 | 40 — fórmulas de nível na UI | cumprida | `grep "floor(xp / 1000"` em `src/` = **0**; o cálculo está centralizado em `src/lib/levels.ts` e é o único consumidor (`levels.test.ts`) |
 | 41 — `already=true` na RPC de quest | cumprida | `src/services/questsService.ts:235-238` retorna antes de qualquer efeito quando o banco devolve `already` |
 | 36 — `.single()` onde zero linhas é normal | **parcial, não fechada** | ainda há 76 `.single()` em `src/services`+`src/hooks`; muitos são legítimos (o filtro garante 1 linha), mas separar caso a caso exige leitura de cada consulta — pendência registrada, sem regressão conhecida |
-| 49 — mensagens e limites do nome no Auth | **não verificada** | não foi lida a comparação entre `maxLength` da UI e o limite do backend |
-| 53 — desempate de ranking nas ligas | **não verificada** | `src/services/leaguesService.ts` não tem critério explícito de desempate na leitura; falta confirmar se o `ORDER BY` do banco já resolve |
+| 49 — limites do nome no Auth/Perfil | **parcial** | a UI limita em `src/pages/Profile.tsx:256` (`maxLength={60}`), mas o banco não tem `CHECK` de tamanho para o nome — a API aceita nome maior que a tela. Fechar exige migration (regra 8) |
+| 53 — desempate de ranking nas ligas | cumprida | `src/services/leaguesService.ts:205-209,277-279`: `weekly_xp` desc com desempate determinístico por `created_at` e `user_id`; o ranking departamental faz `row_number() … ORDER BY xp_periodo DESC, user_id` (`20261236070000_ranking_departamental_por_periodo.sql:74`) |
 | 55 — conclusão da equipe | cumprida | `src/pages/ManagerDashboard.tsx:64-90` (`progressoPorUsuario`, `questsAssigned`, "sem dado"), `src/components/manager/ManagerComponents.tsx:41-44,78-83` (`Math.min(100, …)`, "—" sem atribuição) |
 
 ### Errata de afirmação anterior
