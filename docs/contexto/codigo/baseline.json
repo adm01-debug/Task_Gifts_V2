@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10de8749f5f366527902a8b8d50e9a1f51184c83",
+  "commit": "d7c9b434ca8cd997581ab1f2307b6e9052c14c6b",
   "branch": "main",
-  "data_commit": "2026-12-13T11:23:25-03:00",
+  "data_commit": "2026-12-13T13:26:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d7c9b43",
+    "data": "2026-12-13",
+    "assunto": "feat(admin): telemetria de queries passa a ter produtor no banco (#860)"
+   },
+   {
+    "sha": "49cffaf",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)"
+   },
+   {
+    "sha": "43c69aa",
+    "data": "2026-12-13",
+    "assunto": "chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)"
+   },
    {
     "sha": "10de874",
     "data": "2026-12-13",
@@ -116,28 +131,13 @@
     "sha": "fca35da",
     "data": "2026-12-13",
     "assunto": "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)"
-   },
-   {
-    "sha": "e7c3ee9",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)"
-   },
-   {
-    "sha": "3a74937",
-    "data": "2026-12-13",
-    "assunto": "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)"
-   },
-   {
-    "sha": "70af9e9",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)"
    }
   ],
-  "arquivos_mudados_7d": 2340,
+  "arquivos_mudados_7d": 2341,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 113
+    "mudancas": 114
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "pasta": "src/components/navigation",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 14
+    "mudancas": 16
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -258,14 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/services/missionsService.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 7
    },
@@ -282,7 +274,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/BIDashboard.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/services/missionsService.ts",
     "mudancas": 6
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2304,
+  "arquivos_total": 2305,
   "arquivos_codigo": 1770,
-  "linhas_codigo": 309432,
+  "linhas_codigo": 309439,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,8 +322,8 @@
   "hooks": 182,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 371,
-  "cron_jobs": 44,
+  "migrations": 372,
+  "cron_jobs": 45,
   "testes": 610,
   "workflows": 7,
   "scripts": 51,
@@ -464,7 +464,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 85
+   "linhas": 92
   }
  },
  "maiores_arquivos": [

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 371,
+ "migrations": 372,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -259,6 +259,7 @@
   "close_auction",
   "close_expired_auctions",
   "close_expired_sales_campaigns",
+  "coleta_telemetria_de_queries",
   "complete_external_task",
   "complete_onboarding_step",
   "complete_quest_assignment",
@@ -1553,6 +1554,11 @@
    "nome": "close-expired-sales-campaigns",
    "agenda": "15 0 * * *",
    "migration": "20260723150852_6048cf0f-c3a4-48e7-9f40-e2b293b020b9.sql"
+  },
+  {
+   "nome": "coleta-telemetria-queries",
+   "agenda": "0 */6 * * *",
+   "migration": "20261283000000_coleta_de_telemetria_de_queries.sql"
   },
   {
    "nome": "cron-jobs-parados",

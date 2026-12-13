@@ -27,6 +27,8 @@ BEGIN
      SET is_enabled = true, verified_at = now()
    WHERE user_id = v_uid;
 
+  PERFORM public._two_factor_registrar_sessao(v_uid);
+
   RETURN jsonb_build_object('ok', true, 'is_enabled', true);
 END;
 $function$

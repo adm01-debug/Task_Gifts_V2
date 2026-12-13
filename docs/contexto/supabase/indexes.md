@@ -680,6 +680,9 @@ Uso e tamanho em `stats.md`.
 | public.trail_prerequisites | idx_trail_prerequisites_trail_id | btree | trail_id | não | sim |  |
 | public.trail_prerequisites | trail_prerequisites_pkey | btree | id | sim | sim |  |
 | public.trail_prerequisites | trail_prerequisites_trail_id_prerequisite_trail_id_key | btree | trail_id, prerequisite_trail_id | sim | sim |  |
+| public.two_factor_sessions | two_factor_sessions_expira_idx | btree | expires_at | não | sim |  |
+| public.two_factor_sessions | two_factor_sessions_pkey | btree | id | sim | sim |  |
+| public.two_factor_sessions | two_factor_sessions_user_id_session_id_key | btree | user_id, session_id | sim | sim |  |
 | public.user_achievements | idx_user_achievements_achievement_id | btree | achievement_id | não | sim |  |
 | public.user_achievements | user_achievements_pkey | btree | id | sim | sim |  |
 | public.user_achievements | user_achievements_user_id_achievement_id_key | btree | user_id, achievement_id | sim | sim |  |

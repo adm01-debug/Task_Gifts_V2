@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): telemetria de queries passa a ter produtor no banco (#860)",
+   "chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)",
+   "chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)",
    "chore(seo): remove hooks de SEO mortos e corrige achados da auditoria (#857)",
-   "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)",
-   "feat(rh): seed com cargos base e modelos de tarefa (#854)",
-   "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)",
-   "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)"
+   "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

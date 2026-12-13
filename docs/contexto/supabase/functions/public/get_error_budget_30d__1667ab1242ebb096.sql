@@ -22,6 +22,14 @@ DECLARE
   v_api_budget_consumed NUMERIC;
   v_api_burn_pct NUMERIC;
   v_timeline JSONB;
+  -- Automacao do banco (cron): unica fonte operacional que ja tem historico real.
+  v_cron_total BIGINT;
+  v_cron_success BIGINT;
+  v_cron_fail BIGINT;
+  v_cron_rate NUMERIC;
+  v_cron_budget_total NUMERIC;
+  v_cron_budget_consumed NUMERIC;
+  v_cron_burn_pct NUMERIC;
 BEGIN
   -- Guard canônico: auth.uid() NULL (service_role/cron) passa;
   -- usuário logado precisa ser admin.
@@ -57,6 +65,28 @@ BEGIN
   v_api_budget_total := ROUND(v_api_total * ((100 - p_api_slo) / 100.0), 2);
   v_api_budget_consumed := v_api_fail;
   v_api_burn_pct := CASE WHEN v_api_budget_total > 0 THEN ROUND((v_api_budget_consumed / v_api_budget_total) * 100, 2) ELSE 0 END;
+
+  -- Automacao (cron do banco). `api_request_logs` e `webhook_delivery_logs` ainda
+  -- nao tem produtor e ficam em 0 linhas; o agendador, porem, grava cada execucao
+  -- em `cron.job_run_details`. O SLO de automacao fica fixo em 99% para nao mudar
+  -- a assinatura da funcao (parametro novo criaria sobrecarga e perderia o GRANT).
+  -- Referencia dinamica: banco sem pg_cron (teste descartavel) apenas nao mede.
+  IF to_regclass('cron.job_run_details') IS NOT NULL THEN
+    EXECUTE $cron$
+      SELECT COUNT(*)::BIGINT,
+             COUNT(*) FILTER (WHERE status = 'succeeded')::BIGINT,
+             COUNT(*) FILTER (WHERE status = 'failed')::BIGINT
+        FROM cron.job_run_details
+       WHERE start_time >= now() - interval '30 days'
+    $cron$ INTO v_cron_total, v_cron_success, v_cron_fail;
+  END IF;
+
+  v_cron_rate := CASE WHEN COALESCE(v_cron_total, 0) > 0
+    THEN ROUND((v_cron_success::NUMERIC / v_cron_total) * 100, 4) ELSE 100 END;
+  v_cron_budget_total := ROUND(COALESCE(v_cron_total, 0) * ((100 - 99.0) / 100.0), 2);
+  v_cron_budget_consumed := COALESCE(v_cron_fail, 0);
+  v_cron_burn_pct := CASE WHEN v_cron_budget_total > 0
+    THEN ROUND((v_cron_budget_consumed / v_cron_budget_total) * 100, 2) ELSE 0 END;
 
   -- Daily timeline
   WITH days AS (
@@ -128,6 +158,22 @@ BEGIN
         WHEN v_api_burn_pct >= 90 THEN 'critical'
         WHEN v_api_burn_pct >= 75 THEN 'high'
         WHEN v_api_burn_pct >= 50 THEN 'warning'
+        ELSE 'healthy'
+      END
+    ),
+    'automation_slo_pct', 99.0,
+    'automation', jsonb_build_object(
+      'total', COALESCE(v_cron_total, 0),
+      'success', COALESCE(v_cron_success, 0),
+      'failed', COALESCE(v_cron_fail, 0),
+      'success_rate_pct', COALESCE(v_cron_rate, 100),
+      'budget_total', COALESCE(v_cron_budget_total, 0),
+      'budget_consumed', COALESCE(v_cron_budget_consumed, 0),
+      'burn_pct', COALESCE(v_cron_burn_pct, 0),
+      'status', CASE
+        WHEN COALESCE(v_cron_burn_pct, 0) >= 90 THEN 'critical'
+        WHEN COALESCE(v_cron_burn_pct, 0) >= 75 THEN 'high'
+        WHEN COALESCE(v_cron_burn_pct, 0) >= 50 THEN 'warning'
         ELSE 'healthy'
       END
     ),

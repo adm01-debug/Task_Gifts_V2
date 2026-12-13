@@ -79,6 +79,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| dois_fatores_guarda_valor | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public._two_factor_guarda_porta_de_valor |
 | update_shop_rewards_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 

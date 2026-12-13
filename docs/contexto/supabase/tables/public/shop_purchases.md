@@ -110,6 +110,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| dois_fatores_guarda_valor | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public._two_factor_guarda_porta_de_valor |
 | trg_log_purchase_requested | AFTER | INSERT | ROW | enabled | public.log_purchase_requested |
 
 

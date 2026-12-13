@@ -153,7 +153,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.demographic_values_panel | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.department_missions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.department_missions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.department_rankings | anon | SELECT |
 | public.department_rankings | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.department_rankings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.department_war_contributions | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -400,7 +399,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.quiz_questions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.quiz_questions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.quiz_scores | anon | SELECT |
-| public.quiz_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.quiz_scores | authenticated | SELECT |
 | public.quiz_scores | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_logs | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.rate_limit_logs | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -463,6 +462,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.trail_prerequisites | anon | SELECT |
 | public.trail_prerequisites | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.trail_prerequisites | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.two_factor_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_achievements | authenticated | SELECT |
 | public.user_achievements | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_avatar_config | anon | SELECT |
@@ -485,7 +485,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_demographic_values | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_devices | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_devices | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.user_leagues | anon | SELECT |
 | public.user_leagues | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_leagues | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_mission_progress | authenticated | SELECT |

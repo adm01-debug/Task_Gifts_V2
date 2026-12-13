@@ -267,6 +267,7 @@
 | public.trail_modules | trail_id | public.learning_trails | id | CASCADE | NO ACTION |
 | public.trail_prerequisites | prerequisite_trail_id | public.learning_trails | id | CASCADE | NO ACTION |
 | public.trail_prerequisites | trail_id | public.learning_trails | id | CASCADE | NO ACTION |
+| public.two_factor_sessions | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_achievements | achievement_id | public.achievements | id | CASCADE | NO ACTION |
 | public.user_avatar_config | selected_accessory | public.avatar_items | id | SET NULL | NO ACTION |
 | public.user_avatar_config | selected_background | public.avatar_items | id | SET NULL | NO ACTION |

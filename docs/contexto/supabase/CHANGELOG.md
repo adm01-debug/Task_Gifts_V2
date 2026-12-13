@@ -2,6 +2,27 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 16:34 UTC
+
+- **colunas** adicionado (5): `public.two_factor_sessions.expires_at`, `public.two_factor_sessions.id`, `public.two_factor_sessions.session_id`, `public.two_factor_sessions.user_id`, `public.two_factor_sessions.verified_at`
+- **constraints** adicionado (3): `public.two_factor_sessions.two_factor_sessions_pkey`, `public.two_factor_sessions.two_factor_sessions_user_id_fkey`, `public.two_factor_sessions.two_factor_sessions_user_id_session_id_key`
+- **cron jobs** adicionado (1): `70:coleta-telemetria-queries`
+- **functions** adicionado (7): `public._two_factor_guarda_porta_de_valor()`, `public._two_factor_limpar_sessoes(p_uid uuid, p_manter_atual boolean)`, `public._two_factor_registrar_sessao(p_uid uuid)`, `public._two_factor_sessao_atual()`, `public.coleta_telemetria_de_queries(p_limite integer)`, `public.quiz_registrar_score(p_quiz_type text, p_question_ids uuid[])`, `public.two_factor_exigir_sessao_verificada()`
+- **functions** alterado (6): `public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)`, `public.get_error_budget_30d(p_webhook_slo numeric, p_api_slo numeric)`, `public.two_factor_confirm_setup(p_code text)`, `public.two_factor_disable(p_code text)`, `public.two_factor_status()`, `public.two_factor_verify(p_code text)`
+- **grants** adicionado (1): `public.two_factor_sessions:service_role`
+- **grants** removido (2): `public.department_rankings:anon`, `public.user_leagues:anon`
+- **grants** alterado (1): `public.quiz_scores:authenticated`
+- **indexes** adicionado (3): `public.two_factor_sessions_expira_idx`, `public.two_factor_sessions_pkey`, `public.two_factor_sessions_user_id_session_id_key`
+- **lints** adicionado (6): `policy_auth_fn_not_wrapped:public.notification_templates.notification_templates_admin_delete`, `policy_auth_fn_not_wrapped:public.notification_templates.notification_templates_admin_insert`, `policy_auth_fn_not_wrapped:public.notification_templates.notification_templates_admin_update`, `policy_auth_fn_not_wrapped:public.notification_templates.notification_templates_select`, `rls_no_policies:public.two_factor_sessions`, `rpc_anon_executable:public._two_factor_limpar_sessoes(p_uid uuid, p_manter_atual boolean)`
+- **lints** removido (2): `policy_auth_fn_not_wrapped:public.quiz_scores.Users can insert their own scores`, `rpc_anon_executable:public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)`
+- **migrations** adicionado (7): `20261273000000_grant_badge_interno_fechado`, `20261274000000_error_budget_mede_automacao`, `20261275000000_two_factor_exige_sessao_verificada`, `20261280000000_templates_de_notificacao_editaveis`, `20261281000000_leitura_de_ligas_e_rankings_so_logado`, `20261282000000_placar_do_quiz_no_servidor`, `20261283000000_coleta_de_telemetria_de_queries`
+- **policies (RLS)** adicionado (3): `public.notification_templates.notification_templates_admin_delete`, `public.notification_templates.notification_templates_admin_insert`, `public.notification_templates.notification_templates_admin_update`
+- **policies (RLS)** removido (1): `public.quiz_scores.Users can insert their own scores`
+- **policies (RLS)** alterado (3): `public.department_rankings.Everyone can view rankings`, `public.notification_templates.notification_templates_select`, `public.user_leagues.Everyone can view user leagues`
+- **tabelas** adicionado (1): `public.two_factor_sessions`
+- **tabelas** alterado (1): `public.notification_templates`
+- **triggers** adicionado (6): `public.boss_battle_rewards.dois_fatores_guarda_valor`, `public.economy_grants.dois_fatores_guarda_valor`, `public.purchase_approvals.dois_fatores_guarda_valor`, `public.shop_purchases.dois_fatores_guarda_valor`, `public.shop_rewards.dois_fatores_guarda_valor`, `public.user_roles.dois_fatores_guarda_valor`
+
 ## 2026-12-13 13:01 UTC
 
 - **edge functions** alterado (8): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `webhook-health-monitor`

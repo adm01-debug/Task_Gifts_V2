@@ -149,7 +149,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.demographic_attributes | Everyone can view active demographic attributes | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.department_missions | Admins can manage missions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.department_missions | Everyone can view active missions | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| public.department_rankings | Everyone can view rankings | SELECT | PERMISSIVE | public | `true` |  |
+| public.department_rankings | Everyone can view rankings | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.department_rankings | System can manage rankings | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.department_war_contributions | department_war_contributions_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.department_war_contributions | department_war_contributions_user_select | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
@@ -311,7 +311,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.nine_box_evaluations | Managers can view their team evaluations | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM (team_members tm1      JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id)))   WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | public.nine_box_evaluations | Users can view their own evaluations | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.notification_preferences | Users can manage own notification preferences | ALL | PERMISSIVE | public | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| public.notification_templates | notification_templates_select | SELECT | PERMISSIVE | public | `(is_active = true)` |  |
+| public.notification_templates | notification_templates_admin_delete | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.notification_templates | notification_templates_admin_insert | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.notification_templates | notification_templates_admin_update | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.notification_templates | notification_templates_select | SELECT | PERMISSIVE | authenticated | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.notifications | Authenticated insert notifications | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | public.notifications | Users can delete their own notifications | DELETE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
 | public.notifications | Users can update their own notifications | UPDATE | PERMISSIVE | authenticated | `(auth.uid() = user_id)` |  |
@@ -401,7 +404,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.quiz_questions | Admins and managers can manage questions | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.quiz_questions | Everyone can view active questions | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.quiz_scores | Authenticated users can view scores | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.quiz_scores | Users can insert their own scores | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.rate_limit_logs | Admins can view rate limit logs | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.rate_limit_rules | Admins can manage rate_limit_rules | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.role_permissions | Admins can manage role permissions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -490,7 +492,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_devices | Authenticated insert devices | INSERT | PERMISSIVE | authenticated |  | `(user_id = auth.uid())` |
 | public.user_devices | Users can update their own devices | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_devices | Users can view their own devices | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
-| public.user_leagues | Everyone can view user leagues | SELECT | PERMISSIVE | public | `true` |  |
+| public.user_leagues | Everyone can view user leagues | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.user_leagues | System can manage user leagues | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_leagues | Users can insert own league | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
 | public.user_mission_progress | Users can view own progress | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |

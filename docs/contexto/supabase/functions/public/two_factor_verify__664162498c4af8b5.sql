@@ -25,6 +25,12 @@ BEGIN
     RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false);
   END IF;
 
+  -- Aqui está a diferença para a versão anterior: código aceito libera a
+  -- sessão, que é o que as portas de valor passam a exigir.
+  IF v_state = 'ok' THEN
+    PERFORM public._two_factor_registrar_sessao(v_uid);
+  END IF;
+
   RETURN jsonb_build_object(
     'ok', true,
     'two_factor_active', true,

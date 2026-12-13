@@ -31796,6 +31796,71 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "session_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "verified_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expires_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "user_achievements",
         "type": "uuid"
       },
@@ -50290,6 +50355,60 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "two_factor_sessions_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+        "name": "two_factor_sessions_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id",
+          "session_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (user_id, session_id)",
+        "name": "two_factor_sessions_user_id_session_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "two_factor_sessions",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "achievement_id"
         ],
         "deferrable": false,
@@ -52611,6 +52730,15 @@
           "jobname": "weekly-challenge-settle",
           "schedule": "10 3 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.coleta_telemetria_de_queries()",
+          "database": "postgres",
+          "jobid": 70,
+          "jobname": "coleta-telemetria-queries",
+          "schedule": "0 */6 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -52855,7 +52983,7 @@
         ],
         "definition": null,
         "definition_sha": "6797e62ff27cc06b",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -53245,6 +53373,144 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.boss_battle_rewards.dois_fatores_guarda_valor",
+            "public.economy_grants.dois_fatores_guarda_valor",
+            "public.purchase_approvals.dois_fatores_guarda_valor",
+            "public.shop_purchases.dois_fatores_guarda_valor",
+            "public.shop_rewards.dois_fatores_guarda_valor",
+            "public.user_roles.dois_fatores_guarda_valor"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "eeca47d41bb93b7a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_two_factor_guarda_porta_de_valor",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_uid uuid, p_manter_atual boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public._two_factor_registrar_sessao",
+            "public.two_factor_disable"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0c2c92c76aeffb33",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_two_factor_limpar_sessoes",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_uid uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.two_factor_confirm_setup",
+            "public.two_factor_verify"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "bb246c1b581df208",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_two_factor_registrar_sessao",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public._two_factor_limpar_sessoes",
+            "public._two_factor_registrar_sessao",
+            "public.two_factor_exigir_sessao_verificada",
+            "public.two_factor_status"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "266912570f2bd983",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "_two_factor_sessao_atual",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_campaign_id uuid, p_target numeric",
@@ -56034,6 +56300,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "70:coleta-telemetria-queries"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "26ae5386164a85e8",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "coleta_telemetria_de_queries",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_external_system text, p_external_id text, p_status text, p_metadata jsonb",
         "callers": {
           "code": [
@@ -58668,7 +58971,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "659942baea1b0238",
+        "definition_sha": "23690758a23cf5c4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62713,6 +63016,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_quiz_type text, p_question_ids uuid[]",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava o placar do quiz derivando acertos e pontos de quiz_answers (regra de magic_cards e millionaire no servidor).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1d07bc15e9fd556f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quiz_registrar_score",
+        "owner": "postgres",
+        "returns": "quiz_scores",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_window_days integer, p_coins_per_spin_budget numeric, p_min_cost_increase numeric, p_max_volume_drop numeric, p_min_spins integer, p_min_days integer, p_end_date date",
         "callers": {
           "code": [
@@ -65582,7 +65915,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "fbb6d25ba3244e2a",
+        "definition_sha": "9e893b60ce0e4929",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65617,7 +65950,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "6d78f2ffdb889182",
+        "definition_sha": "4a347b204b35e229",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65627,6 +65960,38 @@
         "name": "two_factor_disable",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public._two_factor_guarda_porta_de_valor"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "eb5dd4ee20a0a490",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "two_factor_exigir_sessao_verificada",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -65652,7 +66017,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "d545702388c1cf26",
+        "definition_sha": "d1b5b3f7b7e0b4d3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65687,7 +66052,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "af223203a806db15",
+        "definition_sha": "b6813477dcd2e99c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -68399,12 +68764,6 @@
           "table": "department_missions"
         },
         {
-          "grantee": "anon",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "department_rankings"
-        },
-        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
@@ -69882,7 +70241,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "quiz_scores"
         },
@@ -70259,6 +70618,12 @@
           "table": "trail_prerequisites"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "two_factor_sessions"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "SELECT",
           "schema": "public",
@@ -70389,12 +70754,6 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "user_devices"
-        },
-        {
-          "grantee": "anon",
-          "privileges": "SELECT",
-          "schema": "public",
-          "table": "user_leagues"
         },
         {
           "grantee": "authenticated",
@@ -80492,6 +80851,49 @@
       },
       {
         "columns": [
+          "expires_at"
+        ],
+        "definition": "CREATE INDEX two_factor_sessions_expira_idx ON public.two_factor_sessions USING btree (expires_at)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "two_factor_sessions_expira_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "two_factor_sessions"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX two_factor_sessions_pkey ON public.two_factor_sessions USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "two_factor_sessions_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "two_factor_sessions"
+      },
+      {
+        "columns": [
+          "user_id",
+          "session_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX two_factor_sessions_user_id_session_id_key ON public.two_factor_sessions USING btree (user_id, session_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "two_factor_sessions_user_id_session_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "two_factor_sessions"
+      },
+      {
+        "columns": [
           "achievement_id"
         ],
         "definition": "CREATE INDEX idx_user_achievements_achievement_id ON public.user_achievements USING btree (achievement_id)",
@@ -81922,6 +82324,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.cron_job_watch_baseline",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.two_factor_sessions",
         "severity": "MÉDIA"
       },
       {
@@ -83943,6 +84351,30 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notification_templates.notification_templates_admin_delete",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notification_templates.notification_templates_admin_insert",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notification_templates.notification_templates_admin_update",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.notification_templates.notification_templates_select",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.notifications.Authenticated insert notifications",
         "severity": "BAIXA"
       },
@@ -84394,12 +84826,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.quiz_questions.Everyone can view active questions",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.quiz_scores.Users can insert their own scores",
         "severity": "BAIXA"
       },
       {
@@ -85161,7 +85587,7 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)",
+        "object": "public._two_factor_limpar_sessoes(p_uid uuid, p_manter_atual boolean)",
         "severity": "INFO"
       },
       {
@@ -87191,6 +87617,48 @@
         "statements": 8,
         "statements_sha": "6fad050312e26229",
         "version": "20261272000000"
+      },
+      {
+        "name": "grant_badge_interno_fechado",
+        "statements": 3,
+        "statements_sha": "28088e32249ae8ad",
+        "version": "20261273000000"
+      },
+      {
+        "name": "error_budget_mede_automacao",
+        "statements": 3,
+        "statements_sha": "6cc987d2939069e0",
+        "version": "20261274000000"
+      },
+      {
+        "name": "two_factor_exige_sessao_verificada",
+        "statements": 29,
+        "statements_sha": "b0c540719596d70f",
+        "version": "20261275000000"
+      },
+      {
+        "name": "templates_de_notificacao_editaveis",
+        "statements": 12,
+        "statements_sha": "0b30928d6dade9e2",
+        "version": "20261280000000"
+      },
+      {
+        "name": "leitura_de_ligas_e_rankings_so_logado",
+        "statements": 4,
+        "statements_sha": "d25ee1d41b2dfca0",
+        "version": "20261281000000"
+      },
+      {
+        "name": "placar_do_quiz_no_servidor",
+        "statements": 8,
+        "statements_sha": "8188a95d5d2c193a",
+        "version": "20261282000000"
+      },
+      {
+        "name": "coleta_de_telemetria_de_queries",
+        "statements": 5,
+        "statements_sha": "64fc36af655bbcf1",
+        "version": "20261283000000"
       }
     ],
     "policies": [
@@ -88927,7 +89395,7 @@
         "name": "Everyone can view rankings",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "department_rankings",
@@ -90867,15 +91335,51 @@
         "with_check": "(auth.uid() = user_id)"
       },
       {
+        "cmd": "DELETE",
+        "name": "notification_templates_admin_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "notification_templates",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "notification_templates_admin_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "notification_templates",
+        "using": null,
+        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "notification_templates_admin_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "notification_templates",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
+      },
+      {
         "cmd": "SELECT",
         "name": "notification_templates_select",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "notification_templates",
-        "using": "(is_active = true)",
+        "using": "((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))",
         "with_check": null
       },
       {
@@ -91947,18 +92451,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Users can insert their own scores",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "quiz_scores",
-        "using": null,
-        "with_check": "(auth.uid() = user_id)"
-      },
-      {
         "cmd": "SELECT",
         "name": "Admins can view rate limit logs",
         "permissive": "PERMISSIVE",
@@ -93019,7 +93511,7 @@
         "name": "Everyone can view user leagues",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "user_leagues",
@@ -96105,7 +96597,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -97200,6 +97692,21 @@
         "schema": "public"
       },
       {
+        "comment": "Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "two_factor_sessions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": "Registro de conquistas desbloqueadas por usuario. Tabela de relacionamento com timestamp de unlock.",
         "from_extension": false,
         "is_partition": false,
@@ -97869,6 +98376,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER dois_fatores_guarda_valor BEFORE INSERT OR DELETE OR UPDATE ON boss_battle_rewards FOR EACH ROW EXECUTE FUNCTION _two_factor_guarda_porta_de_valor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public._two_factor_guarda_porta_de_valor",
+        "level": "ROW",
+        "name": "dois_fatores_guarda_valor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "boss_battle_rewards",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER boss_battles_updated_at BEFORE UPDATE ON boss_battles FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -98152,6 +98670,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "direct_duels",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER dois_fatores_guarda_valor BEFORE INSERT OR DELETE OR UPDATE ON economy_grants FOR EACH ROW EXECUTE FUNCTION _two_factor_guarda_porta_de_valor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public._two_factor_guarda_porta_de_valor",
+        "level": "ROW",
+        "name": "dois_fatores_guarda_valor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "economy_grants",
         "timing": "BEFORE"
       },
       {
@@ -98694,6 +99223,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER dois_fatores_guarda_valor BEFORE INSERT OR DELETE OR UPDATE ON purchase_approvals FOR EACH ROW EXECUTE FUNCTION _two_factor_guarda_porta_de_valor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public._two_factor_guarda_porta_de_valor",
+        "level": "ROW",
+        "name": "dois_fatores_guarda_valor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "purchase_approvals",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER push_outbox_updated_at BEFORE UPDATE ON push_outbox FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -98859,6 +99399,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER dois_fatores_guarda_valor BEFORE INSERT OR DELETE OR UPDATE ON shop_purchases FOR EACH ROW EXECUTE FUNCTION _two_factor_guarda_porta_de_valor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public._two_factor_guarda_porta_de_valor",
+        "level": "ROW",
+        "name": "dois_fatores_guarda_valor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "shop_purchases",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_log_purchase_requested AFTER INSERT ON shop_purchases FOR EACH ROW EXECUTE FUNCTION log_purchase_requested()",
         "events": "INSERT",
         "function": "public.log_purchase_requested",
@@ -98868,6 +99419,17 @@
         "status": "enabled",
         "table": "shop_purchases",
         "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER dois_fatores_guarda_valor BEFORE INSERT OR DELETE OR UPDATE ON shop_rewards FOR EACH ROW EXECUTE FUNCTION _two_factor_guarda_porta_de_valor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public._two_factor_guarda_porta_de_valor",
+        "level": "ROW",
+        "name": "dois_fatores_guarda_valor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "shop_rewards",
+        "timing": "BEFORE"
       },
       {
         "definition": "CREATE TRIGGER update_shop_rewards_updated_at BEFORE UPDATE ON shop_rewards FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -99120,6 +99682,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "user_leagues",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER dois_fatores_guarda_valor BEFORE INSERT OR DELETE OR UPDATE ON user_roles FOR EACH ROW EXECUTE FUNCTION _two_factor_guarda_porta_de_valor()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public._two_factor_guarda_porta_de_valor",
+        "level": "ROW",
+        "name": "dois_fatores_guarda_valor",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_roles",
         "timing": "BEFORE"
       },
       {

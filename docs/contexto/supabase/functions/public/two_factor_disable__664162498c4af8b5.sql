@@ -48,6 +48,9 @@ BEGIN
          last_verified_at = NULL
    WHERE user_id = v_uid;
 
+  -- Sem fator inscrito a sessao registrada nao vale mais nada.
+  PERFORM public._two_factor_limpar_sessoes(v_uid, false);
+
   RETURN jsonb_build_object('ok', true, 'was_enabled', true);
 END;
 $function$

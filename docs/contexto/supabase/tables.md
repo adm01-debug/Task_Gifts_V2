@@ -144,7 +144,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.new_device_alerts](tables/public/new_device_alerts.md) | table | sim | 3 | 8 | não |  |
 | [public.nine_box_evaluations](tables/public/nine_box_evaluations.md) | table | sim | 5 | 14 | não |  |
 | [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 1 | 22 | não |  |
-| [public.notification_templates](tables/public/notification_templates.md) | table | sim | 1 | 13 | não |  |
+| [public.notification_templates](tables/public/notification_templates.md) | table | sim | 4 | 13 | não | Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render. |
 | [public.notifications](tables/public/notifications.md) | table | sim | 4 | 8 | não | Notificacoes in-app por usuario — suporta push, email e in-app com controle de leitura. |
 | [public.nr1_factor_mappings](tables/public/nr1_factor_mappings.md) | table | sim | 2 | 5 | não |  |
 | [public.nr1_risk_categories](tables/public/nr1_risk_categories.md) | table | sim | 2 | 10 | não |  |
@@ -187,7 +187,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quiz_answers](tables/public/quiz_answers.md) | table | sim | 1 | 7 | não |  |
 | [public.quiz_options](tables/public/quiz_options.md) | table | sim | 2 | 6 | não |  |
 | [public.quiz_questions](tables/public/quiz_questions.md) | table | sim | 2 | 12 | não |  |
-| [public.quiz_scores](tables/public/quiz_scores.md) | table | sim | 2 | 10 | não |  |
+| [public.quiz_scores](tables/public/quiz_scores.md) | table | sim | 1 | 10 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 12 | não |  |
 | [public.rate_limit_rules](tables/public/rate_limit_rules.md) | table | sim | 1 | 11 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 4 | não |  |
@@ -217,6 +217,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.trail_enrollments](tables/public/trail_enrollments.md) | table | sim | 1 | 6 | não |  |
 | [public.trail_modules](tables/public/trail_modules.md) | table | sim | 2 | 12 | não |  |
 | [public.trail_prerequisites](tables/public/trail_prerequisites.md) | table | sim | 2 | 4 | não |  |
+| [public.two_factor_sessions](tables/public/two_factor_sessions.md) | table | sim | 0 | 5 | não | Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto. |
 | [public.user_achievements](tables/public/user_achievements.md) | table | sim | 2 | 4 | não | Registro de conquistas desbloqueadas por usuario. Tabela de relacionamento com timestamp de unlock. |
 | [public.user_avatar_config](tables/public/user_avatar_config.md) | table | sim | 3 | 8 | não |  |
 | [public.user_avatar_items](tables/public/user_avatar_items.md) | table | sim | 2 | 4 | não |  |

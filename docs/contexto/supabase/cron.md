@@ -42,3 +42,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 67 | liga-fechamento-semanal | `0 7 * * 1` | sim | postgres | postgres | `SELECT public.fechar_ciclo_ligas();` |
 | 68 | varredura-brute-force | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.varrer_brute_force_e_bloquear(10, 15);` |
 | 69 | weekly-challenge-settle | `10 3 * * *` | sim | postgres | postgres | `SELECT public.weekly_challenges_settle_vencidos();` |
+| 70 | coleta-telemetria-queries | `0 */6 * * *` | sim | postgres | postgres | `SELECT public.coleta_telemetria_de_queries()` |

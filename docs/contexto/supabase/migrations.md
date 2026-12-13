@@ -375,3 +375,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261270000000 | [duelo_semanal_no_servidor](migrations/20261270000000_duelo_semanal_no_servidor.sql) | 10 |
 | 20261271000000 | [badges_de_trilha_e_temporada](migrations/20261271000000_badges_de_trilha_e_temporada.sql) | 8 |
 | 20261272000000 | [celebracao_upsert_e_premio_no_servidor](migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql) | 8 |
+| 20261273000000 | [grant_badge_interno_fechado](migrations/20261273000000_grant_badge_interno_fechado.sql) | 3 |
+| 20261274000000 | [error_budget_mede_automacao](migrations/20261274000000_error_budget_mede_automacao.sql) | 3 |
+| 20261275000000 | [two_factor_exige_sessao_verificada](migrations/20261275000000_two_factor_exige_sessao_verificada.sql) | 29 |
+| 20261280000000 | [templates_de_notificacao_editaveis](migrations/20261280000000_templates_de_notificacao_editaveis.sql) | 12 |
+| 20261281000000 | [leitura_de_ligas_e_rankings_so_logado](migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql) | 4 |
+| 20261282000000 | [placar_do_quiz_no_servidor](migrations/20261282000000_placar_do_quiz_no_servidor.sql) | 8 |
+| 20261283000000 | [coleta_de_telemetria_de_queries](migrations/20261283000000_coleta_de_telemetria_de_queries.sql) | 5 |

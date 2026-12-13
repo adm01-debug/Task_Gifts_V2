@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10de8749f5f366527902a8b8d50e9a1f51184c83` (2026-12-13T11:23:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d7c9b434ca8cd997581ab1f2307b6e9052c14c6b` (2026-12-13T13:26:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1738), SQL (402), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1738), SQL (403), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2304 |
+| arquivos_total | 2305 |
 | arquivos_codigo | 1770 |
-| linhas_codigo | 309432 |
+| linhas_codigo | 309439 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,8 +46,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 182 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 371 |
-| cron_jobs | 44 |
+| migrations | 372 |
+| cron_jobs | 45 |
 | testes | 610 |
 | workflows | 7 |
 | scripts | 51 |
@@ -247,6 +247,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `close-expired-auctions` */5 * * * * (20260728103701_298e9bca-0b39-4dba-aef0-058a9b24a556.sql)
 - `close-expired-campaigns` 30 * * * * (20261228120000_cron_jobs_e_leaderboard_cache.sql)
 - `close-expired-sales-campaigns` 15 0 * * * (20260723150852_6048cf0f-c3a4-48e7-9f40-e2b293b020b9.sql)
+- `coleta-telemetria-queries` 0 */6 * * * (20261283000000_coleta_de_telemetria_de_queries.sql)
 - `cron-jobs-parados` 20 */6 * * * (20261231100000_vigia_dos_jobs_do_cron.sql)
 - `daily-cleanup-idempotency` 25 3 * * * (20260712115320_24a903a0-f49b-4374-b87b-b0775838c874.sql)
 - `daily-cleanup-security-logs-30d` 20 3 * * * (20260712115320_24a903a0-f49b-4374-b87b-b0775838c874.sql)
@@ -304,17 +305,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14808 nós · 39073 arestas · 1077 comunidades · grafo do commit `10de8749`
-- comunidades maiores: lucide-react (417), react (317), vitest (219), button.tsx (214), date-fns (148), ref_node_fs (144), cn (138), MobileDrawer.tsx (135), Mentoria.tsx (133), Shop.tsx (104), supabase/types.ts (104), App.tsx (100)
+- 14816 nós · 39083 arestas · 1086 comunidades · grafo do commit `d7c9b434`
+- comunidades maiores: lucide-react (278), button.tsx (271), card.tsx (236), vitest (191), react (185), client.ts (169), @testing-library/react (132), UsersManager.tsx (127), cn (119), PersonalStats.tsx (111), App.tsx (111), AccessibilityProvider.tsx (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (61)
+- docs/estado/02-componentes.md (62)
 - docs/estado/03-hooks-services-lib.md (46)
-- docs/pendencias/_ordem.md (22)
+- docs/pendencias/_ordem.md (23)
 - src/integrations/supabase/types.ts (17)
-- docs/estado/09-validacao-e-errata.md (14)
+- docs/estado/09-validacao-e-errata.md (16)
 - docs/estado/06-integracoes.md (11)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (11)
 - docs/estado/05-edge-functions.md (10)
@@ -397,6 +398,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `d7c9b43` feat(admin): telemetria de queries passa a ter produtor no banco (#860)
+- 2026-12-13 `49cffaf` chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)
+- 2026-12-13 `43c69aa` chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)
 - 2026-12-13 `10de874` chore(seo): remove hooks de SEO mortos e corrige achados da auditoria (#857)
 - 2026-12-13 `0f2b532` feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)
 - 2026-12-13 `6b64596` feat(rh): seed com cargos base e modelos de tarefa (#854)
@@ -409,9 +413,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `c57b43c` feat(sre): registra chamadas a APIs externas para o error budget (#845)
 - 2026-12-13 `2078967` fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)
 - 2026-12-13 `840534c` feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)
-- 2026-12-13 `f023cee` fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)
-- 2026-12-13 `812b4f5` fix(admin): barra de burn do Error Budget volta a ser visível (#840)
-- 2026-12-13 `9be9d82` docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
