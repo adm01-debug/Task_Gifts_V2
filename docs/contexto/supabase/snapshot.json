@@ -61474,6 +61474,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
               "hits": 1
             },
@@ -61484,9 +61488,13 @@
             {
               "file": "supabase/migrations/20261228200000_alinha_triggers_department_war_e_auditoria.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [

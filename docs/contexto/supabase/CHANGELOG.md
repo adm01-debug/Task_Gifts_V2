@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 01:07 UTC
+
+- **functions** alterado (1): `public.log_lucky_wheel_prize_change()`
+
 ## 2026-12-13 00:58 UTC
 
 - **functions** removido (1): `public.audit_lucky_wheel_prize()`

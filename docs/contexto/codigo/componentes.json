@@ -8023,7 +8023,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 210,
    "dominio": "hooks",
    "hooks_locais": [
     "useDeviceDetection",

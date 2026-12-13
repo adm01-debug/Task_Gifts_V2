@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 362,
+ "migrations": 365,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -208,7 +208,6 @@
   "assign_engagement_questions",
   "attendance_check_in",
   "attendance_check_out",
-  "audit_lucky_wheel_prize",
   "auto_block_ip",
   "auto_create_postmortem_on_resolve",
   "auto_lock_prediction_markets",
@@ -421,6 +420,7 @@
   "refresh_weekly_challenges",
   "register_device",
   "register_war_contribution",
+  "registrar_meu_acesso",
   "reject_password_reset",
   "report_tournament_match",
   "request_password_reset",
@@ -2477,9 +2477,9 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Everyone can view comments",
+     "nome": "Authenticated users can view comments",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -2563,9 +2563,9 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Everyone can view reactions",
+     "nome": "Authenticated users can view reactions",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -2908,9 +2908,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Everyone can view reactions",
+     "nome": "Authenticated users can view announcement reactions",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -25865,9 +25865,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Everyone can view scores",
+     "nome": "Authenticated users can view scores",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -30282,6 +30282,12 @@
    "rls": true,
    "policies": [
     {
+     "nome": "Authenticated users can view any avatar config",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "Users can insert own avatar config",
      "comando": "insert",
      "para": "public",
@@ -30290,12 +30296,6 @@
     {
      "nome": "Users can update own avatar config",
      "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view any avatar config",
-     "comando": "select",
      "para": "public",
      "tipo": "permissive"
     }
@@ -30391,15 +30391,15 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can view others avatar items for display",
+     "nome": "Authenticated users can view others avatar items for display",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
-     "nome": "Users can view own avatar items",
+     "nome": "Authenticated users can view own avatar items",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -34768,6 +34768,11 @@
   },
   {
    "nome": "register_device",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_meu_acesso",
    "definida": true,
    "usada_em": 1
   },

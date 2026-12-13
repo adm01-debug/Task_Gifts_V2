@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8aac7f562313c0d6d5ac523e3040e4af3948e975` (2026-12-12T21:40:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a608fc523c4231c3eb70438985e91ce4ed2255d` (2026-12-12T21:57:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1727), SQL (388), Markdown (69), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1728), SQL (395), Markdown (69), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2269 |
-| arquivos_codigo | 1759 |
-| linhas_codigo | 307229 |
+| arquivos_total | 2277 |
+| arquivos_codigo | 1760 |
+| linhas_codigo | 307336 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 181 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 362 |
+| migrations | 365 |
 | cron_jobs | 43 |
-| testes | 606 |
+| testes | 607 |
 | workflows | 7 |
-| scripts | 47 |
+| scripts | 51 |
 | docs_md | 69 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (467), src/pages (89), src/contexts (6)
 - hooks: src/hooks (154), src/components (21), src/contexts (6)
 - servicos_logica: src/lib (150), src/services (110), src/integrations (3)
-- testes: co-localizado (*.test) (579), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (580), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/db-tests (24), scripts/ci (7), scripts/db-audit (4)
+- scripts: scripts/db-tests (28), scripts/ci (7), scripts/db-audit (4)
 - docs: (raiz) (15), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (88%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (91%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -297,33 +297,33 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 12 — ex.: src/components/ui/carousel.tsx, src/components/ui/context-menu.tsx, src/components/ui/daily-challenges.tsx
 - componentes_com_nome_duplicado: 5 — ex.: LevelUpCelebration, SidebarFooter, SkeletonList
-- scripts_orfaos: 6 — ex.: scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-liga-xp.sql, scripts/db-tests/esquema-liga.sql
+- scripts_orfaos: 8 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14616 nós · 38709 arestas · 1041 comunidades · grafo do commit `8aac7f56`
-- comunidades maiores: vitest (326), lucide-react (313), Button (307), button.tsx (204), react (181), ref_node_fs (160), mobile/index.ts (144), react-router-dom (144), Mentoria.tsx (143), cn (143), trackEventos.ts (142), Profile.tsx (126)
+- 14643 nós · 38732 arestas · 1054 comunidades · grafo do commit `3a608fc5`
+- comunidades maiores: lucide-react (366), button.tsx (284), Mentoria.tsx (225), react (205), vitest (188), AdminPanel.tsx (188), cn (143), react-router-dom (115), Checkins.tsx (108), UsersManager.tsx (106), App.tsx (106), @tanstack/react-query (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (56)
-- docs/estado/03-hooks-services-lib.md (40)
-- src/integrations/supabase/types.ts (14)
-- src/App.tsx (13)
+- docs/estado/03-hooks-services-lib.md (41)
+- src/integrations/supabase/types.ts (15)
+- src/App.tsx (12)
 - docs/pendencias/_ordem.md (11)
 - package.json (11)
+- docs/estado/09-validacao-e-errata.md (10)
 - src/services/profilesService.ts (10)
 - docs/estado/07-infra-ci-testes.md (9)
-- docs/estado/09-validacao-e-errata.md (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - docs/estado/05-edge-functions.md (8)
 - docs/estado/06-integracoes.md (8)
 - docs/estado/08-migrations.md (8)
-- src/components/GlobalSearch.tsx (8)
 - src/components/admin/enps/ENPSSubComponents.tsx (8)
+- src/pages/Auth.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -396,6 +396,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `3a608fc` feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)
+- 2026-12-12 `9a613a9` fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)
+- 2026-12-12 `6a493e6` chore(db): remove trigger function orfa da auditoria da roleta (#797)
 - 2026-12-12 `8aac7f5` perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)
 - 2026-12-12 `479189b` perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)
 - 2026-12-12 `887d307` perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)
@@ -408,9 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `1cc36cd` docs(estado): registrar o geobloqueio aplicado e fechar a varredura (#790)
 - 2026-12-12 `30dd173` feat(security): geobloqueio passa a ser aplicado no gate de IP (#789)
 - 2026-12-12 `cae074b` docs(estado): registra o deploy manual de verify-ip v14 e as provas ao vivo (#788)
-- 2026-12-12 `1cd21df` chore(docs): fecha decisões de órfãos e atualiza estado do banco e da CI (#787)
-- 2026-12-12 `b171347` docs(pendencias): triagem dos 29 itens do backlog herdado e errata (#786)
-- 2026-12-12 `6d2e722` fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

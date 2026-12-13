@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8aac7f562313c0d6d5ac523e3040e4af3948e975",
+  "sha": "3a608fc523c4231c3eb70438985e91ce4ed2255d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 00:58 UTC",
-  "files_total": 2282,
-  "code_files": 2153,
-  "code_lines": 362528
+  "generated_at": "2026-12-13 01:07 UTC",
+  "files_total": 2290,
+  "code_files": 2161,
+  "code_lines": 363035
  },
  "version": "1.3.2",
- "facts_hash": "0ab4fcbcd77d3e65",
+ "facts_hash": "8f2719ffed2fee04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 883,
+   ".ts": 884,
    ".tsx": 846,
-   ".sql": 388,
+   ".sql": 395,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -21144,16 +21144,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Everyone can view comments",
-    "table": "activity_comments",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can delete their own comments",
     "table": "activity_comments",
     "cmd": "DELETE",
@@ -21181,16 +21171,6 @@
     "mode": "permissive",
     "using": "",
     "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Everyone can view reactions",
-    "table": "activity_reactions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -21260,16 +21240,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Everyone can view reactions",
-    "table": "announcement_reactions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -24854,16 +24824,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Everyone can view scores",
-    "table": "quiz_scores",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can insert their own scores",
     "table": "quiz_scores",
     "cmd": "INSERT",
@@ -25527,36 +25487,6 @@
     "name": "Users can update own avatar config",
     "table": "user_avatar_config",
     "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can view any avatar config",
-    "table": "user_avatar_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can view others avatar items for display",
-    "table": "user_avatar_items",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can view own avatar items",
-    "table": "user_avatar_items",
-    "cmd": "SELECT",
     "roles": "public",
     "mode": "permissive",
     "using": "(auth.uid() = user_id)",
@@ -26282,6 +26212,76 @@
     "using": "public.pode_revisar_reset_senha(user_id)",
     "check": "",
     "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "name": "Authenticated users can view comments",
+    "table": "activity_comments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view reactions",
+    "table": "activity_reactions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view announcement reactions",
+    "table": "announcement_reactions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view scores",
+    "table": "quiz_scores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view any avatar config",
+    "table": "user_avatar_config",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view others avatar items for display",
+    "table": "user_avatar_items",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view own avatar items",
+    "table": "user_avatar_items",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -27804,19 +27804,6 @@
     "tables": [
      "geo_access_logs",
      "v_log_id"
-    ]
-   },
-   "audit_lucky_wheel_prize": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN INSERT INTO public.lucky_wheel_prize_audit(prize_id, operation, changed_by, before_data, after_data) VALUES ( COALESCE(OLD.id, NEW.id), TG_OP, auth.uid(), CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE row_to_json(OLD)::jsonb END, CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE row_to_json(NEW)::jsonb END ); RETURN COALESCE(NEW, OLD); END;",
-    "raises": [],
-    "tables": [
-     "lucky_wheel_prize_audit"
     ]
    },
    "apply_task_penalty": {
@@ -33282,6 +33269,20 @@
      "login_attempts"
     ]
    },
+   "registrar_meu_acesso": {
+    "args": "",
+    "returns": "TIMESTAMPTZ",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_ultimo TIMESTAMPTZ; BEGIN IF v_uid IS NULL THEN RETURN NULL; END IF; UPDATE public.profiles SET last_access_at = now() WHERE id = v_uid AND (last_access_at IS NULL OR last_access_at < now() - INTERVAL '5 minutes') RETURNING last_access_at INTO v_ultimo; IF v_ultimo IS NULL THEN SELECT last_access_at INTO v_ultimo FROM public.profiles WHERE id = v_uid; END IF; RETURN v_ultimo; END;",
+    "raises": [],
+    "tables": [
+     "profiles",
+     "v_ultimo"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -38699,6 +38700,9 @@
    "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
    "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql",
    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
+   "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
+   "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql",
+   "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50181,6 +50185,22 @@
     "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "registrar_meu_acesso",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_meu_acesso",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -51636,6 +51656,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "registrar_meu_acesso",
      "unlock_achievement_secure"
     ],
     "deps_count": 107
@@ -51669,7 +51690,8 @@
      "get_engagement_overview",
      "get_engagement_pillar_benchmark",
      "get_engagement_pillar_correlations",
-     "get_engagement_pillar_scores"
+     "get_engagement_pillar_scores",
+     "registrar_meu_acesso"
     ],
     "deps_count": 103
    },
@@ -51690,7 +51712,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 97
    },
    {
@@ -51718,7 +51742,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 103
    },
    {
@@ -51736,7 +51762,8 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "increment_announcement_views"
+     "increment_announcement_views",
+     "registrar_meu_acesso"
     ],
     "deps_count": 106
    },
@@ -51807,6 +51834,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "settle_boss_battle",
      "settle_duel",
      "unlock_achievement_secure"
@@ -51848,7 +51876,8 @@
      "increment_streak",
      "place_auction_bid",
      "publish_auction",
-     "purchase_shop_reward"
+     "purchase_shop_reward",
+     "registrar_meu_acesso"
     ],
     "deps_count": 107
    },
@@ -51887,7 +51916,8 @@
      "increment_streak",
      "place_auction_bid",
      "publish_auction",
-     "purchase_shop_reward"
+     "purchase_shop_reward",
+     "registrar_meu_acesso"
     ],
     "deps_count": 109
    },
@@ -51903,6 +51933,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "registrar_meu_acesso",
      "two_factor_begin_setup",
      "two_factor_confirm_setup",
      "two_factor_disable",
@@ -51937,7 +51968,8 @@
     "rpc_transitive": [
      "get_department_metrics",
      "get_executive_metrics",
-     "get_monthly_trends"
+     "get_monthly_trends",
+     "registrar_meu_acesso"
     ],
     "deps_count": 104
    },
@@ -51956,6 +51988,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "get_or_create_bingo_card",
+     "registrar_meu_acesso",
      "sync_bingo_card"
     ],
     "deps_count": 90
@@ -52013,6 +52046,7 @@
      "get_board_challenge_stats",
      "get_board_trail_leaderboard",
      "list_stuck_board_players",
+     "registrar_meu_acesso",
      "resolve_board_challenge",
      "save_board_trail",
      "unblock_board_players"
@@ -52039,6 +52073,7 @@
     "rpc_transitive": [
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "registrar_meu_acesso",
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
@@ -52062,7 +52097,9 @@
      "user_devices"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 34
    },
    {
@@ -52147,6 +52184,7 @@
      "get_card_set_rewards",
      "open_card_pack",
      "propose_card_trade",
+     "registrar_meu_acesso",
      "respond_card_trade"
     ],
     "deps_count": 99
@@ -52205,6 +52243,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 122
@@ -52239,7 +52278,8 @@
      "get_engagement_overview",
      "get_engagement_pillar_benchmark",
      "get_engagement_pillar_correlations",
-     "get_engagement_pillar_scores"
+     "get_engagement_pillar_scores",
+     "registrar_meu_acesso"
     ],
     "deps_count": 116
    },
@@ -52270,7 +52310,8 @@
      "get_engagement_overview",
      "get_engagement_pillar_benchmark",
      "get_engagement_pillar_correlations",
-     "get_engagement_pillar_scores"
+     "get_engagement_pillar_scores",
+     "registrar_meu_acesso"
     ],
     "deps_count": 122
    },
@@ -52301,7 +52342,8 @@
      "get_engagement_overview",
      "get_engagement_pillar_benchmark",
      "get_engagement_pillar_correlations",
-     "get_engagement_pillar_scores"
+     "get_engagement_pillar_scores",
+     "registrar_meu_acesso"
     ],
     "deps_count": 112
    },
@@ -52336,6 +52378,7 @@
      "get_engagement_pillar_benchmark",
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores",
+     "registrar_meu_acesso",
      "submit_engagement_answer"
     ],
     "deps_count": 103
@@ -52368,6 +52411,7 @@
      "get_quiz_play_set",
      "grade_quiz_answer",
      "quiz_fifty_fifty",
+     "registrar_meu_acesso",
      "settle_boss_battle"
     ],
     "deps_count": 115
@@ -52388,6 +52432,7 @@
     "rpc_transitive": [
      "get_daily_wager",
      "get_wager_leaderboard",
+     "registrar_meu_acesso",
      "submit_daily_wager"
     ],
     "deps_count": 93
@@ -52425,6 +52470,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 108
@@ -52450,6 +52496,7 @@
      "get_department_war_feed",
      "get_department_war_standings",
      "get_user_department_id",
+     "registrar_meu_acesso",
      "settle_department_war",
      "sync_department_war_headcount"
     ],
@@ -52484,6 +52531,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 115
@@ -52510,7 +52558,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 93
    },
    {
@@ -52580,6 +52630,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 108
@@ -52593,7 +52644,9 @@
      "user_devices"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 36
    },
    {
@@ -52697,6 +52750,7 @@
      "open_lucky_drop",
      "open_mission_progress",
      "purchase_shop_reward",
+     "registrar_meu_acesso",
      "reveal_scratch_card",
      "settle_duel",
      "skip_onboarding",
@@ -52780,6 +52834,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "reveal_scratch_card",
      "settle_boss_battle",
      "settle_duel",
@@ -52806,6 +52861,7 @@
     "rpc_transitive": [
      "answer_lightning_question",
      "finish_lightning_round",
+     "registrar_meu_acesso",
      "start_lightning_round"
     ],
     "deps_count": 90
@@ -52833,6 +52889,7 @@
     "rpc_transitive": [
      "get_lucky_wheel_prizes_display",
      "get_lucky_wheel_status",
+     "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
     "deps_count": 116
@@ -52860,6 +52917,7 @@
     "rpc_transitive": [
      "get_lucky_wheel_prizes_display",
      "get_lucky_wheel_status",
+     "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
     "deps_count": 110
@@ -52938,6 +52996,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "reject_password_reset",
      "request_password_reset",
      "settle_duel",
@@ -52964,6 +53023,7 @@
     "rpc_transitive": [
      "finish_memory_session",
      "get_memory_leaderboard",
+     "registrar_meu_acesso",
      "start_memory_session"
     ],
     "deps_count": 94
@@ -52986,6 +53046,7 @@
     "rpc_transitive": [
      "finish_memory_session",
      "get_memory_leaderboard",
+     "registrar_meu_acesso",
      "start_memory_session"
     ],
     "deps_count": 94
@@ -53024,6 +53085,7 @@
      "increment_quests_completed",
      "increment_streak",
      "mark_mentorship_mission_part",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 113
@@ -53070,6 +53132,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "settle_duel",
      "unlock_achievement_secure"
     ],
@@ -53088,7 +53151,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 103
    },
    {
@@ -53121,7 +53186,8 @@
      "get_engagement_pillar_correlations",
      "get_engagement_pillar_scores",
      "get_nr1_risk_matrix",
-     "get_nr1_summary"
+     "get_nr1_summary",
+     "registrar_meu_acesso"
     ],
     "deps_count": 101
    },
@@ -53143,6 +53209,7 @@
     "rpc_transitive": [
      "generate_action_plan_from_opinion",
      "get_opinion_feed",
+     "registrar_meu_acesso",
      "respond_to_opinion",
      "set_opinion_status",
      "toggle_opinion_support"
@@ -53184,6 +53251,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 106
@@ -53204,7 +53272,8 @@
     "rpc_transitive": [
      "admin_profile_directory",
      "rbac_set_role_permissions",
-     "rbac_set_user_roles"
+     "rbac_set_user_roles",
+     "registrar_meu_acesso"
     ],
     "deps_count": 95
    },
@@ -53260,6 +53329,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "settle_boss_battle",
      "settle_duel",
      "unlock_achievement_secure"
@@ -53312,6 +53382,7 @@
      "increment_streak",
      "log_campaign_progress",
      "place_prediction_stake",
+     "registrar_meu_acesso",
      "settle_prediction_market",
      "transition_prediction_market",
      "user_wants_in_app_notification"
@@ -53361,6 +53432,7 @@
      "increment_streak",
      "log_campaign_progress",
      "place_prediction_stake",
+     "registrar_meu_acesso",
      "settle_duel",
      "settle_prediction_market",
      "transition_prediction_market",
@@ -53439,6 +53511,7 @@
      "increment_streak",
      "initialize_avatar_defaults",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "revoke_device_by_fingerprint",
      "revoke_push_device",
      "settle_duel",
@@ -53511,6 +53584,7 @@
      "increment_streak",
      "open_mission_progress",
      "quiz_fifty_fifty",
+     "registrar_meu_acesso",
      "reveal_scratch_card",
      "settle_boss_battle",
      "start_trail_module",
@@ -53549,6 +53623,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 116
@@ -53602,6 +53677,7 @@
      "log_campaign_progress",
      "place_prediction_stake",
      "recalc_campaign_teams",
+     "registrar_meu_acesso",
      "revert_campaign_import",
      "revert_campaign_team_split",
      "settle_prediction_market",
@@ -53634,6 +53710,7 @@
      "bulk_enroll_campaign",
      "decline_campaign_goal",
      "log_campaign_progress",
+     "registrar_meu_acesso",
      "user_wants_in_app_notification"
     ],
     "deps_count": 44
@@ -53653,6 +53730,7 @@
     "invokes_transitive": [],
     "rpc_transitive": [
      "grant_scratch_card",
+     "registrar_meu_acesso",
      "reveal_scratch_card"
     ],
     "deps_count": 89
@@ -53681,6 +53759,7 @@
      "get_account_devices",
      "get_push_outbox_health",
      "get_push_outbox_health_trend",
+     "registrar_meu_acesso",
      "requeue_push_outbox",
      "revoke_device_by_fingerprint",
      "revoke_push_device",
@@ -53715,7 +53794,8 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "get_alert_heatmap_30d"
+     "get_alert_heatmap_30d",
+     "registrar_meu_acesso"
     ],
     "deps_count": 34
    },
@@ -53736,6 +53816,7 @@
     "rpc_transitive": [
      "get_sequence_play_set",
      "get_sequence_procedure_stats",
+     "registrar_meu_acesso",
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
@@ -53760,6 +53841,7 @@
     "rpc_transitive": [
      "get_sequence_play_set",
      "get_sequence_procedure_stats",
+     "registrar_meu_acesso",
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
@@ -53799,6 +53881,7 @@
      "increment_quests_completed",
      "increment_streak",
      "purchase_shop_reward",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 116
@@ -53838,6 +53921,7 @@
      "increment_quests_completed",
      "increment_streak",
      "purchase_shop_reward",
+     "registrar_meu_acesso",
      "review_purchase",
      "settle_duel"
     ],
@@ -53859,7 +53943,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 115
    },
    {
@@ -53877,7 +53963,9 @@
      "user_roles"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 104
    },
    {
@@ -53896,6 +53984,7 @@
      "get_tournament_bracket",
      "join_tournament",
      "list_tournaments",
+     "registrar_meu_acesso",
      "report_tournament_match",
      "start_tournament"
     ],
@@ -53955,6 +54044,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "reveal_scratch_card",
      "settle_boss_battle",
      "settle_duel",
@@ -53987,6 +54077,7 @@
      "get_daily_wager",
      "get_wager_leaderboard",
      "list_wager_questions",
+     "registrar_meu_acesso",
      "save_wager_question",
      "submit_daily_wager"
     ],
@@ -54081,6 +54172,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 115
@@ -54115,6 +54207,7 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "registrar_meu_acesso",
      "settle_duel"
     ],
     "deps_count": 40
@@ -54161,6 +54254,7 @@
      "increment_quests_completed",
      "increment_streak",
      "open_mission_progress",
+     "registrar_meu_acesso",
      "settle_duel",
      "unlock_achievement_secure"
     ],
@@ -54175,7 +54269,9 @@
      "user_devices"
     ],
     "invokes_transitive": [],
-    "rpc_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
     "deps_count": 34
    }
   ],
@@ -58627,8 +58723,8 @@
   },
   {
    "module": "scripts",
-   "files": 57,
-   "lines": 20470,
+   "files": 61,
+   "lines": 20722,
    "tables": [
     "a",
     "contacts",
@@ -58736,11 +58832,14 @@
     "scripts/db-audit/consultar-sql.mjs",
     "scripts/db-audit/consultas.sql",
     "scripts/db-tests/auditoria-ator.sql",
+    "scripts/db-tests/auditoria-lucky-wheel.sql",
     "scripts/db-tests/campanha-e-mentoria.sql",
     "scripts/db-tests/compra-da-loja.sql",
     "scripts/db-tests/esquema-auditoria-ator.sql",
+    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
+    "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
     "scripts/db-tests/esquema-minimo.sql",
@@ -58750,6 +58849,7 @@
     "scripts/db-tests/esquema-privilegios.sql",
     "scripts/db-tests/esquema-segunda-leva.sql",
     "scripts/db-tests/forjas-criticas.sql",
+    "scripts/db-tests/leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
     "scripts/db-tests/missao-e-kudos.sql",
@@ -59046,7 +59146,7 @@
   {
    "module": "src/hooks",
    "files": 156,
-   "lines": 17897,
+   "lines": 17922,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -59234,7 +59334,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13585,
+   "lines": 13589,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -59590,7 +59690,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24123,
+   "lines": 24127,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -59985,8 +60085,8 @@
   },
   {
    "module": "src/test",
-   "files": 577,
-   "lines": 71998,
+   "files": 578,
+   "lines": 72072,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60345,8 +60445,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 362,
-   "lines": 49723,
+   "files": 365,
+   "lines": 49871,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64375,6 +64475,9 @@
    ],
    "register_device": [
     "supabase/functions/detect-new-device/index.ts"
+   ],
+   "registrar_meu_acesso": [
+    "src/hooks/useAuth.tsx"
    ],
    "reject_password_reset": [
     "src/services/passwordResetService.ts"
@@ -70299,6 +70402,14 @@
    {
     "file": "src/components/wager/WagerMonthlyExposureCard.tsx",
     "text": "* Persiste orçamento e participantes esperados (somente admin). */"
+   },
+   {
+    "file": "src/hooks/useAuth.tsx",
+    "text": "coluna. A gravação é no servidor (now()) e no máximo 1x a cada 5 min."
+   },
+   {
+    "file": "src/hooks/useAuth.tsx",
+    "text": "não pode derrubar o boot nem deixar o app no spinner."
    },
    {
     "file": "src/hooks/useCampaignTeamsDashboard.ts",
@@ -93151,7 +93262,7 @@
    },
    {
     "file": "src/services/engagementReportsService.ts",
-    "line": ".gte(\"check_in\", subMonths(new Date(), 1).toISOString());"
+    "line": ".gte(\"last_access_at\", subMonths(new Date(), 1).toISOString());"
    },
    {
     "file": "src/services/engagementReportsService.ts",
@@ -94326,6 +94437,10 @@
    {
     "file": "src/services/engagementReportsService.ts",
     "line": "(avgCompletionRate * 0.4) + (activityRate * 0.4) + (Math.min(totalTrainingHours, 100) * 0.2)"
+   },
+   {
+    "file": "src/services/engagementReportsService.ts",
+    "line": "// dia (22 pontos = 22 \"usuários ativos\") e inflava a taxa acima de 100% da"
    },
    {
     "file": "src/services/engagementReportsService.ts",
@@ -102516,6 +102631,10 @@
    {
     "file": "src/test/engagementReportsService.test.ts",
     "name": "sem adesão a pontuação é zero, sem piso artificial"
+   },
+   {
+    "file": "src/test/engagementReportsService.test.ts",
+    "name": "adesão conta pessoas que acessaram, não linhas de ponto"
    },
    {
     "file": "src/test/engagementReportsService.test.ts",
@@ -111938,6 +112057,30 @@
     "name": "perder a conexao anuncia o modo offline; voltar anuncia a reconexao"
    },
    {
+    "file": "src/test/registrarMeuAcesso.test.ts",
+    "name": "registrar_meu_acesso"
+   },
+   {
+    "file": "src/test/registrarMeuAcesso.test.ts",
+    "name": "grava a data do servidor, não a do aparelho"
+   },
+   {
+    "file": "src/test/registrarMeuAcesso.test.ts",
+    "name": "só regrava depois de 5 minutos"
+   },
+   {
+    "file": "src/test/registrarMeuAcesso.test.ts",
+    "name": "não executa para anônimo e é SECURITY DEFINER com search_path fixo"
+   },
+   {
+    "file": "src/test/registrarMeuAcesso.test.ts",
+    "name": "backfill usa o último login real de auth.users"
+   },
+   {
+    "file": "src/test/registrarMeuAcesso.test.ts",
+    "name": "o app chama a RPC uma vez por sessão"
+   },
+   {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "nome de cadastro aceita nomes brasileiros reais"
    },
@@ -115282,6 +115425,10 @@
     "name": "signIn com sucesso registra o dispositivo"
    },
    {
+    "file": "src/test/useAuth.test.tsx",
+    "name": "registra o último acesso no servidor uma vez por sessão"
+   },
+   {
     "file": "src/test/useDemographicValuesCache.test.tsx",
     "name": "useAllDemographicValues"
    },
@@ -118576,16 +118723,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Everyone can view comments",
-    "table": "activity_comments",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can delete their own comments",
     "table": "activity_comments",
     "cmd": "DELETE",
@@ -118613,16 +118750,6 @@
     "mode": "permissive",
     "using": "",
     "check": "(auth.uid() = user_id)",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Everyone can view reactions",
-    "table": "activity_reactions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -118692,16 +118819,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Everyone can view reactions",
-    "table": "announcement_reactions",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
     "check": "",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
@@ -122286,16 +122403,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "Everyone can view scores",
-    "table": "quiz_scores",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Users can insert their own scores",
     "table": "quiz_scores",
     "cmd": "INSERT",
@@ -122959,36 +123066,6 @@
     "name": "Users can update own avatar config",
     "table": "user_avatar_config",
     "cmd": "UPDATE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() = user_id)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can view any avatar config",
-    "table": "user_avatar_config",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can view others avatar items for display",
-    "table": "user_avatar_items",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can view own avatar items",
-    "table": "user_avatar_items",
-    "cmd": "SELECT",
     "roles": "public",
     "mode": "permissive",
     "using": "(auth.uid() = user_id)",
@@ -123714,6 +123791,76 @@
     "using": "public.pode_revisar_reset_senha(user_id)",
     "check": "",
     "src": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql"
+   },
+   {
+    "name": "Authenticated users can view comments",
+    "table": "activity_comments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view reactions",
+    "table": "activity_reactions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view announcement reactions",
+    "table": "announcement_reactions",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view scores",
+    "table": "quiz_scores",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view any avatar config",
+    "table": "user_avatar_config",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view others avatar items for display",
+    "table": "user_avatar_items",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "Authenticated users can view own avatar items",
+    "table": "user_avatar_items",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -125236,19 +125383,6 @@
     "tables": [
      "geo_access_logs",
      "v_log_id"
-    ]
-   },
-   "audit_lucky_wheel_prize": {
-    "args": "",
-    "returns": "trigger",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN INSERT INTO public.lucky_wheel_prize_audit(prize_id, operation, changed_by, before_data, after_data) VALUES ( COALESCE(OLD.id, NEW.id), TG_OP, auth.uid(), CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE row_to_json(OLD)::jsonb END, CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE row_to_json(NEW)::jsonb END ); RETURN COALESCE(NEW, OLD); END;",
-    "raises": [],
-    "tables": [
-     "lucky_wheel_prize_audit"
     ]
    },
    "apply_task_penalty": {
@@ -130714,6 +130848,20 @@
      "login_attempts"
     ]
    },
+   "registrar_meu_acesso": {
+    "args": "",
+    "returns": "TIMESTAMPTZ",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid UUID := auth.uid(); v_ultimo TIMESTAMPTZ; BEGIN IF v_uid IS NULL THEN RETURN NULL; END IF; UPDATE public.profiles SET last_access_at = now() WHERE id = v_uid AND (last_access_at IS NULL OR last_access_at < now() - INTERVAL '5 minutes') RETURNING last_access_at INTO v_ultimo; IF v_ultimo IS NULL THEN SELECT last_access_at INTO v_ultimo FROM public.profiles WHERE id = v_uid; END IF; RETURN v_ultimo; END;",
+    "raises": [],
+    "tables": [
+     "profiles",
+     "v_ultimo"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -134910,7 +135058,7 @@
    "activity_comments": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: true"
     ],
     "INSERT": [
      "public: (auth.uid() = user_id)"
@@ -134925,7 +135073,7 @@
    "activity_reactions": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: true"
     ],
     "INSERT": [
      "public: (auth.uid() = user_id)"
@@ -134964,8 +135112,8 @@
    "announcement_reactions": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
-     "public: (user_id = auth.uid())"
+     "public: (user_id = auth.uid())",
+     "authenticated: true"
     ],
     "INSERT": [
      "public: (user_id = auth.uid())"
@@ -137503,7 +137651,7 @@
    "quiz_scores": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: true"
     ],
     "INSERT": [
      "public: (auth.uid() = user_id)"
@@ -137963,7 +138111,7 @@
    "user_avatar_config": {
     "rls": "enabled",
     "SELECT": [
-     "public: true"
+     "authenticated: true"
     ],
     "INSERT": [
      "public: (auth.uid() = user_id)"
@@ -137976,8 +138124,8 @@
    "user_avatar_items": {
     "rls": "enabled",
     "SELECT": [
-     "public: true",
-     "public: (auth.uid() = user_id)"
+     "authenticated: true",
+     "authenticated: true"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -138700,7 +138848,8 @@
    "supabase/migrations/20261259000000_log_ip_access_so_service_role.sql",
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
    "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
-   "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
+   "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
+   "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -138729,7 +138878,6 @@
    "assign_engagement_questions",
    "attendance_check_in",
    "attendance_check_out",
-   "audit_lucky_wheel_prize",
    "auto_block_ip",
    "auto_create_postmortem_on_resolve",
    "auto_lock_prediction_markets",
@@ -138931,6 +139079,7 @@
    "refresh_weekly_challenges",
    "register_device",
    "register_war_contribution",
+   "registrar_meu_acesso",
    "reject_password_reset",
    "report_tournament_match",
    "request_password_reset",
@@ -150258,6 +150407,22 @@
     "src": "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "registrar_meu_acesso",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_meu_acesso",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -153206,6 +153371,10 @@
    "path": "scripts/db-tests/auditoria-ator.sql",
    "lines": 35
   },
+  "scripts/db-tests/auditoria-lucky-wheel.sql": {
+   "path": "scripts/db-tests/auditoria-lucky-wheel.sql",
+   "lines": 25
+  },
   "scripts/db-tests/campanha-e-mentoria.sql": {
    "path": "scripts/db-tests/campanha-e-mentoria.sql",
    "lines": 267
@@ -153221,6 +153390,10 @@
    "path": "scripts/db-tests/esquema-auditoria-ator.sql",
    "lines": 43
   },
+  "scripts/db-tests/esquema-auditoria-lucky-wheel.sql": {
+   "path": "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+   "lines": 59
+  },
   "scripts/db-tests/esquema-campanha-e-mentoria.sql": {
    "path": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "lines": 153,
@@ -153230,6 +153403,10 @@
    "path": "scripts/db-tests/esquema-forjas-criticas.sql",
    "lines": 197,
    "uses_service_role": true
+  },
+  "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql": {
+   "path": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
+   "lines": 74
   },
   "scripts/db-tests/esquema-liga-xp.sql": {
    "path": "scripts/db-tests/esquema-liga-xp.sql",
@@ -153284,6 +153461,10 @@
     "starts_at = now() - interval '2 days', ends_at = now() - interval '1 day'"
    ],
    "uses_service_role": true
+  },
+  "scripts/db-tests/leitura-de-dados-de-usuario.sql": {
+   "path": "scripts/db-tests/leitura-de-dados-de-usuario.sql",
+   "lines": 94
   },
   "scripts/db-tests/liga-fechamento.sql": {
    "path": "scripts/db-tests/liga-fechamento.sql",
@@ -163620,13 +163801,20 @@
   },
   "src/hooks/useAuth.tsx": {
    "path": "src/hooks/useAuth.tsx",
-   "lines": 185,
+   "lines": 210,
    "exports": [
     "const AuthProvider",
     "const useAuth"
    ],
+   "rpc": [
+    "registrar_meu_acesso"
+   ],
    "errors": [
     "useAuth must be used within an AuthProvider"
+   ],
+   "rule_comments": [
+    "coluna. A gravação é no servidor (now()) e no máximo 1x a cada 5 min.",
+    "não pode derrubar o boot nem deixar o app no spinner."
    ],
    "hooks": [
     "useAuth"
@@ -166907,7 +167095,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13529,
+   "lines": 13533,
    "exports": [
     "type Json",
     "type Database",
@@ -177907,7 +178095,7 @@
   },
   "src/services/engagementReportsService.ts": {
    "path": "src/services/engagementReportsService.ts",
-   "lines": 455,
+   "lines": 459,
    "exports": [
     "interface CompletionTrendData",
     "interface DepartmentPerformanceData",
@@ -178014,7 +178202,7 @@
      "op": "select"
     },
     {
-     "table": "attendance_records",
+     "table": "profiles",
      "op": "select"
     },
     {
@@ -178084,12 +178272,13 @@
     }
    ],
    "temporal": [
-    ".gte(\"check_in\", subMonths(new Date(), 1).toISOString());",
+    ".gte(\"last_access_at\", subMonths(new Date(), 1).toISOString());",
     "const avgTimeHours = avgTimeMs / (1000 * 60 * 60);",
     "return acc + diff / (1000 * 60 * 60);"
    ],
    "percents": [
     "(avgCompletionRate * 0.4) + (activityRate * 0.4) + (Math.min(totalTrainingHours, 100) * 0.2)",
+    "// dia (22 pontos = 22 \"usuários ativos\") e inflava a taxa acima de 100% da",
     "// era multiplicado por 0,3 — um \"abandono real\" de 30% inventado.",
     "// estrela) em vez da fórmula `3.5 + conclusões/10*0.5` que fabricava"
    ]
@@ -187492,7 +187681,7 @@
   },
   "src/test/engagementReportsService.test.ts": {
    "path": "src/test/engagementReportsService.test.ts",
-   "lines": 448,
+   "lines": 459,
    "is_test": true,
    "tests": [
     "engagementReportsService.getCompletionTrend",
@@ -187533,6 +187722,7 @@
     "engagementReportsService.getEngagementMetrics",
     "módulo sem duração cadastrada não inventa horas",
     "sem adesão a pontuação é zero, sem piso artificial",
+    "adesão conta pessoas que acessaram, não linhas de ponto",
     "pontuação nunca passa de 100",
     "sem usuários a taxa de atividade é zero"
    ]
@@ -192047,6 +192237,19 @@
     "perder a conexao anuncia o modo offline; voltar anuncia a reconexao"
    ]
   },
+  "src/test/registrarMeuAcesso.test.ts": {
+   "path": "src/test/registrarMeuAcesso.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "tests": [
+    "registrar_meu_acesso",
+    "grava a data do servidor, não a do aparelho",
+    "só regrava depois de 5 minutos",
+    "não executa para anônimo e é SECURITY DEFINER com search_path fixo",
+    "backfill usa o último login real de auth.users",
+    "o app chama a RPC uma vez por sessão"
+   ]
+  },
   "src/test/regraDeNomeELimiteDeLogin.test.ts": {
    "path": "src/test/regraDeNomeELimiteDeLogin.test.ts",
    "lines": 31,
@@ -193914,7 +194117,7 @@
   },
   "src/test/useAuth.test.tsx": {
    "path": "src/test/useAuth.test.tsx",
-   "lines": 111,
+   "lines": 128,
    "is_test": true,
    "tests": [
     "useAuth",
@@ -193923,7 +194126,8 @@
     "getSession falhando NÃO deixa o app preso no spinner",
     "SIGNED_OUT limpa o usuário em memória",
     "signIn com erro devolve o erro e avisa o usuário",
-    "signIn com sucesso registra o dispositivo"
+    "signIn com sucesso registra o dispositivo",
+    "registra o último acesso no servidor uma vez por sessão"
    ]
   },
   "src/test/useDemographicValuesCache.test.tsx": {
@@ -200735,6 +200939,19 @@
    "lines": 20,
    "uses_service_role": true
   },
+  "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql": {
+   "path": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
+   "lines": 59,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql": {
+   "path": "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql",
+   "lines": 21
+  },
+  "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql": {
+   "path": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
+   "lines": 68
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -200852,10 +201069,50 @@
   }
  },
  "git": {
-  "sha": "8aac7f562313c0d6d5ac523e3040e4af3948e975",
+  "sha": "3a608fc523c4231c3eb70438985e91ce4ed2255d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "3a608fc",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/09-validacao-e-errata.md",
+     "src/hooks/useAuth.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/services/engagementReportsService.ts",
+     "src/test/engagementReportsService.test.ts",
+     "src/test/registrarMeuAcesso.test.ts",
+     "src/test/useAuth.test.tsx",
+     "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
+    ]
+   },
+   {
+    "sha": "9a613a9",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)",
+    "files": [
+     "scripts/db-tests/README.md",
+     "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
+     "scripts/db-tests/leitura-de-dados-de-usuario.sql",
+     "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+    ]
+   },
+   {
+    "sha": "6a493e6",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(db): remove trigger function orfa da auditoria da roleta (#797)",
+    "files": [
+     "scripts/db-tests/auditoria-lucky-wheel.sql",
+     "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+     "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql"
+    ]
+   },
    {
     "sha": "8aac7f5",
     "date": "2026-12-12",
@@ -201178,59 +201435,20 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "de198b0",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)",
-    "files": [
-     "src/components/PeerRecognition.tsx",
-     "src/components/analytics/FlowFunnelCard.tsx",
-     "src/hooks/useFlowFunnel.ts",
-     "src/pages/Attendance.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/RealTimeAnalytics.tsx",
-     "src/pages/TrailDetail.tsx",
-     "src/services/flowService.ts",
-     "src/test/flowFunnelCard.test.tsx"
-    ]
-   },
-   {
-    "sha": "4f4b4b2",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(a11y): modo leitor de tela passa a ter efeito e controle no painel (#770)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/accessibility/AccessibilitySettings.tsx",
-     "src/styles/accessibility.css",
-     "src/test/modoLeitorDeTela.test.ts",
-     "src/test/painelAcessibilidadeAlcancavel.test.tsx"
-    ]
-   },
-   {
-    "sha": "095516e",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs: substitui 'Indeterminado' por contagens reais em 02-componentes (#769)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    12
+    10
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    5
+    6
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
-    5
+    6
    ],
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -201261,43 +201479,43 @@
     2
    ],
    [
-    "src/lib/luckyWheelBudget.ts",
+    "src/hooks/useAuth.tsx",
     1
    ],
    [
-    "src/lib/luckyWheelBudgetWhatIf.ts",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "src/pages/ExecutiveMonthlyReport.tsx",
+    "src/services/engagementReportsService.ts",
     1
    ],
    [
-    "src/services/uxFeedbackService.ts",
+    "src/test/engagementReportsService.test.ts",
     1
    ],
    [
-    "src/test/usuarioDaSessao38.test.ts",
+    "src/test/registrarMeuAcesso.test.ts",
     1
    ],
    [
-    "src/services/highPotentialService.ts",
+    "src/test/useAuth.test.tsx",
     1
    ],
    [
-    "src/test/highPotentialService.test.ts",
+    "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
     1
    ],
    [
-    "src/services/certificationsService.ts",
+    "scripts/db-tests/README.md",
     1
    ],
    [
-    "src/test/certificationsService.test.ts",
+    "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
     1
    ],
    [
-    "scripts/db-tests/auditoria-ator.sql",
+    "scripts/db-tests/leitura-de-dados-de-usuario.sql",
     1
    ]
   ]

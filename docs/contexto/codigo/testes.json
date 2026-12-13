@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 606,
+ "total": 607,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 594
+  "unit": 595
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 579
+   "arquivos": 580
   },
   {
    "padrao": "outro",
@@ -1768,11 +1768,11 @@
   {
    "arquivo": "src/test/engagementReportsService.test.ts",
    "tipo": "unit",
-   "linhas": 448,
+   "linhas": 459,
    "testa": [
     "src/services/engagementReportsService.ts"
    ],
-   "casos": 33
+   "casos": 34
   },
   {
    "arquivo": "src/test/enpsAcoesPesquisa.test.tsx",
@@ -3939,6 +3939,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/test/registrarMeuAcesso.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/regraDeNomeELimiteDeLogin.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -5138,11 +5145,11 @@
   {
    "arquivo": "src/test/useAuth.test.tsx",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 128,
    "testa": [
     "src/hooks/useAuth.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/test/useDemographicValuesCache.test.tsx",

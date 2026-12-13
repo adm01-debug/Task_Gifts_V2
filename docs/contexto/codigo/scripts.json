@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 47,
+ "total": 51,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -183,6 +183,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/auditoria-lucky-wheel.sql",
+   "descricao": null,
+   "linhas": 25,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/campanha-e-mentoria.sql",
    "descricao": null,
    "linhas": 267,
@@ -210,6 +219,15 @@
    "orfao": true
   },
   {
+   "arquivo": "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+   "descricao": null,
+   "linhas": 59,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "descricao": null,
    "linhas": 153,
@@ -222,6 +240,15 @@
    "arquivo": "scripts/db-tests/esquema-forjas-criticas.sql",
    "descricao": null,
    "linhas": 197,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
+   "descricao": null,
+   "linhas": 74,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -303,6 +330,15 @@
    "arquivo": "scripts/db-tests/forjas-criticas.sql",
    "descricao": null,
    "linhas": 354,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/leitura-de-dados-de-usuario.sql",
+   "descricao": null,
+   "linhas": 94,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

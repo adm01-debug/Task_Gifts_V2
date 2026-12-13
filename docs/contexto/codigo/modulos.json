@@ -914,6 +914,7 @@
     "rbac_set_user_roles",
     "recalc_campaign_teams",
     "refresh_weekly_challenges",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -2090,6 +2091,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -2375,6 +2377,7 @@
     "increment_quests_completed",
     "increment_streak",
     "open_mission_progress",
+    "registrar_meu_acesso",
     "settle_boss_battle",
     "settle_duel",
     "unlock_achievement_secure"
@@ -2504,6 +2507,7 @@
     "place_auction_bid",
     "publish_auction",
     "purchase_shop_reward",
+    "registrar_meu_acesso",
     "settle_duel"
    ],
    "buckets": [],
@@ -2641,6 +2645,7 @@
     "webauthn_credentials"
    ],
    "rpcs": [
+    "registrar_meu_acesso",
     "two_factor_begin_setup",
     "two_factor_confirm_setup",
     "two_factor_disable",
@@ -2879,6 +2884,7 @@
    "rpcs": [
     "deal_boss_damage",
     "get_boss_battle_leaderboard",
+    "registrar_meu_acesso",
     "run_boss_win_rate_alerts",
     "settle_boss_battle"
    ],
@@ -3028,6 +3034,7 @@
     "log_campaign_progress",
     "place_prediction_stake",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "revert_campaign_import",
     "revert_campaign_team_split",
     "settle_duel",
@@ -3123,6 +3130,7 @@
     "get_card_set_rewards",
     "open_card_pack",
     "propose_card_trade",
+    "registrar_meu_acesso",
     "respond_card_trade"
    ],
    "buckets": [],
@@ -3233,6 +3241,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "registrar_meu_acesso",
     "settle_duel",
     "verify_certificate"
    ],
@@ -3756,6 +3765,7 @@
     "open_mission_progress",
     "purchase_shop_reward",
     "refresh_weekly_challenges",
+    "registrar_meu_acesso",
     "reset_weekly_challenges",
     "reveal_scratch_card",
     "settle_boss_battle",
@@ -3893,6 +3903,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "registrar_meu_acesso",
     "settle_duel"
    ],
    "buckets": [],
@@ -4170,6 +4181,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "registrar_meu_acesso",
     "settle_duel"
    ],
    "buckets": [],
@@ -4371,6 +4383,7 @@
     "increment_quests_completed",
     "increment_streak",
     "open_mission_progress",
+    "registrar_meu_acesso",
     "settle_boss_battle",
     "settle_duel",
     "start_trail_module",
@@ -4462,6 +4475,7 @@
    "rpcs": [
     "get_lucky_wheel_prizes_display",
     "get_lucky_wheel_status",
+    "registrar_meu_acesso",
     "spin_lucky_wheel"
    ],
    "buckets": [],
@@ -4664,6 +4678,7 @@
     "increment_quests_completed",
     "increment_streak",
     "open_mission_progress",
+    "registrar_meu_acesso",
     "settle_duel",
     "unlock_achievement_secure"
    ],
@@ -4746,6 +4761,7 @@
    "rpcs": [
     "finish_memory_session",
     "get_memory_leaderboard",
+    "registrar_meu_acesso",
     "start_memory_session"
    ],
    "buckets": [],
@@ -5663,6 +5679,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -6702,6 +6719,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -6888,7 +6906,9 @@
     "notifications",
     "user_devices"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_meu_acesso"
+   ],
    "buckets": [],
    "canais_realtime": [
     "notifications-realtime"
@@ -6998,6 +7018,7 @@
     "increment_quests_completed",
     "increment_streak",
     "init_onboarding_progress",
+    "registrar_meu_acesso",
     "settle_duel",
     "skip_onboarding"
    ],
@@ -7167,6 +7188,7 @@
     "increment_streak",
     "log_campaign_progress",
     "place_prediction_stake",
+    "registrar_meu_acesso",
     "settle_duel",
     "settle_prediction_market",
     "transition_prediction_market",
@@ -7302,6 +7324,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "registrar_meu_acesso",
     "settle_duel",
     "unlock_achievement_secure"
    ],
@@ -7567,6 +7590,7 @@
     "increment_streak",
     "open_mission_progress",
     "quiz_fifty_fifty",
+    "registrar_meu_acesso",
     "reveal_scratch_card",
     "settle_boss_battle",
     "settle_duel",
@@ -7673,7 +7697,8 @@
    "rpcs": [
     "admin_profile_directory",
     "rbac_set_role_permissions",
-    "rbac_set_user_roles"
+    "rbac_set_user_roles",
+    "registrar_meu_acesso"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -7862,6 +7887,7 @@
     "get_alert_heatmap_30d",
     "get_push_outbox_health",
     "get_push_outbox_health_trend",
+    "registrar_meu_acesso",
     "requeue_push_outbox",
     "revoke_device_by_fingerprint",
     "revoke_push_device",
@@ -7969,6 +7995,7 @@
    "rpcs": [
     "get_sequence_play_set",
     "get_sequence_procedure_stats",
+    "registrar_meu_acesso",
     "save_sequence_procedure",
     "submit_sequence_attempt"
    ],
@@ -8080,6 +8107,7 @@
     "increment_quests_completed",
     "increment_streak",
     "purchase_shop_reward",
+    "registrar_meu_acesso",
     "settle_duel"
    ],
    "buckets": [],
@@ -8199,6 +8227,7 @@
     "increment_quests_completed",
     "increment_streak",
     "purchase_shop_reward",
+    "registrar_meu_acesso",
     "review_purchase",
     "settle_duel"
    ],
@@ -9120,6 +9149,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -9457,7 +9487,9 @@
     "organizations",
     "user_devices"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_meu_acesso"
+   ],
    "buckets": [
     "org-assets"
    ],
@@ -9652,6 +9684,7 @@
     "increment_quests_completed",
     "increment_streak",
     "open_mission_progress",
+    "registrar_meu_acesso",
     "reveal_scratch_card",
     "settle_boss_battle",
     "settle_duel",
@@ -9774,6 +9807,7 @@
     "increment_quests_completed",
     "increment_streak",
     "open_lucky_drop",
+    "registrar_meu_acesso",
     "settle_duel"
    ],
    "buckets": [],
@@ -9960,6 +9994,7 @@
     "get_daily_wager",
     "get_wager_leaderboard",
     "list_wager_questions",
+    "registrar_meu_acesso",
     "save_wager_question",
     "submit_daily_wager"
    ],
@@ -10045,6 +10080,7 @@
     "get_department_war_feed",
     "get_department_war_standings",
     "get_user_department_id",
+    "registrar_meu_acesso",
     "settle_department_war",
     "sync_department_war_headcount"
    ],
@@ -10252,6 +10288,7 @@
     "get_my_profile_private",
     "increment_quests_completed",
     "increment_streak",
+    "registrar_meu_acesso",
     "settle_duel"
    ],
    "buckets": [],
@@ -10295,7 +10332,7 @@
    "modulo": "hooks",
    "arquivos": 154,
    "testes": 0,
-   "linhas": 17554,
+   "linhas": 17579,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11697,6 +11734,7 @@
     "quiz_fifty_fifty",
     "recalc_campaign_teams",
     "refresh_weekly_challenges",
+    "registrar_meu_acesso",
     "report_tournament_match",
     "reset_weekly_challenges",
     "resolve_board_challenge",
@@ -11808,7 +11846,8 @@
      "user_roles"
     ],
     "rpcs": [
-     "get_user_department_id"
+     "get_user_department_id",
+     "registrar_meu_acesso"
     ]
    },
    "importado_por_outros_modulos": [
@@ -11987,7 +12026,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13546,
+   "linhas": 13550,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12911,6 +12950,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -14209,6 +14249,7 @@
     "rbac_set_user_roles",
     "recalc_campaign_teams",
     "refresh_weekly_challenges",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -14484,7 +14525,7 @@
    "modulo": "services",
    "arquivos": 107,
    "testes": 0,
-   "linhas": 23553,
+   "linhas": 23557,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14803,6 +14844,7 @@
     "rbac_set_user_roles",
     "recalc_campaign_teams",
     "refresh_weekly_challenges",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -16228,6 +16270,7 @@
     "rbac_set_role_permissions",
     "rbac_set_user_roles",
     "recalc_campaign_teams",
+    "registrar_meu_acesso",
     "reject_password_reset",
     "report_tournament_match",
     "request_password_reset",
@@ -16371,7 +16414,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 577,
+   "testes": 578,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8aac7f5623` · branch `main` · 2026-12-13 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a608fc523` · branch `main` · 2026-12-13 01:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -21,11 +21,11 @@
 | `action_plan_items` | enabled | public: (EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR has_role(auth.<br>public: (EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR (ap.reviewer_i | public: (EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR has_role(auth. | public: (EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR has_role(auth. | public: (EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_items.plan_id) AND ((ap.owner_id = auth.uid()) OR has_role(auth. |
 | `action_plan_updates` | enabled | public: (EXISTS ( SELECT 1 FROM action_plans ap WHERE ((ap.id = action_plan_updates.plan_id) AND ((ap.owner_id = auth.uid()) OR (ap.reviewer | public: (auth.uid() = user_id) | — | — |
 | `action_plans` | enabled | public: ((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager': | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: ((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR (owner_id = auth.uid())) |
-| `activity_comments` | enabled | public: true | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) |
-| `activity_reactions` | enabled | public: true | public: (auth.uid() = user_id) | — | public: (auth.uid() = user_id) |
+| `activity_comments` | enabled | authenticated: true | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) |
+| `activity_reactions` | enabled | authenticated: true | public: (auth.uid() = user_id) | — | public: (auth.uid() = user_id) |
 | `ai_coach_messages` | enabled | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — | public: (auth.uid() = user_id) |
 | `ai_course_jobs` | enabled | authenticated: ((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role)) | authenticated: (auth.uid() = user_id) | authenticated: ((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role)) | — |
-| `announcement_reactions` | enabled | public: true<br>public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) |
+| `announcement_reactions` | enabled | public: (user_id = auth.uid())<br>authenticated: true | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) | public: (user_id = auth.uid()) |
 | `announcement_reads` | enabled | public: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (user_id = auth.uid()) | — | — |
 | `announcements` | enabled | public: ((published_at IS NOT NULL) AND (published_at <= now()) AND ((expires_at IS NULL) OR (expires_at > now())) AND ((department_id IS NU | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: ((author_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: ((author_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) |
 | `api_request_logs` | enabled | public: has_role(auth.uid(), 'admin'::app_role) | — | — | — |
@@ -200,7 +200,7 @@
 | `quiz_answers` | enabled | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | — | — | — |
 | `quiz_options` | enabled | public: (EXISTS ( SELECT 1 FROM quiz_questions q WHERE ((q.id = quiz_options.question_id) AND (has_role(auth.uid(), 'admin'::app_role) OR ha<br>public: (EXISTS ( SELECT 1 FROM quiz_questions q WHERE ((q.id = quiz_options.question_id) AND ((q.is_active = true) OR has_role(auth.uid(),  | public: (EXISTS ( SELECT 1 FROM quiz_questions q WHERE ((q.id = quiz_options.question_id) AND (has_role(auth.uid(), 'admin'::app_role) OR ha | public: (EXISTS ( SELECT 1 FROM quiz_questions q WHERE ((q.id = quiz_options.question_id) AND (has_role(auth.uid(), 'admin'::app_role) OR ha | public: (EXISTS ( SELECT 1 FROM quiz_questions q WHERE ((q.id = quiz_options.question_id) AND (has_role(auth.uid(), 'admin'::app_role) OR ha |
 | `quiz_questions` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: ((is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) |
-| `quiz_scores` | enabled | public: true | public: (auth.uid() = user_id) | — | — |
+| `quiz_scores` | enabled | authenticated: true | public: (auth.uid() = user_id) | — | — |
 | `rate_limit_logs` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) | — | — | — |
 | `rate_limit_rules` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `role_permissions` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
@@ -231,8 +231,8 @@
 | `trail_modules` | enabled | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.status = 'published'::trail_status) OR (t.c<br>public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u | public: (EXISTS ( SELECT 1 FROM learning_trails t WHERE ((t.id = trail_modules.trail_id) AND ((t.created_by = auth.uid()) OR has_role(auth.u |
 | `trail_prerequisites` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: true | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) |
 | `user_achievements` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | — | — | — |
-| `user_avatar_config` | enabled | public: true | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
-| `user_avatar_items` | enabled | public: true<br>public: (auth.uid() = user_id) | — | — | — |
+| `user_avatar_config` | enabled | authenticated: true | public: (auth.uid() = user_id) | public: (auth.uid() = user_id) | — |
+| `user_avatar_items` | enabled | authenticated: true<br>authenticated: true | — | — | — |
 | `user_cards` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) | authenticated: (user_id = auth.uid()) |
 | `user_certifications` | enabled | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))<br>public: (auth.uid() = user_id) | authenticated: ((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)) | public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)) | — |
 | `user_challenges` | enabled | public: (auth.uid() = user_id) | — | — | — |
@@ -266,7 +266,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 183 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 184 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -418,7 +418,7 @@
 - `supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql`
 - `supabase/migrations/20261224110000_cron_internal_jobs_drift.sql`
 - `supabase/migrations/20261224120000_dispatch_critical_alert_config.sql`
-- … +33 (lista completa em `context.json`)
+- … +34 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -448,7 +448,6 @@
 - `assign_engagement_questions`
 - `attendance_check_in`
 - `attendance_check_out`
-- `audit_lucky_wheel_prize`
 - `auto_block_ip`
 - `auto_create_postmortem_on_resolve`
 - `auto_lock_prediction_markets`
@@ -650,6 +649,7 @@
 - `refresh_weekly_challenges`
 - `register_device`
 - `register_war_contribution`
+- `registrar_meu_acesso`
 - `reject_password_reset`
 - `report_tournament_match`
 - `request_password_reset`
@@ -765,7 +765,7 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | select | `weekly_challenges`, `organizations` |
 | grant | anon, authenticated, service_role | execute | `get_2fa_status`, `user_has_passkeys`, `request_password_reset_by_email`, `request_password_reset_by_email`, `reset_password_with_token`, `request_password_reset_by_email`, `reset_password_with_token` |
 | grant | authenticated | delete | `pdi_mentors`, `ai_course_jobs`, `checkins`, `climate_question_answers`, `climate_survey_responses`, `development_plans`, `direct_duels`, `feedback_evaluations`, `feedback_requests`, `lucky_wheel_whatif_snapshots`, `mentorship_mission_progress`, `mentorship_pairs`, `mentorship_requests`, `module_progress`, `new_device_alerts` … +17 |
-| grant | authenticated | execute | `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`, `generate_engagement_snapshot`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `get_quiz_category_stats`, `get_webhook_delivery_hourly_24h`, `get_alert_mttr_by_type_7d`, `get_alert_heatmap_30d`, `get_security_digest_history` … +145 |
+| grant | authenticated | execute | `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`, `generate_engagement_snapshot`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `get_quiz_category_stats`, `get_webhook_delivery_hourly_24h`, `get_alert_mttr_by_type_7d`, `get_alert_heatmap_30d`, `get_security_digest_history` … +146 |
 | grant | authenticated | insert | `user_challenges`, `ux_events`, `audit_logs` |
 | grant | authenticated | insert, delete | `organizations`, `session_logs` |
 | grant | authenticated | insert, update, delete | `boss_battles`, `boss_win_rate_goals`, `memory_decks`, `memory_pairs`, `api_request_logs`, `auction_admin_events`, `auction_bids`, `bingo_cards`, `bingo_marks`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards`, `campaign_team_split_batches`, `campaign_team_split_entries` … +36 |
@@ -789,7 +789,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | all | `get_security_digest_history`, `get_reliability_slo`, `get_reliability_timeline`, `acknowledge_security_alert`, `log_runbook_step`, `get_incident_metrics`, `get_incident_metrics`, `recalc_campaign_progress`, `close_expired_sales_campaigns`, `user_wants_in_app_notification`, `close_expired_sales_campaigns`, `user_wants_push_notification`, `user_wants_email_notification`, `enqueue_push`, `claim_push_outbox` … +31 |
 | revoke | PUBLIC | execute | `cleanup_old_security_logs`, `public`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `get_security_stats`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task` … +29 |
 | revoke | PUBLIC, anon | all | `generate_executive_monthly_report`, `generate_action_plan_from_factor`, `generate_action_plan_from_nr1_category`, `get_engagement_nps_history`, `get_engagement_pillar_benchmark`, `get_engagement_pillar_benchmark`, `trim_push_sync_events`, `revoke_push_device`, `can_handle_opinion`, `get_opinion_feed`, `toggle_opinion_support`, `respond_to_opinion`, `set_opinion_status`, `generate_action_plan_from_opinion`, `revoke_push_device` … +137 |
-| revoke | PUBLIC, anon | execute | `get_webhook_delivery_stats_24h`, `get_webhook_delivery_hourly_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `get_error_budget_30d`, `get_burn_rate`, `get_burn_rate`, `is_org_admin`, `is_org_member`, `get_active_engagement_cycle`, `assign_engagement_questions`, `submit_engagement_answer`, `get_engagement_cycle_progress`, `engagement_min_respondents`, `get_engagement_pillar_scores` … +20 |
+| revoke | PUBLIC, anon | execute | `get_webhook_delivery_stats_24h`, `get_webhook_delivery_hourly_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `get_error_budget_30d`, `get_burn_rate`, `get_burn_rate`, `is_org_admin`, `is_org_member`, `get_active_engagement_cycle`, `assign_engagement_questions`, `submit_engagement_answer`, `get_engagement_cycle_progress`, `engagement_min_respondents`, `get_engagement_pillar_scores` … +21 |
 | revoke | PUBLIC, anon, authenticated | all | `webhook_delivery_stats_24h`, `check_sla_breaches_and_alert`, `auto_create_postmortem_on_resolve`, `check_overdue_postmortem_actions`, `notify_admins_of_monthly_report`, `close_expired_sales_campaigns`, `increment_push_failures`, `reset_push_failures`, `log_lucky_wheel_prize_change`, `chi_square_critical`, `erf_inverse`, `snapshot_lucky_wheel_payout`, `raise_lucky_wheel_window_alerts`, `raise_lucky_wheel_window_alerts`, `log_lucky_wheel_budget_change` … +42 |
 | revoke | PUBLIC, anon, authenticated | execute | `validate_reset_token`, `generate_certificate_code`, `ingest_war_event`, `war_hook_task_scores`, `war_hook_attendance`, `war_hook_trail_enrollments`, `war_hook_module_progress`, `war_hook_quiz_scores`, `war_hook_kudos`, `validate_reset_token`, `claim_push_outbox`, `increment_push_failures`, `reset_push_failures`, `user_wants_push_notification`, `get_passkeys_by_email` … +30 |
 | revoke | anon | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups`, `public`, `public`, `profiles_public`, `_climate_recompute_pillar_scores`, `climate_recalculate_pillar_scores`, `climate_survey_enps`, `climate_submit_response`, `rbac_set_user_roles` … +9 |

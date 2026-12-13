@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8aac7f5623` · branch `main` · 2026-12-13 00:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a608fc523` · branch `main` · 2026-12-13 01:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -31,11 +31,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `action_plans` | Owners update action plans | UPDATE | public | permissive | `((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | `action_plans` | View action plans | SELECT | public | permissive | `((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | `activity_comments` | Authenticated users can create comments | INSERT | public | permissive |  | `(auth.uid() = user_id)` |
-| `activity_comments` | Everyone can view comments | SELECT | public | permissive | `true` |  |
 | `activity_comments` | Users can delete their own comments | DELETE | public | permissive | `(auth.uid() = user_id)` |  |
 | `activity_comments` | Users can update their own comments | UPDATE | public | permissive | `(auth.uid() = user_id)` |  |
 | `activity_reactions` | Authenticated users can add reactions | INSERT | public | permissive |  | `(auth.uid() = user_id)` |
-| `activity_reactions` | Everyone can view reactions | SELECT | public | permissive | `true` |  |
 | `activity_reactions` | Users can remove their own reactions | DELETE | public | permissive | `(auth.uid() = user_id)` |  |
 | `ai_coach_messages` | Users can delete their own messages | DELETE | public | permissive | `(auth.uid() = user_id)` |  |
 | `ai_coach_messages` | Users can insert their own messages | INSERT | public | permissive |  | `(auth.uid() = user_id)` |
@@ -43,7 +41,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `ai_course_jobs` | Users create own ai course jobs | INSERT | authenticated | permissive |  | `(auth.uid() = user_id)` |
 | `ai_course_jobs` | Users update own ai course jobs | UPDATE | authenticated | permissive | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 | `ai_course_jobs` | Users view own ai course jobs | SELECT | authenticated | permissive | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| `announcement_reactions` | Everyone can view reactions | SELECT | public | permissive | `true` |  |
 | `announcement_reactions` | Users can react to announcements | ALL | public | permissive | `(user_id = auth.uid())` |  |
 | `announcement_reads` | Users can mark as read | INSERT | public | permissive |  | `(user_id = auth.uid())` |
 | `announcement_reads` | Users can view own reads | SELECT | public | permissive | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
@@ -311,6 +308,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Admins and managers can create evaluations | INSERT | public | permissive |  | `(has_role(auth.uid(), 'admin'::app_role) OR (EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id)))))` |
 | `nine_box_evaluations` | Admins and managers can update evaluations | UPDATE | public | permissive | `(has_role(auth.uid(), 'admin'::app_role) OR (evaluator_id = auth.uid()))` |  |
 | `nine_box_evaluations` | Admins can view all evaluations | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
+| `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
+| `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
 | … +248 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -2993,6 +2993,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |
 | `const technicalValue = Math.min(100, (moduleProgress?.length \|\| 0) * 10 + avgScore * 0.5);` | `src/services/competencyService.ts` |
 | `(avgCompletionRate * 0.4) + (activityRate * 0.4) + (Math.min(totalTrainingHours, 100) * 0.2)` | `src/services/engagementReportsService.ts` |
+| `// dia (22 pontos = 22 "usuários ativos") e inflava a taxa acima de 100% da` | `src/services/engagementReportsService.ts` |
 | `// era multiplicado por 0,3 — um "abandono real" de 30% inventado.` | `src/services/engagementReportsService.ts` |
 | `// estrela) em vez da fórmula `3.5 + conclusões/10*0.5` que fabricava` | `src/services/engagementReportsService.ts` |
 | `(goalsRate * 0.5) +` | `src/services/highPotentialService.ts` |
@@ -3471,7 +3472,7 @@ _nenhum item encontrado_
 | `? new Date(Date.now() + (cert.validity_months \|\| 0) * 30 * 24 * 60 * 60 * 1000).toISOString()` | `src/services/certificationsService.ts` |
 | `? new Date(Date.now() + cert.validity_months * 30 * 24 * 60 * 60 * 1000).toISOString()` | `src/services/certificationsService.ts` |
 | `const endsAt = new Date(now.getTime() + duel.duration_hours * 60 * 60 * 1000);` | `src/services/duelsService.ts` |
-| `.gte("check_in", subMonths(new Date(), 1).toISOString());` | `src/services/engagementReportsService.ts` |
+| `.gte("last_access_at", subMonths(new Date(), 1).toISOString());` | `src/services/engagementReportsService.ts` |
 | `const avgTimeHours = avgTimeMs / (1000 * 60 * 60);` | `src/services/engagementReportsService.ts` |
 | `return acc + diff / (1000 * 60 * 60);` | `src/services/engagementReportsService.ts` |
 | `const since = new Date(Date.now() - safeDays * 24 * 60 * 60 * 1000)` | `src/services/luckyWheelService.ts` |
@@ -4001,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5943 testes em 589 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5951 testes em 590 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4015,8 +4016,8 @@ _nenhum item encontrado_
 | `src/test/moodTrackerService.test.ts` | 43 | constantes de humor · são cinco níveis de 1 a 5 · cada nível tem emoji, rótulo e cor distintos · há dez fatores pré-definidos … |
 | `src/test/duelsService.test.ts` | 42 | duelsService — placar em andamento · leva o XP atual para todos os duelos ativos do usuário · sem duelo ativo não grava nada · duelsService — leitura com perfis … |
 | `src/test/pushDevices.simulation.test.ts` | 42 | buildDeviceList — saneamento de linhas · descarta linhas sem id ou sem endpoint · nunca quebra com entrada nula/indefinida · deduplica ids repetidos mantendo a primeira ocorrência … |
+| `src/test/engagementReportsService.test.ts` | 41 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
 | `src/test/shopService.test.ts` | 41 | shopService — catálogo · getRewards só traz ativas, ordenadas por raridade e preço · getRewards devolve [] com data null · getRewardsByCategory filtra categoria … |
-| `src/test/engagementReportsService.test.ts` | 40 | engagementReportsService.getCompletionTrend · devolve um ponto por mês, do mais antigo ao atual · abandono são as tarefas iniciadas e não concluídas no mês · nunca reporta abandono negativo … |
 | `src/test/highPotentialService.test.ts` | 40 | highPotentialService · nota geral · tudo zero dá nota zero · tudo 100 dá nota 100 (os pesos somam 1) … |
 | `src/test/loggingService.test.ts` | 40 | buffer de logs · começa vazio · registra entrada com nível, mensagem, contexto e carimbo · getRecentLogs limita pela quantidade pedida e devolve os mais novos … |
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
@@ -4239,6 +4240,7 @@ _nenhum item encontrado_
 | `src/test/telemetriaVoltar183.test.tsx` | 8 | nav_back (etapa 183) · com historico: used_fallback=false, method button e navigate(-1) · sem historico: used_fallback=true e vai para a rota de reserva · gesto de borda gera method swipe, nao button … |
 | `src/test/tourOnboarding177.test.tsx` | 8 | tour de onboarding (etapa 177) · começa só depois do atraso e quando o perfil não diz concluído · não inicia se o perfil já tem o tour concluído (outro aparelho) · não inicia quando a chegada veio de push/deep link … |
 | `src/test/trailModuloNaUrl.test.tsx` | 8 | modulo ativo na URL da trilha · abre o viewer direto quando a URL traz ?modulo= · sem ?modulo= a pagina abre sem viewer · clicar no modulo abre e coloca ?modulo= na URL … |
+| `src/test/useAuth.test.tsx` | 8 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/anuncioDeRotaEFoco.test.tsx` | 7 | anuncio da troca de rota e foco no conteudo · a regiao viva existe desde o primeiro quadro e anuncia o titulo do PageShell · no primeiro carregamento o foco nao e roubado do navegador · ao navegar para outra tela o titulo e anunciado e o main continua focavel … |
 | `src/test/atalhosPorPapelA18.test.tsx` | 7 | atalhos respeitam o papel (A18) · sem papel de gestor, G + Q nao existe nem aparece na ajuda · gestor tem G + Q e o atalho leva ao construtor de missoes · atalhos de tela comum continuam disponiveis para todo mundo … |
 | `src/test/atualizacaoDoApp.test.tsx` | 7 | aviso de atualizacao do PWA (etapa 61) · nao mostra nada sem versao nova · mostra o aviso depois de 3 s e so recarrega no clique · com formulario sujo nao recarrega sozinho mesmo ocioso … |
@@ -4266,7 +4268,6 @@ _nenhum item encontrado_
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
-| `src/test/useAuth.test.tsx` | 7 | useAuth · sem sessão: user nulo e loading termina · com sessão: expõe user e session · getSession falhando NÃO deixa o app preso no spinner … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
 | `src/test/unit-legado/shop.test.ts` | 7 | shopService · purchaseReward · registra a compra no servidor e não debita moedas pelo cliente · reconhece a repeticao da operacao e nao repete auditoria nem notificacao … |
 | `src/pages/__tests__/Auth.test.tsx` | 6 | Auth — login · submit válido chama supabase.auth.signInWithPassword (não o signIn do hook) · credencial inválida mostra erro inline e toast · senha curta é barrada pela validação local, sem chamar o Supabase … |
@@ -4305,7 +4306,7 @@ _nenhum item encontrado_
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | `src/test/questBuilderEtapas157.test.tsx` | 6 | QuestBuilder em etapas (etapa 157) · mostra o passo atual e so publica na ultima etapa · bloqueia o avanco com os campos obrigatorios vazios e foca o primeiro · avanca preservando os dados e so libera a publicacao no passo 3 … |
-| … +289 linhas — lista completa em `context.json` | | |
+| … +290 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4449,6 +4450,8 @@ _nenhum item encontrado_
 | O motivo do servidor não é erro de validação: fica separado para não bloquear o reenvio. | `src/components/wager/WagerBulkImportDialog.tsx` |
 | Triagem: o filtro afeta apenas a exibição; a exportação segue completa | `src/components/wager/WagerIntegrityCard.tsx` |
 | * Persiste orçamento e participantes esperados (somente admin). */ | `src/components/wager/WagerMonthlyExposureCard.tsx` |
+| coluna. A gravação é no servidor (now()) e no máximo 1x a cada 5 min. | `src/hooks/useAuth.tsx` |
+| não pode derrubar o boot nem deixar o app no spinner. | `src/hooks/useAuth.tsx` |
 | equipes são buscadas apenas das campanhas visíveis, evitando payload inútil. | `src/hooks/useCampaignTeamsDashboard.ts` |
 | * Dispara os avisos de vencimento uma vez por dia por navegador. | `src/hooks/useCertifications.ts` |
 | deve agrupar as extras em "Outros" em vez de repetir cor. | `src/hooks/useChartColors.ts` |
@@ -4664,6 +4667,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| devolvendo apenas os inéditos. Espelha o `ON CONFLICT DO NOTHING` do banco. | `src/lib/warAutoHooks.ts` |
-| * O banco e a fonte de verdade dos dados; este modulo apenas normaliza a | `src/lib/warFeed.ts` |
-| … +181 linhas — lista completa em `context.json` | |
+| … +183 linhas — lista completa em `context.json` | |

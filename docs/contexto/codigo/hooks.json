@@ -1157,10 +1157,12 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 185,
+   "linhas": 210,
    "dominio": "hooks",
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_meu_acesso"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",
@@ -1170,6 +1172,7 @@
     "useGlobalMessage",
     "useMemo",
     "useQueryClient",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [],

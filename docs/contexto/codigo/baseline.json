@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8aac7f562313c0d6d5ac523e3040e4af3948e975",
+  "commit": "3a608fc523c4231c3eb70438985e91ce4ed2255d",
   "branch": "main",
-  "data_commit": "2026-12-12T21:40:14-03:00",
+  "data_commit": "2026-12-12T21:57:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a608fc",
+    "data": "2026-12-12",
+    "assunto": "feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)"
+   },
+   {
+    "sha": "9a613a9",
+    "data": "2026-12-12",
+    "assunto": "fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)"
+   },
+   {
+    "sha": "6a493e6",
+    "data": "2026-12-12",
+    "assunto": "chore(db): remove trigger function orfa da auditoria da roleta (#797)"
+   },
    {
     "sha": "8aac7f5",
     "data": "2026-12-12",
@@ -116,24 +131,9 @@
     "sha": "3560768",
     "data": "2026-12-12",
     "assunto": "fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)"
-   },
-   {
-    "sha": "b6334ec",
-    "data": "2026-12-12",
-    "assunto": "Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)"
-   },
-   {
-    "sha": "0d2c219",
-    "data": "2026-12-12",
-    "assunto": "fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)"
-   },
-   {
-    "sha": "51e4bce",
-    "data": "2026-12-12",
-    "assunto": "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)"
    }
   ],
-  "arquivos_mudados_7d": 2327,
+  "arquivos_mudados_7d": 2335,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/components/security",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -222,15 +222,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/services/profilesService.ts",
     "mudancas": 10
    },
    {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 9
    },
    {
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 8
    },
    {
@@ -282,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/GlobalSearch.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/mobile/MobilePageLayout.tsx",
     "mudancas": 7
    },
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2269,
-  "arquivos_codigo": 1759,
-  "linhas_codigo": 307229,
+  "arquivos_total": 2277,
+  "arquivos_codigo": 1760,
+  "linhas_codigo": 307336,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,11 +322,11 @@
   "hooks": 181,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 362,
+  "migrations": 365,
   "cron_jobs": 43,
-  "testes": 606,
+  "testes": 607,
   "workflows": 7,
-  "scripts": 47,
+  "scripts": 51,
   "docs_md": 69
  },
  "por_pasta": {
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 156,
-   "linhas": 17897
+   "linhas": 17922
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13585
+   "linhas": 13589
   },
   "src/lib": {
    "arquivos": 150,
@@ -424,15 +424,15 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24123
+   "linhas": 24127
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 577,
-   "linhas": 71998
+   "arquivos": 578,
+   "linhas": 72072
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13529
+   "linhas": 13533
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -662,7 +662,9 @@
    "TeamChallenges"
   ],
   "scripts_orfaos": [
+   "scripts/db-tests/auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-auditoria-ator.sql",
+   "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",

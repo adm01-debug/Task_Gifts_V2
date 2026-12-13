@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13529,
+   "linhas": 13533,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6653,7 +6653,7 @@
     "somarMinutosDeTreinamento"
    ],
    "export_default": null,
-   "linhas": 455,
+   "linhas": 459,
    "tabelas": [
     "attendance_records",
     "custom_quests",
