@@ -1571,7 +1571,9 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
    ],
    "edges": [
     "admin-alerts",

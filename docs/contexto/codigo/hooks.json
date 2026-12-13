@@ -5017,11 +5017,9 @@
    "hooks_exportados": [
     "useWeeklyChallenge"
    ],
-   "linhas": 254,
+   "linhas": 208,
    "dominio": "hooks",
-   "tabelas": [
-    "profiles"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [

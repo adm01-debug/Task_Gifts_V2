@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5230fdfc7` · branch `main` · 2026-12-13 02:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `53329f28b3` · branch `main` · 2026-12-13 02:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1041,6 +1041,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `quiz_registrar_resposta` | sessao ausente | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
 | `quiz_registrar_resposta` | questao inexistente | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
 | `quiz_registrar_resposta` | opcao nao pertence a questao | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
+| `weekly_challenge_start` | sessao ausente | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `weekly_challenge_start` | perfil inexistente | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `weekly_challenge_start` | sem oponente disponivel nesta semana | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `weekly_challenge_settle` | desafio ausente | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `weekly_challenge_settle` | desafio inexistente | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `weekly_challenge_settle` | sem permissao | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `weekly_challenge_settle` | semana ainda em andamento | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3487,7 +3494,6 @@ _nenhum item encontrado_
 | `target_date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(), // 90 days` | `src/services/pdiGeneratorService.ts` |
 | `tenure = Math.floor((new Date().getTime() - createdAt.getTime()) / (1000 * 60 * 60 * 24 * 365));` | `src/services/successionService.ts` |
 | `timeout: 60000,` | `src/services/webauthnService.ts` |
-| `const alvo = new Date(meioDiaLocal.getTime() + (offsetDias - recuo) * 24 * 60 * 60 * 1000);` | `src/services/weeklyChallengesService.ts` |
 | `await new Promise((resolve) => setTimeout(resolve, 2000));` | `src/stories/mobile/MobileComponents.stories.tsx` |
 | `timeout: 60000,` | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | `{ nome: "challenge sem rpId", payload: { ok: true, challenge: "abc", allowCredentials: [], timeout: 60000, userVerification: "required" } },` | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
@@ -4004,8 +4010,9 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
+| `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (5963 testes em 590 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5943 testes em 590 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4046,7 +4053,6 @@ _nenhum item encontrado_
 | `src/test/engagementDiagnosticsService.test.ts` | 30 | scoreZone · abaixo de 4 é crítico · de 4 até abaixo de 6 é atenção · de 6 até abaixo de 7,5 é neutro … |
 | `src/test/luckyWheelAudit.simulation.test.ts` | 30 | diffSnapshots — detecção de alterações · não reporta mudança quando os snapshots são idênticos · detecta exatamente o conjunto de campos alterados em 400 cenários · ignora ruído de serialização JSON (número como string, boolean como string) … |
 | `src/test/pulseSurveysService.test.ts` | 30 | pulseSurveysService — sessão · exige sessão nas operações de usuário · pulseSurveysService — listagem · getActiveSurveys filtra vigência e marca quem já respondeu … |
-| `src/test/weeklyChallengesService.test.ts` | 30 | weeklyChallengesService — semanas · cria o desafio com segunda e domingo da semana corrente (fuso de Brasília) · o desafio nasce zerado e com os XP iniciais · domingo à noite ainda pertence à mesma semana … |
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
 | `src/test/missionsService.test.ts` | 29 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
@@ -4153,7 +4159,6 @@ _nenhum item encontrado_
 | `src/test/adminService.test.ts` | 13 | adminService — presença · getAttendanceStats usa 30 dias por padrão · getAttendanceStats respeita a janela informada · getAttendanceStats registra e propaga erro … |
 | `src/test/bingo.simulation.test.ts` | 13 | Bingo — geometria da cartela · possui exatamente 12 linhas de 5 casas, sem índices fora do intervalo · cada casa participa de pelo menos duas linhas (linha + coluna) · Bingo — detecção de linhas (cenários exaustivos por linha) … |
 | `src/test/boardTrail.simulation.test.ts` | 13 | boardTrail — normalização · ordena, deduplica posições e sanea valores · rejeita tabuleiros curtos ou sem chegada · boardTrail — dado determinístico … |
-| `src/test/clientUpdatePayloads.test.ts` | 13 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
 | `src/test/feedback360Flow.test.tsx` | 13 | aggregateFeedbackSummary · ranks repeated comments by real frequency, ignoring case and extra spaces · caps the ranking at the 5 most cited comments · computes average and breakdown by relationship … |
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
@@ -4163,6 +4168,7 @@ _nenhum item encontrado_
 | `src/test/bossHistory.simulation.test.ts` | 12 | bossHistory — regras determinísticas · ignora rascunhos e batalhas em andamento · limita HP destruído entre 0 e o total mesmo com dados inconsistentes · descarta duração de abate negativa ou ausente … |
 | `src/test/campaignTeamMetrics.test.ts` | 12 | resolvePeriod · retorna janela aberta para todo o histórico · calcula janelas relativas sem deslocamento de fuso · campaignInPeriod … |
 | `src/test/certificationsService.test.ts` | 12 | certificationsService — certificações a vencer · junta o dado da certificação em cada registro do usuário · devolve lista vazia quando o usuário não tem nenhuma a vencer · devolve lista vazia (e não estoura) quando a consulta volta nula … |
+| `src/test/clientUpdatePayloads.test.ts` | 12 | payloads de atualização respeitam colunas reais · avatar %s atualiza somente %s · avatar novo mantém user_id e permite limpar a seleção · datas do perfil não alteram outros campos … |
 | `src/test/goalBetFilter.test.ts` | 12 | filterMarkets · all preserva a ordem recebida · open traz somente mercados abertos · closed traz apurados e anulados … |
 | `src/test/goalBetPosition.test.ts` | 12 | computeGoalBetPosition · retorna vazio sem mercado ou sem aportes · ignora aportes de outros mercados · projeta rateio líquido com rake em mercado aberto … |
 | `src/test/goalBetUrlState.test.ts` | 12 | sanitizeGoalBetQuery · apara e colapsa espaços · trunca consultas patológicas · tolera valores nulos … |
@@ -4204,6 +4210,7 @@ _nenhum item encontrado_
 | `src/test/pushHistoryService.test.ts` | 10 | pushHistoryService — histórico · listMine usa limite 100 por padrão · listMine filtra pelo dispositivo quando informado · listMine sem sessão devolve [] sem consultar … |
 | `src/test/pushNotificationGlobalToggle.test.tsx` | 10 | PushNotificationGlobalToggle · comeca ligado quando a conta nao tem linha (COALESCE default true) · reflete push_enabled=false salvo no banco · primeira gravacao cria a linha sem os padroes por tipo do banco … |
 | `src/test/tradingCardsService.test.ts` | 10 | tradingCardsService · abre o pacote pelo id informado · não inventa sucesso quando a abertura volta sem corpo · propõe a troca com a mensagem opcional … |
+| `src/test/weeklyChallengesService.test.ts` | 10 | weeklyChallengesService.startChallenge · cria o duelo da semana no servidor e devolve o desafio · devolve created=false quando o duelo da semana já existia · erro do servidor propaga … |
 | `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
 | `src/hooks/__tests__/useShop.test.tsx` | 9 | useShopRewards · busca a lista de recompensas · useUserPurchases · não busca sem usuário autenticado … |

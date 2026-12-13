@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5230fdfc73fae9bbfee4085fa557b30976b7ea9",
+  "sha": "53329f28b3e1ada86927f03433a032dba104beb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 02:42 UTC",
-  "files_total": 2296,
-  "code_files": 2164,
-  "code_lines": 363622
+  "generated_at": "2026-12-13 02:46 UTC",
+  "files_total": 2297,
+  "code_files": 2165,
+  "code_lines": 363549
  },
  "version": "1.3.2",
- "facts_hash": "10d3d392d0396009",
+ "facts_hash": "c64214708ce8b236",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 884,
    ".tsx": 846,
-   ".sql": 398,
+   ".sql": 399,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -33315,6 +33315,60 @@
      "v_linha"
     ]
    },
+   "weekly_challenge_start": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_inicio date := (date_trunc('week', now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim date := (date_trunc('week', now() AT TIME ZONE 'America/Sao_Paulo'))::date + 6; v_linha public.weekly_challenges; v_oponente uuid; v_xp integer; v_xp_oponente integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao ausente' USING ERRCODE = '28000'; END IF; SELECT * INTO v_linha FROM public.weekly_challenges wc WHERE wc.week_start = v_inicio AND wc.status = 'active' AND (wc.challenger_id = v_user OR wc.opponent_id = v_user) ORDER BY wc.created_at LIMIT 1; IF v_linha.id IS NOT NULL THEN RETURN jsonb_build_object('created', false, 'challenge', to_jsonb(v_linha)); E …",
+    "raises": [
+     "sessao ausente",
+     "perfil inexistente",
+     "sem oponente disponivel nesta semana"
+    ],
+    "tables": [
+     "profiles",
+     "v_linha",
+     "v_oponente",
+     "v_xp",
+     "weekly_challenges"
+    ]
+   },
+   "weekly_challenge_settle": {
+    "args": "p_challenge_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_c public.weekly_challenges; v_ganho_c integer; v_ganho_o integer; v_vencedor uuid; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; BEGIN IF p_challenge_id IS NULL THEN RAISE EXCEPTION 'desafio ausente' USING ERRCODE = '22023'; END IF; SELECT * INTO v_c FROM public.weekly_challenges WHERE id = p_challenge_id FOR UPDATE; IF v_c.id IS NULL THEN RAISE EXCEPTION 'desafio inexistente' USING ERRCODE = '22023'; END IF; IF v_user IS NOT NULL AND v_user <> v_c.challenger_id AND v_user <> v_c.opponent_id AND NOT public.has_role(v_user, 'admin') THEN RAISE EXCEPTION 'sem permissao' USING ERRCODE = '42501'; END IF; IF v_c.status = 'completed' THEN RETUR …",
+    "raises": [
+     "desafio ausente",
+     "desafio inexistente",
+     "sem permissao",
+     "semana ainda em andamento"
+    ],
+    "tables": [
+     "profiles",
+     "v_c",
+     "weekly_challenges"
+    ]
+   },
+   "weekly_challenges_settle_vencidos": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_apurados integer := 0; BEGIN FOR v_id IN SELECT wc.id FROM public.weekly_challenges wc WHERE wc.status = 'active' AND wc.week_end < (now() AT TIME ZONE 'America/Sao_Paulo')::date ORDER BY wc.week_end LOOP BEGIN PERFORM public.weekly_challenge_settle(v_id); v_apurados := v_apurados + 1; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'apuracao do duelo semanal % falhou: %', v_id, SQLERRM; END; END LOOP; RETURN jsonb_build_object('success', true, 'settled', v_apurados); END;",
+    "raises": [],
+    "tables": [
+     "weekly_challenges"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -38341,6 +38395,12 @@
     "schedule": "0 7 * * 1",
     "body": "SELECT public.fechar_ciclo_ligas();",
     "src": "supabase/migrations/20261237070000_fechamento_semanal_de_ligas.sql"
+   },
+   {
+    "job": "weekly-challenge-settle",
+    "schedule": "10 3 * * *",
+    "body": "SELECT public.weekly_challenges_settle_vencidos();",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    }
   ],
   "views": {
@@ -38738,6 +38798,7 @@
    "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
    "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql",
    "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+   "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50308,6 +50369,54 @@
     "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "weekly_challenge_start",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "weekly_challenge_settle",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "weekly_challenges_settle_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "weekly_challenge_start",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "weekly_challenge_settle",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "weekly_challenges_settle_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -51721,6 +51830,41 @@
     "function": "quiz_registrar_resposta",
     "msg": "opcao nao pertence a questao",
     "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_start",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_start",
+    "msg": "perfil inexistente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_start",
+    "msg": "sem oponente disponivel nesta semana",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "desafio ausente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "desafio inexistente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "sem permissao",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "semana ainda em andamento",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -59298,7 +59442,7 @@
   {
    "module": "src/hooks",
    "files": 156,
-   "lines": 17909,
+   "lines": 17863,
    "tables": [
     "new_device_alerts",
     "notification_preferences",
@@ -59486,7 +59630,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13597,
+   "lines": 13609,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -59842,7 +59986,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24185,
+   "lines": 24082,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60238,7 +60382,7 @@
   {
    "module": "src/test",
    "files": 578,
-   "lines": 72250,
+   "lines": 72102,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60597,8 +60741,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 368,
-   "lines": 50231,
+   "files": 369,
+   "lines": 50443,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -61939,7 +62083,6 @@
     "select": [
      "src/components/admin/economia/SaudeDaEconomia.tsx",
      "src/hooks/useTourNoServidor.ts",
-     "src/hooks/useWeeklyChallenge.ts",
      "src/services/achievementsService.ts",
      "src/services/activityCommentsService.ts",
      "src/services/adminContadoresService.ts",
@@ -61962,7 +62105,6 @@
      "src/services/rbacService.ts",
      "src/services/socialFeedService.ts",
      "src/services/successionService.ts",
-     "src/services/weeklyChallengesService.ts",
      "src/test/rls.test.ts",
      "supabase/functions/admin-alerts/index.ts",
      "supabase/functions/churn-prediction/index.ts",
@@ -62689,12 +62831,6 @@
    },
    "weekly_challenges": {
     "select": [
-     "src/services/weeklyChallengesService.ts"
-    ],
-    "insert": [
-     "src/services/weeklyChallengesService.ts"
-    ],
-    "update": [
      "src/services/weeklyChallengesService.ts"
     ]
    }
@@ -63777,9 +63913,7 @@
     "url"
    ],
    "weekly_challenges": [
-    "id",
-    "status",
-    "week_start"
+    "status"
    ]
   },
   "env": {
@@ -64809,6 +64943,12 @@
    ],
    "verify_certificate": [
     "src/services/certificationsService.ts"
+   ],
+   "weekly_challenge_settle": [
+    "src/services/weeklyChallengesService.ts"
+   ],
+   "weekly_challenge_start": [
+    "src/services/weeklyChallengesService.ts"
    ]
   },
   "invokes": {
@@ -70223,6 +70363,10 @@
    {
     "file": "supabase/migrations/20261257000000_segunda_leva_seguranca.sql",
     "value": "manager"
+   },
+   {
+    "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "value": "admin"
    }
   ],
   "comments": [
@@ -90666,18 +90810,6 @@
     "file": "src/services/weeklyChallengesService.ts",
     "field": "status",
     "value": "completed",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/services/weeklyChallengesService.ts",
-    "field": "status",
-    "value": "active",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/services/weeklyChallengesService.ts",
-    "field": "status",
-    "value": "completed",
     "kind": "filtra"
    },
    {
@@ -93475,10 +93607,6 @@
    {
     "file": "src/services/webauthnService.ts",
     "line": "timeout: 60000,"
-   },
-   {
-    "file": "src/services/weeklyChallengesService.ts",
-    "line": "const alvo = new Date(meioDiaLocal.getTime() + (offsetDias - recuo) * 24 * 60 * 60 * 1000);"
    },
    {
     "file": "src/stories/mobile/MobileComponents.stories.tsx",
@@ -100079,10 +100207,6 @@
    {
     "file": "src/test/clientUpdatePayloads.test.ts",
     "name": "questão preserva a atualização parcial de campos"
-   },
-   {
-    "file": "src/test/clientUpdatePayloads.test.ts",
-    "name": "XP do desafio atualiza o participante correto: %s"
    },
    {
     "file": "src/test/climateBenchmark.simulation.test.ts",
@@ -117470,107 +117594,35 @@
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "weeklyChallengesService — semanas"
+    "name": "weeklyChallengesService.startChallenge"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "cria o desafio com segunda e domingo da semana corrente (fuso de Brasília)"
+    "name": "cria o duelo da semana no servidor e devolve o desafio"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "o desafio nasce zerado e com os XP iniciais"
+    "name": "devolve created=false quando o duelo da semana já existia"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "domingo à noite ainda pertence à mesma semana"
+    "name": "erro do servidor propaga"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "segunda de madrugada já pertence à nova semana"
+    "name": "weeklyChallengesService.settleChallenge"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "erro ao criar propaga"
+    "name": "apura o duelo no servidor pelo id do desafio"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "weeklyChallengesService.getCurrentChallenge"
+    "name": "devolve already=true quando o duelo já foi apurado"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "busca o desafio ativo da semana do usuário"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "sem desafio devolve null"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "erro propaga"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "weeklyChallengesService — atualização"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "atualiza o XP do desafiante"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "atualiza o XP do desafiado"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "erro na atualização propaga"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "conclui com vencedor"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "conclui empatado sem vencedor"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "weeklyChallengesService.findOpponent"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "escolhe alguém entre as 5 posições acima ou abaixo"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "o sorteio escolhe dentro da faixa de candidatos"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "nunca escolhe o próprio usuário"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "sem perfis suficientes devolve null"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "usuário fora do ranking devolve null"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "quem está no fim do ranking usa a faixa de candidatos disponível"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "fora da faixa de ±5 cai no perfil mais próximo do topo"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "ordena o ranking por XP decrescente"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "erro na consulta propaga"
+    "name": "erro do servidor propaga"
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
@@ -117578,15 +117630,7 @@
    },
    {
     "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "busca desafios encerrados, mais recentes primeiro"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "limite configurável"
-   },
-   {
-    "file": "src/test/weeklyChallengesService.test.ts",
-    "name": "lista vazia vira []"
+    "name": "lista só duelos encerrados, do mais recente para o mais antigo"
    },
    {
     "file": "src/test/xpBalancing.test.ts",
@@ -118250,11 +118294,15 @@
    },
    {
     "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
+    "name": "nao renotifica quando o servidor devolve um duelo que ja existia"
+   },
+   {
+    "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
     "name": "gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico)"
    },
    {
     "file": "src/test/unit-legado/weeklyChallenge.test.tsx",
-    "name": "inclui o id do desafio no aviso de vitoria"
+    "name": "mostra a vitoria a partir do resultado apurado no servidor"
    },
    {
     "file": "supabase/functions/_shared/contracts/registry.contract.spec.ts",
@@ -131110,6 +131158,60 @@
      "v_linha"
     ]
    },
+   "weekly_challenge_start": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_inicio date := (date_trunc('week', now() AT TIME ZONE 'America/Sao_Paulo'))::date; v_fim date := (date_trunc('week', now() AT TIME ZONE 'America/Sao_Paulo'))::date + 6; v_linha public.weekly_challenges; v_oponente uuid; v_xp integer; v_xp_oponente integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao ausente' USING ERRCODE = '28000'; END IF; SELECT * INTO v_linha FROM public.weekly_challenges wc WHERE wc.week_start = v_inicio AND wc.status = 'active' AND (wc.challenger_id = v_user OR wc.opponent_id = v_user) ORDER BY wc.created_at LIMIT 1; IF v_linha.id IS NOT NULL THEN RETURN jsonb_build_object('created', false, 'challenge', to_jsonb(v_linha)); E …",
+    "raises": [
+     "sessao ausente",
+     "perfil inexistente",
+     "sem oponente disponivel nesta semana"
+    ],
+    "tables": [
+     "profiles",
+     "v_linha",
+     "v_oponente",
+     "v_xp",
+     "weekly_challenges"
+    ]
+   },
+   "weekly_challenge_settle": {
+    "args": "p_challenge_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_c public.weekly_challenges; v_ganho_c integer; v_ganho_o integer; v_vencedor uuid; v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; BEGIN IF p_challenge_id IS NULL THEN RAISE EXCEPTION 'desafio ausente' USING ERRCODE = '22023'; END IF; SELECT * INTO v_c FROM public.weekly_challenges WHERE id = p_challenge_id FOR UPDATE; IF v_c.id IS NULL THEN RAISE EXCEPTION 'desafio inexistente' USING ERRCODE = '22023'; END IF; IF v_user IS NOT NULL AND v_user <> v_c.challenger_id AND v_user <> v_c.opponent_id AND NOT public.has_role(v_user, 'admin') THEN RAISE EXCEPTION 'sem permissao' USING ERRCODE = '42501'; END IF; IF v_c.status = 'completed' THEN RETUR …",
+    "raises": [
+     "desafio ausente",
+     "desafio inexistente",
+     "sem permissao",
+     "semana ainda em andamento"
+    ],
+    "tables": [
+     "profiles",
+     "v_c",
+     "weekly_challenges"
+    ]
+   },
+   "weekly_challenges_settle_vencidos": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_apurados integer := 0; BEGIN FOR v_id IN SELECT wc.id FROM public.weekly_challenges wc WHERE wc.status = 'active' AND wc.week_end < (now() AT TIME ZONE 'America/Sao_Paulo')::date ORDER BY wc.week_end LOOP BEGIN PERFORM public.weekly_challenge_settle(v_id); v_apurados := v_apurados + 1; EXCEPTION WHEN OTHERS THEN RAISE WARNING 'apuracao do duelo semanal % falhou: %', v_id, SQLERRM; END; END LOOP; RETURN jsonb_build_object('success', true, 'settled', v_apurados); END;",
+    "raises": [],
+    "tables": [
+     "weekly_challenges"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -132831,6 +132933,41 @@
     "function": "quiz_registrar_resposta",
     "msg": "opcao nao pertence a questao",
     "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_start",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_start",
+    "msg": "perfil inexistente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_start",
+    "msg": "sem oponente disponivel nesta semana",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "desafio ausente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "desafio inexistente",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "sem permissao",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "weekly_challenge_settle",
+    "msg": "semana ainda em andamento",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -134518,7 +134655,6 @@
       "filtra:src/services/oneOnOnePreparationService.ts",
       "filtra:src/services/pdiService.ts",
       "filtra:src/services/pulseSurveysService.ts",
-      "filtra:src/services/weeklyChallengesService.ts",
       "filtra:supabase/functions/admin-alerts/index.ts"
      ],
      "completed": [
@@ -134548,7 +134684,6 @@
       "escreve:src/contexts/OnboardingTourContext.tsx",
       "escreve:src/services/checkinsService.ts",
       "escreve:src/services/duelsService.ts",
-      "escreve:src/services/weeklyChallengesService.ts",
       "escreve:supabase/functions/_shared/webhookSecurity.ts",
       "filtra:src/services/behavioralBadges/index.ts",
       "filtra:src/services/checkinsService.ts",
@@ -139106,7 +139241,8 @@
    "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
    "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
-   "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+   "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -139418,7 +139554,10 @@
    "war_hook_module_progress",
    "war_hook_quiz_scores",
    "war_hook_task_scores",
-   "war_hook_trail_enrollments"
+   "war_hook_trail_enrollments",
+   "weekly_challenge_settle",
+   "weekly_challenge_start",
+   "weekly_challenges_settle_vencidos"
   ],
   "public_functions": [
    "passkey-auth",
@@ -150751,6 +150890,54 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "weekly_challenge_start",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "weekly_challenge_settle",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "weekly_challenges_settle_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "weekly_challenge_start",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "weekly_challenge_settle",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "weekly_challenges_settle_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -167287,23 +167474,11 @@
   },
   "src/hooks/useWeeklyChallenge.ts": {
    "path": "src/hooks/useWeeklyChallenge.ts",
-   "lines": 254,
+   "lines": 208,
    "exports": [
     "interface VictoryData",
     "function useWeeklyChallenge"
    ],
-   "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "profiles": [
-     "id",
-     "xp"
-    ]
-   },
    "channels": [
     "weekly-challenges-updates"
    ],
@@ -167437,7 +167612,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13541,
+   "lines": 13553,
    "exports": [
     "type Json",
     "type Database",
@@ -183702,32 +183877,13 @@
   },
   "src/services/weeklyChallengesService.ts": {
    "path": "src/services/weeklyChallengesService.ts",
-   "lines": 171,
+   "lines": 68,
    "exports": [
     "interface WeeklyChallenge",
+    "interface SettleResult",
     "const weeklyChallengesService"
    ],
    "tables": [
-    {
-     "table": "weekly_challenges",
-     "op": "select"
-    },
-    {
-     "table": "weekly_challenges",
-     "op": "insert,select"
-    },
-    {
-     "table": "weekly_challenges",
-     "op": "update"
-    },
-    {
-     "table": "weekly_challenges",
-     "op": "update"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    },
     {
      "table": "weekly_challenges",
      "op": "select"
@@ -183735,15 +183891,13 @@
    ],
    "table_cols": {
     "weekly_challenges": [
-     "id",
-     "status",
-     "week_start"
-    ],
-    "profiles": [
-     "id",
-     "xp"
+     "status"
     ]
    },
+   "rpc": [
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -183753,21 +183907,8 @@
     {
      "field": "status",
      "value": "completed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "filtra"
-    },
-    {
-     "field": "status",
-     "value": "completed",
      "kind": "filtra"
     }
-   ],
-   "temporal": [
-    "const alvo = new Date(meioDiaLocal.getTime() + (offsetDias - recuo) * 24 * 60 * 60 * 1000);"
    ]
   },
   "src/services/xpBalancingService.ts": {
@@ -186961,7 +187102,7 @@
   },
   "src/test/clientUpdatePayloads.test.ts": {
    "path": "src/test/clientUpdatePayloads.test.ts",
-   "lines": 86,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "payloads de atualização respeitam colunas reais",
@@ -186975,8 +187116,7 @@
     "avaliação não tenta gravar perfil expandido",
     "cargo não envia join de departamento",
     "modelo de tarefa não envia cargo expandido",
-    "questão preserva a atualização parcial de campos",
-    "XP do desafio atualiza o participante correto: %s"
+    "questão preserva a atualização parcial de campos"
    ]
   },
   "src/test/climateBenchmark.simulation.test.ts": {
@@ -195320,39 +195460,19 @@
   },
   "src/test/weeklyChallengesService.test.ts": {
    "path": "src/test/weeklyChallengesService.test.ts",
-   "lines": 269,
+   "lines": 118,
    "is_test": true,
    "tests": [
-    "weeklyChallengesService — semanas",
-    "cria o desafio com segunda e domingo da semana corrente (fuso de Brasília)",
-    "o desafio nasce zerado e com os XP iniciais",
-    "domingo à noite ainda pertence à mesma semana",
-    "segunda de madrugada já pertence à nova semana",
-    "erro ao criar propaga",
-    "weeklyChallengesService.getCurrentChallenge",
-    "busca o desafio ativo da semana do usuário",
-    "sem desafio devolve null",
-    "erro propaga",
-    "weeklyChallengesService — atualização",
-    "atualiza o XP do desafiante",
-    "atualiza o XP do desafiado",
-    "erro na atualização propaga",
-    "conclui com vencedor",
-    "conclui empatado sem vencedor",
-    "weeklyChallengesService.findOpponent",
-    "escolhe alguém entre as 5 posições acima ou abaixo",
-    "o sorteio escolhe dentro da faixa de candidatos",
-    "nunca escolhe o próprio usuário",
-    "sem perfis suficientes devolve null",
-    "usuário fora do ranking devolve null",
-    "quem está no fim do ranking usa a faixa de candidatos disponível",
-    "fora da faixa de ±5 cai no perfil mais próximo do topo",
-    "ordena o ranking por XP decrescente",
-    "erro na consulta propaga",
+    "weeklyChallengesService.startChallenge",
+    "cria o duelo da semana no servidor e devolve o desafio",
+    "devolve created=false quando o duelo da semana já existia",
+    "erro do servidor propaga",
+    "weeklyChallengesService.settleChallenge",
+    "apura o duelo no servidor pelo id do desafio",
+    "devolve already=true quando o duelo já foi apurado",
+    "erro do servidor propaga",
     "weeklyChallengesService.getPastChallenges",
-    "busca desafios encerrados, mais recentes primeiro",
-    "limite configurável",
-    "lista vazia vira []"
+    "lista só duelos encerrados, do mais recente para o mais antigo"
    ]
   },
   "src/test/xpBalancing.test.ts": {
@@ -195743,14 +195863,15 @@
   },
   "src/test/unit-legado/weeklyChallenge.test.tsx": {
    "path": "src/test/unit-legado/weeklyChallenge.test.tsx",
-   "lines": 155,
+   "lines": 163,
    "is_test": true,
    "tests": [
     "useWeeklyChallenge - notificacao do desafio",
     "inclui o id do desafio no payload das notificacoes",
     "mantem o desafio quando o aviso ao oponente e recusado pela RLS",
+    "nao renotifica quando o servidor devolve um duelo que ja existia",
     "gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico)",
-    "inclui o id do desafio no aviso de vitoria"
+    "mostra a vitoria a partir do resultado apurado no servidor"
    ]
   },
   "src/types/charts.ts": {
@@ -201344,6 +201465,14 @@
    "lines": 72,
    "uses_service_role": true
   },
+  "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql": {
+   "path": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+   "lines": 212,
+   "role_checks": [
+    "admin"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -201461,10 +201590,26 @@
   }
  },
  "git": {
-  "sha": "d5230fdfc73fae9bbfee4085fa557b30976b7ea9",
+  "sha": "53329f28b3e1ada86927f03433a032dba104beb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "53329f2",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/hooks/useWeeklyChallenge.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/weeklyChallengesService.ts",
+     "src/test/clientUpdatePayloads.test.ts",
+     "src/test/unit-legado/weeklyChallenge.test.tsx",
+     "src/test/weeklyChallengesService.test.ts",
+     "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+    ]
+   },
    {
     "sha": "d5230fd",
     "date": "2026-12-12",
@@ -201819,15 +201964,6 @@
     "files": [
      "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
     ]
-   },
-   {
-    "sha": "3560768",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)",
-    "files": [
-     "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -201841,15 +201977,15 @@
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    6
+    7
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
    ],
    [
     "docs/pendencias/_ordem.md",
     4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
    ],
    [
     "docs/estado/04-dados-e-runtime.md",
@@ -201888,27 +202024,27 @@
     2
    ],
    [
-    "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+    "src/hooks/useWeeklyChallenge.ts",
     1
    ],
    [
-    "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+    "src/services/weeklyChallengesService.ts",
     1
    ],
    [
-    "docs/pendencias/08-credito-junto-do-fato.md",
+    "src/test/clientUpdatePayloads.test.ts",
     1
    ],
    [
-    "src/services/attendanceService.ts",
+    "src/test/unit-legado/weeklyChallenge.test.tsx",
     1
    ],
    [
-    "src/services/missionsService.ts",
+    "src/test/weeklyChallengesService.test.ts",
     1
    ],
    [
-    "src/test/missionClaimRpc.test.ts",
+    "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
     1
    ]
   ]

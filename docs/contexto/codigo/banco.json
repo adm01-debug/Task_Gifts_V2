@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 368,
+ "migrations": 369,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -512,7 +512,10 @@
   "war_hook_module_progress",
   "war_hook_quiz_scores",
   "war_hook_task_scores",
-  "war_hook_trail_enrollments"
+  "war_hook_trail_enrollments",
+  "weekly_challenge_settle",
+  "weekly_challenge_start",
+  "weekly_challenges_settle_vencidos"
  ],
  "triggers": [
   {
@@ -1652,6 +1655,11 @@
    "nome": "weekly-analyze",
    "agenda": "0 2 * * 0",
    "migration": "20261228120000_cron_jobs_e_leaderboard_cache.sql"
+  },
+  {
+   "nome": "weekly-challenge-settle",
+   "agenda": "10 3 * * *",
+   "migration": "20261270000000_duelo_semanal_no_servidor.sql"
   },
   {
    "nome": "weekly-cleanup-expired-challenges",
@@ -23936,7 +23944,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 27,
+   "usada_no_front": 25,
    "usada_em_edges": [
     "admin-alerts",
     "churn-prediction",
@@ -35059,6 +35067,16 @@
   },
   {
    "nome": "verify_certificate",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "weekly_challenge_settle",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "weekly_challenge_start",
    "definida": true,
    "usada_em": 1
   }

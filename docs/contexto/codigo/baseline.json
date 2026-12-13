@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5230fdfc73fae9bbfee4085fa557b30976b7ea9",
+  "commit": "53329f28b3e1ada86927f03433a032dba104beb6",
   "branch": "main",
-  "data_commit": "2026-12-12T23:38:13-03:00",
+  "data_commit": "2026-12-12T23:38:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "53329f2",
+    "data": "2026-12-12",
+    "assunto": "fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)"
+   },
    {
     "sha": "d5230fd",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "89d7e48",
     "data": "2026-12-12",
     "assunto": "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)"
-   },
-   {
-    "sha": "c0c5ec7",
-    "data": "2026-12-12",
-    "assunto": "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)"
    }
   ],
-  "arquivos_mudados_7d": 2341,
+  "arquivos_mudados_7d": 2342,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/security",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "pasta": "src/components/manager",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "pasta": "src/components/engagement",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/Checkins.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 8
    },
@@ -282,11 +278,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/mobile/MobilePageLayout.tsx",
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/BIDashboard.tsx",
+    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2283,
+  "arquivos_total": 2284,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307563,
+  "linhas_codigo": 307278,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,8 +322,8 @@
   "hooks": 181,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 368,
-  "cron_jobs": 43,
+  "migrations": 369,
+  "cron_jobs": 44,
   "testes": 607,
   "workflows": 7,
   "scripts": 51,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 156,
-   "linhas": 17909
+   "linhas": 17863
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13597
+   "linhas": 13609
   },
   "src/lib": {
    "arquivos": 150,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24185
+   "linhas": 24082
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72250
+   "linhas": 72102
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13541
+   "linhas": 13553
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1467,
+  "any": 1471,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

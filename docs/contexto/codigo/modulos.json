@@ -967,7 +967,9 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
    ],
    "buckets": [
     "org-assets"
@@ -3775,7 +3777,9 @@
     "start_trail_module",
     "sync_trail_progress",
     "unlock_achievement_secure",
-    "verify_certificate"
+    "verify_certificate",
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -10338,7 +10342,7 @@
    "modulo": "hooks",
    "arquivos": 154,
    "testes": 0,
-   "linhas": 17566,
+   "linhas": 17520,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11785,7 +11789,9 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
    ],
    "buckets": [
     "org-assets"
@@ -12032,7 +12038,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 13558,
+   "linhas": 13570,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14310,7 +14316,9 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
    ],
    "buckets": [
     "org-assets"
@@ -14533,7 +14541,7 @@
    "modulo": "services",
    "arquivos": 107,
    "testes": 0,
-   "linhas": 23615,
+   "linhas": 23512,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14903,7 +14911,9 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
    ],
    "buckets": [
     "org-assets"
@@ -15272,7 +15282,9 @@
      "unlock_avatar_item",
      "user_has_passkeys",
      "user_wants_in_app_notification",
-     "verify_certificate"
+     "verify_certificate",
+     "weekly_challenge_settle",
+     "weekly_challenge_start"
     ]
    },
    "importado_por_outros_modulos": [

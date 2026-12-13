@@ -53367,9 +53367,13 @@
             {
               "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -53464,9 +53468,13 @@
             {
               "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -56457,9 +56465,13 @@
             {
               "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.attendance_check_in",
@@ -60400,7 +60412,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 156,
+          "code_total_files": 157,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -66659,8 +66671,17 @@
       {
         "args": "p_challenge_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/weeklyChallengesService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.weekly_challenges_settle_vencidos"
@@ -66691,8 +66712,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/weeklyChallengesService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66721,8 +66751,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "69:weekly-challenge-settle"
           ],

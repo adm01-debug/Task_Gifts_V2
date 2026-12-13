@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 02:46 UTC
+
+- **functions** alterado (7): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.weekly_challenge_settle(p_challenge_id uuid)`, `public.weekly_challenge_start()`, `public.weekly_challenges_settle_vencidos()`
+
 ## 2026-12-13 02:40 UTC
 
 - **colunas** alterado (1): `public.quiz_options.is_correct`

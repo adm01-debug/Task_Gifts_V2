@@ -1301,7 +1301,7 @@
   {
    "arquivo": "src/test/clientUpdatePayloads.test.ts",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 81,
    "testa": [
     "src/services/avatarService.ts",
     "src/services/celebrationsService.ts",
@@ -1309,10 +1309,9 @@
     "src/services/enpsService.ts",
     "src/services/nineBoxService.ts",
     "src/services/positionsService.ts",
-    "src/services/quizQuestionsService.ts",
-    "src/services/weeklyChallengesService.ts"
+    "src/services/quizQuestionsService.ts"
    ],
-   "casos": 12
+   "casos": 11
   },
   {
    "arquivo": "src/test/climateBenchmark.simulation.test.ts",
@@ -5136,11 +5135,11 @@
   {
    "arquivo": "src/test/unit-legado/weeklyChallenge.test.tsx",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 163,
    "testa": [
     "src/hooks/useWeeklyChallenge.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/test/useAuth.test.tsx",
@@ -5517,11 +5516,11 @@
   {
    "arquivo": "src/test/weeklyChallengesService.test.ts",
    "tipo": "unit",
-   "linhas": 269,
+   "linhas": 118,
    "testa": [
     "src/services/weeklyChallengesService.ts"
    ],
-   "casos": 25
+   "casos": 7
   },
   {
    "arquivo": "src/test/xpBalancing.test.ts",
@@ -6103,7 +6102,7 @@
   "src/services/wagerIntegrityReviewEventService.ts": 1,
   "src/services/wagerIntegrityReviewService.ts": 2,
   "src/services/webauthnService.ts": 1,
-  "src/services/weeklyChallengesService.ts": 2,
+  "src/services/weeklyChallengesService.ts": 1,
   "src/services/xpBalancingService.ts": 3,
   "src/utils/colorContrast.ts": 1,
   "supabase/functions/_shared/contracts/_fixtures/index.ts": 1,

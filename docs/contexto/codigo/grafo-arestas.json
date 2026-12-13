@@ -4536,6 +4536,7 @@
   "src/hooks/useWeeklyChallenge.ts": [
    "src/hooks/useAuth.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/diaLocal.ts",
    "src/services/notificationsService.ts",
    "src/services/profilesService.ts",
    "src/services/weeklyChallengesService.ts"
@@ -6922,8 +6923,7 @@
    "src/services/loggingService.ts"
   ],
   "src/services/weeklyChallengesService.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/diaLocal.ts"
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/xpBalancingService.ts": [
    "src/services/loggingService.ts"

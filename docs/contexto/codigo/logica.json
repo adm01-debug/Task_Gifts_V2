@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13541,
+   "linhas": 13553,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -8986,16 +8986,19 @@
    "arquivo": "src/services/weeklyChallengesService.ts",
    "camada": "services",
    "exports": [
+    "SettleResult",
     "WeeklyChallenge",
     "weeklyChallengesService"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 68,
    "tabelas": [
-    "profiles",
     "weekly_challenges"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "weekly_challenge_settle",
+    "weekly_challenge_start"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -9006,7 +9009,7 @@
    "usado_por_modulos": [
     "hooks"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
