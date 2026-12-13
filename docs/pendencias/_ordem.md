@@ -51,12 +51,17 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
    `{public}`). O front passou a ler o gabarito por `get_quiz_options_admin` e a
    `20261268000000` revoga o SELECT de tabela, reconcedendo so as 5 colunas da tela.
    Ver `docs/pendencias/09-gabarito-do-quiz-fechado.md`.
-10. **10-2fa-sem-enforcement-no-servidor** — ABERTO (sem DDL pendente). A verificacao do
-   codigo ja e server-side e fail-closed (`src/services/twoFactorService.ts:163` chama a RPC
-   `two_factor_verify`), mas nenhuma policy checa `auth.jwt()->>'aal'` e o TOTP e proprio
-   (`user_two_factor`), nao MFA nativo — quem tem a senha entra. Correcao em duas fases:
-   Fase A, policy RESTRICTIVE condicional (so vale para quem tem fator, para nao trancar o
-   admin); Fase B, migrar para `supabase.auth.mfa` com reenrolamento. Detalhe em
+10. **10-2fa-sem-enforcement-no-servidor** — IMPLEMENTADO na PR #827, aguardando aplicacao
+   em producao (DDL). A verificacao do codigo ja era server-side e fail-closed
+   (`src/services/twoFactorService.ts:163` chama a RPC `two_factor_verify`); o que faltava era
+   ligar a verificacao a sessao. A `20261275000000_two_factor_exige_sessao_verificada.sql`
+   cria `two_factor_sessions` (RLS sem policy, so `SECURITY DEFINER` escreve), guarda por
+   `session_id` do JWT com 12h de validade e trigger em 6 portas de valor (`economy_grants`,
+   `shop_purchases`, `shop_rewards`, `purchase_approvals`, `boss_battle_rewards`, `user_roles`);
+   conta sem fator sai no primeiro `IF NOT EXISTS`. As Fases A/B do diagnostico original
+   (policy com `aal` e migracao para `supabase.auth.mfa`) foram **descartadas**: o MFA nativo
+   nao tem codigos de recuperacao e a migracao perderia `recovery_codes_hashed`. Hoje nao ha
+   fator ativo em producao (0 linhas), entao aplicar nao tranca ninguem. Detalhe e rollback em
    `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md`.
 
 
