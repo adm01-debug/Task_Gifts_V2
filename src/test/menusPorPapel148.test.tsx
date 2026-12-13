@@ -25,6 +25,9 @@ vi.mock("@/hooks/useProfiles", () => ({
   useCurrentProfile: () => ({ data: { display_name: "Teste", level: 1, xp: 0, streak: 0, coins: 0 } }),
 }));
 
+// A gaveta le os nomes de nivel pelo react-query; aqui o teste e de menu.
+vi.mock("@/hooks/useNivelCatalogo", () => ({ useNivelCatalogo: () => [] }));
+
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ signOut: vi.fn() }),
 }));

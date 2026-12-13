@@ -17,6 +17,8 @@ vi.mock("sonner", () => ({
 }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ signOut: sair }) }));
 vi.mock("@/hooks/useProfiles", () => ({ useCurrentProfile: () => ({ data: null }) }));
+// A gaveta le os nomes de nivel pelo react-query; aqui o teste e da saida.
+vi.mock("@/hooks/useNivelCatalogo", () => ({ useNivelCatalogo: () => [] }));
 vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => ({ isAdmin: false, isManager: false }) }));
 vi.mock("@/hooks/useI18n", () => ({ useTraducaoSegura: () => ({ t: (k: string) => k, locale: "pt-BR" }) }));
 vi.mock("@/hooks/useHistoryModal", () => ({

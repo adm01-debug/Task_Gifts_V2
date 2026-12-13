@@ -4,6 +4,8 @@ import { Crown, Star, Sparkles, ChevronUp, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import confetti from "canvas-confetti";
+import { nivelInfo } from "@/lib/niveis";
+import { useNivelCatalogo } from "@/hooks/useNivelCatalogo";
 
 interface LevelUpCelebrationProps {
   isOpen: boolean;
@@ -26,6 +28,8 @@ export function LevelUpCelebration({
   rewards,
 }: LevelUpCelebrationProps) {
   const [showRewards, setShowRewards] = useState(false);
+  const catalogoNiveis = useNivelCatalogo();
+  const rotuloNovo = nivelInfo(newLevel, catalogoNiveis);
 
   const fireConfetti = useCallback(() => {
     const count = 200;
@@ -178,6 +182,9 @@ export function LevelUpCelebration({
                   <p className="text-3xl font-bold text-muted-foreground">
                     {previousLevel}
                   </p>
+                  <p className="text-xs text-muted-foreground">
+                    {nivelInfo(previousLevel, catalogoNiveis).name}
+                  </p>
                 </div>
                 
                 <motion.div
@@ -196,6 +203,9 @@ export function LevelUpCelebration({
                   >
                     {newLevel}
                   </motion.p>
+                  <p className="text-xs font-medium" style={{ color: rotuloNovo.color }}>
+                    {rotuloNovo.name}
+                  </p>
                 </div>
               </motion.div>
 
