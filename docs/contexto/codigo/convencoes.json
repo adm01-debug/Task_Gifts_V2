@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(ci): teto de warnings do lint sobe para 1823 (#813)",
-   "docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)",
-   "fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)",
-   "fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)",
-   "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)"
+   "feat(guerra): seletor de departamentos mostra efetivo real (#819)",
+   "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)",
+   "docs(estado): prova em producao do produtor de session_logs (#818)",
+   "docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)",
+   "docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

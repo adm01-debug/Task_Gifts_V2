@@ -6458,12 +6458,15 @@
     "departmentWarAdminService"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 252,
    "tabelas": [
     "department_war_departments",
     "department_war_metrics",
     "department_wars",
-    "departments"
+    "departments",
+    "positions",
+    "profiles",
+    "user_positions"
    ],
    "rpcs": [
     "sync_department_war_headcount"

@@ -1607,12 +1607,12 @@
   {
    "arquivo": "src/test/departmentWarAdminService.test.ts",
    "tipo": "unit",
-   "linhas": 353,
+   "linhas": 411,
    "testa": [
     "src/lib/departmentWarConfig.ts",
     "src/services/departmentWarAdminService.ts"
    ],
-   "casos": 21
+   "casos": 23
   },
   {
    "arquivo": "src/test/departmentWarConfig.simulation.test.ts",

@@ -7795,7 +7795,7 @@
     "DepartmentWarConfigDialogProps"
    ],
    "export_default": null,
-   "linhas": 536,
+   "linhas": 539,
    "dominio": "components/war",
    "hooks_locais": [
     "useCreateDepartmentWar",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e7d84816c1fb8e4417c8ee49dbda06b45b875640",
+  "sha": "c7173a67642874358061bb15ba85c4177fb52db3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 04:06 UTC",
-  "files_total": 2299,
+  "generated_at": "2026-12-13 05:02 UTC",
+  "files_total": 2300,
   "code_files": 2165,
-  "code_lines": 363549
+  "code_lines": 363643
  },
  "version": "1.3.2",
- "facts_hash": "7234cf462093c8b5",
+ "facts_hash": "efee6a06fe42d03a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -52756,9 +52756,12 @@
      "department_wars",
      "departments",
      "new_device_alerts",
+     "positions",
+     "profiles",
      "role_permissions",
      "roles",
      "user_devices",
+     "user_positions",
      "user_roles"
     ],
     "invokes_transitive": [],
@@ -59202,7 +59205,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89241,
+   "lines": 89244,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59986,7 +59989,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24082,
+   "lines": 24115,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60382,7 +60385,7 @@
   {
    "module": "src/test",
    "files": 578,
-   "lines": 72102,
+   "lines": 72160,
    "tables": [
     "enps_responses",
     "kudos",
@@ -62025,6 +62028,7 @@
    },
    "positions": {
     "select": [
+     "src/services/departmentWarAdminService.ts",
      "src/services/positionsService.ts",
      "src/services/successionService.ts"
     ],
@@ -62090,6 +62094,7 @@
      "src/services/attendanceService.ts",
      "src/services/celebrationsService.ts",
      "src/services/certificationsService.ts",
+     "src/services/departmentWarAdminService.ts",
      "src/services/duelsService.ts",
      "src/services/engagementReportsService.ts",
      "src/services/feedbackService.ts",
@@ -62680,6 +62685,7 @@
    },
    "user_positions": {
     "select": [
+     "src/services/departmentWarAdminService.ts",
      "src/services/highPotentialService.ts",
      "src/services/positionsService.ts",
      "src/services/successionService.ts"
@@ -63471,6 +63477,7 @@
     "id"
    ],
    "positions": [
+    "department_id",
     "id",
     "is_active"
    ],
@@ -63817,6 +63824,7 @@
     "user_id"
    ],
    "user_positions": [
+    "ended_at",
     "id",
     "is_primary",
     "position_id",
@@ -71745,6 +71753,10 @@
    {
     "file": "src/services/dailyWagerService.ts",
     "text": "* Registra a aposta. Validações finais (saldo, limite, duplicidade) são do banco. */"
+   },
+   {
+    "file": "src/services/departmentWarAdminService.ts",
+    "text": "* O numero segue a mesma regra de `sync_department_war_headcount`, para o"
    },
    {
     "file": "src/services/departmentWarService.ts",
@@ -90063,6 +90075,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/services/departmentWarAdminService.ts",
+    "field": "status",
+    "value": "confirmed",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/developmentPlanService.ts",
     "field": "status",
     "value": "draft",
@@ -101527,6 +101545,14 @@
    {
     "file": "src/test/departmentWarAdminService.test.ts",
     "name": "lista vazia vira array vazio"
+   },
+   {
+    "file": "src/test/departmentWarAdminService.test.ts",
+    "name": "conta o efetivo pela regra do servidor: vinculo aberto, cargo com area e perfil confirmado"
+   },
+   {
+    "file": "src/test/departmentWarAdminService.test.ts",
+    "name": "efetivo nao medido vira zero com aviso, sem derrubar o seletor"
    },
    {
     "file": "src/test/departmentWarAdminService.test.ts",
@@ -135069,6 +135095,9 @@
       "escreve:src/services/continuousEngagementService.ts",
       "filtra:src/services/checkinsService.ts"
      ],
+     "confirmed": [
+      "filtra:src/services/departmentWarAdminService.ts"
+     ],
      "submitted": [
       "escreve:src/services/feedbackService.ts",
       "filtra:src/services/feedbackService.ts",
@@ -163620,7 +163649,7 @@
   },
   "src/components/war/DepartmentWarConfigDialog.tsx": {
    "path": "src/components/war/DepartmentWarConfigDialog.tsx",
-   "lines": 536,
+   "lines": 539,
    "exports": [
     "interface DepartmentWarConfigDialogProps",
     "function DepartmentWarConfigDialog"
@@ -178082,7 +178111,7 @@
   },
   "src/services/departmentWarAdminService.ts": {
    "path": "src/services/departmentWarAdminService.ts",
-   "lines": 219,
+   "lines": 252,
    "exports": [
     "interface WarDepartmentOption",
     "interface CreateWarResult",
@@ -178091,6 +178120,18 @@
    "tables": [
     {
      "table": "departments",
+     "op": "select"
+    },
+    {
+     "table": "positions",
+     "op": "select"
+    },
+    {
+     "table": "user_positions",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
      "op": "select"
     },
     {
@@ -178123,6 +178164,19 @@
      "id",
      "name"
     ],
+    "positions": [
+     "department_id",
+     "id"
+    ],
+    "user_positions": [
+     "ended_at",
+     "position_id",
+     "user_id"
+    ],
+    "profiles": [
+     "id",
+     "status"
+    ],
     "department_wars": [
      "id"
     ]
@@ -178135,7 +178189,15 @@
      "field": "status",
      "value": "draft",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "confirmed",
+     "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "* O numero segue a mesma regra de `sync_department_war_headcount`, para o"
    ]
   },
   "src/services/departmentWarService.ts": {
@@ -187707,7 +187769,7 @@
   },
   "src/test/departmentWarAdminService.test.ts": {
    "path": "src/test/departmentWarAdminService.test.ts",
-   "lines": 353,
+   "lines": 411,
    "is_test": true,
    "temporal": [
     "14 * 24 * 60 * 60 * 1000,"
@@ -187716,6 +187778,8 @@
     "departmentWarAdminService.departmentOptions",
     "mapeia departamentos em ordem alfabética com efetivo zerado",
     "lista vazia vira array vazio",
+    "conta o efetivo pela regra do servidor: vinculo aberto, cargo com area e perfil confirmado",
+    "efetivo nao medido vira zero com aviso, sem derrubar o seletor",
     "erro é registrado e propagado",
     "departmentWarAdminService.create",
     "rascunho inválido não toca no banco e devolve o motivo",
@@ -201590,10 +201654,76 @@
   }
  },
  "git": {
-  "sha": "e7d84816c1fb8e4417c8ee49dbda06b45b875640",
+  "sha": "c7173a67642874358061bb15ba85c4177fb52db3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c7173a6",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(guerra): seletor de departamentos mostra efetivo real (#819)",
+    "files": [
+     "src/components/war/DepartmentWarConfigDialog.tsx",
+     "src/services/departmentWarAdminService.ts",
+     "src/test/departmentWarAdminService.test.ts"
+    ]
+   },
+   {
+    "sha": "729d32f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md"
+    ]
+   },
+   {
+    "sha": "cbe5e42",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): prova em producao do produtor de session_logs (#818)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "85d6f88",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "3707a08",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)",
+    "files": [
+     "docs/pendencias/13-caminho-de-security-alerts.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
+   {
+    "sha": "9551614",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): prove que a allowlist do bundle publicado inclui admin-alerts (#815)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "59aebba",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): prova a execucao da RPC do quiz como usuario autenticado (#814)",
+    "files": [
+     "docs/pendencias/12-resposta-do-quiz-nao-gravava.md"
+    ]
+   },
    {
     "sha": "e7d8481",
     "date": "2026-12-13",
@@ -201884,104 +202014,20 @@
      "docs/estado/08-migrations.md",
      "docs/estado/09-validacao-e-errata.md"
     ]
-   },
-   {
-    "sha": "1cd21df",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(docs): fecha decisões de órfãos e atualiza estado do banco e da CI (#787)",
-    "files": [
-     "docs/estado/04-dados-e-runtime.md",
-     "docs/estado/06-integracoes.md",
-     "docs/estado/07-infra-ci-testes.md",
-     "docs/estado/08-migrations.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md"
-    ]
-   },
-   {
-    "sha": "b171347",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): triagem dos 29 itens do backlog herdado e errata (#786)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/04-dados-e-runtime.md",
-     "docs/estado/05-edge-functions.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/backlog-herdado-02-12.md"
-    ]
-   },
-   {
-    "sha": "6d2e722",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "supabase/functions/_shared/blocklist.ts",
-     "supabase/functions/_shared/blocklist_test.ts",
-     "supabase/functions/verify-ip/index.ts",
-     "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
-    ]
-   },
-   {
-    "sha": "89d7e48",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)",
-    "files": [
-     "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql"
-    ]
-   },
-   {
-    "sha": "c0c5ec7",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)",
-    "files": [
-     "src/components/admin/MoodAnalytics.tsx",
-     "src/hooks/useMoodTracker.ts",
-     "src/test/moodAnalyticsPeriodo.test.tsx",
-     "src/test/useMoodTrackerDias.test.tsx"
-    ]
-   },
-   {
-    "sha": "c6a0639",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "src/components/rbac/PermissionMatrixTab.tsx",
-     "src/services/rbacService.ts",
-     "src/test/rbacService.test.ts"
-    ]
-   },
-   {
-    "sha": "115b253",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/estado/09-validacao-e-errata.md",
+    "docs/estado/03-hooks-services-lib.md",
     8
    ],
    [
     "docs/estado/02-componentes.md",
-    8
+    7
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    7
+    "docs/estado/09-validacao-e-errata.md",
+    6
    ],
    [
     "docs/pendencias/_ordem.md",
@@ -201992,20 +202038,8 @@
     4
    ],
    [
-    "docs/estado/04-dados-e-runtime.md",
-    3
-   ],
-   [
-    "docs/estado/07-infra-ci-testes.md",
-    3
-   ],
-   [
-    "docs/estado/06-integracoes.md",
-    3
-   ],
-   [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
+    "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
+    2
    ],
    [
     "package.json",
@@ -202032,19 +202066,31 @@
     2
    ],
    [
-    "supabase/functions/verify-ip/index.ts",
+    "docs/estado/07-infra-ci-testes.md",
     2
    ],
    [
-    "docs/estado/08-migrations.md",
+    "docs/estado/06-integracoes.md",
     2
    ],
    [
-    "docs/pendencias/11-duelo-semanal-sem-apuracao.md",
+    "src/components/war/DepartmentWarConfigDialog.tsx",
     1
    ],
    [
-    "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
+    "src/services/departmentWarAdminService.ts",
+    1
+   ],
+   [
+    "src/test/departmentWarAdminService.test.ts",
+    1
+   ],
+   [
+    "docs/pendencias/13-caminho-de-security-alerts.md",
+    1
+   ],
+   [
+    "docs/pendencias/11-duelo-semanal-sem-apuracao.md",
     1
    ],
    [
