@@ -35,8 +35,15 @@ function reportError(err: unknown, fallback: string) {
 export function useUpdateActionItemStatus() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ itemId, status }: { itemId: string; status: ActionItemStatus }) =>
-      actionPlansService.updateItemStatus(itemId, status),
+    mutationFn: ({
+      itemId,
+      planId,
+      status,
+    }: {
+      itemId: string;
+      planId: string;
+      status: ActionItemStatus;
+    }) => actionPlansService.alterarStatusItem(itemId, planId, status),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["action-plans"] });
       toast.success("Ação atualizada");
@@ -55,5 +62,29 @@ export function useUpdateActionPlanStatus() {
       toast.success("Plano atualizado");
     },
     onError: (err: unknown) => reportError(err, "Não foi possível atualizar o plano"),
+  });
+}
+
+export function useActionPlanUpdates(planId: string | null) {
+  return useQuery({
+    queryKey: ["action-plans", "updates", planId],
+    queryFn: () => actionPlansService.listUpdates(planId as string),
+    enabled: !!planId,
+    staleTime: STALE,
+  });
+}
+
+export function useAddActionPlanUpdate(planId: string | null) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ comment, updateType }: { comment: string; updateType?: string }) => {
+      if (!planId) throw new Error("Selecione um plano antes de registrar o andamento.");
+      return actionPlansService.addUpdate(planId, comment, updateType);
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["action-plans", "updates", planId] });
+      toast.success("Andamento registrado");
+    },
+    onError: (err: unknown) => reportError(err, "Não foi possível registrar o andamento"),
   });
 }

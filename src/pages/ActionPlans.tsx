@@ -16,11 +16,15 @@ import { useRBAC } from "@/hooks/useRBAC";
 import {
   useActionPlanItems,
   useActionPlans,
+  useActionPlanUpdates,
+  useAddActionPlanUpdate,
   useUpdateActionItemStatus,
   useUpdateActionPlanStatus,
 } from "@/hooks/useActionPlans";
 import { ActionPlanCard } from "@/components/engagement/plans/ActionPlanCard";
 import { ActionPlanItemList } from "@/components/engagement/plans/ActionPlanItemList";
+import { ActionPlanUpdatesTimeline } from "@/components/engagement/plans/ActionPlanUpdatesTimeline";
+import { EmptyState } from "@/components/ui/empty-state";
 import {
   PLAN_STATUS_LABEL,
   type ActionPlanStatus,
@@ -45,6 +49,8 @@ export default function ActionPlans() {
 
   const plans = useActionPlans(status);
   const items = useActionPlanItems(selectedId);
+  const updates = useActionPlanUpdates(selectedId);
+  const addUpdate = useAddActionPlanUpdate(selectedId);
   const updateItem = useUpdateActionItemStatus();
   const updatePlan = useUpdateActionPlanStatus();
 
@@ -91,10 +97,25 @@ export default function ActionPlans() {
       )}
 
       {!plans.isLoading && (plans.data ?? []).length === 0 && (
-        <p className="rounded-lg border border-dashed p-8 text-center text-sm text-muted-foreground">
-          Nenhum plano de ação neste filtro. Gere um plano automaticamente a partir de um fator
-          crítico no Diagnóstico de clima.
-        </p>
+        <EmptyState
+          variant={status === "all" ? "no-data" : "no-results"}
+          icon={ClipboardList}
+          title={
+            status === "all"
+              ? "Nenhum plano de ação criado ainda"
+              : "Nenhum plano neste filtro"
+          }
+          description={
+            status === "all"
+              ? "Gere um plano automaticamente a partir de um fator crítico no Diagnóstico de clima."
+              : "Troque o filtro para ver os planos de outros status."
+          }
+          action={
+            status === "all"
+              ? { label: "Abrir Diagnóstico de clima", to: "/engajamento/diagnostico" }
+              : { label: "Ver todos os status", onClick: () => setStatus("all") }
+          }
+        />
       )}
 
       {!plans.isLoading && (plans.data ?? []).length > 0 && (
@@ -151,8 +172,16 @@ export default function ActionPlans() {
                   isLoading={items.isLoading}
                   canEdit={canEdit}
                   onChangeStatus={(itemId, itemStatus) =>
-                    updateItem.mutate({ itemId, status: itemStatus })
+                    updateItem.mutate({ itemId, planId: selectedPlan.id, status: itemStatus })
                   }
+                />
+
+                <ActionPlanUpdatesTimeline
+                  updates={updates.data ?? []}
+                  isLoading={updates.isLoading}
+                  canComment={canEdit}
+                  isSaving={addUpdate.isPending}
+                  onAddComment={(comment) => addUpdate.mutate({ comment })}
                 />
               </>
             )}
