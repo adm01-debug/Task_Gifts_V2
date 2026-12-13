@@ -5578,7 +5578,7 @@
     "attendanceService"
    ],
    "export_default": null,
-   "linhas": 436,
+   "linhas": 457,
    "tabelas": [
     "attendance_records",
     "attendance_settings",
@@ -7291,7 +7291,7 @@
     "missionsService"
    ],
    "export_default": null,
-   "linhas": 299,
+   "linhas": 304,
    "tabelas": [
     "department_missions",
     "user_mission_progress"

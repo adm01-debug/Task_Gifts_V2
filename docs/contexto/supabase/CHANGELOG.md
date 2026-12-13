@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 02:00 UTC
+
+- **functions** alterado (5): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.attendance_check_in()`, `public.claim_mission_reward(p_progress_id uuid)`, `public.economy_reward_source(p_kind text, p_source_id text)`
+
 ## 2026-12-13 01:57 UTC
 
 - **functions** alterado (1): `public.get_quiz_options_admin(p_question_ids uuid[])`

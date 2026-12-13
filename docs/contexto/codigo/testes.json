@@ -2826,11 +2826,11 @@
   {
    "arquivo": "src/test/missionClaimRpc.test.ts",
    "tipo": "unit",
-   "linhas": 68,
+   "linhas": 81,
    "testa": [
     "src/services/missionsService.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/test/missionsService.test.ts",
@@ -3388,11 +3388,11 @@
   {
    "arquivo": "src/test/pontoNoServidor.test.ts",
    "tipo": "unit",
-   "linhas": 152,
+   "linhas": 197,
    "testa": [
     "src/services/attendanceService.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/test/pontoOffline163.test.tsx",

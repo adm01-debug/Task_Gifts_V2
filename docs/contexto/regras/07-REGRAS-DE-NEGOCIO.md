@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a08eb023df` · branch `main` · 2026-12-13 01:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e70e549fe` · branch `main` · 2026-12-13 02:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -951,10 +951,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
-| `claim_mission_reward` | nao autenticado | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `claim_mission_reward` | missao nao concluida ou recompensa ja resgatada | `supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql` |
-| `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
-| `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
 | `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
 | `economy_credit` | credito invalido: % | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `economy_credit` | perfil nao encontrado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
@@ -1038,6 +1034,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `grade_quiz_answer` | Pergunta inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `grade_quiz_answer` | Alternativa inválida | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `varrer_brute_force_e_bloquear` | p_min_falhas e p_janela_minutos precisam ser >= 1 | `supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql` |
+| `claim_mission_reward` | nao autenticado | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
+| `claim_mission_reward` | missao nao concluida ou recompensa ja resgatada | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
+| `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
+| `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4002,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5957 testes em 590 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5960 testes em 590 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4233,6 +4233,7 @@ _nenhum item encontrado_
 | `src/test/lojaDialogoResgateClaro.test.tsx` | 8 | diálogo de confirmação de resgate · diz quantas moedas serão gastas e o saldo que sobra · não usa jargão nem texto de 10px · botões falam Cancelar e Confirmar resgate … |
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
+| `src/test/pontoNoServidor.test.ts` | 8 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · a RPC credita o XP na mesma transação: o cliente não credita de novo … |
 | `src/test/pullToRefreshResultado.test.tsx` | 8 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
 | `src/test/quizStatsService.test.ts` | 8 | quizStatsService · não expõe mais gravação de resposta pelo cliente · converte os números do banco em número mesmo vindo como texto · usa zero no lugar de nulo/indefinido nas estatísticas por categoria … |
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
@@ -4303,7 +4304,6 @@ _nenhum item encontrado_
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
-| `src/test/pontoNoServidor.test.ts` | 6 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · volta ao fluxo antigo quando a RPC ainda não existe no banco … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | … +290 linhas — lista completa em `context.json` | | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a08eb023df1b3df106221290ef6722bc29e1557e",
+  "sha": "8e70e549fe7762872fd519653a565a4383e3abcd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 01:56 UTC",
-  "files_total": 2292,
-  "code_files": 2162,
-  "code_lines": 363148
+  "generated_at": "2026-12-13 02:02 UTC",
+  "files_total": 2294,
+  "code_files": 2163,
+  "code_lines": 363484
  },
  "version": "1.3.2",
- "facts_hash": "380d93354f7297e0",
+ "facts_hash": "d2a4ade0a811c0e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 884,
    ".tsx": 846,
-   ".sql": 396,
+   ".sql": 397,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -32257,24 +32257,6 @@
      "user_roles"
     ]
    },
-   "claim_mission_reward": {
-    "args": "p_progress_id uuid",
-    "returns": "TABLE (progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_user_id uuid := auth.uid(); v_mission uuid; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; UPDATE public.user_mission_progress AS ump SET claimed = true WHERE ump.id = p_progress_id AND ump.user_id = v_user_id AND ump.completed_at IS NOT NULL AND COALESCE(ump.claimed, false) = false RETURNING ump.mission_id INTO v_mission; IF NOT FOUND THEN RAISE EXCEPTION 'missao nao concluida ou recompensa ja resgatada' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT p_progress_id, v_mission, COALESCE(m.xp_reward, 0), COALESCE(m.coin_reward, 0) FROM public.department_missions m WHERE m.id = v_mission; END;",
-    "raises": [
-     "nao autenticado",
-     "missao nao concluida ou recompensa ja resgatada"
-    ],
-    "tables": [
-     "department_missions",
-     "user_mission_progress",
-     "v_mission"
-    ]
-   },
    "trail_enrollment_progresso_real": {
     "args": "",
     "returns": "trigger",
@@ -32289,29 +32271,6 @@
      "trail_modules",
      "v_feitos",
      "v_total"
-    ]
-   },
-   "attendance_check_in": {
-    "args": "",
-    "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje ) THEN RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING …",
-    "raises": [
-     "sessao obrigatoria",
-     "Você já registrou o ponto de hoje."
-    ],
-    "tables": [
-     "attendance_records",
-     "attendance_settings",
-     "attendance_streaks",
-     "team_members",
-     "v_hoje",
-     "v_id",
-     "v_inicio",
-     "v_streak"
     ]
    },
    "attendance_check_out": {
@@ -33281,6 +33240,57 @@
     "tables": [
      "profiles",
      "v_ultimo"
+    ]
+   },
+   "claim_mission_reward": {
+    "args": "p_progress_id uuid",
+    "returns": "TABLE (\n  progress_id uuid,\n  mission_id uuid,\n  xp_reward integer,\n  coin_reward integer,\n  xp_credited integer,\n  coins_credited integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_mission uuid; v_xp_previsto integer := 0; v_coins_previsto integer := 0; v_xp integer := 0; v_coins integer := 0; v_coins_antes integer := 0; v_coins_depois integer := 0; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; UPDATE public.user_mission_progress AS ump SET claimed = true WHERE ump.id = p_progress_id AND ump.user_id = v_user_id AND ump.completed_at IS NOT NULL AND COALESCE(ump.claimed, false) = false RETURNING ump.mission_id INTO v_mission; IF NOT FOUND THEN RAISE EXCEPTION 'missao nao concluida ou recompensa ja resgatada' USING ERRCODE = '22023'; END IF; SELECT COALESCE(m.xp_reward, 0), COALES …",
+    "raises": [
+     "nao autenticado",
+     "missao nao concluida ou recompensa ja resgatada"
+    ],
+    "tables": [
+     "add_xp",
+     "department_missions",
+     "profiles",
+     "user_mission_progress",
+     "v_coins_antes",
+     "v_coins_depois",
+     "v_mission",
+     "v_xp",
+     "v_xp_previsto"
+    ]
+   },
+   "attendance_check_in": {
+    "args": "",
+    "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean,\n  xp_credited integer,\n  xp_base integer,\n  bonus_xp integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_bonus_marco integer := 0; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; v_xp integer := 0; v_base integer := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoj …",
+    "raises": [
+     "sessao obrigatoria",
+     "Você já registrou o ponto de hoje."
+    ],
+    "tables": [
+     "add_xp",
+     "attendance_records",
+     "attendance_settings",
+     "attendance_streaks",
+     "economy_reward_source",
+     "team_members",
+     "v_base",
+     "v_hoje",
+     "v_id",
+     "v_inicio",
+     "v_streak",
+     "v_xp"
     ]
    },
    "Args": {
@@ -38703,6 +38713,7 @@
    "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
    "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql",
    "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
+   "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
    "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -50203,6 +50214,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "select",
     "object": "quiz_options",
     "objkind": "table",
@@ -51175,26 +51218,6 @@
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
    },
    {
-    "function": "claim_mission_reward",
-    "msg": "nao autenticado",
-    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
-   },
-   {
-    "function": "claim_mission_reward",
-    "msg": "missao nao concluida ou recompensa ja resgatada",
-    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
-   },
-   {
-    "function": "attendance_check_in",
-    "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
-   },
-   {
-    "function": "attendance_check_in",
-    "msg": "Você já registrou o ponto de hoje.",
-    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
-   },
-   {
     "function": "attendance_check_out",
     "msg": "sessao obrigatoria",
     "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
@@ -51608,6 +51631,26 @@
     "function": "varrer_brute_force_e_bloquear",
     "msg": "p_min_falhas e p_janela_minutos precisam ser >= 1",
     "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "missao nao concluida ou recompensa ja resgatada",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "Você já registrou o ponto de hoje.",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
    }
   ],
   "seed": [],
@@ -59725,7 +59768,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24133,
+   "lines": 24159,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60121,7 +60164,7 @@
   {
    "module": "src/test",
    "files": 578,
-   "lines": 72165,
+   "lines": 72223,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60480,8 +60523,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 366,
-   "lines": 49907,
+   "files": 367,
+   "lines": 50159,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -106802,6 +106845,10 @@
    },
    {
     "file": "src/test/missionClaimRpc.test.ts",
+    "name": "credita na mesma chamada quando a RPC já devolve o que foi creditado"
+   },
+   {
+    "file": "src/test/missionClaimRpc.test.ts",
     "name": "recusa o segundo resgate com mensagem clara, sem cair no caminho antigo"
    },
    {
@@ -109319,6 +109366,14 @@
    {
     "file": "src/test/pontoNoServidor.test.ts",
     "name": "a RPC grava o streak: o cliente não sobrescreve attendance_streaks"
+   },
+   {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "a RPC credita o XP na mesma transação: o cliente não credita de novo"
+   },
+   {
+    "file": "src/test/pontoNoServidor.test.ts",
+    "name": "a RPC antiga (sem xp_credited) continua creditando pelo cliente"
    },
    {
     "file": "src/test/pontoNoServidor.test.ts",
@@ -129908,24 +129963,6 @@
      "user_roles"
     ]
    },
-   "claim_mission_reward": {
-    "args": "p_progress_id uuid",
-    "returns": "TABLE (progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_user_id uuid := auth.uid(); v_mission uuid; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; UPDATE public.user_mission_progress AS ump SET claimed = true WHERE ump.id = p_progress_id AND ump.user_id = v_user_id AND ump.completed_at IS NOT NULL AND COALESCE(ump.claimed, false) = false RETURNING ump.mission_id INTO v_mission; IF NOT FOUND THEN RAISE EXCEPTION 'missao nao concluida ou recompensa ja resgatada' USING ERRCODE = '22023'; END IF; RETURN QUERY SELECT p_progress_id, v_mission, COALESCE(m.xp_reward, 0), COALESCE(m.coin_reward, 0) FROM public.department_missions m WHERE m.id = v_mission; END;",
-    "raises": [
-     "nao autenticado",
-     "missao nao concluida ou recompensa ja resgatada"
-    ],
-    "tables": [
-     "department_missions",
-     "user_mission_progress",
-     "v_mission"
-    ]
-   },
    "trail_enrollment_progresso_real": {
     "args": "",
     "returns": "trigger",
@@ -129940,29 +129977,6 @@
      "trail_modules",
      "v_feitos",
      "v_total"
-    ]
-   },
-   "attendance_check_in": {
-    "args": "",
-    "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoje ) THEN RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING …",
-    "raises": [
-     "sessao obrigatoria",
-     "Você já registrou o ponto de hoje."
-    ],
-    "tables": [
-     "attendance_records",
-     "attendance_settings",
-     "attendance_streaks",
-     "team_members",
-     "v_hoje",
-     "v_id",
-     "v_inicio",
-     "v_streak"
     ]
    },
    "attendance_check_out": {
@@ -130932,6 +130946,57 @@
     "tables": [
      "profiles",
      "v_ultimo"
+    ]
+   },
+   "claim_mission_reward": {
+    "args": "p_progress_id uuid",
+    "returns": "TABLE (\n  progress_id uuid,\n  mission_id uuid,\n  xp_reward integer,\n  coin_reward integer,\n  xp_credited integer,\n  coins_credited integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user_id uuid := auth.uid(); v_mission uuid; v_xp_previsto integer := 0; v_coins_previsto integer := 0; v_xp integer := 0; v_coins integer := 0; v_coins_antes integer := 0; v_coins_depois integer := 0; BEGIN IF v_user_id IS NULL THEN RAISE EXCEPTION 'nao autenticado' USING ERRCODE = '28000'; END IF; UPDATE public.user_mission_progress AS ump SET claimed = true WHERE ump.id = p_progress_id AND ump.user_id = v_user_id AND ump.completed_at IS NOT NULL AND COALESCE(ump.claimed, false) = false RETURNING ump.mission_id INTO v_mission; IF NOT FOUND THEN RAISE EXCEPTION 'missao nao concluida ou recompensa ja resgatada' USING ERRCODE = '22023'; END IF; SELECT COALESCE(m.xp_reward, 0), COALES …",
+    "raises": [
+     "nao autenticado",
+     "missao nao concluida ou recompensa ja resgatada"
+    ],
+    "tables": [
+     "add_xp",
+     "department_missions",
+     "profiles",
+     "user_mission_progress",
+     "v_coins_antes",
+     "v_coins_depois",
+     "v_mission",
+     "v_xp",
+     "v_xp_previsto"
+    ]
+   },
+   "attendance_check_in": {
+    "args": "",
+    "returns": "TABLE (\n  record_id uuid,\n  check_in timestamptz,\n  is_punctual boolean,\n  late_minutes integer,\n  current_streak integer,\n  streak_updated boolean,\n  streak_milestone_reached boolean,\n  xp_credited integer,\n  xp_base integer,\n  bonus_xp integer\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_agora timestamptz := now(); v_hoje date := (now() AT TIME ZONE 'America/Sao_Paulo')::date; v_hora time := (now() AT TIME ZONE 'America/Sao_Paulo')::time; v_inicio time; v_tolerancia integer; v_marco integer; v_bonus_marco integer := 0; v_limite time; v_pontual boolean; v_atraso integer; v_id uuid; v_streak public.attendance_streaks; v_novo integer; v_atingiu_marco boolean := false; v_xp integer := 0; v_base integer := 0; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000'; END IF; IF EXISTS ( SELECT 1 FROM public.attendance_records r WHERE r.user_id = v_uid AND (r.check_in AT TIME ZONE 'America/Sao_Paulo')::date = v_hoj …",
+    "raises": [
+     "sessao obrigatoria",
+     "Você já registrou o ponto de hoje."
+    ],
+    "tables": [
+     "add_xp",
+     "attendance_records",
+     "attendance_settings",
+     "attendance_streaks",
+     "economy_reward_source",
+     "team_members",
+     "v_base",
+     "v_hoje",
+     "v_id",
+     "v_inicio",
+     "v_streak",
+     "v_xp"
     ]
    },
    "Args": {
@@ -132207,26 +132272,6 @@
     "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
    },
    {
-    "function": "claim_mission_reward",
-    "msg": "nao autenticado",
-    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
-   },
-   {
-    "function": "claim_mission_reward",
-    "msg": "missao nao concluida ou recompensa ja resgatada",
-    "src": "supabase/migrations/20261232010000_missao_e_kudos_no_servidor.sql"
-   },
-   {
-    "function": "attendance_check_in",
-    "msg": "sessao obrigatoria",
-    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
-   },
-   {
-    "function": "attendance_check_in",
-    "msg": "Você já registrou o ponto de hoje.",
-    "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
-   },
-   {
     "function": "attendance_check_out",
     "msg": "sessao obrigatoria",
     "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
@@ -132640,6 +132685,26 @@
     "function": "varrer_brute_force_e_bloquear",
     "msg": "p_min_falhas e p_janela_minutos precisam ser >= 1",
     "src": "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "nao autenticado",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "claim_mission_reward",
+    "msg": "missao nao concluida ou recompensa ja resgatada",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "sessao obrigatoria",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "attendance_check_in",
+    "msg": "Você já registrou o ponto de hoje.",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
    }
   ],
   "db_generated": [
@@ -150486,6 +150551,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_mission_reward",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "attendance_check_in",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
    },
    {
     "kind": "revoke",
@@ -175985,7 +176082,7 @@
   },
   "src/services/attendanceService.ts": {
    "path": "src/services/attendanceService.ts",
-   "lines": 436,
+   "lines": 457,
    "exports": [
     "interface AttendanceRecord",
     "interface AttendanceSettings",
@@ -179958,7 +180055,7 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 299,
+   "lines": 304,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
@@ -189804,11 +189901,12 @@
   },
   "src/test/missionClaimRpc.test.ts": {
    "path": "src/test/missionClaimRpc.test.ts",
-   "lines": 68,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "resgate de recompensa de missão",
     "usa a RPC quando existe e não faz UPDATE pelo cliente",
+    "credita na mesma chamada quando a RPC já devolve o que foi creditado",
     "recusa o segundo resgate com mensagem clara, sem cair no caminho antigo",
     "cai no caminho antigo enquanto a função não existe no banco"
    ]
@@ -191087,12 +191185,14 @@
   },
   "src/test/pontoNoServidor.test.ts": {
    "path": "src/test/pontoNoServidor.test.ts",
-   "lines": 152,
+   "lines": 197,
    "is_test": true,
    "tests": [
     "ponto decidido no servidor",
     "usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio",
     "a RPC grava o streak: o cliente não sobrescreve attendance_streaks",
+    "a RPC credita o XP na mesma transação: o cliente não credita de novo",
+    "a RPC antiga (sem xp_credited) continua creditando pelo cliente",
     "volta ao fluxo antigo quando a RPC ainda não existe no banco",
     "erro de negócio da RPC (ponto já batido) não cai no fluxo antigo",
     "depois das 21h o registro da manhã continua sendo o de hoje"
@@ -201067,6 +201167,10 @@
    "path": "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
    "lines": 68
   },
+  "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql": {
+   "path": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+   "lines": 252
+  },
   "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql": {
    "path": "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql",
    "lines": 36
@@ -201188,10 +201292,25 @@
   }
  },
  "git": {
-  "sha": "a08eb023df1b3df106221290ef6722bc29e1557e",
+  "sha": "8e70e549fe7762872fd519653a565a4383e3abcd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8e70e54",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(economia): credito do ponto e do resgate de missao na mesma transacao (#807)",
+    "files": [
+     "docs/pendencias/08-credito-junto-do-fato.md",
+     "docs/pendencias/_ordem.md",
+     "src/services/attendanceService.ts",
+     "src/services/missionsService.ts",
+     "src/test/missionClaimRpc.test.ts",
+     "src/test/pontoNoServidor.test.ts",
+     "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+    ]
+   },
    {
     "sha": "a08eb02",
     "date": "2026-12-12",
@@ -201547,20 +201666,6 @@
      "src/test/cargaUnica.test.ts",
      "src/test/indicadorAtrasado.test.tsx"
     ]
-   },
-   {
-    "sha": "51e4bce",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)",
-    "files": [
-     "src/components/Providers.tsx",
-     "src/components/rbac/RBACProvider.tsx",
-     "src/components/rbac/index.ts",
-     "src/components/rbac/useRBACContext.ts",
-     "src/hooks/useRBAC.ts",
-     "src/test/rbacProviderGlobal.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -201581,6 +201686,10 @@
     4
    ],
    [
+    "docs/pendencias/_ordem.md",
+    3
+   ],
+   [
     "docs/estado/04-dados-e-runtime.md",
     3
    ],
@@ -201597,10 +201706,6 @@
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
-    2
-   ],
-   [
     "src/integrations/supabase/types.ts",
     2
    ],
@@ -201613,35 +201718,35 @@
     2
    ],
    [
+    "docs/pendencias/08-credito-junto-do-fato.md",
+    1
+   ],
+   [
+    "src/services/attendanceService.ts",
+    1
+   ],
+   [
+    "src/services/missionsService.ts",
+    1
+   ],
+   [
+    "src/test/missionClaimRpc.test.ts",
+    1
+   ],
+   [
+    "src/test/pontoNoServidor.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+    1
+   ],
+   [
     "docs/pendencias/09-gabarito-do-quiz-fechado.md",
     1
    ],
    [
     "src/components/quiz/MagicCardQuiz.tsx",
-    1
-   ],
-   [
-    "src/components/quiz/MillionaireQuiz.tsx",
-    1
-   ],
-   [
-    "src/hooks/useQuizStats.ts",
-    1
-   ],
-   [
-    "src/services/quizQuestionsService.ts",
-    1
-   ],
-   [
-    "src/services/quizStatsService.ts",
-    1
-   ],
-   [
-    "src/test/quizQuestionsService.test.ts",
-    1
-   ],
-   [
-    "src/test/quizStatsService.test.ts",
     1
    ]
   ]

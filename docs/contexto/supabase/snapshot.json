@@ -53354,9 +53354,13 @@
             {
               "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -53445,9 +53449,13 @@
             {
               "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -53915,9 +53923,13 @@
             {
               "file": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55328,9 +55340,13 @@
             {
               "file": "src/services/missionsService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56423,9 +56439,13 @@
             {
               "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",

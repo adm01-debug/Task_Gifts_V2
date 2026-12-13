@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(economia): credito do ponto e do resgate de missao na mesma transacao (#807)",
    "fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)",
    "docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)",
    "feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)",
-   "fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)",
-   "chore(db): remove trigger function orfa da auditoria da roleta (#797)"
+   "fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
