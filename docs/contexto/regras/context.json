@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "840534cbb6fe0d46281a7b4da53e0c06bdd90406",
+  "sha": "2078967beb666dcf2f5a8af5e5ede05e4120aee8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 10:26 UTC",
+  "generated_at": "2026-12-13 10:38 UTC",
   "files_total": 2310,
   "code_files": 2171,
-  "code_lines": 364787
+  "code_lines": 364788
  },
  "version": "1.3.2",
- "facts_hash": "a21213ce840c7263",
+ "facts_hash": "5d2f054cf5a21c0d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -59315,13 +59315,13 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 646,
+   "lines": 647,
    "tables": [],
    "exports": [
     "App.tsx: App"
    ],
    "docs": [
-    "vite-env.d.ts: / <reference types=\"vite/client\" />"
+    "vite-env.d.ts: / <reference types=\"vite/client\" /> / <reference types=\"vite-plugin-pwa/react\" />"
    ],
    "deps": [
     "@sentry/react",
@@ -155557,8 +155557,8 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 9,
-   "doc": "/ <reference types=\"vite/client\" />"
+   "lines": 10,
+   "doc": "/ <reference types=\"vite/client\" /> / <reference types=\"vite-plugin-pwa/react\" />"
   },
   "src/components/AICoachDialog.tsx": {
    "path": "src/components/AICoachDialog.tsx",
@@ -202280,10 +202280,19 @@
   }
  },
  "git": {
-  "sha": "840534cbb6fe0d46281a7b4da53e0c06bdd90406",
+  "sha": "2078967beb666dcf2f5a8af5e5ede05e4120aee8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2078967",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)",
+    "files": [
+     "src/vite-env.d.ts"
+    ]
+   },
    {
     "sha": "840534c",
     "date": "2026-12-13",
@@ -202587,25 +202596,12 @@
     "files": [
      "package.json"
     ]
-   },
-   {
-    "sha": "a8df017",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)",
-    "files": [
-     "docs/pendencias/08-credito-junto-do-fato.md",
-     "docs/pendencias/09-gabarito-do-quiz-fechado.md",
-     "docs/pendencias/11-duelo-semanal-sem-apuracao.md",
-     "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    7
+    6
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -202628,15 +202624,15 @@
     3
    ],
    [
+    "src/vite-env.d.ts",
+    2
+   ],
+   [
     "src/pages/ErrorBudget.tsx",
     2
    ],
    [
     "docs/estado/05-edge-functions.md",
-    2
-   ],
-   [
-    "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
     2
    ],
    [
@@ -202653,10 +202649,6 @@
    ],
    [
     "src/test/edgeAvailability.test.ts",
-    1
-   ],
-   [
-    "src/vite-env.d.ts",
     1
    ],
    [
@@ -202681,6 +202673,10 @@
    ],
    [
     "src/components/CelebrationsBanner.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCelebrations.ts",
     1
    ]
   ]

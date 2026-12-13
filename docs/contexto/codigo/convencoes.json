@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)",
    "feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)",
    "fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)",
    "fix(admin): barra de burn do Error Budget volta a ser visível (#840)",
-   "docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)",
-   "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)"
+   "docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

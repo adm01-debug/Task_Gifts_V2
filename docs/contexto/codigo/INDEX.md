@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `840534cbb6fe0d46281a7b4da53e0c06bdd90406` (2026-12-13T07:18:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2078967beb666dcf2f5a8af5e5ede05e4120aee8` (2026-12-13T07:29:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -304,7 +304,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14761 nós · 38911 arestas · 1053 comunidades · grafo do commit `840534cb`
+- 14761 nós · 38911 arestas · 1053 comunidades · grafo do commit `2078967b`
 - comunidades maiores: Button (285), Badge (269), lucide-react (248), vitest (237), skeleton.tsx (218), client.ts (209), react (171), @testing-library/react (161), badge.tsx (160), cn (144), @testing-library/user-event (117), App.tsx (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `2078967` fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)
 - 2026-12-13 `840534c` feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)
 - 2026-12-13 `f023cee` fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)
 - 2026-12-13 `812b4f5` fix(admin): barra de burn do Error Budget volta a ser visível (#840)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `e7c3ee9` docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)
 - 2026-12-13 `3a74937` fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)
 - 2026-12-13 `70af9e9` docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)
-- 2026-12-13 `bd5226f` docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

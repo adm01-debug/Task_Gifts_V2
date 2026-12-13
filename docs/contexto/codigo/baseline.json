@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "840534cbb6fe0d46281a7b4da53e0c06bdd90406",
+  "commit": "2078967beb666dcf2f5a8af5e5ede05e4120aee8",
   "branch": "main",
-  "data_commit": "2026-12-13T07:18:12-03:00",
+  "data_commit": "2026-12-13T07:29:52-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2078967",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)"
+   },
    {
     "sha": "840534c",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "cbe5e42",
     "data": "2026-12-13",
     "assunto": "docs(estado): prova em producao do produtor de session_logs (#818)"
-   },
-   {
-    "sha": "85d6f88",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)"
    }
   ],
   "arquivos_mudados_7d": 2333,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "pasta": "src/components/ui",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/test/profilesService.test.ts",
     "mudancas": 6
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 5
    }
   ],
