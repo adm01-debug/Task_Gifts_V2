@@ -42,6 +42,29 @@ export interface UpdateQuestionData extends Partial<Omit<CreateQuestionData, 'op
   options?: { id?: string; text: string; is_correct: boolean }[];
 }
 
+// Colunas de quiz_options sem `is_correct`: desde a 20261268000000 o cliente
+// nao tem SELECT no gabarito. Quem pode ver recebe as flags por
+// get_quiz_options_admin (SECURITY DEFINER, admin/manager).
+const COLUNAS_OPTION = 'id, question_id, text, order_index';
+
+async function gabaritoDasQuestoes(questionIds: string[]): Promise<Record<string, boolean>> {
+  if (questionIds.length === 0) return {};
+
+  const { data, error } = await supabase.rpc('get_quiz_options_admin', {
+    p_question_ids: questionIds,
+  });
+
+  // 42501/42883 = sem permissao ou RPC antiga: o gabarito simplesmente nao vem.
+  // Nao pode derrubar a tela de quem so precisa do texto das alternativas.
+  if (error) return {};
+
+  const flags: Record<string, boolean> = {};
+  (Array.isArray(data) ? data : []).forEach((o: any) => {
+    if (o?.id) flags[o.id] = o.is_correct === true;
+  });
+  return flags;
+}
+
 export const quizQuestionsService = {
   async getQuestions(filters?: { 
     quiz_type?: string; 
@@ -80,13 +103,19 @@ export const quizQuestionsService = {
 
     const { data: options, error: oError } = await supabase
       .from('quiz_options')
-      .select('*')
+      .select(COLUNAS_OPTION)
       .eq('question_id', questionId)
       .order('order_index');
 
     if (oError) throw oError;
 
-    return { ...question, options: options || [] };
+    const flags = await gabaritoDasQuestoes([questionId]);
+    const comGabarito: QuizOption[] = (options || []).map((o) => ({
+      ...o,
+      is_correct: flags[o.id] === true,
+    }));
+
+    return { ...question, options: comGabarito };
   },
 
   async getQuestionsWithOptions(filters?: { 
@@ -116,11 +145,13 @@ export const quizQuestionsService = {
     // Fetch options for all questions
     const { data: allOptions, error: oError } = await supabase
       .from('quiz_options')
-      .select('*')
+      .select(COLUNAS_OPTION)
       .in('question_id', questions.map(q => q.id))
       .order('order_index');
 
     if (oError) throw oError;
+
+    const flags = await gabaritoDasQuestoes(questions.map(q => q.id));
 
     // Map options to questions
     const optionsMap: Record<string, QuizOption[]> = {};
@@ -128,7 +159,7 @@ export const quizQuestionsService = {
       if (!optionsMap[opt.question_id]) {
         optionsMap[opt.question_id] = [];
       }
-      optionsMap[opt.question_id].push(opt);
+      optionsMap[opt.question_id].push({ ...opt, is_correct: flags[opt.id] === true });
     });
 
     return questions.map(q => ({
