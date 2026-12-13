@@ -1,7 +1,25 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { readdirSync } from "node:fs";
 import path from "path";
 import { VitePWA } from "vite-plugin-pwa";
+
+// Funcoes de `supabase/functions` realmente presentes no commit. O deploy
+// publica todas (deploy-edge-functions.yml chama `functions deploy` sem lista
+// quando `supabase/functions` muda). Sem esta lista, o bundle publicado ficava
+// preso a `VERIFIED_DEPLOYED`/env da Vercel e o piso tinha que ser aumentado a
+// mao a cada funcao nova (passkey-auth, ai-coach) — as demais continuavam com a
+// porta trancada mesmo estando no ar.
+function funcoesNoRepositorio(): string[] {
+  try {
+    return readdirSync(path.resolve(__dirname, "supabase/functions"), { withFileTypes: true })
+      .filter((entrada) => entrada.isDirectory() && !entrada.name.startsWith("_"))
+      .map((entrada) => entrada.name)
+      .sort();
+  } catch {
+    return [];
+  }
+}
 
 // https://vitejs.dev/config/
 // Anexo A18: o release do Sentry era `undefined`, então erros de produção não
@@ -25,6 +43,7 @@ const PACOTES_REACT = new Set(["react", "react-dom", "scheduler"]);
 export default defineConfig(() => ({
   define: {
     "import.meta.env.VITE_APP_VERSION": JSON.stringify(VERSAO_DO_APP),
+    __EDGES_DEPLOYADAS__: JSON.stringify(funcoesNoRepositorio()),
   },
   server: {
     host: "::",

@@ -123,7 +123,7 @@ Além disso, `process.env.VITE_SUPABASE_ANON_KEY` é usado apenas em testes (`sr
 | `VITE_BITRIX_WEBHOOK_URL` | `.env.example:11` | Zero ocorrências em `src/` — resíduo de integração Bitrix nunca conectada ao frontend |
 | `VITE_APP_NAME` | `.env.example:14` | Zero ocorrências |
 | `VITE_APP_ENV` | `.env.example:15` | Zero ocorrências (o código usa `import.meta.env.MODE`) |
-| `VITE_ENABLE_ANALYTICS` | `.env.example:18` | Zero ocorrências |
+| `VITE_ENABLE_ANALYTICS` | `.env.example:18` | **Lida desde a etapa 193** (`src/lib/trackEventos.ts:43`) como opt-in da telemetria de navegacao. Medido no bundle publicado (2026-12-13): o valor **nao** e `"true"`, entao `coletaPermitida()` foi dobrada para `false` no build e `ux_events` tem 0 linhas |
 | `VITE_ENABLE_DEBUG` | `.env.example:19` | Zero ocorrências (o código usa `import.meta.env.DEV`) |
 
 ### (c) Divergência de *semântica* (pior que ausência)
@@ -221,3 +221,21 @@ Tabelas `bitrix24_tokens`, `bitrix24_sync_mappings`, `bitrix24_webhook_logs` seg
 - **A CSP que a auditoria citava não existe**: `index.html` não tem `meta` de CSP; a efetiva é `vercel.json:18` e ela **já libera** `frame-src https://www.youtube.com` (YouTube em `ModuleViewer.tsx:90`) e `connect-src … https://api.pwnedpasswords.com` (`authValidations.ts:116`, chamado em `Auth.tsx:195`).
 - ~~`verify-geo` chama `http://ip-api.com` sem TLS e é fail-open~~ — **removida na PR #54** (2026-11-13); não existe mais no código.
 - **`lovable-tagger`** é devDependency morta: `vite.config.ts` não a importa (sobrou só o `.filter(Boolean)` na linha 148).
+
+
+## Medição do bundle publicado (2026-12-13)
+
+Baixado `https://task-gifts-v2.vercel.app/` (200) e os 40 chunks de `/assets`; os trechos abaixo
+foram lidos no JS minificado, não em documentação.
+
+| Ponto | Evidência no bundle | Efeito |
+|---|---|---|
+| Gates de IP, geo e blocklist | `verify-ip` responde **200** com a anon key: `{"allowed":true,"ip":"186.207.138.55","reason":"whitelist_empty"}` | Os gates **estão ativos** em produção. O achado anterior de "whitelist decorativa" fica encerrado: `ipWhitelistService.checkIpWhitelisted` é órfão por redundância, não por brecha |
+| `verify-ip` na allowlist | `new Set("verify-ip,admin-alerts,ai-course-builder,...")` no chunk `requestId-*.js` | A env do Vercel lista 14 funções e omite as outras 9 do repositório — era a causa do piso `VERIFIED_DEPLOYED` |
+| `VITE_ENABLE_ANALYTICS` | Não existe `doNotTrack === "1"` na função de coleta; o minificador dobrou `if (valor !== "true") return false` em `return false` | Telemetria de navegação **desligada** em produção: `ux_events` com 0 linhas e as telas de navegação vazias até ligar a variável no Vercel |
+| `VITE_SENTRY_DSN` | `function dh(){return{dsn:"",dev:!1}}` | Sentry do frontend **nunca inicializa**; `ignoreErrors` e o `withSentry` de front são código morto |
+| `VITE_DEPLOYED_EDGE_FUNCTIONS` | Presente no bundle como lista estática | Confirma a causa do fix de auto-descoberta: a lista não refletia `supabase/functions` |
+
+Os itens de telemetria e Sentry dependem de variável no Vercel, não de código: a coleta só começa a
+gravar com `VITE_ENABLE_ANALYTICS=true` no ambiente de produção, e o Sentry só liga com
+`VITE_SENTRY_DSN`.
