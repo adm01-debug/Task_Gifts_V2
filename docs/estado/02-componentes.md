@@ -1104,3 +1104,103 @@ Contagens reais lidas do banco de produção (`eidsaqymojyuhprobfpn`), usadas pa
 | `campaign_teams`, `engagement_answers`, `wager_entries` | 0 | gamificação social sem uso |
 | `ip_whitelist` | 0 | `verify-ip` responde `allowed:true, reason:whitelist_empty` |
 | `api_request_logs` | **0** | **ganhou produtor em 2026-12-13** (PR #845): `_shared/apiMetrics.ts` expõe `fetchComMetrica(url, init)` — mesmo contrato de `fetch`, mede duração e grava `endpoint`/`method`/`response_status`/`duration_ms` via REST com service role, em `EdgeRuntime.waitUntil`. Instrumentadas as 6 edges que chamam API externa: `ai-coach` (2 chamadas), `generate-quiz-questions`, `detect-new-device` (Resend), `churn-prediction`, `reward-approval-review`, `ai-course-builder`. Falha de rede grava `response_status = 0`. Antes disso o card "API externa" do Error Budget lia a tabela e mostrava "Sem dados" para sempre |
+---
+
+## Revalidação linha a linha — 2026-12-14 (fila de auditoria, item 3)
+
+Seções "Gamificação", "RH e Gestão" e "UI, Segurança, Auth e Mobile" foram reconferidas contra o código no
+commit da `main` de 2026-12-14, linha a linha, porque eram as últimas sem revisão após a rodada de 2026-12-11.
+
+### Gamificação — o que continua valendo
+
+- **`quiz/QuestionFormDialog.tsx`** — a linha `<SelectItem value="">` descrita na tabela **não existe mais**
+  (`QuestionFormDialog.tsx:165-169` usa a sentinela `ALL_DEPARTMENTS`, convertida para `''` no `onValueChange`,
+  o padrão do Radix 2.2.5). O "BUG" da coluna "O que falta" está corrigido; a classificação "⚠" da tabela
+  continua correta por outro motivo (volume de uso), não por crash.
+- **`quiz/MillionaireHelpers.tsx:12`** — `PRIZE_LADDER` segue hardcoded (`[100 … 1.000.000]`). O filtro
+  `quizTypes` de `quizService.getDailyRanking` protege o ranking diário; a escada continua sem tabela de
+  configuração. Sem mudança de status.
+- **`achievements/AchievementGrid`** — `borderGlow` é campo de tipo (`:21`) e valor real das configurações
+  (`:30`, `:39`); `:135` não gera mais cor CSS inválida. Corrigido, como registrado.
+- **`board/BoardTileRow.tsx:29`** e `auction/AuctionAdminForm` usam a sentinela `__none__` / documentada —
+  confirmado que nenhum `<SelectItem value="">` sobrou no núcleo de gamificação:
+  `grep -rn 'SelectItem value=""' src/` → **0 ocorrencias em codigo** (a unica e o comentario de
+  regressao em `src/test/questionFormDialogDepartamento.test.tsx:6`, que documenta o bug).
+- **Componentes de gamificação em `ui/` sem consumidor** — `ui/daily-challenges.tsx` (343 l),
+  `ui/power-ups.tsx` (321 l) e `ui/team-challenges.tsx` (288 l) continuam sem importador. O que existe no
+  dashboard é `components/TeamChallenges.tsx` + `data-tour="daily-challenges"` (atributo de tour, não o
+  componente). Não é trabalho perdido: são telas alternativas da mesma funcionalidade, já ligadas por
+  `TeamChallenges.tsx`; ficam como biblioteca não adotada.
+
+### Veredito
+
+Nenhum trabalho parcial novo na seção. As três pendências reais de gamificação são de **dado** (volume zero
+em leilões/palpite/torneio/etc., já listadas em "Features dormentes"), não de código.
+
+### RH e Gestão — o que continua valendo
+
+Reconferido contra o código, item por item dos "Achados graves" e das "Menções honrosas":
+
+- **Achado #1 (clima inalcançável, `MIN_RESPONDENTS = 5`)** — confirmado: `services/engagementDiagnosticsService.ts:12`
+  continua com 5 e o banco aplica a mesma regra. É limitação de **tamanho do tenant** (6 perfis, 4 departamentos),
+  não defeito; fica registrado como decisão de produto em aberto, não como trabalho perdido de agente.
+- **Achado #2 (funil de engajamento)** — o diagnóstico de 2026-12-12 (RPC executada com `ROLLBACK` em produção,
+  retornou uuid) encerra a dúvida: é **adoção**, não defeito. As 24 atribuições seguem `answered_at IS NULL`.
+- **Achado #3 (`SuccessionPanel` com classes Tailwind dinâmicas)** — **resolvido de fato**: `SuccessionPanel.tsx:74-77`
+  traz `cardClass`/`iconBgClass`/`iconClass` como literais completos (nenhuma interpolação `from-${...}` restou no arquivo).
+- **Achado #4 (`TeamCompetencyDashboard` com top-20 global e chave pública)** — resolvido: `invokeEdgeSafe` +
+  `useAllTeamMembers()` cruzado com `useProfiles()` (`:43-51`), com teste `src/test/equipeRealGestor.test.ts`.
+- **Menção honrosa "Ver Detalhes sem `onClick`"** — resolvida: `ManagerComponents.tsx:74` passou a ter
+  `onClick={() => setDetalhesAbertos(true)}` + `aria-label`, e o diálogo `:77-122` lista XP, streak, quests,
+  última atividade e departamento de cada membro em risco.
+- **Menção honrosa `TeamMemberRow` divide por `questsTotal` sem guarda** — resolvida: `:50` usa
+  `Math.max(member.questsTotal, 1)` e `:68` mostra "sem quests atribuídas" quando não há atribuição.
+- **Menção honrosa `DashboardHeader` `streak={7}`** — resolvida: `DashboardHeader.tsx:220` usa
+  `perfilAtual?.streak ?? 0`.
+- **Menção honrosa `DashboardFooter` com telemetria fabricada** — resolvida: `DashboardFooter.tsx:44-47` mostra
+  conexão real (`navigator.onLine` + listeners `online`/`offline`), `:62` a versão real do build
+  (`VITE_APP_VERSION`) e `:63-70` o relógio local. Não há mais "Security: Max", "Latency: 12ms" nem "Engine v4.2.0".
+- **`GoalCard` com paleta dark-only** — resolvida: só tokens do tema; guarda em `src/test/temaClaroGoalCard.test.ts`.
+- **`EngagementCharts.tsx` com `Math.random()`** — **resolvido**: `Math.random` saiu; o skeleton usa
+  `ALTURAS_DO_SKELETON` fixo (`EngagementCharts.tsx:79-80`), justamente para a tela não piscar. O que restou no
+  arquivo é o comentário que documenta o bug antigo.
+
+### UI, Segurança, Auth e Mobile — o que continua valendo
+
+- **Barrel `components/security/index.ts`** — confirmado órfão: `grep -rn 'from "@/components/security"' src/` → **0**.
+  É um arquivo de reexportação sem importador; os 11 componentes têm import direto. Inofensivo (o bundler
+  elimina por tree-shaking), fica registrado como candidato a remoção — não é funcionalidade perdida.
+- **`FocusTrap` montado** — confirmado nos três overlays base: `ui/dialog.tsx:7,95`, `ui/sheet.tsx:8,83`,
+  `ui/alert-dialog.tsx:7,66`; regressão em `src/test/focusTrapNosOverlays.test.tsx`.
+- **`GestureHandler` montado** — confirmado: consumido por `components/TrailDependencyTree.tsx:14,398`
+  (`onPinch`/`onPinchEnd` ligados a `handlePinch`/`handlePinchEnd`), com regressão
+  `src/test/gestureHandlerPinch.test.tsx`. **Não é mais órfão**; o item de backlog anterior está encerrado.
+- **Achado #3 (IP whitelist / geo-blocking)** — fechado nas rodadas de 2026-12-12/13 (PRs #789 e #791);
+  `verify-ip` aplica geo-block e o admin edita as regras. O serviço `ipWhitelistService.checkIpWhitelisted`
+  segue sem chamador **por redundância** com a edge `verify-ip`, não por falta de enforcement.
+- **Achado #4 (dashboard de segurança com "protegido" por tabela vazia)** — fechado: exige 2FA + passkey
+  reais, e "Indisponível" aparece quando a RPC falha (`securityOverviewTelemetria.test.tsx`).
+
+### Veredito das três seções
+
+Nenhum trabalho parcial novo. O que sobra é: (a) **dado** — tabelas vazias por adoção; (b) **decisão de
+produto** — `MIN_RESPONDENTS = 5` num tenant de 6 pessoas e `PRIZE_LADDER` sem tabela de configuração;
+(c) **limpeza opcional** — o barrel `components/security/index.ts`. Com isso, a fila item 3 ("Gamificação",
+"RH e Gestão", "UI, Segurança, Auth e Mobile") fica **encerrada**.
+
+## IP whitelist e geobloqueio — estado real em 2026-12-14
+
+Fechado o achado #3 (whitelist "órfã"). A cadeia está viva; o que faltava era o limite dela:
+
+- **Escrita e leitura**: `src/services/ipWhitelistService.ts:107` chama a RPC `is_ip_whitelisted`;
+  `src/hooks/useIpWhitelist.ts` alimenta `src/components/admin/IpWhitelistManager.tsx`, montado em
+  `src/pages/AdminPanel.tsx:73,269` (aba `ip-whitelist`). Não é tela decorativa.
+- **Gate de acesso**: `src/components/IpAccessGuard.tsx` é montado em `src/components/Providers.tsx:119,140`
+  e usa `src/lib/ipAccess.ts:34-37`. `Auth.tsx:49` reaproveita o mesmo cache de módulo.
+- **Banco hoje**: `ip_whitelist` 0 linhas (recurso desligado ⇒ libera geral), `geo_blocking_rules` 0 linhas,
+  `ip_access_logs` 5 linhas de 2026-11-21/22, todas `was_allowed=false` com `reason=whitelist_check_error`.
+- **Limite que o dono precisa saber**: `POST /functions/v1/verify-ip` responde **401
+  `UNAUTHORIZED_NO_AUTH_HEADER`** sem JWT (verificado com `curl` em 2026-12-14). Logo a restrição por IP
+  protege **usuário logado**, não visitante anônimo — para anônimo o `ipAccess.ts` cai em fail-open. O
+  `whitelist_check_error` histórico é do bug antigo de `head:true` + `data.length`, já corrigido por `count`
+  (`supabase/functions/verify-ip/index.ts:126-131`).
