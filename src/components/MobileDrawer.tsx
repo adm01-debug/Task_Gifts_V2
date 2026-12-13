@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { levelProgress } from "@/lib/levels";
+import { nivelInfo } from "@/lib/niveis";
+import { useNivelCatalogo } from "@/hooks/useNivelCatalogo";
 import { prefetchRoute } from "@/lib/routeChunks";
 import { LinkDeMenu } from "@/components/sidebar/LinkDeMenu";
 import { cliqueDeNovaAba } from "@/components/sidebar/sidebarNavigation";
@@ -55,6 +57,8 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
   const displayName = profile?.display_name || "Usuário";
   const initials = displayName.substring(0, 2).toUpperCase();
   const level = profile?.level || 1;
+  const catalogoNiveis = useNivelCatalogo();
+  const rotuloNivel = nivelInfo(level, catalogoNiveis);
   const xp = profile?.xp || 0;
   const streak = profile?.streak || 0;
   const coins = profile?.coins || 0;
@@ -147,6 +151,9 @@ export const MobileDrawer = ({ open, onClose }: MobileDrawerProps) => {
             </div>
             <div className="flex-1">
               <p className="font-semibold">{displayName}</p>
+              <p className="text-xs font-medium" style={{ color: rotuloNivel.color }}>
+                {rotuloNivel.name}
+              </p>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Flame className="w-4 h-4 text-streak streak-fire" />
                 <span>{streak} dias de streak</span>
