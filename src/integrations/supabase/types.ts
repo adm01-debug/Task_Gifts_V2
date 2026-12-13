@@ -2388,6 +2388,7 @@ export type Database = {
           description: string | null
           id: string
           is_public: boolean
+          reward_granted_at: string | null
           title: string
           user_id: string
           xp_reward: number
@@ -2402,6 +2403,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_public?: boolean
+          reward_granted_at?: string | null
           title: string
           user_id: string
           xp_reward?: number
@@ -2416,6 +2418,7 @@ export type Database = {
           description?: string | null
           id?: string
           is_public?: boolean
+          reward_granted_at?: string | null
           title?: string
           user_id?: string
           xp_reward?: number
@@ -11618,6 +11621,10 @@ export type Database = {
       }
       advance_seasonal_challenge: {
         Args: { p_challenge_id: string; p_increment?: number }
+        Returns: Json
+      }
+      claim_celebration_reward: {
+        Args: { p_celebration_id: string }
         Returns: Json
       }
       claim_mission_reward: {

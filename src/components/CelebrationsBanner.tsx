@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useCelebrations } from "@/hooks/useCelebrations";
+import { useAuth } from "@/hooks/useAuth";
 import { Cake, Award, PartyPopper } from "lucide-react";
 import { useState } from "react";
 import { CloseButton } from "@/components/ui/close-button";
+import { Button } from "@/components/ui/button";
 
 const DISMISSED_STORAGE_KEY = "celebrations-banner-dismissed";
 
@@ -48,7 +50,8 @@ const CELEBRATION_COLORS: Record<string, string> = {
 };
 
 export function CelebrationsBanner() {
-  const { todayCelebrations } = useCelebrations();
+  const { todayCelebrations, claimReward, isClaimingReward } = useCelebrations();
+  const { user } = useAuth();
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(() =>
     lerDismissidosPersistidos(),
   );
@@ -106,6 +109,21 @@ export function CelebrationsBanner() {
                   <span>•</span>
                   <span>+{celebration.coin_reward} Coins</span>
                 </div>
+                {celebration.user_id === user?.id && (
+                  celebration.reward_granted_at ? (
+                    <p className="text-caption mt-1 text-white/80">Prêmio já creditado</p>
+                  ) : (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="mt-2"
+                      disabled={isClaimingReward}
+                      onClick={() => claimReward(celebration.id)}
+                    >
+                      Resgatar prêmio
+                    </Button>
+                  )
+                )}
               </div>
 
               <CloseButton onClick={() => handleDismiss(celebration.id)} className="rounded-full hover:bg-white/20" />

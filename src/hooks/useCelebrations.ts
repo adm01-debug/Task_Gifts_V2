@@ -43,6 +43,25 @@ export function useCelebrations() {
   });
   const { mutate: gerarCelebracoesDoAno } = generateAnnualMutation;
 
+  const claimRewardMutation = useMutation({
+    mutationFn: (celebrationId: string) => celebrationsService.claimCelebrationReward(celebrationId),
+    onSuccess: (resultado) => {
+      queryClient.invalidateQueries({ queryKey: ["celebrations"] });
+      if (resultado.status === "creditado") {
+        toast({ title: `+${resultado.xp} XP e +${resultado.coins} Coins creditados!` });
+      } else if (resultado.status === "ja_creditado") {
+        toast({ title: "Prêmio já creditado" });
+      } else if (resultado.status === "sem_premio") {
+        toast({ title: "Esta celebração não paga prêmio" });
+      } else {
+        toast({ title: "Não foi possível resgatar o prêmio", variant: "destructive" });
+      }
+    },
+    onError: () => {
+      toast({ title: "Erro ao resgatar o prêmio", variant: "destructive" });
+    },
+  });
+
   // Aniversário e tempo de casa do ano corrente não tinham gatilho: dependiam de
   // alguém abrir o painel de admin. Aqui cada sessão garante o próprio ano uma vez.
   useEffect(() => {
@@ -60,5 +79,7 @@ export function useCelebrations() {
     isCreating: createCelebrationMutation.isPending,
     generateAnnualCelebrations: generateAnnualMutation.mutate,
     isGenerating: generateAnnualMutation.isPending,
+    claimReward: claimRewardMutation.mutate,
+    isClaimingReward: claimRewardMutation.isPending,
   };
 }
