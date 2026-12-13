@@ -1,5 +1,5 @@
 ﻿import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 // O cmdk usa scrollIntoView, ausente no jsdom.
 Element.prototype.scrollIntoView = vi.fn();
@@ -98,8 +98,14 @@ describe("etapa 173 — escopo da busca", () => {
   });
 
   it("buscar 'fone' acha a recompensa da loja e abre o item", async () => {
-    const user = await buscar("fone");
-    await user.click(await screen.findByText("Fone Bluetooth", {}, { timeout: 2000 }));
-    expect(navegar).toHaveBeenCalledWith("/loja?reward=r-1");
+    await buscar("fone");
+    // O cmdk re-renderiza a lista quando as consultas da busca terminam. Um
+    // click com pointer events (userEvent) pode cair num no ja substituido
+    // entre o pointerdown e o click, e o handler nao dispara: era a origem da
+    // falha intermitente da CI. fireEvent.click e sincrono e borbulha do texto
+    // para o CommandItem no mesmo tick; o waitFor cobre o navigate agendado
+    // pelo useViewTransition quando existe View Transition.
+    fireEvent.click(await screen.findByText("Fone Bluetooth", {}, { timeout: 2000 }));
+    await waitFor(() => expect(navegar).toHaveBeenCalledWith("/loja?reward=r-1"));
   });
 });
