@@ -107,9 +107,11 @@ Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em
 
 - **Placar do quiz saiu do cliente** — `quizService.saveScore` gravava `score`/`correct_answers`/
   `total_questions` calculados no navegador, protegido só pela policy `auth.uid() = user_id`. A RPC
-  `quiz_registrar_score` (`20261273000000_placar_do_quiz_no_servidor.sql`) deriva o placar de
+  `quiz_registrar_score` (`20261282000000_placar_do_quiz_no_servidor.sql`) deriva o placar de
   `quiz_answers` (magic com bônus de sequência, millionaire com a escada de prêmios) e o
   INSERT/UPDATE/DELETE de `quiz_scores` foi revogado. PR #858 — **aberta**: é migration, regra 8.
+  Nota de sequência: a migration nasceu como `20261273` e foi renumerada para `20261282` porque a
+  `20261273` da #843 (badge) nasceu depois e a guarda `check-migration-drift` recusa versão duplicada.
 - **`PARSE_ERROR` da cobertura fechado** — `supabase/functions/*/index.ts` saiu do `coverage.include`
   (entrypoints Deno, testados por `deno test`, não pelo vitest). Avisos `Failed to parse` 9 → 0;
   cobertura 49.79/43.11/39.32/50.84 → 50.83/43.90/39.56/51.97; thresholds 22/20/14/22 → 46/40/35/47.
