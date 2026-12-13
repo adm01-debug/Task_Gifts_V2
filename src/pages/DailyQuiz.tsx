@@ -90,16 +90,10 @@ export default function DailyQuiz() {
     return transformToMillionaireQuestions(millionaireDbQuestions).slice(0, 8);
   }, [millionaireDbQuestions]);
 
-  const handleMagicComplete = (score: number, totalPoints: number, correctAnswers: number) => {
+  const handleMagicComplete = () => {
     saveScore.mutate({
       quiz_type: 'magic_cards',
-      score,
-      correct_answers: correctAnswers,
-      total_questions: magicQuestions.length,
-      // totalPoints = soma dos pontos base das questões respondidas corretamente.
-      // streak_bonus = pontos extras acumulados por sequências de acertos.
-      // Clamp em 0 evita valor negativo quando nenhum streak ocorreu.
-      streak_bonus: Math.max(0, score - totalPoints),
+      question_ids: magicQuestions.map(q => q.id),
     }, {
       onSuccess: () => {
         toast.success("Pontuação salva no ranking!");
@@ -110,12 +104,10 @@ export default function DailyQuiz() {
     });
   };
 
-  const handleMillionaireComplete = (level: number, prize: number) => {
+  const handleMillionaireComplete = () => {
     saveScore.mutate({
       quiz_type: 'millionaire',
-      score: prize,
-      correct_answers: level,
-      total_questions: millionaireQuestions.length,
+      question_ids: millionaireQuestions.map(q => q.id),
     }, {
       onSuccess: () => {
         toast.success("Pontuação salva no ranking!");

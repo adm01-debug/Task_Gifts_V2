@@ -14,11 +14,14 @@
 > - **4 módulos/hooks deixaram de ser órfãos** e foram religados depois da auditoria: `useClimateSurveys`
 >   (3 telas de clima), `useViewTransition` (busca global + voltar), `predictiveFeedbackService`
 >   (`PersonalStats`/`SinalDeEngajamento`), `xpBalancingService` (`SaudeDaEconomia`).
-> - **Vereditos que continuam ABERTOS** e foram confirmados no código atual: N+1 de `highPotentialService`
->   (`:415`, até ~800 round-trips), `quizService.saveScore` aceitando resultado do cliente,
->   RBAC duplicado (`permissionsService` × `rbacService`), fail-open do pwned-passwords
->   (`authValidations.ts:162-165`), inversão de camada `lib → services` e os motores-espelho sem paridade
->   automática com o SQL.
+> - **Vereditos que continuam ABERTOS** e foram confirmados no código atual: RBAC duplicado
+>   (`permissionsService` é `rbacService` — as duas telas coexistem em `PermissionsAdmin.tsx:157,161`),
+>   fail-open do pwned-passwords (`authValidations.ts:162-165`, só no cadastro), inversão de camada
+>   `lib → services` e os motores-espelho sem paridade automática com o SQL.
+> - **Fechados depois desta revalidação**: o N+1 de `highPotentialService` virou lote
+>   (`getUserMetricsBatch`, `:189`) e o placar do quiz saiu do cliente — `quizService.saveScore` agora chama
+>   a RPC `quiz_registrar_score` (`20261282000000_placar_do_quiz_no_servidor.sql`), que deriva acertos e pontos
+>   de `quiz_answers`; o INSERT direto em `quiz_scores` foi revogado.
 
 > Documento de detalhe — 129 hooks, 96 services, 106 módulos de lib.
 > Evidência em `arquivo:linha`. Correções da Fase D em `ESTADO_ATUAL.md` e `04-dados-e-runtime.md`.

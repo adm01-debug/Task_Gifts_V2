@@ -2,10 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { quizService } from "@/services/quizService";
 
 const h = vi.hoisted(() => {
-  const state: any = {
-    user: { id: "u1" } as any,
+  type Chamada = { op: string; args: any[]; tabela: string };
+  const state: { user: any; filas: Map<string, any[]>; calls: Chamada[] } = {
+    user: { id: "u1" },
     filas: new Map<string, any[]>(),
-    calls: [] as any[],
+    calls: [],
   };
   const proxima = (t: string) => {
     const f = state.filas.get(t);
@@ -24,12 +25,17 @@ const h = vi.hoisted(() => {
     state,
     from: (t: string) => builder(t),
     getUser: () => Promise.resolve({ data: { user: state.user } }),
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      state.calls.push({ op: "rpc", args: [fn, args], tabela: fn });
+      return proxima(`rpc:${fn}`);
+    },
+    setRpc: (fn: string, r: { data: unknown; error: unknown }) => state.filas.set(`rpc:${fn}`, [r]),
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
     tabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from, auth: { getUser: h.getUser } } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from, rpc: h.rpc, auth: { getUser: h.getUser } } }));
 vi.mock("@/lib/diaLocal", () => ({ diaLocal: () => "2026-12-08" }));
 
 beforeEach(() => {
@@ -39,47 +45,36 @@ beforeEach(() => {
 });
 
 describe("quizService — salvar pontuação", () => {
-  it("grava a jogada do dia sem sessão expirada", async () => {
-    h.ler("quiz_scores", { data: { id: "s1", score: 90 }, error: null });
+  it("pede o placar ao servidor em vez de gravar escolha do cliente", async () => {
+    h.setRpc("quiz_registrar_score", { data: { id: "s1", score: 90 }, error: null });
 
     const r = await quizService.saveScore({
-      quiz_type: "daily", score: 90, correct_answers: 9, total_questions: 10,
+      quiz_type: "magic_cards", question_ids: ["q1", "q2", "q3"],
     });
 
     expect(r?.score).toBe(90);
-    expect(h.tabela("quiz_scores").find((c: any) => c.op === "insert").args[0]).toEqual({
-      user_id: "u1", quiz_type: "daily", score: 90, correct_answers: 9,
-      total_questions: 10, streak_bonus: 0, time_bonus: 0, played_at: "2026-12-08",
-    });
-  });
-
-  it("mantém os bônus informados", async () => {
-    h.ler("quiz_scores", { data: { id: "s1" }, error: null });
-
-    await quizService.saveScore({
-      quiz_type: "daily", score: 120, correct_answers: 10, total_questions: 10,
-      streak_bonus: 20, time_bonus: 10,
-    });
-
-    const payload = h.tabela("quiz_scores").find((c: any) => c.op === "insert").args[0];
-    expect(payload.streak_bonus).toBe(20);
-    expect(payload.time_bonus).toBe(10);
+    expect(h.state.calls.find((c) => c.op === "rpc")!.args).toEqual([
+      "quiz_registrar_score",
+      { p_quiz_type: "magic_cards", p_question_ids: ["q1", "q2", "q3"] },
+    ]);
+    // O navegador nao escreve mais em quiz_scores direto: o placar vem da RPC.
+    expect(h.tabela("quiz_scores")).toHaveLength(0);
   });
 
   it("sem usuário logado falha em vez de fingir sucesso", async () => {
     h.state.user = null;
 
     await expect(quizService.saveScore({
-      quiz_type: "daily", score: 1, correct_answers: 1, total_questions: 1,
+      quiz_type: "millionaire", question_ids: ["q1"],
     })).rejects.toThrow("Sessão expirada. Entre novamente para salvar a pontuação.");
-    expect(h.tabela("quiz_scores")).toHaveLength(0);
+    expect(h.state.calls.filter((c) => c.op === "rpc")).toHaveLength(0);
   });
 
   it("erro do banco propaga", async () => {
-    h.ler("quiz_scores", { data: null, error: new Error("offline") });
+    h.setRpc("quiz_registrar_score", { data: null, error: new Error("offline") });
 
     await expect(quizService.saveScore({
-      quiz_type: "daily", score: 1, correct_answers: 1, total_questions: 1,
+      quiz_type: "magic_cards", question_ids: ["q1"],
     })).rejects.toThrow("offline");
   });
 });
@@ -111,12 +106,12 @@ describe("quizService — ranking do dia", () => {
   it("filtra pela data pedida ou pelo dia local", async () => {
     h.ler("quiz_scores", { data: [], error: null });
     await quizService.getDailyRanking("2026-01-01");
-    expect(h.tabela("quiz_scores").find((c: any) => c.op === "eq").args).toEqual(["played_at", "2026-01-01"]);
+    expect(h.tabela("quiz_scores").find((c: any) => c.op === "eq")!.args).toEqual(["played_at", "2026-01-01"]);
 
     h.state.calls.length = 0;
     h.ler("quiz_scores", { data: [], error: null });
     await quizService.getDailyRanking();
-    expect(h.tabela("quiz_scores").find((c: any) => c.op === "eq").args).toEqual(["played_at", "2026-12-08"]);
+    expect(h.tabela("quiz_scores").find((c: any) => c.op === "eq")!.args).toEqual(["played_at", "2026-12-08"]);
   });
 
   it("perfil ausente aparece como Usuário", async () => {
@@ -180,7 +175,7 @@ describe("quizService — jogadas do dia do usuário", () => {
       ["user_id", "u1"],
       ["played_at", "2026-12-08"],
     ]);
-    expect(c.find((x: any) => x.op === "order").args).toEqual(["created_at", { ascending: false }]);
+    expect(c.find((x: any) => x.op === "order")!.args).toEqual(["created_at", { ascending: false }]);
   });
 
   it("sem sessão devolve [] e não consulta", async () => {

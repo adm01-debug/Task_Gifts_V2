@@ -12896,6 +12896,10 @@ export type Database = {
         Args: { p_option_id?: string | null; p_question_id: string; p_time_spent_ms?: number }
         Returns: Database["public"]["Tables"]["quiz_answers"]["Row"]
       }
+      quiz_registrar_score: {
+        Args: { p_question_ids: string[]; p_quiz_type: string }
+        Returns: Database["public"]["Tables"]["quiz_scores"]["Row"]
+      }
       raise_lucky_wheel_window_alerts: {
         Args: {
           p_coins_per_spin_budget?: number
