@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56c7642fc3ba4b5e06d6186fe5f4f009e2cda6cd` (2026-12-13T08:26:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c5f74f18dec58491de27daf6c34c0f3d84fd27d8` (2026-12-13T09:44:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2299 |
 | arquivos_codigo | 1766 |
-| linhas_codigo | 308374 |
+| linhas_codigo | 308342 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -304,20 +304,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14773 nós · 38940 arestas · 1062 comunidades · grafo do commit `56c7642f`
-- comunidades maiores: card.tsx (328), cn (257), vitest (218), Profile.tsx (199), utils.ts (187), lucide-react (169), react (160), select.tsx (154), @tanstack/react-query (136), ManagerDashboard.tsx (123), AdminPanel.tsx (113), NotificationCenter.tsx (107)
+- 14771 nós · 38936 arestas · 1051 comunidades · grafo do commit `c5f74f18`
+- comunidades maiores: lucide-react (434), button.tsx (304), vitest (210), skeleton.tsx (204), AdminPanel.tsx (165), date-fns (146), react-router-dom (142), cn (139), profilesService.ts (137), @testing-library/react (111), react (108), @testing-library/user-event (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/estado/02-componentes.md (59)
+- docs/estado/02-componentes.md (61)
 - docs/estado/03-hooks-services-lib.md (46)
 - docs/pendencias/_ordem.md (21)
 - src/integrations/supabase/types.ts (17)
 - docs/estado/09-validacao-e-errata.md (13)
 - docs/estado/06-integracoes.md (11)
+- docs/pendencias/06-orfaos-frontend-etapa-164.md (11)
 - docs/estado/05-edge-functions.md (10)
-- docs/pendencias/06-orfaos-frontend-etapa-164.md (10)
 - docs/estado/07-infra-ci-testes.md (9)
 - docs/estado/08-migrations.md (9)
 - package.json (9)
@@ -397,6 +397,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `c5f74f1` chore(telemetria): remove a duplicata morta TopOffenders (#852)
+- 2026-12-13 `d8b5ec2` docs(estado): revalida Gamificacao, RH/Gestao e UI/Seguranca linha a linha (#849)
+- 2026-12-13 `7b01be2` chore(docs): registra auditoria do RBAC, cores e metas do BI (#847)
 - 2026-12-13 `56c7642` chore(limpeza): remove imports mortos e liga o botao dos desafios de equipe (#846)
 - 2026-12-13 `c57b43c` feat(sre): registra chamadas a APIs externas para o error budget (#845)
 - 2026-12-13 `2078967` fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)
@@ -409,9 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `197a22f` fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)
 - 2026-12-13 `a523e38` feat(celebracao): premio do banner passa a ser creditado no servidor (#825)
 - 2026-12-13 `5e47e16` fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)
-- 2026-12-13 `a26e675` docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)
-- 2026-12-13 `fca35da` feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)
-- 2026-12-13 `e7c3ee9` docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

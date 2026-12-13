@@ -1001,11 +1001,10 @@
   {
    "arquivo": "src/components/admin/telemetry/TelemetryTable.tsx",
    "exports": [
-    "TelemetryTable",
-    "TopOffenders"
+    "TelemetryTable"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 68,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],

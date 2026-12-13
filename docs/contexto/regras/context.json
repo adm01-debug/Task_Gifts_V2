@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56c7642fc3ba4b5e06d6186fe5f4f009e2cda6cd",
+  "sha": "c5f74f18dec58491de27daf6c34c0f3d84fd27d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 11:40 UTC",
+  "generated_at": "2026-12-13 12:54 UTC",
   "files_total": 2312,
   "code_files": 2173,
-  "code_lines": 365068
+  "code_lines": 365036
  },
  "version": "1.3.2",
- "facts_hash": "903c0a48ec85cd79",
+ "facts_hash": "abcf355a4b120bba",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -59337,7 +59337,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89337,
+   "lines": 89305,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -158399,10 +158399,9 @@
   },
   "src/components/admin/telemetry/TelemetryTable.tsx": {
    "path": "src/components/admin/telemetry/TelemetryTable.tsx",
-   "lines": 100,
+   "lines": 68,
    "exports": [
-    "function TelemetryTable",
-    "function TopOffenders"
+    "function TelemetryTable"
    ]
   },
   "src/components/admin/telemetry/TopOffendersCard.tsx": {
@@ -202279,10 +202278,38 @@
   }
  },
  "git": {
-  "sha": "56c7642fc3ba4b5e06d6186fe5f4f009e2cda6cd",
+  "sha": "c5f74f18dec58491de27daf6c34c0f3d84fd27d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c5f74f1",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(telemetria): remove a duplicata morta TopOffenders (#852)",
+    "files": [
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "src/components/admin/telemetry/TelemetryTable.tsx"
+    ]
+   },
+   {
+    "sha": "d8b5ec2",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): revalida Gamificacao, RH/Gestao e UI/Seguranca linha a linha (#849)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
+   {
+    "sha": "7b01be2",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra auditoria do RBAC, cores e metas do BI (#847)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
    {
     "sha": "56c7642",
     "date": "2026-12-13",
@@ -202575,40 +202602,20 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "85d6f88",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
-   },
-   {
-    "sha": "3707a08",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)",
-    "files": [
-     "docs/pendencias/13-caminho-de-security-alerts.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "9551614",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): prove que a allowlist do bundle publicado inclui admin-alerts (#815)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    6
+    5
+   ],
+   [
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    4
+   ],
+   [
+    "docs/estado/02-componentes.md",
+    3
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -202620,14 +202627,6 @@
    ],
    [
     "docs/pendencias/15-backend-sem-ui.md",
-    3
-   ],
-   [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
-   ],
-   [
-    "docs/estado/02-componentes.md",
     3
    ],
    [
@@ -202645,6 +202644,10 @@
    [
     "docs/estado/05-edge-functions.md",
     2
+   ],
+   [
+    "src/components/admin/telemetry/TelemetryTable.tsx",
+    1
    ],
    [
     "src/components/TeamChallenges.tsx",
@@ -202680,10 +202683,6 @@
    ],
    [
     "supabase/functions/generate-quiz-questions/index.ts",
-    1
-   ],
-   [
-    "docs/estado/08-migrations.md",
     1
    ]
   ]

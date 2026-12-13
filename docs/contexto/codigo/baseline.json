@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56c7642fc3ba4b5e06d6186fe5f4f009e2cda6cd",
+  "commit": "c5f74f18dec58491de27daf6c34c0f3d84fd27d8",
   "branch": "main",
-  "data_commit": "2026-12-13T08:26:05-03:00",
+  "data_commit": "2026-12-13T09:44:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c5f74f1",
+    "data": "2026-12-13",
+    "assunto": "chore(telemetria): remove a duplicata morta TopOffenders (#852)"
+   },
+   {
+    "sha": "d8b5ec2",
+    "data": "2026-12-13",
+    "assunto": "docs(estado): revalida Gamificacao, RH/Gestao e UI/Seguranca linha a linha (#849)"
+   },
+   {
+    "sha": "7b01be2",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): registra auditoria do RBAC, cores e metas do BI (#847)"
+   },
    {
     "sha": "56c7642",
     "data": "2026-12-13",
@@ -116,28 +131,13 @@
     "sha": "50014bb",
     "data": "2026-12-13",
     "assunto": "docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)"
-   },
-   {
-    "sha": "9faacd0",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)"
-   },
-   {
-    "sha": "474a61f",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)"
-   },
-   {
-    "sha": "c7173a6",
-    "data": "2026-12-13",
-    "assunto": "feat(guerra): seletor de departamentos mostra efetivo real (#819)"
    }
   ],
   "arquivos_mudados_7d": 2335,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 59
+    "mudancas": 61
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -222,11 +222,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 10
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 10
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2299,
   "arquivos_codigo": 1766,
-  "linhas_codigo": 308374,
+  "linhas_codigo": 308342,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89337
+   "linhas": 89305
   },
   "src/constants": {
    "arquivos": 1,
