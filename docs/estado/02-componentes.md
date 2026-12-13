@@ -1104,3 +1104,35 @@ Contagens reais lidas do banco de produção (`eidsaqymojyuhprobfpn`), usadas pa
 | `campaign_teams`, `engagement_answers`, `wager_entries` | 0 | gamificação social sem uso |
 | `ip_whitelist` | 0 | `verify-ip` responde `allowed:true, reason:whitelist_empty` |
 | `api_request_logs` | **0** | **ganhou produtor em 2026-12-13** (PR #845): `_shared/apiMetrics.ts` expõe `fetchComMetrica(url, init)` — mesmo contrato de `fetch`, mede duração e grava `endpoint`/`method`/`response_status`/`duration_ms` via REST com service role, em `EdgeRuntime.waitUntil`. Instrumentadas as 6 edges que chamam API externa: `ai-coach` (2 chamadas), `generate-quiz-questions`, `detect-new-device` (Resend), `churn-prediction`, `reward-approval-review`, `ai-course-builder`. Falha de rede grava `response_status = 0`. Antes disso o card "API externa" do Error Budget lia a tabela e mostrava "Sem dados" para sempre |
+---
+
+## Revalidação linha a linha — 2026-12-14 (fila de auditoria, item 3)
+
+Seções "Gamificação", "RH e Gestão" e "UI, Segurança, Auth e Mobile" foram reconferidas contra o código no
+commit da `main` de 2026-12-14, linha a linha, porque eram as últimas sem revisão após a rodada de 2026-12-11.
+
+### Gamificação — o que continua valendo
+
+- **`quiz/QuestionFormDialog.tsx`** — a linha `<SelectItem value="">` descrita na tabela **não existe mais**
+  (`QuestionFormDialog.tsx:165-169` usa a sentinela `ALL_DEPARTMENTS`, convertida para `''` no `onValueChange`,
+  o padrão do Radix 2.2.5). O "BUG" da coluna "O que falta" está corrigido; a classificação "⚠" da tabela
+  continua correta por outro motivo (volume de uso), não por crash.
+- **`quiz/MillionaireHelpers.tsx:12`** — `PRIZE_LADDER` segue hardcoded (`[100 … 1.000.000]`). O filtro
+  `quizTypes` de `quizService.getDailyRanking` protege o ranking diário; a escada continua sem tabela de
+  configuração. Sem mudança de status.
+- **`achievements/AchievementGrid`** — `borderGlow` é campo de tipo (`:21`) e valor real das configurações
+  (`:30`, `:39`); `:135` não gera mais cor CSS inválida. Corrigido, como registrado.
+- **`board/BoardTileRow.tsx:29`** e `auction/AuctionAdminForm` usam a sentinela `__none__` / documentada —
+  confirmado que nenhum `<SelectItem value="">` sobrou no núcleo de gamificação:
+  `grep -rn 'SelectItem value=""' src/` → **0 ocorrencias em codigo** (a unica e o comentario de
+  regressao em `src/test/questionFormDialogDepartamento.test.tsx:6`, que documenta o bug).
+- **Componentes de gamificação em `ui/` sem consumidor** — `ui/daily-challenges.tsx` (343 l),
+  `ui/power-ups.tsx` (321 l) e `ui/team-challenges.tsx` (288 l) continuam sem importador. O que existe no
+  dashboard é `components/TeamChallenges.tsx` + `data-tour="daily-challenges"` (atributo de tour, não o
+  componente). Não é trabalho perdido: são telas alternativas da mesma funcionalidade, já ligadas por
+  `TeamChallenges.tsx`; ficam como biblioteca não adotada.
+
+### Veredito
+
+Nenhum trabalho parcial novo na seção. As três pendências reais de gamificação são de **dado** (volume zero
+em leilões/palpite/torneio/etc., já listadas em "Features dormentes"), não de código.
