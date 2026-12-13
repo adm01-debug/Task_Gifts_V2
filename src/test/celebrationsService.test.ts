@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => {
-  const state: any = { user: { id: "u1" } as any, filas: new Map<string, any[]>(), calls: [] as any[], rpcResultado: { data: null as any, error: null as any } };
+  const state: any = { user: { id: "u1" } as any, filas: new Map<string, any[]>(), calls: [] as any[], rpcResultado: { data: null, error: null } };
   const proxima = (t: string) => {
     const f = state.filas.get(t);
     if (f && f.length > 0) return f.shift();
@@ -19,7 +19,7 @@ const h = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
-    rpc: (nome: string, args: any) => {
+    rpc: (nome: string, args: unknown) => {
       state.calls.push({ op: "rpc", args: [nome, args], tabela: "rpc" });
       return Promise.resolve(state.rpcResultado);
     },
@@ -300,7 +300,7 @@ describe("celebrationsService ? premio da celebracao", () => {
 
     const r = await celebrationsService.claimCelebrationReward("c1");
 
-    expect(h.state.calls.find((c: any) => c.op === "rpc").args).toEqual([
+    expect(h.state.calls.find((c: { op: string; args: unknown }) => c.op === "rpc").args).toEqual([
       "claim_celebration_reward",
       { p_celebration_id: "c1" },
     ]);

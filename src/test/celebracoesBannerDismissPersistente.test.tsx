@@ -3,7 +3,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { afterEach } from "vitest";
 import { CelebrationsBanner } from "@/components/CelebrationsBanner";
 
-let todayCelebrations = [
+let todayCelebrations: Array<Record<string, unknown>> = [
   {
     id: "c1",
     celebration_type: "birthday",
@@ -72,7 +72,7 @@ describe("CelebrationsBanner - resgate do premio", () => {
         coin_reward: 25,
         reward_granted_at: null,
         ...extra,
-      } as any,
+      },
     ];
   };
 
