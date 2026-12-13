@@ -101,3 +101,13 @@ do dono. Nada deste backlog segue como divida de codigo.
 Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em produção —
 `ultimo_acesso_registrado`, `credito_junto_do_fato_missao_e_ponto`, `quiz_options_sem_gabarito_aberto`,
 `quiz_resposta_no_servidor` e `duelo_semanal_no_servidor`. Ledger 369 registros = 369 arquivos, 0 pendentes.
+
+
+## Referencias de branch (para nao reabrir em varredura futura)
+
+- `origin/contexto` e a trilha do bot de contexto (workflow "Contexto para agentes de IA (de hora em
+  hora)"): ele commita snapshots na propria branch. Nao e trabalho de agente a recuperar, nao tem PR e
+  nao precisa ser mergeada.
+- `origin-arquivo/vigia/...` (349 refs) sao espelhos de resgate do vigia diario, que copia repositorios
+  fora do lugar para `refs/arquivo/`. Aparecem em `git branch -r --no-merged` como ruido; nao sao
+  branches de trabalho.
