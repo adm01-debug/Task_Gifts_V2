@@ -4,6 +4,7 @@ import {
   aplicarLimiteDeTaxa,
   RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 
 
@@ -179,7 +180,7 @@ ${JSON.stringify(userMetrics, null, 2)}
 
 Retorne apenas colaboradores com risco médio ou alto no formato JSON.`;
 
-    const aiResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const aiResponse = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
             Authorization: `Bearer ${OPENROUTER_API_KEY}`,
