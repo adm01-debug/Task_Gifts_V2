@@ -100,7 +100,63 @@ O que era trabalho parcial de verdade: `PermissionsManager` salvava cada switch 
 `assignPermission`/`removePermission` isolado, sem transação — a RPC atômica criada para o
 `RolePermissionsManager` ficava sem uso nessa aba. Agora as duas abas mandam o **conjunto final**
 via `rbac_set_role_permissions`, com rollback visual e aviso de erro quando a RPC falha
-(`src/test/permissionsManagerRpcAtomica.test.tsx`).
+(`src/test/permissionsManagerToggleRevert.test.tsx`, reescrito para o caminho da RPC).
 
 A consolidação das duas abas numa só é decisão de produto (a aba 2 é mais rápida para
 ajustes pontuais; a aba 1 mostra o diff do conjunto inteiro) e não foi feita.
+
+## Componentes sem nenhuma referencia (2026-12-13)
+
+Varredura de **504** arquivos `.ts/.tsx` em `src/components`: 6 nao sao importados por nada.
+
+| Arquivo | Linhas | Veredito |
+| --- | --- | --- |
+| `ui/daily-challenges.tsx` | 343 | substituido por `components/DailyQuests.tsx` (em uso no dashboard) |
+| `ui/weekly-goals-tracker.tsx` | 292 | substituido por `components/WeeklyChallengeCard.tsx` + `components/goals/GoalCard.tsx` (ambos em uso) |
+| `ui/team-challenges.tsx` | ~330 | substituido por `components/TeamChallenges.tsx` (em uso em `DashboardLeftColumn`) |
+| `ui/micro-quest-card.tsx` | ~300 | substituido por `components/manager/QuestsList` / `QuestCard` / `components/DailyQuests.tsx` (em uso) |
+| `ui/power-ups.tsx` | ~350 | **sem equivalente e sem backend**: nenhuma tabela, RPC ou regra de negocio de power-up existe |
+| `ui/carousel.tsx` | 224 | boilerplate shadcn/embla, nunca adotado |
+
+Os quatro primeiros sao prototipos apresentacionais (so props, sem fetch) que foram superados pelas
+versoes integradas ? a funcionalidade **vive** nas telas atuais, nada se perdeu.
+
+`power-ups.tsx` e o unico caso de funcionalidade sem lastro: monta uma loja de multiplicadores de XP
+com duracao e custo em moedas, mas **nao existe motor de power-up** no banco (nenhuma tabela, nenhuma
+RPC). Ligar isso criaria regra de negocio nova e mexeria na economia do jogo ? decisao de produto, nao
+de codigo. Fica intacto e registrado.
+
+`carousel.tsx` e boilerplate; inofensivo. Nenhum arquivo foi apagado (zero churn).
+
+Confirmacao de backend: busca por tabela/RPC com `power`, `team_challenge`, `daily_challenge` ou
+`weekly_goal` em `public` devolveu 0 objetos correspondentes.
+
+### Varredura ampla de `src/` (1641 arquivos)
+
+Import estatico cruzado em todo `src/`: 23 arquivos sem importador. Classificacao:
+
+| Grupo | Arquivos | Situacao |
+| --- | --- | --- |
+| Rotas carregadas por nome | `pages/SalesCampaigns`, `pages/SalesCampaignDetail`, `pages/WebhookSubscriptionDetail` | **falso orfao** ? `App.tsx:51` monta `import(\`./pages/${pagina}.tsx\`)` por string; as rotas `/campanhas`, `/campanhas/:id` e `/admin/webhooks/:id` existem em `App.tsx:346,349,344` |
+| Boilerplate shadcn | `ui/aspect-ratio`, `ui/carousel`, `ui/context-menu`, `ui/hover-card`, `ui/menubar`, `ui/navigation-menu`, `ui/sidebar`, `ui/toast` | inofensivo |
+| Prototipos de gamificacao | os 5 da secao anterior | superados, ver acima |
+| Scaffold de template | `utils/formatters.ts`, `utils/validators.ts`, `constants/texts.ts` | nunca adotado |
+| Barrels | `components/security/index.ts`, `components/shop-admin/index.ts` | conveniencia; todos os componentes que reexportam tem importador direto |
+| Infra de teste | `test/setup.ts`, `test/stubs/pwaRegister.ts` | carregados por `vitest.config`, nao por import |
+
+`utils/formatters.ts` e `utils/validators.ts` sao duplicatas de coisas que existem em uso:
+`formatRelativeTime` vive tambem em `src/hooks/useI18n.ts:83` (com traducao) e a senha e validada
+por `strongPasswordSchema` em `src/lib/validations.ts:78` ? o schema ativo e **mais rigoroso** que
+`isStrongPassword` (8 chars + letra + numero). Nada a portar.
+
+`constants/texts.ts` tem uma tagline de template (`"Melhor que o Figma"`) que nunca chegou a tela ?
+
+### Mutações do `usePermissions` sem consumidor
+
+`src/hooks/usePermissions.ts:34-59` expoe `assignPermission`, `removePermission` e `assignRole`, que
+escrevem direto em `role_permissions` / `user_roles`. Nenhum dos 4 consumidores do hook usa essas
+mutacoes (todos usam so leitura e `getRolePermissions`). A escrita real de RBAC passa por
+`rbac_set_role_permissions` / `rbac_set_user_roles`. As tres funcoes ficam como porta lateral dormente:
+hoje **nao** sao brecha (as policies exigem `has_role(auth.uid(),'admin')`), mas sao uma segunda via de
+escrita que um ajuste de tela futuro pode reativar sem revisao. Mantidas e registradas; remover muda a
+API publica do hook sem ganho de seguranca imediato.
