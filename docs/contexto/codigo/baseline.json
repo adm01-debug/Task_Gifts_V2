@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7faf9573980f9c85e791d2eee056fd551d63d81b",
+  "commit": "f023ceeb7a2ae149e849de8762064e3eb4297a74",
   "branch": "main",
-  "data_commit": "2026-12-13T06:30:53-03:00",
+  "data_commit": "2026-12-13T07:01:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f023cee",
+    "data": "2026-12-13",
+    "assunto": "fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)"
+   },
+   {
+    "sha": "812b4f5",
+    "data": "2026-12-13",
+    "assunto": "fix(admin): barra de burn do Error Budget volta a ser visível (#840)"
+   },
+   {
+    "sha": "9be9d82",
+    "data": "2026-12-13",
+    "assunto": "docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)"
+   },
    {
     "sha": "7faf957",
     "data": "2026-12-13",
@@ -116,21 +131,6 @@
     "sha": "3707a08",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)"
-   },
-   {
-    "sha": "9551614",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): prove que a allowlist do bundle publicado inclui admin-alerts (#815)"
-   },
-   {
-    "sha": "59aebba",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): prova a execucao da RPC do quiz como usuario autenticado (#814)"
-   },
-   {
-    "sha": "e7d8481",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): teto de warnings do lint sobe para 1823 (#813)"
    }
   ],
   "arquivos_mudados_7d": 2332,
@@ -219,15 +219,15 @@
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 10
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 10
-   },
-   {
-    "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
@@ -282,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2296,
   "arquivos_codigo": 1764,
-  "linhas_codigo": 308052,
+  "linhas_codigo": 308094,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25719
+   "linhas": 25728
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -460,11 +460,11 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 234
+   "linhas": 253
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 71
+   "linhas": 85
   }
  },
  "maiores_arquivos": [
