@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): teto de warnings do lint sobe para 1823 (#813)",
+   "docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)",
    "fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)",
    "fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)",
-   "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)",
-   "fix(economia): credito do ponto e do resgate de missao na mesma transacao (#807)",
-   "fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)"
+   "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

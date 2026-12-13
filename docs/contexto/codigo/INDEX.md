@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53329f28b3e1ada86927f03433a032dba104beb6` (2026-12-12T23:38:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e7d84816c1fb8e4417c8ee49dbda06b45b875640` (2026-12-13T00:43:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1728), SQL (399), Markdown (72), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1728), SQL (399), Markdown (74), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2284 |
+| arquivos_total | 2286 |
 | arquivos_codigo | 1760 |
 | linhas_codigo | 307278 |
 | rotas | 92 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 607 |
 | workflows | 7 |
 | scripts | 51 |
-| docs_md | 72 |
+| docs_md | 74 |
 
 ## Onde ficam as coisas
 - telas: src/pages (81), src/components (2)
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14683 nós · 38762 arestas · 1052 comunidades · grafo do commit `53329f28`
-- comunidades maiores: vitest (242), card.tsx (210), cn (201), badge.tsx (177), select.tsx (161), Button (147), ref_node_fs (141), client.ts (133), Shop.tsx (123), react (122), formatNumber (122), react-router-dom (114)
+- 14697 nós · 38783 arestas · 1093 comunidades · grafo do commit `e7d84816`
+- comunidades maiores: lucide-react (351), button.tsx (228), select.tsx (212), vitest (195), client.ts (190), react (153), Checkins.tsx (139), cn (123), @testing-library/react (118), date-fns (117), loggingService.ts (110), App.tsx (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -313,10 +313,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/02-componentes.md (56)
 - docs/estado/03-hooks-services-lib.md (43)
 - src/integrations/supabase/types.ts (18)
-- docs/pendencias/_ordem.md (14)
+- docs/pendencias/_ordem.md (15)
 - docs/estado/09-validacao-e-errata.md (12)
+- package.json (12)
 - src/App.tsx (12)
-- package.json (11)
 - src/services/profilesService.ts (10)
 - docs/estado/07-infra-ci-testes.md (9)
 - src/services/missionsService.ts (9)
@@ -343,7 +343,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dev`: `vite`
 - `build`: `node scripts/ci/check-supabase-env.mjs && vite build`
 - `build:dev`: `node scripts/ci/check-supabase-env.mjs && vite build --mode development`
-- `lint`: `eslint . --max-warnings 1820`
+- `lint`: `eslint . --max-warnings 1823`
 - `lint:a11y`: `node scripts/ci/check-botoes-icone.mjs`
 - `lint:copy`: `node scripts/ci/check-copy.mjs`
 - `typecheck`: `tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json`
@@ -393,10 +393,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/pendencias (15), docs/estado (11), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
+- subpastas de docs/: docs/pendencias (17), docs/estado (11), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-13 `e7d8481` fix(ci): teto de warnings do lint sobe para 1823 (#813)
+- 2026-12-13 `a8df017` docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)
 - 2026-12-12 `53329f2` fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)
 - 2026-12-12 `d5230fd` fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)
 - 2026-12-12 `55fc649` docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)
@@ -410,8 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `479189b` perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)
 - 2026-12-12 `887d307` perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)
 - 2026-12-12 `c976ec5` fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)
-- 2026-12-12 `301c4f4` docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)
-- 2026-12-12 `95c6b2d` chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

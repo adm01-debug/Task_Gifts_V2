@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53329f28b3e1ada86927f03433a032dba104beb6",
+  "commit": "e7d84816c1fb8e4417c8ee49dbda06b45b875640",
   "branch": "main",
-  "data_commit": "2026-12-12T23:38:21-03:00",
+  "data_commit": "2026-12-13T00:43:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e7d8481",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): teto de warnings do lint sobe para 1823 (#813)"
+   },
+   {
+    "sha": "a8df017",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)"
+   },
    {
     "sha": "53329f2",
     "data": "2026-12-12",
@@ -121,19 +131,9 @@
     "sha": "b171347",
     "data": "2026-12-12",
     "assunto": "docs(pendencias): triagem dos 29 itens do backlog herdado e errata (#786)"
-   },
-   {
-    "sha": "6d2e722",
-    "data": "2026-12-12",
-    "assunto": "fix(security): blocked_ips passa a bloquear de verdade, no gate e no brute force (#785)"
-   },
-   {
-    "sha": "89d7e48",
-    "data": "2026-12-12",
-    "assunto": "fix(db): migration de REVOKE anon usava versao ja ocupada e nunca rodou (#784)"
    }
   ],
-  "arquivos_mudados_7d": 2342,
+  "arquivos_mudados_7d": 2344,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -211,19 +211,19 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 12
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "src/App.tsx",
+    "mudancas": 12
    },
    {
     "arquivo": "src/services/profilesService.ts",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2284,
+  "arquivos_total": 2286,
   "arquivos_codigo": 1760,
   "linhas_codigo": 307278,
   "rotas": 92,
@@ -327,7 +327,7 @@
   "testes": 607,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 72
+  "docs_md": 74
  },
  "por_pasta": {
   "eslint.config.js": {

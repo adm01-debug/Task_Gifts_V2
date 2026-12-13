@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "53329f28b3e1ada86927f03433a032dba104beb6",
+  "sha": "e7d84816c1fb8e4417c8ee49dbda06b45b875640",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 02:46 UTC",
-  "files_total": 2297,
+  "generated_at": "2026-12-13 04:06 UTC",
+  "files_total": 2299,
   "code_files": 2165,
   "code_lines": 363549
  },
  "version": "1.3.2",
- "facts_hash": "c64214708ce8b236",
+ "facts_hash": "7234cf462093c8b5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -100,7 +100,7 @@
    "dev": "vite",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
    "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
-   "lint": "eslint . --max-warnings 1820",
+   "lint": "eslint . --max-warnings 1823",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json",
@@ -201590,10 +201590,32 @@
   }
  },
  "git": {
-  "sha": "53329f28b3e1ada86927f03433a032dba104beb6",
+  "sha": "e7d84816c1fb8e4417c8ee49dbda06b45b875640",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e7d8481",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(ci): teto de warnings do lint sobe para 1823 (#813)",
+    "files": [
+     "package.json"
+    ]
+   },
+   {
+    "sha": "a8df017",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)",
+    "files": [
+     "docs/pendencias/08-credito-junto-do-fato.md",
+     "docs/pendencias/09-gabarito-do-quiz-fechado.md",
+     "docs/pendencias/11-duelo-semanal-sem-apuracao.md",
+     "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "53329f2",
     "date": "2026-12-12",
@@ -201946,24 +201968,6 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "b8cc70b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(db): corrige versao duplicada da migration de alerta de webhook (#780)",
-    "files": [
-     "supabase/migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql"
-    ]
-   },
-   {
-    "sha": "d1e04f8",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)",
-    "files": [
-     "supabase/migrations/20261261000000_revoga_anon_em_oraculo_e_log_geo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -201980,11 +201984,11 @@
     7
    ],
    [
-    "src/integrations/supabase/types.ts",
-    4
+    "docs/pendencias/_ordem.md",
+    5
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "src/integrations/supabase/types.ts",
     4
    ],
    [
@@ -202002,6 +202006,18 @@
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     3
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "docs/pendencias/08-credito-junto-do-fato.md",
+    2
+   ],
+   [
+    "docs/pendencias/09-gabarito-do-quiz-fechado.md",
+    2
    ],
    [
     "src/components/quiz/MillionaireQuiz.tsx",
@@ -202024,27 +202040,15 @@
     2
    ],
    [
+    "docs/pendencias/11-duelo-semanal-sem-apuracao.md",
+    1
+   ],
+   [
+    "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
+    1
+   ],
+   [
     "src/hooks/useWeeklyChallenge.ts",
-    1
-   ],
-   [
-    "src/services/weeklyChallengesService.ts",
-    1
-   ],
-   [
-    "src/test/clientUpdatePayloads.test.ts",
-    1
-   ],
-   [
-    "src/test/unit-legado/weeklyChallenge.test.tsx",
-    1
-   ],
-   [
-    "src/test/weeklyChallengesService.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
     1
    ]
   ]

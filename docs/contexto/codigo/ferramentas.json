@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1728)",
    "SQL (399)",
-   "Markdown (72)",
+   "Markdown (74)",
    "JavaScript (28)",
    "JSON (16)",
    "YAML (9)",
@@ -64,7 +64,7 @@
    "db:guard:test": "node --test scripts/ci/check-migration-drift.unit.mjs",
    "dev": "vite",
    "graph:setup": "bash scripts/graphify/setup.sh",
-   "lint": "eslint . --max-warnings 1820",
+   "lint": "eslint . --max-warnings 1823",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
@@ -472,7 +472,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 15
+   "arquivos_md": 17
   },
   {
    "pasta": "docs/estado",
