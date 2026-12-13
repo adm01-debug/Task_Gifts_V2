@@ -449,3 +449,162 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 
 PLANO-190: 4, 7, 8, 9, 11, 12, 14, 16, 17 (resgate e progresso no servidor) e 25–39 (P2).
 PLANO-200: 1, 2, 6, 9 e 10–200.
+
+## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
+
+Varredura das etapas do `docs/planos/PLANO-190-ETAPAS-FRONTEND.md` que ainda não tinham
+verificação registrada. Cada linha abaixo foi conferida **no código atual**, não no commit
+`6bde6fc` do plano — quando a etapa já estava cumprida por trabalho de outro agente, o
+registro é esse, e nada foi reimplementado.
+
+| Etapa | Estado | Evidência no código atual |
+| --- | --- | --- |
+| 25 — dia local no ponto | cumprida | `src/services/attendanceService.ts:8,126-134` usa `diaLocal`/`inicioDoDia`/`diaSeguinte` + `.limit(1)`; `:379-392` repete no `getTeamAttendance` |
+| 26/27 — 404 de negócio e retry de efeito colateral | cumpridas | `src/lib/requestId.ts:139-157` marca `retryable: false`; `:179-182` só desabilita a função quando o gateway respondeu 404 |
+| 28 — 401 de edge e PostgREST | cumprida | `src/lib/edgeErrors.ts:151` |
+| 29 — QueryClient sem retry de 4xx | cumprida | `src/components/Providers.tsx:40-55` (`retry` exclui 42501/PGRST301/PGRST116/23505 e 400/401/403/…/429) |
+| 30 — filtro nos canais realtime | cumprida | `src/hooks/useDuels.ts:36-45`, `src/hooks/useLeagues.ts:43-63` (canal por usuário/liga, `filter` por `league_id`) |
+| 32 — `Bearer undefined` | cumprida | `src/hooks/useAICoach.ts:93,181` e `src/components/manager/TeamCompetencyDashboard.tsx:77-80` |
+| 34 — logo com URL estável | cumprida | `src/services/organizationService.ts:38-46,105` (`assinarLogo` com validade curta) |
+| 37 — status do canal realtime | cumprida | `src/lib/realtimeStatus.ts` + `tratarStatusRealtime` em `src/hooks/useLeagues.ts:68`; regressão em `src/test/realtimeStatusReconexao.test.ts` |
+| 38 — sessão em memória nos serviços | cumprida nesta rodada (PR #805) | restavam quatro pontos de auditoria (BI e roleta); agora usam `usuarioDaSessao()`; regressão em `src/test/usuarioDaSessao38.test.ts` |
+| 39 — verify-ip duplicado | cumprida | `src/pages/Auth.tsx:50` |
+| 42 — contagem regressiva das ligas | cumprida | não há mais `3D 14H` literal em `src/` |
+| 43 — resgate sem saldo | cumprida | `src/components/shop/RewardCard.tsx:16` (estado de saldo carregando em vez de acusar falta) |
+| 44 — rota legada de compra | cumprida | `updatePurchaseStatus` não existe mais em `src/` |
+| 45 — `awaiting_second_approval` | cumprida | `src/components/shop/PurchaseHistory.tsx:20`, `src/services/purchaseGovernanceService.ts:40,116`, `src/hooks/usePurchaseGovernance.ts:59` |
+| 46 — "NÍVEL ELITE" fixo | cumprida | `src/pages/Shop.tsx:325` (`userLevel >= 10`) |
+| 47 — contador de missões congelado | cumprida | não há mais o literal de "xH restantes" em `src/` |
+| 48 — XP de kudos vindo do cliente | cumprida | `src/services/kudosService.ts:244` usa `xpCreditado` (valor do banco) |
+| 50 — bônus de combo não creditado | cumprida | `src/services/comboService.ts:96-120`: o contador/multiplicador é decidido em `economy_credit` e `getComboHistory` usa `diaLocal`; `src/services/trailsService.ts:257-263` exibe o XP que o banco devolveu |
+| 51 — fuso `toISOString().split('T')` | cumprida | só restam usos em **nome de arquivo CSV** (`SecurityDigests.tsx:93`, `ErrorBudget.tsx:152`, `ReliabilitySLO.tsx:83`) |
+| 52 — check-in duplicado e pontualidade no servidor | cumprida | `src/services/attendanceService.ts:157-162` (guarda antes do insert) + RPC `attendance_check_in` |
+| 54 — trilha >100% | cumprida | `src/services/trailsService.ts:245-255` devolve `already` sem creditar; `src/hooks/useTrails.ts:127-132,156-162` |
+| 55 — conclusão da equipe | cumprida | `src/pages/ManagerDashboard.tsx:64-90` (`progressoPorUsuario`, `questsAssigned`, "sem dado"), `src/components/manager/ManagerComponents.tsx:41-44,78-83` (`Math.min(100, …)`, "—" sem atribuição) |
+
+### Errata de afirmação anterior
+
+| Documento | Afirmação | Veredito |
+| --- | --- | --- |
+| `docs/estado/09-validacao-e-errata.md:365` (§8, linha do `geo_settings`) | "Falta a **UI** de configuração (nenhuma tela lê `geo_settings`)" | **Desatualizado.** A UI existe e está montada: `src/components/admin/GeoBlockingManager.tsx` (serviço `src/services/geoBlockingService.ts`, hook `src/hooks/useGeoBlocking.ts`), renderizada em `src/components/admin/IpWhitelistManager.tsx:354`, com regressão em `src/test/geoBlockingAdmin.test.tsx` (5 casos) |
+
+### Ainda não verificado nesta rodada
+
+Etapas 1–24 têm verificação própria registrada na §10. Continuam **sem
+verificação linha a linha**: 56–200 do PLANO-190 (rotas, UX de estados, acessibilidade,
+performance, mobile, SEO/PWA, arquitetura, CI, dependências) e as etapas 2–200 do
+`PLANO-200-ETAPAS-UX-NAVEGACAO.md`. A varredura de 26–39 e 40–55 desta rodada foi feita
+por evidência pontual (grep no código atual), não por leitura integral de cada arquivo citado.
+## 12. Etapas 56–190 do PLANO-190 — verificação por código (rodada 3, 2026-12-13)
+
+Segunda metade do plano, conferida por evidência pontual (grep dirigido no código atual). O
+resultado é o mesmo da rodada 2: **as etapas já estão cumpridas** — não havia trabalho de
+outro agente parado nelas. As exceções estão na seção "Lacunas que permanecem", no fim.
+
+| Etapa | Estado | Evidência no código atual |
+| --- | --- | --- |
+| 56 — `returnTo` só interno | cumprida | `src/lib/redirecionamentoSeguro.ts` (`caminhoInternoSeguro`, `destinoPosLogin`) usado em `src/pages/Auth.tsx` e `src/App.tsx` |
+| 57 — rotas da busca global | cumprida | `src/components/GlobalSearch.tsx:132-137` (`/loja`, `/conquistas` + `ROTAS_LEGADAS`) |
+| 58 — rotas do onboarding | cumprida | `src/services/onboardingService.ts` (`/profile`, `/ponto`, `/trails`, `/loja`, `/goals`, `/leagues`, `/surveys`) |
+| 59/60/186 — boundary e chunk lazy | cumpridas | `src/main.tsx:159` (`vite:preloadError`), `src/lib/lazyWithRetry.ts:83` |
+| 61/62/159/160 — service workers | cumpridas | `public/` só tem `push-handlers.js`; `vite.config.ts:116` (`importScripts`); regressão em `src/test/pushServiceWorker.test.ts` |
+| 63 — runbook de alerta | cumprida | `src/lib/runbooks.ts:36` → `/admin/security-runbook`; rota em `src/App.tsx:333` |
+| 64 — SEO por rota | cumprida (com órfão) | `src/hooks/useSEO.ts:18+` com `/goals`, `/leagues`, `/conquistas`. `useCanonicalUrl` (`:143`) tem **0 chamadores** — ver lacunas |
+| 65 — badge fixo | cumprida | `grep "badge: [0-9]" src/components/` = **0** |
+| 66 — Loja na barra inferior | cumprida | `src/lib/routes.ts:90` (`bottomNav: true`); `MobileBottomNav.tsx` monta de `rotasDaBarraInferior()` |
+| 67 — "Voltar" do 404 | cumprida | `src/pages/NotFound.tsx` com `ErrorState` (`homeTo="/"`, `homeLabel="Ir para o Dashboard"`) |
+| 68 — blur do PageTransition | cumprida | `src/components/PageTransition.tsx:75-84` (remoção do `filter` documentada, respeita `semMovimento`) |
+| 69/70 — menu por papel | cumpridas | `src/components/sidebar/menus.tsx:76-92` (`rotaLiberadaPara` lê `minRole`), `:203` (`itensDoMenuMaisPara`) |
+| 71 — restauração de rolagem | cumprida | `src/test/restauracaoRolagem.test.tsx`, `rolagemContainer.test.tsx`, `useNavigationHelpers.ts`, `useSwipeBack.ts` |
+| 72 — `<Link>` na sidebar | cumprida | `LinkDeMenu.tsx` usado em `MobileDrawer`, `DashboardHeader`, `MobileBottomNav`, `SidebarFooter`, `SidebarNavGroup` |
+| 73/74 — erro na Loja e no histórico | cumpridas | `src/pages/Shop.tsx:388-395` (`ErrorState` + `onRetry`); `PurchaseHistory.tsx:36,51` |
+| 75 — erro do kudos | cumprida | `src/components/PeerRecognition.tsx:169-176` (`aria-invalid`, `aria-describedby`) |
+| 77 — salvar perfil só fecha no sucesso | cumprida | `src/pages/Profile.tsx:124-147` |
+| 78 — erros em inglês | cumprida | services lançam PT-BR (`activityCommentsService.ts:86`, `announcementsService.ts:120`…) |
+| 79/80 — mensagem de auth e `autoComplete` | cumpridas | `Auth.tsx:166,199` (`mapAuthError`); `AuthFormContent.tsx:134`, `ForgotPassword.tsx:140` |
+| 81/89 — `window.confirm` | cumprida | ocorrências em `src/` = **0** |
+| 84 — `ErrorState` | cumprida | 14 arquivos usam |
+| 85 — perfil com 0 XP falso | cumprida | `src/pages/Profile.tsx:94,170` (`loadingProfile`/`erroPerfil`) |
+| 88 — dois sistemas de toast | cumprida | `ui/toast` restante em 2 arquivos, `sonner` em 239 |
+| 90 — i18n | cumprida | 11 arquivos com `useI18n`/`useTraducaoSegura` |
+| 91/92/97/102/103/108/109/110 — acessibilidade | cumpridas | `App.tsx:177-179` (skip-link `#main-content`); `AuthFormContent.tsx:138,150-153`; 33 arquivos com `aria-live`; `SidebarNavGroup.tsx:132` (`aria-expanded`); `TourSpotlight.tsx:255` (`role="dialog"`); `Progress` com `aria-label` obrigatório |
+| 93 — hover só em desktop | cumprida | `src/components/NotificationCenter.tsx:157` (`group-focus-within` + `md:`) |
+| 95 — `prefers-reduced-motion` | cumprida | `MotionProvider.tsx:16` + `Providers.tsx:108`; 18 arquivos com `semMovimento` |
+| 96 — um único `main`/`h1` | cumprida | `src/pages/Index.tsx:98`; `src/test/landmarkMainUnico.test.ts` |
+| 104 — `div onClick` | cumprida | só comentários explicando a substituição |
+| 112/146/147/149/150 — ícones PWA reais | cumpridas | `pwa-192x192.png` = 37.762 bytes; `pwa-512x512.png` 230 KB; `favicon.ico` 20 KB; `og-image.jpg` 47 KB |
+| 113 — Suspense por rota | cumprida | `src/App.tsx:158-165` (`FallbackDaRota`), comentário em `:382-390` |
+| 116 — `grid.svg` | cumprida | `public/grid.svg` (183 bytes) usado em 3 componentes |
+| 117 — contextos memoizados | cumprida | 6 arquivos de contexto com `useMemo` |
+| 120/189 — fontes | cumpridas | sem `@import url`; `<link>` em `index.html:45` |
+| 121 — `useIsMobile` sem flash | cumprida | `src/hooks/use-mobile.tsx:14,18,21` (inicializa por `matchMedia`) |
+| 124 — lazy de `Index`/`Auth` | parcial por decisão | `Index` é lazy (`App.tsx:53`); `Auth` é **import estático** (`:45`) de propósito — o redirect de `/auth` para usuário logado precisa da decisão antes do Suspense |
+| 125/131/132 — ranking e RBAC | cumpridas | `useUserRank.ts`, `useLeagues.ts`; `src/hooks/useRBAC.ts:119,132,145` (3 queries em cascata); `shopService.ts:195,362` (`.limit`) |
+| 126 — heatmap | cumprida | `src/components/ActivityHeatmap.tsx`, `security/AlertHeatmap.tsx` |
+| 129/130 — bundle | cumpridas | `AdminPanel.tsx:16-34` (subpainéis lazy); `vite.config.ts:204-223` (`manualChunks` por função) |
+| 133/134 — dialog no mobile | cumprida | `ui/dialog.tsx:70` (`max-h-[calc(100dvh-2rem)]`, `overscroll-contain`) |
+| 135 — barra inferior duplicada | cumprida | `PageShell.tsx:13` importa só `mainNavItems`; a barra é montada uma vez em `App.tsx:202` |
+| 137 — `dvh` | cumprida | utilitários `h-screen-safe`/`min-h-screen-safe` em `index.css` |
+| 139 — largura da roleta | cumprida | `LuckyWheelPage.tsx:99` (`max-w-[320px]` só no skeleton) |
+| 140 — toast com safe-area | cumprida | `ui/toast.tsx:17`; `ui/sonner.tsx:14-17` |
+| 141/151 — manifest | cumpridas | `vite.config.ts:52` (`orientation: "any"`); screenshots removidos com comentário (`:85`) |
+| 142/143 — sheet e header | cumpridas | `ui/sheet.tsx:58-62` (`max-h-[85dvh]`, safe-area); `PageShell.tsx:133,144` (`sticky` só desktop) |
+| 152 — `registerType` | cumprida | `vite.config.ts:40` (`"prompt"`) |
+| 154/155/156 — SEO de indexação | cumpridas | `SEOHead.tsx:62,103`; `public/robots.txt` e `public/sitemap.xml`; `NotFound.tsx:73` (`noindex`) |
+| 157 — ThemeInjector | cumprida | não manipula `title` |
+| 158/185 — cache-control | cumpridas | `vercel.json` com 5 blocos (`assets` imutável, `sw.js`/`registerSW.js` `max-age=0`, manifest 3600, imagens 604800) |
+| 161 — `queryKey` "profile" | cumprida | 0 `invalidateQueries(['profile'])` fora de teste |
+| 162 — nível único | cumprida | `src/lib/levels.ts` + `levels.test.ts`; consumidores em `MobileDrawer`, `PerfilDeOutraPessoa`, `SidebarUserStats`, `Profile` |
+| 166 — guard do reset-password | cumprida | `App.tsx:262` (`deveRedirecionarDaRedefinicao`) |
+| 167/180 — `bun audit` com parse | cumprida | `.github/workflows/ci.yml:66-85` (falha em `high`/`critical`, não é regex ancorada) |
+| 168 — coverage | cumprida | `vitest.config.ts:33` cobre `src/**` e `supabase/functions/**` |
+| 169/181 — teste contra `vite preview` | cumprida | `ci.yml:199` |
+| 171 — secret anon no CI | cumprida | `ci.yml:162,217,233` (`VITE_SUPABASE_PUBLISHABLE_KEY`) |
+| 173 — limites do `ci.yml` | cumprida | `concurrency:15`, `permissions:22`, `timeout-minutes:25` |
+| 174 — gate de lint | cumprida (teto alto) | `package.json:18` (`--max-warnings 1820`) — gate existe, teto herdado alto |
+| 175 — typecheck dos testes | cumprida | `package.json:21` inclui `tsconfig.tests.json` |
+| 176 — deploy de edge após quality | cumprida | `deploy-edge-functions.yml:13,29-44` (`workflow_run` + job `aguardar-quality`) |
+| 179 — testes de hook/tela | cumprida | `src/hooks/__tests__/useAuth.test.tsx`, `useShop.test.tsx`; `src/pages/__tests__/Auth.test.tsx` |
+| 182 — override de `glob` | cumprida | `package.json:165,168` (`glob: "14.0.6"`) |
+| 183 — patch-recharts | obsoleta | não existe `patches/` nem `patchedDependencies` |
+| 187 — typography | cumprida | `tailwind.config.ts:3,290`, `package.json:119,161` |
+| 188 — `.env.example` | cumprida | 47 linhas com `VITE_SUPABASE_PUBLISHABLE_KEY` e `VITE_SENTRY_DSN` |
+
+### Lacunas que permanecem (não são regressões)
+
+A etapa 172, que estava nesta lista na rodada 2, foi fechada: ver a linha correspondente na tabela acima.
+
+| Item | Situação | Por que não fecha nesta rodada |
+| --- | --- | --- |
+| Etapa 172 — teste de `ProtectedRoute` | **fechada nesta rodada** | existia só `src/test/acessoNegadoRecuperacao.test.tsx` cobrindo a tela de negado. Foram acrescentados três casos: sem sessão o guard manda para `/auth` (provado com `<Routes>`), com acesso liberado renderiza o conteúdo, e rota sem exigência de RBAC depende só da sessão — 6/6 verdes |
+| 64 — `useCanonicalUrl` | órfão com `baseUrl = 'https://taskgifts.app'` | código inofensivo (0 chamadores, nada renderiza); apagar exigiria confirmar que nenhuma rota futura depende dele |
+| 190 — Google OAuth | **parcial e mitigado** | `Auth.tsx:274` usa `lovable.auth.signInWithOAuth("google")` (broker `/~oauth/initiate`), mas o botão só aparece atrás de `isFunctionDeployed("oauth-google")` (`Auth.tsx:352-356`), então hoje não há botão morto na tela. Migrar para `supabase.auth.signInWithOAuth` depende de habilitar o provider Google no painel Supabase + redirect URLs |
+
+### Economia — `add_xp`/`add_coins` continuam abertos a `authenticated`, e isso é seguro
+
+O achado de auditoria "o cliente credita a própria economia" foi tratado em duas camadas
+(`20261230000000_economia_valor_no_servidor.sql` e `20261232060000_combo_e_kudos_tudo_no_servidor.sql`):
+as funções passaram a receber `p_kind` + `p_source_id` (nunca valor), e o valor vem de
+`economy_reward_source`, que **valida o fato no banco** — `checkin` exige
+`attendance_records.is_punctual`, `mission` exige `user_mission_progress.claimed`, `trail` exige
+`module_progress.completed_at`, `challenge` exige `user_challenges.completed_at` do próprio
+`auth.uid()`, e assim por diante (`20261230000000_economia_valor_no_servidor.sql:96-196`). Um
+`source_id` inventado não devolve linha, logo não credita. Sobraram cinco chamadores no cliente
+(`profilesService`, `attendanceService:288`, `missionsService:181-234`, `useWeeklyChallenge:216`,
+`useAutoChallenges:32-38`); revogar o `EXECUTE` agora **quebraria** esses créditos sem ganho de
+segurança, porque a validação já é server-side e a idempotência é por
+(`user_id`, `kind`, `source_id`) em `economy_grants`.
+
+### Código órfão — veredito da varredura completa (etapa 164)
+
+Varredura por nome literal em `src/` (índice de conteúdo em duas passadas: a primeira acusou 89
+falsos positivos por causa dos `index.ts` de pasta). **23 órfãos reais**, classificados:
+
+| Classe | Arquivos | Veredito |
+| --- | --- | --- |
+| Espelho puro de RPC/trigger SQL (oráculo de simulação) | `lib/auctionEngine.ts`, `lib/pushOutbox.ts`, `lib/warAutoHooks.ts`, `lib/bossAutoHooks.ts`, `lib/campaignTeamSplitRevert.ts`, `lib/bossAlerts.ts`, `lib/cardPackNotifications.ts`, `lib/copy.ts` | **Mantidos.** O cabeçalho de cada um declara que espelham a regra do banco para simulação/teste e que divergência indica bug ou fraude. Não são features inacabadas |
+| Gamificação sem modelo de dados | `ui/micro-quest-card.tsx` (269 ln), `ui/power-ups.tsx` (321), `ui/team-challenges.tsx` (288), `ui/weekly-goals-tracker.tsx` (292) | **Mantidos, registrados como biblioteca não adotada.** `grep` no repo e no banco não encontra tabela/RPC `micro_quest*`, `power_up*` nem `weekly_goal*`; ligar exigiria modelo de dados novo (DDL em produção, regra 8). O `TeamChallenges` vivo é `src/components/TeamChallenges.tsx`, consumido por `DashboardLeftColumn.tsx` |
+| Primitivos shadcn nunca adotados | `ui/navigation-menu.tsx`, `ui/hover-card.tsx`, `ui/carousel.tsx`, `ui/aspect-ratio.tsx`, `ui/resizable.tsx`, `ui/context-menu.tsx` | **Mantidos** (biblioteca de UI; nada apagado) |
+| Fachada mantida por caminho antigo | `ui/toaster.tsx` | **Mantido** (etapa 67); `Providers.tsx:18` usa `ui/sonner` |
+| Já decididos como superados | `constants/texts.ts`, `utils/formatters.ts`, `utils/validators.ts` | decisão registrada em `docs/pendencias/06-orfaos-frontend-etapa-164.md` |
+| Tipos do Vite | `src/vite-env.d.ts` | necessário ao `tsc` |
