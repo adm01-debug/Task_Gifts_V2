@@ -17,6 +17,12 @@ export interface TwoFactorSettings {
   verified_at: string | null;
   recovery_codes_left: number;
   locked_until: string | null;
+  /**
+   * A sessão de auth atual já apresentou um código? Conta sem fator vem `true`
+   * (não há o que liberar). Quem tem fator e entra só com a senha vem `false` —
+   * é isso que a guarda de `two_factor_sessions` no servidor verifica.
+   */
+  session_verified: boolean;
 }
 
 export interface TwoFactorSetupData {
@@ -40,6 +46,7 @@ interface StatusPayload {
   verified_at?: string | null;
   recovery_codes_left?: number;
   locked_until?: string | null;
+  session_verified?: boolean;
 }
 
 interface SetupPayload {
@@ -107,6 +114,9 @@ class TwoFactorService {
       verified_at: payload.verified_at ?? null,
       recovery_codes_left: payload.recovery_codes_left ?? 0,
       locked_until: payload.locked_until ?? null,
+      // Payload antigo (migration não aplicada) não tem o campo: sem fator
+      // ativo nada é exigido, então `true` evita travar a tela.
+      session_verified: payload.session_verified ?? payload.is_enabled !== true,
     };
   }
 

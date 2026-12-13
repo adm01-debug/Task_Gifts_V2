@@ -11,6 +11,9 @@ export function useTwoFactor() {
     queryKey: ["two-factor-settings", user?.id],
     queryFn: () => twoFactorService.getSettings(user!.id),
     enabled: !!user?.id,
+    // O gate do segundo fator consulta isto a cada rota protegida: sem cache
+    // seria uma RPC por navegação. As mutations invalidam ao ativar/desativar.
+    staleTime: 60_000,
   });
 
   const setupMutation = useMutation({
@@ -60,6 +63,11 @@ export function useTwoFactor() {
   const verifyTokenMutation = useMutation({
     mutationFn: async ({ userId, token, padraoSem2FA }: { userId: string; token: string; padraoSem2FA?: "liberar" | "negar" }) => {
       return twoFactorService.verifyToken(userId, token, padraoSem2FA ?? "negar");
+    },
+    onSuccess: (ok) => {
+      // O servidor marcou esta sessão como verificada; sem revalidar, o gate
+      // continuaria pedindo o código até o cache expirar.
+      if (ok) queryClient.invalidateQueries({ queryKey: ["two-factor-settings"] });
     },
   });
 

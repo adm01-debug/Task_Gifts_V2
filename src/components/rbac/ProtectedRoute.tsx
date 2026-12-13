@@ -12,6 +12,7 @@ import { useParentRoute } from "@/components/navigation/GlobalBreadcrumbs";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { toast } from "@/components/ui/sonner";
 import { MARCA_APP } from "@/lib/routes";
+import { SegundoFatorGate } from "@/components/auth/SegundoFatorGate";
 
 const NOME_DO_PAPEL: Record<string, string> = {
   admin: "administrador",
@@ -110,7 +111,7 @@ export function ProtectedRoute({
 
   // Sem exigência de RBAC a rota só depende da autenticação.
   if (!precisaDeRBAC) {
-    return <>{children}</>;
+    return <SegundoFatorGate>{children}</SegundoFatorGate>;
   }
 
   // Build access check options
@@ -130,7 +131,7 @@ export function ProtectedRoute({
     return <AcessoNegado motivo={accessDeniedMessage} exigencia={papelExigido(accessOptions)} />;
   }
 
-  return <>{children}</>;
+  return <SegundoFatorGate>{children}</SegundoFatorGate>;
 }
 
 /**

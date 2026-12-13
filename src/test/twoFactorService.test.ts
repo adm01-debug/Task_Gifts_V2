@@ -45,7 +45,13 @@ describe("twoFactorService.getSettings", () => {
     const r = await twoFactorService.getSettings("u1");
 
     expect(h.state.calls[0].fn).toBe("two_factor_status");
-    expect(r).toEqual({ is_enabled: true, verified_at: null, recovery_codes_left: 8, locked_until: null });
+    expect(r).toEqual({
+      is_enabled: true,
+      verified_at: null,
+      recovery_codes_left: 8,
+      locked_until: null,
+      session_verified: false,
+    });
   });
 
   it("sem configuração devolve null", async () => {

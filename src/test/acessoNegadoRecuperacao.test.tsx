@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+import type { ReactNode } from "react";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -15,6 +16,10 @@ import { useRBAC } from "@/hooks/useRBAC";
 
 const toast = vi.hoisted(() => vi.fn());
 vi.mock("@/components/ui/sonner", () => ({ toast }));
+// O segundo fator é ortogonal à guarda de papéis e tem teste próprio.
+vi.mock("@/components/auth/SegundoFatorGate", () => ({
+  SegundoFatorGate: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: vi.fn() }));
 vi.mock("@/hooks/useRBAC", () => ({ useRBAC: vi.fn() }));
 
