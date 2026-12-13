@@ -48,6 +48,19 @@ describe("resgate de recompensa de missão", () => {
     expect(perfis.addXp).toHaveBeenCalledWith("u1", 100, "mission_claim", { kind: "mission", sourceId: "pr1" });
   });
 
+  it("credita na mesma chamada quando a RPC já devolve o que foi creditado", async () => {
+    estado.rpc = async () => ({
+      data: [{ progress_id: "pr1", mission_id: "m1", xp_reward: 100, coin_reward: 50, xp_credited: 100, coins_credited: 50 }],
+      error: null,
+    });
+
+    const r = await missionsService.claimReward("u1", "pr1");
+
+    expect(r).toEqual({ xp: 100, coins: 50 });
+    expect(perfis.addXp).not.toHaveBeenCalled();
+    expect(perfis.addCoins).not.toHaveBeenCalled();
+  });
+
   it("recusa o segundo resgate com mensagem clara, sem cair no caminho antigo", async () => {
     estado.rpc = async () => ({ data: null, error: { code: "P0001", message: "missao nao concluida ou recompensa ja resgatada" } });
 
