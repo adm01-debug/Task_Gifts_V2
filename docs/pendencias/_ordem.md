@@ -271,3 +271,46 @@ linha faria o CI falhar por drift.
 
 As branches `feat-minhas-tarefas-261215-2000` (PR #868) e `feat-power-ups-loja-261213-1640`
 (PR #862) continuam abertas aguardando autorizacao da regra 8 (DDL de producao).
+
+## Stashes e ramo `contexto`: o que sobrou sem comparacao com a `main` (2026-12-16)
+
+Os dois stashes locais eram os unicos lugares ainda nao comparados com a `main`. Nenhum perdeu
+trabalho; ambos foram aplicados sobre `origin/main` (`b5610ba6`) em worktree descartavel.
+
+**`stash@{1}` (etapa24 scroll POP, `feat-backlink-padronizado-261204-0800`) — INTEGRAL na `main`.**
+As 242 linhas (reescrita de `useScrollRestoration` em `src/hooks/useNavigationHelpers.ts`, remocao do
+hook e do `useEffect` de topo em `src/components/navigation/PageShell.tsx`, e o novo
+`src/test/restauracaoRolagem.test.tsx`) estao na `main`. Prova de caminho, nao so de texto:
+`App.tsx:32,214-215,385,427` monta `ScrollRestorationProvider` uma unica vez e o `PageShell` nao
+chama mais o hook. O `apply` desse stash sobre a `main` deu conflito exatamente nos trechos em que
+a `main` ja avancou (inclusive `posicoesRolagem.set(location.key, { window: 0, container: 0 })`, que
+nao existia no stash). 5 linhas "ausentes" sao reformulacoes posteriores do mesmo codigo.
+**Veredito: nada a recuperar.** O stash pode ser descartado pelo dono (`git stash drop` nao apaga
+nada que ja nao esteja na `main`).
+
+**`stash@{0}` (etapa80 main unico, `feat-rotas-fonte-unica-261204-1325`) — SUPERADO pelo conjunto.**
+As 53 linhas de 24 paginas (`<main>` → `<div>`/`<section>`, remocao de `min-h-screen bg-background`
+e de `<main>` aninhado) sao exatamente as regras que hoje estao codificadas e passando em
+`src/test/landmarkMainUnico.test.ts` e `src/test/mainUnicoPorTela.test.tsx`. Estado medido na
+`main`: so 2 paginas declaram `<main>` (`CertificateVerify.tsx:74` — publica, fora do shell — e
+`NotFound.tsx:64`, ambas na allowlist do teste). Aplicar o stash sobre a `main` da conflito em 17
+arquivos porque essas linhas ja foram resolvidas de forma posterior.
+**Veredito: nada a recuperar.** O stash pode ser descartado pelo dono.
+
+**Ramo `contexto` (sem merge-base com a `main`) — gerado, nao e trabalho.** Todos os commits sao
+`chore(contexto): N fonte(s) regerada(s) @ main <sha> [skip ci]`; o conteudo e so `README.md` e
+`docs/contexto/**` (indice/grafo gerados por ferramenta). Regenera a qualquer momento a partir da
+`main`; nunca deve ser mergeado.
+
+## `src/utils/formatters.ts`: importador real criado (2026-12-16)
+
+O arquivo existia na `main` com 0 importadores. Nao e trabalho de agente perdido — e um utilitario
+que ninguem tinha ligado — e a `main` ja tem `src/lib/format.ts` (usado em 34 arquivos) cobrindo
+numero e data. O unico buraco era **moeda**: nao havia helper compartilhado e havia 3 formatacoes
+de BRL espalhadas/inline.
+
+Decisao: manter `src/utils/formatters.ts` (nunca apagar) e dar consumidor real a
+`formatCurrency` nos dois pontos que formatavam moeda a mao — `CampaignImportErrorsDialog`
+(funcao local `formatarValor`) e `exportReports.formatValue("currency")`. As demais funcoes do
+arquivo (`formatNumber`, `formatDate`, `formatRelativeTime`) ficam como estao: `format.ts` ja cobre
+melhor e migrar por migrar seria churn sem efeito no negocio.
