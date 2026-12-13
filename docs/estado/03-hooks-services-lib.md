@@ -20,7 +20,7 @@
 >   `lib → services` e os motores-espelho sem paridade automática com o SQL.
 > - **Fechados depois desta revalidação**: o N+1 de `highPotentialService` virou lote
 >   (`getUserMetricsBatch`, `:189`) e o placar do quiz saiu do cliente — `quizService.saveScore` agora chama
->   a RPC `quiz_registrar_score` (`20261273000000_placar_do_quiz_no_servidor.sql`), que deriva acertos e pontos
+>   a RPC `quiz_registrar_score` (`20261282000000_placar_do_quiz_no_servidor.sql`), que deriva acertos e pontos
 >   de `quiz_answers`; o INSERT direto em `quiz_scores` foi revogado.
 
 > Documento de detalhe — 129 hooks, 96 services, 106 módulos de lib.
