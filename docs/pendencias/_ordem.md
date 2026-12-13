@@ -1,4 +1,4 @@
-﻿# Ordem das pendencias (por impacto no negocio / custo / retrabalho)
+# Ordem das pendencias (por impacto no negocio / custo / retrabalho)
 
 1. **01-mcp-json-com-segredo** — ABERTO em parte: o `.mcp.json` saiu do indice e ha guarda em CI, mas **o token continua valido** ate ser rotacionado no Worker. Maior risco (dado + RLS bypass).
 2. **02-profiles-update-sem-restricao-de-coluna** — CONCLUIDO e verificado em producao (PR #78 aplicada; `authenticated` so edita 4 colunas seguras). Risco residual RESOLVIDO: o preco deixou de vir do cliente em toda a economia — loja por `purchase_reward` (20261232000000/20261232040000), avatar por `unlock_avatar_item` (20261239060000) e `spend_coins` revogado de `authenticated`; `achievementsService`/`comboService` ja creditam por RPC. Resta um read-modify-write: `leaguesService.addWeeklyXP` (`user_leagues.weekly_xp`), ver `docs/estado/03-hooks-services-lib.md`, secao 2 — RESOLVIDO em producao em **2026-12-11**, nao em 2026-12-09: a `20261241060000` (PR #683) criou a RPC `add_league_weekly_xp`, mas o parametro de XP enviado pelo cliente so deixou de valer com a `20261242000000`, que so chegou a producao junto da `20261238000000` (PR #713). Antes disso o cliente ainda mandava `p_xp` para `user_leagues.weekly_xp`.
@@ -55,3 +55,8 @@ Backlog herdado (2026-12-02): os 29 itens abertos nos chats arquivados foram tri
 com evidencia em `docs/pendencias/backlog-herdado-02-12.md` — 22 ja implementados, 6 obsoletos
 (outro repositorio/sistema ou passo de processo) e 1 pendente por depender do ambiente da maquina
 do dono. Nada deste backlog segue como divida de codigo.
+
+8. **08-credito-junto-do-fato** — ABERTO aguardando aplicação (regra 8). `claim_mission_reward` e
+   `attendance_check_in` passaram a creditar na mesma transação (`20261267000000`); antes, se a segunda
+   chamada do cliente falhasse, o prêmio era perdido para sempre (e o bônus de marco de streak nunca era
+   pago). Detalhe e evidência em `docs/pendencias/08-credito-junto-do-fato.md`.

@@ -173,14 +173,19 @@ export const missionsService = {
 
     if (!erroRpc) {
       const linha = (Array.isArray(viaRpc) ? viaRpc[0] : viaRpc) as
-        | { xp_reward?: number; coin_reward?: number }
+        | { xp_reward?: number; coin_reward?: number; xp_credited?: number; coins_credited?: number }
         | undefined;
-      const xp = linha?.xp_reward ?? 0;
-      const coins = linha?.coin_reward ?? 0;
-      if (xp > 0) {
+      // 20261267000000: a RPC marca o resgate e credita na mesma transação.
+      // Só quando ela não devolve os campos novos (migration não aplicada) o
+      // crédito sai por fora.
+      const creditadoNoServidor =
+        typeof linha?.xp_credited === "number" || typeof linha?.coins_credited === "number";
+      const xp = creditadoNoServidor ? (linha?.xp_credited ?? 0) : (linha?.xp_reward ?? 0);
+      const coins = creditadoNoServidor ? (linha?.coins_credited ?? 0) : (linha?.coin_reward ?? 0);
+      if (!creditadoNoServidor && xp > 0) {
         await profilesService.addXp(userId, xp, `mission_claim`, { kind: 'mission', sourceId: progressId });
       }
-      if (coins > 0) {
+      if (!creditadoNoServidor && coins > 0) {
         await profilesService.addCoins(userId, coins, { kind: 'mission', sourceId: progressId });
       }
       return { xp, coins };

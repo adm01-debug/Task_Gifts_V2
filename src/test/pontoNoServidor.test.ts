@@ -49,7 +49,10 @@ vi.mock("@/integrations/supabase/client", () => {
 vi.mock("@/services/auditService", () => ({ auditService: { log: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/notificationsService", () => ({ notificationsService: { create: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/loggingService", () => ({ logger: { apiError: vi.fn(), error: vi.fn(), warn: vi.fn() } }));
-vi.mock("@/services/profilesService", () => ({ profilesService: { addXp: vi.fn().mockResolvedValue({ earned: 15, already: false }) } }));
+const perfis = vi.hoisted(() => ({
+  addXp: vi.fn().mockResolvedValue({ earned: 15, already: false }),
+}));
+vi.mock("@/services/profilesService", () => ({ profilesService: perfis }));
 vi.mock("@/services/missionsService", () => ({ missionsService: { incrementByMetricKey: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock("@/services/achievementsService", () => ({ achievementsService: { checkStreakAchievements: vi.fn() } }));
 
@@ -100,6 +103,48 @@ describe("ponto decidido no servidor", () => {
     expect(r.newStreak).toBe(3);
     expect(r.streakUpdated).toBe(true);
     expect(chamadas.some((c) => c.nome === "attendance_streaks.update")).toBe(false);
+  });
+
+  it("a RPC credita o XP na mesma transação: o cliente não credita de novo", async () => {
+    estado.rpc = async () => ({
+      data: [{
+        record_id: "r1",
+        check_in: "2026-12-03T10:00:00+00:00",
+        is_punctual: true,
+        late_minutes: 0,
+        current_streak: 5,
+        streak_updated: true,
+        streak_milestone_reached: true,
+        xp_credited: 65,
+        xp_base: 15,
+        bonus_xp: 50,
+      }],
+      error: null,
+    });
+    perfis.addXp.mockClear();
+    const r = await attendanceService.checkIn("u1");
+    expect(r.xpEarned).toBe(65);
+    expect(r.bonusXp).toBe(50);
+    expect(perfis.addXp).not.toHaveBeenCalled();
+  });
+
+  it("a RPC antiga (sem xp_credited) continua creditando pelo cliente", async () => {
+    estado.rpc = async () => ({
+      data: [{
+        record_id: "r1",
+        check_in: "2026-12-03T10:00:00+00:00",
+        is_punctual: true,
+        late_minutes: 0,
+        current_streak: 1,
+        streak_updated: true,
+        streak_milestone_reached: false,
+      }],
+      error: null,
+    });
+    perfis.addXp.mockClear();
+    const r = await attendanceService.checkIn("u1");
+    expect(perfis.addXp).toHaveBeenCalledTimes(1);
+    expect(r.xpEarned).toBe(15);
   });
 
   it("volta ao fluxo antigo quando a RPC ainda não existe no banco", async () => {

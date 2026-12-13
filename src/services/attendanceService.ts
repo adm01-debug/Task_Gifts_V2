@@ -180,6 +180,9 @@ export const attendanceService = {
     let streakUpdated = false;
     let newStreak = 0;
     let streakMilestoneReached = false;
+    // 20261267000000: a RPC credita o XP na mesma transação e devolve o que
+    // creditou; quando ela ainda é a versão antiga, o crédito sai por fora.
+    let creditadoNoServidor: { xp: number; base: number; bonus: number } | null = null;
 
     if (!erroRpc && rpc) {
       const linha = (Array.isArray(rpc) ? rpc[0] : rpc) as {
@@ -190,7 +193,17 @@ export const attendanceService = {
         current_streak: number;
         streak_updated: boolean;
         streak_milestone_reached: boolean;
+        xp_credited?: number;
+        xp_base?: number;
+        bonus_xp?: number;
       };
+      if (typeof linha.xp_credited === 'number') {
+        creditadoNoServidor = {
+          xp: linha.xp_credited,
+          base: linha.xp_base ?? 0,
+          bonus: linha.bonus_xp ?? 0,
+        };
+      }
       isPunctual = linha.is_punctual;
       lateMinutes = linha.late_minutes;
       streakUpdated = linha.streak_updated;
@@ -276,19 +289,27 @@ export const attendanceService = {
       }
 
       // Award XP for punctual check-in
-      let baseXp = settings.xp_punctual_checkin;
-      
-      // Bonus XP for milestone
-      if (streakMilestoneReached) {
-        baseXp += settings.xp_streak_bonus;
-      }
+      if (creditadoNoServidor) {
+        xpEarned = creditadoNoServidor.xp;
+        bonusXp = creditadoNoServidor.bonus;
+        comboMultiplier = creditadoNoServidor.base > 0
+          ? Number((xpEarned / creditadoNoServidor.base).toFixed(2))
+          : 1.0;
+      } else {
+        let baseXp = settings.xp_punctual_checkin;
 
-      // O banco credita o XP e aplica o combo do servidor
-      if (baseXp > 0) {
-        const credit = await profilesService.addXp(userId, baseXp, 'punctual_checkin', { kind: 'checkin', sourceId: record.id });
-        xpEarned = credit.earned;
-        bonusXp = Math.max(credit.earned - baseXp, 0);
-        comboMultiplier = Number((credit.earned / baseXp).toFixed(2));
+        // Bonus XP for milestone
+        if (streakMilestoneReached) {
+          baseXp += settings.xp_streak_bonus;
+        }
+
+        // O banco credita o XP e aplica o combo do servidor
+        if (baseXp > 0) {
+          const credit = await profilesService.addXp(userId, baseXp, 'punctual_checkin', { kind: 'checkin', sourceId: record.id });
+          xpEarned = credit.earned;
+          bonusXp = Math.max(credit.earned - baseXp, 0);
+          comboMultiplier = Number((credit.earned / baseXp).toFixed(2));
+        }
       }
 
       // Auto-update mission progress for punctual check-in
