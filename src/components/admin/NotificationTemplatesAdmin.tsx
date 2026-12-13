@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Textarea } from "@/components/ui/textarea";
 import { useNotificationTemplates } from "@/hooks/useNotificationTemplates";
 import { aplicarVariaveis, CHAVES_EMITIDAS, type NotificationTemplate } from "@/services/notificationTemplatesService";
@@ -132,11 +133,12 @@ export function NotificationTemplatesAdmin() {
       </Card>
 
       {lista.length === 0 ? (
-        <Card>
-          <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            Nenhum modelo encontrado{busca ? ` para "${busca}"` : ""}.
-          </CardContent>
-        </Card>
+        <EmptyState
+          variant={busca ? "no-results" : "no-data"}
+          icon={Bell}
+          title={busca ? `Nenhum modelo para "${busca}"` : "Nenhum modelo cadastrado"}
+          description={busca ? "Tente outro termo ou limpe a busca." : "Os modelos padrao aparecem aqui depois da primeira sincronizacao."}
+        />
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
           {lista.map((template) => {
