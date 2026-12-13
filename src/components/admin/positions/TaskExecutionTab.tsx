@@ -12,6 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { AlertTriangle, CheckCircle2, ChevronDown, Clock, ListTodo, Plus } from "lucide-react";
 import { TaskScore } from "@/services/positionsService";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { EmptyState } from "@/components/ui/empty-state";
 
 type StatusConclusao = "on_time" | "late" | "rejected" | "rework";
 
@@ -259,9 +260,17 @@ export function TaskExecutionTab({
         </CardHeader>
         <CardContent>
           {visiveis.length === 0 ? (
-            <div className="py-10 text-center text-sm text-muted-foreground">
-              Nenhuma tarefa neste filtro. Use "Atribuir tarefa" para começar.
-            </div>
+            <EmptyState
+              variant={filtro === "todas" ? "no-data" : "no-results"}
+              icon={ListTodo}
+              title={filtro === "todas" ? "Nenhuma tarefa atribuída" : "Nenhuma tarefa neste filtro"}
+              description={
+                filtro === "todas"
+                  ? 'Use "Atribuir tarefa" para começar a acompanhar o prazo e o XP do colaborador.'
+                  : "Troque o filtro para ver as demais tarefas."
+              }
+              compact
+            />
           ) : (
             <ScrollArea className="h-[420px]">
               <div className="space-y-3 pr-3">
