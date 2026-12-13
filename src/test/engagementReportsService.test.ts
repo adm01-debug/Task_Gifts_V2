@@ -397,8 +397,7 @@ describe("engagementReportsService.getEngagementMetrics", () => {
     db.ler("module_progress", { count: 20 });
     db.ler("trail_enrollments", { count: 10 }, { count: 5 });
     db.ler("user_certifications", { count: 3 });
-    db.ler("attendance_records", { count: 10 });
-    db.ler("profiles", { count: 20 });
+    db.ler("profiles", { count: 20 }, { count: 20 });
 
     const r = await engagementReportsService.getEngagementMetrics();
 
@@ -411,20 +410,33 @@ describe("engagementReportsService.getEngagementMetrics", () => {
     db.ler("module_progress", { count: 0 });
     db.ler("trail_enrollments", { count: 0 }, { count: 0 });
     db.ler("user_certifications", { count: 0 });
-    db.ler("attendance_records", { count: 0 });
-    db.ler("profiles", { count: 100 });
+    db.ler("profiles", { count: 0 }, { count: 100 });
 
     const r = await engagementReportsService.getEngagementMetrics();
 
     expect(r.engagementScore).toBe(0);
   });
 
+  it("adesão conta pessoas que acessaram, não linhas de ponto", async () => {
+    // `last_access_at` é por pessoa: 22 dias de ponto da mesma pessoa não podem
+    // virar 22 "usuários ativos" (a taxa passava de 100% da base).
+    db.ler("module_progress", { count: 0 });
+    db.ler("trail_enrollments", { count: 0 }, { count: 0 });
+    db.ler("user_certifications", { count: 0 });
+    db.ler("profiles", { count: 10 }, { count: 100 });
+
+    const r = await engagementReportsService.getEngagementMetrics();
+
+    expect(r.engagementScore).toBe(4);
+    expect(db.ops("profiles", "gte")).toHaveLength(1);
+    expect(db.daTabela("attendance_records")).toHaveLength(0);
+  });
+
   it("pontuação nunca passa de 100", async () => {
     db.ler("module_progress", { count: 4000 });
     db.ler("trail_enrollments", { count: 10 }, { count: 10 });
     db.ler("user_certifications", { count: 0 });
-    db.ler("attendance_records", { count: 100 });
-    db.ler("profiles", { count: 100 });
+    db.ler("profiles", { count: 100 }, { count: 100 });
 
     const r = await engagementReportsService.getEngagementMetrics();
 
@@ -437,8 +449,7 @@ describe("engagementReportsService.getEngagementMetrics", () => {
     db.ler("module_progress", { count: null });
     db.ler("trail_enrollments", { count: null }, { count: null });
     db.ler("user_certifications", { count: null });
-    db.ler("attendance_records", { count: 0 });
-    db.ler("profiles", { count: 0 });
+    db.ler("profiles", { count: 0 }, { count: 0 });
 
     const r = await engagementReportsService.getEngagementMetrics();
 

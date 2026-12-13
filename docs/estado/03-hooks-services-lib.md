@@ -611,6 +611,16 @@ sem nenhuma marcação de estimativa:
 - `:397` — `engagementScore: Math.max(engagementScore, 10)` com `// Minimum 10`: uma empresa com
   engajamento real zero exibe 10.
 
+**Resolvido (medido 2026-12-13).** As seis fabricações saíram do service: `getTopQuests` devolve
+`rating: null` (a UI não desenha estrela) em vez da nota derivada do contador de conclusões;
+`getCompletionTrend` devolve `abandoned` real (`iniciadas − concluídas` no mês, sem o fator 0,3);
+horas de treinamento vêm de `trail_modules.duration_minutes` por
+`somarMinutosDeTreinamento` (`src/test/horasDeTreinamentoReais.test.ts`); `avgTime` sem módulo
+concluído é `0h`, não 2,5h; e `engagementScore` perdeu o piso de 10. Sobrou um erro **de fonte**,
+corrigido nesta rodada: a taxa de adesão contava **linhas** de `attendance_records` — a mesma pessoa
+uma vez por dia, o que passava de 100% da base — e agora conta `profiles.last_access_at` no último
+mês, coluna alimentada pela RPC `registrar_meu_acesso` (migration `20261266000000`).
+
 ### 2. Economia de XP/moedas mutada no cliente por read-modify-write
 
 Três dos quatro serviços do lote foram migrados para RPC atômica. Resta **um** read-modify-write, no

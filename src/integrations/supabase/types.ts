@@ -11568,6 +11568,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      registrar_meu_acesso: {
+        Args: Record<PropertyKey, never>
+        Returns: string | null
+      }
       advance_challenge: {
         Args: { p_type: string; p_increment?: number }
         Returns: Json

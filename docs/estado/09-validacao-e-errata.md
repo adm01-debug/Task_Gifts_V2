@@ -389,3 +389,63 @@ Os 29 itens abertos nos chats arquivados de 2026-12-02 (`~/projetos/_docs/passag
 foram triados um por um com evidência: ver `docs/pendencias/backlog-herdado-02-12.md`.
 Resultado: 22 itens já implementados, 6 obsoletos (outro repositório/sistema ou passo de processo),
 1 pendente por depender do ambiente da máquina do dono.
+
+## 10. Etapas dos planos de execução verificadas (2026-12-13)
+
+`docs/planos/PLANO-190-ETAPAS-FRONTEND.md` (190 etapas) e `docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md`
+(200 etapas) trazem `arquivo:linha` e um bloco "Aceite" por etapa, mas **não registram status**. A
+conferência abaixo foi feita no código e no banco, não no texto do plano. As etapas listadas estão
+cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por verificar.
+
+### PLANO-190 — Fase 1 (P0/P1)
+
+| Etapa | O que prometia | Evidência de que está cumprida |
+|---|---|---|
+| 1 | Compra da loja respeita `max_claims` | `20261232000000_compra_da_loja_atomica.sql:84,123` e `20261232090000_promocao_esgotada_nao_cobra_cheio.sql:110,147` recusam `current_claims + p_quantity > max_claims` |
+| 2 | Exportação de relatório escapa o CSV | helper de escape em `src/lib/exportReports.ts` |
+| 3 | Contraste AA nos tokens | 5 arquivos de teste dedicados (`altoContrastePorTokens`, `colorContrastRoundTrip`, `contrasteContornoCampo`, `contrasteRotulosInformativos99`, `contrasteEFrustracaoA6A15`) |
+| 5 | Certificado só com 100% real | trigger `trail_enrollment_progresso_real()` recalcula `progress_percent` por `module_progress.completed_at` e zera `completed_at` abaixo de 100% |
+| 6 e 13 | Push dentro do SW do PWA, escopo único | `vite.config.ts` declara `importScripts: ["/push-handlers.js"]` e `src/test/pushServiceWorker.test.ts` proíbe registrar SW próprio |
+| 10 | Kudos com limite diário e semanal no servidor | `20261232010000_missao_e_kudos_no_servidor.sql` (5/dia por remetente, 2/semana por par) |
+| 15 | Segredo TOTP fora do alcance do cliente | `information_schema.column_privileges`: `authenticated` recebe SELECT só em `id, created_at, is_enabled, updated_at, user_id, verified_at` — nunca em `totp_secret`, `backup_codes` ou `recovery_codes_hashed` |
+| 18 | Pontualidade decidida no servidor | RPC `attendance_check_in` (migration `20261232040000`), chamada em `src/services/attendanceService.ts:172`; o cálculo com relógio local ficou como fallback de rollout |
+
+### PLANO-190 — Fase 2 (segurança do front)
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 19 | `videoId` de YouTube validado antes de montar o iframe | `src/test/youtubeEmbed.test.ts` |
+| 20 | Redirecionamento só para destino interno | `src/test/eventoSazonalRedirect.test.tsx` |
+| 21 | URL de notificação validada | `src/test/notificationUrl.test.ts` |
+| 22 e 23 | ErrorBoundary no Sentry e segredo fora de URL/log | `src/test/sentryPrivacy.test.ts`, `sentryRelease191.test.ts`, `sentryTokenReset.test.ts` (existem; falham neste ambiente por dependência de `node_modules`, herdado) |
+| 24 | Lockout de login no servidor | `check_login_lockout`/`reset_login_attempts` no fluxo de auth + produtor automático `varrer_brute_force_e_bloquear` (`20261261000000`, cron `*/15`) |
+| 40 | Uma única fórmula de nível na UI | `src/lib/levels.ts:19` (`levelProgress`), sem `xp / 1000` espalhado — o único `/ 1000` restante é formatação "k" de story |
+
+### PLANO-200 — Bloco 1 (UX de alto impacto)
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 3 | Remover papel de acesso com confirmação e guarda do último admin | `src/components/rbac/UserRolesTab.tsx:65,69` bloqueia auto-remoção e remoção do último admin |
+| 4 | Limpar cache/sessão em todas as abas | `src/lib/syncEntreAbas.ts:35,51` (BroadcastChannel + fallback `storage`), consumido em `logoutCleanup` |
+| 5 | Overlay fecha com botão "voltar" do navegador | `useOverlayHistory` montado em `ui/dialog.tsx`, `ui/drawer.tsx`, `ui/alert-dialog.tsx`, `ui/sheet.tsx` |
+| 7 | Card de recompensa explica o motivo do bloqueio | `src/components/shop/RewardCard.tsx:190,221` (saldo insuficiente com `aria-describedby`) |
+| 8 | Editar missão existente pelo construtor | `src/pages/QuestBuilder.tsx:84,346` (`searchParams` + `editId` → `updateQuest`) |
+
+### Lacunas funcionais encontradas nesta verificação (novas, fora dos planos)
+
+1. **`profiles.last_access_at` sem produtor.** A coluna existe desde `20260711192652`, é lida por
+   `ManagerDashboard.tsx:84`, `PersonalStats.tsx:96` e `manager/ManagerComponents.tsx:178`, e nenhuma
+   camada escrevia nela — 0 de 8 perfis preenchidos em produção. Efeito colateral: o KPI de adesão do
+   relatório de engajamento contava **linhas** de ponto (mesma pessoa várias vezes por mês). Corrigido
+   nesta rodada: RPC `registrar_meu_acesso()` (`20261266000000`, `now()` do servidor, no máximo 1
+   gravação a cada 5 min, backfill por `auth.users.last_sign_in_at`) + chamada no boot/troca de sessão
+   (`src/hooks/useAuth.tsx`) + `getEngagementMetrics` contando pessoas.
+2. **Cabeçalho compacto existe e nenhuma tela usa.** `PageShell.tsx:47` aceita `density="compact"` e
+   `MobilePageLayout.tsx:132` aceita `compacto`, mas nenhuma página passa essas props; o próprio
+   `MobilePageLayout.tsx` comenta que o header `fixed` dele e o `MobileHeader` do `PageShell` convivem
+   empilhados. Não verificado visualmente — precisa de decisão de design antes de mexer.
+
+### Etapas ainda não verificadas
+
+PLANO-190: 4, 7, 8, 9, 11, 12, 14, 16, 17 (resgate e progresso no servidor) e 25–39 (P2).
+PLANO-200: 1, 2, 6, 9 e 10–200.
