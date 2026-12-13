@@ -174,8 +174,9 @@ export async function persistWhatIfSnapshot(
   if (report.scenarios.length === 0) return false;
 
   const { supabase } = await import("@/integrations/supabase/client");
-  const { data: auth } = await supabase.auth.getUser();
-  const userId = auth?.user?.id;
+  const { usuarioDaSessao } = await import("@/lib/authSessao");
+  const usuario = await usuarioDaSessao();
+  const userId = usuario?.id;
   if (!userId) throw new Error("Sessão expirada — faça login novamente.");
 
   const { error } = await supabase

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -114,8 +115,8 @@ export default function ExecutiveMonthlyReport() {
 
   const saveCommentary = useMutation({
     mutationFn: async (payload: { id: string; commentary: string }) => {
-      const { data: userData } = await supabase.auth.getUser();
-      const uid = userData.user?.id ?? null;
+      const usuario = await usuarioDaSessao();
+      const uid = usuario?.id ?? null;
       const trimmed = payload.commentary.trim();
       const { error } = await supabase
         .from("executive_monthly_reports")
@@ -268,8 +269,8 @@ export default function ExecutiveMonthlyReport() {
       if (!selected || !previous || anomalies.length === 0) {
         throw new Error("Nada para investigar neste período.");
       }
-      const { data: userData } = await supabase.auth.getUser();
-      const uid = userData.user?.id ?? null;
+      const usuario = await usuarioDaSessao();
+      const uid = usuario?.id ?? null;
       const period = fmtPeriod(selected.period_year, selected.period_month);
       const prevPeriod = fmtPeriod(previous.period_year, previous.period_month);
       const bullets = anomalies.map((a) => `- **${a.label}:** ${a.detail}`).join("\n");

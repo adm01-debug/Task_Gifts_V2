@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const estado = vi.hoisted(() => ({
   sessao: null as any,
@@ -41,5 +43,22 @@ describe("usuarioDaSessao — sessão local em vez de GET /auth/v1/user (etapa 3
   it("sem sessão devolve null e não bate na rede", async () => {
     await expect(usuarioDaSessao()).resolves.toBeNull();
     expect(estado.chamadas.getUser).toBe(0);
+  });
+
+  it("os serviços de BI e roleta não voltam a chamar auth.getUser()", () => {
+    // Estas eram as últimas leituras de `user.id` para auditoria que faziam um
+    // GET /auth/v1/user antes de cada gravação. Reset de senha e 2FA continuam
+    // usando getUser() de propósito (checagem sensível, documentado no helper).
+    const arquivos = [
+      "src/lib/luckyWheelBudget.ts",
+      "src/lib/luckyWheelBudgetWhatIf.ts",
+      "src/pages/ExecutiveMonthlyReport.tsx",
+      "src/services/uxFeedbackService.ts",
+    ];
+    for (const arquivo of arquivos) {
+      const fonte = readFileSync(join(process.cwd(), arquivo), "utf8");
+      expect(fonte, `${arquivo} deve usar usuarioDaSessao()`).toContain("usuarioDaSessao");
+      expect(fonte, `${arquivo} não deve chamar auth.getUser()`).not.toMatch(/auth\s*\.\s*getUser\s*\(/);
+    }
   });
 });
