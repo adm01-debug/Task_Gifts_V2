@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c5f74f18dec58491de27daf6c34c0f3d84fd27d8",
+  "sha": "2395a47a86ac63efa3cad14c1f2c2b353e1763d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 12:54 UTC",
-  "files_total": 2312,
-  "code_files": 2173,
-  "code_lines": 365036
+  "generated_at": "2026-12-13 13:50 UTC",
+  "files_total": 2314,
+  "code_files": 2175,
+  "code_lines": 365603
  },
  "version": "1.3.2",
- "facts_hash": "abcf355a4b120bba",
+ "facts_hash": "42fda1cef20b7873",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 889,
-   ".tsx": 847,
+   ".tsx": 849,
    ".sql": 401,
    ".mjs": 28,
    ".py": 5,
@@ -56660,7 +56660,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 513,
+  "components_count": 514,
   "hooks": [
    {
     "name": "useContacts",
@@ -58263,6 +58263,10 @@
     "file": "src/hooks/usePositions.ts"
    },
    {
+    "name": "useCreateTaskScore",
+    "file": "src/hooks/usePositions.ts"
+   },
+   {
     "name": "useCompleteTaskScore",
     "file": "src/hooks/usePositions.ts"
    },
@@ -59336,8 +59340,8 @@
   },
   {
    "module": "src/components",
-   "files": 507,
-   "lines": 89305,
+   "files": 508,
+   "lines": 89687,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59577,7 +59581,7 @@
   {
    "module": "src/hooks",
    "files": 157,
-   "lines": 17916,
+   "lines": 17932,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -60122,7 +60126,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24253,
+   "lines": 24254,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60517,8 +60521,8 @@
   },
   {
    "module": "src/test",
-   "files": 579,
-   "lines": 72411,
+   "files": 580,
+   "lines": 72579,
    "tables": [
     "enps_responses",
     "kudos",
@@ -66537,6 +66541,11 @@
     "file": "src/components/admin/pdi/CreatePlanForm.tsx",
     "field": "create-plan-form-4",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "tarefa-prazo",
+    "rules": "type=datetime-local"
    },
    {
     "file": "src/components/auction/AuctionAdminForm.tsx",
@@ -86119,6 +86128,72 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "on_time",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "late",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "rework",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/auction/AuctionAdminForm.tsx",
     "field": "status",
     "value": "draft",
@@ -92313,6 +92388,12 @@
     "body": "const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const rascunhoSujo = formData.name.trim() !== \"\" || formData.description.trim() !== \"\" || formData.starts_ …"
    },
    {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "name": "valorParaInputLocal",
+    "params": "data: Date",
+    "body": "const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);"
+   },
+   {
     "file": "src/components/campaigns/CampaignImportErrorsDialog.tsx",
     "name": "formatarValor",
     "params": "valor: number",
@@ -94457,6 +94538,10 @@
    {
     "file": "src/components/admin/positions/AssignmentsTab.tsx",
     "line": "transition={{ delay: index * 0.05 }}"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "line": "transition={{ delay: indice * 0.03 }}"
    },
    {
     "file": "src/components/admin/users/UserRow.tsx",
@@ -114663,6 +114748,30 @@
    {
     "file": "src/test/tabelaIncidentMetrics136.test.ts",
     "name": "o selo de SLA e o mesmo nos dois layouts"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "execução das tarefas do cargo"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "mostra o resumo, o atraso e o XP já creditado"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "concluir no prazo registra a entrega sem pedir confirmação"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "devolver para retrabalho pede confirmação antes de penalizar"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "atribuir tarefa envia colaborador, título e prazo"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "escolher template do cargo herda o prazo e o título"
    },
    {
     "file": "src/test/telasDiarias177.test.tsx",
@@ -135032,7 +135141,8 @@
      ],
      "late": [
       "compara:src/components/AttendanceCalendar.tsx",
-      "compara:src/services/positionsService.ts"
+      "compara:src/services/positionsService.ts",
+      "escreve:src/components/admin/positions/TaskExecutionTab.tsx"
      ],
      "active": [
       "compara:src/components/CertificationsPanel.tsx",
@@ -135180,6 +135290,7 @@
      ],
      "pending": [
       "compara:src/components/admin/PasswordResetApprovalPanel.tsx",
+      "compara:src/components/admin/positions/TaskExecutionTab.tsx",
       "compara:src/components/cards/TradeInbox.tsx",
       "compara:src/components/duels/DuelCard.tsx",
       "compara:src/components/engagement/plans/ActionPlanItemList.tsx",
@@ -135229,6 +135340,25 @@
       "compara:src/components/admin/enps/ENPSSubComponents.tsx",
       "compara:src/components/manager/QuestCard.tsx",
       "escreve:src/services/questsService.ts"
+     ],
+     "on_time": [
+      "compara:src/lib/bossAutoHooks.ts",
+      "compara:src/lib/cardPackTriggers.ts",
+      "compara:src/services/positionsService.ts",
+      "escreve:src/components/admin/positions/TaskExecutionTab.tsx",
+      "escreve:src/hooks/usePositions.ts",
+      "escreve:src/services/positionsService.ts",
+      "filtra:src/services/highPotentialService.ts"
+     ],
+     "rework": [
+      "compara:src/services/positionsService.ts",
+      "escreve:src/components/admin/positions/TaskExecutionTab.tsx"
+     ],
+     "rejected": [
+      "compara:src/components/admin/positions/TaskExecutionTab.tsx",
+      "compara:src/hooks/useAdminUsers.utils.ts",
+      "escreve:src/components/admin/positions/TaskExecutionTab.tsx",
+      "escreve:src/services/mentorshipService.ts"
      ],
      "refunded": [
       "compara:src/components/auction/AuctionCard.tsx"
@@ -135382,10 +135512,6 @@
       "compara:src/contexts/OnboardingTourContext.tsx",
       "compara:src/lib/progressoDoTour.ts"
      ],
-     "rejected": [
-      "compara:src/hooks/useAdminUsers.utils.ts",
-      "escreve:src/services/mentorshipService.ts"
-     ],
      "fulfilled": [
       "compara:src/hooks/useAdminUsers.utils.ts"
      ],
@@ -135413,14 +135539,6 @@
      ],
      "SUBSCRIBED": [
       "compara:src/hooks/useNotifications.ts"
-     ],
-     "on_time": [
-      "compara:src/lib/bossAutoHooks.ts",
-      "compara:src/lib/cardPackTriggers.ts",
-      "compara:src/services/positionsService.ts",
-      "escreve:src/hooks/usePositions.ts",
-      "escreve:src/services/positionsService.ts",
-      "filtra:src/services/highPotentialService.ts"
      ],
      "no_data": [
       "compara:src/lib/bossExecutiveSummary.ts"
@@ -135518,9 +135636,6 @@
       "escreve:src/services/feedbackService.ts",
       "filtra:src/services/feedbackService.ts",
       "filtra:src/services/highPotentialService.ts"
-     ],
-     "rework": [
-      "compara:src/services/positionsService.ts"
      ],
      "investigating": [
       "escreve:src/services/wagerIntegrityReviewService.ts"
@@ -157992,7 +158107,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 474,
+   "lines": 502,
    "exports": [
     "const PositionsManager"
    ],
@@ -158351,6 +158466,86 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/components/admin/positions/TaskExecutionTab.tsx": {
+   "path": "src/components/admin/positions/TaskExecutionTab.tsx",
+   "lines": 354,
+   "exports": [
+    "function TaskExecutionTab"
+   ],
+   "html_constraints": [
+    {
+     "field": "tarefa-prazo",
+     "rules": "type=datetime-local"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "on_time",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "late",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rework",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valorParaInputLocal",
+     "params": "data: Date",
+     "body": "const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);"
+    }
+   ],
+   "percents": [
+    "transition={{ delay: indice * 0.03 }}"
    ]
   },
   "src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx": {
@@ -166911,7 +167106,7 @@
   },
   "src/hooks/usePositions.ts": {
    "path": "src/hooks/usePositions.ts",
-   "lines": 275,
+   "lines": 291,
    "exports": [
     "function usePositions",
     "function useActivePositions",
@@ -166927,6 +167122,7 @@
     "function useRemoveUserPosition",
     "function useTaskScores",
     "function useMyTaskScores",
+    "function useCreateTaskScore",
     "function useCompleteTaskScore",
     "function useTaskPenalties",
     "function useApplyPenalty",
@@ -166960,6 +167156,7 @@
     "useRemoveUserPosition",
     "useTaskScores",
     "useMyTaskScores",
+    "useCreateTaskScore",
     "useCompleteTaskScore",
     "useTaskPenalties",
     "useApplyPenalty",
@@ -181910,7 +182107,7 @@
   },
   "src/services/positionsService.ts": {
    "path": "src/services/positionsService.ts",
-   "lines": 499,
+   "lines": 500,
    "exports": [
     "interface Position",
     "interface PositionTaskTemplate",
@@ -185342,7 +185539,7 @@
   },
   "src/test/acaoDestrutivaConfirma.test.tsx": {
    "path": "src/test/acaoDestrutivaConfirma.test.tsx",
-   "lines": 62,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "exclusao de cargo pede confirmacao",
@@ -187501,7 +187698,7 @@
   },
   "src/test/cargoDialogoTela.test.tsx": {
    "path": "src/test/cargoDialogoTela.test.tsx",
-   "lines": 55,
+   "lines": 58,
    "is_test": true,
    "tests": [
     "cadastro de cargo",
@@ -194566,6 +194763,19 @@
     "troca a tabela por lista de cards abaixo do breakpoint mobile",
     "o card mostra todos os numeros da linha, inclusive o alvo de SLA",
     "o selo de SLA e o mesmo nos dois layouts"
+   ]
+  },
+  "src/test/tarefasDoCargoTela.test.tsx": {
+   "path": "src/test/tarefasDoCargoTela.test.tsx",
+   "lines": 162,
+   "is_test": true,
+   "tests": [
+    "execução das tarefas do cargo",
+    "mostra o resumo, o atraso e o XP já creditado",
+    "concluir no prazo registra a entrega sem pedir confirmação",
+    "devolver para retrabalho pede confirmação antes de penalizar",
+    "atribuir tarefa envia colaborador, título e prazo",
+    "escolher template do cargo herda o prazo e o título"
    ]
   },
   "src/test/telasDiarias177.test.tsx": {
@@ -202278,10 +202488,35 @@
   }
  },
  "git": {
-  "sha": "c5f74f18dec58491de27daf6c34c0f3d84fd27d8",
+  "sha": "2395a47a86ac63efa3cad14c1f2c2b353e1763d8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2395a47",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "src/components/admin/positions/TaskExecutionTab.tsx"
+    ]
+   },
+   {
+    "sha": "00a6c71",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)",
+    "files": [
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/positions/TaskExecutionTab.tsx",
+     "src/hooks/usePositions.ts",
+     "src/services/positionsService.ts",
+     "src/test/acaoDestrutivaConfirma.test.tsx",
+     "src/test/cargoDialogoTela.test.tsx",
+     "src/test/tarefasDoCargoTela.test.tsx"
+    ]
+   },
    {
     "sha": "c5f74f1",
     "date": "2026-12-13",
@@ -202584,42 +202819,16 @@
      "src/services/departmentWarAdminService.ts",
      "src/test/departmentWarAdminService.test.ts"
     ]
-   },
-   {
-    "sha": "729d32f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md"
-    ]
-   },
-   {
-    "sha": "cbe5e42",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): prova em producao do produtor de session_logs (#818)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    6
    ],
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     4
-   ],
-   [
-    "docs/estado/02-componentes.md",
-    3
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
-    3
    ],
    [
     "docs/estado/06-integracoes.md",
@@ -202630,11 +202839,23 @@
     3
    ],
    [
+    "src/components/admin/positions/TaskExecutionTab.tsx",
+    2
+   ],
+   [
+    "docs/estado/02-componentes.md",
+    2
+   ],
+   [
     "supabase/functions/reward-approval-review/index.ts",
     2
    ],
    [
     "src/vite-env.d.ts",
+    2
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
     2
    ],
    [
@@ -202646,6 +202867,30 @@
     2
    ],
    [
+    "src/components/admin/PositionsManager.tsx",
+    1
+   ],
+   [
+    "src/hooks/usePositions.ts",
+    1
+   ],
+   [
+    "src/services/positionsService.ts",
+    1
+   ],
+   [
+    "src/test/acaoDestrutivaConfirma.test.tsx",
+    1
+   ],
+   [
+    "src/test/cargoDialogoTela.test.tsx",
+    1
+   ],
+   [
+    "src/test/tarefasDoCargoTela.test.tsx",
+    1
+   ],
+   [
     "src/components/admin/telemetry/TelemetryTable.tsx",
     1
    ],
@@ -202655,34 +202900,6 @@
    ],
    [
     "src/components/ui/team-challenges.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/apiMetrics.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/apiMetrics_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-coach/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-course-builder/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/churn-prediction/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/detect-new-device/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/generate-quiz-questions/index.ts",
     1
    ]
   ]

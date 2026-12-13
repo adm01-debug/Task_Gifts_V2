@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5f74f18dec58491de27daf6c34c0f3d84fd27d8",
+  "commit": "2395a47a86ac63efa3cad14c1f2c2b353e1763d8",
   "branch": "main",
-  "data_commit": "2026-12-13T09:44:13-03:00",
+  "data_commit": "2026-12-13T10:07:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2395a47",
+    "data": "2026-12-13",
+    "assunto": "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)"
+   },
+   {
+    "sha": "00a6c71",
+    "data": "2026-12-13",
+    "assunto": "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)"
+   },
    {
     "sha": "c5f74f1",
     "data": "2026-12-13",
@@ -121,23 +131,13 @@
     "sha": "09ccc6e",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): registra origem das refs contexto e vigia para nao reabrir varredura (#828)"
-   },
-   {
-    "sha": "13b69a1",
-    "data": "2026-12-13",
-    "assunto": "feat(rh): risco de desengajamento na preparacao do 1:1 (#824)"
-   },
-   {
-    "sha": "50014bb",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)"
    }
   ],
-  "arquivos_mudados_7d": 2335,
+  "arquivos_mudados_7d": 2337,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 110
+    "mudancas": 113
    },
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "src/components/navigation",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,15 +254,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/missionsService.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/Auth.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/missionsService.ts",
     "mudancas": 7
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2299,
-  "arquivos_codigo": 1766,
-  "linhas_codigo": 308342,
+  "arquivos_total": 2301,
+  "arquivos_codigo": 1768,
+  "linhas_codigo": 308909,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 565,
+  "componentes": 566,
   "hooks": 182,
   "edge_functions": 22,
   "tabelas": 246,
   "migrations": 371,
   "cron_jobs": 44,
-  "testes": 608,
+  "testes": 609,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 79
@@ -387,8 +387,8 @@
    "linhas": 463
   },
   "src/components": {
-   "arquivos": 507,
-   "linhas": 89305
+   "arquivos": 508,
+   "linhas": 89687
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 157,
-   "linhas": 17916
+   "linhas": 17932
   },
   "src/i18n": {
    "arquivos": 2,
@@ -424,15 +424,15 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24253
+   "linhas": 24254
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 579,
-   "linhas": 72411
+   "arquivos": 580,
+   "linhas": 72579
   },
   "src/types": {
    "arquivos": 2,
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 35
+  "arquivos_acima_500_linhas": 36
  },
  "todos": [
   {

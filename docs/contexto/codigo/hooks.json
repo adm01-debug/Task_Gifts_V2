@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -126,6 +126,7 @@
     "src/components/admin/SurveyCreator.tsx",
     "src/components/admin/enps/ENPSSubComponents.tsx",
     "src/components/admin/pdi/PlanDetailView.tsx",
+    "src/components/admin/positions/TaskExecutionTab.tsx",
     "src/components/auth/TwoFactorSetup.tsx",
     "src/components/campaigns/CampaignImportHistory.tsx",
     "src/components/campaigns/CampaignTeamsPanel.tsx",
@@ -143,8 +144,7 @@
     "src/pages/IncidentMetrics.tsx",
     "src/pages/LuckyWheelAdmin.tsx",
     "src/pages/Postmortems.tsx",
-    "src/pages/SalesCampaignDetail.tsx",
-    "src/pages/WagerQuestionAdminPage.tsx"
+    "src/pages/SalesCampaignDetail.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3588,6 +3588,7 @@
     "useCompleteTaskScore",
     "useCreatePenaltyRule",
     "useCreatePosition",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useDeletePosition",
     "useDeleteTaskTemplate",
@@ -3604,7 +3605,7 @@
     "useUserPositions",
     "useUserTaskStats"
    ],
-   "linhas": 275,
+   "linhas": 291,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

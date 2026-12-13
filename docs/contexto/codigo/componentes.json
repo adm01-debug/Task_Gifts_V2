@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 565,
+ "total": 566,
  "orfaos": 12,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -876,17 +876,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/positions/TaskExecutionTab.tsx",
+   "exports": [
+    "TaskExecutionTab"
+   ],
+   "export_default": null,
+   "linhas": 354,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/PositionsManager.tsx",
    "exports": [
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 474,
+   "linhas": 502,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAssignUserPosition",
     "useAuth",
+    "useCompleteTaskScore",
     "useCreatePosition",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useDeletePosition",
     "useDeleteTaskTemplate",
@@ -894,6 +910,7 @@
     "usePositions",
     "useProfiles",
     "useRemoveUserPosition",
+    "useTaskScores",
     "useTaskTemplates",
     "useUpdatePosition",
     "useUpdateTaskTemplate",
@@ -2557,7 +2574,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "orfao": false
   },
   {
@@ -6565,7 +6582,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -6602,7 +6619,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 323,
+   "usado_por": 324,
    "orfao": false
   },
   {
@@ -6637,7 +6654,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 308,
+   "usado_por": 309,
    "orfao": false
   },
   {
@@ -6826,7 +6843,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "orfao": false
   },
   {
@@ -6879,7 +6896,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -6894,7 +6911,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -6993,7 +7010,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -7007,7 +7024,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 98,
+   "usado_por": 99,
    "orfao": false
   },
   {
@@ -7304,7 +7321,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -7327,7 +7344,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {

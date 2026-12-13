@@ -193,6 +193,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -790,6 +791,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -1658,7 +1660,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 926
+   "arquivos_puxados": 927
   },
   {
    "protegida": false,
@@ -1892,6 +1894,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -2465,6 +2468,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -3297,7 +3301,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -3472,6 +3476,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -4045,6 +4050,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -4877,7 +4883,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -5052,6 +5058,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -5625,6 +5632,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -6457,7 +6465,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -6919,6 +6927,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -7492,6 +7501,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -8324,7 +8334,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -9187,6 +9197,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -9760,6 +9771,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -10592,7 +10604,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -10767,6 +10779,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -11340,6 +11353,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -12172,7 +12186,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -12347,6 +12361,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -12920,6 +12935,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -13752,7 +13768,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -13927,6 +13943,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -14500,6 +14517,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -15332,7 +15350,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -15546,6 +15564,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -16119,6 +16138,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -16951,7 +16971,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -17126,6 +17146,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -17699,6 +17720,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -18531,7 +18553,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -19292,6 +19314,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -19865,6 +19888,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -20697,7 +20721,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -20872,6 +20896,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -21445,6 +21470,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -22277,7 +22303,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -22452,6 +22478,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -23025,6 +23052,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -23857,7 +23885,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -24032,6 +24060,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -24605,6 +24634,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -25437,7 +25467,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -25612,6 +25642,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -26185,6 +26216,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -27017,7 +27049,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -27192,6 +27224,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -27765,6 +27798,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -28597,7 +28631,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -28772,6 +28806,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -29345,6 +29380,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -30177,7 +30213,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -30352,6 +30388,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -30925,6 +30962,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -31757,7 +31795,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -31932,6 +31970,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -32505,6 +32544,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -33337,7 +33377,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -33512,6 +33552,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -34085,6 +34126,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -34917,7 +34959,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -35092,6 +35134,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -35665,6 +35708,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -36497,7 +36541,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -36781,6 +36825,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -37354,6 +37399,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -38186,7 +38232,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -38448,6 +38494,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -39021,6 +39068,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -39853,7 +39901,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -40067,6 +40115,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -40640,6 +40689,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -41472,7 +41522,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -41647,6 +41697,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -42220,6 +42271,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -43052,7 +43104,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -43227,6 +43279,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -43800,6 +43853,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -44632,7 +44686,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -44807,6 +44861,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -45380,6 +45435,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -46212,7 +46268,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -46387,6 +46443,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -46960,6 +47017,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -47792,7 +47850,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -47967,6 +48025,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -48540,6 +48599,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -49372,7 +49432,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -49547,6 +49607,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -50120,6 +50181,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -50952,7 +51014,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -51127,6 +51189,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -51700,6 +51763,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -52532,7 +52596,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -52707,6 +52771,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -53280,6 +53345,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -54112,7 +54178,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -54287,6 +54353,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -54860,6 +54927,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -55692,7 +55760,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -55867,6 +55935,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -56440,6 +56509,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -57272,7 +57342,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -57447,6 +57517,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -58020,6 +58091,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -58852,7 +58924,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -59027,6 +59099,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -59600,6 +59673,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -60432,7 +60506,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -60607,6 +60681,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -61180,6 +61255,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -62012,7 +62088,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -62187,6 +62263,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -62760,6 +62837,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -63592,7 +63670,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -63767,6 +63845,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -64340,6 +64419,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -65172,7 +65252,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -65347,6 +65427,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -65920,6 +66001,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -66752,7 +66834,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -66927,6 +67009,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -67500,6 +67583,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -68332,7 +68416,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -68507,6 +68591,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -69080,6 +69165,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -69912,7 +69998,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -70087,6 +70173,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -70660,6 +70747,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -71492,7 +71580,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -71667,6 +71755,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -72240,6 +72329,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -73072,7 +73162,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -73247,6 +73337,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -73820,6 +73911,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -74652,7 +74744,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -74827,6 +74919,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -75400,6 +75493,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -76232,7 +76326,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -76407,6 +76501,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -76980,6 +77075,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -77812,7 +77908,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -77987,6 +78083,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -78560,6 +78657,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -79392,7 +79490,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -79567,6 +79665,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -80140,6 +80239,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -80972,7 +81072,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -81147,6 +81247,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -81720,6 +81821,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -82552,7 +82654,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -82766,6 +82868,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -83339,6 +83442,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -84171,7 +84275,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -84346,6 +84450,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -84919,6 +85024,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -85751,7 +85857,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -86070,6 +86176,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -86643,6 +86750,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -87475,7 +87583,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -87650,6 +87758,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -88223,6 +88332,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -89055,7 +89165,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -89230,6 +89340,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -89803,6 +89914,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -90635,7 +90747,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -90810,6 +90922,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -91383,6 +91496,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -92215,7 +92329,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": true,
@@ -92390,6 +92504,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -92963,6 +93078,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -93795,7 +93911,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -93970,6 +94086,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -94543,6 +94660,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -95375,7 +95493,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -95550,6 +95668,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -96123,6 +96242,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -96955,7 +97075,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 855
+   "arquivos_puxados": 856
   },
   {
    "protegida": false,
@@ -97131,6 +97251,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -97704,6 +97825,7 @@
     "useCreateQuizQuestion",
     "useCreateReward",
     "useCreateSurveyQuestion",
+    "useCreateTaskScore",
     "useCreateTaskTemplate",
     "useCreateTrail",
     "useCriticalPositions",
@@ -98536,7 +98658,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 861
+   "arquivos_puxados": 862
   },
   {
    "protegida": false,

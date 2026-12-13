@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c5f74f18de` · branch `main` · 2026-12-13 12:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2395a47a86` · branch `main` · 2026-12-13 13:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1325,30 +1325,30 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `invalidated` | compara, escreve | `supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
 | `status` | `investigating` | escreve | `src/services/wagerIntegrityReviewService.ts` |
 | `status` | `ja_creditado` | compara | `src/hooks/useCelebrations.ts` |
-| `status` | `late` | compara | `src/components/AttendanceCalendar.tsx`<br>`src/services/positionsService.ts` |
+| `status` | `late` | compara, escreve | `src/components/AttendanceCalendar.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/services/positionsService.ts` |
 | `status` | `locked` | compara | `src/components/trails/TrailCard.tsx`<br>`src/lib/predictionAdmin.ts`<br>`src/stories/gamification/Quests.stories.tsx` |
 | `status` | `network_error` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
 | `status` | `no_data` | compara | `src/lib/bossExecutiveSummary.ts` |
 | `status` | `number` | compara | `src/lib/edgeErrors.ts` |
 | `status` | `offline` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `ok` | escreve | `supabase/functions/_shared/sentry.ts` |
-| `status` | `on_time` | compara, escreve, filtra | `src/hooks/usePositions.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/cardPackTriggers.ts`<br>`src/services/highPotentialService.ts`<br>`src/services/positionsService.ts` |
+| `status` | `on_time` | compara, escreve, filtra | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/usePositions.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/cardPackTriggers.ts`<br>`src/services/highPotentialService.ts`<br>… +1 |
 | `status` | `on_track` | compara | `src/components/boss/BossExecutiveSummaryCard.tsx`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/services/behavioralBadges/index.ts` |
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>`src/components/navigation/TopLoadingBar.tsx`<br>… +26 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +27 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
 | `status` | `ready` | compara | `src/components/tournament/TournamentBracketView.tsx` |
 | `status` | `refunded` | compara | `src/components/auction/AuctionCard.tsx` |
 | `status` | `registration` | compara | `src/pages/TournamentsPage.tsx` |
-| `status` | `rejected` | compara, escreve | `src/hooks/useAdminUsers.utils.ts`<br>`src/services/mentorshipService.ts` |
+| `status` | `rejected` | compara, escreve | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/hooks/useAdminUsers.utils.ts`<br>`src/services/mentorshipService.ts` |
 | `status` | `revealed` | compara | `src/pages/ScratchCardPage.tsx` |
 | `status` | `reverted` | compara | `src/lib/campaignTeamSplitRevert.ts` |
 | `status` | `revoked` | compara | `src/components/push/PushDeviceList.tsx`<br>`src/lib/pushDevices.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
-| `status` | `rework` | compara | `src/services/positionsService.ts` |
+| `status` | `rework` | compara, escreve | `src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/services/positionsService.ts` |
 | `status` | `running` | compara, escreve, filtra | `src/hooks/useBossBattles.ts`<br>`src/hooks/useDepartmentWars.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/pages/BossBattlePage.tsx`<br>… +3 |
 | `status` | `scheduled` | escreve, filtra | `src/services/checkinsService.ts`<br>`src/services/continuousEngagementService.ts` |
 | `status` | `sealed` | compara, escreve | `src/components/cards/PackList.tsx`<br>`src/pages/CardAlbumPage.tsx`<br>`src/services/tradingCardsService.ts` |
@@ -2017,6 +2017,7 @@ _nenhum item encontrado_
 | `ends_at` | type=date | `src/components/admin/SurveyCreator.tsx` |
 | `e-n-p-s-sub-components-4` | type=date | `src/components/admin/enps/ENPSSubComponents.tsx` |
 | `create-plan-form-4` | type=date | `src/components/admin/pdi/CreatePlanForm.tsx` |
+| `tarefa-prazo` | type=datetime-local | `src/components/admin/positions/TaskExecutionTab.tsx` |
 | `auction-starting-bid` | type=number, min=1, step=1 | `src/components/auction/AuctionAdminForm.tsx` |
 | `auction-min-increment` | min, type=number, min=1, step=1, min | `src/components/auction/AuctionAdminForm.tsx` |
 | `auction-starts-at` | type=datetime-local | `src/components/auction/AuctionAdminForm.tsx` |
@@ -2192,6 +2193,10 @@ _nenhum item encontrado_
 - **FeedbackCycleManager()** — `src/components/admin/FeedbackCycleManager.tsx`
   ```
   const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const rascunhoSujo = formData.name.trim() !== "" || formData.description.trim() !== "" || formData.starts_ …
+  ```
+- **valorParaInputLocal(data: Date)** — `src/components/admin/positions/TaskExecutionTab.tsx`
+  ```
+  const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);
   ```
 - **formatarValor(valor: number)** — `src/components/campaigns/CampaignImportErrorsDialog.tsx`
   ```
@@ -2882,6 +2887,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.05 }}` | `src/components/admin/PositionsManager.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/admin/SurveyCreator.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/admin/positions/AssignmentsTab.tsx` |
+| `transition={{ delay: indice * 0.03 }}` | `src/components/admin/positions/TaskExecutionTab.tsx` |
 | `transition={{ delay: index * 0.02 }}` | `src/components/admin/users/UserRow.tsx` |
 | `transition={{ delay: 0.4 + index * 0.05 }}` | `src/components/analytics/ActivityByTypeCard.tsx` |
 | `transition={{ delay: 0.5 + index * 0.05, duration: 0.5 }}` | `src/components/analytics/ActivityByTypeCard.tsx` |
@@ -4025,7 +4031,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (5966 testes em 591 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5972 testes em 592 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4329,7 +4335,7 @@ _nenhum item encontrado_
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
-| … +291 linhas — lista completa em `context.json` | | |
+| … +292 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

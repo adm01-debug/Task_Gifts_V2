@@ -7765,7 +7765,7 @@
     "positionsService"
    ],
    "export_default": null,
-   "linhas": 499,
+   "linhas": 500,
    "tabelas": [
     "penalty_rules",
     "position_task_templates",
@@ -7784,12 +7784,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/admin",
     "hooks"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

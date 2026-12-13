@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 608,
+ "total": 609,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 596
+  "unit": 597
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 581
+   "arquivos": 582
   },
   {
    "padrao": "outro",
@@ -198,7 +198,7 @@
   {
    "arquivo": "src/test/acaoDestrutivaConfirma.test.tsx",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 65,
    "testa": [
     "src/components/admin/PositionsManager.tsx"
    ],
@@ -1174,7 +1174,7 @@
   {
    "arquivo": "src/test/cargoDialogoTela.test.tsx",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 58,
    "testa": [
     "src/components/admin/PositionsManager.tsx"
    ],
@@ -4591,6 +4591,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/tarefasDoCargoTela.test.tsx",
+   "tipo": "unit",
+   "linhas": 162,
+   "testa": [
+    "src/components/admin/positions/TaskExecutionTab.tsx",
+    "src/services/positionsService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/test/telasDiarias177.test.tsx",
    "tipo": "unit",
    "linhas": 205,
@@ -5701,6 +5711,7 @@
   "src/components/admin/economia/SaudeDaEconomia.tsx": 1,
   "src/components/admin/enps/ENPSSubComponents.tsx": 1,
   "src/components/admin/ninebox/BoxDetailView.tsx": 1,
+  "src/components/admin/positions/TaskExecutionTab.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/analytics/ActivityByTypeCard.tsx": 1,
   "src/components/analytics/FlowFunnelCard.tsx": 1,
@@ -6078,7 +6089,7 @@
   "src/services/pdiGeneratorService.ts": 1,
   "src/services/pdiService.ts": 1,
   "src/services/permissionsService.ts": 1,
-  "src/services/positionsService.ts": 2,
+  "src/services/positionsService.ts": 3,
   "src/services/postmortemActionsService.ts": 1,
   "src/services/predictionMarketService.ts": 11,
   "src/services/predictiveFeedbackService.ts": 3,
