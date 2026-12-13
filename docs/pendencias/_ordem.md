@@ -111,3 +111,8 @@ Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em
 - `origin-arquivo/vigia/...` (349 refs) sao espelhos de resgate do vigia diario, que copia repositorios
   fora do lugar para `refs/arquivo/`. Aparecem em `git branch -r --no-merged` como ruido; nao sao
   branches de trabalho.
+- PRs fechadas sem merge `#802` (resposta do quiz no servidor) e `#803` (duelo semanal no servidor)
+  foram substituidas por `#810` e `#811` e conferidas arquivo a arquivo em 2026-12-13:
+  `src/services/weeklyChallengesService.ts` na `main` e identico ao head da `#803`
+  (`08c4ce35`), e `quizStatsService.ts` na `main` esta a frente do head da `#802` (`fff1818d`),
+  com o comentario corrigido sobre `grade_quiz_answer`. Nenhum trabalho ficou apenas na branch.
