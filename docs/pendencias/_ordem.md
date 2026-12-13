@@ -88,6 +88,16 @@ do dono. Nada deste backlog segue como divida de codigo.
    agora a RPC `quiz_registrar_resposta` grava as duas formas decidindo o acerto no servidor e o INSERT
    direto foi revogado. Ver `docs/pendencias/12-resposta-do-quiz-nao-gravava.md`.
 
+13. **13-caminho-de-security-alerts** ? FECHADO e verificado em produ??o em 2026-12-13 (sem migration,
+   sem codigo novo). `security_alerts` estava em 0 linhas sem prova de que o caminho funcionava. Medido:
+   os produtores `luckyWheel*` emitem `critical`/`high`/`medium`, todas aceitas pelo CHECK; a rotina
+   `raise_lucky_wheel_window_alerts` e `SECURITY DEFINER` com ACL `postgres`+`service_role` e roda no cron
+   `18` (`5 6 * * *`, `succeeded`/`1 row` diario). Inserida uma linha de teste e lida em tres identidades:
+   admin autenticado le **1** (com o `runbook_slug` certo), usuario comum le **0**, `anon` recebe
+   `permission denied`. Playbook e rota cobertos por `src/test/securityAlertsRunbook.test.tsx` (4 casos) e
+   `src/test/predictionRunbooks.test.ts` (4 casos) ? **8/8 passando**. O alerta de teste foi resolvido na
+   mesma sessao. Ver `docs/pendencias/13-caminho-de-security-alerts.md`.
+
 Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em produção —
 `ultimo_acesso_registrado`, `credito_junto_do_fato_missao_e_ponto`, `quiz_options_sem_gabarito_aberto`,
 `quiz_resposta_no_servidor` e `duelo_semanal_no_servidor`. Ledger 369 registros = 369 arquivos, 0 pendentes.
