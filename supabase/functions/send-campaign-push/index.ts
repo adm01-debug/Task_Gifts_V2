@@ -7,12 +7,17 @@ import webpush from "npm:web-push@3.6.7";
 import { parseJsonBody } from "../_shared/validation.ts";
 import { campaignPushDedupeKey } from "../_shared/campaignPush.ts";
 import { SendCampaignPushRequestSchema } from "../_shared/contracts/send-campaign-push.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") {
     return json({ error: "Method not allowed" }, 405);
   }
+  // Limite de taxa do endpoint `/functions/send-campaign-push` pela regra cadastrada em
+  // `rate_limit_rules`; o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "send-campaign-push", corsHeaders, RATE_LIMITS.standard);
+  if (respostaLimite) return respostaLimite;
 
   const VAPID_PUBLIC_KEY = Deno.env.get("VAPID_PUBLIC_KEY");
   const VAPID_PRIVATE_KEY = Deno.env.get("VAPID_PRIVATE_KEY");

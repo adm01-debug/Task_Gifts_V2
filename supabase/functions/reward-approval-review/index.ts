@@ -3,6 +3,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { parseJsonBody } from "../_shared/validation.ts";
 import { RewardApprovalReviewRequestSchema } from "../_shared/contracts/reward-approval-review.ts";
 import { assessPurchaseRisk, applyAiAdjustment, type PurchaseRiskSignals } from "./risk.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -103,6 +104,10 @@ ${heuristic.factors.map((f) => `- ${f.label} (${f.points > 0 ? "+" : ""}${f.poin
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  // Limite de taxa do endpoint `/functions/reward-approval-review` pela regra cadastrada em
+  // `rate_limit_rules`; o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "reward-approval-review", corsHeaders, RATE_LIMITS.standard);
+  if (respostaLimite) return respostaLimite;
 
   try {
     const authHeader = req.headers.get("Authorization");
