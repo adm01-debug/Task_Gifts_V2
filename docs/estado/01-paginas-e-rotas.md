@@ -118,8 +118,8 @@ Rotas: **todas as 41 páginas estão registradas em `src/App.tsx`** (linhas 218�
 ### 9. ~~Classes Tailwind dinâmicas que nunca são geradas~~ — **RESOLVIDO (revalidado 2026-12-13)**
 `grep 'text-${' src` não retorna nada. `Attendance.tsx:126-134` usa classes literais e os 4 KPIs saem com a cor pretendida (a tabela do topo já registra a correção).
 
-### 10. Divisão por zero visível — **ABERTO (confirmado 2026-12-13)**
-`src/pages/LearningTrails.tsx:268` — `<Progress value={(completedCount / trails.length) * 100} />` produz `NaN` quando o usuário não tem trilhas. Não há guarda de `trails.length` antes do cálculo; o rótulo `{completedCount}/{trails.length}` renderiza `0/0`. Correção de 1 linha pendente de PR própria (`trails.length ? (completedCount/trails.length)*100 : 0`).
+### 10. Divisão por zero visível — **CORRIGIDO (verificado no código atual)**
+`src/pages/LearningTrails.tsx:270` já tem a guarda: `value={trails.length > 0 ? (completedCount / trails.length) * 100 : 0}`. O usuário sem trilha recebe `0` em vez de `NaN`; o rótulo `{completedCount}/{trails.length}` segue mostrando `0/0`, que é informação correta (zero de zero). O achado estava desatualizado e não precisa de PR própria.
 
 ---
 
