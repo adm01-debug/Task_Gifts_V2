@@ -171,9 +171,11 @@ export default function BurnRate() {
                         <div className="text-xs">
                           <div className="text-muted-foreground">Integrações</div>
                           <Badge variant="outline" className={burnBadge(d.webhooks.burn_rate, w.threshold)}>
-                            {d.webhooks.burn_rate.toFixed(2)}x
+                            {d.webhooks.total === 0 ? "—" : `${d.webhooks.burn_rate.toFixed(2)}x`}
                           </Badge>
-                          <div className="text-muted-foreground mt-0.5">{d.webhooks.failures}/{d.webhooks.total} falhas</div>
+                          <div className="text-muted-foreground mt-0.5">
+                            {d.webhooks.total === 0 ? "sem eventos" : `${d.webhooks.failures}/${d.webhooks.total} falhas`}
+                          </div>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
@@ -181,9 +183,11 @@ export default function BurnRate() {
                         <div className="text-xs">
                           <div className="text-muted-foreground">API externa</div>
                           <Badge variant="outline" className={burnBadge(d.api_external.burn_rate, w.threshold)}>
-                            {d.api_external.burn_rate.toFixed(2)}x
+                            {d.api_external.total === 0 ? "—" : `${d.api_external.burn_rate.toFixed(2)}x`}
                           </Badge>
-                          <div className="text-muted-foreground mt-0.5">{d.api_external.failures}/{d.api_external.total} falhas</div>
+                          <div className="text-muted-foreground mt-0.5">
+                            {d.api_external.total === 0 ? "sem eventos" : `${d.api_external.failures}/${d.api_external.total} falhas`}
+                          </div>
                         </div>
                       </div>
                     </div>

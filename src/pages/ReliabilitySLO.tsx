@@ -70,7 +70,7 @@ export default function ReliabilitySLO() {
 
   const chart = (timeline ?? []).map((r) => ({
     time: new Date(r.bucket).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
-    wh_rate: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : 100,
+    wh_rate: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : null,
     wh_p95: r.webhook_p95_ms,
     api_errors: r.api_errors,
     api_p95: r.api_p95_ms,
@@ -86,7 +86,7 @@ export default function ReliabilitySLO() {
           bucket: r.bucket,
           webhook_total: r.webhook_total,
           webhook_success: r.webhook_success,
-          webhook_success_rate_pct: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : 100,
+          webhook_success_rate_pct: r.webhook_total > 0 ? Math.round((r.webhook_success / r.webhook_total) * 10000) / 100 : "",
           webhook_p95_ms: r.webhook_p95_ms,
           api_total: r.api_total,
           api_errors: r.api_errors,
@@ -154,18 +154,24 @@ export default function ReliabilitySLO() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <div className={`text-3xl font-bold ${healthColor(slo.webhooks.success_rate)}`}>
-                    {slo.webhooks.success_rate}%
+                  <div className={`text-3xl font-bold ${slo.webhooks.total === 0 ? "text-muted-foreground" : healthColor(slo.webhooks.success_rate)}`}>
+                    {slo.webhooks.total === 0 ? "—" : `${slo.webhooks.success_rate}%`}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    {slo.webhooks.success}/{slo.webhooks.total} entregues • {slo.webhooks.failed} falhas
+                    {slo.webhooks.total === 0
+                      ? "Nenhuma entrega registrada na janela"
+                      : `${slo.webhooks.success}/${slo.webhooks.total} entregues · ${slo.webhooks.failed} falhas`}
                   </div>
                   <div className="flex items-center gap-2 pt-2 border-t">
                     <Badge variant="outline">p95 {slo.webhooks.p95_ms}ms</Badge>
                     <Badge variant="outline">avg {slo.webhooks.avg_ms}ms</Badge>
-                    <Badge variant={healthBadge(slo.webhooks.success_rate)}>
-                      {slo.webhooks.success_rate >= 99 ? "Saudável" : slo.webhooks.success_rate >= 95 ? "Degradado" : "Crítico"}
-                    </Badge>
+                    {slo.webhooks.total === 0 ? (
+                      <Badge variant="outline">Sem dados</Badge>
+                    ) : (
+                      <Badge variant={healthBadge(slo.webhooks.success_rate)}>
+                        {slo.webhooks.success_rate >= 99 ? "Saudável" : slo.webhooks.success_rate >= 95 ? "Degradado" : "Crítico"}
+                      </Badge>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -178,11 +184,13 @@ export default function ReliabilitySLO() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <div className={`text-3xl font-bold ${healthColor(slo.external_api.success_rate)}`}>
-                    {slo.external_api.success_rate}%
+                  <div className={`text-3xl font-bold ${slo.external_api.total === 0 ? "text-muted-foreground" : healthColor(slo.external_api.success_rate)}`}>
+                    {slo.external_api.total === 0 ? "—" : `${slo.external_api.success_rate}%`}
                   </div>
                   <div className="text-xs text-muted-foreground">
-                    {slo.external_api.success}/{slo.external_api.total} requests • {slo.external_api.server_errors} 5xx
+                    {slo.external_api.total === 0
+                      ? "Nenhuma chamada de API registrada na janela"
+                      : `${slo.external_api.success}/${slo.external_api.total} requests · ${slo.external_api.server_errors} 5xx`}
                   </div>
                   <div className="flex items-center gap-2 pt-2 border-t">
                     <Badge variant="outline">p95 {slo.external_api.p95_ms}ms</Badge>
@@ -190,6 +198,7 @@ export default function ReliabilitySLO() {
                     {slo.external_api.server_errors > 0 && (
                       <Badge variant="destructive">{slo.external_api.server_errors} 5xx</Badge>
                     )}
+                    {slo.external_api.total === 0 && <Badge variant="outline">Sem dados</Badge>}
                   </div>
                 </CardContent>
               </Card>
