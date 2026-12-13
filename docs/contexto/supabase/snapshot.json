@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785958694074,
@@ -323,21 +323,21 @@
         "name": "ai-course-builder",
         "slug": "ai-course-builder",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797156143628,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785958695900,
@@ -347,9 +347,9 @@
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1785958697631,
@@ -371,33 +371,33 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 19
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797156144230,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 93
+        "version": 94
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797156143628,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 57
+        "version": 58
       },
       {
         "created_at": 1794660085774,
@@ -407,21 +407,21 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 19
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1797156143628,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1785958701509,
@@ -437,27 +437,27 @@
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797156142158,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 66
+        "version": 67
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797156142158,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1785958705268,
@@ -467,21 +467,21 @@
         "name": "reward-approval-review",
         "slug": "reward-approval-review",
         "status": "ACTIVE",
-        "updated_at": 1797155538235,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797156142158,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 57
+        "version": 58
       },
       {
         "created_at": 1794660101904,
@@ -533,15 +533,15 @@
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797156142158,
+        "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 58
+        "version": 59
       },
       {
         "created_at": 1795365661833,

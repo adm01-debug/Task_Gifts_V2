@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c57b43c2a81aac1496661616120a8919a7cb41dc",
+  "commit": "56c7642fc3ba4b5e06d6186fe5f4f009e2cda6cd",
   "branch": "main",
-  "data_commit": "2026-12-13T08:00:24-03:00",
+  "data_commit": "2026-12-13T08:26:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "56c7642",
+    "data": "2026-12-13",
+    "assunto": "chore(limpeza): remove imports mortos e liga o botao dos desafios de equipe (#846)"
+   },
    {
     "sha": "c57b43c",
     "data": "2026-12-13",
@@ -126,11 +131,6 @@
     "sha": "c7173a6",
     "data": "2026-12-13",
     "assunto": "feat(guerra): seletor de departamentos mostra efetivo real (#819)"
-   },
-   {
-    "sha": "729d32f",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)"
    }
   ],
   "arquivos_mudados_7d": 2335,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2299,
   "arquivos_codigo": 1766,
-  "linhas_codigo": 308373,
+  "linhas_codigo": 308374,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89336
+   "linhas": 89337
   },
   "src/constants": {
    "arquivos": 1,

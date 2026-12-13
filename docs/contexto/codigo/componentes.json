@@ -6292,7 +6292,7 @@
     "TeamChallengesLazy"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 61,
    "dominio": "components",
    "hooks_locais": [
     "useActiveDuels",
@@ -7604,7 +7604,7 @@
     "TeamChallenges"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 293,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],

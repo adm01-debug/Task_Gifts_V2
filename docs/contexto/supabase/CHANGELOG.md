@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 11:41 UTC
+
+- **edge functions** alterado (14): `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `webhook-health-monitor`
+
 ## 2026-12-13 10:21 UTC
 
 - **functions** adicionado (3): `public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)`, `public.badge_hook_trail_enrollments()`, `public.badge_hook_user_seasonal_progress()`

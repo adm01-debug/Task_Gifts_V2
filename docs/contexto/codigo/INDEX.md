@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c57b43c2a81aac1496661616120a8919a7cb41dc` (2026-12-13T08:00:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56c7642fc3ba4b5e06d6186fe5f4f009e2cda6cd` (2026-12-13T08:26:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2299 |
 | arquivos_codigo | 1766 |
-| linhas_codigo | 308373 |
+| linhas_codigo | 308374 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14773 nós · 38944 arestas · 1075 comunidades · grafo do commit `c57b43c2`
-- comunidades maiores: button.tsx (368), lucide-react (357), cn (306), react (249), framer-motion (230), vitest (210), QuizAdmin.tsx (166), @testing-library/react (140), MobileBottomNav.tsx (117), AdminPanel.tsx (110), App.tsx (106), @tanstack/react-query (105)
+- 14773 nós · 38940 arestas · 1062 comunidades · grafo do commit `56c7642f`
+- comunidades maiores: card.tsx (328), cn (257), vitest (218), Profile.tsx (199), utils.ts (187), lucide-react (169), react (160), select.tsx (154), @tanstack/react-query (136), ManagerDashboard.tsx (123), AdminPanel.tsx (113), NotificationCenter.tsx (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `56c7642` chore(limpeza): remove imports mortos e liga o botao dos desafios de equipe (#846)
 - 2026-12-13 `c57b43c` feat(sre): registra chamadas a APIs externas para o error budget (#845)
 - 2026-12-13 `2078967` fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)
 - 2026-12-13 `840534c` feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `a26e675` docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)
 - 2026-12-13 `fca35da` feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)
 - 2026-12-13 `e7c3ee9` docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)
-- 2026-12-13 `3a74937` fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

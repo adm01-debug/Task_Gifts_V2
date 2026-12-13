@@ -742,8 +742,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
-   "src/hooks/useDuels.ts",
-   "src/lib/utils.ts"
+   "src/hooks/useDuels.ts"
   ],
   "src/components/ThemeToggle.tsx": [
    "src/components/ui/button.tsx",

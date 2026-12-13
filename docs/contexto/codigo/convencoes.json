@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(limpeza): remove imports mortos e liga o botao dos desafios de equipe (#846)",
    "feat(sre): registra chamadas a APIs externas para o error budget (#845)",
    "fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)",
    "feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)",
-   "fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)",
-   "fix(admin): barra de burn do Error Budget volta a ser visível (#840)"
+   "fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
