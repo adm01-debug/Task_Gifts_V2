@@ -67,8 +67,9 @@ function BudgetCard({
   block: BudgetBlock;
 }) {
   const badge = STATUS_COPY[block.status];
+  const semDados = block.total === 0;
   const remaining = Math.max(0, block.budget_total - block.budget_consumed);
-  const clamped = Math.min(100, block.burn_pct);
+  const clamped = semDados ? 0 : Math.min(100, block.burn_pct);
   const runbookSlug =
     block.status === "critical" ? "error-budget-critical" :
     block.status === "high" ? "error-budget-high" : null;
@@ -82,8 +83,8 @@ function BudgetCard({
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex items-baseline gap-2">
-          <div className={`text-3xl font-bold ${block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-warning" : block.status === "warning" ? "text-warning-strong" : "text-success"}`}>
-            {block.burn_pct}%
+          <div className={`text-3xl font-bold ${semDados ? "text-muted-foreground" : block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-warning" : block.status === "warning" ? "text-warning-strong" : "text-success"}`}>
+            {semDados ? "—" : `${block.burn_pct}%`}
           </div>
           <span className="text-xs text-muted-foreground">consumido em 30d</span>
         </div>
@@ -105,11 +106,17 @@ function BudgetCard({
           </div>
         </div>
         <div className="flex items-center gap-2 pt-2 border-t">
-          <Badge className={badge.className}>{badge.label}</Badge>
+          {semDados ? (
+            <Badge variant="outline">Sem dados</Badge>
+          ) : (
+            <Badge className={badge.className}>{badge.label}</Badge>
+          )}
           <span className="text-xs text-muted-foreground">
-            Sucesso {block.success_rate_pct}% • {block.total.toLocaleString("pt-BR")} eventos
+            {semDados
+              ? "Nenhum evento registrado em 30d"
+              : `Sucesso ${block.success_rate_pct}% · ${block.total.toLocaleString("pt-BR")} eventos`}
           </span>
-          {runbookSlug && (
+          {runbookSlug && !semDados && (
             <Link to={`/admin/runbook/${runbookSlug}`} className="ml-auto">
               <Button variant="outline" size="sm" className="h-7">
                 <BookOpen className="w-3.5 h-3.5 mr-1" /> Runbook
