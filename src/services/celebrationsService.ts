@@ -15,12 +15,29 @@ export interface Celebration {
   auto_generated: boolean;
   xp_reward: number;
   coin_reward: number;
+  reward_granted_at: string | null;
   created_at: string;
   profile?: {
     display_name: string | null;
     avatar_url: string | null;
   };
 }
+
+export interface CelebrationRewardResult {
+  status: "creditado" | "ja_creditado" | "sem_premio" | "fora_do_dia" | "nao_e_sua" | "nao_encontrada" | "desconhecido";
+  xp: number;
+  coins: number;
+}
+
+const STATUS_DE_RESGATE: CelebrationRewardResult["status"][] = [
+  "creditado",
+  "ja_creditado",
+  "sem_premio",
+  "fora_do_dia",
+  "nao_e_sua",
+  "nao_encontrada",
+  "desconhecido",
+];
 
 export interface CelebrationInsert {
   celebration_type: Celebration['celebration_type'];
@@ -129,7 +146,7 @@ export const celebrationsService = {
     if (!profile) return;
 
     const currentYear = new Date().getFullYear();
-    const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile'>[] = [];
+    const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile' | 'reward_granted_at'>[] = [];
 
     // `new Date("1990-05-10")` é meia-noite UTC; `toISOString()` devolveria o
     // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local.
@@ -179,13 +196,37 @@ export const celebrationsService = {
 
     // Insert celebrations (upsert to avoid duplicates)
     for (const celebration of celebrations) {
-      await supabase
+      const { error } = await supabase
         .from("celebrations")
         .upsert(celebration, { 
           onConflict: 'user_id,celebration_type,celebration_date',
           ignoreDuplicates: true 
         });
+
+      // Sem o indice unico da tripla o Postgres recusa o ON CONFLICT e, como o
+      // retorno era descartado, a celebracao do ano nunca era gravada em silencio.
+      if (error) throw error;
     }
+  },
+
+  // O premio do banner ("+50 XP . +25 Coins") era apenas decorativo: o valor
+  // creditado e recalculado pelo servidor em claim_celebration_reward.
+  async claimCelebrationReward(celebrationId: string): Promise<CelebrationRewardResult> {
+    const { data, error } = await supabase.rpc("claim_celebration_reward", {
+      p_celebration_id: celebrationId,
+    });
+
+    if (error) throw error;
+
+    const bruto = (data ?? {}) as Record<string, unknown>;
+    const status = String(bruto.status ?? "");
+    return {
+      status: STATUS_DE_RESGATE.includes(status as CelebrationRewardResult["status"])
+        ? (status as CelebrationRewardResult["status"])
+        : "desconhecido",
+      xp: Number(bruto.xp ?? 0),
+      coins: Number(bruto.coins ?? 0),
+    };
   },
 
   getCelebrationIcon(type: Celebration['celebration_type']): string {

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => {
-  const state: any = { user: { id: "u1" } as any, filas: new Map<string, any[]>(), calls: [] as any[] };
+  const state: any = { user: { id: "u1" } as any, filas: new Map<string, any[]>(), calls: [] as any[], rpcResultado: { data: null as any, error: null as any } };
   const proxima = (t: string) => {
     const f = state.filas.get(t);
     if (f && f.length > 0) return f.shift();
@@ -19,13 +19,17 @@ const h = vi.hoisted(() => {
   return {
     state,
     from: (t: string) => builder(t),
+    rpc: (nome: string, args: any) => {
+      state.calls.push({ op: "rpc", args: [nome, args], tabela: "rpc" });
+      return Promise.resolve(state.rpcResultado);
+    },
     getUser: () => Promise.resolve({ data: { user: state.user } }),
     ler: (t: string, ...rs: any[]) => state.filas.set(t, rs),
     tabela: (t: string) => state.calls.filter((c: any) => c.tabela === t),
   };
 });
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from, auth: { getUser: h.getUser } } }));
+vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from, rpc: h.rpc, auth: { getUser: h.getUser } } }));
 vi.mock("@/lib/diaLocal", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/lib/diaLocal")>();
   return real;
@@ -37,6 +41,7 @@ beforeEach(() => {
   h.state.user = { id: "u1" };
   h.state.filas.clear();
   h.state.calls.length = 0;
+  h.state.rpcResultado = { data: null, error: null };
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-12-08T12:00:00Z"));
 });
@@ -277,5 +282,44 @@ describe("celebrationsService.getCelebrationIcon", () => {
 
   it("tipo desconhecido cai no ícone genérico", () => {
     expect(celebrationsService.getCelebrationIcon("outro" as any)).toBe("🎉");
+  });
+});
+
+describe("celebrationsService ? premio da celebracao", () => {
+  it("propaga o erro do upsert em vez de falhar em silencio", async () => {
+    h.ler("profiles", { data: { display_name: "Ana", birth_date: "1990-05-10", hire_date: null } });
+    h.ler("celebrations", { error: { message: "no unique or exclusion constraint" } });
+
+    await expect(celebrationsService.generateAnnualCelebrations("u1")).rejects.toEqual({
+      message: "no unique or exclusion constraint",
+    });
+  });
+
+  it("resgate chama a RPC com o id e devolve o valor canonico do servidor", async () => {
+    h.state.rpcResultado = { data: { status: "creditado", xp: 500, coins: 250 }, error: null };
+
+    const r = await celebrationsService.claimCelebrationReward("c1");
+
+    expect(h.state.calls.find((c: any) => c.op === "rpc").args).toEqual([
+      "claim_celebration_reward",
+      { p_celebration_id: "c1" },
+    ]);
+    expect(r).toEqual({ status: "creditado", xp: 500, coins: 250 });
+  });
+
+  it("status sem premio vem sem numeros inventados", async () => {
+    h.state.rpcResultado = { data: { status: "sem_premio" }, error: null };
+
+    await expect(celebrationsService.claimCelebrationReward("c2")).resolves.toEqual({
+      status: "sem_premio",
+      xp: 0,
+      coins: 0,
+    });
+  });
+
+  it("erro da RPC vira excecao para a tela avisar", async () => {
+    h.state.rpcResultado = { data: null, error: { message: "sessao ausente" } };
+
+    await expect(celebrationsService.claimCelebrationReward("c3")).rejects.toEqual({ message: "sessao ausente" });
   });
 });
