@@ -1,0 +1,89 @@
+# Tabelas do banco sem nenhuma tela (2026-12-13)
+
+Varredura pedida pelo dono: 243 tabelas em `public` cruzadas com quatro camadas.
+Nenhuma tabela foi alterada ou apagada; o objetivo e separar **backend que funciona
+sem UI** de **estrutura planejada que nunca foi ligada**.
+
+## Metodo
+
+1. `select tablename from pg_tables where schemaname='public'` ? 243 tabelas.
+2. Referencia literal (nome entre `"..."` ou `'...'`) em `src/**` (1641 arquivos), em
+   `supabase/functions/**` e em `supabase/migrations/**`.
+3. Para as que so aparecem em migration: quantas funcoes de `public` citam o nome no
+   corpo (`pg_proc.prosrc`) e quantos jobs de `cron.job` citam.
+4. Volume real: `pg_stat_user_tables.n_live_tup`.
+
+## Resultado
+
+- **0 tabelas** sem referencia nas tres camadas, com excecao de `cron_job_watch_baseline`
+  (ja documentada: acesso exclusivo do `service_role`, ver `20261231100000`).
+- **40 tabelas** nao sao citadas no front. Dessas, **23** sao lidas por pelo menos uma funcao
+  do servidor, ou seja **funcionam sem tela** (o front chama a RPC, nao a tabela).
+- **17 tabelas** nao tem referencia em `src/`, nem em edge function, nem em funcao do
+  banco, nem em cron. Sao as candidatas reais a estrutura orfa.
+
+### As 17 sem nenhuma camada
+
+| Tabela | Linhas | O que e |
+| --- | --- | --- |
+| `level_configs` | 20 | 20 niveis com nome, cor e premio ? **ligada nesta rodada** pela PR #835 |
+| `notification_templates` | 7 | 7 modelos de notificacao (boas-vindas, feedback, level up, PDI) com `{{variaveis}}` |
+| `custom_badges` | 0 | badges configuraveis por tema de gamificacao |
+| `user_titles` | 0 | titulos conquistados pelo usuario |
+| `department_rankings` | 0 | ranking por departamento (snapshot) |
+| `bitrix24_tokens` | 0 | credenciais OAuth do Bitrix24 |
+| `bitrix24_sync_mappings` | 0 | mapa de ids Bitrix24 ? Task Gifts |
+| `entity_versions` | 0 | historico de versoes por entidade |
+| `feedback_questions` | 0 | perguntas de feedback |
+| `feedback_evaluations` | 0 | avaliacoes de feedback |
+| `feedback_results` | 0 | resultados agregados de feedback |
+| `geo_blocking_rules` | 0 | bloqueio por pais/regiao |
+| `opinion_tags` | 0 | tags de enquetes de opiniao |
+| `position_competencies` | 0 | competencias exigidas por cargo |
+| `user_competency_assessments` | 0 | avaliacao de competencia por pessoa |
+| `user_permission_groups` | 0 | grupos de permissoes por usuario |
+| `action_plan_updates` | 0 | andamentos de plano de acao (NR-1) |
+
+### Os dois casos com dados reais
+
+**`level_configs` (20 linhas)** ? era o unico com conteudo util e sem leitura. Os nomes
+(Iniciante?Lendario) e as cores agora aparecem no modal de subir de nivel e na gaveta do
+celular (PR #835). **O `xp_required` da tabela continua sem uso**: o servidor
+(`economy_credit`) calcula `level = floor(xp/1000)+1`. A escala da tabela (0, 100, 300,
+600, 1000, 1500...) e dez vezes mais rapida que a do servidor ? ninguem decidiu qual vale.
+
+**`notification_templates` (7 linhas)** ? modelos prontos com assunto, corpo e lista de
+variaveis. Nenhuma camada le. Alem disso as chaves divergem do que o codigo emite:
+
+| Template | `type` que o codigo realmente grava em `notifications` |
+| --- | --- |
+| `achievement_unlocked` | `achievement` (`src/services/notificationsService.ts:111`) |
+| `level_up` | `level_up` (igual) |
+| `checkin_reminder` | nao existe emissor |
+| `pdi_action_due` | nao existe emissor |
+| `welcome` | nao existe emissor de notificacao |
+| `feedback_request` | existe formulario, sem emissao de notificacao |
+| `survey_reminder` | existe preferencia, sem emissao |
+
+Ligar isso muda o texto que o usuario recebe e exige uma tela de administracao dos modelos
+? decisao de produto, nao de codigo. Fica registrado e intacto.
+
+### Por que Bitrix24 nao e integracao perdida
+
+`bitrix24_tokens`, `bitrix24_sync_mappings` e `bitrix24_webhook_logs` nasceram de um schema
+planejado e **nunca houve integracao**: nao existe edge function `bitrix*`, nao existe tela
+de integracao e as unicas mencoes a "bitrix" em `src/` sao exemplos em `runbooks.ts`,
+`WebhookSubscriptionNew.tsx`, `charts.ts` e um comentario em `positionsService.ts`.
+Nenhuma credencial foi gravada (0 linhas).
+
+## O que ficou de fora
+
+Tabelas com funcao servidora e sem tela direta continuam funcionando normalmente:
+`bingo_board_tasks` (24 linhas), `board_tiles` (15), `board_moves` (3),
+`challenge_templates` (10), `climate_benchmarks` (20), `nr1_factor_mappings` (22),
+`engagement_question_assignments` (24), `tournament_matches` (3), `sequence_steps` (20),
+`engagement_answers` (8 funcoes), `boss_battle_rewards`, `department_war_results`,
+`lightning_quiz_answers`, `card_set_claims`, `climate_question_answers`, `external_tasks`,
+`opinion_supports` e `engagement_action_playbooks`. Logs internos (`api_request_logs`, `push_outbox_health_snapshots`,
+`rate_limit_logs`, `bitrix24_webhook_logs`) nao precisam de tela; o painel que os consome
+usa RPC ou view.
