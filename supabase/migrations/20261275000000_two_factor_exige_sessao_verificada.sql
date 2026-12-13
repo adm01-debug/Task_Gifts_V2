@@ -146,6 +146,34 @@ END;
 $$;
 
 -- ── 5. O código aceito passa a liberar a sessão ────────────────────────────
+CREATE OR REPLACE FUNCTION public._two_factor_limpar_sessoes(
+  p_uid uuid,
+  p_manter_atual boolean DEFAULT false
+)
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $$
+DECLARE
+  v_sess text;
+BEGIN
+  -- Sem DELETE: a linha nao some, mas deixa de valer (o gate exige
+  -- expires_at > now()). Vencimento e' reversivel e nao perde historico.
+  IF to_regclass('public.two_factor_sessions') IS NULL THEN
+    RETURN;
+  END IF;
+
+  v_sess := public._two_factor_sessao_atual();
+
+  UPDATE public.two_factor_sessions
+     SET expires_at = now()
+   WHERE user_id = p_uid
+     AND expires_at > now()
+     AND (NOT p_manter_atual OR session_id IS DISTINCT FROM v_sess);
+END;
+$$;
+
 CREATE OR REPLACE FUNCTION public._two_factor_registrar_sessao(p_uid uuid)
 RETURNS void
 LANGUAGE plpgsql
@@ -159,10 +187,8 @@ BEGIN
     SET verified_at = now(),
         expires_at  = now() + interval '12 hours';
 
-  -- Limpeza oportunista: sem cron próprio para uma tabela pequena.
-  DELETE FROM public.two_factor_sessions
-   WHERE user_id = p_uid
-     AND expires_at < now() - interval '7 days';
+  -- Limpeza oportunista: sem cron próprio, a cada codigo aceito.
+  PERFORM public._two_factor_limpar_sessoes(p_uid, true);
 END;
 $$;
 
@@ -294,7 +320,8 @@ BEGIN
          last_verified_at = NULL
    WHERE user_id = v_uid;
 
-  DELETE FROM public.two_factor_sessions WHERE user_id = v_uid;
+  -- Sem fator inscrito a sessao registrada nao vale mais nada.
+  PERFORM public._two_factor_limpar_sessoes(v_uid, false);
 
   RETURN jsonb_build_object('ok', true, 'was_enabled', true);
 END;
