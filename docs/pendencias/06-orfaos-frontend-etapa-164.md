@@ -113,13 +113,20 @@ Varredura de **504** arquivos `.ts/.tsx` em `src/components`: 6 nao sao importad
 | --- | --- | --- |
 | `ui/daily-challenges.tsx` | 343 | substituido por `components/DailyQuests.tsx` (em uso no dashboard) |
 | `ui/weekly-goals-tracker.tsx` | 292 | substituido por `components/WeeklyChallengeCard.tsx` + `components/goals/GoalCard.tsx` (ambos em uso) |
-| `ui/team-challenges.tsx` | ~330 | substituido por `components/TeamChallenges.tsx` (em uso em `DashboardLeftColumn`) |
+| `ui/team-challenges.tsx` | ~330 | **nao era duplicata**: cobre desafio colaborativo de equipe; `components/TeamChallenges.tsx` so cobre duelos 1x1. Ligado em 2026-12-13 |
 | `ui/micro-quest-card.tsx` | ~300 | substituido por `components/manager/QuestsList` / `QuestCard` / `components/DailyQuests.tsx` (em uso) |
 | `ui/power-ups.tsx` | ~350 | **sem equivalente e sem backend**: nenhuma tabela, RPC ou regra de negocio de power-up existe |
 | `ui/carousel.tsx` | 224 | boilerplate shadcn/embla, nunca adotado |
 
-Os quatro primeiros sao prototipos apresentacionais (so props, sem fetch) que foram superados pelas
-versoes integradas ? a funcionalidade **vive** nas telas atuais, nada se perdeu.
+`daily-challenges.tsx`, `weekly-goals-tracker.tsx` e `micro-quest-card.tsx` sao prototipos apresentacionais
+(so props, sem fetch) superados pelas versoes integradas ? a funcionalidade **vive** nas telas atuais, nada
+se perdeu.
+
+Atualizacao 2026-12-13 ? `ui/team-challenges.tsx` foi ligado. Nao precisa de backend novo: o progresso
+coletivo sai de `campaign_teams` (recalculado por `recalc_campaign_teams_impl`) e a contribuicao de cada
+membro sai de `campaign_participants.progress`. Servico `src/services/teamChallengesService.ts`, hook
+`src/hooks/useMyTeamChallenges.ts` e painel `src/components/dashboard/TeamChallengesPanel.tsx`, renderizado
+no `DashboardLeftColumn` (invisivel quando nao ha campanha ativa com equipe).
 
 `power-ups.tsx` e o unico caso de funcionalidade sem lastro: monta uma loja de multiplicadores de XP
 com duracao e custo em moedas, mas **nao existe motor de power-up** no banco (nenhuma tabela, nenhuma

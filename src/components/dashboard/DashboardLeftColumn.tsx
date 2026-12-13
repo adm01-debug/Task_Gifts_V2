@@ -4,6 +4,7 @@ import { DepartmentMissionsLazy } from "@/components/DepartmentMissions";
 import { DailyQuestsLazy } from "@/components/DailyQuests";
 import { PeerRecognitionLazy } from "@/components/PeerRecognition";
 import { TeamChallengesLazy } from "@/components/TeamChallenges";
+import { TeamChallengesPanel } from "./TeamChallengesPanel";
 import { GoalsWidget } from "@/components/GoalsWidget";
 import { CelebrationsBanner } from "@/components/CelebrationsBanner";
 import { PulseSurveyWidget } from "@/components/PulseSurveyWidget";
@@ -86,6 +87,12 @@ export const DashboardLeftColumn = memo(function DashboardLeftColumn() {
             <PulseSurveyWidget />
           </SectionErrorBoundary>
         </div>
+      </StaggeredItemLeft>
+
+      <StaggeredItemLeft>
+        <SectionErrorBoundary sectionName="Desafios em Equipe">
+          <TeamChallengesPanel />
+        </SectionErrorBoundary>
       </StaggeredItemLeft>
 
       <StaggeredItemLeft>

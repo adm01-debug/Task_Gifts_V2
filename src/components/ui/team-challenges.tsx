@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { 
   Users, Trophy, Target, Flame, Crown,
   ChevronRight, Star, Zap, Calendar, Award
@@ -17,6 +17,7 @@ interface TeamMember {
   avatar?: string;
   contribution: number;
   rank: number;
+  isMe?: boolean;
 }
 
 interface TeamChallenge {
@@ -52,9 +53,15 @@ export function TeamChallenges({
   className,
 }: TeamChallengesProps) {
   const [expandedChallenge, setExpandedChallenge] = useState<string | null>(null);
+  const [agora, setAgora] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setAgora(Date.now()), 60 * 60 * 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const getDaysRemaining = (deadline: Date) => {
-    const diff = deadline.getTime() - Date.now();
+    const diff = deadline.getTime() - agora;
     return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
   };
 
@@ -191,15 +198,15 @@ export function TeamChallenges({
                               transition={{ delay: i * 0.05 }}
                               className={cn(
                                 "flex items-center gap-2 p-2 rounded-lg",
-                                member.name === "Você" && "bg-primary/5 border border-primary/20"
+                                member.isMe && "bg-primary/5 border border-primary/20"
                               )}
                             >
                               {/* Rank */}
                               <div className={cn(
                                 "w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold",
-                                i === 0 && "bg-warning/10 text-white",
-                                i === 1 && "bg-gray-400 text-white",
-                                i === 2 && "bg-warning/10 text-white",
+                                i === 0 && "bg-medal-ouro text-medal-ouro-escuro",
+                                i === 1 && "bg-silver text-silver-foreground",
+                                i === 2 && "bg-medal-bronze text-medal-bronze-texto",
                                 i > 2 && "bg-muted text-muted-foreground"
                               )}>
                                 {member.rank}
@@ -216,7 +223,7 @@ export function TeamChallenges({
                               {/* Name */}
                               <span className={cn(
                                 "flex-1 text-sm",
-                                member.name === "Você" && "font-semibold text-primary"
+                                member.isMe && "font-semibold text-primary"
                               )}>
                                 {member.name}
                               </span>
