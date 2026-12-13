@@ -5,12 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { usePermissions } from "@/hooks/usePermissions";
+import { rbacService } from "@/services/rbacService";
 import { Shield, Users, Lock, Settings, CheckCircle } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "sonner";
 
 export const PermissionsManager = () => {
-  const { permissions, roles, isLoading, getRolePermissions, assignPermission, removePermission } = usePermissions();
+  const { permissions, roles, isLoading, getRolePermissions } = usePermissions();
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [rolePermissions, setRolePermissions] = useState<string[]>([]);
   const [togglingPermissionId, setTogglingPermissionId] = useState<string | null>(null);
@@ -28,15 +29,14 @@ export const PermissionsManager = () => {
     // quando o RLS negava a gravação).
     setTogglingPermissionId(permissionId);
     const previousRolePermissions = rolePermissions;
-    setRolePermissions(prev =>
-      enabled ? [...prev, permissionId] : prev.filter(id => id !== permissionId)
-    );
+    const proximasPermissoes = enabled
+      ? Array.from(new Set([...previousRolePermissions, permissionId]))
+      : previousRolePermissions.filter(id => id !== permissionId);
+    setRolePermissions(proximasPermissoes);
     try {
-      if (enabled) {
-        await assignPermission({ roleId: selectedRole, permissionId });
-      } else {
-        await removePermission({ roleId: selectedRole, permissionId });
-      }
+      // RPC atomica (DELETE + INSERT numa transacao). Antes eram duas chamadas
+      // separadas: se a segunda falhasse, o papel ficava com metade das permissoes.
+      await rbacService.setRolePermissions(selectedRole, proximasPermissoes);
     } catch {
       setRolePermissions(previousRolePermissions);
       toast.error("Erro ao atualizar permissão. Nada foi salvo.");

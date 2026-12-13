@@ -83,3 +83,24 @@ Os dois últimos **são** trabalho de agente. O `icon-button` foi ligado; o
 
 As 30 stories em `src/**/*.stories.tsx` **não** são órfãs: são consumidas pelo Storybook
 (`.storybook/main.ts:4` casa o glob). O plano as listou por engano.
+
+## Permissoes de papel: 4 telas, 2 escritas (2026-12-13)
+
+O cruzamento dos arquivos que tocam `role_permissions` mostrou quatro telas concorrentes.
+Elas **não** são duplicatas e nenhuma foi removida:
+
+| Tela | Rota | Papel |
+| --- | --- | --- |
+| `admin/RolePermissionsManager` | `/admin/permissions` aba 1 | **escreve** — edita o conjunto inteiro e salva com `rbacService.setRolePermissions` (RPC atômica) |
+| `admin/PermissionsManager` | `/admin/permissions` aba 2 | **escreve** — mesmo efeito, um switch por vez (ver abaixo) |
+| `rbac/PermissionsTab` + `rbac/PermissionMatrixTab` | `AdminPanel` aba `rbac` | **somente leitura** (`rbacService.getPermissions`) — visão por matriz, sem gravação |
+| `rbac/RolesTab` / `rbac/UserRolesTab` | `AdminPanel` aba `rbac` | CRUD de papéis e atribuição de papel a usuário (outro dado, não `role_permissions`) |
+
+O que era trabalho parcial de verdade: `PermissionsManager` salvava cada switch com um
+`assignPermission`/`removePermission` isolado, sem transação — a RPC atômica criada para o
+`RolePermissionsManager` ficava sem uso nessa aba. Agora as duas abas mandam o **conjunto final**
+via `rbac_set_role_permissions`, com rollback visual e aviso de erro quando a RPC falha
+(`src/test/permissionsManagerRpcAtomica.test.tsx`).
+
+A consolidação das duas abas numa só é decisão de produto (a aba 2 é mais rápida para
+ajustes pontuais; a aba 1 mostra o diff do conjunto inteiro) e não foi feita.
