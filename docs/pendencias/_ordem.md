@@ -234,3 +234,40 @@ codigo como API nao usada (o dono nao autoriza apagar trabalho de agente), agora
 ponto explicando que a ACL das duas RPCs e `service_role` desde `20261259000000` e que o gate real
 de IP e a edge `verify-ip` (`src/lib/ipAccess.ts`). Chamada do cliente recebe `42501` — nao ha
 caminho silencioso de liberacao.
+
+## Higiene de branches: 21 branches locais auditadas e preservadas (2026-12-16)
+
+Todas as 21 branches que existiam so no disco foram publicadas no GitHub antes de a copia local
+sair. Nenhum arquivo foi descartado; a comparacao foi linha a linha (todo `+` significativo do diff
+procurado no arquivo equivalente da `main`), nao por mensagem de commit.
+
+**Conteudo ja integral na `main` (7 branches, 0 linhas ausentes) — publicadas e removidas:**
+`fix-grant-badge-fechado-261213-1530`, `fix-ligas-e-rankings-so-logado-261214-1930`,
+`feat-liga-notification-templates-261214-1500`, `fix-placar-quiz-no-servidor-261215-1200`,
+`feat-sre-mede-automacao-261213-1600`, `feat-produtor-telemetria-queries-261215-1400`,
+`fix-2fa-exigido-na-sessao-261213-0301`. As 7 migrations dessas branches conferidas uma a uma em
+`origin/main:supabase/migrations/` — todas ja estao la.
+
+**Conteudo superado por versao posterior da `main` (1 branch):**
+`feat-tarefas-do-cargo-na-ui-261214-1600` criou o `TaskExecutionTab` e o card cru "Nenhuma tarefa
+neste filtro"; a `main` hoje tem o mesmo arquivo com `EmptyState` componentizado (`:264-268`), que
+cobre o mesmo caminho.
+
+**Duas linhas "ausentes" que NAO sao trabalho:**
+`chore-2fa-pendencia-declarada-261214-1300` e o commit final da #827 pediam declarar
+`public.two_factor_sessions` em `scripts/db-audit/migration-pendentes.json`. Conferido ao vivo no
+banco: a tabela **existe** com RLS ligado e sem policy (closed-by-default). Como ela apareceu no
+snapshot, a guarda de drift exige exatamente o que a `main` tem — `"tabelas": {}`. Reintroduzir a
+linha faria o CI falhar por drift.
+
+**Conteudo ja na `main` (7 branches) — publicadas e removidas:**
+`chore-auditoria-de-branches-261215-1630`, `chore-cobertura-edge-functions-261215-1150`,
+`chore-doc-gamificacao-revalidada-261214-1330`, `chore-hooks-seo-mortos-261213-1045`,
+`chore-remove-topoffenders-morto-261214-1630`, `chore-varredura-orfaos-261214-1730`,
+`chore-varredura-refs-261213-1747`, `feat-desafio-equipe-261213-1721`,
+`feat-planos-de-acao-andamento-261214-2100`, `feat-seed-cargos-261214-1810`,
+`fix-edges-autodescobertas-261213-1130`, `fix-pendencia-2fa-obsoleta-261213-1759`,
+`chore-2fa-pendencia-declarada-261214-1300` (0 ou 2 linhas, ver acima).
+
+As branches `feat-minhas-tarefas-261215-2000` (PR #868) e `feat-power-ups-loja-261213-1640`
+(PR #862) continuam abertas aguardando autorizacao da regra 8 (DDL de producao).
