@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c7173a67642874358061bb15ba85c4177fb52db3` (2026-12-13T01:52:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9faacd0cecc42ceea6f8ab132e5dd787a26f361c` (2026-12-13T02:27:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2287 |
 | arquivos_codigo | 1760 |
-| linhas_codigo | 307372 |
+| linhas_codigo | 307376 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14704 nós · 38789 arestas · 1075 comunidades · grafo do commit `c7173a67`
-- comunidades maiores: react (297), card.tsx (258), badge.tsx (210), skeleton.tsx (210), vitest (193), select.tsx (171), client.ts (130), @testing-library/react (127), Mentoria.tsx (112), cn (106), MobileBottomNav.tsx (103), NotificationCenter.tsx (102)
+- 14704 nós · 38789 arestas · 1079 comunidades · grafo do commit `9faacd0c`
+- comunidades maiores: lucide-react (322), button.tsx (295), badge.tsx (283), react (221), Mentoria.tsx (206), vitest (196), react-router-dom (133), client.ts (132), App.tsx (120), MobileDrawer.tsx (119), @tanstack/react-query (118), @testing-library/react (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -316,13 +316,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_ordem.md (16)
 - docs/estado/09-validacao-e-errata.md (12)
 - package.json (11)
+- docs/estado/06-integracoes.md (10)
 - src/App.tsx (10)
 - src/services/profilesService.ts (10)
 - docs/estado/07-infra-ci-testes.md (9)
 - src/services/missionsService.ts (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - docs/estado/05-edge-functions.md (8)
-- docs/estado/06-integracoes.md (8)
 - docs/estado/08-migrations.md (8)
 - src/pages/Auth.tsx (8)
 
@@ -397,6 +397,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `9faacd0` fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)
+- 2026-12-13 `474a61f` docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)
 - 2026-12-13 `c7173a6` feat(guerra): seletor de departamentos mostra efetivo real (#819)
 - 2026-12-13 `729d32f` docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)
 - 2026-12-13 `cbe5e42` docs(estado): prova em producao do produtor de session_logs (#818)
@@ -410,8 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `d5230fd` fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)
 - 2026-12-12 `55fc649` docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)
 - 2026-12-12 `8e70e54` fix(economia): credito do ponto e do resgate de missao na mesma transacao (#807)
-- 2026-12-12 `a08eb02` fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)
-- 2026-12-12 `56d4fd6` docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

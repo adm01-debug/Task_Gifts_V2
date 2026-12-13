@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)",
+   "docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)",
    "feat(guerra): seletor de departamentos mostra efetivo real (#819)",
    "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)",
-   "docs(estado): prova em producao do produtor de session_logs (#818)",
-   "docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)",
-   "docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)"
+   "docs(estado): prova em producao do produtor de session_logs (#818)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c7173a67642874358061bb15ba85c4177fb52db3",
+  "commit": "9faacd0cecc42ceea6f8ab132e5dd787a26f361c",
   "branch": "main",
-  "data_commit": "2026-12-13T01:52:34-03:00",
+  "data_commit": "2026-12-13T02:27:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9faacd0",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)"
+   },
+   {
+    "sha": "474a61f",
+    "data": "2026-12-13",
+    "assunto": "docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)"
+   },
    {
     "sha": "c7173a6",
     "data": "2026-12-13",
@@ -121,16 +131,6 @@
     "sha": "301c4f4",
     "data": "2026-12-12",
     "assunto": "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)"
-   },
-   {
-    "sha": "95c6b2d",
-    "data": "2026-12-12",
-    "assunto": "chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)"
-   },
-   {
-    "sha": "c6cc18c",
-    "data": "2026-12-12",
-    "assunto": "fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)"
    }
   ],
   "arquivos_mudados_7d": 2345,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -222,6 +222,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 10
    },
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "docs/estado/05-edge-functions.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/06-integracoes.md",
     "mudancas": 8
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2287,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307372,
+  "linhas_codigo": 307376,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 78,
-   "linhas": 10582
+   "linhas": 10586
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -24,7 +24,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | trail-recommendations | trail-recommendations | ACTIVE | 21 | [REDACTED] | file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/trail-recommendations/index.ts |
 | verify-ip | verify-ip | ACTIVE | 15 | [REDACTED] | file:///home/joaquim_ataides/projetos/_worktrees/Task_Gifts_V2/deploy789/supabase/functions/verify-ip/index.ts |
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 17 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |
-| webhook-health-monitor | webhook-health-monitor | ACTIVE | 52 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
+| webhook-health-monitor | webhook-health-monitor | ACTIVE | 53 | [REDACTED] | file:///app/supabase/functions/webhook-health-monitor/index.ts |
 | webhook-ping | webhook-ping | ACTIVE | 9 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
 
 
