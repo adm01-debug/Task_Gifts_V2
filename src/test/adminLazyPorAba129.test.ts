@@ -13,11 +13,11 @@ describe("etapa 129 — painel admin sob demanda", () => {
     expect(painel).not.toMatch(/import \{ UsersManager \}/);
     expect(painel).not.toMatch(/import \{ NineBoxMatrix \}/);
     expect(painel).not.toMatch(/import \{ RBACDashboard \}/);
-    expect(painel.match(/lazy\(\(\) => import\(/g) ?? []).toHaveLength(23);
+    expect(painel.match(/lazy\(\(\) => import\(/g) ?? []).toHaveLength(24);
   });
 
   it("envolve cada aba em Suspense com fallback acessivel", () => {
-    expect(painel.match(/<Suspense fallback=\{<AbaCarregando \/>\}/g) ?? []).toHaveLength(23);
+    expect(painel.match(/<Suspense fallback=\{<AbaCarregando \/>\}/g) ?? []).toHaveLength(24);
     expect(painel).toMatch(/role="status"/);
     expect(painel).toMatch(/aria-live="polite"/);
   });

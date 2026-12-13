@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { textoDoModelo } from "@/services/notificationTemplatesService";
 import type { Json } from "@/integrations/supabase/types";
 
 export interface Notification {
@@ -106,11 +107,17 @@ export const notificationsService = {
 
   // Helper methods for specific notification types
   async notifyAchievement(userId: string, achievementName: string, xpReward: number): Promise<Notification> {
+    // Modelo de `notification_templates` quando existir; o texto abaixo e o
+    // fallback para quando o template estiver desativado ou o banco falhar.
+    const modelo = await textoDoModelo("achievement_unlocked", {
+      achievement_name: achievementName,
+      xp_reward: xpReward,
+    });
     return this.create({
       user_id: userId,
       type: "achievement",
-      title: "🏆 Nova Conquista!",
-      message: `Você desbloqueou: ${achievementName}`,
+      title: modelo?.title ?? "🏆 Nova Conquista!",
+      message: modelo?.message ?? `Você desbloqueou: ${achievementName}`,
       data: { achievement: achievementName, xp: xpReward },
     });
   },
@@ -139,11 +146,15 @@ export const notificationsService = {
   },
 
   async notifyLevelUp(userId: string, newLevel: number): Promise<Notification> {
+    const modelo = await textoDoModelo("level_up", {
+      new_level: newLevel,
+      old_level: Math.max(newLevel - 1, 0),
+    });
     return this.create({
       user_id: userId,
       type: "level_up",
-      title: "⬆️ level up!",
-      message: `Parabéns! Você chegou ao nível ${newLevel}!`,
+      title: modelo?.title ?? "⬆️ level up!",
+      message: modelo?.message ?? `Parabéns! Você chegou ao nível ${newLevel}!`,
       data: { level: newLevel },
     });
   },

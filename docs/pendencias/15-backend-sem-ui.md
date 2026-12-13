@@ -27,7 +27,7 @@ sem UI** de **estrutura planejada que nunca foi ligada**.
 | Tabela | Linhas | O que e |
 | --- | --- | --- |
 | `level_configs` | 20 | 20 niveis com nome, cor e premio ? **ligada nesta rodada** pela PR #835 |
-| `notification_templates` | 7 | 7 modelos de notificacao (boas-vindas, feedback, level up, PDI) com `{{variaveis}}` |
+| `notification_templates` | 7 | 7 modelos de notificacao (boas-vindas, feedback, level up, PDI) com `{{variaveis}}` ? **ligada em 2026-12-14** (`20261280000000` + aba "Notifica??es") |
 | `custom_badges` | 0 | badges configuraveis por tema de gamificacao |
 | `user_titles` | 0 | titulos conquistados pelo usuario |
 | `department_rankings` | 0 | ranking por departamento (snapshot) |
@@ -58,8 +58,26 @@ celular (PR #835). **O `xp_required` da tabela continua sem uso**: o servidor
 (`economy_credit`) calcula `level = floor(xp/1000)+1`. A escala da tabela (0, 100, 300,
 600, 1000, 1500...) e dez vezes mais rapida que a do servidor ? ninguem decidiu qual vale.
 
-**`notification_templates` (7 linhas)** ? modelos prontos com assunto, corpo e lista de
-variaveis. Nenhuma camada le. Alem disso as chaves divergem do que o codigo emite:
+**`notification_templates` (7 linhas)** ? **LIGADA em 2026-12-14.** Era o segundo caso com dado real e
+nenhum leitor. O que entrou:
+
+- `20261280000000_templates_de_notificacao_editaveis.sql`: a tabela so tinha policy de SELECT
+  (`is_active = true`, TO public) e **nenhuma de escrita** ? o admin via os modelos e nao conseguia
+  gravar. Agora admin le tudo (inclusive desativado) e escreve; `anon` perdeu o acesso.
+- `src/services/notificationTemplatesService.ts`: lista, atualiza e resolve o texto com
+  `{{variavel}}` (`aplicarVariaveis`), devolvendo `null` quando nao ha modelo ativo ? o chamador
+  usa o texto do codigo, entao ligar o modelo nunca remove notificacao.
+- `src/services/notificationsService.ts:109-160`: `notifyAchievement` usa `achievement_unlocked` e
+  `notifyLevelUp` usa `level_up`, com o texto antigo como fallback.
+- `src/components/admin/NotificationTemplatesAdmin.tsx` (aba "Notifica??es" em `/admin?tab=notificacoes`):
+  busca, ativa/desativa, edita assunto e corpo, pre-visualiza com valores de exemplo, mostra quais
+  chaves o codigo realmente emite e permite **enviar uma notificacao de teste para si**.
+- `src/test/notificationTemplatesLigados.test.ts`: 7 casos (variavel desconhecida preservada, numero
+ aceito, fallback por chave ausente, fallback por banco fora do ar, emissao com e sem modelo). As chaves que o codigo emite hoje (o resto continua sem emissor, por isso o painel marca cada modelo):
+
+Sobre a divergencia antiga: o modelo `achievement_unlocked` casa com o `type` `achievement` gravado em
+`notifications`; essa correspondencia agora esta explicita em `CHAVES_EMITIDAS`
+(`notificationTemplatesService.ts`) e aparece na tela.
 
 | Template | `type` que o codigo realmente grava em `notifications` |
 | --- | --- |

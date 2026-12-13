@@ -71,6 +71,7 @@ const PDIAlertsPanel = lazy(() => import("@/components/admin/PDIAlertsPanel").th
 // Aba carregada sob demanda: o JS de cada gerenciador só entra no
 // bundle quando o gestor abre a aba correspondente (etapa 129).
 const IpWhitelistManager = lazy(() => import("@/components/admin/IpWhitelistManager").then((m) => ({ default: m.IpWhitelistManager })));
+const NotificationTemplatesAdmin = lazy(() => import("@/components/admin/NotificationTemplatesAdmin").then((m) => ({ default: m.NotificationTemplatesAdmin })));
 // Aba carregada sob demanda: o JS de cada gerenciador só entra no
 // bundle quando o gestor abre a aba correspondente (etapa 129).
 const RBACDashboard = lazy(() => import("@/components/rbac").then((m) => ({ default: m.RBACDashboard })));
@@ -143,6 +144,7 @@ const ABAS_ADMIN = [
   "pdi",
   "enps",
   "ip-whitelist",
+  "notificacoes",
   "rbac",
   "password-reset",
 ] as const;
@@ -267,6 +269,7 @@ function AdminPanelContent() {
             <TabsContent value="pdi"><Suspense fallback={<AbaCarregando />}><DevelopmentPlanManager /></Suspense></TabsContent>
             <TabsContent value="enps"><Suspense fallback={<AbaCarregando />}><ENPSDashboard /></Suspense></TabsContent>
             <TabsContent value="ip-whitelist"><Suspense fallback={<AbaCarregando />}><IpWhitelistManager /></Suspense></TabsContent>
+            <TabsContent value="notificacoes"><Suspense fallback={<AbaCarregando />}><NotificationTemplatesAdmin /></Suspense></TabsContent>
             <TabsContent value="rbac"><Suspense fallback={<AbaCarregando />}><RBACDashboard /></Suspense></TabsContent>
             <TabsContent value="password-reset"><Suspense fallback={<AbaCarregando />}><PasswordResetApprovalPanel /></Suspense></TabsContent>
              </Tabs>
