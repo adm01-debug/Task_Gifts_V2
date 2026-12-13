@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 614,
+ "total": 616,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 602
+  "unit": 604
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 587
+   "arquivos": 589
   },
   {
    "padrao": "outro",
@@ -1392,6 +1392,15 @@
     "src/services/comboService.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/test/competenciasAdmin.test.ts",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/services/developmentPlanService.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/test/competencyRecommendationsFonte.test.tsx",
@@ -3309,6 +3318,15 @@
     "src/services/passwordResetService.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/test/pdiAcaoVinculaCompetencia.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/components/admin/pdi/PlanDetailView.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/pdiGeneratorService.test.ts",
@@ -5760,6 +5778,7 @@
   "src/components/admin/economia/SaudeDaEconomia.tsx": 1,
   "src/components/admin/enps/ENPSSubComponents.tsx": 1,
   "src/components/admin/ninebox/BoxDetailView.tsx": 1,
+  "src/components/admin/pdi/PlanDetailView.tsx": 1,
   "src/components/admin/positions/TaskExecutionTab.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/analytics/ActivityByTypeCard.tsx": 1,
@@ -6109,7 +6128,7 @@
   "src/services/departmentWarAdminService.ts": 1,
   "src/services/departmentWarService.ts": 1,
   "src/services/departmentsService.ts": 1,
-  "src/services/developmentPlanService.ts": 2,
+  "src/services/developmentPlanService.ts": 3,
   "src/services/duelsService.ts": 2,
   "src/services/engagementDiagnosticsService.ts": 2,
   "src/services/engagementReportsService.ts": 3,
@@ -6214,6 +6233,7 @@
    "src/pages/CardAlbumPage.tsx",
    "src/pages/ClimateDiagnostics.tsx",
    "src/pages/ClimateSurveyAdmin.tsx",
+   "src/pages/CompetenciasAdmin.tsx",
    "src/pages/ContinuousEngagement.tsx",
    "src/pages/DailyQuiz.tsx",
    "src/pages/DailyWagerPage.tsx",

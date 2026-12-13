@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65757db2ac` · branch `main` · 2026-12-13 22:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bccb25109` · branch `main` · 2026-12-13 23:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4060,7 +4060,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (6025 testes em 597 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6036 testes em 599 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4286,6 +4286,7 @@ _nenhum item encontrado_
 | `src/test/authFormAcessivel.test.tsx` | 8 | formulario de entrada acessivel · rotula email e senha e preenche o autocomplete do login · usa new-password no cadastro · liga o erro ao campo e leva o foco ao primeiro campo invalido … |
 | `src/test/codigoSuporte192.test.tsx` | 8 | codigo de suporte (etapa 192) · reporta o erro uma unica vez mesmo sob StrictMode e mostra o codigo na tela · sem DSN nao promete notificacao e nao mostra codigo · Tentar novamente reenvia so porque houve crash novo … |
 | `src/test/colorContrastRoundTrip.test.ts` | 8 | toHexColor - normaliza cor do banco para o input type=color · converte uma tripla HSL gravada pelo save de volta para hex (tolerando arredondamento de h/s/l) · mantem um hex ja valido inalterado · usa o fallback quando o valor e nulo ou irreconhecivel … |
+| `src/test/competenciasAdmin.test.ts` | 8 | developmentPlanService — administração de competências · lista para o admin sem filtrar is_active (inclui as desativadas) · erro na lista do admin propaga · atualiza pela chave primária … |
 | `src/test/erroDeMutation194.test.ts` | 8 | etapa 194 - erro de mutation por rota · mutation que rejeita gera exatamente um evento, com a rota de window.location · o onError local continua rodando junto do global (toast preservado) · mutation sem chave vira  … |
 | `src/test/exportReports.test.ts` | 8 | exportReports · gera CSV com cabeçalho, título das seções e colunas declaradas · formata percentual e marca valores ausentes com - · infere colunas da primeira linha quando não declaradas … |
 | `src/test/formTelemetry195.test.tsx` | 8 | useFormTelemetry (etapa 195) · digitar sem enviar e desmontar gera um form_abandon com o ultimo campo · submit ok gera form_submit_ok e nenhum abandon · erro de validacao registra o nome do campo, nunca o valor … |
@@ -4363,8 +4364,7 @@ _nenhum item encontrado_
 | `src/test/mobileBottomNavHistorico.test.tsx` | 6 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo … |
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
-| `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
-| … +297 linhas — lista completa em `context.json` | | |
+| … +299 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (82)",
+   "src/pages (83)",
    "src/components (2)"
   ],
   "componentes": [
    "src/components (472)",
-   "src/pages (90)",
+   "src/pages (91)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (587)",
+   "co-localizado (*.test) (589)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (571)"
+  ".tsx (572)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)",
    "feat(missoes): tela de administracao das missoes de departamento (#866)",
    "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)",
    "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)",
-   "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)",
-   "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)"
+   "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

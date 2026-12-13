@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -141,10 +141,10 @@
     "src/hooks/useNavigationGuard.ts",
     "src/hooks/useUnsavedChanges.ts",
     "src/pages/ApiKeysAdmin.tsx",
+    "src/pages/CompetenciasAdmin.tsx",
     "src/pages/IncidentMetrics.tsx",
     "src/pages/LuckyWheelAdmin.tsx",
-    "src/pages/MissoesDepartamentoAdmin.tsx",
-    "src/pages/Postmortems.tsx"
+    "src/pages/MissoesDepartamentoAdmin.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -310,7 +310,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -334,14 +334,14 @@
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/ClimateSurveyAdmin.tsx",
     "src/pages/ClimateSurveys.tsx",
+    "src/pages/CompetenciasAdmin.tsx",
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/DailyQuiz.tsx",
     "src/pages/DailyWagerPage.tsx",
     "src/pages/DemographicAttributesAdmin.tsx",
     "src/pages/DepartmentWarPage.tsx",
     "src/pages/Duels.tsx",
-    "src/pages/EngagementReports.tsx",
-    "src/pages/ExecutiveDashboard.tsx"
+    "src/pages/EngagementReports.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -1920,7 +1920,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 29,
    "usado_por_arquivos": [
     "src/components/DepartmentMissions.tsx",
     "src/components/DepartmentRankings.tsx",
@@ -1943,6 +1943,7 @@
     "src/components/trails/TrailFormDialog.tsx",
     "src/pages/BoardTrailAdminPage.tsx",
     "src/pages/ClimateDiagnostics.tsx",
+    "src/pages/CompetenciasAdmin.tsx",
     "src/pages/LearningTrails.tsx",
     "src/pages/ManagerDashboard.tsx",
     "src/pages/MissoesDepartamentoAdmin.tsx",
@@ -2044,18 +2045,21 @@
    "arquivo": "src/hooks/useDevelopmentPlans.ts",
    "hooks_exportados": [
     "useCompetencies",
+    "useCompetenciesForAdmin",
     "useCreateCompetency",
     "useCreateDevelopmentPlan",
     "useCreatePlanAction",
+    "useDeleteCompetency",
     "useDeleteDevelopmentPlan",
     "useDeletePlanAction",
     "useDevelopmentPlan",
     "useDevelopmentPlans",
     "useMyDevelopmentPlans",
+    "useUpdateCompetency",
     "useUpdateDevelopmentPlan",
     "useUpdatePlanAction"
    ],
-   "linhas": 144,
+   "linhas": 187,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2067,7 +2071,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/MyDevelopmentPlanWidget.tsx",
     "src/components/admin/DevelopmentPlanManager.tsx",
@@ -2075,6 +2079,7 @@
     "src/components/admin/pdi/PlanDetailView.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
     "src/components/manager/ManagerConsolidatedDashboard.tsx",
+    "src/pages/CompetenciasAdmin.tsx",
     "src/pages/Pdi.tsx"
    ],
    "coberto_por_testes": 0

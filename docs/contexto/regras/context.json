@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65757db2aca02f26501ebd226db06f64de9888c3",
+  "sha": "4bccb251093c87b79737b0c78499ffa45e207fb4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 22:19 UTC",
-  "files_total": 2337,
-  "code_files": 2197,
-  "code_lines": 369190
+  "generated_at": "2026-12-13 23:11 UTC",
+  "files_total": 2340,
+  "code_files": 2200,
+  "code_lines": 369819
  },
  "version": "1.3.2",
- "facts_hash": "c02363c292ef3455",
+ "facts_hash": "ad51ab104b6b9814",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 895,
-   ".tsx": 857,
+   ".ts": 896,
+   ".tsx": 859,
    ".sql": 409,
    ".mjs": 28,
    ".py": 5,
@@ -53247,6 +53247,28 @@
    },
    {
     "path": "",
+    "file": "src/pages/CompetenciasAdmin.tsx",
+    "component": "CompetenciasAdmin",
+    "tables_transitive": [
+     "competencies",
+     "departments",
+     "development_plan_actions",
+     "development_plans",
+     "new_device_alerts",
+     "role_permissions",
+     "roles",
+     "team_members",
+     "user_devices",
+     "user_roles"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "registrar_meu_acesso"
+    ],
+    "deps_count": 91
+   },
+   {
+    "path": "",
     "file": "src/pages/ContinuousEngagement.tsx",
     "component": "ContinuousEngagement",
     "tables_transitive": [
@@ -56510,6 +56532,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/competencias/admin",
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/conquistas",
     "component": "RotaProtegida",
     "guard": "",
@@ -58102,6 +58131,18 @@
    },
    {
     "name": "useCreateCompetency",
+    "file": "src/hooks/useDevelopmentPlans.ts"
+   },
+   {
+    "name": "useCompetenciesForAdmin",
+    "file": "src/hooks/useDevelopmentPlans.ts"
+   },
+   {
+    "name": "useUpdateCompetency",
+    "file": "src/hooks/useDevelopmentPlans.ts"
+   },
+   {
+    "name": "useDeleteCompetency",
     "file": "src/hooks/useDevelopmentPlans.ts"
    },
    {
@@ -59901,7 +59942,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 649,
+   "lines": 651,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -59935,7 +59976,7 @@
   {
    "module": "src/components",
    "files": 512,
-   "lines": 90270,
+   "lines": 90292,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60175,7 +60216,7 @@
   {
    "module": "src/hooks",
    "files": 159,
-   "lines": 18080,
+   "lines": 18123,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -60389,7 +60430,7 @@
   {
    "module": "src/lib",
    "files": 151,
-   "lines": 25730,
+   "lines": 25732,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -60547,8 +60588,8 @@
   },
   {
    "module": "src/pages",
-   "files": 91,
-   "lines": 27715,
+   "files": 92,
+   "lines": 28056,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -60588,6 +60629,7 @@
     "ClimateDiagnostics.tsx: ClimateDiagnostics",
     "ClimateSurveyAdmin.tsx: ClimateSurveyAdmin",
     "ClimateSurveys.tsx: ClimateSurveyCard, ClimateSurveys",
+    "CompetenciasAdmin.tsx: CompetenciasAdmin",
     "ContinuousEngagement.tsx: ContinuousEngagement",
     "DailyQuiz.tsx: DailyQuiz",
     "DailyWagerPage.tsx: DailyWagerPage",
@@ -60599,8 +60641,7 @@
     "ExecutiveDashboard.tsx: ExecutiveDashboard",
     "ExecutiveMonthlyReport.tsx: ExecutiveMonthlyReport",
     "Feedback.tsx: Feedback",
-    "ForgotPassword.tsx: ForgotPassword",
-    "Goals.tsx: Goals"
+    "ForgotPassword.tsx: ForgotPassword"
    ],
    "docs": [
     "Index.tsx: Core & Libs"
@@ -60662,6 +60703,7 @@
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/ClimateSurveyAdmin.tsx",
     "src/pages/ClimateSurveys.tsx",
+    "src/pages/CompetenciasAdmin.tsx",
     "src/pages/ContinuousEngagement.tsx",
     "src/pages/DailyQuiz.tsx",
     "src/pages/DailyWagerPage.tsx",
@@ -60713,14 +60755,13 @@
     "src/pages/SecurityDigests.tsx",
     "src/pages/SecurityRunbook.tsx",
     "src/pages/SequenceGamePage.tsx",
-    "src/pages/SequenceProcedureAdminPage.tsx",
-    "src/pages/Shop.tsx"
+    "src/pages/SequenceProcedureAdminPage.tsx"
    ]
   },
   {
    "module": "src/services",
    "files": 112,
-   "lines": 24815,
+   "lines": 24846,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61117,8 +61158,8 @@
   },
   {
    "module": "src/test",
-   "files": 585,
-   "lines": 73386,
+   "files": 587,
+   "lines": 73574,
    "tables": [
     "enps_responses",
     "kudos",
@@ -62027,6 +62068,12 @@
      "src/services/developmentPlanService.ts"
     ],
     "insert": [
+     "src/services/developmentPlanService.ts"
+    ],
+    "update": [
+     "src/services/developmentPlanService.ts"
+    ],
+    "delete": [
      "src/services/developmentPlanService.ts"
     ]
    },
@@ -63882,6 +63929,7 @@
     "id"
    ],
    "competencies": [
+    "id",
     "is_active"
    ],
    "custom_quests": [
@@ -101948,6 +101996,38 @@
     "name": "registrar ação apenas devolve o estado do dia, sem gravar"
    },
    {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "developmentPlanService — administração de competências"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "lista para o admin sem filtrar is_active (inclui as desativadas)"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "erro na lista do admin propaga"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "atualiza pela chave primária"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "erro no update propaga"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "exclui pela chave primária"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "erro ao excluir propaga"
+   },
+   {
+    "file": "src/test/competenciasAdmin.test.ts",
+    "name": "o plano traz o nome da competência de cada ação (join)"
+   },
+   {
     "file": "src/test/competencyRecommendationsFonte.test.tsx",
     "name": "CompetencyRecommendationsDialog — aviso de fonte"
    },
@@ -110518,6 +110598,18 @@
    {
     "file": "src/test/passwordResetService.test.ts",
     "name": "contagem nula vira 0"
+   },
+   {
+    "file": "src/test/pdiAcaoVinculaCompetencia.test.tsx",
+    "name": "PDI — ação com competência vinculada"
+   },
+   {
+    "file": "src/test/pdiAcaoVinculaCompetencia.test.tsx",
+    "name": "envia o competency_id escolhido ao criar a ação"
+   },
+   {
+    "file": "src/test/pdiAcaoVinculaCompetencia.test.tsx",
+    "name": "sem escolha, a ação é criada sem competência"
    },
    {
     "file": "src/test/pdiGeneratorService.test.ts",
@@ -156581,7 +156673,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 465,
+   "lines": 467,
    "exports": [
     "default App"
    ],
@@ -156939,6 +157031,12 @@
     },
     {
      "path": "/pdi",
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/competencias/admin",
      "component": "RotaProtegida",
      "guard": "",
      "roles": []
@@ -159949,7 +160047,7 @@
   },
   "src/components/admin/pdi/PlanDetailView.tsx": {
    "path": "src/components/admin/pdi/PlanDetailView.tsx",
-   "lines": 236,
+   "lines": 258,
    "exports": [
     "function PlanDetailView",
     "function PlanDetailInline"
@@ -167297,7 +167395,7 @@
   },
   "src/hooks/useDevelopmentPlans.ts": {
    "path": "src/hooks/useDevelopmentPlans.ts",
-   "lines": 144,
+   "lines": 187,
    "exports": [
     "function useDevelopmentPlans",
     "function useDevelopmentPlan",
@@ -167309,7 +167407,10 @@
     "function useUpdatePlanAction",
     "function useDeletePlanAction",
     "function useCompetencies",
-    "function useCreateCompetency"
+    "function useCreateCompetency",
+    "function useCompetenciesForAdmin",
+    "function useUpdateCompetency",
+    "function useDeleteCompetency"
    ],
    "errors": [
     "Erro ao atualizar: ${error.message}",
@@ -167329,7 +167430,10 @@
     "useUpdatePlanAction",
     "useDeletePlanAction",
     "useCompetencies",
-    "useCreateCompetency"
+    "useCreateCompetency",
+    "useCompetenciesForAdmin",
+    "useUpdateCompetency",
+    "useDeleteCompetency"
    ]
   },
   "src/hooks/useDeviceDetection.ts": {
@@ -174563,7 +174667,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 162,
+   "lines": 163,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -174579,7 +174683,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 301,
+   "lines": 302,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -176517,6 +176621,13 @@
    "exports": [
     "function ClimateSurveyCard",
     "function ClimateSurveys"
+   ]
+  },
+  "src/pages/CompetenciasAdmin.tsx": {
+   "path": "src/pages/CompetenciasAdmin.tsx",
+   "lines": 341,
+   "exports": [
+    "function CompetenciasAdmin"
    ]
   },
   "src/pages/ContinuousEngagement.tsx": {
@@ -180764,7 +180875,7 @@
   },
   "src/services/developmentPlanService.ts": {
    "path": "src/services/developmentPlanService.ts",
-   "lines": 239,
+   "lines": 270,
    "exports": [
     "interface DevelopmentPlan",
     "interface DevelopmentPlanAction",
@@ -180816,7 +180927,19 @@
     },
     {
      "table": "competencies",
+     "op": "select"
+    },
+    {
+     "table": "competencies",
      "op": "insert,select"
+    },
+    {
+     "table": "competencies",
+     "op": "select,update"
+    },
+    {
+     "table": "competencies",
+     "op": "delete"
     }
    ],
    "table_cols": {
@@ -180828,6 +180951,7 @@
      "plan_id"
     ],
     "competencies": [
+     "id",
      "is_active"
     ]
    },
@@ -189983,6 +190107,21 @@
     "registrar ação apenas devolve o estado do dia, sem gravar"
    ]
   },
+  "src/test/competenciasAdmin.test.ts": {
+   "path": "src/test/competenciasAdmin.test.ts",
+   "lines": 113,
+   "is_test": true,
+   "tests": [
+    "developmentPlanService — administração de competências",
+    "lista para o admin sem filtrar is_active (inclui as desativadas)",
+    "erro na lista do admin propaga",
+    "atualiza pela chave primária",
+    "erro no update propaga",
+    "exclui pela chave primária",
+    "erro ao excluir propaga",
+    "o plano traz o nome da competência de cada ação (join)"
+   ]
+  },
   "src/test/competencyRecommendationsFonte.test.tsx": {
    "path": "src/test/competencyRecommendationsFonte.test.tsx",
    "lines": 40,
@@ -194012,6 +194151,16 @@
     "sem pedidos pendentes devolve false",
     "contagem do selo usa a contagem exata do banco",
     "contagem nula vira 0"
+   ]
+  },
+  "src/test/pdiAcaoVinculaCompetencia.test.tsx": {
+   "path": "src/test/pdiAcaoVinculaCompetencia.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "PDI — ação com competência vinculada",
+    "envia o competency_id escolhido ao criar a ação",
+    "sem escolha, a ação é criada sem competência"
    ]
   },
   "src/test/pdiGeneratorService.test.ts": {
@@ -204469,10 +204618,28 @@
   }
  },
  "git": {
-  "sha": "65757db2aca02f26501ebd226db06f64de9888c3",
+  "sha": "4bccb251093c87b79737b0c78499ffa45e207fb4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4bccb25",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)",
+    "files": [
+     "docs/pendencias/15-backend-sem-ui.md",
+     "src/App.tsx",
+     "src/components/admin/pdi/PlanDetailView.tsx",
+     "src/hooks/useDevelopmentPlans.ts",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/pages/CompetenciasAdmin.tsx",
+     "src/services/developmentPlanService.ts",
+     "src/test/competenciasAdmin.test.ts",
+     "src/test/pdiAcaoVinculaCompetencia.test.tsx"
+    ]
+   },
    {
     "sha": "65757db",
     "date": "2026-12-13",
@@ -204819,21 +204986,11 @@
      "src/pages/ErrorBudget.tsx",
      "src/pages/ReliabilitySLO.tsx"
     ]
-   },
-   {
-    "sha": "fec2e32",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs: veredito das 3 suspeitas de Admin/BI (#837)",
-    "files": [
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "docs/pendencias/15-backend-sem-ui.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "docs/pendencias/15-backend-sem-ui.md",
     4
    ],
    [
@@ -204841,8 +204998,8 @@
     4
    ],
    [
-    "docs/pendencias/15-backend-sem-ui.md",
-    4
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    3
    ],
    [
     "src/pages/ErrorBudget.tsx",
@@ -204855,6 +205012,18 @@
    [
     "docs/estado/02-componentes.md",
     3
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/lib/routeChunks.ts",
+    2
+   ],
+   [
+    "src/lib/routes.ts",
+    2
    ],
    [
     "docs/pendencias/11-auditoria-branches-remotas.md",
@@ -204889,27 +205058,15 @@
     2
    ],
    [
-    "src/App.tsx",
+    "src/components/admin/pdi/PlanDetailView.tsx",
     1
    ],
    [
-    "src/components/DailyQuests.tsx",
+    "src/hooks/useDevelopmentPlans.ts",
     1
    ],
    [
-    "src/hooks/useMissions.ts",
-    1
-   ],
-   [
-    "src/lib/routeChunks.ts",
-    1
-   ],
-   [
-    "src/lib/routes.ts",
-    1
-   ],
-   [
-    "src/pages/MissoesDepartamentoAdmin.tsx",
+    "src/pages/CompetenciasAdmin.tsx",
     1
    ]
   ]

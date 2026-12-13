@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 571,
+ "total": 572,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -32,7 +32,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 465,
+   "linhas": 467,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -799,9 +799,10 @@
     "STATUS_LABELS"
    ],
    "export_default": null,
-   "linhas": 236,
+   "linhas": 258,
    "dominio": "components/admin",
    "hooks_locais": [
+    "useCompetencies",
     "useCreatePlanAction",
     "useDeletePlanAction",
     "useDevelopmentPlan",
@@ -2608,7 +2609,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -6647,7 +6648,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 261,
+   "usado_por": 262,
    "orfao": false
   },
   {
@@ -6684,7 +6685,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 328,
+   "usado_por": 329,
    "orfao": false
   },
   {
@@ -6719,7 +6720,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 313,
+   "usado_por": 314,
    "orfao": false
   },
   {
@@ -6976,7 +6977,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -7075,7 +7076,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 108,
    "orfao": false
   },
   {
@@ -7089,7 +7090,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 101,
+   "usado_por": 102,
    "orfao": false
   },
   {
@@ -7409,7 +7410,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 106,
+   "usado_por": 107,
    "orfao": false
   },
   {
@@ -7607,7 +7608,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -7637,7 +7638,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -7705,7 +7706,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -8649,6 +8650,26 @@
     "useSEO",
     "useSubmitSurveyResponse",
     "useSurveyQuestions"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/CompetenciasAdmin.tsx",
+   "exports": [
+    "CompetenciasAdmin"
+   ],
+   "export_default": "CompetenciasAdmin",
+   "linhas": 341,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCompetenciesForAdmin",
+    "useCreateCompetency",
+    "useDeleteCompetency",
+    "useDepartments",
+    "useUpdateCompetency"
    ],
    "tabelas": [],
    "edges": [],
