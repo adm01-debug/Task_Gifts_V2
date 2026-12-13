@@ -57,6 +57,47 @@ Duas branches nao tem PR aberta e foram conferidas byte a byte:
   completo, esta na branch da **#827** ? a informacao nao se perdeu e, na pior hipotese, e uma linha
   reconstruivel.
 
+## Varredura de conteudo das 424 refs arquivadas (2026-12-13)
+
+As refs `refs/arquivo/**` guardam cabecas de PRs resgatadas pelo vigia. Ate agora elas tinham sido
+apenas contadas; ninguem havia comparado o **conteudo** com a `main`. Pergunta respondida aqui:
+alguma ref guarda trabalho que nao existe na `main`?
+
+Metodo, reproduzivel a qualquer momento:
+
+    git for-each-ref --format='%(refname)' refs/arquivo              # 424 refs
+    git rev-list --objects origin/main | awk 'NF>1{print $1}'        # todo blob que ja existiu na main
+    git ls-tree -r <ref>                                             # arvore das 424 pontas
+    comm -23 <paths das refs> <paths da main>                        # path que nao existe hoje
+
+Numeros:
+
+- 424 refs, **671.253 entradas** de arvore nas pontas.
+- **340 blobs** de ponta que nunca existiram na `main`, em **111 paths**.
+- **36 arquivos** de `src/` e `supabase/` com blob divergente ? em **todos** a ponta da ref e igual ou
+  mais antiga que o ultimo commit do arquivo na `main` (a `main` esta a frente; exemplos: a migration
+  `20261228170000` da ref perdeu o hardening de `get_passkeys_by_email` que a `main` tem, 13 linhas a
+  menos; `climate_survey_engine` da ref tem 123 remocoes contra 30 insercoes da `main`).
+- Ledger de migracoes: `supabase_migrations.schema_migrations` tem **378** versoes e o repo tem **378**
+  arquivos ? os conjuntos sao **identicos**, nem falta nem sobra migration.
+
+Os 111 paths, um a um:
+
+| Grupo | Qtd | Veredito |
+| --- | --- | --- |
+| `src/tests/unit/*` | 17 | Diretorio **renomeado**: os 17 existem na `main` sob `src/test/`. Nenhum teste perdido. |
+| Edge functions podadas | 19 | Removidas de proposito na **PR #54** (2026-11-13): `external-webhook` (825 l.), `external-api` (822 l.), `external-db-bridge` (308 l., bypass total de RLS com service-role), `bitrix24-oauth/-api/-webhook`, `verify-geo` (HTTP puro, fail-open) e as de e-mail/limpeza sem chamador. Zero chamador hoje em `src/` (`git grep`). Registro: `docs/estado/06-integracoes.md:46-48` e `docs/prod-readiness.md:35,142-153`. |
+| `docs/contexto/**` | 24 | Grafo/indice **gerado** pelo bot (`graphify`). Regeravel; o `origin/contexto` continua sendo o espelho. |
+| `.husky/_/*` | 17 | Shim interno do husky (`.husky/_/`), nao versionado de proposito. Os hooks reais (`.husky/pre-commit`, `.husky/commit-msg`) estao na `main`. |
+| `src/` outros | 17 | 12 componentes + 3 hooks + 1 service + 1 page, todos com **zero importador** na `main`: `AdminMetricsCharts`, `AnalyticsBottomSection`, `CheckinDetailDialog`, `CopilotAlertCard`, `DashboardTabs`, `DesktopBackButton`, `MobileBackButton`, `WeeklyMetricCards`, `MobilePullToRefresh`, `usePullToRefresh`, `RateLimitDashboard`, `feedback360Service`; `hooks/use-toast.ts` e `ui/use-toast.ts` sao **proibidos por guarda** (`src/test/avisoUnico.test.tsx:62-65` falha se voltarem); `useLeaderboard` vive em `hooks/useProfiles.ts:62`; `ActivityItem.tsx` virou a interface local de `ActivityByTypeCard.tsx`; `PageTransition.tsx` foi para `src/components/navigation/`. |
+| Migrations | 2 | Nenhum objeto de banco perdido. `20260727221909_f26719a2_lightning_relampago_schema.sql` era o **script de colagem manual** do relampago (o proprio cabecalho diz "partes nao-apply"), aplicado e presente no ledger; `20261123000001_create_acknowledge_security_digest.sql` era **rascunho anterior com BOM e sem gate de papel** da mesma RPC, substituido por `20261122140000`. Conferido em producao: `lightning_quiz_sessions` + `start/answer/finish_lightning_round` e `acknowledge_security_digest(text)` existem. Registro: `docs/agentes/banco.md:138`. |
+| `supabase/tests/climate/` | 2 | Substituidos por `scripts/climate-sql-check/`. |
+| Resto | 13 | Artefato, segredo local ou rascunho: `.env.local`, `.mcp.json`, `_cm.txt`, `deno.lock`, `package-lock.json` (o repo usa bun), `dev-8084b.log`, `docs/api/openapi.yaml` (rascunho), `scripts/patch-recharts.cjs` (o `postinstall` foi removido ? `docs/estado/07-infra-ci-testes.md:16`), `scripts/ci/ai-context-generator.unit.mjs`, `public/sw.js` + `public/push-sw.js` + `public/sw-push.js` (o PWA usa o `/sw.js` gerado pelo vite-plugin-pwa e `src/test/pushServiceWorker.test.ts:35` proibe orfaos) e `.github/workflows/prova-backfill-temp.yml` (workflow temporario de prova). |
+
+**Veredito: nenhuma ref guarda trabalho exclusivo de agente.** Tudo o que diverge da `main` e versao
+anterior, renomeacao, remocao deliberada documentada ou artefato gerado. Nada a mergear e nada a
+apagar ? as refs continuam existindo exatamente como arquivo.
+
 ## Nota de operacao
 
 O `vercel.json` da `main` nao tem mais `git.deploymentEnabled.contexto = false`. Na pratica nao muda

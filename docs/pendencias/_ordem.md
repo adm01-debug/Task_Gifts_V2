@@ -140,6 +140,11 @@ Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em
 - `origin-arquivo/vigia/...` (**367 refs** em 2026-12-13; eram 349 quando esta nota foi escrita) sao
   espelhos de resgate do vigia diario, que copia repositorios fora do lugar para `refs/arquivo/`.
   Aparecem em `git branch -r --no-merged` como ruido; nao sao branches de trabalho.
+- **Varredura de conteudo das 424 refs `refs/arquivo/**` em 2026-12-13**: nenhuma guarda
+  trabalho exclusivo. Os 340 blobs que nunca existiram na `main` caem em 111 paths, todos
+  renomeacao, remocao deliberada e documentada, artefato gerado ou rascunho. O ledger de
+  migracoes fecha: 378 versoes no banco = 378 arquivos no repo. Metodo e tabela completa em
+  `docs/pendencias/11-auditoria-branches-remotas.md`.
 - `origin/contexto` foi conferida **por conteudo** em 2026-12-13 (diff com rename detection): os 842
   arquivos exclusivos dela sao todos `docs/contexto/**`; nenhum arquivo de codigo existe so nela.
   Medicao reproduzivel em `docs/pendencias/11-auditoria-branches-remotas.md`.
