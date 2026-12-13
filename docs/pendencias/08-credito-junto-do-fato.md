@@ -1,6 +1,8 @@
 # 08 — Prêmio perdido quando o crédito sai numa segunda chamada
 
-**Estado:** corrigido no código e em migration; aguarda aplicação em produção (regra 8).
+**Estado:** FECHADO e aplicado em produção — `20261267000000_credito_junto_do_fato_missao_e_ponto.sql`
+(ledger 2026-12-13). `claim_mission_reward` e `attendance_check_in` creditam na mesma transação;
+o cliente não faz mais a segunda chamada de `addXp`/`addCoins` nesses fluxos.
 
 ## Causa
 

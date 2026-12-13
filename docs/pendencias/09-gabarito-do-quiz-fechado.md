@@ -1,7 +1,8 @@
 # 09 — O gabarito do quiz estava aberto para qualquer colaborador logado
 
-**Status**: corrigido nesta branch (`claude/fix-gabarito-quiz-fechado-261213-2235`), PR aguardando
-o dono por ser DDL (regra 8).
+**Status**: FECHADO e aplicado em produção — `20261268000000_quiz_options_sem_gabarito_aberto.sql`
+(ledger 2026-12-13). Provado no banco: `set role authenticated; select is_correct from quiz_options`
+→ `permission denied`.
 **Origem**: divida deixada pela `20261257000000_segunda_leva_seguranca.sql` (bloco 2, S21).
 
 ## Sintoma

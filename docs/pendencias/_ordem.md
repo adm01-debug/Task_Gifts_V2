@@ -45,7 +45,8 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
      (T1–T8) e suíte 5397/5397 verde.
 
 
-9. **09-gabarito-do-quiz-fechado** — FECHADO em codigo (PR aguardando o dono, e DDL): qualquer
+9. **09-gabarito-do-quiz-fechado** — FECHADO e aplicado em produção (`20261268000000`, ledger
+   2026-12-13): qualquer
    colaborador logado lia `quiz_options.is_correct` (grant de tabela para `authenticated` + policy
    `{public}`). O front passou a ler o gabarito por `get_quiz_options_admin` e a
    `20261268000000` revoga o SELECT de tabela, reconcedendo so as 5 colunas da tela.
@@ -70,7 +71,23 @@ com evidencia em `docs/pendencias/backlog-herdado-02-12.md` — 22 ja implementa
 (outro repositorio/sistema ou passo de processo) e 1 pendente por depender do ambiente da maquina
 do dono. Nada deste backlog segue como divida de codigo.
 
-8. **08-credito-junto-do-fato** — ABERTO aguardando aplicação (regra 8). `claim_mission_reward` e
+8. **08-credito-junto-do-fato** — FECHADO e aplicado em produção (`20261267000000`, ledger 2026-12-13).
+   `claim_mission_reward` e
    `attendance_check_in` passaram a creditar na mesma transação (`20261267000000`); antes, se a segunda
    chamada do cliente falhasse, o prêmio era perdido para sempre (e o bônus de marco de streak nunca era
    pago). Detalhe e evidência em `docs/pendencias/08-credito-junto-do-fato.md`.
+
+11. **11-duelo-semanal-sem-apuracao** — FECHADO e aplicado em produção (`20261270000000`, ledger
+   2026-12-13, PR #811). Duelo semanal era criado e "apurado" no navegador: dos 8 duelos existentes,
+   7 estavam `active` para sempre e 1 estava `completed` com `winner_id` NULL — nenhum prêmio pago.
+   Agora `weekly_challenge_start`/`weekly_challenge_settle`/`weekly_challenges_settle_vencidos` rodam
+   no servidor, com cron diário às 03:10 UTC. Ver `docs/pendencias/11-duelo-semanal-sem-apuracao.md`.
+12. **12-resposta-do-quiz-nao-gravava** — FECHADO e aplicado em produção (`20261269000000`, ledger
+   2026-12-13, PR #810). `quizStatsService.recordAnswer` nunca era chamado, então `quiz_answers` tinha
+   só 5 linhas e a estatística do quiz ficava vazia; agora a RPC `quiz_registrar_resposta` grava a
+   resposta (inclusive a em branco por tempo esgotado) e o INSERT direto foi revogado.
+   Ver `docs/pendencias/12-resposta-do-quiz-nao-gravava.md`.
+
+Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em produção —
+`ultimo_acesso_registrado`, `credito_junto_do_fato_missao_e_ponto`, `quiz_options_sem_gabarito_aberto`,
+`quiz_resposta_no_servidor` e `duelo_semanal_no_servidor`. Ledger 369 registros = 369 arquivos, 0 pendentes.
