@@ -63,3 +63,26 @@ publicas por desenho ? nenhuma funcao de trabalho respondeu sem segredo.
 
 Commit `e7c3ee90` (`#833`, doc das branches) ? deployment do Vercel **`success`** as
 `2026-12-13T08:02:32Z`. `e7c3ee90` ja contem `#832` (`3a749372`, permissoes pela RPC atomica).
+
+## 7. Escrita direta em `user_roles` e `role_permissions` ? RLS segura, RPC e defesa em profundidade
+
+`src/services/permissionsService.ts` oferece `assignPermissionToRole`, `removePermissionFromRole`,
+`assignRoleToUser` e `removeRoleFromUser`, que escrevem **direto** nas tabelas. O hook `usePermissions`
+expoe as tres mutacoes correspondentes (`assignPermission`, `removePermission`, `assignRole`).
+
+Estado medido em producao:
+
+| Tabela | Policy de escrita | Grants de escrita |
+| --- | --- | --- |
+| `user_roles` | `Admins can manage all roles` ? `ALL` com `has_role(auth.uid(),'admin')` | `authenticated`: INSERT/DELETE/UPDATE |
+| `role_permissions` | `Admins can manage role permissions` ? `ALL` com `has_role(auth.uid(),'admin')` | `authenticated`: INSERT/DELETE/UPDATE |
+| `roles` | sem policy de escrita (so `roles_select`) | `authenticated`: INSERT/DELETE/UPDATE (inertes sem policy) |
+| `permissions` | `Admins can manage permissions` ? `ALL` com `has_role(auth.uid(),'admin')` | `authenticated`: INSERT/DELETE/UPDATE |
+
+`rbac_set_role_permissions` e `rbac_set_user_roles` sao `SECURITY DEFINER` com `search_path=public`, e
+repetem a checagem de admin no corpo.
+
+Conclusao: a escrita direta **nao e brecha hoje** ? a RLS barra quem nao e admin, e a UI chama a RPC.
+O caminho direto e redundante e nao deve voltar a ser ligado: se a policy for afrouxada por engano, a
+unica defesa restante seria a RPC, que o caminho direto nao usa. Nenhuma alteracao de codigo feita
+(zero churn); o registro fica aqui para quem for mexer em RBAC depois.
