@@ -12873,6 +12873,10 @@ export type Database = {
       }
       publish_auction: { Args: { p_auction_id: string }; Returns: Json }
       quiz_fifty_fifty: { Args: { p_question_id: string }; Returns: string[] }
+      quiz_registrar_resposta: {
+        Args: { p_option_id?: string | null; p_question_id: string; p_time_spent_ms?: number }
+        Returns: Database["public"]["Tables"]["quiz_answers"]["Row"]
+      }
       raise_lucky_wheel_window_alerts: {
         Args: {
           p_coins_per_spin_budget?: number
