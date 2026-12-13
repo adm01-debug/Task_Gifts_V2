@@ -160,3 +160,21 @@ mutacoes (todos usam so leitura e `getRolePermissions`). A escrita real de RBAC 
 hoje **nao** sao brecha (as policies exigem `has_role(auth.uid(),'admin')`), mas sao uma segunda via de
 escrita que um ajuste de tela futuro pode reativar sem revisao. Mantidas e registradas; remover muda a
 API publica do hook sem ganho de seguranca imediato.
+
+## Menc?es honrosas de Admin/BI: veredito (2026-12-13)
+
+As tr?s suspeitas levantadas na auditoria de Admin/BI foram conferidas no c?digo. **Nenhuma
+? bug hoje** e nenhuma altera??o foi necess?ria:
+
+| Suspeita | Evid?ncia | Situa??o |
+| --- | --- | --- |
+| Allowlist de edge functions derrubaria `AdminAlertsPanel` e "Analisar com IA" | `useAdminAlerts.ts:17` chama `invokeEdgeSafe("admin-alerts")` e `purchaseGovernanceService.ts:84` chama `"reward-approval-review"`; os dois nomes est?o em `.env.example:31` (`VITE_DEPLOYED_EDGE_FUNCTIONS`) | resolvido ? as 11 fun??es que o front chama via `invokeEdgeSafe` est?o todas na allowlist de exemplo |
+| Cores HSL/hex sem round-trip em `OrganizationSettings` | `OrganizationSettings.tsx:15` importa `toHexColor`/`hexToHslString`; `:67-69` converte o que vem do banco para hex antes do `<input type="color">`; `:95-97` grava de volta em HSL; `colorContrast.ts:97-103` aceita `"H S% L%"` e hex | resolvido ? o banco guarda HSL e a tela nunca perde a cor |
+| 4 UIs concorrentes de permiss?es de papel | tabela acima; as duas abas de `/admin/permissions` j? usam a RPC at?mica, as outras duas s?o leitura/CRUD de outro dado | n?o ? duplicata; consolida??o ? decis?o de produto |
+
+Resta uma observa??o de risco, n?o de bug: a allowlist ? **compilada no bundle** a partir de
+`VITE_DEPLOYED_EDGE_FUNCTIONS`. Se a vari?vel de produ??o ficar sem alguma fun??o que existe em
+`supabase/functions` (`burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`,
+`push-outbox-dispatcher`, `security-weekly-digest`, `webhook-health-monitor` n?o est?o no exemplo),
+o bot?o correspondente aparece desabilitado sem erro. Nenhuma tela do front chama essas seis hoje,
+ent?o o efeito pr?tico ? nulo.

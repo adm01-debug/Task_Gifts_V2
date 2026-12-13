@@ -87,3 +87,23 @@ Tabelas com funcao servidora e sem tela direta continuam funcionando normalmente
 `opinion_supports` e `engagement_action_playbooks`. Logs internos (`api_request_logs`, `push_outbox_health_snapshots`,
 `rate_limit_logs`, `bitrix24_webhook_logs`) nao precisam de tela; o painel que os consome
 usa RPC ou view.
+
+## Funções recuperadas sem chamador (2026-12-13)
+
+`20261228130000_recupera_funcoes_e_views_ausentes.sql` trouxe para o versionamento funções que
+existiam no banco mas não em `supabase/migrations`. Cinco delas continuam sem nenhuma camada que
+as chame — conferido em `src/`, `supabase/functions/`, `cron.job` e `pg_trigger`:
+
+| função | situação |
+| --- | --- |
+| `db_health_check()` | diagnóstico do banco (tamanho, conexões, bloat, cron, índices); nenhuma tela e nenhum cron |
+| `detect_long_running_queries(threshold)` | idem, para consultas lentas |
+| `search_all(q, limit)` | busca global no servidor; o front usa Fuse local (`GlobalSearch.tsx:17`), que é instantâneo e sem round-trip |
+| `increment_user_xp_coins(user, xp, coin)` | substituída por `add_xp`/`add_coins`, que o código chama |
+| `exec_sql(query)` | ferramenta de administração; `EXECUTE` só para `service_role` |
+
+As cinco têm `EXECUTE` para `service_role` e **nenhum** para `authenticated` (medido com
+`has_function_privilege`), ou seja nenhuma delas é alcançável pelo navegador. Não foram
+apagadas: são preservação do trabalho anterior e helpers de diagnóstico. A única que pode valer
+a pena ligar é `search_all`, quando o catálogo passar do que cabe em memória — hoje exigiria
+grant novo para `authenticated` além da troca do Fuse.
