@@ -1187,3 +1187,20 @@ Nenhum trabalho parcial novo. O que sobra é: (a) **dado** — tabelas vazias po
 produto** — `MIN_RESPONDENTS = 5` num tenant de 6 pessoas e `PRIZE_LADDER` sem tabela de configuração;
 (c) **limpeza opcional** — o barrel `components/security/index.ts`. Com isso, a fila item 3 ("Gamificação",
 "RH e Gestão", "UI, Segurança, Auth e Mobile") fica **encerrada**.
+
+## IP whitelist e geobloqueio — estado real em 2026-12-14
+
+Fechado o achado #3 (whitelist "órfã"). A cadeia está viva; o que faltava era o limite dela:
+
+- **Escrita e leitura**: `src/services/ipWhitelistService.ts:107` chama a RPC `is_ip_whitelisted`;
+  `src/hooks/useIpWhitelist.ts` alimenta `src/components/admin/IpWhitelistManager.tsx`, montado em
+  `src/pages/AdminPanel.tsx:73,269` (aba `ip-whitelist`). Não é tela decorativa.
+- **Gate de acesso**: `src/components/IpAccessGuard.tsx` é montado em `src/components/Providers.tsx:119,140`
+  e usa `src/lib/ipAccess.ts:34-37`. `Auth.tsx:49` reaproveita o mesmo cache de módulo.
+- **Banco hoje**: `ip_whitelist` 0 linhas (recurso desligado ⇒ libera geral), `geo_blocking_rules` 0 linhas,
+  `ip_access_logs` 5 linhas de 2026-11-21/22, todas `was_allowed=false` com `reason=whitelist_check_error`.
+- **Limite que o dono precisa saber**: `POST /functions/v1/verify-ip` responde **401
+  `UNAUTHORIZED_NO_AUTH_HEADER`** sem JWT (verificado com `curl` em 2026-12-14). Logo a restrição por IP
+  protege **usuário logado**, não visitante anônimo — para anônimo o `ipAccess.ts` cai em fail-open. O
+  `whitelist_check_error` histórico é do bug antigo de `head:true` + `data.length`, já corrigido por `count`
+  (`supabase/functions/verify-ip/index.ts:126-131`).
