@@ -103,6 +103,28 @@ Fechamento de 2026-12-13: as 5 migrations da fila (266–270) foram aplicadas em
 `quiz_resposta_no_servidor` e `duelo_semanal_no_servidor`. Ledger 369 registros = 369 arquivos, 0 pendentes.
 
 
+## Varredura de 2026-12-15
+
+- **Placar do quiz saiu do cliente** — `quizService.saveScore` gravava `score`/`correct_answers`/
+  `total_questions` calculados no navegador, protegido só pela policy `auth.uid() = user_id`. A RPC
+  `quiz_registrar_score` (`20261273000000_placar_do_quiz_no_servidor.sql`) deriva o placar de
+  `quiz_answers` (magic com bônus de sequência, millionaire com a escada de prêmios) e o
+  INSERT/UPDATE/DELETE de `quiz_scores` foi revogado. PR #858 — **aberta**: é migration, regra 8.
+- **`PARSE_ERROR` da cobertura fechado** — `supabase/functions/*/index.ts` saiu do `coverage.include`
+  (entrypoints Deno, testados por `deno test`, não pelo vitest). Avisos `Failed to parse` 9 → 0;
+  cobertura 49.79/43.11/39.32/50.84 → 50.83/43.90/39.56/51.97; thresholds 22/20/14/22 → 46/40/35/47.
+- **`auction_admin_events` verificada** — existe em produção com 3 linhas (`action='settled'`), e o
+  componente mapeia o valor em `ACTION_LABEL`/`ACTION_VARIANT`. Deixou de ser "tabela não verificada".
+- **Tabelas sem UI restantes — triadas, nenhuma ligar**: `position_competencies`,
+  `user_competency_assessments`, `user_permission_groups` e `entity_versions` existem desde o schema
+  herdado (`20251220144518`, congeladas na `20261228140000`) e não têm linha em lugar nenhum do
+  código fora de `types.ts` — modelagem planejada, não feature parada. `geo_blocking_rules` tem UI
+  ligada (`GeoBlockingManager`).
+- **Decisão pendente do dono (não bloqueia código)**: o trigger `trg_war_hook_quiz_scores` alimenta
+  `ingest_war_event(..., 'quiz_acertado', ...)`, mas nenhuma guerra de departamento tem essa métrica
+  (as existentes são `modules_completed`, `tasks_completed`, `attendance_punctual`, `kudos_sent`).
+  Ligar muda a pontuação da guerra — regra de negócio, não defeito.
+
 ## Referencias de branch (para nao reabrir em varredura futura)
 
 - `origin/contexto` e a trilha do bot de contexto (workflow "Contexto para agentes de IA (de hora em
