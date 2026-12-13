@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b64596c5565d5fc3be8cf974773d9c17eb1a995` (2026-12-13T10:31:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f2b5322c211a836029e81dee50c02d01549b3ab` (2026-12-13T11:23:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1736), SQL (402), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1738), SQL (402), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2302 |
-| arquivos_codigo | 1768 |
-| linhas_codigo | 308909 |
+| arquivos_total | 2304 |
+| arquivos_codigo | 1770 |
+| linhas_codigo | 309446 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
 | modulos | 75 |
-| componentes | 566 |
+| componentes | 567 |
 | hooks | 182 |
 | edge_functions | 22 |
 | tabelas | 246 |
 | migrations | 371 |
 | cron_jobs | 44 |
-| testes | 609 |
+| testes | 610 |
 | workflows | 7 |
 | scripts | 51 |
 | docs_md | 79 |
 
 ## Onde ficam as coisas
 - telas: src/pages (81), src/components (2)
-- componentes: src/components (468), src/pages (89), src/contexts (6)
+- componentes: src/components (469), src/pages (89), src/contexts (6)
 - hooks: src/hooks (155), src/components (21), src/contexts (6)
 - servicos_logica: src/lib (151), src/services (110), src/integrations (3)
-- testes: co-localizado (*.test) (582), outro (14), co-localizado (__tests__) (6)
+- testes: co-localizado (*.test) (583), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (28), scripts/ci (7), scripts/db-audit (4)
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 555 | 15 | 184 |
+| components | 1 | 1 | 84 | 557 | 15 | 185 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 53 | 538 | 14 | 182 |
+| components/admin | 0 | 0 | 53 | 540 | 14 | 183 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 4 |
@@ -82,11 +82,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/cards | 0 | 0 | 6 | 15 | 1 | 6 |
 | components/dashboard | 0 | 0 | 7 | 173 | 3 | 61 |
 | components/effects | 0 | 0 | 8 | 1 | 0 | 0 |
-| components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
+| components/engagement | 0 | 0 | 20 | 17 | 0 | 9 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 11 | 87 | 4 | 43 |
-| components/mobile | 0 | 0 | 16 | 538 | 14 | 182 |
-| components/navigation | 0 | 7 | 14 | 538 | 14 | 182 |
+| components/mobile | 0 | 0 | 16 | 540 | 14 | 183 |
+| components/navigation | 0 | 7 | 14 | 540 | 14 | 183 |
 | components/onboarding | 0 | 0 | 7 | 30 | 2 | 11 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 16 |
 | components/profile | 0 | 0 | 5 | 45 | 2 | 21 |
@@ -94,15 +94,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 10 | 27 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
-| components/sidebar | 0 | 0 | 8 | 538 | 14 | 182 |
+| components/sidebar | 0 | 0 | 8 | 540 | 14 | 183 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
 | components/ui | 0 | 0 | 71 | 31 | 2 | 12 |
 | contexts | 0 | 0 | 6 | 30 | 2 | 11 |
-| hooks | 0 | 0 | 155 | 551 | 10 | 165 |
-| lib | 0 | 0 | 150 | 538 | 15 | 182 |
-| pages | 12 | 81 | 89 | 565 | 15 | 187 |
-| services | 0 | 0 | 107 | 8 | 9 | 172 |
-| stories | 0 | 0 | 30 | 538 | 14 | 182 |
+| hooks | 0 | 0 | 155 | 553 | 10 | 166 |
+| lib | 0 | 0 | 150 | 540 | 15 | 183 |
+| pages | 12 | 81 | 89 | 567 | 15 | 188 |
+| services | 0 | 0 | 107 | 8 | 9 | 173 |
+| stories | 0 | 0 | 30 | 540 | 14 | 183 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14794 nós · 39022 arestas · 1063 comunidades · grafo do commit `6b64596c`
-- comunidades maiores: card.tsx (393), react (276), select.tsx (193), vitest (190), CardHeader (185), client.ts (185), cn (144), lucide-react (137), Mentoria.tsx (133), @testing-library/react (130), useAuth (122), contracts/index.ts (120)
+- 14810 nós · 39075 arestas · 1064 comunidades · grafo do commit `0f2b5322`
+- comunidades maiores: react (391), lucide-react (359), vitest (279), skeleton.tsx (213), badge.tsx (192), MobileDrawer.tsx (154), ManagerDashboard.tsx (147), ref_node_fs (142), cn (137), react-router-dom (126), App.tsx (111), supabase (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `0f2b532` feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)
 - 2026-12-13 `6b64596` feat(rh): seed com cargos base e modelos de tarefa (#854)
 - 2026-12-13 `2395a47` chore(cargos): empty state padrao + doc da varredura de orfaos (#853)
 - 2026-12-13 `00a6c71` feat(cargos): liga as tarefas do cargo na aba Execucao (#851)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `812b4f5` fix(admin): barra de burn do Error Budget volta a ser visível (#840)
 - 2026-12-13 `9be9d82` docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)
 - 2026-12-13 `7faf957` fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)
-- 2026-12-13 `fec2e32` docs: veredito das 3 suspeitas de Admin/BI (#837)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1161,
- "arestas": 5406,
+ "nos": 1162,
+ "arestas": 5414,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 327
+   "importado_por": 328
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 309
+   "importado_por": 310
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -21,12 +21,12 @@
    "importado_por": 222
   },
   {
-   "arquivo": "src/integrations/supabase/client.ts",
+   "arquivo": "src/components/ui/skeleton.tsx",
    "importado_por": 191
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 190
+   "arquivo": "src/integrations/supabase/client.ts",
+   "importado_por": 191
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -62,11 +62,11 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 63
+   "importado_por": 65
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 62
+   "importado_por": 63
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",

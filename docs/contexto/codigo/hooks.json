@@ -818,11 +818,13 @@
    "arquivo": "src/hooks/useActionPlans.ts",
    "hooks_exportados": [
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
+    "useAddActionPlanUpdate",
     "useUpdateActionItemStatus",
     "useUpdateActionPlanStatus"
    ],
-   "linhas": 60,
+   "linhas": 91,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

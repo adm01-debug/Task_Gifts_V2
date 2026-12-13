@@ -33,6 +33,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -45,6 +46,7 @@
     "useActivityComments",
     "useActivityHeatmapData",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -640,6 +642,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -652,6 +655,7 @@
     "useActivityComments",
     "useActivityHeatmapData",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -1198,6 +1202,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -1660,7 +1665,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 927
+   "arquivos_puxados": 928
   },
   {
    "protegida": false,
@@ -1743,6 +1748,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -1754,6 +1760,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -2326,6 +2333,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -2337,6 +2345,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -2862,6 +2871,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -3301,7 +3311,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -3325,6 +3335,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -3336,6 +3347,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -3908,6 +3920,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -3919,6 +3932,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -4444,6 +4458,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -4883,7 +4898,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -4907,6 +4922,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -4918,6 +4934,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -5490,6 +5507,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -5501,6 +5519,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -6026,6 +6045,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -6465,7 +6485,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -6776,6 +6796,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -6787,6 +6808,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -7359,6 +7381,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -7370,6 +7393,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -7895,6 +7919,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -8334,7 +8359,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -9046,6 +9071,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -9057,6 +9083,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -9629,6 +9656,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -9640,6 +9668,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -10165,6 +10194,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -10604,7 +10634,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -10628,6 +10658,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -10639,6 +10670,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -11211,6 +11243,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -11222,6 +11255,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -11747,6 +11781,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -12186,7 +12221,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -12210,6 +12245,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -12221,6 +12257,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -12793,6 +12830,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -12804,6 +12842,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -13329,6 +13368,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -13768,7 +13808,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -13792,6 +13832,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -13803,6 +13844,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -14375,6 +14417,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -14386,6 +14429,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -14911,6 +14955,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -15350,7 +15395,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -15413,6 +15458,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -15424,6 +15470,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -15996,6 +16043,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -16007,6 +16055,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -16532,6 +16581,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -16971,7 +17021,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -16995,6 +17045,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -17006,6 +17057,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -17578,6 +17630,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -17589,6 +17642,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -18114,6 +18168,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -18553,7 +18608,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -19163,6 +19218,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -19174,6 +19230,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -19746,6 +19803,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -19757,6 +19815,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -20282,6 +20341,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -20721,7 +20781,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -20745,6 +20805,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -20756,6 +20817,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -21328,6 +21390,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -21339,6 +21402,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -21864,6 +21928,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -22303,7 +22368,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -22327,6 +22392,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -22338,6 +22404,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -22910,6 +22977,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -22921,6 +22989,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -23446,6 +23515,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -23885,7 +23955,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -23909,6 +23979,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -23920,6 +23991,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -24492,6 +24564,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -24503,6 +24576,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -25028,6 +25102,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -25467,7 +25542,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -25491,6 +25566,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -25502,6 +25578,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -26074,6 +26151,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -26085,6 +26163,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -26610,6 +26689,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -27049,7 +27129,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -27073,6 +27153,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -27084,6 +27165,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -27656,6 +27738,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -27667,6 +27750,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -28192,6 +28276,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -28631,7 +28716,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -28655,6 +28740,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -28666,6 +28752,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -29238,6 +29325,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -29249,6 +29337,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -29774,6 +29863,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -30213,7 +30303,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -30237,6 +30327,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -30248,6 +30339,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -30820,6 +30912,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -30831,6 +30924,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -31356,6 +31450,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -31795,7 +31890,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -31819,6 +31914,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -31830,6 +31926,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -32402,6 +32499,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -32413,6 +32511,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -32938,6 +33037,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -33377,7 +33477,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -33401,6 +33501,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -33412,6 +33513,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -33984,6 +34086,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -33995,6 +34098,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -34520,6 +34624,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -34959,7 +35064,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -34983,6 +35088,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -34994,6 +35100,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -35566,6 +35673,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -35577,6 +35685,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -36102,6 +36211,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -36541,7 +36651,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -36674,6 +36784,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -36685,6 +36796,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -37257,6 +37369,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -37268,6 +37381,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -37793,6 +37907,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -38232,7 +38347,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -38343,6 +38458,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -38354,6 +38470,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -38926,6 +39043,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -38937,6 +39055,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -39462,6 +39581,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -39901,7 +40021,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -39964,6 +40084,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -39975,6 +40096,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -40547,6 +40669,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -40558,6 +40681,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -41083,6 +41207,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -41522,7 +41647,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -41546,6 +41671,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -41557,6 +41683,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -42129,6 +42256,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -42140,6 +42268,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -42665,6 +42794,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -43104,7 +43234,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -43128,6 +43258,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -43139,6 +43270,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -43711,6 +43843,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -43722,6 +43855,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -44247,6 +44381,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -44686,7 +44821,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -44710,6 +44845,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -44721,6 +44857,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -45293,6 +45430,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -45304,6 +45442,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -45829,6 +45968,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -46268,7 +46408,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -46292,6 +46432,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -46303,6 +46444,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -46875,6 +47017,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -46886,6 +47029,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -47411,6 +47555,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -47850,7 +47995,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -47874,6 +48019,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -47885,6 +48031,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -48457,6 +48604,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -48468,6 +48616,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -48993,6 +49142,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -49432,7 +49582,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -49456,6 +49606,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -49467,6 +49618,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -50039,6 +50191,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -50050,6 +50203,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -50575,6 +50729,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -51014,7 +51169,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -51038,6 +51193,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -51049,6 +51205,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -51621,6 +51778,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -51632,6 +51790,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -52157,6 +52316,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -52596,7 +52756,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -52620,6 +52780,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -52631,6 +52792,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -53203,6 +53365,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -53214,6 +53377,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -53739,6 +53903,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -54178,7 +54343,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -54202,6 +54367,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -54213,6 +54379,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -54785,6 +54952,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -54796,6 +54964,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -55321,6 +55490,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -55760,7 +55930,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -55784,6 +55954,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -55795,6 +55966,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -56367,6 +56539,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -56378,6 +56551,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -56903,6 +57077,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -57342,7 +57517,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -57366,6 +57541,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -57377,6 +57553,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -57949,6 +58126,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -57960,6 +58138,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -58485,6 +58664,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -58924,7 +59104,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -58948,6 +59128,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -58959,6 +59140,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -59531,6 +59713,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -59542,6 +59725,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -60067,6 +60251,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -60506,7 +60691,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -60530,6 +60715,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -60541,6 +60727,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -61113,6 +61300,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -61124,6 +61312,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -61649,6 +61838,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -62088,7 +62278,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -62112,6 +62302,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -62123,6 +62314,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -62695,6 +62887,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -62706,6 +62899,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -63231,6 +63425,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -63670,7 +63865,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -63694,6 +63889,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -63705,6 +63901,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -64277,6 +64474,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -64288,6 +64486,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -64813,6 +65012,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -65252,7 +65452,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -65276,6 +65476,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -65287,6 +65488,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -65859,6 +66061,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -65870,6 +66073,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -66395,6 +66599,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -66834,7 +67039,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -66858,6 +67063,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -66869,6 +67075,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -67441,6 +67648,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -67452,6 +67660,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -67977,6 +68186,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -68416,7 +68626,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -68440,6 +68650,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -68451,6 +68662,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -69023,6 +69235,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -69034,6 +69247,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -69559,6 +69773,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -69998,7 +70213,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -70022,6 +70237,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -70033,6 +70249,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -70605,6 +70822,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -70616,6 +70834,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -71141,6 +71360,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -71580,7 +71800,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -71604,6 +71824,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -71615,6 +71836,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -72187,6 +72409,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -72198,6 +72421,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -72723,6 +72947,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -73162,7 +73387,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -73186,6 +73411,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -73197,6 +73423,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -73769,6 +73996,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -73780,6 +74008,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -74305,6 +74534,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -74744,7 +74974,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -74768,6 +74998,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -74779,6 +75010,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -75351,6 +75583,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -75362,6 +75595,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -75887,6 +76121,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -76326,7 +76561,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -76350,6 +76585,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -76361,6 +76597,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -76933,6 +77170,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -76944,6 +77182,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -77469,6 +77708,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -77908,7 +78148,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -77932,6 +78172,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -77943,6 +78184,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -78515,6 +78757,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -78526,6 +78769,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -79051,6 +79295,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -79490,7 +79735,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -79514,6 +79759,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -79525,6 +79771,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -80097,6 +80344,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -80108,6 +80356,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -80633,6 +80882,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -81072,7 +81322,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -81096,6 +81346,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -81107,6 +81358,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -81679,6 +81931,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -81690,6 +81943,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -82215,6 +82469,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -82654,7 +82909,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -82717,6 +82972,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -82728,6 +82984,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -83300,6 +83557,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -83311,6 +83569,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -83836,6 +84095,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -84275,7 +84535,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -84299,6 +84559,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -84310,6 +84571,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -84882,6 +85144,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -84893,6 +85156,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -85418,6 +85682,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -85857,7 +86122,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -86025,6 +86290,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -86036,6 +86302,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -86608,6 +86875,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -86619,6 +86887,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -87144,6 +87413,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -87583,7 +87853,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -87607,6 +87877,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -87618,6 +87889,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -88190,6 +88462,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -88201,6 +88474,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -88726,6 +89000,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -89165,7 +89440,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -89189,6 +89464,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -89200,6 +89476,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -89772,6 +90049,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -89783,6 +90061,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -90308,6 +90587,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -90747,7 +91027,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -90771,6 +91051,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -90782,6 +91063,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -91354,6 +91636,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -91365,6 +91648,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -91890,6 +92174,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -92329,7 +92614,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": true,
@@ -92353,6 +92638,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -92364,6 +92650,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -92936,6 +93223,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -92947,6 +93235,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -93472,6 +93761,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -93911,7 +94201,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -93935,6 +94225,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -93946,6 +94237,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -94518,6 +94810,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -94529,6 +94822,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -95054,6 +95348,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -95493,7 +95788,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -95517,6 +95812,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -95528,6 +95824,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -96100,6 +96397,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -96111,6 +96409,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -96636,6 +96935,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -97075,7 +97375,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 856
+   "arquivos_puxados": 857
   },
   {
    "protegida": false,
@@ -97099,6 +97399,7 @@
     "useAchievementHistory",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -97110,6 +97411,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -97683,6 +97985,7 @@
     "useAccessibilityOpcoes",
     "useAchievementNotification",
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
     "useActivateQuest",
     "useActiveDuel",
@@ -97694,6 +97997,7 @@
     "useActiveSurveyForUser",
     "useActivityComments",
     "useActivityReactions",
+    "useAddActionPlanUpdate",
     "useAddCoins",
     "useAddComment",
     "useAddPrerequisite",
@@ -98219,6 +98523,7 @@
    "tabelas": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -98658,7 +98963,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 862
+   "arquivos_puxados": 863
   },
   {
    "protegida": false,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b64596c5565d5fc3be8cf974773d9c17eb1a995",
+  "sha": "0f2b5322c211a836029e81dee50c02d01549b3ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 14:07 UTC",
-  "files_total": 2315,
-  "code_files": 2176,
-  "code_lines": 365670
+  "generated_at": "2026-12-13 14:26 UTC",
+  "files_total": 2317,
+  "code_files": 2178,
+  "code_lines": 366207
  },
  "version": "1.3.2",
- "facts_hash": "09345a885e67a756",
+ "facts_hash": "21039abc05a2c580",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 889,
-   ".tsx": 849,
+   ".tsx": 851,
    ".sql": 402,
    ".mjs": 28,
    ".py": 5,
@@ -52072,6 +52072,7 @@
     "component": "ActionPlans",
     "tables_transitive": [
      "action_plan_items",
+     "action_plan_updates",
      "action_plans",
      "climate_pillar_scores",
      "climate_survey_questions",
@@ -52098,7 +52099,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -56661,7 +56662,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 514,
+  "components_count": 515,
   "hooks": [
    {
     "name": "useContacts",
@@ -56821,6 +56822,14 @@
    },
    {
     "name": "useUpdateActionPlanStatus",
+    "file": "src/hooks/useActionPlans.ts"
+   },
+   {
+    "name": "useActionPlanUpdates",
+    "file": "src/hooks/useActionPlans.ts"
+   },
+   {
+    "name": "useAddActionPlanUpdate",
     "file": "src/hooks/useActionPlans.ts"
    },
    {
@@ -59341,8 +59350,8 @@
   },
   {
    "module": "src/components",
-   "files": 508,
-   "lines": 89687,
+   "files": 509,
+   "lines": 89838,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59582,7 +59591,7 @@
   {
    "module": "src/hooks",
    "files": 157,
-   "lines": 17932,
+   "lines": 17963,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -59599,7 +59608,7 @@
     "useAICoach.ts: useAICoach",
     "useAchievements.ts: useAllAchievements, useUserAchievements, useUnlockAchievement, useCheckComboAchievements",
     "useActionPlanGenerator.ts: useGenerateActionPlanFromFactor",
-    "useActionPlans.ts: useActionPlans, useActionPlanItems, useUpdateActionItemStatus, useUpdateActionPlanStatus",
+    "useActionPlans.ts: useActionPlans, useActionPlanItems, useUpdateActionItemStatus, useUpdateActionPlanStatus, useActionPlanUpdates, useAddActionPlanUpdate",
     "useActivityComments.ts: activityCommentsKeys, useActivityComments, useCommentsCounts, useAddComment, useDeleteComment",
     "useActivityReactions.ts: activityReactionsKeys, useActivityReactions, useToggleReaction",
     "useAdminAlerts.ts: AdminAlert, useAdminAlerts",
@@ -59955,7 +59964,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27237,
+   "lines": 27266,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -60127,10 +60136,11 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24254,
+   "lines": 24396,
    "tables": [
     "achievements",
     "action_plan_items",
+    "action_plan_updates",
     "action_plans",
     "activity_comments",
     "activity_reactions",
@@ -60302,7 +60312,7 @@
    "exports": [
     "achievementsService.ts: Achievement, UserAchievement, achievementsService",
     "actionPlanGeneratorService.ts: GenerateActionPlanInput, actionPlanGeneratorService",
-    "actionPlansService.ts: ActionPlanStatus, ActionItemStatus, ActionItemPriority, ActionPlan, ActionPlanItem, PLAN_STATUS_LABEL",
+    "actionPlansService.ts: ActionPlanStatus, ActionItemStatus, ActionItemPriority, ActionPlan, ActionPlanItem, ActionPlanUpdate",
     "activityCommentsService.ts: ActivityComment, activityCommentsService",
     "activityReactionsService.ts: ActivityReaction, ReactionCount, AVAILABLE_REACTIONS, activityReactionsService",
     "adminContadoresService.ts: ContadoresAdmin, contarItensAdmin",
@@ -60522,8 +60532,8 @@
   },
   {
    "module": "src/test",
-   "files": 580,
-   "lines": 72579,
+   "files": 581,
+   "lines": 72763,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60579,6 +60589,7 @@
     "src/test/achievementsService.test.ts",
     "src/test/acoesRapidas.test.tsx",
     "src/test/actionPlanGeneratorService.test.ts",
+    "src/test/actionPlanTimeline.test.tsx",
     "src/test/actionPlansService.test.ts",
     "src/test/activityCommentsService.test.ts",
     "src/test/activityReactionsService.test.ts",
@@ -60651,8 +60662,7 @@
     "src/test/bossReport.edgecases.test.ts",
     "src/test/bossReport.simulation.test.ts",
     "src/test/bossWinRateGoalService.test.ts",
-    "src/test/bossWinRateGoals.simulation.test.ts",
-    "src/test/botaoAtualizarA10.test.tsx"
+    "src/test/bossWinRateGoals.simulation.test.ts"
    ]
   },
   {
@@ -61044,6 +61054,14 @@
      "src/services/actionPlansService.ts"
     ],
     "update": [
+     "src/services/actionPlansService.ts"
+    ]
+   },
+   "action_plan_updates": {
+    "select": [
+     "src/services/actionPlansService.ts"
+    ],
+    "insert": [
      "src/services/actionPlansService.ts"
     ]
    },
@@ -63006,6 +63024,9 @@
    ],
    "action_plan_items": [
     "id",
+    "plan_id"
+   ],
+   "action_plan_updates": [
     "plan_id"
    ],
    "action_plans": [
@@ -65592,7 +65613,6 @@
    "tx"
   ],
   "tables_only_in_schema": [
-   "action_plan_updates",
    "api_request_logs",
    "bingo_board_tasks",
    "bingo_boards",
@@ -68924,6 +68944,10 @@
     "msg": "Não foi possível gerar o plano"
    },
    {
+    "file": "src/hooks/useActionPlans.ts",
+    "msg": "Selecione um plano antes de registrar o andamento."
+   },
+   {
     "file": "src/hooks/useAdminUsers.ts",
     "msg": "Não foi possível definir o departamento."
    },
@@ -69750,6 +69774,18 @@
    {
     "file": "src/services/actionPlanGeneratorService.ts",
     "msg": "Fator de engajamento inválido."
+   },
+   {
+    "file": "src/services/actionPlansService.ts",
+    "msg": "Escreva o andamento antes de registrar."
+   },
+   {
+    "file": "src/services/actionPlansService.ts",
+    "msg": "O andamento pode ter no máximo 2000 caracteres."
+   },
+   {
+    "file": "src/services/actionPlansService.ts",
+    "msg": "Sua sessão expirou. Entre de novo para registrar o andamento."
    },
    {
     "file": "src/services/activityCommentsService.ts",
@@ -71850,6 +71886,14 @@
    {
     "file": "src/services/actionPlanGeneratorService.ts",
     "text": "* A autorização é feita no banco: apenas admin/manager conseguem executar a RPC."
+   },
+   {
+    "file": "src/services/actionPlansService.ts",
+    "text": "* A alteracao da acao nao pode ser desfeita pelo registro: se ele falhar, a acao ja foi salva e"
+   },
+   {
+    "file": "src/services/actionPlansService.ts",
+    "text": "apenas o rastro de auditoria falta — por isso o erro do historico e reportado, nao relancado."
    },
    {
     "file": "src/services/adminContadoresService.ts",
@@ -89268,6 +89312,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/ActionPlans.tsx",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ActionPlans.tsx",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ActionPlans.tsx",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ActionPlans.tsx",
+    "field": "status",
+    "value": "all",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/Attendance.tsx",
     "field": "type",
     "value": "spring",
@@ -90051,6 +90119,12 @@
     "file": "src/services/actionPlansService.ts",
     "field": "status",
     "value": "completed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/actionPlansService.ts",
+    "field": "status",
+    "value": "cancelled",
     "kind": "compara"
    },
    {
@@ -95078,6 +95152,10 @@
     "line": "transition={{ delay: index * 0.05 }}"
    },
    {
+    "file": "src/services/actionPlansService.ts",
+    "line": "* plano ficava parado em 0% enquanto as acoes avancavam. Devolve o percentual gravado."
+   },
+   {
     "file": "src/services/competencyService.ts",
     "line": "const technicalValue = Math.min(100, (moduleProgress?.length || 0) * 10 + avgScore * 0.5);"
    },
@@ -95528,6 +95606,26 @@
     "name": "falha quando a RPC não devolve id"
    },
    {
+    "file": "src/test/actionPlanTimeline.test.tsx",
+    "name": "ActionPlanUpdatesTimeline"
+   },
+   {
+    "file": "src/test/actionPlanTimeline.test.tsx",
+    "name": "mostra vazio explicativo quando o plano nunca teve andamento"
+   },
+   {
+    "file": "src/test/actionPlanTimeline.test.tsx",
+    "name": "traduz o status cru do banco para o rótulo da tela"
+   },
+   {
+    "file": "src/test/actionPlanTimeline.test.tsx",
+    "name": "registra o andamento escrito e limpa o campo"
+   },
+   {
+    "file": "src/test/actionPlanTimeline.test.tsx",
+    "name": "mantém o envio bloqueado com campo em branco"
+   },
+   {
     "file": "src/test/actionPlansService.test.ts",
     "name": "actionPlansService.list"
    },
@@ -95630,6 +95728,50 @@
    {
     "file": "src/test/actionPlansService.test.ts",
     "name": "nenhuma classe usa cor literal do Tailwind"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "progresso do plano"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "recompoe o percentual a partir das ações e ignora as canceladas"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "plano sem ações fica em 0% em vez de NaN"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "altera a ação, recompoe o plano e registra o andamento"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "registra a troca de status do plano no histórico"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "falha no histórico não derruba a alteração já gravada"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "histórico do plano (action_plan_updates)"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "lê os andamentos do plano do mais recente para o mais antigo"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "grava o comentário com o autor da sessão"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "recusa andamento vazio ou acima de 2000 caracteres"
+   },
+   {
+    "file": "src/test/actionPlansService.test.ts",
+    "name": "explica a sessão expirada em vez de gravar sem autor"
    },
    {
     "file": "src/test/activityCommentsService.test.ts",
@@ -135257,6 +135399,7 @@
      "all": [
       "compara:src/components/PushNotificationHistory.tsx",
       "compara:src/components/manager/QuestsList.tsx",
+      "compara:src/pages/ActionPlans.tsx",
       "compara:src/services/actionPlansService.ts"
      ],
      "draft": [
@@ -135419,6 +135562,7 @@
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx",
       "compara:src/hooks/usePurchaseGovernance.ts",
       "compara:src/lib/auctionAdmin.ts",
+      "compara:src/services/actionPlansService.ts",
       "compara:supabase/functions/reward-approval-review/index.ts",
       "escreve:src/services/duelsService.ts"
      ],
@@ -160576,6 +160720,14 @@
     }
    ]
   },
+  "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx": {
+   "path": "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx",
+   "lines": 151,
+   "exports": [
+    "interface ActionPlanUpdatesTimelineProps",
+    "function ActionPlanUpdatesTimeline"
+   ]
+  },
   "src/components/executive/ExecutiveMetricCard.tsx": {
    "path": "src/components/executive/ExecutiveMetricCard.tsx",
    "lines": 91,
@@ -164723,12 +164875,17 @@
   },
   "src/hooks/useActionPlans.ts": {
    "path": "src/hooks/useActionPlans.ts",
-   "lines": 60,
+   "lines": 91,
    "exports": [
     "function useActionPlans",
     "function useActionPlanItems",
     "function useUpdateActionItemStatus",
-    "function useUpdateActionPlanStatus"
+    "function useUpdateActionPlanStatus",
+    "function useActionPlanUpdates",
+    "function useAddActionPlanUpdate"
+   ],
+   "errors": [
+    "Selecione um plano antes de registrar o andamento."
    ],
    "params": [
     {
@@ -164740,7 +164897,9 @@
     "useActionPlans",
     "useActionPlanItems",
     "useUpdateActionItemStatus",
-    "useUpdateActionPlanStatus"
+    "useUpdateActionPlanStatus",
+    "useActionPlanUpdates",
+    "useAddActionPlanUpdate"
    ]
   },
   "src/hooks/useActivityComments.ts": {
@@ -174353,9 +174512,31 @@
   },
   "src/pages/ActionPlans.tsx": {
    "path": "src/pages/ActionPlans.tsx",
-   "lines": 189,
+   "lines": 218,
    "exports": [
     "function ActionPlans"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "all",
+     "kind": "compara"
+    }
    ]
   },
   "src/pages/AdminPanel.tsx": {
@@ -176723,13 +176904,14 @@
   },
   "src/services/actionPlansService.ts": {
    "path": "src/services/actionPlansService.ts",
-   "lines": 148,
+   "lines": 290,
    "exports": [
     "type ActionPlanStatus",
     "type ActionItemStatus",
     "type ActionItemPriority",
     "interface ActionPlan",
     "interface ActionPlanItem",
+    "interface ActionPlanUpdate",
     "const PLAN_STATUS_LABEL",
     "const ITEM_STATUS_LABEL",
     "const PRIORITY_LABEL",
@@ -176752,6 +176934,22 @@
     {
      "table": "action_plans",
      "op": "update"
+    },
+    {
+     "table": "action_plans",
+     "op": "update"
+    },
+    {
+     "table": "action_plan_updates",
+     "op": "select"
+    },
+    {
+     "table": "action_plan_updates",
+     "op": "insert"
+    },
+    {
+     "table": "action_plan_updates",
+     "op": "insert"
     }
    ],
    "table_cols": {
@@ -176761,8 +176959,16 @@
     ],
     "action_plans": [
      "id"
+    ],
+    "action_plan_updates": [
+     "plan_id"
     ]
    },
+   "errors": [
+    "Escreva o andamento antes de registrar.",
+    "O andamento pode ter no máximo 2000 caracteres.",
+    "Sua sessão expirou. Entre de novo para registrar o andamento."
+   ],
    "enums": [
     {
      "name": "ActionPlanStatus",
@@ -176802,7 +177008,19 @@
      "field": "status",
      "value": "completed",
      "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "* A alteracao da acao nao pode ser desfeita pelo registro: se ele falhar, a acao ja foi salva e",
+    "apenas o rastro de auditoria falta — por isso o erro do historico e reportado, nao relancado."
+   ],
+   "percents": [
+    "* plano ficava parado em 0% enquanto as acoes avancavam. Devolve o percentual gravado."
    ]
   },
   "src/services/activityCommentsService.ts": {
@@ -185652,10 +185870,25 @@
     "falha quando a RPC não devolve id"
    ]
   },
+  "src/test/actionPlanTimeline.test.tsx": {
+   "path": "src/test/actionPlanTimeline.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "ActionPlanUpdatesTimeline",
+    "mostra vazio explicativo quando o plano nunca teve andamento",
+    "traduz o status cru do banco para o rótulo da tela",
+    "registra o andamento escrito e limpa o campo",
+    "mantém o envio bloqueado com campo em branco"
+   ]
+  },
   "src/test/actionPlansService.test.ts": {
    "path": "src/test/actionPlansService.test.ts",
-   "lines": 204,
+   "lines": 330,
    "is_test": true,
+   "errors": [
+    "chamada ${op} nao registrada"
+   ],
    "tests": [
     "actionPlansService.list",
     "ordena do mais recente e não filtra quando o status é ",
@@ -185682,7 +185915,18 @@
     "todo status de ação tem rótulo",
     "toda prioridade tem rótulo",
     "prioridade crítica usa a cor de erro e baixa usa a neutra",
-    "nenhuma classe usa cor literal do Tailwind"
+    "nenhuma classe usa cor literal do Tailwind",
+    "progresso do plano",
+    "recompoe o percentual a partir das ações e ignora as canceladas",
+    "plano sem ações fica em 0% em vez de NaN",
+    "altera a ação, recompoe o plano e registra o andamento",
+    "registra a troca de status do plano no histórico",
+    "falha no histórico não derruba a alteração já gravada",
+    "histórico do plano (action_plan_updates)",
+    "lê os andamentos do plano do mais recente para o mais antigo",
+    "grava o comentário com o autor da sessão",
+    "recusa andamento vazio ou acima de 2000 caracteres",
+    "explica a sessão expirada em vez de gravar sem autor"
    ]
   },
   "src/test/activityCommentsService.test.ts": {
@@ -202506,10 +202750,25 @@
   }
  },
  "git": {
-  "sha": "6b64596c5565d5fc3be8cf974773d9c17eb1a995",
+  "sha": "0f2b5322c211a836029e81dee50c02d01549b3ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "0f2b532",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)",
+    "files": [
+     "docs/pendencias/15-backend-sem-ui.md",
+     "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx",
+     "src/hooks/useActionPlans.ts",
+     "src/pages/ActionPlans.tsx",
+     "src/services/actionPlansService.ts",
+     "src/test/actionPlanTimeline.test.tsx",
+     "src/test/actionPlansService.test.ts"
+    ]
+   },
    {
     "sha": "6b64596",
     "date": "2026-12-13",
@@ -202826,15 +203085,6 @@
      "docs/estado/06-integracoes.md",
      "supabase/functions/_shared/sentry.ts"
     ]
-   },
-   {
-    "sha": "474a61f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)",
-    "files": [
-     "docs/estado/06-integracoes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -202843,16 +203093,12 @@
     6
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "docs/pendencias/15-backend-sem-ui.md",
     4
    ],
    [
-    "docs/estado/06-integracoes.md",
-    3
-   ],
-   [
-    "docs/pendencias/15-backend-sem-ui.md",
-    3
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    4
    ],
    [
     "src/components/admin/positions/TaskExecutionTab.tsx",
@@ -202875,12 +203121,40 @@
     2
    ],
    [
+    "docs/estado/06-integracoes.md",
+    2
+   ],
+   [
     "src/pages/ErrorBudget.tsx",
     2
    ],
    [
     "docs/estado/05-edge-functions.md",
     2
+   ],
+   [
+    "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx",
+    1
+   ],
+   [
+    "src/hooks/useActionPlans.ts",
+    1
+   ],
+   [
+    "src/pages/ActionPlans.tsx",
+    1
+   ],
+   [
+    "src/services/actionPlansService.ts",
+    1
+   ],
+   [
+    "src/test/actionPlanTimeline.test.tsx",
+    1
+   ],
+   [
+    "src/test/actionPlansService.test.ts",
+    1
    ],
    [
     "supabase/seed.sql",
@@ -202892,30 +203166,6 @@
    ],
    [
     "src/hooks/usePositions.ts",
-    1
-   ],
-   [
-    "src/services/positionsService.ts",
-    1
-   ],
-   [
-    "src/test/acaoDestrutivaConfirma.test.tsx",
-    1
-   ],
-   [
-    "src/test/cargoDialogoTela.test.tsx",
-    1
-   ],
-   [
-    "src/test/tarefasDoCargoTela.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/TelemetryTable.tsx",
-    1
-   ],
-   [
-    "src/components/TeamChallenges.tsx",
     1
    ]
   ]

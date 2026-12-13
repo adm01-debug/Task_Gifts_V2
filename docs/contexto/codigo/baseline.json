@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b64596c5565d5fc3be8cf974773d9c17eb1a995",
+  "commit": "0f2b5322c211a836029e81dee50c02d01549b3ab",
   "branch": "main",
-  "data_commit": "2026-12-13T10:31:20-03:00",
+  "data_commit": "2026-12-13T11:23:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0f2b532",
+    "data": "2026-12-13",
+    "assunto": "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)"
+   },
    {
     "sha": "6b64596",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "bd5226f",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)"
-   },
-   {
-    "sha": "3d2b5f7",
-    "data": "2026-12-13",
-    "assunto": "fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)"
    }
   ],
-  "arquivos_mudados_7d": 2338,
+  "arquivos_mudados_7d": 2340,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2302,
-  "arquivos_codigo": 1768,
-  "linhas_codigo": 308909,
+  "arquivos_total": 2304,
+  "arquivos_codigo": 1770,
+  "linhas_codigo": 309446,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 566,
+  "componentes": 567,
   "hooks": 182,
   "edge_functions": 22,
   "tabelas": 246,
   "migrations": 371,
   "cron_jobs": 44,
-  "testes": 609,
+  "testes": 610,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 79
@@ -387,8 +387,8 @@
    "linhas": 463
   },
   "src/components": {
-   "arquivos": 508,
-   "linhas": 89687
+   "arquivos": 509,
+   "linhas": 89838
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 157,
-   "linhas": 17932
+   "linhas": 17963
   },
   "src/i18n": {
    "arquivos": 2,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27237
+   "linhas": 27266
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24254
+   "linhas": 24396
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 580,
-   "linhas": 72579
+   "arquivos": 581,
+   "linhas": 72763
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1471,
+  "any": 1448,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

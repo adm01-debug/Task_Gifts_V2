@@ -2240,6 +2240,14 @@
    "src/lib/utils.ts",
    "src/services/actionPlansService.ts"
   ],
+  "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/services/actionPlansService.ts"
+  ],
   "src/components/executive/ExecutiveMetricCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -4929,8 +4937,10 @@
   "src/pages/ActionPlans.tsx": [
    "src/components/engagement/plans/ActionPlanCard.tsx",
    "src/components/engagement/plans/ActionPlanItemList.tsx",
+   "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx",
    "src/components/mobile/index.ts",
    "src/components/navigation/index.ts",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/use-mobile.tsx",

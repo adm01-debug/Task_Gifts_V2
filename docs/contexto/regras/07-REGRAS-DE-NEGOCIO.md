@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b64596c55` · branch `main` · 2026-12-13 14:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f2b5322c2` · branch `main` · 2026-12-13 14:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1287,7 +1287,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `absent` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `accepted` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/hooks/useMentorship.ts`<br>`src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/TeamChallenges.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +41 |
-| `status` | `all` | compara | `src/components/PushNotificationHistory.tsx`<br>`src/components/manager/QuestsList.tsx`<br>`src/services/actionPlansService.ts` |
+| `status` | `all` | compara | `src/components/PushNotificationHistory.tsx`<br>`src/components/manager/QuestsList.tsx`<br>`src/pages/ActionPlans.tsx`<br>`src/services/actionPlansService.ts` |
 | `status` | `anomaly` | compara | `src/lib/luckyWheelPayout.ts` |
 | `status` | `applied` | compara, filtra | `src/components/campaigns/CampaignImportHistory.tsx`<br>`src/services/campaignImportService.ts` |
 | `status` | `approved` | compara | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
@@ -1296,7 +1296,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `away` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `below_target` | compara | `src/components/boss/BossExecutiveSummaryCard.tsx`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/lib/bossWinRateGoals.ts` |
 | `status` | `bye` | compara | `src/components/tournament/TournamentBracketView.tsx`<br>`src/pages/TournamentsPage.tsx` |
-| `status` | `cancelled` | compara, escreve | `src/components/checkins/CheckinCard.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>`src/hooks/usePurchaseGovernance.ts`<br>`src/lib/auctionAdmin.ts`<br>… +2 |
+| `status` | `cancelled` | compara, escreve | `src/components/checkins/CheckinCard.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/shop-admin/PurchaseGovernanceDialog.tsx`<br>`src/hooks/usePurchaseGovernance.ts`<br>`src/lib/auctionAdmin.ts`<br>… +3 |
 | `status` | `closed` | compara, escreve | `src/components/admin/SurveyCreator.tsx`<br>`src/components/admin/enps/ENPSSubComponents.tsx`<br>`src/components/auction/AuctionCard.tsx`<br>`src/lib/auctionAdmin.ts`<br>`src/services/pulseSurveysService.ts` |
 | `status` | `completed` | compara, escreve, filtra | `src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>`src/components/admin/pdi/PlanDetailView.tsx`<br>`src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>… +22 |
 | `status` | `confirmed` | filtra | `src/services/departmentWarAdminService.ts` |
@@ -3018,6 +3018,7 @@ _nenhum item encontrado_
 | `transition={{ delay: index * 0.1 }}` | `src/pages/SeasonalEventDetail.tsx` |
 | `transition={{ duration: 0.2, delay: Math.min(index * 0.03, 0.5) }}` | `src/pages/SocialFeed.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/TrailDetail.tsx` |
+| `* plano ficava parado em 0% enquanto as acoes avancavam. Devolve o percentual gravado.` | `src/services/actionPlansService.ts` |
 | `const technicalValue = Math.min(100, (moduleProgress?.length \|\| 0) * 10 + avgScore * 0.5);` | `src/services/competencyService.ts` |
 | `(avgCompletionRate * 0.4) + (activityRate * 0.4) + (Math.min(totalTrainingHours, 100) * 0.2)` | `src/services/engagementReportsService.ts` |
 | `// dia (22 pontos = 22 "usuários ativos") e inflava a taxa acima de 100% da` | `src/services/engagementReportsService.ts` |
@@ -3877,6 +3878,7 @@ _nenhum item encontrado_
 | Sem resposta do servidor | `src/hooks/useAICoach.ts` |
 | Sessão expirada. Entre novamente para falar com o coach. | `src/hooks/useAICoach.ts` |
 | Não foi possível gerar o plano | `src/hooks/useActionPlanGenerator.ts` |
+| Selecione um plano antes de registrar o andamento. | `src/hooks/useActionPlans.ts` |
 | Não foi possível definir o departamento. | `src/hooks/useAdminUsers.ts` |
 | Não foi possível definir o papel do usuário. | `src/hooks/useAdminUsers.ts` |
 | Team member not found | `src/hooks/useAdminUsers.ts` |
@@ -3954,8 +3956,7 @@ _nenhum item encontrado_
 | Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
 | Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
-| Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
-| … +259 linhas — lista completa em `context.json` | |
+| … +263 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4031,7 +4032,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (5972 testes em 592 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5988 testes em 593 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4052,6 +4053,7 @@ _nenhum item encontrado_
 | `src/test/opinionsService.test.ts` | 40 | opinionsService.listFeed · chama a RPC com escopo, status e limite 100 · status padrão é nulo · descarta linhas que a guarda de anonimato rejeita … |
 | `src/test/positionsService.test.ts` | 39 | positionsService — cargos · lista cargos ordenados por nome · lista vazia vira [] · cargos ativos filtram por is_active … |
 | `src/test/avatarService.test.ts` | 38 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
+| `src/test/actionPlansService.test.ts` | 37 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
 | `src/test/celebrationsService.test.ts` | 36 | celebrationsService — consultas · celebrações de hoje filtram pela data local e por serem públicas · celebrações de hoje vêm da mais recente para a mais antiga · traz o perfil do homenageado junto … |
@@ -4082,7 +4084,6 @@ _nenhum item encontrado_
 | `src/test/onboardingService.test.ts` | 28 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/trailsService.test.ts` | 27 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
-| `src/test/actionPlansService.test.ts` | 26 | actionPlansService.list · ordena do mais recente e não filtra quando o status é  · sem argumento também não filtra · filtra pelo status informado … |
 | `src/test/autoChallengesService.test.ts` | 26 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/predictiveFeedbackService.test.ts` | 26 | computeEngagementScore · sinal máximo vale 100 · sinal zerado vale 0 · pondera cada sinal conforme os pesos documentados … |
 | `src/test/bossReport.edgecases.test.ts` | 25 | buildBossReport — fronteiras da janela · inclui os extremos exatos e exclui 1 ms fora · janela 0 traz todo o histórico, inclusive o futuro registrado · normaliza dias inválidos (NaN, negativo, fracionário) … |
@@ -4335,7 +4336,7 @@ _nenhum item encontrado_
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
-| … +292 linhas — lista completa em `context.json` | | |
+| … +293 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4696,4 +4697,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +195 linhas — lista completa em `context.json` | |
+| … +197 linhas — lista completa em `context.json` | |

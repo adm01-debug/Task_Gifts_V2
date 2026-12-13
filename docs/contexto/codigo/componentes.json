@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 566,
+ "total": 567,
  "orfaos": 12,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -3202,6 +3202,21 @@
    ],
    "export_default": null,
    "linhas": 125,
+   "dominio": "components/engagement",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx",
+   "exports": [
+    "ActionPlanUpdatesTimeline",
+    "ActionPlanUpdatesTimelineProps"
+   ],
+   "export_default": null,
+   "linhas": 151,
    "dominio": "components/engagement",
    "hooks_locais": [],
    "tabelas": [],
@@ -6619,7 +6634,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 324,
+   "usado_por": 325,
    "orfao": false
   },
   {
@@ -6654,7 +6669,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 309,
+   "usado_por": 310,
    "orfao": false
   },
   {
@@ -6911,7 +6926,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -7444,7 +7459,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 190,
+   "usado_por": 191,
    "orfao": false
   },
   {
@@ -7640,7 +7655,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -8089,11 +8104,13 @@
     "ActionPlans"
    ],
    "export_default": "ActionPlans",
-   "linhas": 189,
+   "linhas": 218,
    "dominio": "pages",
    "hooks_locais": [
     "useActionPlanItems",
+    "useActionPlanUpdates",
     "useActionPlans",
+    "useAddActionPlanUpdate",
     "useIsMobile",
     "useRBAC",
     "useUpdateActionItemStatus",
