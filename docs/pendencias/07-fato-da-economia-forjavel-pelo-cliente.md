@@ -1,10 +1,6 @@
 # Pendencia 07 — o "fato" da economia continua sendo escrito pelo cliente
 
-Estado: **PARCIALMENTE RESOLVIDO em 2026-12-12**. O valor creditado sai do servidor
-(`economy_credit` + `economy_reward_source`) e, das 7 tabelas de fato listadas abaixo,
-**5 tiveram `INSERT`/`UPDATE`/`DELETE` revogados de `authenticated`** e passaram a ser
-escritas apenas por RPC `SECURITY DEFINER`. Restam **2**: `campaign_participants` e
-`mentorship_mission_progress` (ver "Atualizacao 2026-12-12" no fim do arquivo).
+Estado: **FECHADO em 2026-12-15** — medido no banco de produção: `campaign_participants` e `mentorship_mission_progress` perderam o `INSERT`/`UPDATE`/`DELETE` do cliente (grants de tabela para `authenticated` = só `SELECT`, e as políticas restantes são apenas de leitura). As duas migrations que fecharam a forja (`20261255000000` e `20261256000000`, PR #748) estão no ledger de produção. Ver "Fechamento 2026-12-15" no fim do arquivo.
 
 ## Causa
 
@@ -156,3 +152,33 @@ enrollment restrito a admin/manager, premio de mentoria por lado, idempotencia,
 Typecheck, eslint dos arquivos tocados e os 28 testes unitarios de
 `salesCampaignsService`/`mentorshipService` verdes. **PR aberta aguardando o dono (regra 8:
 DDL em producao).**
+
+## Fechamento 2026-12-15 (verificado no banco real)
+
+Medição em `eidsaqymojyuhprobfpn` (produção), sem escrever nada:
+
+```sql
+select tablename, policyname, cmd from pg_policies
+ where tablename in ('campaign_participants','mentorship_mission_progress');
+-- campaign_participants        | participants_select_authenticated      | SELECT
+-- mentorship_mission_progress  | Users can view their pair progress     | SELECT
+
+select table_name, string_agg(privilege_type, ',') from information_schema.role_table_grants
+ where grantee = 'authenticated'
+   and table_name in ('campaign_participants','mentorship_mission_progress') group by 1;
+-- campaign_participants       | SELECT
+-- mentorship_mission_progress | SELECT
+
+select version from supabase_migrations.schema_migrations
+ where version like '20261255%' or version like '20261256%';
+-- 20261255000000
+-- 20261256000000
+```
+
+Leitura: as duas últimas tabelas de fato da lista original não têm mais caminho de escrita pelo
+cliente — nenhum `GRANT` de `INSERT`/`UPDATE`/`DELETE` e nenhuma política de escrita para
+`authenticated`. `xp_earned`/`coins_earned` de `campaign_participants` e
+`mentor_completed_at`/`apprentice_completed_at`/`rewards_claimed` de
+`mentorship_mission_progress` só mudam por RPC `SECURITY DEFINER` (`accept_campaign_goal`,
+`log_campaign_progress`, `mark_mentorship_mission_part`). Com as 5 tabelas fechadas em
+`20261245010000`/`20261243010000`, o item 07 não tem mais superfície aberta.
