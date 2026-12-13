@@ -51,26 +51,11 @@ describe("quizStatsService", () => {
     db.user.current = { id: "u1" };
   });
 
-  it("não grava resposta sem sessão", async () => {
-    db.user.current = null;
-    await expect(
-      quizStatsService.recordAnswer({ question_id: "q1", is_correct: true }),
-    ).resolves.toBeNull();
-    expect(db.state.inserted).toEqual([]);
-  });
-
-  it("grava o tempo como zero quando não informado e a opção como nula", async () => {
-    db.set("quiz_answers", ok({ id: "a1", is_correct: true }));
-    await quizStatsService.recordAnswer({ question_id: "q1", is_correct: true });
-    expect(db.state.inserted[0]).toMatchObject({
-      table: "quiz_answers",
-      payload: { user_id: "u1", question_id: "q1", selected_option_id: null, time_spent_ms: 0 },
-    });
-  });
-
-  it("devolve null em vez de estourar quando a gravação falha", async () => {
-    db.set("quiz_answers", { data: null, error: { message: "rls" } });
-    await expect(quizStatsService.recordAnswer({ question_id: "q1", is_correct: false })).resolves.toBeNull();
+  it("não expõe mais gravação de resposta pelo cliente", () => {
+    // A 20261257000000 revogou o INSERT em quiz_answers; quem grava é a RPC
+    // grade_quiz_answer. Manter um recordAnswer aqui só geraria 42501 a cada
+    // resposta (captureException no Sentry) e leria is_correct do próprio bundle.
+    expect((quizStatsService as unknown as Record<string, unknown>).recordAnswer).toBeUndefined();
   });
 
   it("converte os números do banco em número mesmo vindo como texto", async () => {

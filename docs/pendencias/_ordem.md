@@ -45,6 +45,12 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
      (T1–T8) e suíte 5397/5397 verde.
 
 
+9. **09-gabarito-do-quiz-fechado** — FECHADO em codigo (PR aguardando o dono, e DDL): qualquer
+   colaborador logado lia `quiz_options.is_correct` (grant de tabela para `authenticated` + policy
+   `{public}`). O front passou a ler o gabarito por `get_quiz_options_admin` e a
+   `20261268000000` revoga o SELECT de tabela, reconcedendo so as 5 colunas da tela.
+   Ver `docs/pendencias/09-gabarito-do-quiz-fechado.md`.
+
 Nota de aplicacao (2026-12-11): os REVOKE/TRUNCATE das migrations de fato
 (`20261243010000`, `20261245010000`) e o `p_xp` ignorado da
 `20261242000000` so passaram a valer em **producao** junto da

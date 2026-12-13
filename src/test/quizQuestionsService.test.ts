@@ -123,6 +123,49 @@ describe("quizQuestionsService", () => {
       .toEqual(["question_id", ["q1", "q2"]]);
   });
 
+  it("getQuestionsWithOptions não pede is_correct ao banco (gabarito fechado)", async () => {
+    db.ler("quiz_questions", { data: [{ id: "q1" }], error: null });
+    db.ler("quiz_options", { data: [{ id: "o1", question_id: "q1", text: "A" }], error: null });
+
+    await quizQuestionsService.getQuestionsWithOptions();
+
+    const sel = db.state.calls.find((c: any) => c.tabela === "quiz_options" && c.op === "select");
+    expect(sel.args[0]).not.toContain("is_correct");
+    expect(sel.args[0]).not.toBe("*");
+  });
+
+  it("getQuestionsWithOptions aplica o gabarito vindo de get_quiz_options_admin", async () => {
+    db.ler("quiz_questions", { data: [{ id: "q1" }], error: null });
+    db.ler("quiz_options", {
+      data: [
+        { id: "o1", question_id: "q1", text: "Certa" },
+        { id: "o2", question_id: "q1", text: "Errada" },
+      ],
+      error: null,
+    });
+    db.state.rpcRes = {
+      data: [{ id: "o1", is_correct: true }, { id: "o2", is_correct: false }],
+      error: null,
+    };
+
+    const r = await quizQuestionsService.getQuestionsWithOptions();
+
+    const chamada = db.state.calls.find((c: any) => c.op === "rpc");
+    expect(chamada.args).toEqual(["get_quiz_options_admin", { p_question_ids: ["q1"] }]);
+    expect(r[0].options?.map(o => [o.id, o.is_correct])).toEqual([["o1", true], ["o2", false]]);
+  });
+
+  it("getQuestionWithOptions segue sem gabarito quando a RPC nega (não-admin)", async () => {
+    db.ler("quiz_questions", { data: { id: "q1" }, error: null });
+    db.ler("quiz_options", { data: [{ id: "o1", question_id: "q1", text: "A" }], error: null });
+    db.state.rpcRes = { data: null, error: new Error("Sem permissão") };
+
+    const r = await quizQuestionsService.getQuestionWithOptions("q1");
+
+    expect(r?.options).toHaveLength(1);
+    expect(r?.options?.[0].is_correct).toBe(false);
+  });
+
   it("createQuestion exige sessão", async () => {
     db.state.user = null;
     await expect(quizQuestionsService.createQuestion({ quiz_type: "x", question: "?" } as any))
@@ -228,14 +271,23 @@ describe("quizPlayService", () => {
     await expect(quizPlayService.getPlaySet("x")).rejects.toThrow("rpc");
   });
 
-  it("gradeAnswer chama a RPC de correção com os ids", async () => {
+  it("gradeAnswer chama a RPC de correção com os ids e sem tempo quando não informado", async () => {
     db.state.rpcRes = { data: { is_correct: true, correct_option_id: "o1", explanation: null }, error: null };
 
     const r = await quizPlayService.gradeAnswer("q1", "o1");
 
     expect(r.is_correct).toBe(true);
     expect(db.state.calls.find((c: any) => c.op === "rpc").args)
-      .toEqual(["grade_quiz_answer", { p_question_id: "q1", p_option_id: "o1" }]);
+      .toEqual(["grade_quiz_answer", { p_question_id: "q1", p_option_id: "o1", p_time_spent_ms: null }]);
+  });
+
+  it("gradeAnswer manda o tempo da resposta na mesma chamada (o insert direto saiu)", async () => {
+    db.state.rpcRes = { data: { is_correct: false, correct_option_id: "o2", explanation: "x" }, error: null };
+
+    await quizPlayService.gradeAnswer("q1", "o1", 4200);
+
+    expect(db.state.calls.find((c: any) => c.op === "rpc").args)
+      .toEqual(["grade_quiz_answer", { p_question_id: "q1", p_option_id: "o1", p_time_spent_ms: 4200 }]);
   });
 
   it("fiftyFifty devolve [] quando a RPC não retorna nada", async () => {
