@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -53987,36 +53987,6 @@
         "volatility": "volatile"
       },
       {
-        "args": "",
-        "callers": {
-          "code": [],
-          "code_total_files": 0,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=public, extensions"
-        ],
-        "definition": null,
-        "definition_sha": "e178d2023693e954",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
-        "is_trigger_fn": true,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "audit_lucky_wheel_prize",
-        "owner": "postgres",
-        "returns": "trigger",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
         "args": "p_ip_address inet, p_reason text, p_block_type text, p_duration_minutes integer",
         "callers": {
           "code": [
@@ -84319,12 +84289,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.user_avatar_items.Users can view own avatar items",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_cards.user_cards_admin_select",
         "severity": "BAIXA"
       },
@@ -86694,6 +86658,18 @@
         "name": "revoga_anon_em_oraculo_e_log_geo",
         "statements": [],
         "version": "20261263000000"
+      },
+      {
+        "name": "leitura_de_dados_de_usuario_so_autenticado",
+        "statements": 21,
+        "statements_sha": "81f834365ef1e3cb",
+        "version": "20261264000000"
+      },
+      {
+        "name": "remove_audit_lucky_wheel_prize_orfao",
+        "statements": 1,
+        "statements_sha": "2c879ead10dc16f2",
+        "version": "20261265000000"
       }
     ],
     "policies": [
@@ -86831,10 +86807,10 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Everyone can view comments",
+        "name": "Authenticated users can view comments",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "activity_comments",
@@ -86879,10 +86855,10 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Everyone can view reactions",
+        "name": "Authenticated users can view reactions",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "activity_reactions",
@@ -86975,10 +86951,10 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Everyone can view reactions",
+        "name": "Authenticated users can view announcement reactions",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "announcement_reactions",
@@ -91439,10 +91415,10 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Everyone can view scores",
+        "name": "Authenticated users can view scores",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "quiz_scores",
@@ -92242,6 +92218,18 @@
         "with_check": null
       },
       {
+        "cmd": "SELECT",
+        "name": "Authenticated users can view any avatar config",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "user_avatar_config",
+        "using": "true",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "Users can insert own avatar config",
         "permissive": "PERMISSIVE",
@@ -92267,22 +92255,10 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Users can view any avatar config",
+        "name": "Authenticated users can view others avatar items for display",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "user_avatar_config",
-        "using": "true",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Users can view others avatar items for display",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "user_avatar_items",
@@ -92291,14 +92267,14 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Users can view own avatar items",
+        "name": "Authenticated users can view own avatar items",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "user_avatar_items",
-        "using": "(auth.uid() = user_id)",
+        "using": "true",
         "with_check": null
       },
       {

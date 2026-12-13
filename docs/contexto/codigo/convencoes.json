@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)",
    "perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)",
    "perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)",
    "fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)",
-   "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)",
-   "chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)"
+   "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

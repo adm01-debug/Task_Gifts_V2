@@ -471,8 +471,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 27,
+   "usado_por": 31,
    "usado_por_modulos": [
+    "lib",
+    "pages",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -2912,7 +2914,7 @@
     "saveBudget"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 115,
    "tabelas": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit"
@@ -2947,7 +2949,7 @@
     "simulateBudgetScenarios"
    ],
    "export_default": null,
-   "linhas": 221,
+   "linhas": 222,
    "tabelas": [
     "lucky_wheel_whatif_snapshots"
    ],
@@ -8800,7 +8802,7 @@
     "truncarComentario"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 105,
    "tabelas": [
     "ux_feedback"
    ],

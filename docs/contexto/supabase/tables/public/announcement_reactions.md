@@ -42,13 +42,13 @@
 
 ## Policies (RLS)
 
-### `Everyone can view reactions`
+### `Authenticated users can view announcement reactions`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

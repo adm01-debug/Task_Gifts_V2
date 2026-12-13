@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "479189bff6cf69d31d3c8bfe7acbea2366692312",
+  "commit": "8aac7f562313c0d6d5ac523e3040e4af3948e975",
   "branch": "main",
-  "data_commit": "2026-12-12T21:02:34-03:00",
+  "data_commit": "2026-12-12T21:40:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8aac7f5",
+    "data": "2026-12-12",
+    "assunto": "perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)"
+   },
    {
     "sha": "479189b",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "51e4bce",
     "data": "2026-12-12",
     "assunto": "feat(rbac): liga o RBACProvider e faz o useRBAC ler do contexto (#774)"
-   },
-   {
-    "sha": "db0dd9c",
-    "data": "2026-12-12",
-    "assunto": "feat(a11y): prende o foco do teclado dentro dos overlays base (#773)"
    }
   ],
   "arquivos_mudados_7d": 2327,
@@ -206,12 +206,12 @@
     "mudancas": 40
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "arquivo": "src/App.tsx",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -286,16 +286,16 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/lib/trackEventos.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2269,
   "arquivos_codigo": 1759,
-  "linhas_codigo": 307206,
+  "linhas_codigo": 307229,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 150,
-   "linhas": 25659
+   "linhas": 25661
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -420,11 +420,11 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27216
+   "linhas": 27217
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24122
+   "linhas": 24123
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 577,
-   "linhas": 71979
+   "linhas": 71998
   },
   "src/types": {
    "arquivos": 2,
@@ -522,7 +522,7 @@
   },
   {
    "arquivo": "src/pages/ExecutiveMonthlyReport.tsx",
-   "linhas": 753
+   "linhas": 754
   },
   {
    "arquivo": "scripts/db-audit/check-migration-drift.mjs",

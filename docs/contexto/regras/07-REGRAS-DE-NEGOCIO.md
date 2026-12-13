@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `479189bff6` · branch `main` · 2026-12-13 00:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8aac7f5623` · branch `main` · 2026-12-13 00:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4001,7 +4001,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5942 testes em 589 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5943 testes em 589 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

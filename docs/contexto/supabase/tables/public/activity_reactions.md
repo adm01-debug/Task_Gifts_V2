@@ -51,13 +51,13 @@
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
-### `Everyone can view reactions`
+### `Authenticated users can view reactions`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

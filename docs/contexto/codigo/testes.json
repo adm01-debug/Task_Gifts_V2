@@ -5237,11 +5237,11 @@
   {
    "arquivo": "src/test/usuarioDaSessao38.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 65,
    "testa": [
     "src/lib/authSessao.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/test/uxRegression198.test.ts",

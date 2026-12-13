@@ -16,11 +16,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.action_plans | Owners update action plans | UPDATE | PERMISSIVE | public | `((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.action_plans | View action plans | SELECT | PERMISSIVE | public | `((owner_id = auth.uid()) OR (reviewer_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.activity_comments | Authenticated users can create comments | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
-| public.activity_comments | Everyone can view comments | SELECT | PERMISSIVE | public | `true` |  |
+| public.activity_comments | Authenticated users can view comments | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.activity_comments | Users can delete their own comments | DELETE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.activity_comments | Users can update their own comments | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.activity_reactions | Authenticated users can add reactions | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
-| public.activity_reactions | Everyone can view reactions | SELECT | PERMISSIVE | public | `true` |  |
+| public.activity_reactions | Authenticated users can view reactions | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.activity_reactions | Users can remove their own reactions | DELETE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.ai_coach_messages | Users can delete their own messages | DELETE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.ai_coach_messages | Users can insert their own messages | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
@@ -28,7 +28,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.ai_course_jobs | Users create own ai course jobs | INSERT | PERMISSIVE | authenticated |  | `(auth.uid() = user_id)` |
 | public.ai_course_jobs | Users update own ai course jobs | UPDATE | PERMISSIVE | authenticated | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |
 | public.ai_course_jobs | Users view own ai course jobs | SELECT | PERMISSIVE | authenticated | `((auth.uid() = user_id) OR has_role(auth.uid(), 'admin'::app_role))` |  |
-| public.announcement_reactions | Everyone can view reactions | SELECT | PERMISSIVE | public | `true` |  |
+| public.announcement_reactions | Authenticated users can view announcement reactions | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.announcement_reactions | Users can react to announcements | ALL | PERMISSIVE | public | `(user_id = auth.uid())` |  |
 | public.announcement_reads | Users can mark as read | INSERT | PERMISSIVE | public |  | `(user_id = auth.uid())` |
 | public.announcement_reads | Users can view own reads | SELECT | PERMISSIVE | public | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
@@ -400,7 +400,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.quiz_options | Everyone can view options of active questions | SELECT | PERMISSIVE | public | `(EXISTS ( SELECT 1    FROM quiz_questions q   WHERE ((q.id = quiz_options.question_id) AND ((q.is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)))))` |  |
 | public.quiz_questions | Admins and managers can manage questions | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.quiz_questions | Everyone can view active questions | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
-| public.quiz_scores | Everyone can view scores | SELECT | PERMISSIVE | public | `true` |  |
+| public.quiz_scores | Authenticated users can view scores | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.quiz_scores | Users can insert their own scores | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.rate_limit_logs | Admins can view rate limit logs | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.rate_limit_rules | Admins can manage rate_limit_rules | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
@@ -467,11 +467,11 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.trail_prerequisites | Everyone can view prerequisites | SELECT | PERMISSIVE | public | `true` |  |
 | public.user_achievements | Managers can view team achievements | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_achievements | Users can view own achievements | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
+| public.user_avatar_config | Authenticated users can view any avatar config | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.user_avatar_config | Users can insert own avatar config | INSERT | PERMISSIVE | public |  | `(auth.uid() = user_id)` |
 | public.user_avatar_config | Users can update own avatar config | UPDATE | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
-| public.user_avatar_config | Users can view any avatar config | SELECT | PERMISSIVE | public | `true` |  |
-| public.user_avatar_items | Users can view others avatar items for display | SELECT | PERMISSIVE | public | `true` |  |
-| public.user_avatar_items | Users can view own avatar items | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
+| public.user_avatar_items | Authenticated users can view others avatar items for display | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.user_avatar_items | Authenticated users can view own avatar items | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.user_cards | user_cards_admin_select | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_cards | user_cards_user_select | SELECT | PERMISSIVE | authenticated | `(user_id = auth.uid())` |  |
 | public.user_certifications | Authenticated insert certifications | INSERT | PERMISSIVE | authenticated |  | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |

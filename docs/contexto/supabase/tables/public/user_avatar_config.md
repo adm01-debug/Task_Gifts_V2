@@ -54,6 +54,16 @@
 
 ## Policies (RLS)
 
+### `Authenticated users can view any avatar config`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
+| WITH CHECK |  |
+
 ### `Users can insert own avatar config`
 
 | campo | valor |
@@ -72,16 +82,6 @@
 | tipo | PERMISSIVE |
 | roles | public |
 | USING | `(auth.uid() = user_id)` |
-| WITH CHECK |  |
-
-### `Users can view any avatar config`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `true` |
 | WITH CHECK |  |
 
 

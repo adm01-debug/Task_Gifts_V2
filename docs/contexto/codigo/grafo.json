@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1155,
- "arestas": 5370,
+ "arestas": 5374,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -117,6 +117,10 @@
    "importado_por": 32
   },
   {
+   "arquivo": "src/lib/authSessao.ts",
+   "importado_por": 32
+  },
+  {
    "arquivo": "src/components/ui/sonner.tsx",
    "importado_por": 31
   },
@@ -130,10 +134,6 @@
   },
   {
    "arquivo": "src/components/navigation/BackLink.tsx",
-   "importado_por": 28
-  },
-  {
-   "arquivo": "src/lib/authSessao.ts",
    "importado_por": 28
   },
   {

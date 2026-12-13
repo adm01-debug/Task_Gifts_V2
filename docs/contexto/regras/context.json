@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "479189bff6cf69d31d3c8bfe7acbea2366692312",
+  "sha": "8aac7f562313c0d6d5ac523e3040e4af3948e975",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 00:23 UTC",
+  "generated_at": "2026-12-13 00:58 UTC",
   "files_total": 2282,
   "code_files": 2153,
-  "code_lines": 362505
+  "code_lines": 362528
  },
  "version": "1.3.2",
- "facts_hash": "bbcb42ae308c34c4",
+ "facts_hash": "0ab4fcbcd77d3e65",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -52546,7 +52546,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -52835,7 +52835,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "",
@@ -52862,7 +52862,7 @@
      "get_lucky_wheel_status",
      "spin_lucky_wheel"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -59259,7 +59259,7 @@
   {
    "module": "src/lib",
    "files": 150,
-   "lines": 25659,
+   "lines": 25661,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -59418,7 +59418,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27216,
+   "lines": 27217,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -59590,7 +59590,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24122,
+   "lines": 24123,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -59986,7 +59986,7 @@
   {
    "module": "src/test",
    "files": 577,
-   "lines": 71979,
+   "lines": 71998,
    "tables": [
     "enps_responses",
     "kudos",
@@ -115514,6 +115514,10 @@
     "name": "sem sessão devolve null e não bate na rede"
    },
    {
+    "file": "src/test/usuarioDaSessao38.test.ts",
+    "name": "os serviços de BI e roleta não voltam a chamar auth.getUser()"
+   },
+   {
     "file": "src/test/uxRegression198.test.ts",
     "name": "alerta de regressao de UX (etapa 198)"
    },
@@ -169811,7 +169815,7 @@
   },
   "src/lib/luckyWheelBudget.ts": {
    "path": "src/lib/luckyWheelBudget.ts",
-   "lines": 114,
+   "lines": 115,
    "exports": [
     "const DEFAULT_COINS_PER_SPIN_BUDGET",
     "const MIN_COINS_PER_SPIN_BUDGET",
@@ -169873,7 +169877,7 @@
   },
   "src/lib/luckyWheelBudgetWhatIf.ts": {
    "path": "src/lib/luckyWheelBudgetWhatIf.ts",
-   "lines": 221,
+   "lines": 222,
    "exports": [
     "interface WhatIfScenario",
     "interface WhatIfReport",
@@ -173716,7 +173720,7 @@
   },
   "src/pages/ExecutiveMonthlyReport.tsx": {
    "path": "src/pages/ExecutiveMonthlyReport.tsx",
-   "lines": 753,
+   "lines": 754,
    "exports": [
     "function ExecutiveMonthlyReport"
    ],
@@ -182852,7 +182856,7 @@
   },
   "src/services/uxFeedbackService.ts": {
    "path": "src/services/uxFeedbackService.ts",
-   "lines": 104,
+   "lines": 105,
    "exports": [
     "const LIMITE_DO_COMENTARIO",
     "const DIAS_DE_ESPERA_ENTRE_PROMPTS",
@@ -194081,12 +194085,13 @@
   },
   "src/test/usuarioDaSessao38.test.ts": {
    "path": "src/test/usuarioDaSessao38.test.ts",
-   "lines": 46,
+   "lines": 65,
    "is_test": true,
    "tests": [
     "usuarioDaSessao — sessão local em vez de GET /auth/v1/user (etapa 38)",
     "devolve o usuário da sessão sem chamar getUser",
-    "sem sessão devolve null e não bate na rede"
+    "sem sessão devolve null e não bate na rede",
+    "os serviços de BI e roleta não voltam a chamar auth.getUser()"
    ]
   },
   "src/test/uxRegression198.test.ts": {
@@ -200847,10 +200852,23 @@
   }
  },
  "git": {
-  "sha": "479189bff6cf69d31d3c8bfe7acbea2366692312",
+  "sha": "8aac7f562313c0d6d5ac523e3040e4af3948e975",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8aac7f5",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)",
+    "files": [
+     "src/lib/luckyWheelBudget.ts",
+     "src/lib/luckyWheelBudgetWhatIf.ts",
+     "src/pages/ExecutiveMonthlyReport.tsx",
+     "src/services/uxFeedbackService.ts",
+     "src/test/usuarioDaSessao38.test.ts"
+    ]
+   },
    {
     "sha": "479189b",
     "date": "2026-12-12",
@@ -201199,28 +201217,12 @@
     "files": [
      "docs/estado/02-componentes.md"
     ]
-   },
-   {
-    "sha": "a898737",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(onboarding): tours guiados passam a ser registrados e ganham ancoras nas paginas (#768)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/App.tsx",
-     "src/components/dashboard/DashboardLeftColumn.tsx",
-     "src/components/onboarding/ToursPadraoRegistrar.tsx",
-     "src/components/onboarding/index.ts",
-     "src/pages/Goals.tsx",
-     "src/pages/LearningTrails.tsx",
-     "src/test/toursPadraoRegistrados.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/02-componentes.md",
-    13
+    12
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -201259,6 +201261,26 @@
     2
    ],
    [
+    "src/lib/luckyWheelBudget.ts",
+    1
+   ],
+   [
+    "src/lib/luckyWheelBudgetWhatIf.ts",
+    1
+   ],
+   [
+    "src/pages/ExecutiveMonthlyReport.tsx",
+    1
+   ],
+   [
+    "src/services/uxFeedbackService.ts",
+    1
+   ],
+   [
+    "src/test/usuarioDaSessao38.test.ts",
+    1
+   ],
+   [
     "src/services/highPotentialService.ts",
     1
    ],
@@ -201276,26 +201298,6 @@
    ],
    [
     "scripts/db-tests/auditoria-ator.sql",
-    1
-   ],
-   [
-    "scripts/db-tests/esquema-auditoria-ator.sql",
-    1
-   ],
-   [
-    "src/services/auditService.ts",
-    1
-   ],
-   [
-    "src/test/auditService.test.ts",
-    1
-   ],
-   [
-    "src/components/admin/OrganizationSettings.tsx",
-    1
-   ],
-   [
-    "src/test/colorContrastRoundTrip.test.ts",
     1
    ]
   ]

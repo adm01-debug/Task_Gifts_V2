@@ -42,24 +42,24 @@
 
 ## Policies (RLS)
 
-### `Users can view others avatar items for display`
+### `Authenticated users can view others avatar items for display`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 
-### `Users can view own avatar items`
+### `Authenticated users can view own avatar items`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(auth.uid() = user_id)` |
+| roles | authenticated |
+| USING | `true` |
 | WITH CHECK |  |
 
 

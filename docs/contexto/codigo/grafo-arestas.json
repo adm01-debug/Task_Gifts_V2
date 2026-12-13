@@ -4708,10 +4708,12 @@
    "src/lib/luckyWheelOdds.ts"
   ],
   "src/lib/luckyWheelBudget.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/lib/luckyWheelBudgetWhatIf.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/lib/luckyWheelBudget.ts",
    "src/lib/luckyWheelComparisonAlerts.ts",
    "src/lib/luckyWheelPayoutComparison.ts"
@@ -5470,7 +5472,8 @@
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts"
   ],
   "src/pages/Feedback.tsx": [
    "src/components/SEOHead.tsx",
@@ -6885,6 +6888,7 @@
   ],
   "src/services/uxFeedbackService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/wagerAdminService.ts": [

@@ -50,13 +50,13 @@
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
 
-### `Everyone can view comments`
+### `Authenticated users can view comments`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
+| roles | authenticated |
 | USING | `true` |
 | WITH CHECK |  |
 

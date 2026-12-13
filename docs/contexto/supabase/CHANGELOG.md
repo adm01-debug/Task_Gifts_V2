@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 00:58 UTC
+
+- **functions** removido (1): `public.audit_lucky_wheel_prize()`
+- **lints** removido (1): `policy_auth_fn_not_wrapped:public.user_avatar_items.Users can view own avatar items`
+- **migrations** adicionado (2): `20261264000000_leitura_de_dados_de_usuario_so_autenticado`, `20261265000000_remove_audit_lucky_wheel_prize_orfao`
+- **policies (RLS)** adicionado (7): `public.activity_comments.Authenticated users can view comments`, `public.activity_reactions.Authenticated users can view reactions`, `public.announcement_reactions.Authenticated users can view announcement reactions`, `public.quiz_scores.Authenticated users can view scores`, `public.user_avatar_config.Authenticated users can view any avatar config`, `public.user_avatar_items.Authenticated users can view others avatar items for display`, `public.user_avatar_items.Authenticated users can view own avatar items`
+- **policies (RLS)** removido (7): `public.activity_comments.Everyone can view comments`, `public.activity_reactions.Everyone can view reactions`, `public.announcement_reactions.Everyone can view reactions`, `public.quiz_scores.Everyone can view scores`, `public.user_avatar_config.Users can view any avatar config`, `public.user_avatar_items.Users can view others avatar items for display`, `public.user_avatar_items.Users can view own avatar items`
+
 ## 2026-12-12 22:12 UTC
 
 - **edge functions** alterado (7): `ai-coach`, `ai-course-builder`, `churn-prediction`, `competency-alerts`, `generate-quiz-questions`, `send-campaign-push`, `trail-recommendations`

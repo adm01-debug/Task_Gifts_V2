@@ -366,3 +366,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261261000000 | [blocklist_aplicada_e_varredura_brute_force](migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql) | 0 |
 | 20261262000000 | [webhook_e_dispositivo_no_check_de_alerta](migrations/20261262000000_webhook_e_dispositivo_no_check_de_alerta.sql) | 2 |
 | 20261263000000 | [revoga_anon_em_oraculo_e_log_geo](migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql) | 0 |
+| 20261264000000 | [leitura_de_dados_de_usuario_so_autenticado](migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql) | 21 |
+| 20261265000000 | [remove_audit_lucky_wheel_prize_orfao](migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql) | 1 |
