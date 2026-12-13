@@ -44,3 +44,19 @@ apenas `postgres` + `service_role`.
 - `set role authenticated; select weekly_challenge_start()` → erro `sessao ausente` (exige sessao real).
 - O bundle servido em producao contem `weekly_challenge_settle` (chunk `Index-*.js`), ou seja, o front
   novo esta no ar.
+
+## Execucao real do cron (2026-12-13 03:10 UTC)
+
+O job 69 rodou as 03:10:00 e devolveu `succeeded` / `1 row`. Efeito medido no banco:
+
+- Antes: 7 `active` + 1 `completed`. Depois: **1 `active`** (a semana corrente) + **7 `completed`**.
+- 4 duelos foram apurados com vencedor `69cd2b25-189d-47f8-99eb-33cb5bda9267`
+  (`challenger_xp_gained` 225, 325, 425 e 425 contra 0 do oponente); 3 ficaram em empate (`winner_id` NULL).
+- Premio creditado de verdade na mesma transacao: `economy_grants` recebeu, as 03:10:00,
+  **4 x 100 XP + 4 x 50 moedas** para o vencedor, com `source_id` = id do duelo.
+  O `add_xp(..., 0)` da migration resolve o valor pelo catalogo — nao e zero.
+- Pagamento duplo e impossivel por constraint: `economy_grants_user_id_kind_source_id_credit_key`
+  e UNIQUE em `(user_id, kind, source_id, credit)`; e um duelo `completed` retorna `already: true`
+  sem creditar de novo.
+
+Ou seja: o ciclo criacao -> apuracao -> premio -> conclusao funciona em producao sem ninguem na tela.
