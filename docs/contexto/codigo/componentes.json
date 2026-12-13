@@ -4140,13 +4140,14 @@
     "MobileDrawer"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 354,
    "dominio": "components",
    "hooks_locais": [
     "useAuth",
     "useCurrentProfile",
     "useHistoryModal",
     "useNavigationGuardContext",
+    "useNivelCatalogo",
     "useRBAC",
     "useTraducaoSegura"
    ],
@@ -7015,10 +7016,11 @@
     "LevelUpCelebration"
    ],
    "export_default": null,
-   "linhas": 327,
+   "linhas": 337,
    "dominio": "components/ui",
    "hooks_locais": [
-    "useLevelUpCelebration"
+    "useLevelUpCelebration",
+    "useNivelCatalogo"
    ],
    "tabelas": [],
    "edges": [],

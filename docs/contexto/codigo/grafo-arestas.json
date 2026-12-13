@@ -446,10 +446,12 @@
    "src/hooks/useAuth.tsx",
    "src/hooks/useHistoryModal.ts",
    "src/hooks/useI18n.ts",
+   "src/hooks/useNivelCatalogo.ts",
    "src/hooks/useProfiles.ts",
    "src/hooks/useRBAC.ts",
    "src/lib/format.ts",
    "src/lib/levels.ts",
+   "src/lib/niveis.ts",
    "src/lib/routeChunks.ts",
    "src/lib/routes.ts",
    "src/lib/utils.ts"
@@ -3699,6 +3701,8 @@
   ],
   "src/components/ui/level-up-celebration.tsx": [
    "src/components/ui/button.tsx",
+   "src/hooks/useNivelCatalogo.ts",
+   "src/lib/niveis.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ui/loading-state.tsx": [
@@ -4300,6 +4304,10 @@
   "src/hooks/useNineBox.ts": [
    "src/hooks/useAuth.tsx",
    "src/services/nineBoxService.ts"
+  ],
+  "src/hooks/useNivelCatalogo.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/niveis.ts"
   ],
   "src/hooks/useNotifications.ts": [
    "src/components/ui/sonner.tsx",

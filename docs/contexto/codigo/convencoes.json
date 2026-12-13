@@ -12,17 +12,17 @@
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (154)",
+   "src/hooks (155)",
    "src/components (21)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (150)",
+   "src/lib (151)",
    "src/services (110)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (580)",
+   "co-localizado (*.test) (581)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)",
+   "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)",
    "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)",
    "docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)",
-   "docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)",
-   "fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)",
-   "docs(pendencias): registra origem das refs contexto e vigia para nao reabrir varredura (#828)"
+   "docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

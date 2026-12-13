@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3a749372597bad43e2f976913e67623124940306",
+  "sha": "fca35da1ad24db68d4caae09e496aaa3284fc0d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 08:08 UTC",
-  "files_total": 2300,
-  "code_files": 2165,
-  "code_lines": 363891
+  "generated_at": "2026-12-13 09:06 UTC",
+  "files_total": 2304,
+  "code_files": 2168,
+  "code_lines": 364059
  },
  "version": "1.3.2",
- "facts_hash": "e7784159b2d20907",
+ "facts_hash": "6a0587c3fc99b609",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 884,
-   ".tsx": 846,
+   ".ts": 886,
+   ".tsx": 847,
    ".sql": 399,
    ".mjs": 28,
    ".py": 5,
@@ -52968,6 +52968,7 @@
      "league_history",
      "leagues",
      "learning_trails",
+     "level_configs",
      "lucky_drop_claims",
      "module_progress",
      "mood_entries",
@@ -53030,7 +53031,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 272
+    "deps_count": 274
    },
    {
     "path": "",
@@ -57948,6 +57949,10 @@
     "file": "src/hooks/useNineBox.ts"
    },
    {
+    "name": "useNivelCatalogo",
+    "file": "src/hooks/useNivelCatalogo.ts"
+   },
+   {
     "name": "useNotifications",
     "file": "src/hooks/useNotifications.ts"
    },
@@ -59205,7 +59210,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89301,
+   "lines": 89318,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59444,9 +59449,10 @@
   },
   {
    "module": "src/hooks",
-   "files": 156,
-   "lines": 17863,
+   "files": 157,
+   "lines": 17895,
    "tables": [
+    "level_configs",
     "new_device_alerts",
     "notification_preferences",
     "profiles",
@@ -59657,8 +59663,8 @@
   },
   {
    "module": "src/lib",
-   "files": 150,
-   "lines": 25661,
+   "files": 151,
+   "lines": 25719,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -60384,8 +60390,8 @@
   },
   {
    "module": "src/test",
-   "files": 578,
-   "lines": 72250,
+   "files": 579,
+   "lines": 72311,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61683,6 +61689,11 @@
     ],
     "delete": [
      "src/services/trailsService.ts"
+    ]
+   },
+   "level_configs": {
+    "select": [
+     "src/hooks/useNivelCatalogo.ts"
     ]
    },
    "lightning_quiz_sessions": {
@@ -63261,6 +63272,12 @@
     "status",
     "title",
     "xp_reward"
+   ],
+   "level_configs": [
+    "color",
+    "icon",
+    "level",
+    "name"
    ],
    "lightning_quiz_sessions": [
     "best_streak",
@@ -65467,7 +65484,6 @@
    "feedback_results",
    "gamification_themes",
    "geo_blocking_rules",
-   "level_configs",
    "lightning_quiz_answers",
    "lightning_quiz_questions",
    "notification_templates",
@@ -84227,6 +84243,11 @@
     "value": "3"
    },
    {
+    "file": "src/lib/niveis.ts",
+    "name": "COR_PADRAO",
+    "value": "\"#6366f1\""
+   },
+   {
     "file": "src/lib/opinionChannel.ts",
     "name": "OPINION_CONTENT_MAX",
     "value": "4000"
@@ -93339,6 +93360,10 @@
    {
     "file": "src/hooks/useMemoryGame.ts",
     "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useNivelCatalogo.ts",
+    "line": "staleTime: 30 * 60 * 1000,"
    },
    {
     "file": "src/hooks/useNr1Risk.ts",
@@ -107675,6 +107700,26 @@
    {
     "file": "src/test/nineBoxService.test.ts",
     "name": "getAvailablePeriods sem linhas devolve []"
+   },
+   {
+    "file": "src/test/nivelCatalogo.test.tsx",
+    "name": "catalogo de niveis"
+   },
+   {
+    "file": "src/test/nivelCatalogo.test.tsx",
+    "name": "cobre os 20 niveis de level_configs"
+   },
+   {
+    "file": "src/test/nivelCatalogo.test.tsx",
+    "name": "nao repete Lendario acima do ultimo nivel configurado"
+   },
+   {
+    "file": "src/test/nivelCatalogo.test.tsx",
+    "name": "mostra o nome do nivel no modal de level up"
+   },
+   {
+    "file": "src/test/nivelCatalogo.test.tsx",
+    "name": "o catalogo do banco substitui o embutido"
    },
    {
     "file": "src/test/notFoundUtilA11.test.tsx",
@@ -156173,7 +156218,7 @@
   },
   "src/components/MobileDrawer.tsx": {
    "path": "src/components/MobileDrawer.tsx",
-   "lines": 347,
+   "lines": 354,
    "exports": [
     "const MobileDrawer"
    ],
@@ -163151,7 +163196,7 @@
   },
   "src/components/ui/level-up-celebration.tsx": {
    "path": "src/components/ui/level-up-celebration.tsx",
-   "lines": 327,
+   "lines": 337,
    "exports": [
     "function LevelUpCelebration",
     "function useLevelUpCelebration"
@@ -166142,6 +166187,33 @@
     "useLatestNineBoxEvaluation",
     "useCreateNineBoxEvaluation",
     "useUpdateNineBoxEvaluation"
+   ]
+  },
+  "src/hooks/useNivelCatalogo.ts": {
+   "path": "src/hooks/useNivelCatalogo.ts",
+   "lines": 32,
+   "exports": [
+    "function useNivelCatalogo"
+   ],
+   "tables": [
+    {
+     "table": "level_configs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "level_configs": [
+     "color",
+     "icon",
+     "level",
+     "name"
+    ]
+   },
+   "hooks": [
+    "useNivelCatalogo"
+   ],
+   "temporal": [
+    "staleTime: 30 * 60 * 1000,"
    ]
   },
   "src/hooks/useNotifications.ts": {
@@ -171140,6 +171212,22 @@
     "/ Regra unica de \"onde estou\" da navegacao (menu lateral e barra inferior)."
    ],
    "doc": "/ Regra unica de \"onde estou\" da navegacao (menu lateral e barra inferior). / / Casa por segmento: \"/leagues\" nao marca \"/leaguesX\" e \"/\" nao marca tudo. / Quando dois itens do mesmo menu casam (ex.: \"/engajamento\" e / \"/engajamento/opinioes\"), so o caminho MAIS LONGO aparece como ativo, para o / us …"
+  },
+  "src/lib/niveis.ts": {
+   "path": "src/lib/niveis.ts",
+   "lines": 58,
+   "exports": [
+    "interface NivelInfo",
+    "const NIVEIS_PADRAO",
+    "function nivelInfo"
+   ],
+   "params": [
+    {
+     "name": "COR_PADRAO",
+     "value": "\"#6366f1\""
+    }
+   ],
+   "doc": "Catalogo dos niveis de gamificacao. A tabela `public.level_configs` guarda nome, cor, icone e premio de cada nivel (20 linhas, `theme_id` nulo). O calculo do nivel continua sendo do servidor: `economy_credit` grava `level = floor(xp / 1000) + 1` (ver `src/lib/levels.ts`). O `xp_required` da tabela * …"
   },
   "src/lib/notificacoesTexto.ts": {
    "path": "src/lib/notificacoesTexto.ts",
@@ -190275,7 +190363,7 @@
   },
   "src/test/menusPorPapel148.test.tsx": {
    "path": "src/test/menusPorPapel148.test.tsx",
-   "lines": 93,
+   "lines": 96,
    "is_test": true,
    "tests": [
     "Menus por papel (etapa 148)",
@@ -190739,6 +190827,18 @@
     "getLowPerformanceEvaluations consulta só os quadrantes 1 e 4",
     "getAvailablePeriods devolve períodos únicos",
     "getAvailablePeriods sem linhas devolve []"
+   ]
+  },
+  "src/test/nivelCatalogo.test.tsx": {
+   "path": "src/test/nivelCatalogo.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "catalogo de niveis",
+    "cobre os 20 niveis de level_configs",
+    "nao repete Lendario acima do ultimo nivel configurado",
+    "mostra o nome do nivel no modal de level up",
+    "o catalogo do banco substitui o embutido"
    ]
   },
   "src/test/notFoundUtilA11.test.tsx": {
@@ -193236,7 +193336,7 @@
   },
   "src/test/sairDaContaA8.test.tsx": {
    "path": "src/test/sairDaContaA8.test.tsx",
-   "lines": 99,
+   "lines": 101,
    "is_test": true,
    "tests": [
     "sair da conta no menu do celular",
@@ -201706,10 +201806,35 @@
   }
  },
  "git": {
-  "sha": "3a749372597bad43e2f976913e67623124940306",
+  "sha": "fca35da1ad24db68d4caae09e496aaa3284fc0d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "fca35da",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)",
+    "files": [
+     "src/components/MobileDrawer.tsx",
+     "src/components/ui/level-up-celebration.tsx",
+     "src/hooks/useNivelCatalogo.ts",
+     "src/lib/niveis.ts",
+     "src/test/menusPorPapel148.test.tsx",
+     "src/test/nivelCatalogo.test.tsx",
+     "src/test/sairDaContaA8.test.tsx"
+    ]
+   },
+   {
+    "sha": "e7c3ee9",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)",
+    "files": [
+     "docs/pendencias/11-auditoria-branches-remotas.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "3a74937",
     "date": "2026-12-13",
@@ -202023,38 +202148,16 @@
      "src/services/uxFeedbackService.ts",
      "src/test/usuarioDaSessao38.test.ts"
     ]
-   },
-   {
-    "sha": "479189b",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "perf(altos-potenciais): metricas dos 50 perfis em uma consulta por tabela (#801)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/services/highPotentialService.ts",
-     "src/test/highPotentialService.test.ts"
-    ]
-   },
-   {
-    "sha": "887d307",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/services/certificationsService.ts",
-     "src/test/certificationsService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    8
+    9
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    7
+    5
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
@@ -202097,35 +202200,35 @@
     2
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "src/components/MobileDrawer.tsx",
     1
    ],
    [
-    "src/components/admin/PermissionsManager.tsx",
+    "src/components/ui/level-up-celebration.tsx",
     1
    ],
    [
-    "src/test/permissionsManagerToggleRevert.test.tsx",
+    "src/hooks/useNivelCatalogo.ts",
     1
    ],
    [
-    "src/test/buscaTelasAcoes173.test.tsx",
+    "src/lib/niveis.ts",
     1
    ],
    [
-    "src/components/checkins/OneOnOnePreparationPanel.tsx",
+    "src/test/menusPorPapel148.test.tsx",
     1
    ],
    [
-    "src/services/oneOnOnePreparationService.ts",
+    "src/test/nivelCatalogo.test.tsx",
     1
    ],
    [
-    "src/test/oneOnOnePreparationService.test.ts",
+    "src/test/sairDaContaA8.test.tsx",
     1
    ],
    [
-    "docs/estado/05-edge-functions.md",
+    "docs/pendencias/11-auditoria-branches-remotas.md",
     1
    ]
   ]

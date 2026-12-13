@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 269,
+ "total": 270,
  "por_camada": {
   "integrations": 3,
-  "lib": 150,
+  "lib": 151,
   "python": 3,
   "services": 110,
   "utils": 3
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 177,
+   "usado_por": 178,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -3321,6 +3321,33 @@
    "usado_por_modulos": [
     "components/mobile",
     "components/sidebar"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/niveis.ts",
+   "camada": "lib",
+   "exports": [
+    "NIVEIS_PADRAO",
+    "NivelInfo",
+    "nivelInfo"
+   ],
+   "export_default": null,
+   "linhas": 58,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components",
+    "components/ui",
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

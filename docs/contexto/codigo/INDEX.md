@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a749372597bad43e2f976913e67623124940306` (2026-12-13T05:00:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fca35da1ad24db68d4caae09e496aaa3284fc0d0` (2026-12-13T05:47:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1728), SQL (399), Markdown (75), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1731), SQL (399), Markdown (76), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2287 |
-| arquivos_codigo | 1760 |
-| linhas_codigo | 307620 |
+| arquivos_total | 2291 |
+| arquivos_codigo | 1763 |
+| linhas_codigo | 307788 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 30 |
 | modulos | 75 |
 | componentes | 565 |
-| hooks | 181 |
+| hooks | 182 |
 | edge_functions | 22 |
 | tabelas | 246 |
 | migrations | 369 |
 | cron_jobs | 44 |
-| testes | 607 |
+| testes | 608 |
 | workflows | 7 |
 | scripts | 51 |
-| docs_md | 75 |
+| docs_md | 76 |
 
 ## Onde ficam as coisas
 - telas: src/pages (81), src/components (2)
 - componentes: src/components (467), src/pages (89), src/contexts (6)
-- hooks: src/hooks (154), src/components (21), src/contexts (6)
-- servicos_logica: src/lib (150), src/services (110), src/integrations (3)
-- testes: co-localizado (*.test) (580), outro (14), co-localizado (__tests__) (6)
+- hooks: src/hooks (155), src/components (21), src/contexts (6)
+- servicos_logica: src/lib (151), src/services (110), src/integrations (3)
+- testes: co-localizado (*.test) (581), outro (14), co-localizado (__tests__) (6)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (28), scripts/ci (7), scripts/db-audit (4)
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 553 | 15 | 183 |
+| components | 1 | 1 | 84 | 554 | 15 | 184 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 52 | 536 | 14 | 181 |
+| components/admin | 0 | 0 | 52 | 537 | 14 | 182 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 4 |
@@ -85,8 +85,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/engagement | 0 | 0 | 19 | 17 | 0 | 8 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 11 | 87 | 4 | 43 |
-| components/mobile | 0 | 0 | 16 | 536 | 14 | 181 |
-| components/navigation | 0 | 7 | 14 | 536 | 14 | 181 |
+| components/mobile | 0 | 0 | 16 | 537 | 14 | 182 |
+| components/navigation | 0 | 7 | 14 | 537 | 14 | 182 |
 | components/onboarding | 0 | 0 | 7 | 30 | 2 | 11 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 16 |
 | components/profile | 0 | 0 | 5 | 45 | 2 | 21 |
@@ -94,15 +94,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 10 | 27 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
-| components/sidebar | 0 | 0 | 8 | 536 | 14 | 181 |
+| components/sidebar | 0 | 0 | 8 | 537 | 14 | 182 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
-| components/ui | 0 | 0 | 71 | 30 | 2 | 11 |
-| contexts | 0 | 0 | 6 | 29 | 2 | 10 |
-| hooks | 0 | 0 | 154 | 549 | 10 | 164 |
-| lib | 0 | 0 | 149 | 536 | 15 | 181 |
-| pages | 12 | 81 | 89 | 563 | 15 | 186 |
+| components/ui | 0 | 0 | 71 | 31 | 2 | 12 |
+| contexts | 0 | 0 | 6 | 30 | 2 | 11 |
+| hooks | 0 | 0 | 155 | 550 | 10 | 165 |
+| lib | 0 | 0 | 150 | 537 | 15 | 182 |
+| pages | 12 | 81 | 89 | 564 | 15 | 187 |
 | services | 0 | 0 | 107 | 8 | 9 | 172 |
-| stories | 0 | 0 | 30 | 536 | 14 | 181 |
+| stories | 0 | 0 | 30 | 537 | 14 | 182 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -304,15 +304,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14709 nós · 38802 arestas · 1074 comunidades · grafo do commit `3a749372`
-- comunidades maiores: lucide-react (356), Button (312), badge.tsx (222), react (214), vitest (183), Mentoria.tsx (162), cn (133), client.ts (130), @tanstack/react-query (124), date-fns (110), App.tsx (103), Shop.tsx (100)
+- 14723 nós · 38840 arestas · 1075 comunidades · grafo do commit `fca35da1`
+- comunidades maiores: react (413), Button (312), lucide-react (209), vitest (192), ManagerDashboard.tsx (159), cn (143), useAuth (134), client.ts (133), @testing-library/react (130), useProfiles.ts (117), profilesService.ts (110), react-router-dom (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (59)
 - docs/estado/03-hooks-services-lib.md (45)
-- docs/pendencias/_ordem.md (19)
+- docs/pendencias/_ordem.md (20)
 - src/integrations/supabase/types.ts (18)
 - docs/estado/09-validacao-e-errata.md (13)
 - package.json (11)
@@ -393,10 +393,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/pendencias (18), docs/estado (11), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
+- subpastas de docs/: docs/pendencias (19), docs/estado (11), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-13 `fca35da` feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)
+- 2026-12-13 `e7c3ee9` docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)
 - 2026-12-13 `3a74937` fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)
 - 2026-12-13 `70af9e9` docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)
 - 2026-12-13 `bd5226f` docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)
@@ -410,8 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `729d32f` docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)
 - 2026-12-13 `cbe5e42` docs(estado): prova em producao do produtor de session_logs (#818)
 - 2026-12-13 `85d6f88` docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)
-- 2026-12-13 `3707a08` docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)
-- 2026-12-13 `9551614` docs(estado): prove que a allowlist do bundle publicado inclui admin-alerts (#815)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

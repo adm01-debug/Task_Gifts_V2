@@ -379,6 +379,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -955,6 +956,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -1270,6 +1272,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_drop_claims",
@@ -1654,7 +1657,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 924
+   "arquivos_puxados": 926
   },
   {
    "protegida": false,
@@ -2069,6 +2072,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -2621,6 +2625,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -2928,6 +2933,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -3289,7 +3295,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -3645,6 +3651,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -4197,6 +4204,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -4504,6 +4512,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -4865,7 +4874,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -5221,6 +5230,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -5773,6 +5783,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -6080,6 +6091,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -6441,7 +6453,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -7084,6 +7096,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -7636,6 +7649,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -7943,6 +7957,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -8304,7 +8319,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -9348,6 +9363,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -9900,6 +9916,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -10207,6 +10224,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -10568,7 +10586,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -10924,6 +10942,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -11476,6 +11495,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -11783,6 +11803,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -12144,7 +12165,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -12500,6 +12521,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -13052,6 +13074,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -13359,6 +13382,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -13720,7 +13744,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -14076,6 +14100,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -14628,6 +14653,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -14935,6 +14961,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -15296,7 +15323,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -15691,6 +15718,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -16243,6 +16271,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -16550,6 +16579,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -16911,7 +16941,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -17267,6 +17297,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -17819,6 +17850,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -18126,6 +18158,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -18487,7 +18520,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -19429,6 +19462,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -19981,6 +20015,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -20288,6 +20323,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -20649,7 +20685,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -21005,6 +21041,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -21557,6 +21594,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -21864,6 +21902,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -22225,7 +22264,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -22581,6 +22620,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -23133,6 +23173,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -23440,6 +23481,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -23801,7 +23843,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -24157,6 +24199,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -24709,6 +24752,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -25016,6 +25060,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -25377,7 +25422,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -25733,6 +25778,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -26285,6 +26331,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -26592,6 +26639,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -26953,7 +27001,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -27309,6 +27357,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -27861,6 +27910,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -28168,6 +28218,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -28529,7 +28580,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -28885,6 +28936,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -29437,6 +29489,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -29744,6 +29797,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -30105,7 +30159,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -30461,6 +30515,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -31013,6 +31068,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -31320,6 +31376,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -31681,7 +31738,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -32037,6 +32094,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -32589,6 +32647,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -32896,6 +32955,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -33257,7 +33317,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -33613,6 +33673,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -34165,6 +34226,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -34472,6 +34534,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -34833,7 +34896,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -35189,6 +35252,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -35741,6 +35805,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -36048,6 +36113,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -36409,7 +36475,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -36874,6 +36940,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -37426,6 +37493,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -37733,6 +37801,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -38094,7 +38163,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -38537,6 +38606,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -39089,6 +39159,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -39396,6 +39467,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -39757,7 +39829,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -40152,6 +40224,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -40704,6 +40777,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -41011,6 +41085,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -41372,7 +41447,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -41728,6 +41803,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -42280,6 +42356,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -42587,6 +42664,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -42948,7 +43026,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -43304,6 +43382,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -43856,6 +43935,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -44163,6 +44243,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -44524,7 +44605,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -44880,6 +44961,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -45432,6 +45514,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -45739,6 +45822,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -46100,7 +46184,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -46456,6 +46540,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -47008,6 +47093,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -47315,6 +47401,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -47676,7 +47763,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -48032,6 +48119,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -48584,6 +48672,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -48891,6 +48980,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -49252,7 +49342,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -49608,6 +49698,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -50160,6 +50251,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -50467,6 +50559,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -50828,7 +50921,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -51184,6 +51277,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -51736,6 +51830,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -52043,6 +52138,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -52404,7 +52500,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -52760,6 +52856,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -53312,6 +53409,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -53619,6 +53717,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -53980,7 +54079,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -54336,6 +54435,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -54888,6 +54988,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -55195,6 +55296,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -55556,7 +55658,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -55912,6 +56014,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -56464,6 +56567,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -56771,6 +56875,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -57132,7 +57237,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -57488,6 +57593,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -58040,6 +58146,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -58347,6 +58454,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -58708,7 +58816,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -59064,6 +59172,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -59616,6 +59725,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -59923,6 +60033,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -60284,7 +60395,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -60640,6 +60751,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -61192,6 +61304,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -61499,6 +61612,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -61860,7 +61974,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -62216,6 +62330,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -62768,6 +62883,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -63075,6 +63191,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -63436,7 +63553,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -63792,6 +63909,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -64344,6 +64462,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -64651,6 +64770,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -65012,7 +65132,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -65368,6 +65488,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -65920,6 +66041,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -66227,6 +66349,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -66588,7 +66711,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -66944,6 +67067,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -67496,6 +67620,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -67803,6 +67928,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -68164,7 +68290,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -68520,6 +68646,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -69072,6 +69199,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -69379,6 +69507,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -69740,7 +69869,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -70096,6 +70225,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -70648,6 +70778,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -70955,6 +71086,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -71316,7 +71448,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -71672,6 +71804,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -72224,6 +72357,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -72531,6 +72665,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -72892,7 +73027,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -73248,6 +73383,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -73800,6 +73936,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -74107,6 +74244,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -74468,7 +74606,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -74824,6 +74962,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -75376,6 +75515,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -75683,6 +75823,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -76044,7 +76185,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -76400,6 +76541,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -76952,6 +77094,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -77259,6 +77402,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -77620,7 +77764,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -77976,6 +78120,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -78528,6 +78673,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -78835,6 +78981,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -79196,7 +79343,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -79552,6 +79699,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -80104,6 +80252,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -80411,6 +80560,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -80772,7 +80922,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -81128,6 +81278,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -81680,6 +81831,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -81987,6 +82139,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -82348,7 +82501,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -82743,6 +82896,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -83295,6 +83449,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -83602,6 +83757,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -83963,7 +84119,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -84319,6 +84475,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -84871,6 +85028,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -85178,6 +85336,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -85539,7 +85698,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -86039,6 +86198,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -86591,6 +86751,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -86898,6 +87059,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -87259,7 +87421,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -87615,6 +87777,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -88167,6 +88330,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -88474,6 +88638,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -88835,7 +89000,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -89191,6 +89356,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -89743,6 +89909,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -90050,6 +90217,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -90411,7 +90579,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -90767,6 +90935,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -91319,6 +91488,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -91626,6 +91796,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -91987,7 +92158,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": true,
@@ -92343,6 +92514,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -92895,6 +93067,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -93202,6 +93375,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -93563,7 +93737,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -93919,6 +94093,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -94471,6 +94646,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -94778,6 +94954,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -95139,7 +95316,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -95495,6 +95672,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -96047,6 +96225,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -96354,6 +96533,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -96715,7 +96895,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 853
+   "arquivos_puxados": 855
   },
   {
    "protegida": false,
@@ -97072,6 +97252,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -97624,6 +97805,7 @@
     "useNineBoxDistribution",
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
+    "useNivelCatalogo",
     "useNotifications",
     "useNr1RiskMatrix",
     "useNr1Summary",
@@ -97931,6 +98113,7 @@
     "league_history",
     "leagues",
     "learning_trails",
+    "level_configs",
     "lightning_quiz_sessions",
     "login_attempts",
     "lucky_wheel_payout_snapshots",
@@ -98292,7 +98475,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 859
+   "arquivos_puxados": 861
   },
   {
    "protegida": false,

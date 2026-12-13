@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a74937259` · branch `main` · 2026-12-13 08:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fca35da1ad` · branch `main` · 2026-12-13 09:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3224,6 +3224,7 @@ _nenhum item encontrado_
 | `MEMORY_PERFECT_MOVE_FACTOR` | `1.5` | `src/lib/memoryGame.ts` |
 | `MEMORY_SPEED_MS_PER_PAIR` | `6` | `src/lib/memoryGame.ts` |
 | `MEMORY_DAILY_REWARDED_SESSIONS` | `3` | `src/lib/memoryGame.ts` |
+| `COR_PADRAO` | `"#6366f1"` | `src/lib/niveis.ts` |
 | `OPINION_CONTENT_MAX` | `4000` | `src/lib/opinionChannel.ts` |
 | `OPINION_SUBJECT_MAX` | `160` | `src/lib/opinionChannel.ts` |
 | `OPINION_CONTENT_MIN` | `10` | `src/lib/opinionChannel.ts` |
@@ -3337,8 +3338,7 @@ _nenhum item encontrado_
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
 | `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
-| `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
-| … +33 linhas — lista completa em `context.json` | | |
+| … +34 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3426,6 +3426,7 @@ _nenhum item encontrado_
 | `const JANELA_MS = 30 * 60 * 1000;` | `src/hooks/useLoginLockout.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useLuckyWheel.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useMemoryGame.ts` |
+| `staleTime: 30 * 60 * 1000,` | `src/hooks/useNivelCatalogo.ts` |
 | `const STALE = 5 * 60 * 1000;` | `src/hooks/useNr1Risk.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useOneOnOnePreparation.ts` |
 | `const in30Days = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);` | `src/hooks/usePDIAlerts.ts` |
@@ -4018,7 +4019,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (5952 testes em 590 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5957 testes em 591 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4322,7 +4323,7 @@ _nenhum item encontrado_
 | `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
 | `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
-| … +290 linhas — lista completa em `context.json` | | |
+| … +291 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

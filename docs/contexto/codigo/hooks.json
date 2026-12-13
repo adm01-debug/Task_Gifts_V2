@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 181,
+ "total": 182,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -479,7 +479,7 @@
    "hooks_exportados": [
     "useLevelUpCelebration"
    ],
-   "linhas": 327,
+   "linhas": 337,
    "dominio": "components/ui",
    "tabelas": [],
    "rpcs": [],
@@ -487,6 +487,7 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useNivelCatalogo",
     "useState"
    ],
    "canais_realtime": [],
@@ -494,7 +495,7 @@
    "usado_por_arquivos": [
     "src/contexts/GamificationContext.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ui/micro-interactions.tsx",
@@ -3216,6 +3217,29 @@
     "src/components/admin/ninebox/EditEvaluationDialog.tsx",
     "src/components/manager/AICopilotDashboard.tsx",
     "src/components/manager/ManagerConsolidatedDashboard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useNivelCatalogo.ts",
+   "hooks_exportados": [
+    "useNivelCatalogo"
+   ],
+   "linhas": 32,
+   "dominio": "hooks",
+   "tabelas": [
+    "level_configs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/MobileDrawer.tsx",
+    "src/components/ui/level-up-celebration.tsx"
    ],
    "coberto_por_testes": 0
   },

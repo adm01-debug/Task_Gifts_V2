@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a749372597bad43e2f976913e67623124940306",
+  "commit": "fca35da1ad24db68d4caae09e496aaa3284fc0d0",
   "branch": "main",
-  "data_commit": "2026-12-13T05:00:20-03:00",
+  "data_commit": "2026-12-13T05:47:29-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "fca35da",
+    "data": "2026-12-13",
+    "assunto": "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)"
+   },
+   {
+    "sha": "e7c3ee9",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)"
+   },
    {
     "sha": "3a74937",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "a08eb02",
     "data": "2026-12-12",
     "assunto": "fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)"
-   },
-   {
-    "sha": "56d4fd6",
-    "data": "2026-12-12",
-    "assunto": "docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)"
-   },
-   {
-    "sha": "3a608fc",
-    "data": "2026-12-12",
-    "assunto": "feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)"
    }
   ],
-  "arquivos_mudados_7d": 2345,
+  "arquivos_mudados_7d": 2349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -184,16 +184,16 @@
     "mudancas": 21
    },
    {
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 20
+   },
+   {
     "pasta": "src/components/prediction",
     "mudancas": 20
    },
    {
     "pasta": "src/components/quiz",
     "mudancas": 20
-   },
-   {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,24 +310,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2287,
-  "arquivos_codigo": 1760,
-  "linhas_codigo": 307620,
+  "arquivos_total": 2291,
+  "arquivos_codigo": 1763,
+  "linhas_codigo": 307788,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
   "componentes": 565,
-  "hooks": 181,
+  "hooks": 182,
   "edge_functions": 22,
   "tabelas": 246,
   "migrations": 369,
   "cron_jobs": 44,
-  "testes": 607,
+  "testes": 608,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 75
+  "docs_md": 76
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89301
+   "linhas": 89318
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 156,
-   "linhas": 17863
+   "arquivos": 157,
+   "linhas": 17895
   },
   "src/i18n": {
    "arquivos": 2,
@@ -411,8 +411,8 @@
    "linhas": 13609
   },
   "src/lib": {
-   "arquivos": 150,
-   "linhas": 25661
+   "arquivos": 151,
+   "linhas": 25719
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 578,
-   "linhas": 72250
+   "arquivos": 579,
+   "linhas": 72311
   },
   "src/types": {
    "arquivos": 2,
