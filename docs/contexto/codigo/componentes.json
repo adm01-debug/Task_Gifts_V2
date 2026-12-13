@@ -885,7 +885,7 @@
     "AssignmentsTab"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 118,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -913,9 +913,10 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 502,
+   "linhas": 503,
    "dominio": "components/admin",
    "hooks_locais": [
+    "useActivePositions",
     "useAssignUserPosition",
     "useAuth",
     "useCompleteTaskScore",

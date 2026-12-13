@@ -6979,7 +6979,7 @@
     "ipWhitelistService"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 155,
    "tabelas": [
     "ip_access_logs",
     "ip_whitelist"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bccb25109` · branch `main` · 2026-12-13 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bbf68f136` · branch `main` · 2026-12-13 23:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4060,7 +4060,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (6036 testes em 599 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6039 testes em 600 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4364,7 +4364,7 @@ _nenhum item encontrado_
 | `src/test/mobileBottomNavHistorico.test.tsx` | 6 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo … |
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
-| … +299 linhas — lista completa em `context.json` | | |
+| … +300 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bccb25109` · branch `main` · 2026-12-13 23:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bbf68f136` · branch `main` · 2026-12-13 23:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -267,7 +267,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 192 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 193 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -280,6 +280,7 @@
 - `scripts/db-tests/segunda-leva.sql`
 - `scripts/regras_negocio/generate.py`
 - `scripts/supabase_snapshot/snapshot.py`
+- `src/services/ipWhitelistService.ts`
 - `src/test/useLoginLockout.test.ts`
 - `supabase/functions/_shared/apiMetrics.ts`
 - `supabase/functions/_shared/apiMetrics_test.ts`
@@ -418,8 +419,7 @@
 - `supabase/migrations/20261114110500_fix_cron_campaigns_alert_check.sql`
 - `supabase/migrations/20261114134238_9b119528-da6f-4f43-b6cb-dcdcd7aa7ab1.sql`
 - `supabase/migrations/20261211170000_rbac_set_roles_permissoes_atomico.sql`
-- `supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql`
-- … +42 (lista completa em `context.json`)
+- … +43 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

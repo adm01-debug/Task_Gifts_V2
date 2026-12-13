@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bccb251093c87b79737b0c78499ffa45e207fb4",
+  "commit": "1bbf68f1365eee3b779512a815dc0c447ae37a16",
   "branch": "main",
-  "data_commit": "2026-12-13T20:04:20-03:00",
+  "data_commit": "2026-12-13T20:33:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1bbf68f",
+    "data": "2026-12-13",
+    "assunto": "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)"
+   },
    {
     "sha": "4bccb25",
     "data": "2026-12-13",
@@ -126,18 +131,13 @@
     "sha": "c57b43c",
     "data": "2026-12-13",
     "assunto": "feat(sre): registra chamadas a APIs externas para o error budget (#845)"
-   },
-   {
-    "sha": "2078967",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)"
    }
   ],
-  "arquivos_mudados_7d": 2363,
+  "arquivos_mudados_7d": 2364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 115
+    "mudancas": 117
    },
    {
     "pasta": "src/components/ui",
@@ -160,19 +160,19 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/security",
     "mudancas": 27
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/manager",
+    "mudancas": 25
+   },
+   {
+    "pasta": "src/components/mobile",
     "mudancas": 25
    },
    {
@@ -180,20 +180,20 @@
     "mudancas": 24
    },
    {
-    "pasta": "src/components/navigation",
-    "mudancas": 20
-   },
-   {
     "pasta": "src/components/prediction",
     "mudancas": 20
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 19
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/services/leaguesService.ts",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/admin/PositionsManager.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/test/profilesService.test.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2327,
-  "arquivos_codigo": 1785,
-  "linhas_codigo": 312130,
+  "arquivos_total": 2328,
+  "arquivos_codigo": 1786,
+  "linhas_codigo": 312182,
   "rotas": 94,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 247,
   "migrations": 378,
   "cron_jobs": 45,
-  "testes": 616,
+  "testes": 617,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 512,
-   "linhas": 90292
+   "linhas": 90296
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,15 +424,15 @@
   },
   "src/services": {
    "arquivos": 112,
-   "linhas": 24846
+   "linhas": 24849
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 587,
-   "linhas": 73574
+   "arquivos": 588,
+   "linhas": 73619
   },
   "src/types": {
    "arquivos": 2,

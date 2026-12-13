@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4bccb251093c87b79737b0c78499ffa45e207fb4",
+  "sha": "1bbf68f1365eee3b779512a815dc0c447ae37a16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 23:11 UTC",
-  "files_total": 2340,
-  "code_files": 2200,
-  "code_lines": 369819
+  "generated_at": "2026-12-13 23:36 UTC",
+  "files_total": 2341,
+  "code_files": 2201,
+  "code_lines": 369871
  },
  "version": "1.3.2",
- "facts_hash": "ad51ab104b6b9814",
+ "facts_hash": "8a68536813688950",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 896,
-   ".tsx": 859,
+   ".tsx": 860,
    ".sql": 409,
    ".mjs": 28,
    ".py": 5,
@@ -59976,7 +59976,7 @@
   {
    "module": "src/components",
    "files": 512,
-   "lines": 90292,
+   "lines": 90296,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60761,7 +60761,7 @@
   {
    "module": "src/services",
    "files": 112,
-   "lines": 24846,
+   "lines": 24849,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61158,8 +61158,8 @@
   },
   {
    "module": "src/test",
-   "files": 587,
-   "lines": 73574,
+   "files": 588,
+   "lines": 73619,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61234,6 +61234,7 @@
     "src/test/atalhosPorPapelA18.test.tsx",
     "src/test/atalhosVoltar.test.tsx",
     "src/test/atividadePorCategoria.test.tsx",
+    "src/test/atribuicaoCargoSoAtivos.test.tsx",
     "src/test/atribuirQuest.test.tsx",
     "src/test/attendanceModuleRelogioVivo.test.tsx",
     "src/test/attendanceService.test.ts",
@@ -61287,8 +61288,7 @@
     "src/test/bossLeaderboard.simulation.test.ts",
     "src/test/bossReport.edgecases.test.ts",
     "src/test/bossReport.simulation.test.ts",
-    "src/test/bossWinRateGoalService.test.ts",
-    "src/test/bossWinRateGoals.simulation.test.ts"
+    "src/test/bossWinRateGoalService.test.ts"
    ]
   },
   {
@@ -97110,6 +97110,18 @@
    {
     "file": "src/test/atividadePorCategoria.test.tsx",
     "name": "a maior categoria ocupa a barra inteira"
+   },
+   {
+    "file": "src/test/atribuicaoCargoSoAtivos.test.tsx",
+    "name": "vinculo usuario-cargo so aceita cargo ativo"
+   },
+   {
+    "file": "src/test/atribuicaoCargoSoAtivos.test.tsx",
+    "name": "mostra o cargo ativo no seletor de atribuicao"
+   },
+   {
+    "file": "src/test/atribuicaoCargoSoAtivos.test.tsx",
+    "name": "avisa quando nenhum cargo esta ativo"
    },
    {
     "file": "src/test/atribuirQuest.test.tsx",
@@ -140965,6 +140977,7 @@
    "scripts/db-tests/segunda-leva.sql",
    "scripts/regras_negocio/generate.py",
    "scripts/supabase_snapshot/snapshot.py",
+   "src/services/ipWhitelistService.ts",
    "src/test/useLoginLockout.test.ts",
    "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/apiMetrics_test.ts",
@@ -159736,7 +159749,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 502,
+   "lines": 503,
    "exports": [
     "const PositionsManager"
    ],
@@ -160089,7 +160102,7 @@
   },
   "src/components/admin/positions/AssignmentsTab.tsx": {
    "path": "src/components/admin/positions/AssignmentsTab.tsx",
-   "lines": 115,
+   "lines": 118,
    "exports": [
     "function AssignmentsTab"
    ],
@@ -182201,7 +182214,7 @@
   },
   "src/services/ipWhitelistService.ts": {
    "path": "src/services/ipWhitelistService.ts",
-   "lines": 152,
+   "lines": 155,
    "exports": [
     "interface IpWhitelistEntry",
     "interface IpAccessLog",
@@ -182250,7 +182263,8 @@
      "params": "ip: string",
      "body": "// IPv4 pattern const ipv4Pattern = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/; // IPv6 pattern (simplified) const ipv6Pattern = /^(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}$|^::(?:[0-9a-fA-F]{1,4}:){0,6}[0-9a-fA-F]{1,4}$|^(?:[0-9a-fA-F]{1,4}:){1,7}:$/; // CIDR notation const cidrPattern = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\/(?:3[0-2]|[12]?[0-9])$/; return ipv4Pattern.test(ip) || ipv6Pattern …"
     }
-   ]
+   ],
+   "uses_service_role": true
   },
   "src/services/kudosService.ts": {
    "path": "src/services/kudosService.ts",
@@ -187503,7 +187517,7 @@
   },
   "src/test/acaoDestrutivaConfirma.test.tsx": {
    "path": "src/test/acaoDestrutivaConfirma.test.tsx",
-   "lines": 65,
+   "lines": 66,
    "is_test": true,
    "tests": [
     "exclusao de cargo pede confirmacao",
@@ -187945,6 +187959,16 @@
     "lista vazia mostra estado vazio em vez de card em branco",
     "todos os counts zerados não geram NaN na barra",
     "a maior categoria ocupa a barra inteira"
+   ]
+  },
+  "src/test/atribuicaoCargoSoAtivos.test.tsx": {
+   "path": "src/test/atribuicaoCargoSoAtivos.test.tsx",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "vinculo usuario-cargo so aceita cargo ativo",
+    "mostra o cargo ativo no seletor de atribuicao",
+    "avisa quando nenhum cargo esta ativo"
    ]
   },
   "src/test/atribuirQuest.test.tsx": {
@@ -189688,7 +189712,7 @@
   },
   "src/test/cargoDialogoTela.test.tsx": {
    "path": "src/test/cargoDialogoTela.test.tsx",
-   "lines": 58,
+   "lines": 59,
    "is_test": true,
    "tests": [
     "cadastro de cargo",
@@ -204618,10 +204642,25 @@
   }
  },
  "git": {
-  "sha": "4bccb251093c87b79737b0c78499ffa45e207fb4",
+  "sha": "1bbf68f1365eee3b779512a815dc0c447ae37a16",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1bbf68f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/positions/AssignmentsTab.tsx",
+     "src/services/ipWhitelistService.ts",
+     "src/test/acaoDestrutivaConfirma.test.tsx",
+     "src/test/atribuicaoCargoSoAtivos.test.tsx",
+     "src/test/cargoDialogoTela.test.tsx"
+    ]
+   },
    {
     "sha": "4bccb25",
     "date": "2026-12-13",
@@ -204975,34 +205014,19 @@
      "docs/estado/05-edge-functions.md",
      "docs/pendencias/15-backend-sem-ui.md"
     ]
-   },
-   {
-    "sha": "7faf957",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)",
-    "files": [
-     "src/pages/BurnRate.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/ReliabilitySLO.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/pendencias/_ordem.md",
+    5
+   ],
    [
     "docs/pendencias/15-backend-sem-ui.md",
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
-    4
-   ],
-   [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
-   ],
-   [
-    "src/pages/ErrorBudget.tsx",
     3
    ],
    [
@@ -205012,6 +205036,18 @@
    [
     "docs/estado/02-componentes.md",
     3
+   ],
+   [
+    "src/components/admin/PositionsManager.tsx",
+    2
+   ],
+   [
+    "src/test/acaoDestrutivaConfirma.test.tsx",
+    2
+   ],
+   [
+    "src/test/cargoDialogoTela.test.tsx",
+    2
    ],
    [
     "src/App.tsx",
@@ -205038,6 +205074,10 @@
     2
    ],
    [
+    "src/pages/ErrorBudget.tsx",
+    2
+   ],
+   [
     "docs/estado/03-hooks-services-lib.md",
     2
    ],
@@ -205056,18 +205096,6 @@
    [
     "src/vite-env.d.ts",
     2
-   ],
-   [
-    "src/components/admin/pdi/PlanDetailView.tsx",
-    1
-   ],
-   [
-    "src/hooks/useDevelopmentPlans.ts",
-    1
-   ],
-   [
-    "src/pages/CompetenciasAdmin.tsx",
-    1
    ]
   ]
  }

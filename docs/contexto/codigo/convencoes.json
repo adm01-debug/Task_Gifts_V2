@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (589)",
+   "co-localizado (*.test) (590)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)",
    "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)",
    "feat(missoes): tela de administracao das missoes de departamento (#866)",
    "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)",
-   "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)",
-   "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)"
+   "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 616,
+ "total": 617,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 604
+  "unit": 605
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 589
+   "arquivos": 590
   },
   {
    "padrao": "outro",
@@ -198,7 +198,7 @@
   {
    "arquivo": "src/test/acaoDestrutivaConfirma.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 66,
    "testa": [
     "src/components/admin/PositionsManager.tsx"
    ],
@@ -411,6 +411,15 @@
     "src/lib/barrasProporcionais.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/test/atribuicaoCargoSoAtivos.test.tsx",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/components/admin/positions/AssignmentsTab.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/test/atribuirQuest.test.tsx",
@@ -1184,7 +1193,7 @@
   {
    "arquivo": "src/test/cargoDialogoTela.test.tsx",
    "tipo": "unit",
-   "linhas": 58,
+   "linhas": 59,
    "testa": [
     "src/components/admin/PositionsManager.tsx"
    ],
@@ -5779,6 +5788,7 @@
   "src/components/admin/enps/ENPSSubComponents.tsx": 1,
   "src/components/admin/ninebox/BoxDetailView.tsx": 1,
   "src/components/admin/pdi/PlanDetailView.tsx": 1,
+  "src/components/admin/positions/AssignmentsTab.tsx": 1,
   "src/components/admin/positions/TaskExecutionTab.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/analytics/ActivityByTypeCard.tsx": 1,
