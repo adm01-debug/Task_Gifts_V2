@@ -43,15 +43,24 @@ type AvailabilityMap = Record<string, boolean>;
 // por `markEdgeUnavailable` — o piso não cria botão morto permanente.
 const VERIFIED_DEPLOYED = ["passkey-auth", "ai-coach"] as const;
 
+// Lista gerada no build a partir das pastas de `supabase/functions` (ver
+// `vite.config.ts`). E a fonte de verdade: o deploy publica todas elas, entao
+// uma funcao nova no repositorio passa a ser chamavel sem editar a env da
+// Vercel. `VITE_DEPLOYED_EDGE_FUNCTIONS` continua valendo para funcoes
+// publicadas fora deste repositorio (ex.: `verify-geo`).
+const EDGES_DO_REPOSITORIO: readonly string[] =
+  typeof __EDGES_DEPLOYADAS__ === "undefined" ? [] : __EDGES_DEPLOYADAS__;
+
 function getDeployedAllowlist(): Set<string> {
-  const raw = import.meta.env.VITE_DEPLOYED_EDGE_FUNCTIONS as string | undefined;
-  if (!raw) return new Set();
-  const allowlist = new Set(
-    raw
-      .split(",")
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean),
+  const allowlist = new Set<string>(
+    EDGES_DO_REPOSITORIO.map((fn) => fn.toLowerCase()),
   );
+  const raw = import.meta.env.VITE_DEPLOYED_EDGE_FUNCTIONS as string | undefined;
+  if (raw) {
+    for (const fn of raw.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)) {
+      allowlist.add(fn);
+    }
+  }
   for (const fn of VERIFIED_DEPLOYED) allowlist.add(fn);
   return allowlist;
 }

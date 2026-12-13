@@ -1,8 +1,22 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react-swc";
+import { readdirSync } from "node:fs";
 import path from "path";
 
+// Mesma lista que o `vite.config.ts` injeta no bundle: as pastas de
+// `supabase/functions` que o deploy publica. Sem ela, `isFunctionDeployed`
+// ficaria sem a fonte de verdade nos testes.
+const EDGES_DEPLOYADAS = readdirSync(path.resolve(__dirname, "supabase/functions"), {
+  withFileTypes: true,
+})
+  .filter((entrada) => entrada.isDirectory() && !entrada.name.startsWith("_"))
+  .map((entrada) => entrada.name)
+  .sort();
+
 export default defineConfig({
+  define: {
+    __EDGES_DEPLOYADAS__: JSON.stringify(EDGES_DEPLOYADAS),
+  },
   plugins: [react()],
   test: {
     environment: "jsdom",
