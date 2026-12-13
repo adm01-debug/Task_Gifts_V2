@@ -5,6 +5,7 @@ import { resolveClientIp } from "../_shared/clientIp.ts";
 import { withSentry, addBreadcrumb, captureException } from "../_shared/sentry.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
 import { DetectNewDeviceRequestSchema } from "../_shared/contracts/detect-new-device.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 
 serve(withSentry("detect-new-device", async (req, { requestId }) => {
   // Handle CORS preflight
@@ -163,7 +164,7 @@ serve(withSentry("detect-new-device", async (req, { requestId }) => {
             </div>
           `;
           
-          const emailResponse = await fetch("https://api.resend.com/emails", {
+          const emailResponse = await fetchComMetrica("https://api.resend.com/emails", {
             method: "POST",
             headers: {
               "Authorization": `Bearer ${resendApiKey}`,

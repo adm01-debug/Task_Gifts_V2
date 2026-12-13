@@ -4,6 +4,7 @@ import {
   aplicarLimiteDeTaxa,
   RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { withSentry, addBreadcrumb, captureException } from "../_shared/sentry.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
@@ -75,7 +76,7 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
 
     // If this is a suggestions request
     if (generateSuggestions) {
-      const suggestionsResponse = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      const suggestionsResponse = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
         headers: {
                 Authorization: `Bearer ${OPENROUTER_API_KEY}`,
@@ -154,7 +155,7 @@ serve(withSentry("ai-coach", async (req, { requestId }) => {
       }
     }
 
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const response = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
             Authorization: `Bearer ${OPENROUTER_API_KEY}`,

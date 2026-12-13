@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { parseJsonBody } from "../_shared/validation.ts";
 import { AiCourseBuilderRequestSchema } from "../_shared/contracts/ai-course-builder.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -124,7 +125,7 @@ CONTEÚDO:
 ${sourceText}
 """`;
 
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+  const res = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
         Authorization: `Bearer ${OPENROUTER_API_KEY}`,

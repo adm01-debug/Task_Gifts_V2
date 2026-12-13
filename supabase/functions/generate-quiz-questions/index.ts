@@ -4,6 +4,7 @@ import {
   aplicarLimiteDeTaxa,
   RATE_LIMITS
 } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { parseJsonBody } from "../_shared/validation.ts";
 import { GenerateQuizQuestionsRequestSchema } from "../_shared/contracts/generate-quiz-questions.ts";
@@ -132,7 +133,7 @@ Retorne APENAS um JSON válido no seguinte formato:
   ]
 }`;
 
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const response = await fetchComMetrica('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
             'Authorization': `Bearer ${OPENROUTER_API_KEY}`,

@@ -4,6 +4,7 @@ import { parseJsonBody } from "../_shared/validation.ts";
 import { RewardApprovalReviewRequestSchema } from "../_shared/contracts/reward-approval-review.ts";
 import { assessPurchaseRisk, applyAiAdjustment, type PurchaseRiskSignals } from "./risk.ts";
 import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
+import { fetchComMetrica } from "../_shared/apiMetrics.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -60,7 +61,7 @@ async function callAI(
   heuristic: ReturnType<typeof assessPurchaseRisk>,
 ): Promise<{ score_adjustment: number; summary: string; recommendation: string } | null> {
   try {
-    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const res = await fetchComMetrica("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
             Authorization: `Bearer ${OPENROUTER_API_KEY}`,
