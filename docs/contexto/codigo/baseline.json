@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e47e1603cc34f66d1ebae6314c93e6e9fc52a26",
+  "commit": "7faf9573980f9c85e791d2eee056fd551d63d81b",
   "branch": "main",
-  "data_commit": "2026-12-13T06:22:58-03:00",
+  "data_commit": "2026-12-13T06:30:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7faf957",
+    "data": "2026-12-13",
+    "assunto": "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)"
+   },
+   {
+    "sha": "fec2e32",
+    "data": "2026-12-13",
+    "assunto": "docs: veredito das 3 suspeitas de Admin/BI (#837)"
+   },
+   {
+    "sha": "197a22f",
+    "data": "2026-12-13",
+    "assunto": "fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)"
+   },
+   {
+    "sha": "a523e38",
+    "data": "2026-12-13",
+    "assunto": "feat(celebracao): premio do banner passa a ser creditado no servidor (#825)"
+   },
    {
     "sha": "5e47e16",
     "data": "2026-12-13",
@@ -111,33 +131,13 @@
     "sha": "e7d8481",
     "data": "2026-12-13",
     "assunto": "fix(ci): teto de warnings do lint sobe para 1823 (#813)"
-   },
-   {
-    "sha": "a8df017",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)"
-   },
-   {
-    "sha": "53329f2",
-    "data": "2026-12-12",
-    "assunto": "fix(desafio-semanal): duelo criado, apurado e premiado no servidor (#811)"
-   },
-   {
-    "sha": "d5230fd",
-    "data": "2026-12-12",
-    "assunto": "fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)"
-   },
-   {
-    "sha": "55fc649",
-    "data": "2026-12-12",
-    "assunto": "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)"
    }
   ],
-  "arquivos_mudados_7d": 2353,
+  "arquivos_mudados_7d": 2332,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 125
+    "mudancas": 124
    },
    {
     "pasta": "src/components/ui",
@@ -184,16 +184,16 @@
     "mudancas": 21
    },
    {
-    "pasta": "src/tests/unit",
-    "mudancas": 21
-   },
-   {
     "pasta": "src/components/prediction",
     "mudancas": 20
    },
    {
     "pasta": "src/components/quiz",
     "mudancas": 20
+   },
+   {
+    "pasta": "src/components/rbac",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -222,15 +222,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/services/profilesService.ts",
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 10
    },
    {
@@ -242,11 +234,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
-    "arquivo": "src/services/missionsService.ts",
+    "arquivo": "src/App.tsx",
     "mudancas": 9
    },
    {
@@ -266,15 +258,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/services/missionsService.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/services/profilesService.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/BIDashboard.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Checkins.tsx",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/components/admin/OrganizationSettings.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2295,
+  "arquivos_total": 2296,
   "arquivos_codigo": 1764,
-  "linhas_codigo": 307845,
+  "linhas_codigo": 308052,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 182,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 369,
+  "migrations": 370,
   "cron_jobs": 44,
   "testes": 608,
   "workflows": 7,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89318
+   "linhas": 89336
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 157,
-   "linhas": 17895
+   "linhas": 17916
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13609
+   "linhas": 13616
   },
   "src/lib": {
    "arquivos": 151,
@@ -420,11 +420,11 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27217
+   "linhas": 27237
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24212
+   "linhas": 24253
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 579,
-   "linhas": 72311
+   "linhas": 72411
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13553
+   "linhas": 13560
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

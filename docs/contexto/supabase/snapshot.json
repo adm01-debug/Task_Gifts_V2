@@ -55367,8 +55367,17 @@
       {
         "args": "p_celebration_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/celebrationsService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56448,9 +56457,13 @@
             {
               "file": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.add_coins",
@@ -56513,9 +56526,13 @@
             {
               "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.attendance_check_in",
@@ -62003,9 +62020,13 @@
             {
               "file": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",

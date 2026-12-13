@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e47e1603c` · branch `main` · 2026-12-13 09:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7faf957398` · branch `main` · 2026-12-13 09:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -56,7 +56,7 @@
 | `card_packs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `card_set_claims` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `card_trades` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `celebrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `celebrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `certifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `challenge_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `checkin_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -325,6 +325,9 @@ _nenhum item encontrado_
 | status | valor `absent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/AttendanceCalendar.tsx`<br>`escreve:src/components/AttendanceCalendar.tsx` |
 | status | valor `punctual` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/AttendanceCalendar.tsx` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAdminUsers.utils.ts` |
+| status | valor `creditado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCelebrations.ts`<br>`escreve:src/services/celebrationsService.ts` |
+| status | valor `ja_creditado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCelebrations.ts` |
+| status | valor `sem_premio` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCelebrations.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useNotifications.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/realtimeStatus.ts` |
 | status | valor `TIMED_OUT` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/realtimeStatus.ts` |

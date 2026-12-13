@@ -1190,11 +1190,11 @@
   {
    "arquivo": "src/test/celebracoesBannerDismissPersistente.test.tsx",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 103,
    "testa": [
     "src/components/CelebrationsBanner.tsx"
    ],
-   "casos": 2
+   "casos": 5
   },
   {
    "arquivo": "src/test/celebracoesTiposReais.test.tsx",
@@ -1217,12 +1217,12 @@
   {
    "arquivo": "src/test/celebrationsService.test.ts",
    "tipo": "unit",
-   "linhas": 282,
+   "linhas": 326,
    "testa": [
     "src/lib/diaLocal.ts",
     "src/services/celebrationsService.ts"
    ],
-   "casos": 26
+   "casos": 30
   },
   {
    "arquivo": "src/test/certificacaoEmitida.test.tsx",

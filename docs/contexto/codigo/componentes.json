@@ -2287,9 +2287,10 @@
     "CelebrationsBanner"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 166,
    "dominio": "components",
    "hooks_locais": [
+    "useAuth",
     "useCelebrations"
    ],
    "tabelas": [],
@@ -6602,7 +6603,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 322,
+   "usado_por": 323,
    "orfao": false
   },
   {
@@ -8029,7 +8030,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "orfao": false
   },
   {
@@ -8377,7 +8378,7 @@
     "BurnRate"
    ],
    "export_default": "BurnRate",
-   "linhas": 267,
+   "linhas": 271,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -8719,7 +8720,7 @@
     "ErrorBudget"
    ],
    "export_default": "ErrorBudget",
-   "linhas": 269,
+   "linhas": 276,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],
@@ -9356,7 +9357,7 @@
     "ReliabilitySLO"
    ],
    "export_default": "ReliabilitySLO",
-   "linhas": 288,
+   "linhas": 297,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

@@ -187,7 +187,9 @@
    "src/lib/notificationTypePrefs.ts"
   ],
   "src/components/CelebrationsBanner.tsx": [
+   "src/components/ui/button.tsx",
    "src/components/ui/close-button.tsx",
+   "src/hooks/useAuth.tsx",
    "src/hooks/useCelebrations.ts"
   ],
   "src/components/CertificationsPanel.tsx": [

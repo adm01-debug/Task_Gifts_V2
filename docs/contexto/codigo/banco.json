@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 369,
+ "migrations": 370,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -240,6 +240,7 @@
   "check_webhook_sla_and_alert",
   "chi_square_critical",
   "claim_card_set_reward",
+  "claim_celebration_reward",
   "claim_mission_reward",
   "claim_onboarding_step_reward",
   "claim_push_outbox",
@@ -8289,6 +8290,13 @@
      "default": "true",
      "ref": null
     },
+    "reward_granted_at": {
+     "tipo": "timestamp with time zone",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "title": {
      "tipo": "text",
      "nn": true,
@@ -8341,6 +8349,11 @@
    ],
    "indices": [
     {
+     "nome": "celebrations_user_tipo_dia_key",
+     "colunas": "user_id, celebration_type, celebration_date",
+     "unico": true
+    },
+    {
      "nome": "idx_celebrations_user_id",
      "colunas": "user_id",
      "unico": false
@@ -8359,6 +8372,7 @@
     "description": "string | null",
     "id": "string",
     "is_public": "boolean",
+    "reward_granted_at": "string | null",
     "title": "string",
     "user_id": "string",
     "xp_reward": "number",
@@ -34157,6 +34171,11 @@
   },
   {
    "nome": "claim_card_set_reward",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "claim_celebration_reward",
    "definida": true,
    "usada_em": 1
   },

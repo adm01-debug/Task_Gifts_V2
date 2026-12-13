@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1158,
- "arestas": 5385,
+ "arestas": 5387,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 325
+   "importado_por": 326
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 122
+   "importado_por": 123
   },
   {
    "arquivo": "src/services/loggingService.ts",

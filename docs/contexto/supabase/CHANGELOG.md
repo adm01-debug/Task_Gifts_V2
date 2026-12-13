@@ -2,12 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-13 09:55 UTC
+## 2026-12-13 09:57 UTC
 
 - **colunas** adicionado (1): `public.celebrations.reward_granted_at`
 - **edge functions** alterado (13): `admin-alerts`, `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `send-campaign-push`, `verify-ip`, `webhook-health-monitor`, `webhook-ping`
 - **functions** adicionado (1): `public.claim_celebration_reward(p_celebration_id uuid)`
-- **functions** alterado (2): `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`
+- **functions** alterado (3): `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.onboarding_step_rewards()`
 - **indexes** adicionado (1): `public.celebrations_user_tipo_dia_key`
 - **migrations** adicionado (1): `20261272000000_celebracao_upsert_e_premio_no_servidor`
 

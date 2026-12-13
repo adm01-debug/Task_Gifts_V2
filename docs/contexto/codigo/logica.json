@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13553,
+   "linhas": 13560,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -6110,15 +6110,18 @@
    "exports": [
     "Celebration",
     "CelebrationInsert",
+    "CelebrationRewardResult",
     "celebrationsService"
    ],
    "export_default": null,
-   "linhas": 201,
+   "linhas": 242,
    "tabelas": [
     "celebrations",
     "profiles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "claim_celebration_reward"
+   ],
    "edges": [],
    "env": [],
    "externos": [],

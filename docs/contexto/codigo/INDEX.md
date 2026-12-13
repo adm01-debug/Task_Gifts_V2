@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e47e1603cc34f66d1ebae6314c93e6e9fc52a26` (2026-12-13T06:22:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7faf9573980f9c85e791d2eee056fd551d63d81b` (2026-12-13T06:30:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1732), SQL (399), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1732), SQL (400), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2295 |
+| arquivos_total | 2296 |
 | arquivos_codigo | 1764 |
-| linhas_codigo | 307845 |
+| linhas_codigo | 308052 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 182 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 369 |
+| migrations | 370 |
 | cron_jobs | 44 |
 | testes | 608 |
 | workflows | 7 |
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14743 nós · 38879 arestas · 1100 comunidades · grafo do commit `5e47e160`
-- comunidades maiores: lucide-react (333), Button (300), badge.tsx (252), Shop.tsx (200), vitest (181), react (179), @tanstack/react-query (150), cn (113), mobile/index.ts (105), profilesService.ts (103), button.tsx (100), App.tsx (97)
+- 14754 nós · 38900 arestas · 1078 comunidades · grafo do commit `7faf9573`
+- comunidades maiores: vitest (253), badge.tsx (248), react (246), skeleton.tsx (236), card.tsx (217), CardHeader (206), client.ts (149), @tanstack/react-query (148), ref_node_fs (144), Mentoria.tsx (139), App.tsx (128), cn (127)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -313,18 +313,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/02-componentes.md (59)
 - docs/estado/03-hooks-services-lib.md (45)
 - docs/pendencias/_ordem.md (21)
-- src/integrations/supabase/types.ts (18)
+- src/integrations/supabase/types.ts (17)
 - docs/estado/09-validacao-e-errata.md (13)
 - docs/estado/06-integracoes.md (10)
-- package.json (10)
-- src/App.tsx (10)
-- src/services/profilesService.ts (10)
+- docs/pendencias/06-orfaos-frontend-etapa-164.md (10)
 - docs/estado/05-edge-functions.md (9)
 - docs/estado/07-infra-ci-testes.md (9)
-- docs/pendencias/06-orfaos-frontend-etapa-164.md (9)
-- src/services/missionsService.ts (9)
+- package.json (9)
+- src/App.tsx (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - docs/estado/08-migrations.md (8)
+- src/pages/Auth.tsx (8)
+- src/services/leaguesService.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -397,6 +397,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `7faf957` fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)
+- 2026-12-13 `fec2e32` docs: veredito das 3 suspeitas de Admin/BI (#837)
+- 2026-12-13 `197a22f` fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)
+- 2026-12-13 `a523e38` feat(celebracao): premio do banner passa a ser creditado no servidor (#825)
 - 2026-12-13 `5e47e16` fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)
 - 2026-12-13 `a26e675` docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)
 - 2026-12-13 `fca35da` feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)
@@ -408,10 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `09ccc6e` docs(pendencias): registra origem das refs contexto e vigia para nao reabrir varredura (#828)
 - 2026-12-13 `13b69a1` feat(rh): risco de desengajamento na preparacao do 1:1 (#824)
 - 2026-12-13 `50014bb` docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)
-- 2026-12-13 `9faacd0` fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)
-- 2026-12-13 `474a61f` docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)
-- 2026-12-13 `c7173a6` feat(guerra): seletor de departamentos mostra efetivo real (#819)
-- 2026-12-13 `729d32f` docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

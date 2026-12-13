@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e47e1603c` · branch `main` · 2026-12-13 09:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7faf957398` · branch `main` · 2026-12-13 09:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -997,7 +997,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `two_factor_confirm_setup` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
 | `two_factor_verify` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
 | `two_factor_disable` | não autenticado | `supabase/migrations/20261250000000_two_factor_no_servidor.sql` |
-| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
 | `accept_campaign_goal` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
 | `accept_campaign_goal` | campanha nao encontrada | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
 | `decline_campaign_goal` | nao autenticado | `supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql` |
@@ -1048,6 +1047,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `weekly_challenge_settle` | desafio inexistente | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 | `weekly_challenge_settle` | sem permissao | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 | `weekly_challenge_settle` | semana ainda em andamento | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql` |
+| `claim_celebration_reward` | sessao ausente | `supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1297,6 +1298,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `closed` | compara, escreve | `src/components/admin/SurveyCreator.tsx`<br>`src/components/admin/enps/ENPSSubComponents.tsx`<br>`src/components/auction/AuctionCard.tsx`<br>`src/lib/auctionAdmin.ts`<br>`src/services/pulseSurveysService.ts` |
 | `status` | `completed` | compara, escreve, filtra | `src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>`src/components/admin/pdi/PlanDetailView.tsx`<br>`src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>… +22 |
 | `status` | `confirmed` | filtra | `src/services/departmentWarAdminService.ts` |
+| `status` | `creditado` | compara, escreve | `src/hooks/useCelebrations.ts`<br>`src/services/celebrationsService.ts` |
 | `status` | `critical` | compara | `src/lib/luckyWheelPayoutHistory.ts`<br>`src/pages/ErrorBudget.tsx` |
 | `status` | `decided` | compara | `src/components/tournament/TournamentBracketView.tsx`<br>`src/pages/TournamentsPage.tsx` |
 | `status` | `declined` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/services/duelsService.ts` |
@@ -1320,6 +1322,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `invalid` | compara, escreve | `src/lib/campaignImport.ts` |
 | `status` | `invalidated` | compara, escreve | `supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
 | `status` | `investigating` | escreve | `src/services/wagerIntegrityReviewService.ts` |
+| `status` | `ja_creditado` | compara | `src/hooks/useCelebrations.ts` |
 | `status` | `late` | compara | `src/components/AttendanceCalendar.tsx`<br>`src/services/positionsService.ts` |
 | `status` | `locked` | compara | `src/components/trails/TrailCard.tsx`<br>`src/lib/predictionAdmin.ts`<br>`src/stories/gamification/Quests.stories.tsx` |
 | `status` | `network_error` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
@@ -1347,6 +1350,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `running` | compara, escreve, filtra | `src/hooks/useBossBattles.ts`<br>`src/hooks/useDepartmentWars.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/pages/BossBattlePage.tsx`<br>… +3 |
 | `status` | `scheduled` | escreve, filtra | `src/services/checkinsService.ts`<br>`src/services/continuousEngagementService.ts` |
 | `status` | `sealed` | compara, escreve | `src/components/cards/PackList.tsx`<br>`src/pages/CardAlbumPage.tsx`<br>`src/services/tradingCardsService.ts` |
+| `status` | `sem_premio` | compara | `src/hooks/useCelebrations.ts` |
 | `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
 | `status` | `settled` | compara | `src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/bossHistory.ts`<br>`src/lib/goalBetExposure.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetHistory.ts`<br>… +3 |
 | `status` | `skipped` | compara, escreve | `src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>`src/lib/pushOutbox.ts` |
@@ -2625,7 +2629,7 @@ _nenhum item encontrado_
   ```
 - **generateAnnualCelebrations(userId: string)** — `src/services/celebrationsService.ts`
   ```
-  const { data: profile } = await supabase .from("profiles") .select("display_name, birth_date, hire_date") .eq("id", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile'>[] = []; // `new Date("1990-05-10")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) => { const [, mes, dia] …
+  const { data: profile } = await supabase .from("profiles") .select("display_name, birth_date, hire_date") .eq("id", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile' | 'reward_granted_at'>[] = []; // `new Date("1990-05-10")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) = …
   ```
 - **calculateENPS(surveyId: string, minResponses = MIN_RESPONDENTS)** — `src/services/climateSurveyService.ts`
   ```
@@ -3888,6 +3892,8 @@ _nenhum item encontrado_
 | Falha na aplicação | `src/hooks/useCampaignImports.ts` |
 | Falha na reversão | `src/hooks/useCampaignImports.ts` |
 | Erro ao criar celebração | `src/hooks/useCelebrations.ts` |
+| Erro ao resgatar o prêmio | `src/hooks/useCelebrations.ts` |
+| Não foi possível resgatar o prêmio | `src/hooks/useCelebrations.ts` |
 | Erro ao emitir certificação | `src/hooks/useCertifications.ts` |
 | Erro ao renovar certificação | `src/hooks/useCertifications.ts` |
 | Erro ao agendar check-in | `src/hooks/useCheckins.ts` |
@@ -3941,9 +3947,7 @@ _nenhum item encontrado_
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
 | Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
 | Erro ao criar pesquisa | `src/hooks/usePulseSurveys.ts` |
-| Erro ao enviar resposta | `src/hooks/usePulseSurveys.ts` |
-| Erro ao excluir pesquisa | `src/hooks/usePulseSurveys.ts` |
-| … +257 linhas — lista completa em `context.json` | |
+| … +259 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4019,7 +4023,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (5957 testes em 591 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5966 testes em 591 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4042,6 +4046,7 @@ _nenhum item encontrado_
 | `src/test/avatarService.test.ts` | 38 | avatarService.getAllItems · lista só itens ativos, por categoria e raridade · sem itens devolve [] · erro propaga … |
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
+| `src/test/celebrationsService.test.ts` | 36 | celebrationsService — consultas · celebrações de hoje filtram pela data local e por serem públicas · celebrações de hoje vêm da mais recente para a mais antiga · traz o perfil do homenageado junto … |
 | `src/test/nr1RiskService.test.ts` | 35 | riskGrade · aplica a matriz probabilidade x severidade · clima perfeito zera o grau · prende o score no intervalo 0 a 10 … |
 | `src/test/quizQuestionsService.test.ts` | 34 | quizQuestionsService · getQuestions aplica todos os filtros recebidos · getQuestions sem filtro não aplica eq · getQuestions respeita is_active false (não trata como ausência) … |
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
@@ -4051,7 +4056,6 @@ _nenhum item encontrado_
 | `src/test/continuousEngagementService.test.ts` | 32 | normalizeAnswer · slider usa a própria nota de 0 a 10 · slider fora da faixa é preso · estrelas vão de 1 a 5 para 2 a 10 … |
 | `src/test/permissionsService.test.ts` | 32 | permissionsService — catálogo · ordena permissões por módulo e nome · filtra por módulo · lista vazia devolve [] e erro propaga com log … |
 | `src/test/predictionMarketService.test.ts` | 32 | predictionMarketService — leitura · list ordena as opções por sort_order · list tolera mercado sem options · list devolve [] com data null … |
-| `src/test/celebrationsService.test.ts` | 31 | celebrationsService — consultas · celebrações de hoje filtram pela data local e por serem públicas · celebrações de hoje vêm da mais recente para a mais antiga · traz o perfil do homenageado junto … |
 | `src/test/engagementDiagnostics.simulation.test.ts` | 31 | scoreZone — invariantes de classificação · nunca lança e sempre devolve zona conhecida, mesmo com entrada hostil · é monotônica não-decrescente ao longo de 0..10 em 1001 passos · valores não finitos caem sempre em neutro (nunca em crítico falso) … |
 | `src/test/twoFactorService.test.ts` | 31 | twoFactorService.getSettings · lê o estado pela RPC do servidor, sem tocar na tabela · sem configuração devolve null · erro propaga com registro … |
 | `src/test/wagerMonthlyExposure.test.ts` | 31 | monthKeyOf · extrai o mês de uma data ISO · rejeita datas inválidas ou vazias · aceita timestamp completo … |
@@ -4269,6 +4273,7 @@ _nenhum item encontrado_
 | `src/test/botoesDeIconeNomeados.test.tsx` | 7 | fechar de dialogs e sheets · Dialog expõe botão com nome  · Sheet expõe botão com nome  · sem  … |
 | `src/test/cardPackNotifications.simulation.test.ts` | 7 | notificação de pacote de cartas · gera payload válido para toda origem e tamanho 1..20 (120 cenários) · chave de dedupe é única por pacote (1000 cenários) · mesmo pacote sempre produz a mesma chave (determinismo) … |
 | `src/test/cardsEconomiaEEngajamento.test.tsx` | 7 | SinalDeEngajamento · mostra pontuacao, tendencia e sugestoes do motor puro · nao renderiza lista vazia quando nao ha sugestao · SaudeDaEconomia … |
+| `src/test/celebracoesBannerDismissPersistente.test.tsx` | 7 | CelebrationsBanner - dismiss persistente · some apos o X e nao reaparece num novo mount (reload simulado) · volta a aparecer quando o registro persistido e de outro dia · CelebrationsBanner - resgate do premio … |
 | `src/test/executiveService.test.ts` | 7 | executiveService · getMetrics devolve o objeto da RPC · getMetrics propaga e registra erro · getMonthlyTrends devolve a lista e tolera data null … |
 | `src/test/feedAcoes93.test.ts` | 7 | Ações do feed alcançáveis no toque e no teclado (etapa 93) · o item do feed usa as reações persistidas, não botões decorativos · comentar abre os comentários da atividade, com a contagem real · não sobrou botão de curtir com estado local que não gravava nada … |
 | `src/test/goalBetCountdown.test.ts` | 7 | computeGoalBetCountdown · ignora mercados que não estão abertos · marca como fechado quando o prazo já passou · classifica urgência por faixas … |
@@ -4322,7 +4327,6 @@ _nenhum item encontrado_
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
 | `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
 | `src/test/predictionOddsHistory.simulation.test.ts` | 6 | histórico de cotações — simulação massiva · preserva conservação do pote, normalização e coerência dos multiplicadores · é determinístico e imune à ordem de chegada das linhas · descarta linhas órfãs sem corromper a série … |
-| `src/test/prefetchPorIntencao.test.ts` | 6 | pre-carregamento por intencao (etapa 62) · o mapa cobre todas as rotas com chunk e aponta para paginas existentes · a sidebar e as barras mobile disparam prefetch no hover/foco/touch · o App pre-carrega as rotas mais usadas em ociosidade … |
 | … +291 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -4684,4 +4688,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +194 linhas — lista completa em `context.json` | |
+| … +195 linhas — lista completa em `context.json` | |

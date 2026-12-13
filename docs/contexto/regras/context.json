@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5e47e1603cc34f66d1ebae6314c93e6e9fc52a26",
+  "sha": "7faf9573980f9c85e791d2eee056fd551d63d81b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 09:46 UTC",
-  "files_total": 2308,
-  "code_files": 2169,
-  "code_lines": 364116
+  "generated_at": "2026-12-13 09:58 UTC",
+  "files_total": 2309,
+  "code_files": 2170,
+  "code_lines": 364596
  },
  "version": "1.3.2",
- "facts_hash": "08d7d059ec725641",
+ "facts_hash": "5544d44e7e78adbb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 887,
    ".tsx": 847,
-   ".sql": 399,
+   ".sql": 400,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -5311,6 +5311,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql"
+     },
+     {
+      "name": "reward_granted_at",
+      "type": "timestamp with time zone",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
      }
     ],
     "constraints": [
@@ -32128,7 +32135,7 @@
     "args": "p_kind text, p_source_id text",
     "returns": "TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
@@ -32140,6 +32147,7 @@
      "attendance_records",
      "attendance_settings",
      "campaign_participants",
+     "celebrations",
      "custom_quests",
      "department_missions",
      "direct_duels",
@@ -33367,6 +33375,24 @@
     "raises": [],
     "tables": [
      "weekly_challenges"
+    ]
+   },
+   "claim_celebration_reward": {
+    "args": "p_celebration_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_linha public.celebrations; v_xp integer; v_coins integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao ausente' USING ERRCODE = '28000'; END IF; UPDATE public.celebrations c SET reward_granted_at = now() WHERE c.id = p_celebration_id AND c.user_id = v_user AND c.celebration_date = CURRENT_DATE AND c.reward_granted_at IS NULL RETURNING * INTO v_linha; IF v_linha.id IS NULL THEN SELECT * INTO v_linha FROM public.celebrations WHERE id = p_celebration_id; IF v_linha.id IS NULL THEN RETURN jsonb_build_object('status', 'nao_encontrada'); END IF; IF v_linha.user_id <> v_user THEN RETURN jsonb_build_object('status', 'nao_e_sua'); END IF; IF v_linha.celebr …",
+    "raises": [
+     "sessao ausente"
+    ],
+    "tables": [
+     "celebrations",
+     "economy_reward_source",
+     "v_linha",
+     "v_xp"
     ]
    },
    "Args": {
@@ -38189,6 +38215,14 @@
     "unique": false,
     "where": "WHERE credit = 'xp'",
     "src": "supabase/migrations/20261242000000_liga_xp_semanal_no_servidor.sql"
+   },
+   {
+    "name": "celebrations_user_tipo_dia_key",
+    "table": "celebrations",
+    "columns": "user_id, celebration_type, celebration_date",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
    }
   ],
   "cron_jobs": [
@@ -38799,6 +38833,7 @@
    "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql",
    "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
    "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+   "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50417,6 +50452,30 @@
     "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_celebration_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_celebration_reward",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "economy_reward_source",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -51612,11 +51671,6 @@
     "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
    },
    {
-    "function": "economy_reward_source",
-    "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
-   },
-   {
     "function": "accept_campaign_goal",
     "msg": "nao autenticado",
     "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
@@ -51865,6 +51919,16 @@
     "function": "weekly_challenge_settle",
     "msg": "semana ainda em andamento",
     "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "economy_reward_source",
+    "msg": "evento de economia desconhecido: %",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "function": "claim_celebration_reward",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -53773,6 +53837,7 @@
      "add_league_weekly_xp",
      "add_xp",
      "advance_mission",
+     "claim_celebration_reward",
      "claim_mission_reward",
      "claim_seasonal_reward",
      "complete_quest_assignment",
@@ -59210,7 +59275,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89318,
+   "lines": 89336,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59450,7 +59515,7 @@
   {
    "module": "src/hooks",
    "files": 157,
-   "lines": 17895,
+   "lines": 17916,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -59639,7 +59704,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13609,
+   "lines": 13616,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -59823,7 +59888,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27217,
+   "lines": 27237,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -59995,7 +60060,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24212,
+   "lines": 24253,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60190,7 +60255,7 @@
     "bossWinRateGoalService.ts: BossWinRateGoal, BossWinRateGoalPayload, bossWinRateGoalService",
     "campaignImportService.ts: CampaignImport, CampaignImportRow, CampaignUserResult, campaignImportService",
     "campaignTeamsService.ts: CampaignTeam, CampaignTeamMember, CampaignTeamInsert, TeamSplitResult, TeamSplitRevertResult, TeamSplitBatch",
-    "celebrationsService.ts: Celebration, CelebrationInsert, celebrationsService",
+    "celebrationsService.ts: Celebration, CelebrationRewardResult, CelebrationInsert, celebrationsService",
     "certificationsService.ts: Certification, UserCertification, CertificateVerification, certificationsService",
     "checkinsService.ts: CheckinTemplate, CheckinQuestion, Checkin, ActionItem, CheckinInsert, checkinsService",
     "churnPredictionService.ts: ChurnPrediction, ChurnPredictionSummary, ChurnPredictionResponse, churnPredictionService",
@@ -60391,7 +60456,7 @@
   {
    "module": "src/test",
    "files": 579,
-   "lines": 72311,
+   "lines": 72411,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60751,8 +60816,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 369,
-   "lines": 50443,
+   "files": 370,
+   "lines": 50716,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64374,6 +64439,9 @@
    ],
    "claim_card_set_reward": [
     "src/services/tradingCardsService.ts"
+   ],
+   "claim_celebration_reward": [
+    "src/services/celebrationsService.ts"
    ],
    "claim_mission_reward": [
     "src/services/missionsService.ts"
@@ -68868,6 +68936,14 @@
     "msg": "Erro ao criar celebração"
    },
    {
+    "file": "src/hooks/useCelebrations.ts",
+    "msg": "Erro ao resgatar o prêmio"
+   },
+   {
+    "file": "src/hooks/useCelebrations.ts",
+    "msg": "Não foi possível resgatar o prêmio"
+   },
+   {
     "file": "src/hooks/useCertifications.ts",
     "msg": "Erro ao emitir certificação"
    },
@@ -71762,6 +71838,10 @@
    {
     "file": "src/services/campaignTeamsService.ts",
     "text": "apenas uma equipe por campanha — por isso usamos upsert com esse conflito."
+   },
+   {
+    "file": "src/services/celebrationsService.ts",
+    "text": "O premio do banner (\"+50 XP . +25 Coins\") era apenas decorativo: o valor"
    },
    {
     "file": "src/services/certificationsService.ts",
@@ -87735,6 +87815,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useCelebrations.ts",
+    "field": "status",
+    "value": "creditado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useCelebrations.ts",
+    "field": "status",
+    "value": "ja_creditado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useCelebrations.ts",
+    "field": "status",
+    "value": "sem_premio",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useDepartmentWars.ts",
     "field": "status",
     "value": "running",
@@ -89989,6 +90087,12 @@
     "field": "status",
     "value": "applied",
     "kind": "filtra"
+   },
+   {
+    "file": "src/services/celebrationsService.ts",
+    "field": "status",
+    "value": "creditado",
+    "kind": "escreve"
    },
    {
     "file": "src/services/certificationsService.ts",
@@ -92804,7 +92908,7 @@
     "file": "src/services/celebrationsService.ts",
     "name": "generateAnnualCelebrations",
     "params": "userId: string",
-    "body": "const { data: profile } = await supabase .from(\"profiles\") .select(\"display_name, birth_date, hire_date\") .eq(\"id\", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile'>[] = []; // `new Date(\"1990-05-10\")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) => { const [, mes, dia] …"
+    "body": "const { data: profile } = await supabase .from(\"profiles\") .select(\"display_name, birth_date, hire_date\") .eq(\"id\", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile' | 'reward_granted_at'>[] = []; // `new Date(\"1990-05-10\")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) = …"
    },
    {
     "file": "src/services/climateSurveyService.ts",
@@ -99815,6 +99919,22 @@
     "name": "volta a aparecer quando o registro persistido e de outro dia"
    },
    {
+    "file": "src/test/celebracoesBannerDismissPersistente.test.tsx",
+    "name": "CelebrationsBanner - resgate do premio"
+   },
+   {
+    "file": "src/test/celebracoesBannerDismissPersistente.test.tsx",
+    "name": "mostra o botao so para o dono da celebracao e chama o resgate"
+   },
+   {
+    "file": "src/test/celebracoesBannerDismissPersistente.test.tsx",
+    "name": "quando o premio ja foi pago mostra o aviso e nao deixa resgatar de novo"
+   },
+   {
+    "file": "src/test/celebracoesBannerDismissPersistente.test.tsx",
+    "name": "nao oferece resgate na celebracao de outra pessoa"
+   },
+   {
     "file": "src/test/celebracoesTiposReais.test.tsx",
     "name": "gerenciador de celebracoes com os tipos reais"
    },
@@ -99957,6 +100077,26 @@
    {
     "file": "src/test/celebrationsService.test.ts",
     "name": "tipo desconhecido cai no ícone genérico"
+   },
+   {
+    "file": "src/test/celebrationsService.test.ts",
+    "name": "celebrationsService ? premio da celebracao"
+   },
+   {
+    "file": "src/test/celebrationsService.test.ts",
+    "name": "propaga o erro do upsert em vez de falhar em silencio"
+   },
+   {
+    "file": "src/test/celebrationsService.test.ts",
+    "name": "resgate chama a RPC com o id e devolve o valor canonico do servidor"
+   },
+   {
+    "file": "src/test/celebrationsService.test.ts",
+    "name": "status sem premio vem sem numeros inventados"
+   },
+   {
+    "file": "src/test/celebrationsService.test.ts",
+    "name": "erro da RPC vira excecao para a tela avisar"
    },
    {
     "file": "src/test/certificacaoEmitida.test.tsx",
@@ -130113,7 +130253,7 @@
     "args": "p_kind text, p_source_id text",
     "returns": "TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
     "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
@@ -130125,6 +130265,7 @@
      "attendance_records",
      "attendance_settings",
      "campaign_participants",
+     "celebrations",
      "custom_quests",
      "department_missions",
      "direct_duels",
@@ -131352,6 +131493,24 @@
     "raises": [],
     "tables": [
      "weekly_challenges"
+    ]
+   },
+   "claim_celebration_reward": {
+    "args": "p_celebration_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_linha public.celebrations; v_xp integer; v_coins integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao ausente' USING ERRCODE = '28000'; END IF; UPDATE public.celebrations c SET reward_granted_at = now() WHERE c.id = p_celebration_id AND c.user_id = v_user AND c.celebration_date = CURRENT_DATE AND c.reward_granted_at IS NULL RETURNING * INTO v_linha; IF v_linha.id IS NULL THEN SELECT * INTO v_linha FROM public.celebrations WHERE id = p_celebration_id; IF v_linha.id IS NULL THEN RETURN jsonb_build_object('status', 'nao_encontrada'); END IF; IF v_linha.user_id <> v_user THEN RETURN jsonb_build_object('status', 'nao_e_sua'); END IF; IF v_linha.celebr …",
+    "raises": [
+     "sessao ausente"
+    ],
+    "tables": [
+     "celebrations",
+     "economy_reward_source",
+     "v_linha",
+     "v_xp"
     ]
    },
    "Args": {
@@ -132857,11 +133016,6 @@
     "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
    },
    {
-    "function": "economy_reward_source",
-    "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
-   },
-   {
     "function": "accept_campaign_goal",
     "msg": "nao autenticado",
     "src": "supabase/migrations/20261255000000_campanha_e_mentoria_no_servidor.sql"
@@ -133110,6 +133264,16 @@
     "function": "weekly_challenge_settle",
     "msg": "semana ainda em andamento",
     "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   },
+   {
+    "function": "economy_reward_source",
+    "msg": "evento de economia desconhecido: %",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "function": "claim_celebration_reward",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -135110,6 +135274,16 @@
       "escreve:src/pages/DepartmentWarPage.tsx",
       "escreve:src/services/bossBattleService.ts",
       "filtra:src/services/bossBattleService.ts"
+     ],
+     "creditado": [
+      "compara:src/hooks/useCelebrations.ts",
+      "escreve:src/services/celebrationsService.ts"
+     ],
+     "ja_creditado": [
+      "compara:src/hooks/useCelebrations.ts"
+     ],
+     "sem_premio": [
+      "compara:src/hooks/useCelebrations.ts"
      ],
      "SUBSCRIBED": [
       "compara:src/hooks/useNotifications.ts"
@@ -139387,7 +139561,8 @@
    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
    "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
    "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
-   "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
+   "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
+   "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -139447,6 +139622,7 @@
    "check_stale_cron_jobs",
    "check_webhook_sla_and_alert",
    "claim_card_set_reward",
+   "claim_celebration_reward",
    "claim_mission_reward",
    "claim_onboarding_step_reward",
    "claim_push_outbox",
@@ -151085,6 +151261,30 @@
     "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_celebration_reward",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_celebration_reward",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "economy_reward_source",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -152527,6 +152727,28 @@
     "msg": "valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useAdminUsers.utils.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `creditado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useCelebrations.ts",
+     "escreve:src/services/celebrationsService.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `ja_creditado` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useCelebrations.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `sem_premio` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useCelebrations.ts"
     ]
    },
    {
@@ -155701,7 +155923,7 @@
   },
   "src/components/CelebrationsBanner.tsx": {
    "path": "src/components/CelebrationsBanner.tsx",
-   "lines": 148,
+   "lines": 166,
    "exports": [
     "function CelebrationsBanner"
    ],
@@ -164732,12 +164954,31 @@
   },
   "src/hooks/useCelebrations.ts": {
    "path": "src/hooks/useCelebrations.ts",
-   "lines": 65,
+   "lines": 86,
    "exports": [
     "function useCelebrations"
    ],
    "errors": [
-    "Erro ao criar celebração"
+    "Erro ao criar celebração",
+    "Erro ao resgatar o prêmio",
+    "Não foi possível resgatar o prêmio"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "creditado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ja_creditado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sem_premio",
+     "kind": "compara"
+    }
    ],
    "hooks": [
     "useCelebrations"
@@ -167784,7 +168025,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13553,
+   "lines": 13560,
    "exports": [
     "type Json",
     "type Database",
@@ -174084,7 +174325,7 @@
   },
   "src/pages/BurnRate.tsx": {
    "path": "src/pages/BurnRate.tsx",
-   "lines": 267,
+   "lines": 271,
    "exports": [
     "function BurnRate"
    ],
@@ -174514,7 +174755,7 @@
   },
   "src/pages/ErrorBudget.tsx": {
    "path": "src/pages/ErrorBudget.tsx",
-   "lines": 269,
+   "lines": 276,
    "exports": [
     "function ErrorBudget"
    ],
@@ -175436,7 +175677,7 @@
   },
   "src/pages/ReliabilitySLO.tsx": {
    "path": "src/pages/ReliabilitySLO.tsx",
-   "lines": 288,
+   "lines": 297,
    "exports": [
     "function ReliabilitySLO"
    ]
@@ -177544,9 +177785,10 @@
   },
   "src/services/celebrationsService.ts": {
    "path": "src/services/celebrationsService.ts",
-   "lines": 201,
+   "lines": 242,
    "exports": [
     "interface Celebration",
+    "interface CelebrationRewardResult",
     "interface CelebrationInsert",
     "const celebrationsService"
    ],
@@ -177593,14 +177835,27 @@
      "id"
     ]
    },
+   "rpc": [
+    "claim_celebration_reward"
+   ],
    "errors": [
     "Sessão expirada. Entre novamente para continuar."
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "creditado",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "O premio do banner (\"+50 XP . +25 Coins\") era apenas decorativo: o valor"
    ],
    "calc_fns": [
     {
      "name": "generateAnnualCelebrations",
      "params": "userId: string",
-     "body": "const { data: profile } = await supabase .from(\"profiles\") .select(\"display_name, birth_date, hire_date\") .eq(\"id\", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile'>[] = []; // `new Date(\"1990-05-10\")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) => { const [, mes, dia] …"
+     "body": "const { data: profile } = await supabase .from(\"profiles\") .select(\"display_name, birth_date, hire_date\") .eq(\"id\", userId) .maybeSingle(); if (!profile) return; const currentYear = new Date().getFullYear(); const celebrations: Omit<Celebration, 'id' | 'created_at' | 'profile' | 'reward_granted_at'>[] = []; // `new Date(\"1990-05-10\")` é meia-noite UTC; `toISOString()` devolveria o // dia anterior no fuso de Brasília. `diaLocal` formata o calendário local. const aniversarioNoAno = (iso: string) = …"
     }
    ]
   },
@@ -187129,12 +187384,16 @@
   },
   "src/test/celebracoesBannerDismissPersistente.test.tsx": {
    "path": "src/test/celebracoesBannerDismissPersistente.test.tsx",
-   "lines": 47,
+   "lines": 103,
    "is_test": true,
    "tests": [
     "CelebrationsBanner - dismiss persistente",
     "some apos o X e nao reaparece num novo mount (reload simulado)",
-    "volta a aparecer quando o registro persistido e de outro dia"
+    "volta a aparecer quando o registro persistido e de outro dia",
+    "CelebrationsBanner - resgate do premio",
+    "mostra o botao so para o dono da celebracao e chama o resgate",
+    "quando o premio ja foi pago mostra o aviso e nao deixa resgatar de novo",
+    "nao oferece resgate na celebracao de outra pessoa"
    ]
   },
   "src/test/celebracoesTiposReais.test.tsx": {
@@ -187158,7 +187417,7 @@
   },
   "src/test/celebrationsService.test.ts": {
    "path": "src/test/celebrationsService.test.ts",
-   "lines": 282,
+   "lines": 326,
    "is_test": true,
    "tests": [
     "celebrationsService — consultas",
@@ -187191,7 +187450,12 @@
     "perfil sem datas não gera nada",
     "celebrationsService.getCelebrationIcon",
     "%s usa %s",
-    "tipo desconhecido cai no ícone genérico"
+    "tipo desconhecido cai no ícone genérico",
+    "celebrationsService ? premio da celebracao",
+    "propaga o erro do upsert em vez de falhar em silencio",
+    "resgate chama a RPC com o id e devolve o valor canonico do servidor",
+    "status sem premio vem sem numeros inventados",
+    "erro da RPC vira excecao para a tela avisar"
    ]
   },
   "src/test/certificacaoEmitida.test.tsx": {
@@ -201741,6 +202005,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql": {
+   "path": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+   "lines": 273,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -201858,10 +202127,55 @@
   }
  },
  "git": {
-  "sha": "5e47e1603cc34f66d1ebae6314c93e6e9fc52a26",
+  "sha": "7faf9573980f9c85e791d2eee056fd551d63d81b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7faf957",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)",
+    "files": [
+     "src/pages/BurnRate.tsx",
+     "src/pages/ErrorBudget.tsx",
+     "src/pages/ReliabilitySLO.tsx"
+    ]
+   },
+   {
+    "sha": "fec2e32",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs: veredito das 3 suspeitas de Admin/BI (#837)",
+    "files": [
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "docs/pendencias/15-backend-sem-ui.md"
+    ]
+   },
+   {
+    "sha": "197a22f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)",
+    "files": [
+     ".github/workflows/deploy-edge-functions.yml"
+    ]
+   },
+   {
+    "sha": "a523e38",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(celebracao): premio do banner passa a ser creditado no servidor (#825)",
+    "files": [
+     "src/components/CelebrationsBanner.tsx",
+     "src/hooks/useCelebrations.ts",
+     "src/integrations/supabase/types.ts",
+     "src/services/celebrationsService.ts",
+     "src/test/celebracoesBannerDismissPersistente.test.tsx",
+     "src/test/celebrationsService.test.ts",
+     "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+    ]
+   },
    {
     "sha": "5e47e16",
     "date": "2026-12-13",
@@ -202145,89 +202459,35 @@
      "src/test/pontoNoServidor.test.ts",
      "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
     ]
-   },
-   {
-    "sha": "a08eb02",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)",
-    "files": [
-     "docs/pendencias/09-gabarito-do-quiz-fechado.md",
-     "docs/pendencias/_ordem.md",
-     "src/components/quiz/MagicCardQuiz.tsx",
-     "src/components/quiz/MillionaireQuiz.tsx",
-     "src/hooks/useQuizStats.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/quizQuestionsService.ts",
-     "src/services/quizStatsService.ts",
-     "src/test/quizQuestionsService.test.ts",
-     "src/test/quizStatsService.test.ts",
-     "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql"
-    ]
-   },
-   {
-    "sha": "56d4fd6",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "src/test/acessoNegadoRecuperacao.test.tsx"
-    ]
-   },
-   {
-    "sha": "3a608fc",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "src/hooks/useAuth.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/services/engagementReportsService.ts",
-     "src/test/engagementReportsService.test.ts",
-     "src/test/registrarMeuAcesso.test.ts",
-     "src/test/useAuth.test.tsx",
-     "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql"
-    ]
-   },
-   {
-    "sha": "9a613a9",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)",
-    "files": [
-     "scripts/db-tests/README.md",
-     "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
-     "scripts/db-tests/leitura-de-dados-de-usuario.sql",
-     "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    10
+    9
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    5
+    4
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
-    4
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
+    3
    ],
    [
     "docs/estado/02-componentes.md",
     3
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "docs/pendencias/15-backend-sem-ui.md",
+    2
+   ],
+   [
+    "docs/estado/09-validacao-e-errata.md",
     2
    ],
    [
@@ -202243,47 +202503,43 @@
     2
    ],
    [
-    "docs/pendencias/09-gabarito-do-quiz-fechado.md",
-    2
-   ],
-   [
-    "src/components/quiz/MillionaireQuiz.tsx",
-    2
-   ],
-   [
-    "src/services/quizStatsService.ts",
-    2
-   ],
-   [
-    "src/test/quizStatsService.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    "src/pages/BurnRate.tsx",
     1
    ],
    [
-    "supabase/functions/admin-alerts/index.ts",
+    "src/pages/ErrorBudget.tsx",
     1
    ],
    [
-    "supabase/functions/reward-approval-review/index.ts",
+    "src/pages/ReliabilitySLO.tsx",
     1
    ],
    [
-    "supabase/functions/send-campaign-push/index.ts",
+    ".github/workflows/deploy-edge-functions.yml",
     1
    ],
    [
-    "supabase/functions/verify-ip/index.ts",
+    "src/components/CelebrationsBanner.tsx",
     1
    ],
    [
-    "supabase/functions/webhook-ping/index.ts",
+    "src/hooks/useCelebrations.ts",
     1
    ],
    [
-    "docs/estado/10-verificacao-ao-vivo-2026-12-13.md",
+    "src/services/celebrationsService.ts",
+    1
+   ],
+   [
+    "src/test/celebracoesBannerDismissPersistente.test.tsx",
+    1
+   ],
+   [
+    "src/test/celebrationsService.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
     1
    ]
   ]

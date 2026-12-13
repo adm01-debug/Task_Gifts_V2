@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)",
-   "docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)",
-   "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)",
-   "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)",
-   "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)"
+   "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)",
+   "docs: veredito das 3 suspeitas de Admin/BI (#837)",
+   "fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)",
+   "feat(celebracao): premio do banner passa a ser creditado no servidor (#825)",
+   "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1177,12 +1177,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
     "src/components/ActivityHeatmap.tsx",
     "src/components/ActivityReactions.tsx",
+    "src/components/CelebrationsBanner.tsx",
     "src/components/CommandPalette.tsx",
     "src/components/CompetencyRadar.tsx",
     "src/components/GlobalSearch.tsx",
@@ -1207,8 +1208,7 @@
     "src/components/campaigns/MyCampaignBadgeCard.tsx",
     "src/components/dashboard/DashboardHeader.tsx",
     "src/components/feedback/FeedbackRequestForm.tsx",
-    "src/components/feedback/FeedbackSummaryCard.tsx",
-    "src/components/lms/ModuleViewer.tsx"
+    "src/components/feedback/FeedbackSummaryCard.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -1508,7 +1508,7 @@
    "hooks_exportados": [
     "useCelebrations"
    ],
-   "linhas": 65,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
