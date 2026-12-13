@@ -59,7 +59,8 @@ async function gabaritoDasQuestoes(questionIds: string[]): Promise<Record<string
   if (error) return {};
 
   const flags: Record<string, boolean> = {};
-  (Array.isArray(data) ? data : []).forEach((o: any) => {
+  const linhas = (Array.isArray(data) ? data : []) as { id?: string; is_correct?: boolean }[];
+  linhas.forEach((o) => {
     if (o?.id) flags[o.id] = o.is_correct === true;
   });
   return flags;
