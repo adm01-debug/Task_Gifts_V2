@@ -33,7 +33,11 @@ Método: leitura integral de todos os `index.ts` e de `_shared/*`; `grep` de cad
 
 ---
 
-## Tabela — 36 Edge Functions
+## Tabela histórica — 35 Edge Functions medidas em 2026-11-08
+
+> **Estado atual, revalidado em 2026-12-13:** o repositório e a produção têm **22 edge functions** (`admin-alerts`, `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-device-revoked`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `send-campaign-push`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`).
+> As **15 linhas abaixo não existem mais** — foram podadas na PR #54 (commit `e1b0f368d`, "poda 21 edge functions mortas + mitiga 4 vulnerabilidades") e a poda refletiu em produção: `birthday-celebrations`, `bitrix24-api`, `bitrix24-oauth`, `bitrix24-webhook`, `checkin-reminders`, `cleanup-old-security-logs`, `cleanup-rate-limit-logs`, `external-api`, `external-db-bridge`, `send-email-digest`, `send-email-notifications`, `send-rate-limit-alert`, `survey-reminders`, `verify-geo`, `weekly-league-processing`. Leia essas linhas como registro histórico da auditoria, nunca como comportamento atual.
+> Duas funções vivas não estão na tabela porque nasceram depois dela: `passkey-auth` (login por passkey/WebAuthn, `verify_jwt=false`) e `webhook-ping` (ping de webhook pelo admin).
 
 | Edge Function | O que faz | Classificação | Chamador (arquivo:linha ou NENHUM) | Tabelas | API externa | Secrets | Problema |
 |---|---|---|---|---|---|---|---|
