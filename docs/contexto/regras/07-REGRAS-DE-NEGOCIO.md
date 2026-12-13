@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fca35da1ad` · branch `main` · 2026-12-13 09:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5e47e1603c` · branch `main` · 2026-12-13 09:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4684,4 +4684,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +186 linhas — lista completa em `context.json` | |
+| … +194 linhas — lista completa em `context.json` | |

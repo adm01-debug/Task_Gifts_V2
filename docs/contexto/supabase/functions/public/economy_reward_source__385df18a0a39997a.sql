@@ -63,6 +63,30 @@ begin
        where d.id::text = p_source_id
          and d.status = 'completed'
          and d.winner_id is not null;
+  elsif p_kind = 'celebration' then
+    -- Resgate da celebracao do dia. O valor e recalculado aqui, nunca lido de
+    -- celebrations.xp_reward: essa coluna e digitada pelo CelebrationManager e
+    -- o proprio dono do perfil pode inserir a celebracao pelo client. O tempo de
+    -- casa tem teto de 20 anos porque birth_date/hire_date sao editaveis pelo
+    -- usuario em updateProfileDates.
+    RETURN QUERY
+      SELECT 'celebration'::text,
+             c.user_id,
+             CASE c.celebration_type
+               WHEN 'birthday' THEN 50
+               WHEN 'work_anniversary' THEN 100 * LEAST(GREATEST(COALESCE(c.year_count, 0), 0), 20)
+               ELSE 0
+             END,
+             CASE c.celebration_type
+               WHEN 'birthday' THEN 25
+               WHEN 'work_anniversary' THEN 50 * LEAST(GREATEST(COALESCE(c.year_count, 0), 0), 20)
+               ELSE 0
+             END
+        FROM public.celebrations c
+       WHERE c.id::text = p_source_id
+         AND c.reward_granted_at IS NOT NULL
+         AND c.celebration_date = CURRENT_DATE
+         AND c.user_id = auth.uid();
   elsif p_kind = 'checkin' then
     return query
       select 'checkin'::text, ar.user_id, coalesce(s.xp_punctual_checkin, 15), 0
@@ -135,6 +159,6 @@ begin
              END;
   else
     raise exception 'evento de economia desconhecido: %', p_kind
-      using hint = 'use achiev, seasonal, quest, mission, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
+      using hint = 'use achiev, seasonal, quest, mission, celebration, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
   end if;
 end $function$

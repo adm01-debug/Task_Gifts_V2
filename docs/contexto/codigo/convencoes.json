@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)",
+   "docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)",
    "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)",
    "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)",
-   "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)",
-   "docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)",
-   "docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)"
+   "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

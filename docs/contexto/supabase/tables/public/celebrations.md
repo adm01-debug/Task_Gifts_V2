@@ -28,6 +28,7 @@
 | 10 | `xp_reward` | `integer` | não | `50` |  |  |
 | 11 | `coin_reward` | `integer` | não | `25` |  |  |
 | 12 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 13 | `reward_granted_at` | `timestamp with time zone` | sim |  |  |  |
 
 
 ## Constraints
@@ -44,6 +45,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | celebrations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX celebrations_pkey ON public.celebrations USING btree (id)` |
+| celebrations_user_tipo_dia_key | btree | user_id, celebration_type, celebration_date | sim | sim |  | `CREATE UNIQUE INDEX celebrations_user_tipo_dia_key ON public.celebrations USING btree (user_id, celebration_type, celebration_date)` |
 | idx_celebrations_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_celebrations_user_id ON public.celebrations USING btree (user_id)` |
 
 

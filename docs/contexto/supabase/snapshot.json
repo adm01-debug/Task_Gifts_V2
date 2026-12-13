@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1785958692086,
@@ -329,15 +329,15 @@
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 56
+        "version": 57
       },
       {
         "created_at": 1785958695900,
@@ -377,27 +377,27 @@
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1794660085774,
@@ -413,15 +413,15 @@
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785958701509,
@@ -437,27 +437,27 @@
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785958705268,
@@ -467,21 +467,21 @@
         "name": "reward-approval-review",
         "slug": "reward-approval-review",
         "status": "ACTIVE",
-        "updated_at": 1796951247824,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1794660101904,
@@ -491,9 +491,9 @@
         "name": "send-campaign-push",
         "slug": "send-campaign-push",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1794660104303,
@@ -515,9 +515,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1794660109565,
@@ -533,15 +533,15 @@
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797142778489,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 55
+        "version": 56
       },
       {
         "created_at": 1795365661833,
@@ -551,9 +551,9 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1797140922043,
+        "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 10
+        "version": 11
       }
     ],
     "enabled": true,
@@ -7862,6 +7862,19 @@
         "name": "created_at",
         "nullable": false,
         "position": 12,
+        "schema": "public",
+        "table": "celebrations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reward_granted_at",
+        "nullable": true,
+        "position": 13,
         "schema": "public",
         "table": "celebrations",
         "type": "timestamp with time zone"
@@ -55352,6 +55365,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_celebration_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Credita uma vez o premio da celebracao do dia do proprio usuario; valor recalculado no servidor.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "43593dfd1d33a2ca",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "claim_celebration_reward",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_progress_id uuid",
         "callers": {
           "code": [
@@ -56412,6 +56455,7 @@
           "db": [
             "public.add_coins",
             "public.add_xp",
+            "public.claim_celebration_reward",
             "public.claim_seasonal_reward",
             "public.complete_quest_assignment",
             "public.give_kudos",
@@ -56475,6 +56519,7 @@
           "cron": [],
           "db": [
             "public.attendance_check_in",
+            "public.claim_celebration_reward",
             "public.claim_onboarding_step_reward",
             "public.economy_credit"
           ],
@@ -56486,7 +56531,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a3952379007271d6",
+        "definition_sha": "47b972846eb2cb25",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72951,6 +72996,22 @@
       },
       {
         "columns": [
+          "user_id",
+          "celebration_type",
+          "celebration_date"
+        ],
+        "definition": "CREATE UNIQUE INDEX celebrations_user_tipo_dia_key ON public.celebrations USING btree (user_id, celebration_type, celebration_date)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "celebrations_user_tipo_dia_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "celebrations"
+      },
+      {
+        "columns": [
           "user_id"
         ],
         "definition": "CREATE INDEX idx_celebrations_user_id ON public.celebrations USING btree (user_id)",
@@ -86979,6 +87040,12 @@
         "statements": 10,
         "statements_sha": "88839a094d317c28",
         "version": "20261270000000"
+      },
+      {
+        "name": "celebracao_upsert_e_premio_no_servidor",
+        "statements": 8,
+        "statements_sha": "6fad050312e26229",
+        "version": "20261272000000"
       }
     ],
     "policies": [

@@ -20,17 +20,17 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | categoria | quantidade |
 |---|---|
 | tabelas | 245 |
-| colunas | 2711 |
+| colunas | 2712 |
 | views | 7 |
-| functions | 352 |
+| functions | 353 |
 | triggers | 148 |
 | policies (RLS) | 538 |
-| índices | 772 |
+| índices | 773 |
 | tipos/enums | 19 |
 | extensões | 9 |
 | cron jobs | 38 |
 | filas pgmq | 0 |
-| migrations | 369 |
+| migrations | 370 |
 | buckets | 2 |
 | edge functions | 22 |
 | webhooks | 0 |

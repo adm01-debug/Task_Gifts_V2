@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fca35da1ad24db68d4caae09e496aaa3284fc0d0",
+  "sha": "5e47e1603cc34f66d1ebae6314c93e6e9fc52a26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 09:06 UTC",
-  "files_total": 2304,
-  "code_files": 2168,
-  "code_lines": 364059
+  "generated_at": "2026-12-13 09:46 UTC",
+  "files_total": 2308,
+  "code_files": 2169,
+  "code_lines": 364116
  },
  "version": "1.3.2",
- "facts_hash": "6a0587c3fc99b609",
+ "facts_hash": "08d7d059ec725641",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 886,
+   ".ts": 887,
    ".tsx": 847,
    ".sql": 399,
    ".mjs": 28,
@@ -60569,8 +60569,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 78,
-   "lines": 10586,
+   "files": 79,
+   "lines": 10643,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -60680,6 +60680,7 @@
     "supabase/functions/_shared/rate-limit_test.ts",
     "supabase/functions/_shared/rate-limiter.ts",
     "supabase/functions/_shared/rate-limiter_test.ts",
+    "supabase/functions/_shared/rateLimitCobertura_test.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/_shared/sentry.ts",
     "supabase/functions/_shared/sentry_test.ts",
@@ -72095,6 +72096,18 @@
     "text": "O limite por minuto/hora passa pelo Upstash quando as credenciais existem."
    },
    {
+    "file": "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    "text": "Cobertura da guarda de rate limit: toda Edge Function chamada pelo navegador"
+   },
+   {
+    "file": "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    "text": "`rate_limit_logs`. Sem isso, ligar/desligar uma regra em `rate_limit_rules`"
+   },
+   {
+    "file": "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    "text": "usa o limitador Upstash proprio (`_shared/rate-limit.ts`) por acao e por"
+   },
+   {
     "file": "supabase/functions/_shared/security.ts",
     "text": "comportamento cai para wildcard apenas em dev local (deno serve)."
    },
@@ -72169,6 +72182,10 @@
    {
     "file": "supabase/functions/_shared/contracts/_fixtures/types.ts",
     "text": "* Caso inválido: payload + campo que deve aparecer em `fields` (com código opcional). */"
+   },
+   {
+    "file": "supabase/functions/admin-alerts/index.ts",
+    "text": "Limite de taxa do endpoint `/functions/admin-alerts` pela regra cadastrada em"
    },
    {
     "file": "supabase/functions/admin-alerts/uxRegression.ts",
@@ -72252,6 +72269,10 @@
    },
    {
     "file": "supabase/functions/reward-approval-review/index.ts",
+    "text": "Limite de taxa do endpoint `/functions/reward-approval-review` pela regra cadastrada em"
+   },
+   {
+    "file": "supabase/functions/reward-approval-review/index.ts",
     "text": "Apenas gestores/administradores podem disparar a análise."
    },
    {
@@ -72273,6 +72294,10 @@
    {
     "file": "supabase/functions/security-weekly-digest/index.ts",
     "text": "forjado com type=security_weekly_digest não pode ser usado como prova (nem bloquear"
+   },
+   {
+    "file": "supabase/functions/send-campaign-push/index.ts",
+    "text": "Limite de taxa do endpoint `/functions/send-campaign-push` pela regra cadastrada em"
    },
    {
     "file": "supabase/functions/send-campaign-push/index.ts",
@@ -72304,6 +72329,10 @@
    },
    {
     "file": "supabase/functions/verify-ip/index.ts",
+    "text": "Limite de taxa do endpoint `/functions/verify-ip` pela regra cadastrada em"
+   },
+   {
+    "file": "supabase/functions/verify-ip/index.ts",
     "text": "bloqueado por força bruta ou pelo painel não pode ser liberado por estar"
    },
    {
@@ -72321,6 +72350,10 @@
    {
     "file": "supabase/functions/webhook-dispatcher/index.ts",
     "text": "Limit response body size"
+   },
+   {
+    "file": "supabase/functions/webhook-ping/index.ts",
+    "text": "Limite de taxa do endpoint `/functions/webhook-ping` pela regra cadastrada em"
    },
    {
     "file": "supabase/migrations/20251231131217_c2ec197f-c709-4fd4-8202-2738c37dddf7.sql",
@@ -196385,6 +196418,16 @@
    "doc": "Testes da guarda de rate limit das Edge Functions. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/rateLimitCobertura_test.ts": {
+   "path": "supabase/functions/_shared/rateLimitCobertura_test.ts",
+   "lines": 31,
+   "rule_comments": [
+    "Cobertura da guarda de rate limit: toda Edge Function chamada pelo navegador",
+    "`rate_limit_logs`. Sem isso, ligar/desligar uma regra em `rate_limit_rules`",
+    "usa o limitador Upstash proprio (`_shared/rate-limit.ts`) por acao e por"
+   ],
+   "doc": "Cobertura da guarda de rate limit: toda Edge Function chamada pelo navegador precisa passar por `aplicarLimiteDeTaxa`, o unico caminho que grava em `rate_limit_logs`. Sem isso, ligar/desligar uma regra em `rate_limit_rules` nao muda comportamento nenhum e o painel de logs do administrador fica zerad …"
+  },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
    "lines": 175,
@@ -197690,7 +197733,7 @@
   },
   "supabase/functions/admin-alerts/index.ts": {
    "path": "supabase/functions/admin-alerts/index.ts",
-   "lines": 244,
+   "lines": 249,
    "tables": [
     {
      "table": "profiles",
@@ -197824,6 +197867,9 @@
      "value": "active",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "Limite de taxa do endpoint `/functions/admin-alerts` pela regra cadastrada em"
    ],
    "temporal": [
     "const duasHorasAtras = new Date(Date.now() - 2 * 60 * 60 * 1000);",
@@ -199068,7 +199114,7 @@
   },
   "supabase/functions/reward-approval-review/index.ts": {
    "path": "supabase/functions/reward-approval-review/index.ts",
-   "lines": 239,
+   "lines": 244,
    "tables": [
     {
      "table": "user_roles",
@@ -199195,6 +199241,7 @@
    ],
    "rule_comments": [
     "A IA é um complemento: falha nela não pode travar a governança.",
+    "Limite de taxa do endpoint `/functions/reward-approval-review` pela regra cadastrada em",
     "Apenas gestores/administradores podem disparar a análise."
    ],
    "pagination": [
@@ -199353,7 +199400,7 @@
   },
   "supabase/functions/send-campaign-push/index.ts": {
    "path": "supabase/functions/send-campaign-push/index.ts",
-   "lines": 285,
+   "lines": 290,
    "tables": [
     {
      "table": "user_roles",
@@ -199468,6 +199515,7 @@
     }
    ],
    "rule_comments": [
+    "Limite de taxa do endpoint `/functions/send-campaign-push` pela regra cadastrada em",
     "Apenas admins e gestores podem disparar campanhas de push em massa.",
     "Falha ao enfileirar nao pode virar aviso perdido: cai para o envio na hora.",
     "Máximo de 3 tentativas totais. Backoff base: 500ms, cap 8s."
@@ -199637,7 +199685,7 @@
   },
   "supabase/functions/verify-ip/index.ts": {
    "path": "supabase/functions/verify-ip/index.ts",
-   "lines": 257,
+   "lines": 263,
    "tables": [
     {
      "table": "ip_access_logs",
@@ -199685,6 +199733,7 @@
     "SUPABASE_URL"
    ],
    "rule_comments": [
+    "Limite de taxa do endpoint `/functions/verify-ip` pela regra cadastrada em",
     "bloqueado por força bruta ou pelo painel não pode ser liberado por estar",
     "Indisponibilidade da consulta não pode travar o acesso de toda a base",
     "senão ligar `geo_settings.is_enabled` nao mudaria nada. A regra de",
@@ -199755,7 +199804,7 @@
   },
   "supabase/functions/webhook-ping/index.ts": {
    "path": "supabase/functions/webhook-ping/index.ts",
-   "lines": 83,
+   "lines": 88,
    "tables": [
     {
      "table": "webhook_subscriptions",
@@ -199774,6 +199823,9 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "Limite de taxa do endpoint `/functions/webhook-ping` pela regra cadastrada em"
    ],
    "uses_service_role": true
   },
@@ -201806,10 +201858,37 @@
   }
  },
  "git": {
-  "sha": "fca35da1ad24db68d4caae09e496aaa3284fc0d0",
+  "sha": "5e47e1603cc34f66d1ebae6314c93e6e9fc52a26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5e47e16",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)",
+    "files": [
+     "supabase/functions/_shared/rateLimitCobertura_test.ts",
+     "supabase/functions/admin-alerts/index.ts",
+     "supabase/functions/reward-approval-review/index.ts",
+     "supabase/functions/send-campaign-push/index.ts",
+     "supabase/functions/verify-ip/index.ts",
+     "supabase/functions/webhook-ping/index.ts"
+    ]
+   },
+   {
+    "sha": "a26e675",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)",
+    "files": [
+     "docs/estado/10-verificacao-ao-vivo-2026-12-13.md",
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md",
+     "docs/pendencias/15-backend-sem-ui.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "fca35da",
     "date": "2026-12-13",
@@ -202124,36 +202203,12 @@
      "scripts/db-tests/leitura-de-dados-de-usuario.sql",
      "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
     ]
-   },
-   {
-    "sha": "6a493e6",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "chore(db): remove trigger function orfa da auditoria da roleta (#797)",
-    "files": [
-     "scripts/db-tests/auditoria-lucky-wheel.sql",
-     "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
-     "supabase/migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql"
-    ]
-   },
-   {
-    "sha": "8aac7f5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)",
-    "files": [
-     "src/lib/luckyWheelBudget.ts",
-     "src/lib/luckyWheelBudgetWhatIf.ts",
-     "src/pages/ExecutiveMonthlyReport.tsx",
-     "src/services/uxFeedbackService.ts",
-     "src/test/usuarioDaSessao38.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    9
+    10
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -202170,6 +202225,10 @@
    [
     "docs/estado/02-componentes.md",
     3
+   ],
+   [
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    2
    ],
    [
     "docs/estado/06-integracoes.md",
@@ -202200,35 +202259,31 @@
     2
    ],
    [
-    "src/components/MobileDrawer.tsx",
+    "supabase/functions/_shared/rateLimitCobertura_test.ts",
     1
    ],
    [
-    "src/components/ui/level-up-celebration.tsx",
+    "supabase/functions/admin-alerts/index.ts",
     1
    ],
    [
-    "src/hooks/useNivelCatalogo.ts",
+    "supabase/functions/reward-approval-review/index.ts",
     1
    ],
    [
-    "src/lib/niveis.ts",
+    "supabase/functions/send-campaign-push/index.ts",
     1
    ],
    [
-    "src/test/menusPorPapel148.test.tsx",
+    "supabase/functions/verify-ip/index.ts",
     1
    ],
    [
-    "src/test/nivelCatalogo.test.tsx",
+    "supabase/functions/webhook-ping/index.ts",
     1
    ],
    [
-    "src/test/sairDaContaA8.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/11-auditoria-branches-remotas.md",
+    "docs/estado/10-verificacao-ao-vivo-2026-12-13.md",
     1
    ]
   ]

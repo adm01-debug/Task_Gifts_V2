@@ -165,6 +165,7 @@ Uso e tamanho em `stats.md`.
 | public.card_trades | idx_card_trades_proposer | btree | proposer_id, status, created_at | não | sim |  |
 | public.card_trades | idx_card_trades_responder | btree | responder_id, status, created_at | não | sim |  |
 | public.celebrations | celebrations_pkey | btree | id | sim | sim |  |
+| public.celebrations | celebrations_user_tipo_dia_key | btree | user_id, celebration_type, celebration_date | sim | sim |  |
 | public.celebrations | idx_celebrations_user_id | btree | user_id | não | sim |  |
 | public.certifications | certifications_pkey | btree | id | sim | sim |  |
 | public.certifications | idx_certifications_department_id | btree | department_id | não | sim |  |

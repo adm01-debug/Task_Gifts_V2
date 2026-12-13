@@ -373,3 +373,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261268000000 | [quiz_options_sem_gabarito_aberto](migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql) | 0 |
 | 20261269000000 | [quiz_resposta_no_servidor](migrations/20261269000000_quiz_resposta_no_servidor.sql) | 6 |
 | 20261270000000 | [duelo_semanal_no_servidor](migrations/20261270000000_duelo_semanal_no_servidor.sql) | 10 |
+| 20261272000000 | [celebracao_upsert_e_premio_no_servidor](migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql) | 8 |

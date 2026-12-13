@@ -59,6 +59,7 @@
   "supabase/functions/_shared/rate-limit_test.ts",
   "supabase/functions/_shared/rate-limiter.ts",
   "supabase/functions/_shared/rate-limiter_test.ts",
+  "supabase/functions/_shared/rateLimitCobertura_test.ts",
   "supabase/functions/_shared/security.ts",
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/sentry_test.ts",
@@ -73,7 +74,7 @@
    "nome": "admin-alerts",
    "entrada": "supabase/functions/admin-alerts/index.ts",
    "arquivos": 2,
-   "linhas": 369,
+   "linhas": 374,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -97,6 +98,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "rate-limiter.ts",
     "security.ts"
    ],
    "chamada_pelo_front": [
@@ -598,7 +600,7 @@
    "nome": "reward-approval-review",
    "entrada": "supabase/functions/reward-approval-review/index.ts",
    "arquivos": 2,
-   "linhas": 529,
+   "linhas": 534,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -623,6 +625,7 @@
     "openrouter.ai"
    ],
    "usa_shared": [
+    "rate-limiter.ts",
     "reward-approval-review.ts",
     "validation.ts"
    ],
@@ -671,7 +674,7 @@
    "nome": "send-campaign-push",
    "entrada": "supabase/functions/send-campaign-push/index.ts",
    "arquivos": 1,
-   "linhas": 285,
+   "linhas": 290,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -701,6 +704,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "campaignPush.ts",
+    "rate-limiter.ts",
     "send-campaign-push.ts",
     "validation.ts"
    ],
@@ -761,7 +765,7 @@
    "nome": "verify-ip",
    "entrada": "supabase/functions/verify-ip/index.ts",
    "arquivos": 1,
-   "linhas": 257,
+   "linhas": 263,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -783,7 +787,8 @@
    "usa_shared": [
     "blocklist.ts",
     "clientIp.ts",
-    "geoBlock.ts"
+    "geoBlock.ts",
+    "rate-limiter.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/ipAccess.ts"
@@ -864,7 +869,7 @@
    "nome": "webhook-ping",
    "entrada": "supabase/functions/webhook-ping/index.ts",
    "arquivos": 1,
-   "linhas": 83,
+   "linhas": 88,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -885,6 +890,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "rate-limiter.ts",
     "security.ts",
     "sentry.ts",
     "validation.ts",

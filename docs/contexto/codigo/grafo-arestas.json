@@ -7242,6 +7242,7 @@
    "supabase/functions/_shared/webauthn.ts"
   ],
   "supabase/functions/admin-alerts/index.ts": [
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/admin-alerts/uxRegression.ts"
   ],
@@ -7307,12 +7308,14 @@
   ],
   "supabase/functions/reward-approval-review/index.ts": [
    "supabase/functions/_shared/contracts/reward-approval-review.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/validation.ts",
    "supabase/functions/reward-approval-review/risk.ts"
   ],
   "supabase/functions/send-campaign-push/index.ts": [
    "supabase/functions/_shared/campaignPush.ts",
    "supabase/functions/_shared/contracts/send-campaign-push.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/trail-recommendations/index.ts": [
@@ -7326,7 +7329,8 @@
   "supabase/functions/verify-ip/index.ts": [
    "supabase/functions/_shared/blocklist.ts",
    "supabase/functions/_shared/clientIp.ts",
-   "supabase/functions/_shared/geoBlock.ts"
+   "supabase/functions/_shared/geoBlock.ts",
+   "supabase/functions/_shared/rate-limiter.ts"
   ],
   "supabase/functions/webhook-dispatcher/index.ts": [
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
@@ -7340,6 +7344,7 @@
   ],
   "supabase/functions/webhook-ping/index.ts": [
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/_shared/validation.ts"

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1731)",
+   "TypeScript (1732)",
    "SQL (399)",
-   "Markdown (76)",
+   "Markdown (79)",
    "JavaScript (28)",
    "JSON (16)",
    "YAML (9)",
@@ -472,11 +472,11 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 19
+   "arquivos_md": 21
   },
   {
    "pasta": "docs/estado",
-   "arquivos_md": 11
+   "arquivos_md": 12
   },
   {
    "pasta": "docs/agentes",

@@ -54,7 +54,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.card_packs](tables/public/card_packs.md) | table | sim | 2 | 11 | não |  |
 | [public.card_set_claims](tables/public/card_set_claims.md) | table | sim | 2 | 11 | não |  |
 | [public.card_trades](tables/public/card_trades.md) | table | sim | 4 | 11 | não |  |
-| [public.celebrations](tables/public/celebrations.md) | table | sim | 3 | 12 | não |  |
+| [public.celebrations](tables/public/celebrations.md) | table | sim | 3 | 13 | não |  |
 | [public.certifications](tables/public/certifications.md) | table | sim | 2 | 13 | não |  |
 | [public.challenge_templates](tables/public/challenge_templates.md) | table | sim | 1 | 10 | não |  |
 | [public.checkin_templates](tables/public/checkin_templates.md) | table | sim | 3 | 7 | não |  |

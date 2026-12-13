@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fca35da1ad24db68d4caae09e496aaa3284fc0d0",
+  "commit": "5e47e1603cc34f66d1ebae6314c93e6e9fc52a26",
   "branch": "main",
-  "data_commit": "2026-12-13T05:47:29-03:00",
+  "data_commit": "2026-12-13T06:22:58-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5e47e16",
+    "data": "2026-12-13",
+    "assunto": "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)"
+   },
+   {
+    "sha": "a26e675",
+    "data": "2026-12-13",
+    "assunto": "docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)"
+   },
    {
     "sha": "fca35da",
     "data": "2026-12-13",
@@ -121,23 +131,13 @@
     "sha": "55fc649",
     "data": "2026-12-12",
     "assunto": "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)"
-   },
-   {
-    "sha": "8e70e54",
-    "data": "2026-12-12",
-    "assunto": "fix(economia): credito do ponto e do resgate de missao na mesma transacao (#807)"
-   },
-   {
-    "sha": "a08eb02",
-    "data": "2026-12-12",
-    "assunto": "fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)"
    }
   ],
-  "arquivos_mudados_7d": 2349,
+  "arquivos_mudados_7d": 2353,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "pasta": "src/components/ui",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -176,16 +176,16 @@
     "mudancas": 23
    },
    {
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 21
+   },
+   {
     "pasta": "src/components/navigation",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "src/tests/unit",
     "mudancas": 21
-   },
-   {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 20
    },
    {
     "pasta": "src/components/prediction",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -218,11 +218,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "docs/estado/06-integracoes.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/06-integracoes.md",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
@@ -242,6 +242,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/services/missionsService.ts",
     "mudancas": 9
    },
@@ -254,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 8
    },
@@ -267,10 +267,6 @@
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/admin/OrganizationSettings.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2291,
-  "arquivos_codigo": 1763,
-  "linhas_codigo": 307788,
+  "arquivos_total": 2295,
+  "arquivos_codigo": 1764,
+  "linhas_codigo": 307845,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -327,7 +327,7 @@
   "testes": 608,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 76
+  "docs_md": 79
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -443,8 +443,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 78,
-   "linhas": 10586
+   "arquivos": 79,
+   "linhas": 10643
   },
   "tailwind.config.ts": {
    "arquivos": 1,
