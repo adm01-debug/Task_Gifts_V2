@@ -3806,11 +3806,11 @@
   {
    "arquivo": "src/test/quizQuestionsService.test.ts",
    "tipo": "unit",
-   "linhas": 273,
+   "linhas": 325,
    "testa": [
     "src/services/quizQuestionsService.ts"
    ],
-   "casos": 27
+   "casos": 31
   },
   {
    "arquivo": "src/test/quizService.test.ts",
@@ -3824,11 +3824,11 @@
   {
    "arquivo": "src/test/quizStatsService.test.ts",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 96,
    "testa": [
     "src/services/quizStatsService.ts"
    ],
-   "casos": 9
+   "casos": 7
   },
   {
    "arquivo": "src/test/rankingDepartamentalPorPeriodo.test.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56d4fd65680babdee1b9ef900e13d81288234481",
+  "commit": "a08eb023df1b3df106221290ef6722bc29e1557e",
   "branch": "main",
-  "data_commit": "2026-12-12T22:21:49-03:00",
+  "data_commit": "2026-12-12T22:54:31-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a08eb02",
+    "data": "2026-12-12",
+    "assunto": "fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)"
+   },
    {
     "sha": "56d4fd6",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "b8cc70b",
     "data": "2026-12-12",
     "assunto": "fix(db): corrige versao duplicada da migration de alerta de webhook (#780)"
-   },
-   {
-    "sha": "d1e04f8",
-    "data": "2026-12-12",
-    "assunto": "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)"
    }
   ],
-  "arquivos_mudados_7d": 2335,
+  "arquivos_mudados_7d": 2337,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -192,7 +192,7 @@
     "mudancas": 19
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "src/components/quiz",
     "mudancas": 19
    }
   ],
@@ -207,7 +207,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 16
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 12
    },
    {
     "arquivo": "src/App.tsx",
@@ -215,10 +219,6 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2277,
+  "arquivos_total": 2279,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307392,
+  "linhas_codigo": 307413,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,12 +322,12 @@
   "hooks": 181,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 365,
+  "migrations": 366,
   "cron_jobs": 43,
   "testes": 607,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 69
+  "docs_md": 70
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89245
+   "linhas": 89232
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 156,
-   "linhas": 17922
+   "linhas": 17909
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13589
+   "linhas": 13593
   },
   "src/lib": {
    "arquivos": 150,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24127
+   "linhas": 24133
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72128
+   "linhas": 72165
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13533
+   "linhas": 13537
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1464,
+  "any": 1467,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 365,
+ "migrations": 366,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -34513,6 +34513,11 @@
   },
   {
    "nome": "get_quiz_lifeline",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_quiz_options_admin",
    "definida": true,
    "usada_em": 1
   },

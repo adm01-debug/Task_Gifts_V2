@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56d4fd6568` · branch `main` · 2026-12-13 01:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a08eb023df` · branch `main` · 2026-12-13 01:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -815,6 +815,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | insert, update, delete | `attendance_records`, `attendance_streaks`, `user_avatar_items` |
 | revoke | authenticated, anon | insert, update, delete, truncate | `user_achievements` |
 | revoke | authenticated, anon | insert, update, delete, truncate, references, trigger | `challenge_templates` |
+| revoke | authenticated, anon | select | `quiz_options` |
 | revoke | public, anon | all | `unblock_board_players`, `list_stuck_board_players`, `unblock_board_players`, `unblock_board_players`, `unblock_board_players` |
 | revoke | public, anon | execute | `refresh_weekly_challenges` |
 | revoke | public, anon, authenticated | all | `direct_duels_guarda_cliente` |
@@ -835,7 +836,6 @@ Middleware matcher (Next.js): nenhum
 | `lucky_wheel_prizes` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/luckyWheelService.ts` |
 | `lucky_wheel_spins` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/luckyWheelService.ts` |
 | `profiles_public` | acessada do front (5 arquivo(s)) sem RLS (não encontrado) | `src/services/campaignTeamsService.ts`<br>`src/services/luckyWheelService.ts`<br>`src/services/profilesService.ts`<br>`src/services/salesCampaignsService.ts`<br>… +1 |
-| `quiz_answers` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/quizStatsService.ts` |
 | `roles` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |
 | `roles` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |
 | `roles` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/services/rbacService.ts` |

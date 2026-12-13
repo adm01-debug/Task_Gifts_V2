@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56d4fd6568` · branch `main` · 2026-12-13 01:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a08eb023df` · branch `main` · 2026-12-13 01:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3320,10 +3320,10 @@ _nenhum item encontrado_
 | `CANDIDATE_COLUMNS` | `"id, display_name, avatar_url, level, xp"` | `src/services/mentorshipService.ts` |
 | `DURACAO_DA_ASSINATURA` | `60` | `src/services/organizationService.ts` |
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
+| `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
-| `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +32 linhas — lista completa em `context.json` | | |
+| … +33 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4002,7 +4002,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5955 testes em 590 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5957 testes em 590 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4026,6 +4026,7 @@ _nenhum item encontrado_
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
 | `src/test/nr1RiskService.test.ts` | 35 | riskGrade · aplica a matriz probabilidade x severidade · clima perfeito zera o grau · prende o score no intervalo 0 a 10 … |
+| `src/test/quizQuestionsService.test.ts` | 34 | quizQuestionsService · getQuestions aplica todos os filtros recebidos · getQuestions sem filtro não aplica eq · getQuestions respeita is_active false (não trata como ausência) … |
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
 | `src/test/campaignImport.simulation.test.ts` | 33 | normalizeHeader · remove acentos, caixa e espacos redundantes · nunca lanca para entradas nao textuais · detectColumns … |
 | `src/test/checkinsService.test.ts` | 33 | checkinsService — templates · lista templates com o padrão primeiro · devolve as perguntas do template · sem templates devolve [] … |
@@ -4042,7 +4043,6 @@ _nenhum item encontrado_
 | `src/test/engagementDiagnosticsService.test.ts` | 30 | scoreZone · abaixo de 4 é crítico · de 4 até abaixo de 6 é atenção · de 6 até abaixo de 7,5 é neutro … |
 | `src/test/luckyWheelAudit.simulation.test.ts` | 30 | diffSnapshots — detecção de alterações · não reporta mudança quando os snapshots são idênticos · detecta exatamente o conjunto de campos alterados em 400 cenários · ignora ruído de serialização JSON (número como string, boolean como string) … |
 | `src/test/pulseSurveysService.test.ts` | 30 | pulseSurveysService — sessão · exige sessão nas operações de usuário · pulseSurveysService — listagem · getActiveSurveys filtra vigência e marca quem já respondeu … |
-| `src/test/quizQuestionsService.test.ts` | 30 | quizQuestionsService · getQuestions aplica todos os filtros recebidos · getQuestions sem filtro não aplica eq · getQuestions respeita is_active false (não trata como ausência) … |
 | `src/test/weeklyChallengesService.test.ts` | 30 | weeklyChallengesService — semanas · cria o desafio com segunda e domingo da semana corrente (fuso de Brasília) · o desafio nasce zerado e com os XP iniciais · domingo à noite ainda pertence à mesma semana … |
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
@@ -4199,7 +4199,6 @@ _nenhum item encontrado_
 | `src/test/playerResume.simulation.test.ts` | 10 | retomada do player — simulação · isola a chave por usuário e módulo (400 combinações) · rejeita payloads hostis ou malformados · descarta sessões expiradas e relógios adiantados (300 cenários) … |
 | `src/test/pushHistoryService.test.ts` | 10 | pushHistoryService — histórico · listMine usa limite 100 por padrão · listMine filtra pelo dispositivo quando informado · listMine sem sessão devolve [] sem consultar … |
 | `src/test/pushNotificationGlobalToggle.test.tsx` | 10 | PushNotificationGlobalToggle · comeca ligado quando a conta nao tem linha (COALESCE default true) · reflete push_enabled=false salvo no banco · primeira gravacao cria a linha sem os padroes por tipo do banco … |
-| `src/test/quizStatsService.test.ts` | 10 | quizStatsService · não grava resposta sem sessão · grava o tempo como zero quando não informado e a opção como nula · devolve null em vez de estourar quando a gravação falha … |
 | `src/test/tradingCardsService.test.ts` | 10 | tradingCardsService · abre o pacote pelo id informado · não inventa sucesso quando a abertura volta sem corpo · propõe a troca com a mensagem opcional … |
 | `src/test/unit-legado/profiles.test.ts` | 10 | profilesService · getById · should return profile data on success · addXp … |
 | `supabase/functions/_shared/contracts/registry.contract.spec.ts` | 10 | registro de contratos cobre TODAS as edge functions · cada pasta de supabase/functions tem contrato e fixtures (nenhum endpoint sem validação) · cada contrato é coerente (nome = chave, métodos, auth, schema) · funções com corpo obrigatório têm casos de campo ausente, tipo errado e valor vazio … |
@@ -4235,6 +4234,7 @@ _nenhum item encontrado_
 | `src/test/luckyWheelPayoutTrendCsv.simulation.test.ts` | 8 | buildPayoutTrendCsv — simulação massiva · mantém uma linha por dia da janela em 200 cenários aleatórios · nunca emite quebras de linha extras dentro das células · neutraliza tentativas de CSV injection no rótulo do período … |
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/pullToRefreshResultado.test.tsx` | 8 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
+| `src/test/quizStatsService.test.ts` | 8 | quizStatsService · não expõe mais gravação de resposta pelo cliente · converte os números do banco em número mesmo vindo como texto · usa zero no lugar de nulo/indefinido nas estatísticas por categoria … |
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/shopPurchaseRpc.test.ts` | 8 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |
@@ -4667,4 +4667,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +183 linhas — lista completa em `context.json` | |
+| … +185 linhas — lista completa em `context.json` | |

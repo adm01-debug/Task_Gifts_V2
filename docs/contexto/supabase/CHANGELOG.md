@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 01:57 UTC
+
+- **functions** alterado (1): `public.get_quiz_options_admin(p_question_ids uuid[])`
+
 ## 2026-12-13 01:07 UTC
 
 - **functions** alterado (1): `public.log_lucky_wheel_prize_change()`

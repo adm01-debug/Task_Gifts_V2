@@ -5272,11 +5272,9 @@
     "QuizQuestion"
    ],
    "export_default": null,
-   "linhas": 376,
+   "linhas": 366,
    "dominio": "components/quiz",
-   "hooks_locais": [
-    "useRecordAnswer"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -5308,11 +5306,9 @@
     "MillionaireQuiz"
    ],
    "export_default": null,
-   "linhas": 159,
+   "linhas": 156,
    "dominio": "components/quiz",
-   "hooks_locais": [
-    "useRecordAnswer"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,

@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13533,
+   "linhas": 13537,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -471,7 +471,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 30,
    "usado_por_modulos": [
     "lib",
     "pages",
@@ -8101,13 +8101,14 @@
     "quizQuestionsService"
    ],
    "export_default": null,
-   "linhas": 336,
+   "linhas": 371,
    "tabelas": [
     "quiz_options",
     "quiz_questions"
    ],
    "rpcs": [
     "get_quiz_lifeline",
+    "get_quiz_options_admin",
     "get_quiz_play_set",
     "grade_quiz_answer",
     "quiz_fifty_fifty"
@@ -8164,7 +8165,7 @@
     "quizStatsService"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 138,
    "tabelas": [
     "quiz_answers",
     "quiz_questions"

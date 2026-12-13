@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1728)",
-   "SQL (395)",
-   "Markdown (69)",
+   "SQL (396)",
+   "Markdown (70)",
    "JavaScript (28)",
    "JSON (16)",
    "YAML (9)",
@@ -472,7 +472,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 12
+   "arquivos_md": 13
   },
   {
    "pasta": "docs/estado",
@@ -1049,6 +1049,7 @@
   ],
   "rpcs_de_autorizacao": [
    "admin_profile_directory",
+   "get_quiz_options_admin",
    "has_role",
    "is_country_allowed",
    "is_ip_blocked",

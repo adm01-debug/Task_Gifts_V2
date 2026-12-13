@@ -59312,9 +59312,13 @@
             {
               "file": "scripts/db-tests/segunda-leva.sql",
               "hits": 4
+            },
+            {
+              "file": "src/services/quizQuestionsService.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

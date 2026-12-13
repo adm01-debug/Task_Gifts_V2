@@ -3967,25 +3967,20 @@
    "hooks_exportados": [
     "useCategoryStats",
     "useHardestQuestions",
-    "useQuestionStats",
-    "useRecordAnswer"
+    "useQuestionStats"
    ],
-   "linhas": 45,
+   "linhas": 32,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
+    "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/quiz/HardestQuestionsRanking.tsx",
-    "src/components/quiz/MagicCardQuiz.tsx",
-    "src/components/quiz/MillionaireQuiz.tsx",
     "src/components/quiz/QuestionStatsInline.tsx",
     "src/components/quiz/QuizCategoryStats.tsx"
    ],
