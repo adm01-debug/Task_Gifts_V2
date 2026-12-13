@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d2b5f739153be80277a4533d02b11ba60a31c03` (2026-12-13T04:36:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a749372597bad43e2f976913e67623124940306` (2026-12-13T05:00:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2287 |
 | arquivos_codigo | 1760 |
-| linhas_codigo | 307592 |
+| linhas_codigo | 307620 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -304,17 +304,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14706 nós · 38792 arestas · 1052 comunidades · grafo do commit `3d2b5f73`
-- comunidades maiores: react (361), card.tsx (259), vitest (250), lucide-react (228), badge.tsx (212), ref_node_fs (152), empty-state.tsx (145), react-router-dom (134), cn (127), Shop.tsx (122), App.tsx (112), trackEventos.ts (112)
+- 14709 nós · 38802 arestas · 1074 comunidades · grafo do commit `3a749372`
+- comunidades maiores: lucide-react (356), Button (312), badge.tsx (222), react (214), vitest (183), Mentoria.tsx (162), cn (133), client.ts (130), @tanstack/react-query (124), date-fns (110), App.tsx (103), Shop.tsx (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (59)
 - docs/estado/03-hooks-services-lib.md (45)
+- docs/pendencias/_ordem.md (19)
 - src/integrations/supabase/types.ts (18)
-- docs/pendencias/_ordem.md (17)
-- docs/estado/09-validacao-e-errata.md (12)
+- docs/estado/09-validacao-e-errata.md (13)
 - package.json (11)
 - docs/estado/06-integracoes.md (10)
 - src/App.tsx (10)
@@ -324,7 +324,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/services/missionsService.ts (9)
 - docs/estado/01-paginas-e-rotas.md (8)
 - docs/estado/08-migrations.md (8)
-- src/pages/Auth.tsx (8)
+- docs/pendencias/06-orfaos-frontend-etapa-164.md (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -397,6 +397,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `3a74937` fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)
+- 2026-12-13 `70af9e9` docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)
+- 2026-12-13 `bd5226f` docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)
 - 2026-12-13 `3d2b5f7` fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)
 - 2026-12-13 `09ccc6e` docs(pendencias): registra origem das refs contexto e vigia para nao reabrir varredura (#828)
 - 2026-12-13 `13b69a1` feat(rh): risco de desengajamento na preparacao do 1:1 (#824)
@@ -409,9 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `85d6f88` docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)
 - 2026-12-13 `3707a08` docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)
 - 2026-12-13 `9551614` docs(estado): prove que a allowlist do bundle publicado inclui admin-alerts (#815)
-- 2026-12-13 `59aebba` docs(pendencias): prova a execucao da RPC do quiz como usuario autenticado (#814)
-- 2026-12-13 `e7d8481` fix(ci): teto de warnings do lint sobe para 1823 (#813)
-- 2026-12-13 `a8df017` docs(pendencias): registra a aplicacao das migrations 267-270 e as pendencias 11 e 12 (#812)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

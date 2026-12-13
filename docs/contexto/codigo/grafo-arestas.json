@@ -1134,7 +1134,8 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
-   "src/hooks/usePermissions.ts"
+   "src/hooks/usePermissions.ts",
+   "src/services/rbacService.ts"
   ],
   "src/components/admin/PositionsManager.tsx": [
    "src/components/ConfirmDialog.tsx",

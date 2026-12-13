@@ -3328,11 +3328,11 @@
   {
    "arquivo": "src/test/permissionsManagerToggleRevert.test.tsx",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 82,
    "testa": [
     "src/components/admin/PermissionsManager.tsx"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/test/permissionsService.test.ts",

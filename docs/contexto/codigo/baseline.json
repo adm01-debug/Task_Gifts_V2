@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d2b5f739153be80277a4533d02b11ba60a31c03",
+  "commit": "3a749372597bad43e2f976913e67623124940306",
   "branch": "main",
-  "data_commit": "2026-12-13T04:36:00-03:00",
+  "data_commit": "2026-12-13T05:00:20-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a74937",
+    "data": "2026-12-13",
+    "assunto": "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)"
+   },
+   {
+    "sha": "70af9e9",
+    "data": "2026-12-13",
+    "assunto": "docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)"
+   },
+   {
+    "sha": "bd5226f",
+    "data": "2026-12-13",
+    "assunto": "docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)"
+   },
    {
     "sha": "3d2b5f7",
     "data": "2026-12-13",
@@ -116,21 +131,6 @@
     "sha": "3a608fc",
     "data": "2026-12-12",
     "assunto": "feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)"
-   },
-   {
-    "sha": "9a613a9",
-    "data": "2026-12-12",
-    "assunto": "fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)"
-   },
-   {
-    "sha": "6a493e6",
-    "data": "2026-12-12",
-    "assunto": "chore(db): remove trigger function orfa da auditoria da roleta (#797)"
-   },
-   {
-    "sha": "8aac7f5",
-    "data": "2026-12-12",
-    "assunto": "perf(sessao): BI e roleta leem o usuário da sessão local, sem GET /auth/v1/user (#805)"
    }
   ],
   "arquivos_mudados_7d": 2345,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/tests/unit",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "pasta": "src/components/prediction",
@@ -192,7 +192,7 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/rbac",
+    "pasta": "docs/pendencias/_ordem.md",
     "mudancas": 19
    }
   ],
@@ -206,16 +206,16 @@
     "mudancas": 45
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 19
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 18
    },
    {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
-   },
-   {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -254,16 +254,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/pages/Auth.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 7
    },
    {
     "arquivo": "src/components/GlobalSearch.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2287,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307592,
+  "linhas_codigo": 307620,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72222
+   "linhas": 72250
   },
   "src/types": {
    "arquivos": 2,
