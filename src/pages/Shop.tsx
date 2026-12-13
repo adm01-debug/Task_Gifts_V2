@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useRef, useEffect, useId } from "react"
 import { motion, AnimatePresence } from "framer-motion";
 import { formatNumber } from "@/lib/format";
 import { rotuloDoMenu } from "@/lib/routes";
- import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, Filter } from "lucide-react";
+ import { Coins, Package, Star, Target, ShoppingBag, History, Sparkles, ShoppingCart, LayoutGrid, Filter, Zap } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useUrlState } from "@/hooks/useUrlState";
 import { useTempoEsgotado } from "@/hooks/useTempoEsgotado";
@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
  import { useSEO } from "@/hooks/useSEO";
 import { RewardCard } from "@/components/shop/RewardCard";
 import { PurchaseHistory } from "@/components/shop/PurchaseHistory";
+import { PowerUpsPanel } from "@/components/shop/PowerUpsPanel";
 import { ErrorState } from "@/components/ui/error-state";
 import { PageContainer } from "@/components/navigation/PageContainer";
  import { SkeletonShopCard } from "@/components/ui/skeleton";
@@ -63,7 +64,7 @@ function esquecerChaveDoResgate(rewardId: string, coins: number): void {
 }
 
 const CATEGORIAS_LOJA = ["all", "product", "benefit", "experience"] as const;
-const ABAS_LOJA = ["shop", "history"] as const;
+const ABAS_LOJA = ["shop", "powerups", "history"] as const;
 // Depois disso o dialogo libera a saida: requisicao pendurada nao pode prender o modal.
 const TEMPO_MAXIMO_DE_ESPERA_MS = 15_000;
 
@@ -344,6 +345,9 @@ export default function Shop() {
                  <TabsTrigger value="shop" className="px-8 h-12 rounded-xl data-[state=active]:bg-primary data-[state=active]:text-primary-foreground font-bold text-xs gap-3 transition-all">
                    <ShoppingBag className="w-4 h-4" /> Recursos disponíveis
                  </TabsTrigger>
+                 <TabsTrigger value="powerups" className="px-8 h-12 rounded-xl data-[state=active]:bg-muted data-[state=active]:text-foreground font-bold text-xs gap-3 transition-all">
+                   <Zap className="w-4 h-4" /> Power-Ups
+                 </TabsTrigger>
                  <TabsTrigger value="history" className="px-8 h-12 rounded-xl data-[state=active]:bg-muted data-[state=active]:text-foreground font-bold text-xs gap-3 transition-all">
                    <History className="w-4 h-4" /> Histórico de resgates
                  </TabsTrigger>
@@ -421,6 +425,9 @@ export default function Shop() {
                     />
                   </div>
                 )}
+             </TabsContent>
+             <TabsContent value="powerups" className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+               <PowerUpsPanel userCoins={userCoins} />
              </TabsContent>
              <TabsContent value="history" className="animate-in fade-in slide-in-from-bottom-4 duration-500">
                <PurchaseHistory />

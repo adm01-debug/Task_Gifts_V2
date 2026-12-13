@@ -7889,6 +7889,54 @@ export type Database = {
           },
         ]
       }
+      power_ups: {
+        Row: {
+          color: string
+          cost_coins: number
+          created_at: string
+          description: string
+          duration_minutes: number
+          gradient: string
+          icon: string
+          id: string
+          is_active: boolean
+          multiplier: number
+          name: string
+          order_index: number
+          slug: string
+        }
+        Insert: {
+          color: string
+          cost_coins: number
+          created_at?: string
+          description: string
+          duration_minutes: number
+          gradient: string
+          icon: string
+          id?: string
+          is_active?: boolean
+          multiplier: number
+          name: string
+          order_index?: number
+          slug: string
+        }
+        Update: {
+          color?: string
+          cost_coins?: number
+          created_at?: string
+          description?: string
+          duration_minutes?: number
+          gradient?: string
+          icon?: string
+          id?: string
+          is_active?: boolean
+          multiplier?: number
+          name?: string
+          order_index?: number
+          slug?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -10761,6 +10809,51 @@ export type Database = {
           },
         ]
       }
+      user_power_ups: {
+        Row: {
+          activated_at: string
+          cost_coins: number
+          expires_at: string
+          id: string
+          multiplier: number
+          power_up_id: string
+          user_id: string
+        }
+        Insert: {
+          activated_at?: string
+          cost_coins: number
+          expires_at: string
+          id?: string
+          multiplier: number
+          power_up_id: string
+          user_id: string
+        }
+        Update: {
+          activated_at?: string
+          cost_coins?: number
+          expires_at?: string
+          id?: string
+          multiplier?: number
+          power_up_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_power_ups_power_up_id_fkey"
+            columns: ["power_up_id"]
+            isOneToOne: false
+            referencedRelation: "power_ups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_power_ups_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -11679,6 +11772,8 @@ export type Database = {
           weight: number
         }[]
       }
+      activate_power_up: { Args: { _slug: string }; Returns: Json }
+      my_active_power_up: { Args: never; Returns: Json }
       add_xp: {
         Args: {
           p_bonus?: number

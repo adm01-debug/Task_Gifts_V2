@@ -115,7 +115,7 @@ Varredura de **504** arquivos `.ts/.tsx` em `src/components`: 6 nao sao importad
 | `ui/weekly-goals-tracker.tsx` | 292 | substituido por `components/WeeklyChallengeCard.tsx` + `components/goals/GoalCard.tsx` (ambos em uso) |
 | `ui/team-challenges.tsx` | ~330 | **nao era duplicata**: cobre desafio colaborativo de equipe; `components/TeamChallenges.tsx` so cobre duelos 1x1. Ligado em 2026-12-13 |
 | `ui/micro-quest-card.tsx` | ~300 | substituido por `components/manager/QuestsList` / `QuestCard` / `components/DailyQuests.tsx` (em uso) |
-| `ui/power-ups.tsx` | ~350 | **sem equivalente e sem backend**: nenhuma tabela, RPC ou regra de negocio de power-up existe |
+| `ui/power-ups.tsx` | ~350 | **LIGADO em 2026-12-13**: aba "Power-Ups" da Loja (`src/components/shop/PowerUpsPanel.tsx`, `src/services/powerUpService.ts`, `src/hooks/usePowerUps.ts`), backend em `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
 | `ui/carousel.tsx` | 224 | boilerplate shadcn/embla, nunca adotado |
 
 `daily-challenges.tsx`, `weekly-goals-tracker.tsx` e `micro-quest-card.tsx` sao prototipos apresentacionais
@@ -128,15 +128,29 @@ membro sai de `campaign_participants.progress`. Servico `src/services/teamChalle
 `src/hooks/useMyTeamChallenges.ts` e painel `src/components/dashboard/TeamChallengesPanel.tsx`, renderizado
 no `DashboardLeftColumn` (invisivel quando nao ha campanha ativa com equipe).
 
-`power-ups.tsx` e o unico caso de funcionalidade sem lastro: monta uma loja de multiplicadores de XP
-com duracao e custo em moedas, mas **nao existe motor de power-up** no banco (nenhuma tabela, nenhuma
-RPC). Ligar isso criaria regra de negocio nova e mexeria na economia do jogo ? decisao de produto, nao
-de codigo. Fica intacto e registrado.
+**Atualizacao 2026-12-13 — `power-ups.tsx` foi ligado.** Na varredura de orfaos ele era o unico caso
+de funcionalidade sem lastro: uma loja de multiplicadores de XP com duracao e custo em moedas sem
+nenhuma tabela nem RPC por tras. O motor agora existe (`20261284000000_power_ups_no_servidor.sql`):
+
+* `power_ups` = catalogo (slug, nome, icone, multiplicador, duracao, custo, cor);
+* `user_power_ups` = ativacoes, uma por usuario por vez, checada sob `pg_advisory_xact_lock`;
+* `activate_power_up(_slug)` debita `profiles.coins` e cria a ativacao na mesma transacao —
+  recusa com `ja existe power-up ativo`, `moedas insuficientes` e `power-up indisponivel`;
+* `my_active_power_up()` devolve o power-up vigente com os segundos restantes;
+* `economy_credit` passou a usar o **maior** entre o combo do dia e o power-up ativo, sem empilhar:
+  o teto do bonus continua `LEAST(bonus, 1x base)`, entao ninguem passa a receber XP acima do limite
+  que ja existia.
+
+A aba "Power-Ups" da Loja (`?aba=powerups`) renderiza o componente original com dados reais; o
+`ActivePowerUpBanner` aparece quando ha power-up vigente. Testes: `src/test/powerUpsService.test.ts`
+e `src/test/powerUpsPanel.test.tsx`.
 
 `carousel.tsx` e boilerplate; inofensivo. Nenhum arquivo foi apagado (zero churn).
 
-Confirmacao de backend: busca por tabela/RPC com `power`, `team_challenge`, `daily_challenge` ou
-`weekly_goal` em `public` devolveu 0 objetos correspondentes.
+Confirmacao de backend (estado de 2026-12-13, antes da implementacao): busca por tabela/RPC com
+`power`, `team_challenge`, `daily_challenge` ou `weekly_goal` em `public` devolvia 0 objetos. Hoje
+`power_ups` e `user_power_ups` existem; `team_challenge`/`daily_challenge`/`weekly_goal` continuam
+sem tabela.
 
 ### Varredura ampla de `src/` (1641 arquivos)
 
@@ -146,7 +160,7 @@ Import estatico cruzado em todo `src/`: 23 arquivos sem importador. Classificaca
 | --- | --- | --- |
 | Rotas carregadas por nome | `pages/SalesCampaigns`, `pages/SalesCampaignDetail`, `pages/WebhookSubscriptionDetail` | **falso orfao** ? `App.tsx:51` monta `import(\`./pages/${pagina}.tsx\`)` por string; as rotas `/campanhas`, `/campanhas/:id` e `/admin/webhooks/:id` existem em `App.tsx:346,349,344` |
 | Boilerplate shadcn | `ui/aspect-ratio`, `ui/carousel`, `ui/context-menu`, `ui/hover-card`, `ui/menubar`, `ui/navigation-menu`, `ui/sidebar`, `ui/toast` | inofensivo |
-| Prototipos de gamificacao | os 5 da secao anterior | superados, ver acima |
+| Prototipos de gamificacao | os 5 da secao anterior | 4 superados; `power-ups` ligado na Loja; `team-challenges` pendente com backend parcial (`campaign_teams`) |
 | Scaffold de template | `utils/formatters.ts`, `utils/validators.ts`, `constants/texts.ts` | nunca adotado |
 | Barrels | `components/security/index.ts`, `components/shop-admin/index.ts` | conveniencia; todos os componentes que reexportam tem importador direto |
 | Infra de teste | `test/setup.ts`, `test/stubs/pwaRegister.ts` | carregados por `vitest.config`, nao por import |
