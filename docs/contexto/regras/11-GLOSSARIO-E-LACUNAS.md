@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d7c9b434ca` · branch `main` · 2026-12-13 16:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `838da781cf` · branch `main` · 2026-12-13 16:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -147,7 +147,7 @@
 | `new_device_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `nine_box_evaluations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notification_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
-| `notification_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `notification_templates` | Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render. | 13 colunas | migration |
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `nr1_factor_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `nr1_risk_categories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -221,6 +221,7 @@
 | `trail_enrollments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `trail_modules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `trail_prerequisites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `two_factor_sessions` | Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto. | 5 colunas | migration |
 | `user_achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `user_avatar_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `user_avatar_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
@@ -306,8 +307,7 @@
 | `BossDamageSource` (TS) | task_score \| trail_completion \| attendance \| quiz \| manual |  | `src/lib/bossBattle.ts` |
 | `BossPhase` (TS) | healthy \| wounded \| enraged \| critical \| defeated |  | `src/lib/bossBattle.ts` |
 | `PlanLevel` (TS) | error \| warning |  | `src/lib/bossBattlePlanner.ts` |
-| `BOSS_COMPARISON_CSV_HEADERS` (TS) | "rank", "departamento_id", "departamento", "batalhas", "vitorias", "derrotas", "taxa_vitoria_pct", "taxa_ajustada_pct", "hp_destruido", "moedas", "xp", "abate_medio_min", |  | `src/lib/bossDepartmentComparisonExport.ts` |
-| … +143 linhas — lista completa em `context.json` | | | |
+| … +144 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -436,7 +436,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 240/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 239/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

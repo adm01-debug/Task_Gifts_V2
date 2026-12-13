@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d7c9b434ca8cd997581ab1f2307b6e9052c14c6b",
+  "commit": "838da781cf009621778ca5fd90e16354bffa09fd",
   "branch": "main",
-  "data_commit": "2026-12-13T13:26:19-03:00",
+  "data_commit": "2026-12-13T13:27:11-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "838da78",
+    "data": "2026-12-13",
+    "assunto": "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)"
+   },
+   {
+    "sha": "111d141",
+    "data": "2026-12-13",
+    "assunto": "fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)"
+   },
+   {
+    "sha": "6e4879e",
+    "data": "2026-12-13",
+    "assunto": "feat(sre): error budget passa a medir automacao do banco (#844)"
+   },
+   {
+    "sha": "555ce21",
+    "data": "2026-12-13",
+    "assunto": "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)"
+   },
+   {
+    "sha": "07bd70f",
+    "data": "2026-12-13",
+    "assunto": "fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)"
+   },
+   {
+    "sha": "ccb9127",
+    "data": "2026-12-13",
+    "assunto": "fix(quiz): placar do quiz passa a ser calculado no servidor (#858)"
+   },
    {
     "sha": "d7c9b43",
     "data": "2026-12-13",
@@ -101,39 +131,9 @@
     "sha": "7faf957",
     "data": "2026-12-13",
     "assunto": "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)"
-   },
-   {
-    "sha": "fec2e32",
-    "data": "2026-12-13",
-    "assunto": "docs: veredito das 3 suspeitas de Admin/BI (#837)"
-   },
-   {
-    "sha": "197a22f",
-    "data": "2026-12-13",
-    "assunto": "fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)"
-   },
-   {
-    "sha": "a523e38",
-    "data": "2026-12-13",
-    "assunto": "feat(celebracao): premio do banner passa a ser creditado no servidor (#825)"
-   },
-   {
-    "sha": "5e47e16",
-    "data": "2026-12-13",
-    "assunto": "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)"
-   },
-   {
-    "sha": "a26e675",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)"
-   },
-   {
-    "sha": "fca35da",
-    "data": "2026-12-13",
-    "assunto": "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)"
    }
   ],
-  "arquivos_mudados_7d": 2341,
+  "arquivos_mudados_7d": 2355,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 46
-   },
-   {
-    "pasta": "src/components/mobile",
-    "mudancas": 28
+    "mudancas": 47
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 28
+    "mudancas": 29
+   },
+   {
+    "pasta": "src/components/mobile",
+    "mudancas": 27
    },
    {
     "pasta": "src/components/security",
@@ -172,12 +172,12 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "docs/pendencias/_ordem.md",
     "mudancas": 24
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 23
+    "pasta": "src/components/engagement",
+    "mudancas": 24
    },
    {
     "pasta": "src/components/navigation",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/components/rbac",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 18
+    "pasta": "src/integrations/supabase",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -243,22 +243,18 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/services/profilesService.ts",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 7
    },
    {
@@ -270,11 +266,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/admin/OrganizationSettings.tsx",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Auth.tsx",
+    "arquivo": "src/components/admin/OrganizationSettings.tsx",
     "mudancas": 6
    },
    {
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/services/missionsService.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 6
    },
    {
@@ -310,24 +310,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2305,
-  "arquivos_codigo": 1770,
-  "linhas_codigo": 309439,
+  "arquivos_total": 2319,
+  "arquivos_codigo": 1777,
+  "linhas_codigo": 310277,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 567,
-  "hooks": 182,
+  "componentes": 569,
+  "hooks": 183,
   "edge_functions": 22,
-  "tabelas": 246,
-  "migrations": 372,
+  "tabelas": 247,
+  "migrations": 378,
   "cron_jobs": 45,
-  "testes": 610,
+  "testes": 613,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 79
+  "docs_md": 80
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -387,8 +387,8 @@
    "linhas": 463
   },
   "src/components": {
-   "arquivos": 509,
-   "linhas": 89838
+   "arquivos": 511,
+   "linhas": 90167
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 157,
-   "linhas": 17949
+   "arquivos": 158,
+   "linhas": 18007
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13616
+   "linhas": 13620
   },
   "src/lib": {
    "arquivos": 151,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 90,
-   "linhas": 27266
+   "linhas": 27278
   },
   "src/services": {
-   "arquivos": 110,
-   "linhas": 24396
+   "arquivos": 111,
+   "linhas": 24518
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 581,
-   "linhas": 72763
+   "arquivos": 584,
+   "linhas": 73076
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13560
+   "linhas": 13564
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1448,
+  "any": 1445,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

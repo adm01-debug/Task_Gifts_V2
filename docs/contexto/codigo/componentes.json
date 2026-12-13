@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 567,
+ "total": 569,
  "orfaos": 12,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -275,7 +275,7 @@
     "AdminTabsList"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 47,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -715,6 +715,23 @@
     "useNineBoxEvaluations",
     "useNineBoxPeriods",
     "useProfiles"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/NotificationTemplatesAdmin.tsx",
+   "exports": [
+    "NotificationTemplatesAdmin"
+   ],
+   "export_default": "NotificationTemplatesAdmin",
+   "linhas": 272,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useAuth",
+    "useNotificationTemplates"
    ],
    "tabelas": [],
    "edges": [],
@@ -1565,6 +1582,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/auth/SegundoFatorGate.tsx",
+   "exports": [
+    "SegundoFatorGate"
+   ],
+   "export_default": null,
+   "linhas": 55,
+   "dominio": "components/auth",
+   "hooks_locais": [
+    "useAuth",
+    "useTwoFactor"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/auth/TwoFactorSetup.tsx",
    "exports": [
     "TwoFactorSetup"
@@ -1592,7 +1626,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -5484,7 +5518,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 180,
    "dominio": "components/rbac",
    "hooks_locais": [
     "useAuth",
@@ -6597,7 +6631,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 259,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -6634,7 +6668,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 325,
+   "usado_por": 326,
    "orfao": false
   },
   {
@@ -6669,7 +6703,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 310,
+   "usado_por": 311,
    "orfao": false
   },
   {
@@ -6858,7 +6892,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "orfao": false
   },
   {
@@ -6926,7 +6960,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "orfao": false
   },
   {
@@ -7025,7 +7059,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "orfao": false
   },
   {
@@ -7039,7 +7073,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -7542,7 +7576,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -7587,7 +7621,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -7655,7 +7689,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -8061,7 +8095,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 119,
    "orfao": false
   },
   {
@@ -8127,7 +8161,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 283,
+   "linhas": 286,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",
@@ -8629,7 +8663,7 @@
     "DailyQuiz"
    ],
    "export_default": "DailyQuiz",
-   "linhas": 341,
+   "linhas": 333,
    "dominio": "pages",
    "hooks_locais": [
     "useQuizPlaySet",
@@ -8753,7 +8787,7 @@
     "ErrorBudget"
    ],
    "export_default": "ErrorBudget",
-   "linhas": 276,
+   "linhas": 293,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

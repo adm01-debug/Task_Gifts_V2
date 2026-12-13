@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 372,
+ "migrations": 378,
  "seeds": [
   "supabase/seed.sql"
  ],
  "avisos": [
-  "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "23 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -191,6 +191,10 @@
   "_totp_code",
   "_totp_validate",
   "_two_factor_consume",
+  "_two_factor_guarda_porta_de_valor",
+  "_two_factor_limpar_sessoes",
+  "_two_factor_registrar_sessao",
+  "_two_factor_sessao_atual",
   "accept_campaign_goal",
   "achievement_condition_met",
   "acknowledge_security_alert",
@@ -418,6 +422,7 @@
   "push_quiet_hours_until",
   "quiz_fifty_fifty",
   "quiz_registrar_resposta",
+  "quiz_registrar_score",
   "raise_lucky_wheel_window_alerts",
   "rate_limit_registrar",
   "rate_limit_regra_efetiva",
@@ -495,6 +500,7 @@
   "two_factor_begin_setup",
   "two_factor_confirm_setup",
   "two_factor_disable",
+  "two_factor_exigir_sessao_verificada",
   "two_factor_status",
   "two_factor_verify",
   "unblock_board_players",
@@ -1147,6 +1153,13 @@
    "evento": "update",
    "tabela": "profiles",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "dois_fatores_guarda_valor",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "public",
+   "funcao": "_two_factor_guarda_porta_de_valor"
   },
   {
    "nome": "update_pulse_surveys_updated_at",
@@ -20437,9 +20450,27 @@
    "rls": true,
    "policies": [
     {
+     "nome": "notification_templates_admin_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "notification_templates_admin_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "notification_templates_admin_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "notification_templates_select",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -20467,13 +20498,13 @@
      "key"
     ]
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "update_notification_templates_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "notifications": {
    "colunas": {
@@ -25917,12 +25948,6 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert their own scores",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -30193,6 +30218,63 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "two_factor_sessions": {
+   "colunas": {
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "session_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "verified_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "two_factor_sessions_expira_idx",
+     "colunas": "expires_at",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->auth"
+   ],
+   "criada_em": "20261275000000_two_factor_exige_sessao_verificada.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "user_achievements": {
    "colunas": {
@@ -34809,6 +34891,11 @@
   },
   {
    "nome": "quiz_registrar_resposta",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "quiz_registrar_score",
    "definida": true,
    "usada_em": 1
   },

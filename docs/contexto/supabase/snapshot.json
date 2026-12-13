@@ -52966,9 +52966,13 @@
             {
               "file": "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.badge_hook_trail_enrollments",
@@ -53342,9 +53346,13 @@
             {
               "file": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.two_factor_confirm_setup",
@@ -53377,8 +53385,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -53414,8 +53427,13 @@
       {
         "args": "p_uid uuid, p_manter_atual boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public._two_factor_registrar_sessao",
@@ -53447,8 +53465,13 @@
       {
         "args": "p_uid uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.two_factor_confirm_setup",
@@ -53480,8 +53503,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public._two_factor_limpar_sessoes",
@@ -60889,7 +60917,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 157,
+          "code_total_files": 159,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -63018,8 +63046,13 @@
       {
         "args": "p_quiz_type text, p_question_ids uuid[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/quizService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65968,8 +66001,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public._two_factor_guarda_porta_de_valor"

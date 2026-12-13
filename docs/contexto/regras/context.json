@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d7c9b434ca8cd997581ab1f2307b6e9052c14c6b",
+  "sha": "838da781cf009621778ca5fd90e16354bffa09fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 16:34 UTC",
-  "files_total": 2318,
-  "code_files": 2179,
-  "code_lines": 366302
+  "generated_at": "2026-12-13 16:42 UTC",
+  "files_total": 2332,
+  "code_files": 2192,
+  "code_lines": 367966
  },
  "version": "1.3.2",
- "facts_hash": "814fdafb1a747bd9",
+ "facts_hash": "ff116cf825fa75ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 889,
-   ".tsx": 851,
-   ".sql": 403,
+   ".ts": 892,
+   ".tsx": 855,
+   ".sql": 409,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -11028,7 +11028,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20251225230238_0f975e88-ad46-43fc-8b20-3fbe8fe213e0.sql",
-    "comment": "",
+    "comment": "Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render.",
     "origin": "migration"
    },
    "password_reset_requests": {
@@ -20552,6 +20552,51 @@
     "comment": "",
     "origin": "migration"
    },
+   "two_factor_sessions": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
+      "fk": "users.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+     },
+     {
+      "name": "session_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+     },
+     {
+      "name": "verified_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+     },
+     {
+      "name": "expires_at",
+      "type": "timestamptz NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+     }
+    ],
+    "constraints": [
+     "UNIQUE (user_id, session_id)"
+    ],
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "comment": "Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto.",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -23951,16 +23996,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "notification_templates_select",
-    "table": "notification_templates",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(is_active = true)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Authenticated insert notifications",
     "table": "notifications",
     "cmd": "INSERT",
@@ -24828,16 +24863,6 @@
     "mode": "permissive",
     "using": "((is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert their own scores",
-    "table": "quiz_scores",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -26289,6 +26314,46 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "notification_templates_select",
+    "table": "notification_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_active = true OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "notification_templates_admin_insert",
+    "table": "notification_templates",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "notification_templates_admin_update",
+    "table": "notification_templates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "notification_templates_admin_delete",
+    "table": "notification_templates",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -28617,21 +28682,23 @@
     ]
    },
    "get_error_budget_30d": {
-    "args": "p_webhook_slo NUMERIC DEFAULT 99.0, p_api_slo NUMERIC DEFAULT 99.0",
-    "returns": "JSONB",
+    "args": "p_webhook_slo numeric DEFAULT 99.0, p_api_slo numeric DEFAULT 99.0",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_is_admin BOOLEAN; v_result JSONB; v_wh_total BIGINT; v_wh_success BIGINT; v_wh_fail BIGINT; v_wh_rate NUMERIC; v_wh_budget_total NUMERIC; v_wh_budget_consumed NUMERIC; v_wh_burn_pct NUMERIC; v_api_total BIGINT; v_api_success BIGINT; v_api_fail BIGINT; v_api_rate NUMERIC; v_api_budget_total NUMERIC; v_api_budget_consumed NUMERIC; v_api_burn_pct NUMERIC; v_timeline JSONB; BEGIN SELECT public.has_role(auth.uid(), 'admin'::app_role) INTO v_is_admin; IF auth.uid() IS NOT NULL AND NOT COALESCE(v_is_admin, false) THEN RAISE EXCEPTION 'insufficient_privilege' USING ERRCODE = '42501'; END IF; SELECT COUNT(*)::BIGINT, COUNT(*) FILTER (WHERE success = true)::BIGINT, COUNT(*) FILTER (WHERE suc …",
+    "body": "DECLARE v_is_admin BOOLEAN; v_result JSONB; v_wh_total BIGINT; v_wh_success BIGINT; v_wh_fail BIGINT; v_wh_rate NUMERIC; v_wh_budget_total NUMERIC; v_wh_budget_consumed NUMERIC; v_wh_burn_pct NUMERIC; v_api_total BIGINT; v_api_success BIGINT; v_api_fail BIGINT; v_api_rate NUMERIC; v_api_budget_total NUMERIC; v_api_budget_consumed NUMERIC; v_api_burn_pct NUMERIC; v_timeline JSONB; v_cron_total BIGINT; v_cron_success BIGINT; v_cron_fail BIGINT; v_cron_rate NUMERIC; v_cron_budget_total NUMERIC; v_cron_budget_consumed NUMERIC; v_cron_burn_pct NUMERIC; BEGIN SELECT public.has_role(auth.uid(), 'admin'::app_role) INTO v_is_admin; IF auth.uid() IS NOT NULL AND NOT COALESCE(v_is_admin, false) THEN RA …",
     "raises": [
      "insufficient_privilege"
     ],
     "tables": [
      "api",
      "api_request_logs",
+     "cron",
      "days",
      "v_api_total",
+     "v_cron_total",
      "v_is_admin",
      "v_timeline",
      "v_wh_total",
@@ -32946,14 +33013,15 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND THEN RETURN jsonb_build_object('ok', true, 'is_enabled', false, 'verified_at', NULL, 'recovery_codes_left', 0); END IF; RETURN jsonb_build_object( 'ok', true, 'is_enabled', v_row.is_enabled, 'verified_at', v_row.verified_at, 'recovery_codes_left', coalesce(array_length(v_row.recovery_codes_hashed, 1), 0), 'locked_until', v_row.locked_until ); END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_sess text; v_liberada boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND THEN RETURN jsonb_build_object('ok', true, 'is_enabled', false, 'verified_at', NULL, 'recovery_codes_left', 0, 'session_verified', true); END IF; v_sess := public._two_factor_sessao_atual(); v_liberada := EXISTS ( SELECT 1 FROM public.two_factor_sessions WHERE user_id = v_uid AND session_id = v_sess AND expires_at > now() ); RETURN jsonb_build_object( 'ok', true, 'is_enabled', v_row.is_enabled, 'verified …",
     "raises": [
      "não autenticado"
     ],
     "tables": [
+     "two_factor_sessions",
      "user_two_factor",
      "v_row"
     ]
@@ -32981,10 +33049,10 @@
     "args": "p_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'none' THEN RETURN jsonb_build_object('ok', false, 'error', 'not_configured'); END IF; IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; UPDATE public.user_two_factor SET is_enabled = true, verified_at = now() WHERE user_id = v_uid; RETURN jsonb_build_object('ok', true, 'is_enabled', true); END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'none' THEN RETURN jsonb_build_object('ok', false, 'error', 'not_configured'); END IF; IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; UPDATE public.user_two_factor SET is_enabled = true, verified_at = now() WHERE user_id = v_uid; PERFORM public._two_factor_registrar_sessao(v_uid); RETURN jsonb_build_object('ok', true, 'is_enabled', true); END;",
     "raises": [
      "não autenticado"
     ],
@@ -32996,10 +33064,10 @@
     "args": "p_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'two_factor_active', false, 'valid', false); END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false); END IF; RETURN jsonb_build_object( 'ok', true, 'two_factor_active', true, 'valid', v_state = 'ok' ); END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'two_factor_active', false, 'valid', false); END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false); END IF; IF v_state = 'ok' THEN PERFORM public._two_factor_registrar_sessao(v_uid); END IF; RETURN jsonb_build_object( 'ok', true, 't …",
     "raises": [
      "não autenticado"
     ],
@@ -33009,10 +33077,10 @@
     ]
    },
    "two_factor_disable": {
-    "args": "p_code text DEFAULT NULL",
+    "args": "p_code text DEFAULT NULL::text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'was_enabled', false); END IF; IF p_code IS NOT NULL AND p_code <> '' THEN v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; ELSIF v_row.last_verified_at IS NULL OR v_row.la …",
@@ -33457,6 +33525,94 @@
      "economy_reward_source",
      "v_linha",
      "v_xp"
+    ]
+   },
+   "_two_factor_sessao_atual": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT coalesce( nullif(auth.jwt() ->> 'session_id', ''), 'uid:' || coalesce(auth.uid()::text, '') );",
+    "raises": [],
+    "tables": []
+   },
+   "two_factor_exigir_sessao_verificada": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_sess text; BEGIN IF v_uid IS NULL THEN RETURN; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_two_factor WHERE user_id = v_uid AND is_enabled ) THEN RETURN; END IF; v_sess := public._two_factor_sessao_atual(); IF EXISTS ( SELECT 1 FROM public.two_factor_sessions WHERE user_id = v_uid AND session_id = v_sess AND expires_at > now() ) THEN RETURN; END IF; RAISE EXCEPTION 'verificação em duas etapas necessária para esta sessão' USING ERRCODE = '42501', HINT = 'Confirme o código do aplicativo autenticador para continuar.'; END;",
+    "raises": [
+     "verificação em duas etapas necessária para esta sessão"
+    ],
+    "tables": [
+     "two_factor_sessions",
+     "user_two_factor"
+    ]
+   },
+   "_two_factor_guarda_porta_de_valor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.two_factor_exigir_sessao_verificada(); IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "_two_factor_limpar_sessoes": {
+    "args": "p_uid uuid, p_manter_atual boolean DEFAULT false",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sess text; BEGIN IF to_regclass('public.two_factor_sessions') IS NULL THEN RETURN; END IF; v_sess := public._two_factor_sessao_atual(); UPDATE public.two_factor_sessions SET expires_at = now() WHERE user_id = p_uid AND expires_at > now() AND (NOT p_manter_atual OR session_id IS DISTINCT FROM v_sess); END;",
+    "raises": [],
+    "tables": [
+     "two_factor_sessions",
+     "v_sess"
+    ]
+   },
+   "_two_factor_registrar_sessao": {
+    "args": "p_uid uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.two_factor_sessions (user_id, session_id, expires_at) VALUES (p_uid, public._two_factor_sessao_atual(), now() + interval '12 hours') ON CONFLICT (user_id, session_id) DO UPDATE SET verified_at = now(), expires_at = now() + interval '12 hours'; PERFORM public._two_factor_limpar_sessoes(p_uid, true); END;",
+    "raises": [],
+    "tables": [
+     "SET",
+     "two_factor_sessions"
+    ]
+   },
+   "quiz_registrar_score": {
+    "args": "p_quiz_type text, p_question_ids uuid[]",
+    "returns": "public.quiz_scores",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_hoje date := (now() at time zone 'America/Sao_Paulo')::date; v_ladder integer[] := array[100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000]; v_total integer := coalesce(cardinality(p_question_ids), 0); v_vistas integer := 0; v_corretas integer := 0; v_consecutivas integer := 0; v_parou boolean := false; v_streak integer := 0; v_pontos_base integer := 0; v_score integer := 0; v_checkpoint integer; v_cp integer; r record; v_linha public.quiz_scores; begin if v_uid is null then raise exception 'sessao ausente' using errcode = '28000'; end if; if p_quiz_type not in ('magic_cards', 'millionaire') then raise excepti …",
+    "raises": [
+     "sessao ausente",
+     "tipo de quiz invalido",
+     "nenhuma questao informada",
+     "nenhuma resposta registrada hoje"
+    ],
+    "tables": [
+     "quiz_answers",
+     "quiz_questions",
+     "quiz_scores",
+     "ultima",
+     "v_linha"
     ]
    },
    "coleta_telemetria_de_queries": {
@@ -38304,6 +38460,14 @@
     "unique": true,
     "where": "",
     "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "name": "two_factor_sessions_expira_idx",
+    "table": "two_factor_sessions",
+    "columns": "expires_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
    }
   ],
   "cron_jobs": [
@@ -38922,6 +39086,12 @@
    "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
    "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql",
    "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+   "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
+   "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+   "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+   "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql",
+   "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql",
+   "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
    "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
@@ -39170,7 +39340,8 @@
    "ux_feedback": "enabled",
    "ux_flow_events": "enabled",
    "lucky_drop_claims": "enabled",
-   "challenge_templates": "enabled"
+   "challenge_templates": "enabled",
+   "two_factor_sessions": "enabled"
   },
   "grants": [
    {
@@ -50576,6 +50747,238 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "_grant_badge_internal",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_grant_badge_internal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_grant_badge_internal",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_error_budget_30d",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_error_budget_30d",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_sessions",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "two_factor_sessions",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_sessao_atual",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_registrar_sessao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_guarda_porta_de_valor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_exigir_sessao_verificada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_exigir_sessao_verificada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "user_leagues",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "department_rankings",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_score",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_score",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quiz_registrar_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "quiz_scores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "quiz_scores",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "coleta_telemetria_de_queries",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -51373,11 +51776,6 @@
     "src": "supabase/migrations/20261218000000_profiles_economia_rpcs.sql"
    },
    {
-    "function": "get_error_budget_30d",
-    "msg": "insufficient_privilege",
-    "src": "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql"
-   },
-   {
     "function": "get_leaderboard_api",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261226180000_escopo_gestor_rpcs_relatorio.sql"
@@ -51768,27 +52166,7 @@
     "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
    },
    {
-    "function": "two_factor_status",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
     "function": "two_factor_begin_setup",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
-    "function": "two_factor_confirm_setup",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
-    "function": "two_factor_verify",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
-    "function": "two_factor_disable",
     "msg": "não autenticado",
     "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
    },
@@ -52051,6 +52429,56 @@
     "function": "claim_celebration_reward",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "function": "get_error_budget_30d",
+    "msg": "insufficient_privilege",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+   },
+   {
+    "function": "two_factor_exigir_sessao_verificada",
+    "msg": "verificação em duas etapas necessária para esta sessão",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_verify",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_confirm_setup",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_disable",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_status",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "tipo de quiz invalido",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "nenhuma questao informada",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "nenhuma resposta registrada hoje",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -52075,7 +52503,9 @@
    "column:user_two_factor.recovery_codes_hashed": "SHA-256 (hex) dos códigos de recuperação. Consumido uma vez por uso; o texto claro só é devolvido no setup.",
    "column:user_two_factor.failed_attempts": "Tentativas de código inválidas desde o último sucesso. 5 falhas travam por 15 minutos.",
    "column:user_two_factor.last_verified_at": "Último código válido apresentado. Desativar o 2FA exige um código válido nos 5 minutos anteriores.",
-   "column:quiz_options.is_correct": "Gabarito. Sem SELECT para anon/authenticated desde 20261268000000: o admin le pela RPC get_quiz_options_admin e o jogador nunca recebe a resposta certa antes de responder."
+   "column:quiz_options.is_correct": "Gabarito. Sem SELECT para anon/authenticated desde 20261268000000: o admin le pela RPC get_quiz_options_admin e o jogador nunca recebe a resposta certa antes de responder.",
+   "table:two_factor_sessions": "Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto.",
+   "table:notification_templates": "Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -52167,9 +52597,14 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "registrar_meu_acesso"
+     "registrar_meu_acesso",
+     "two_factor_begin_setup",
+     "two_factor_confirm_setup",
+     "two_factor_disable",
+     "two_factor_status",
+     "two_factor_verify"
     ],
-    "deps_count": 97
+    "deps_count": 102
    },
    {
     "path": "",
@@ -52197,9 +52632,14 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "registrar_meu_acesso"
+     "registrar_meu_acesso",
+     "two_factor_begin_setup",
+     "two_factor_confirm_setup",
+     "two_factor_disable",
+     "two_factor_status",
+     "two_factor_verify"
     ],
-    "deps_count": 103
+    "deps_count": 108
    },
    {
     "path": "",
@@ -52258,6 +52698,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -52293,7 +52734,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -52650,6 +53091,7 @@
     "component": "CertificateVerify",
     "tables_transitive": [
      "certifications",
+     "notification_templates",
      "notifications",
      "profiles",
      "team_members",
@@ -52659,7 +53101,7 @@
     "rpc_transitive": [
      "verify_certificate"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -52679,6 +53121,7 @@
      "mood_entries",
      "new_device_alerts",
      "nine_box_evaluations",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -52701,7 +53144,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -52868,6 +53311,7 @@
      "grade_quiz_answer",
      "quiz_fifty_fifty",
      "quiz_registrar_resposta",
+     "quiz_registrar_score",
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
@@ -52972,6 +53416,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -52994,7 +53439,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "",
@@ -53160,6 +53605,7 @@
      "module_progress",
      "mood_entries",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "onboarding_progress",
      "profiles",
@@ -53218,7 +53664,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 274
+    "deps_count": 275
    },
    {
     "path": "",
@@ -53259,6 +53705,7 @@
      "learning_trails",
      "module_progress",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -53304,7 +53751,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -53415,6 +53862,7 @@
      "mood_entries",
      "new_device_alerts",
      "nine_box_evaluations",
+     "notification_templates",
      "notifications",
      "password_reset_requests",
      "pdi_checkins",
@@ -53464,7 +53912,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 172
+    "deps_count": 173
    },
    {
     "path": "",
@@ -53526,6 +53974,7 @@
      "mentorship_pairs",
      "mentorship_requests",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -53549,7 +53998,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -53565,6 +54014,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -53597,7 +54047,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -53605,6 +54055,7 @@
     "component": "Notifications",
     "tables_transitive": [
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "role_permissions",
      "roles",
@@ -53615,7 +54066,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -53690,6 +54141,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "pdi_checkins",
      "pdi_mentors",
@@ -53715,7 +54167,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -53757,6 +54209,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -53795,7 +54248,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -53862,6 +54315,7 @@
      "leagues",
      "new_device_alerts",
      "notification_preferences",
+     "notification_templates",
      "notifications",
      "prediction_admin_events",
      "prediction_markets",
@@ -53899,7 +54353,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 153
+    "deps_count": 154
    },
    {
     "path": "",
@@ -53928,6 +54382,7 @@
      "new_device_alerts",
      "nine_box_evaluations",
      "notification_preferences",
+     "notification_templates",
      "notifications",
      "org_members",
      "org_theme_history",
@@ -53987,7 +54442,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 199
+    "deps_count": 200
    },
    {
     "path": "",
@@ -54053,10 +54508,15 @@
      "settle_boss_battle",
      "start_trail_module",
      "sync_trail_progress",
+     "two_factor_begin_setup",
+     "two_factor_confirm_setup",
+     "two_factor_disable",
+     "two_factor_status",
+     "two_factor_verify",
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 121
+    "deps_count": 126
    },
    {
     "path": "",
@@ -54068,6 +54528,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -54090,7 +54551,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -54321,6 +54782,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -54348,7 +54810,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -54360,6 +54822,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -54389,7 +54852,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -54472,6 +54935,7 @@
      "learning_trails",
      "module_progress",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -54517,7 +54981,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -54616,6 +55080,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -54639,7 +55104,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "/eventos/:eventId",
@@ -54690,6 +55155,7 @@
      "league_history",
      "leagues",
      "new_device_alerts",
+     "notification_templates",
      "notifications",
      "profiles",
      "profiles_public",
@@ -54722,7 +55188,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "/reset-password",
@@ -56710,7 +57176,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 515,
+  "components_count": 517,
   "hooks": [
    {
     "name": "useContacts",
@@ -58137,6 +58603,10 @@
     "file": "src/hooks/useNivelCatalogo.ts"
    },
    {
+    "name": "useNotificationTemplates",
+    "file": "src/hooks/useNotificationTemplates.ts"
+   },
+   {
     "name": "useNotifications",
     "file": "src/hooks/useNotifications.ts"
    },
@@ -59390,8 +59860,8 @@
   },
   {
    "module": "src/components",
-   "files": 509,
-   "lines": 89838,
+   "files": 511,
+   "lines": 90167,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59630,8 +60100,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 157,
-   "lines": 17949,
+   "files": 158,
+   "lines": 18007,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -59820,7 +60290,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13616,
+   "lines": 13620,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -60004,7 +60474,7 @@
   {
    "module": "src/pages",
    "files": 90,
-   "lines": 27266,
+   "lines": 27278,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -60175,8 +60645,8 @@
   },
   {
    "module": "src/services",
-   "files": 110,
-   "lines": 24396,
+   "files": 111,
+   "lines": 24518,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60273,6 +60743,7 @@
     "new_device_alerts",
     "nine_box_evaluations",
     "notification_preferences",
+    "notification_templates",
     "notifications",
     "onboarding_progress",
     "opinion_responses",
@@ -60464,6 +60935,7 @@
     "src/services/missionsService.ts",
     "src/services/moodTrackerService.ts",
     "src/services/nineBoxService.ts",
+    "src/services/notificationTemplatesService.ts",
     "src/services/notificationsService.ts",
     "src/services/nr1RiskService.ts",
     "src/services/onboardingService.ts",
@@ -60483,8 +60955,7 @@
     "src/services/purchaseGovernanceService.ts",
     "src/services/pushHistoryService.ts",
     "src/services/pushSubscriptionService.ts",
-    "src/services/questsService.ts",
-    "src/services/quizQuestionsService.ts"
+    "src/services/questsService.ts"
    ]
   },
   {
@@ -60572,8 +61043,8 @@
   },
   {
    "module": "src/test",
-   "files": 581,
-   "lines": 72763,
+   "files": 584,
+   "lines": 73076,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60947,8 +61418,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 372,
-   "lines": 50963,
+   "files": 378,
+   "lines": 51789,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -62102,6 +62573,14 @@
      "src/components/PushNotificationGlobalToggle.tsx"
     ]
    },
+   "notification_templates": {
+    "select": [
+     "src/services/notificationTemplatesService.ts"
+    ],
+    "update": [
+     "src/services/notificationTemplatesService.ts"
+    ]
+   },
    "notifications": {
     "select": [
      "src/services/notificationsService.ts",
@@ -62495,9 +62974,6 @@
    "quiz_scores": {
     "select": [
      "src/services/adminService.ts",
-     "src/services/quizService.ts"
-    ],
-    "insert": [
      "src/services/quizService.ts"
     ]
    },
@@ -63644,6 +64120,10 @@
     "quiet_hours_start",
     "type_preferences",
     "user_id"
+   ],
+   "notification_templates": [
+    "id",
+    "is_active"
    ],
    "notifications": [
     "created_at",
@@ -64985,6 +65465,9 @@
    "quiz_registrar_resposta": [
     "src/services/quizStatsService.ts"
    ],
+   "quiz_registrar_score": [
+    "src/services/quizService.ts"
+   ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -65346,7 +65829,8 @@
     "push_subscriptions",
     "push_sync_events",
     "card_set_claims",
-    "ux_feedback"
+    "ux_feedback",
+    "two_factor_sessions"
    ],
    "departments": [
     "team_members",
@@ -65690,7 +66174,6 @@
    "geo_blocking_rules",
    "lightning_quiz_answers",
    "lightning_quiz_questions",
-   "notification_templates",
    "nr1_factor_mappings",
    "nr1_risk_categories",
    "opinion_supports",
@@ -65706,6 +66189,7 @@
    "tournament_matches",
    "tournament_participants",
    "tournaments",
+   "two_factor_sessions",
    "user_competency_assessments",
    "user_permission_groups",
    "user_titles",
@@ -69280,6 +69764,14 @@
     "msg": "Erro ao criar avaliação: ${error.message}"
    },
    {
+    "file": "src/hooks/useNotificationTemplates.ts",
+    "msg": "Não foi possível alterar o modelo"
+   },
+   {
+    "file": "src/hooks/useNotificationTemplates.ts",
+    "msg": "Não foi possível salvar o modelo"
+   },
+   {
     "file": "src/hooks/useNotifications.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
    },
@@ -72102,6 +72594,10 @@
    {
     "file": "src/services/missionsService.ts",
     "text": "`user_mission_progress` e somente leitura para o cliente"
+   },
+   {
+    "file": "src/services/notificationTemplatesService.ts",
+    "text": "Banco fora do ar nao pode impedir a notificacao: o chamador usa o texto padrao."
    },
    {
     "file": "src/services/nr1RiskService.ts",
@@ -83508,6 +84004,36 @@
     "rule": "constraint challenge_templates_difficulty check (difficulty in ('easy', 'medium', 'hard'))"
    },
    {
+    "table": "two_factor_sessions",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "two_factor_sessions",
+    "column": "user_id",
+    "rule": "obrigatório; FK → users.id ON DELETE CASCADE"
+   },
+   {
+    "table": "two_factor_sessions",
+    "column": "session_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "two_factor_sessions",
+    "column": "verified_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "two_factor_sessions",
+    "column": "expires_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "two_factor_sessions",
+    "column": "(tabela)",
+    "rule": "UNIQUE (user_id, session_id)"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -89732,6 +90258,18 @@
    {
     "file": "src/pages/ErrorBudget.tsx",
     "field": "status",
+    "value": "critical",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ErrorBudget.tsx",
+    "field": "status",
+    "value": "high",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/ErrorBudget.tsx",
+    "field": "status",
     "value": "high",
     "kind": "compara"
    },
@@ -92516,6 +93054,12 @@
     "body": "const { allCycles: cycles, isLoading, createCycle, updateCycle, deleteCycle, startCycle } = useFeedback360(); const [isDialogOpen, setIsDialogOpen] = useState(false); const [editingId, setEditingId] = useState<string | null>(null); const [formData, setFormData] = useState(emptyCycleForm); const closeDialog = () => { setIsDialogOpen(false); setEditingId(null); setFormData(emptyCycleForm); }; const rascunhoSujo = formData.name.trim() !== \"\" || formData.description.trim() !== \"\" || formData.starts_ …"
    },
    {
+    "file": "src/components/admin/NotificationTemplatesAdmin.tsx",
+    "name": "valoresDeExemplo",
+    "params": "template: NotificationTemplate",
+    "body": "const vars = template.variables ?? []; const exemplo: Record<string, string> = {}; vars.forEach((v) => { if (/level|amount|xp|days|rank|position/i.test(v)) exemplo[v] = \"3\"; else if (/date|due/i.test(v)) exemplo[v] = \"15/01/2027\"; else if (/name/i.test(v)) exemplo[v] = \"Ana\"; else exemplo[v] = \"exemplo\"; }); return exemplo;"
+   },
+   {
     "file": "src/components/admin/positions/TaskExecutionTab.tsx",
     "name": "valorParaInputLocal",
     "params": "data: Date",
@@ -93258,6 +93802,12 @@
     "name": "applyPairDiff",
     "params": "deckId: string, diff: PairDiff",
     "body": "if (diff.toDeleteIds.length > 0) { const { error } = await supabase .from(\"memory_pairs\") .delete() .eq(\"deck_id\", deckId) .in(\"id\", diff.toDeleteIds); if (error) { logger.error(\"Falha ao remover pares\", \"memoryDeckAdminService.applyPairDiff\", error); throw error; } } for (const pair of diff.toUpdate) { const { error } = await supabase .from(\"memory_pairs\") .update({ term: pair.term, match: pair.match }) .eq(\"id\", pair.id) .eq(\"deck_id\", deckId); if (error) { logger.error(\"Falha ao atualizar par …"
+   },
+   {
+    "file": "src/services/notificationTemplatesService.ts",
+    "name": "aplicarVariaveis",
+    "params": "modelo: string, valores: Record<string, string | number>",
+    "body": "return modelo.replace(/\\{\\{\\s*([a-zA-Z0-9_]+)\\s*\\}\\}/g, (original, chave: string) => { const valor = valores[chave]; return valor === undefined || valor === null ? original : String(valor); });"
    },
    {
     "file": "src/services/nr1RiskService.ts",
@@ -94376,6 +94926,38 @@
    {
     "file": "supabase/migrations/20261256000000_fecha_forjas_criticas_da_economia.sql",
     "line": "v_fim := v_inicio + interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+    "line": "WHERE created_at >= now() - interval '30 days'"
+   },
+   {
+    "file": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+    "line": "WHERE created_at >= now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+    "line": "WHERE start_time >= now() - interval '30 days'"
+   },
+   {
+    "file": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+    "line": "date_trunc('day', now() - interval '29 days'),"
+   },
+   {
+    "file": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+    "line": "interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "line": "OR v_row.last_verified_at < now() - interval '5 minutes' THEN"
+   },
+   {
+    "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "line": "VALUES (p_uid, public._two_factor_sessao_atual(), now() + interval '12 hours')"
+   },
+   {
+    "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "line": "expires_at = now() + interval '12 hours';"
    }
   ],
   "percents": [
@@ -103846,6 +104428,18 @@
     "name": "falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia"
    },
    {
+    "file": "src/test/errorBudgetAutomacao.test.tsx",
+    "name": "ErrorBudget — automacao medida pelo cron"
+   },
+   {
+    "file": "src/test/errorBudgetAutomacao.test.tsx",
+    "name": "mostra o card de automacao com as execucoes reais quando a RPC devolve o bloco"
+   },
+   {
+    "file": "src/test/errorBudgetAutomacao.test.tsx",
+    "name": "nao inventa o card quando a RPC ainda nao devolve o bloco (front antes da migration)"
+   },
+   {
     "file": "src/test/errorState.test.tsx",
     "name": "estado de erro unico"
    },
@@ -108422,6 +109016,46 @@
     "name": "campo de hora vazio volta ao horario salvo e o desligamento grava"
    },
    {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "aplicarVariaveis"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "troca as variaveis e mantem a desconhecida para o admin ver o que faltou"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "aceita numero e tolera espacos dentro das chaves"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "textoDoModelo"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "usa o modelo ativo da chave"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "retorna null quando a chave nao tem modelo (quem chama usa o texto padrao)"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "falha do banco nao impede a notificacao"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "notificationsService usando o modelo"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "notifica conquista com o texto do modelo"
+   },
+   {
+    "file": "src/test/notificationTemplatesLigados.test.ts",
+    "name": "cai no texto do codigo quando o modelo esta desativado"
+   },
+   {
     "file": "src/test/notificationTypePrefs.simulation.test.ts",
     "name": "normalizeTypePrefs"
    },
@@ -112619,11 +113253,7 @@
    },
    {
     "file": "src/test/quizService.test.ts",
-    "name": "grava a jogada do dia sem sessão expirada"
-   },
-   {
-    "file": "src/test/quizService.test.ts",
-    "name": "mantém os bônus informados"
+    "name": "pede o placar ao servidor em vez de gravar escolha do cliente"
    },
    {
     "file": "src/test/quizService.test.ts",
@@ -113788,6 +114418,30 @@
    {
     "file": "src/test/securityService.test.ts",
     "name": "deleteRateLimitRule exclui pelo id e propaga erro"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "SegundoFatorGate"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "conta sem fator inscrito ve a tela normalmente"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "sessao que ja apresentou o codigo nao e barrada"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "sessao sem o codigo mostra o pedido e esconde o conteudo"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "codigo correto libera com padrao negar"
+   },
+   {
+    "file": "src/test/segundoFatorGate.test.tsx",
+    "name": "codigo errado mantem a sessao barrada"
    },
    {
     "file": "src/test/semanaLiga.test.ts",
@@ -122436,16 +123090,6 @@
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
-    "name": "notification_templates_select",
-    "table": "notification_templates",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(is_active = true)",
-    "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
     "name": "Authenticated insert notifications",
     "table": "notifications",
     "cmd": "INSERT",
@@ -123313,16 +123957,6 @@
     "mode": "permissive",
     "using": "((is_active = true) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
     "check": "",
-    "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
-   },
-   {
-    "name": "Users can insert their own scores",
-    "table": "quiz_scores",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() = user_id)",
     "src": "supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql"
    },
    {
@@ -124774,6 +125408,46 @@
     "using": "true",
     "check": "",
     "src": "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   },
+   {
+    "name": "notification_templates_select",
+    "table": "notification_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_active = true OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "notification_templates_admin_insert",
+    "table": "notification_templates",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "notification_templates_admin_update",
+    "table": "notification_templates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "public.has_role(auth.uid(), 'admin')",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "notification_templates_admin_delete",
+    "table": "notification_templates",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -127102,21 +127776,23 @@
     ]
    },
    "get_error_budget_30d": {
-    "args": "p_webhook_slo NUMERIC DEFAULT 99.0, p_api_slo NUMERIC DEFAULT 99.0",
-    "returns": "JSONB",
+    "args": "p_webhook_slo numeric DEFAULT 99.0, p_api_slo numeric DEFAULT 99.0",
+    "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_is_admin BOOLEAN; v_result JSONB; v_wh_total BIGINT; v_wh_success BIGINT; v_wh_fail BIGINT; v_wh_rate NUMERIC; v_wh_budget_total NUMERIC; v_wh_budget_consumed NUMERIC; v_wh_burn_pct NUMERIC; v_api_total BIGINT; v_api_success BIGINT; v_api_fail BIGINT; v_api_rate NUMERIC; v_api_budget_total NUMERIC; v_api_budget_consumed NUMERIC; v_api_burn_pct NUMERIC; v_timeline JSONB; BEGIN SELECT public.has_role(auth.uid(), 'admin'::app_role) INTO v_is_admin; IF auth.uid() IS NOT NULL AND NOT COALESCE(v_is_admin, false) THEN RAISE EXCEPTION 'insufficient_privilege' USING ERRCODE = '42501'; END IF; SELECT COUNT(*)::BIGINT, COUNT(*) FILTER (WHERE success = true)::BIGINT, COUNT(*) FILTER (WHERE suc …",
+    "body": "DECLARE v_is_admin BOOLEAN; v_result JSONB; v_wh_total BIGINT; v_wh_success BIGINT; v_wh_fail BIGINT; v_wh_rate NUMERIC; v_wh_budget_total NUMERIC; v_wh_budget_consumed NUMERIC; v_wh_burn_pct NUMERIC; v_api_total BIGINT; v_api_success BIGINT; v_api_fail BIGINT; v_api_rate NUMERIC; v_api_budget_total NUMERIC; v_api_budget_consumed NUMERIC; v_api_burn_pct NUMERIC; v_timeline JSONB; v_cron_total BIGINT; v_cron_success BIGINT; v_cron_fail BIGINT; v_cron_rate NUMERIC; v_cron_budget_total NUMERIC; v_cron_budget_consumed NUMERIC; v_cron_burn_pct NUMERIC; BEGIN SELECT public.has_role(auth.uid(), 'admin'::app_role) INTO v_is_admin; IF auth.uid() IS NOT NULL AND NOT COALESCE(v_is_admin, false) THEN RA …",
     "raises": [
      "insufficient_privilege"
     ],
     "tables": [
      "api",
      "api_request_logs",
+     "cron",
      "days",
      "v_api_total",
+     "v_cron_total",
      "v_is_admin",
      "v_timeline",
      "v_wh_total",
@@ -131431,14 +132107,15 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND THEN RETURN jsonb_build_object('ok', true, 'is_enabled', false, 'verified_at', NULL, 'recovery_codes_left', 0); END IF; RETURN jsonb_build_object( 'ok', true, 'is_enabled', v_row.is_enabled, 'verified_at', v_row.verified_at, 'recovery_codes_left', coalesce(array_length(v_row.recovery_codes_hashed, 1), 0), 'locked_until', v_row.locked_until ); END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_sess text; v_liberada boolean := false; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND THEN RETURN jsonb_build_object('ok', true, 'is_enabled', false, 'verified_at', NULL, 'recovery_codes_left', 0, 'session_verified', true); END IF; v_sess := public._two_factor_sessao_atual(); v_liberada := EXISTS ( SELECT 1 FROM public.two_factor_sessions WHERE user_id = v_uid AND session_id = v_sess AND expires_at > now() ); RETURN jsonb_build_object( 'ok', true, 'is_enabled', v_row.is_enabled, 'verified …",
     "raises": [
      "não autenticado"
     ],
     "tables": [
+     "two_factor_sessions",
      "user_two_factor",
      "v_row"
     ]
@@ -131466,10 +132143,10 @@
     "args": "p_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'none' THEN RETURN jsonb_build_object('ok', false, 'error', 'not_configured'); END IF; IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; UPDATE public.user_two_factor SET is_enabled = true, verified_at = now() WHERE user_id = v_uid; RETURN jsonb_build_object('ok', true, 'is_enabled', true); END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'none' THEN RETURN jsonb_build_object('ok', false, 'error', 'not_configured'); END IF; IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; UPDATE public.user_two_factor SET is_enabled = true, verified_at = now() WHERE user_id = v_uid; PERFORM public._two_factor_registrar_sessao(v_uid); RETURN jsonb_build_object('ok', true, 'is_enabled', true); END;",
     "raises": [
      "não autenticado"
     ],
@@ -131481,10 +132158,10 @@
     "args": "p_code text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'two_factor_active', false, 'valid', false); END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false); END IF; RETURN jsonb_build_object( 'ok', true, 'two_factor_active', true, 'valid', v_state = 'ok' ); END;",
+    "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'two_factor_active', false, 'valid', false); END IF; v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked', 'two_factor_active', true, 'valid', false); END IF; IF v_state = 'ok' THEN PERFORM public._two_factor_registrar_sessao(v_uid); END IF; RETURN jsonb_build_object( 'ok', true, 't …",
     "raises": [
      "não autenticado"
     ],
@@ -131494,10 +132171,10 @@
     ]
    },
    "two_factor_disable": {
-    "args": "p_code text DEFAULT NULL",
+    "args": "p_code text DEFAULT NULL::text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_uid uuid := auth.uid(); v_row public.user_two_factor%ROWTYPE; v_state text; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'não autenticado' USING ERRCODE = '42501'; END IF; SELECT * INTO v_row FROM public.user_two_factor WHERE user_id = v_uid; IF NOT FOUND OR NOT v_row.is_enabled THEN RETURN jsonb_build_object('ok', true, 'was_enabled', false); END IF; IF p_code IS NOT NULL AND p_code <> '' THEN v_state := public._two_factor_consume(v_uid, p_code); IF v_state = 'locked' THEN RETURN jsonb_build_object('ok', false, 'error', 'locked'); END IF; IF v_state <> 'ok' THEN RETURN jsonb_build_object('ok', false, 'error', 'invalid_code'); END IF; ELSIF v_row.last_verified_at IS NULL OR v_row.la …",
@@ -131942,6 +132619,94 @@
      "economy_reward_source",
      "v_linha",
      "v_xp"
+    ]
+   },
+   "_two_factor_sessao_atual": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT coalesce( nullif(auth.jwt() ->> 'session_id', ''), 'uid:' || coalesce(auth.uid()::text, '') );",
+    "raises": [],
+    "tables": []
+   },
+   "two_factor_exigir_sessao_verificada": {
+    "args": "",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uid uuid := auth.uid(); v_sess text; BEGIN IF v_uid IS NULL THEN RETURN; END IF; IF NOT EXISTS ( SELECT 1 FROM public.user_two_factor WHERE user_id = v_uid AND is_enabled ) THEN RETURN; END IF; v_sess := public._two_factor_sessao_atual(); IF EXISTS ( SELECT 1 FROM public.two_factor_sessions WHERE user_id = v_uid AND session_id = v_sess AND expires_at > now() ) THEN RETURN; END IF; RAISE EXCEPTION 'verificação em duas etapas necessária para esta sessão' USING ERRCODE = '42501', HINT = 'Confirme o código do aplicativo autenticador para continuar.'; END;",
+    "raises": [
+     "verificação em duas etapas necessária para esta sessão"
+    ],
+    "tables": [
+     "two_factor_sessions",
+     "user_two_factor"
+    ]
+   },
+   "_two_factor_guarda_porta_de_valor": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN PERFORM public.two_factor_exigir_sessao_verificada(); IF TG_OP = 'DELETE' THEN RETURN OLD; END IF; RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "_two_factor_limpar_sessoes": {
+    "args": "p_uid uuid, p_manter_atual boolean DEFAULT false",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_sess text; BEGIN IF to_regclass('public.two_factor_sessions') IS NULL THEN RETURN; END IF; v_sess := public._two_factor_sessao_atual(); UPDATE public.two_factor_sessions SET expires_at = now() WHERE user_id = p_uid AND expires_at > now() AND (NOT p_manter_atual OR session_id IS DISTINCT FROM v_sess); END;",
+    "raises": [],
+    "tables": [
+     "two_factor_sessions",
+     "v_sess"
+    ]
+   },
+   "_two_factor_registrar_sessao": {
+    "args": "p_uid uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN INSERT INTO public.two_factor_sessions (user_id, session_id, expires_at) VALUES (p_uid, public._two_factor_sessao_atual(), now() + interval '12 hours') ON CONFLICT (user_id, session_id) DO UPDATE SET verified_at = now(), expires_at = now() + interval '12 hours'; PERFORM public._two_factor_limpar_sessoes(p_uid, true); END;",
+    "raises": [],
+    "tables": [
+     "SET",
+     "two_factor_sessions"
+    ]
+   },
+   "quiz_registrar_score": {
+    "args": "p_quiz_type text, p_question_ids uuid[]",
+    "returns": "public.quiz_scores",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_hoje date := (now() at time zone 'America/Sao_Paulo')::date; v_ladder integer[] := array[100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000]; v_total integer := coalesce(cardinality(p_question_ids), 0); v_vistas integer := 0; v_corretas integer := 0; v_consecutivas integer := 0; v_parou boolean := false; v_streak integer := 0; v_pontos_base integer := 0; v_score integer := 0; v_checkpoint integer; v_cp integer; r record; v_linha public.quiz_scores; begin if v_uid is null then raise exception 'sessao ausente' using errcode = '28000'; end if; if p_quiz_type not in ('magic_cards', 'millionaire') then raise excepti …",
+    "raises": [
+     "sessao ausente",
+     "tipo de quiz invalido",
+     "nenhuma questao informada",
+     "nenhuma resposta registrada hoje"
+    ],
+    "tables": [
+     "quiz_answers",
+     "quiz_questions",
+     "quiz_scores",
+     "ultima",
+     "v_linha"
     ]
    },
    "coleta_telemetria_de_queries": {
@@ -133044,11 +133809,6 @@
     "src": "supabase/migrations/20261218000000_profiles_economia_rpcs.sql"
    },
    {
-    "function": "get_error_budget_30d",
-    "msg": "insufficient_privilege",
-    "src": "supabase/migrations/20261220000000_fix_sre_rpcs_and_dispatch_trigger.sql"
-   },
-   {
     "function": "get_leaderboard_api",
     "msg": "insufficient_privilege",
     "src": "supabase/migrations/20261226180000_escopo_gestor_rpcs_relatorio.sql"
@@ -133439,27 +134199,7 @@
     "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
    },
    {
-    "function": "two_factor_status",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
     "function": "two_factor_begin_setup",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
-    "function": "two_factor_confirm_setup",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
-    "function": "two_factor_verify",
-    "msg": "não autenticado",
-    "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
-   },
-   {
-    "function": "two_factor_disable",
     "msg": "não autenticado",
     "src": "supabase/migrations/20261250000000_two_factor_no_servidor.sql"
    },
@@ -133722,6 +134462,56 @@
     "function": "claim_celebration_reward",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   },
+   {
+    "function": "get_error_budget_30d",
+    "msg": "insufficient_privilege",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+   },
+   {
+    "function": "two_factor_exigir_sessao_verificada",
+    "msg": "verificação em duas etapas necessária para esta sessão",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_verify",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_confirm_setup",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_disable",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "two_factor_status",
+    "msg": "não autenticado",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "tipo de quiz invalido",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "nenhuma questao informada",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_score",
+    "msg": "nenhuma resposta registrada hoje",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -136154,7 +136944,8 @@
    ]
   ],
   "jwt_claims": [
-   "email"
+   "email",
+   "session_id"
   ],
   "policy_fns": [
    "has_role",
@@ -138208,11 +138999,17 @@
    "notification_templates": {
     "rls": "enabled",
     "SELECT": [
-     "public: (is_active = true)"
+     "authenticated: is_active = true OR public.has_role(auth.uid(), 'admin')"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ],
+    "DELETE": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ]
    },
    "notifications": {
     "rls": "enabled",
@@ -138826,9 +139623,7 @@
     "SELECT": [
      "authenticated: true"
     ],
-    "INSERT": [
-     "public: (auth.uid() = user_id)"
-    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -139270,6 +140065,13 @@
     "DELETE": [
      "public: (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
     ]
+   },
+   "two_factor_sessions": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "user_achievements": {
     "rls": "enabled",
@@ -140020,7 +140822,10 @@
    "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
    "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
    "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
-   "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
+   "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+   "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
+   "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+   "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -140030,6 +140835,9 @@
    "_require_admin",
    "_require_manager_or_admin",
    "_two_factor_consume",
+   "_two_factor_guarda_porta_de_valor",
+   "_two_factor_limpar_sessoes",
+   "_two_factor_registrar_sessao",
    "accept_campaign_goal",
    "achievement_condition_met",
    "acknowledge_security_alert",
@@ -140246,6 +141054,7 @@
    "push_quiet_hours_until",
    "quiz_fifty_fifty",
    "quiz_registrar_resposta",
+   "quiz_registrar_score",
    "raise_lucky_wheel_window_alerts",
    "rate_limit_registrar",
    "rate_limit_regra_efetiva",
@@ -140318,6 +141127,7 @@
    "two_factor_begin_setup",
    "two_factor_confirm_setup",
    "two_factor_disable",
+   "two_factor_exigir_sessao_verificada",
    "two_factor_status",
    "two_factor_verify",
    "unblock_board_players",
@@ -151757,6 +152567,238 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "_grant_badge_internal",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_grant_badge_internal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_grant_badge_internal",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "get_error_budget_30d",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_error_budget_30d",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_sessions",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "two_factor_sessions",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_sessao_atual",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_registrar_sessao",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_two_factor_guarda_porta_de_valor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_exigir_sessao_verificada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_exigir_sessao_verificada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_verify",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_confirm_setup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "two_factor_disable",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "user_leagues",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "select",
+    "object": "department_rankings",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_score",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_score",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quiz_registrar_score",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "quiz_scores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "quiz_scores",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "coleta_telemetria_de_queries",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -152936,6 +153978,7 @@
    "challenge_templates": [
     "created_at"
    ],
+   "two_factor_sessions": [],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -153853,7 +154896,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "240/247 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "239/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -157890,7 +158933,7 @@
   },
   "src/components/admin/AdminTabsList.tsx": {
    "path": "src/components/admin/AdminTabsList.tsx",
-   "lines": 46,
+   "lines": 47,
    "exports": [
     "function AdminTabsList"
    ]
@@ -158253,6 +159296,20 @@
    "lines": 193,
    "exports": [
     "function NineBoxMatrix"
+   ]
+  },
+  "src/components/admin/NotificationTemplatesAdmin.tsx": {
+   "path": "src/components/admin/NotificationTemplatesAdmin.tsx",
+   "lines": 272,
+   "exports": [
+    "function NotificationTemplatesAdmin"
+   ],
+   "calc_fns": [
+    {
+     "name": "valoresDeExemplo",
+     "params": "template: NotificationTemplate",
+     "body": "const vars = template.variables ?? []; const exemplo: Record<string, string> = {}; vars.forEach((v) => { if (/level|amount|xp|days|rank|position/i.test(v)) exemplo[v] = \"3\"; else if (/date|due/i.test(v)) exemplo[v] = \"15/01/2027\"; else if (/name/i.test(v)) exemplo[v] = \"Ana\"; else exemplo[v] = \"exemplo\"; }); return exemplo;"
+    }
    ]
   },
   "src/components/admin/OrganizationSettings.tsx": {
@@ -159144,6 +160201,13 @@
      "field": "passkey-email",
      "rules": "type=email"
     }
+   ]
+  },
+  "src/components/auth/SegundoFatorGate.tsx": {
+   "path": "src/components/auth/SegundoFatorGate.tsx",
+   "lines": 55,
+   "exports": [
+    "function SegundoFatorGate"
    ]
   },
   "src/components/auth/TwoFactorSetup.tsx": {
@@ -162507,7 +163571,7 @@
   },
   "src/components/rbac/ProtectedRoute.tsx": {
    "path": "src/components/rbac/ProtectedRoute.tsx",
-   "lines": 179,
+   "lines": 180,
    "exports": [
     "function ProtectedRoute"
    ],
@@ -167078,6 +168142,20 @@
     "staleTime: 30 * 60 * 1000,"
    ]
   },
+  "src/hooks/useNotificationTemplates.ts": {
+   "path": "src/hooks/useNotificationTemplates.ts",
+   "lines": 50,
+   "exports": [
+    "function useNotificationTemplates"
+   ],
+   "errors": [
+    "Não foi possível alterar o modelo",
+    "Não foi possível salvar o modelo"
+   ],
+   "hooks": [
+    "useNotificationTemplates"
+   ]
+  },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
    "lines": 363,
@@ -168292,7 +169370,7 @@
   },
   "src/hooks/useTwoFactor.ts": {
    "path": "src/hooks/useTwoFactor.ts",
-   "lines": 82,
+   "lines": 90,
    "exports": [
     "function useTwoFactor"
    ],
@@ -168611,7 +169689,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13560,
+   "lines": 13564,
    "exports": [
     "type Json",
     "type Database",
@@ -174619,7 +175697,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 283,
+   "lines": 286,
    "exports": [
     "function AdminPanel"
    ],
@@ -175189,7 +176267,7 @@
   },
   "src/pages/DailyQuiz.tsx": {
    "path": "src/pages/DailyQuiz.tsx",
-   "lines": 341,
+   "lines": 333,
    "exports": [
     "function DailyQuiz"
    ],
@@ -175363,7 +176441,7 @@
   },
   "src/pages/ErrorBudget.tsx": {
    "path": "src/pages/ErrorBudget.tsx",
-   "lines": 276,
+   "lines": 293,
    "exports": [
     "function ErrorBudget"
    ],
@@ -175416,6 +176494,16 @@
     {
      "field": "status",
      "value": "critical",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "critical",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "high",
      "kind": "compara"
     },
     {
@@ -181686,9 +182774,52 @@
     "10"
    ]
   },
+  "src/services/notificationTemplatesService.ts": {
+   "path": "src/services/notificationTemplatesService.ts",
+   "lines": 112,
+   "exports": [
+    "interface NotificationTemplate",
+    "type NotificationTemplateUpdate",
+    "const CHAVES_EMITIDAS",
+    "const notificationTemplatesService",
+    "function aplicarVariaveis",
+    "interface TextoDeNotificacao",
+    "function textoDoModelo"
+   ],
+   "tables": [
+    {
+     "table": "notification_templates",
+     "op": "select"
+    },
+    {
+     "table": "notification_templates",
+     "op": "select,update"
+    },
+    {
+     "table": "notification_templates",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "notification_templates": [
+     "id",
+     "is_active"
+    ]
+   },
+   "rule_comments": [
+    "Banco fora do ar nao pode impedir a notificacao: o chamador usa o texto padrao."
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarVariaveis",
+     "params": "modelo: string, valores: Record<string, string | number>",
+     "body": "return modelo.replace(/\\{\\{\\s*([a-zA-Z0-9_]+)\\s*\\}\\}/g, (original, chave: string) => { const valor = valores[chave]; return valor === undefined || valor === null ? original : String(valor); });"
+    }
+   ]
+  },
   "src/services/notificationsService.ts": {
    "path": "src/services/notificationsService.ts",
-   "lines": 187,
+   "lines": 198,
    "exports": [
     "interface Notification",
     "interface NotificationInsert",
@@ -183358,17 +184489,13 @@
   },
   "src/services/quizService.ts": {
    "path": "src/services/quizService.ts",
-   "lines": 149,
+   "lines": 138,
    "exports": [
     "interface QuizScore",
     "interface DailyRankingEntry",
     "const quizService"
    ],
    "tables": [
-    {
-     "table": "quiz_scores",
-     "op": "insert,select"
-    },
     {
      "table": "quiz_scores",
      "op": "select"
@@ -183395,6 +184522,9 @@
      "id"
     ]
    },
+   "rpc": [
+    "quiz_registrar_score"
+   ],
    "errors": [
     "Sessão expirada. Entre novamente para salvar a pontuação."
    ]
@@ -184643,7 +185773,7 @@
   },
   "src/services/twoFactorService.ts": {
    "path": "src/services/twoFactorService.ts",
-   "lines": 220,
+   "lines": 230,
    "exports": [
     "interface TwoFactorSettings",
     "interface TwoFactorSetupData",
@@ -185859,7 +186989,7 @@
   },
   "src/test/acessoNegadoRecuperacao.test.tsx": {
    "path": "src/test/acessoNegadoRecuperacao.test.tsx",
-   "lines": 119,
+   "lines": 124,
    "is_test": true,
    "routes": [
     {
@@ -189534,6 +190664,16 @@
     "falha ao criar leilão mostra o erro na tela, mantém o que foi digitado e reenvia"
    ]
   },
+  "src/test/errorBudgetAutomacao.test.tsx": {
+   "path": "src/test/errorBudgetAutomacao.test.tsx",
+   "lines": 69,
+   "is_test": true,
+   "tests": [
+    "ErrorBudget — automacao medida pelo cron",
+    "mostra o card de automacao com as execucoes reais quando a RPC devolve o bloco",
+    "nao inventa o card quando a RPC ainda nao devolve o bloco (front antes da migration)"
+   ]
+  },
   "src/test/errorState.test.tsx": {
    "path": "src/test/errorState.test.tsx",
    "lines": 92,
@@ -190436,7 +191576,7 @@
   },
   "src/test/indicadorAtrasado.test.tsx": {
    "path": "src/test/indicadorAtrasado.test.tsx",
-   "lines": 124,
+   "lines": 128,
    "is_test": true,
    "guards": [
     "ProtectedRoute"
@@ -191959,6 +193099,26 @@
     "falha ao gravar desfaz o que a tela mostrou",
     "sem linha ainda, cria com type_preferences vazio",
     "campo de hora vazio volta ao horario salvo e o desligamento grava"
+   ]
+  },
+  "src/test/notificationTemplatesLigados.test.ts": {
+   "path": "src/test/notificationTemplatesLigados.test.ts",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "aplicarVariaveis",
+    "troca as variaveis e mantem a desconhecida para o admin ver o que faltou",
+    "aceita numero e tolera espacos dentro das chaves",
+    "textoDoModelo",
+    "usa o modelo ativo da chave",
+    "retorna null quando a chave nao tem modelo (quem chama usa o texto padrao)",
+    "falha do banco nao impede a notificacao",
+    "notificationsService usando o modelo",
+    "notifica conquista com o texto do modelo",
+    "cai no texto do codigo quando o modelo esta desativado"
+   ],
+   "side_effects": [
+    "notifyAchievement"
    ]
   },
   "src/test/notificationTypePrefs.simulation.test.ts": {
@@ -193730,12 +194890,11 @@
   },
   "src/test/quizService.test.ts": {
    "path": "src/test/quizService.test.ts",
-   "lines": 199,
+   "lines": 194,
    "is_test": true,
    "tests": [
     "quizService — salvar pontuação",
-    "grava a jogada do dia sem sessão expirada",
-    "mantém os bônus informados",
+    "pede o placar ao servidor em vez de gravar escolha do cliente",
     "sem usuário logado falha em vez de fingir sucesso",
     "erro do banco propaga",
     "quizService — ranking do dia",
@@ -194525,6 +195684,19 @@
     "toggleRateLimitRule grava só o campo is_active",
     "toggleRateLimitRule propaga erro",
     "deleteRateLimitRule exclui pelo id e propaga erro"
+   ]
+  },
+  "src/test/segundoFatorGate.test.tsx": {
+   "path": "src/test/segundoFatorGate.test.tsx",
+   "lines": 116,
+   "is_test": true,
+   "tests": [
+    "SegundoFatorGate",
+    "conta sem fator inscrito ve a tela normalmente",
+    "sessao que ja apresentou o codigo nao e barrada",
+    "sessao sem o codigo mostra o pedido e esconde o conteudo",
+    "codigo correto libera com padrao negar",
+    "codigo errado mantem a sessao barrada"
    ]
   },
   "src/test/semanaLiga.test.ts": {
@@ -195759,7 +196931,7 @@
   },
   "src/test/twoFactorService.test.ts": {
    "path": "src/test/twoFactorService.test.ts",
-   "lines": 230,
+   "lines": 236,
    "is_test": true,
    "tests": [
     "twoFactorService.getSettings",
@@ -196756,7 +197928,7 @@
   },
   "src/test/unit-legado/access.test.tsx": {
    "path": "src/test/unit-legado/access.test.tsx",
-   "lines": 131,
+   "lines": 135,
    "is_test": true,
    "routes": [
     {
@@ -202711,6 +203883,45 @@
    "lines": 273,
    "uses_service_role": true
   },
+  "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql": {
+   "path": "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
+   "lines": 20,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261274000000_error_budget_mede_automacao.sql": {
+   "path": "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
+   "lines": 205,
+   "temporal": [
+    "WHERE created_at >= now() - interval '30 days'",
+    "WHERE created_at >= now() - interval '30 days';",
+    "WHERE start_time >= now() - interval '30 days'",
+    "date_trunc('day', now() - interval '29 days'),",
+    "interval '1 day'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql": {
+   "path": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+   "lines": 387,
+   "temporal": [
+    "OR v_row.last_verified_at < now() - interval '5 minutes' THEN",
+    "VALUES (p_uid, public._two_factor_sessao_atual(), now() + interval '12 hours')",
+    "expires_at = now() + interval '12 hours';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql": {
+   "path": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql",
+   "lines": 50
+  },
+  "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql": {
+   "path": "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql",
+   "lines": 20
+  },
+  "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql": {
+   "path": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
+   "lines": 144
+  },
   "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql": {
    "path": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
    "lines": 102
@@ -202832,10 +204043,94 @@
   }
  },
  "git": {
-  "sha": "d7c9b434ca8cd997581ab1f2307b6e9052c14c6b",
+  "sha": "838da781cf009621778ca5fd90e16354bffa09fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "838da78",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)",
+    "files": [
+     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+     "docs/pendencias/_ordem.md",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/components/auth/SegundoFatorGate.tsx",
+     "src/components/rbac/ProtectedRoute.tsx",
+     "src/hooks/useTwoFactor.ts",
+     "src/services/twoFactorService.ts",
+     "src/test/acessoNegadoRecuperacao.test.tsx",
+     "src/test/indicadorAtrasado.test.tsx",
+     "src/test/segundoFatorGate.test.tsx",
+     "src/test/twoFactorService.test.ts",
+     "src/test/unit-legado/access.test.tsx",
+     "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+    ]
+   },
+   {
+    "sha": "111d141",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)",
+    "files": [
+     "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
+    ]
+   },
+   {
+    "sha": "6e4879e",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(sre): error budget passa a medir automacao do banco (#844)",
+    "files": [
+     "src/pages/ErrorBudget.tsx",
+     "src/test/errorBudgetAutomacao.test.tsx",
+     "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
+    ]
+   },
+   {
+    "sha": "555ce21",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)",
+    "files": [
+     "docs/pendencias/15-backend-sem-ui.md",
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/NotificationTemplatesAdmin.tsx",
+     "src/hooks/useNotificationTemplates.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/services/notificationTemplatesService.ts",
+     "src/services/notificationsService.ts",
+     "src/test/adminLazyPorAba129.test.ts",
+     "src/test/barraAbasRolagemA23.test.tsx",
+     "src/test/notificationTemplatesLigados.test.ts",
+     "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+    ]
+   },
+   {
+    "sha": "07bd70f",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)",
+    "files": [
+     "docs/pendencias/16-ligas-e-rankings-legiveis-por-visitante.md",
+     "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql"
+    ]
+   },
+   {
+    "sha": "ccb9127",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(quiz): placar do quiz passa a ser calculado no servidor (#858)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/integrations/supabase/types.ts",
+     "src/pages/DailyQuiz.tsx",
+     "src/services/quizService.ts",
+     "src/test/quizService.test.ts",
+     "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+    ]
+   },
    {
     "sha": "d7c9b43",
     "date": "2026-12-13",
@@ -203108,99 +204403,43 @@
      "docs/pendencias/15-backend-sem-ui.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "fca35da",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)",
-    "files": [
-     "src/components/MobileDrawer.tsx",
-     "src/components/ui/level-up-celebration.tsx",
-     "src/hooks/useNivelCatalogo.ts",
-     "src/lib/niveis.ts",
-     "src/test/menusPorPapel148.test.tsx",
-     "src/test/nivelCatalogo.test.tsx",
-     "src/test/sairDaContaA8.test.tsx"
-    ]
-   },
-   {
-    "sha": "e7c3ee9",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)",
-    "files": [
-     "docs/pendencias/11-auditoria-branches-remotas.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "3a74937",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)",
-    "files": [
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "src/components/admin/PermissionsManager.tsx",
-     "src/test/permissionsManagerToggleRevert.test.tsx"
-    ]
-   },
-   {
-    "sha": "70af9e9",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "bd5226f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "3d2b5f7",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)",
-    "files": [
-     "src/test/buscaTelasAcoes173.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
+    "docs/pendencias/15-backend-sem-ui.md",
+    5
+   ],
+   [
     "docs/pendencias/_ordem.md",
-    6
+    4
+   ],
+   [
+    "src/pages/ErrorBudget.tsx",
+    3
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
-    4
-   ],
-   [
-    "docs/pendencias/15-backend-sem-ui.md",
-    4
-   ],
-   [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    4
+    3
    ],
    [
     "docs/estado/02-componentes.md",
     3
    ],
    [
-    "src/components/admin/telemetry/TelemetryTable.tsx",
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    3
+   ],
+   [
+    "docs/estado/03-hooks-services-lib.md",
     2
    ],
    [
-    "docs/pendencias/11-auditoria-branches-remotas.md",
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/components/admin/telemetry/TelemetryTable.tsx",
     2
    ],
    [
@@ -203224,35 +204463,27 @@
     2
    ],
    [
-    "src/pages/ErrorBudget.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
+    "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
     1
    ],
    [
-    "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
+    "scripts/db-audit/migration-pendentes.json",
     1
    ],
    [
-    "docs/estado/01-paginas-e-rotas.md",
+    "src/components/auth/SegundoFatorGate.tsx",
     1
    ],
    [
-    "src/hooks/useSEO.ts",
+    "src/components/rbac/ProtectedRoute.tsx",
     1
    ],
    [
-    "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx",
+    "src/hooks/useTwoFactor.ts",
     1
    ],
    [
-    "src/hooks/useActionPlans.ts",
-    1
-   ],
-   [
-    "src/pages/ActionPlans.tsx",
+    "src/services/twoFactorService.ts",
     1
    ]
   ]

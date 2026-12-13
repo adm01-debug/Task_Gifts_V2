@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 182,
+ "total": 183,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -28,7 +28,7 @@
     "src/components/accessibility/index.ts",
     "src/hooks/useHaptics.ts"
    ],
-   "coberto_por_testes": 17
+   "coberto_por_testes": 18
   },
   {
    "arquivo": "src/components/accessibility/index.ts",
@@ -1179,7 +1179,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 117,
+   "usado_por": 119,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/ActivityComments.tsx",
@@ -1203,14 +1203,14 @@
     "src/components/WeeklyChallengeCard.tsx",
     "src/components/WeeklyPerformanceComparison.tsx",
     "src/components/admin/GoalsManager.tsx",
+    "src/components/admin/NotificationTemplatesAdmin.tsx",
     "src/components/admin/OrganizationSettings.tsx",
     "src/components/admin/PositionsManager.tsx",
     "src/components/admin/ninebox/BoxDetailView.tsx",
+    "src/components/auth/SegundoFatorGate.tsx",
     "src/components/boss/BossContributorsCard.tsx",
     "src/components/campaigns/MyCampaignBadgeCard.tsx",
-    "src/components/dashboard/DashboardHeader.tsx",
-    "src/components/feedback/FeedbackRequestForm.tsx",
-    "src/components/feedback/FeedbackSummaryCard.tsx"
+    "src/components/dashboard/DashboardHeader.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -3284,6 +3284,28 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useNotificationTemplates.ts",
+   "hooks_exportados": [
+    "useNotificationTemplates"
+   ],
+   "linhas": 50,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/NotificationTemplatesAdmin.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useNr1Risk.ts",
    "hooks_exportados": [
     "useGenerateNr1ActionPlan",
@@ -4785,7 +4807,7 @@
    "hooks_exportados": [
     "useTwoFactor"
    ],
-   "linhas": 82,
+   "linhas": 90,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4797,8 +4819,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
+    "src/components/auth/SegundoFatorGate.tsx",
     "src/components/auth/TwoFactorSetup.tsx",
     "src/components/security/PasskeysPanel.tsx",
     "src/components/security/ReauthProvider.tsx",

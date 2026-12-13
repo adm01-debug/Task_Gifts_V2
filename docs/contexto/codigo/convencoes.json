@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (469)",
+   "src/components (471)",
    "src/pages (89)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (155)",
+   "src/hooks (156)",
    "src/components (21)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (151)",
-   "src/services (110)",
+   "src/services (111)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (583)",
+   "co-localizado (*.test) (586)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (567)"
+  ".tsx (569)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(admin): telemetria de queries passa a ter produtor no banco (#860)",
-   "chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)",
-   "chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)",
-   "chore(seo): remove hooks de SEO mortos e corrige achados da auditoria (#857)",
-   "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)"
+   "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)",
+   "fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)",
+   "feat(sre): error budget passa a medir automacao do banco (#844)",
+   "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)",
+   "fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

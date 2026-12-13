@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 16:37 UTC
+
+- **functions** alterado (9): `public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)`, `public._two_factor_consume(p_uid uuid, p_code text)`, `public._two_factor_guarda_porta_de_valor()`, `public._two_factor_limpar_sessoes(p_uid uuid, p_manter_atual boolean)`, `public._two_factor_registrar_sessao(p_uid uuid)`, `public._two_factor_sessao_atual()`, `public.has_role(_user_id uuid, _role app_role)`, `public.quiz_registrar_score(p_quiz_type text, p_question_ids uuid[])`, `public.two_factor_exigir_sessao_verificada()`
+
 ## 2026-12-13 16:34 UTC
 
 - **colunas** adicionado (5): `public.two_factor_sessions.expires_at`, `public.two_factor_sessions.id`, `public.two_factor_sessions.session_id`, `public.two_factor_sessions.user_id`, `public.two_factor_sessions.verified_at`

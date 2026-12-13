@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 270,
+ "total": 271,
  "por_camada": {
   "integrations": 3,
   "lib": 151,
   "python": 3,
-  "services": 110,
+  "services": 111,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 178,
+   "usado_por": 180,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13560,
+   "linhas": 13564,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7127,7 +7127,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -7428,7 +7428,7 @@
     "notificationsService"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 198,
    "tabelas": [
     "notifications"
    ],
@@ -7441,15 +7441,49 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components",
+    "components/admin",
     "components/notifications",
     "hooks",
     "pages",
     "services"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/notificationTemplatesService.ts",
+   "camada": "services",
+   "exports": [
+    "CHAVES_EMITIDAS",
+    "NotificationTemplate",
+    "NotificationTemplateUpdate",
+    "TextoDeNotificacao",
+    "aplicarVariaveis",
+    "notificationTemplatesService",
+    "textoDoModelo"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "tabelas": [
+    "notification_templates"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks",
+    "services"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -8173,12 +8207,14 @@
     "quizService"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 138,
    "tabelas": [
     "profiles",
     "quiz_scores"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "quiz_registrar_score"
+   ],
    "edges": [],
    "env": [],
    "externos": [],
@@ -8774,7 +8810,7 @@
     "twoFactorService"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 230,
    "tabelas": [],
    "rpcs": [
     "two_factor_begin_setup",
@@ -8794,7 +8830,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
