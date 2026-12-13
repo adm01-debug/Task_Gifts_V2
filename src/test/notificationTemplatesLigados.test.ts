@@ -1,16 +1,34 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 
+type LinhaModelo = Record<string, unknown>;
+type Resposta = { data: LinhaModelo | LinhaModelo[]; error: Error | null };
+type Builder = {
+  select(): Builder;
+  order(): Builder;
+  eq(): Builder;
+  insert(linha: LinhaModelo): Builder;
+  single(): Promise<{ data: LinhaModelo; error: null }>;
+  then(aoResolver: (v: Resposta) => unknown): Promise<unknown>;
+};
+
 const h = vi.hoisted(() => {
-  const state: any = { modelos: [], erro: null, inseridos: [] };
-  const builder = () => {
-    const b: any = {
+  const state: { modelos: LinhaModelo[]; erro: Error | null; inseridos: LinhaModelo[] } = {
+    modelos: [],
+    erro: null,
+    inseridos: [],
+  };
+  const builder = (): Builder => {
+    const b: Builder = {
       select() { return b; },
       order() { return b; },
       eq() { return b; },
-      insert(linha: any) { state.inseridos.push(linha); return b; },
-      single() { return Promise.resolve({ data: { id: "n1", ...state.inseridos.at(-1) }, error: null }); },
-      then(onFulfilled: any) {
-        return Promise.resolve({ data: state.modelos, error: state.erro }).then(onFulfilled);
+      insert(linha) { state.inseridos.push(linha); return b; },
+      single() {
+        const ultima = state.inseridos[state.inseridos.length - 1] ?? {};
+        return Promise.resolve({ data: { id: "n1", ...ultima }, error: null });
+      },
+      then(aoResolver) {
+        return Promise.resolve({ data: state.modelos, error: state.erro }).then(aoResolver);
       },
     };
     return b;
