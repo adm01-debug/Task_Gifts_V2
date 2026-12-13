@@ -1,86 +1,94 @@
-# 10 — A verificação de 2FA roda no servidor, mas nenhuma porta exige o segundo fator
+# 10 — 2FA sem enforcement no servidor
 
-**Status:** ABERTO — depende de decisão do dono (arquitetura + risco de trancar contas).
-**Severidade:** P1 (exige senha válida; não é exposição pré-autenticação).
-**Verificado em:** 2026-12-13, contra `main` `56d4fd65` e o banco de produção
-(`eidsaqymojyuhprobfpn`, migrations até `20261265000000`).
+**Estado:** fechado na migration `20261275000000_two_factor_exige_sessao_verificada.sql`
+(aguardando aplicação em produção).
 
-## Sintoma
+## Diagnóstico (medido em produção)
 
-O sistema anuncia "Autenticação de Dois Fatores (2FA)" em `TwoFactorSetup.tsx`, e o login
-mostra a tela do código. Mas a sessão nasce **antes** do segundo fator:
-`src/pages/Auth.tsx:152` chama `supabase.auth.signInWithPassword` e recebe um JWT válido.
-Quem tem a senha chama a mesma API direto (a chave publicável está no bundle), ignora a tela
-e usa a conta normalmente — inclusive como admin.
-
-## O que já está correto (trabalho anterior, não desfazer)
-
-- **Verificação é server-side.** `src/services/twoFactorService.ts:163` (`verifyToken`) chama a
-  RPC `two_factor_verify`; ativação e desativação são `two_factor_confirm_setup` e
-  `two_factor_disable`. O código nunca é conferido no cliente.
-- **Fail-closed.** Erro de rede/RLS nega (`return false`); sem linha legível não libera
-  (`padraoSem2FA`), e reautenticação usa `"negar"`.
-- **Fail-open da tela foi fechado.** `Auth.tsx:174-177` marca a pendência **antes** do `signOut`
-  (`src/lib/pendingTwoFactor`) para o remonte voltar à tela do código em vez do formulário.
-
-## O que falta (a causa)
-
-Nenhuma camada **exige** que a sessão tenha passado pelo segundo fator:
+Nenhuma camada **exigia** que a sessão tivesse passado pelo segundo fator:
 
 - `grep -rn "aal2|getAuthenticatorAssuranceLevel" src/` → **zero** ocorrências.
-- Nenhuma policy de `supabase/migrations/20261228140000_congela_rls_e_grants_producao.sql` checa
-  `auth.jwt()->>'aal'`; as policies são `auth.uid() = user_id` puro.
-- O TOTP é uma tabela própria (`user_two_factor`), não o MFA nativo do Supabase, então o GoTrue
-  não tem como emitir `aal2`.
+- Nenhuma policy checa `auth.jwt()->>'aal'`; as policies são `auth.uid() = user_id` puro.
+- O TOTP é uma tabela própria (`user_two_factor`), não o MFA nativo, então o GoTrue
+  não emite `aal2`.
 
-Ou seja: a tela é um portão **de interface**, não um controle de acesso. Senha vazada = acesso
-total.
+A validação do código **já era** server-side (`two_factor_verify` → `_two_factor_consume`
+→ `_totp_validate` → `_totp_code` com `extensions.hmac`). O buraco era outro: uma vez que a
+sessão existia, nada no servidor ligava "esta sessão apresentou o código" a "esta sessão
+pode resgatar prêmios e trocar papéis". A tela era portão de interface.
 
-## Correção proposta (duas fases, nesta ordem)
+Medição: `user_two_factor` tinha 0 linhas e `auth.mfa_factors` 0 linhas — ninguém com fator
+ativo, e o MFA nativo nunca foi usado.
 
-### Fase A — exigir `aal2` nas portas de valor (sem migrar o TOTP)
+## O que foi implementado
 
-Policy RESTRICTIVE condicional nas tabelas/RPCs sensíveis — só para quem **tem** fator inscrito,
-senão todo mundo sem 2FA perde acesso:
+`supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql`
 
-```sql
-using (
-  array[auth.jwt()->>'aal'] <@ (
-    select case when count(id) > 0 then array['aal2'] else array['aal1','aal2'] end
-    from auth.mfa_factors
-    where user_id = auth.uid() and status = 'verified'
-  )
-)
-```
+**Tabela de controle** `public.two_factor_sessions (user_id, session_id, verified_at, expires_at)`,
+com RLS ligada e **sem policy**, `REVOKE ALL` de `PUBLIC`/`anon`/`authenticated` e `GRANT ALL`
+só para `service_role`. Só função `SECURITY DEFINER` escreve nela.
 
-Escopo mínimo: tabelas e RPCs de administração (`user_roles`, `rbac_*`, auditoria) e de valor
-(resgates, loja, `economy_*`). **Não** o app inteiro — são centenas de policies congeladas e
-qualquer erro tranca o dono.
+**Chave da sessão:** `_two_factor_sessao_atual()` usa o claim `session_id` assinado no JWT, que
+sobrevive ao refresh. Sem o claim (JWT antigo, conexão sem `request.jwt`) cai em
+`'uid:'||auth.uid()` — fecha mais do que o controle anterior e não tranca conta existente.
 
-Problema da Fase A pura: `auth.mfa_factors` só é populada pelo MFA nativo. Enquanto o TOTP for
-`user_two_factor`, o `count(id)` é 0 e a policy cai em `['aal1','aal2']` — não protege nada.
-Por isso a Fase A só passa a valer junto da Fase B.
+**Guarda** `two_factor_exigir_sessao_verificada()` — sai cedo se não há `auth.uid()` ou se o
+usuário **não tem** fator ativo (`is_enabled`); senão exige linha válida em
+`two_factor_sessions` com `expires_at > now()`, senão `RAISE EXCEPTION` com `ERRCODE 42501`.
 
-### Fase B — migrar para o MFA nativo
+**Portas de valor cobertas** (trigger `BEFORE INSERT OR UPDATE OR DELETE` via
+`_two_factor_guarda_porta_de_valor()`): `economy_grants`, `shop_purchases`, `shop_rewards`,
+`purchase_approvals`, `boss_battle_rewards`, `user_roles`.
 
-`supabase.auth.mfa.enroll/challenge/verify` (TOTP do GoTrue), e então:
-- `user_two_factor` desativada e, ao final, removida; quem já ativou **reenrola** o fator.
-- `twoFactorService`/`useTwoFactor`/`TwoFactorSetup`/`ReauthProvider` passam a falar com
-  `supabase.auth.mfa` e com `getAuthenticatorAssuranceLevel()`.
+**Liberação:** `two_factor_verify` e `two_factor_confirm_setup` registram a sessão via
+`_two_factor_registrar_sessao()` (12h, com limpeza oportunista de linhas expiradas há 7 dias).
+`two_factor_disable` apaga as sessões do usuário. `two_factor_status` passou a devolver
+`session_verified`.
 
-### Alternativa que realmente não emite sessão antes do TOTP
+**Frontend:** `src/components/auth/SegundoFatorGate.tsx`, montado dentro de `ProtectedRoute`,
+pede o código quando `is_enabled && !session_verified` (código TOTP ou de recuperação, com
+`padraoSem2FA="negar"`); oferece sair. Conta sem fator passa direto.
 
-Edge function com `verify_jwt=false` que valida o TOTP e **só então** emite a sessão. É a única
-variante que cumpre "nenhuma sessão antes do segundo fator" e exige entrada em
-`VITE_DEPLOYED_EDGE_FUNCTIONS` e `supabase/config.toml`.
+## Por que não as alternativas do diagnóstico original
 
-## Risco
+- **Migrar para `supabase.auth.mfa` (Fase B original)** — rejeitada: o MFA nativo não tem
+  códigos de recuperação, e `two_factor_disable`/`_two_factor_consume` dependem de
+  `recovery_codes_hashed`. A migração **perderia** funcionalidade que já funciona.
+- **Edge function que só emite sessão após o TOTP** — rejeitada: reescreveria o login e
+  exigiria `verify_jwt=false` + entrada em `VITE_DEPLOYED_EDGE_FUNCTIONS` e `supabase/config.toml`,
+  trocando um controle de acesso por outro com mais superfície.
+- **Policy com `auth.jwt()->>'aal'`** — não se aplica: `aal2` só existe no MFA nativo.
 
-Quem já ativou o 2FA legado precisa reenrolar; uma policy mal escrita tranca o administrador.
-Testar com **conta de teste**, nunca a do dono. Rollback da Fase A = remover a policy.
+## Escopo deliberado
 
-## Aceite
+Só as 6 portas de valor. O app inteiro ficou de fora: são centenas de policies congeladas e
+qualquer erro trancaria o dono. Conta **sem** fator percorre caminho idêntico ao anterior (a
+guarda sai no primeiro `IF NOT EXISTS`).
 
-Conta **com** fator verificado: `signInWithPassword` via curl devolve sessão `aal1` e a
-tabela/RPC protegida responde 401/403. Conta **sem** fator: acesso normal continua funcionando
-(prova de que a policy condicional não trancou ninguém).
+## Verificação (Postgres 17 descartável + harness com `auth` fake)
+
+- Migrations aplicam limpas: `M1_OK`, `M2_OK`; triggers presentes nas 6 tabelas; ACL final:
+  helpers só `postgres`, RPCs públicas `postgres|authenticated`, `anon` recebe
+  `permission denied for function two_factor_verify`.
+- T1 conta sem fator escreve → passa.
+- T2/T3 conta com fator e sessão nova → `42501`.
+- T5 `two_factor_verify` com código válido → `valid=true`; T6 escreve → passa.
+- T4/T7 `two_factor_status.session_verified` = `false` antes, `true` depois.
+- T8 outra sessão do mesmo usuário continua barrada.
+- T9 sessão expirada volta a barrar.
+- T10 `two_factor_disable` → `was_enabled=true` e 0 sessões.
+- E1–E7 repetem o ciclo com uma segunda volta: novo código renova a liberação; só as
+  gravações legítimas entram.
+- Frontend: `bun vitest run` 80/80 nas suítes de 2FA/`ProtectedRoute`/`Auth`; teste novo
+  `src/test/segundoFatorGate.test.tsx` (5 casos).
+
+## Risco e rollback
+
+Hoje não há fator ativo em produção (0 linhas), então aplicar a migration não tranca ninguém.
+Rollback: `DROP TRIGGER` nas 6 tabelas + `DROP TABLE two_factor_sessions` e restaurar as 4 RPCs
+da migration `20261250000000_two_factor_no_servidor.sql`.
+
+## Aceite em produção (pendente)
+
+Conta **com** fator: sessão nova tenta resgatar → 403 até apresentar o código; depois → passa.
+Conta **sem** fator: acesso normal inalterado.

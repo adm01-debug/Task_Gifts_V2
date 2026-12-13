@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { ReactNode } from "react";
 import { render, screen, act } from "@testing-library/react";
 import { renderHook } from "@testing-library/react";
 import { IndicadorAtrasado, ATRASO_PADRAO_MS, MINIMO_VISIVEL_PADRAO_MS } from "@/components/navigation/IndicadorAtrasado";
@@ -7,6 +8,9 @@ import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { MemoryRouter } from "react-router-dom";
 
 const sessao = { user: null as null | { id: string }, loading: true };
+vi.mock("@/components/auth/SegundoFatorGate", () => ({
+  SegundoFatorGate: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => sessao }));
 const rbac = { isLoading: true, canAccess: () => true };
 vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => rbac }));

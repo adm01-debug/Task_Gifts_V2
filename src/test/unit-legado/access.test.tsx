@@ -7,6 +7,10 @@ import { useRBAC } from '../../hooks/useRBAC';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import React from 'react';
 
+vi.mock('@/components/auth/SegundoFatorGate', () => ({
+  SegundoFatorGate: ({ children }: { children: React.ReactNode }) => children,
+}));
+
 vi.mock('../../hooks/useAuth', () => ({
   useAuth: vi.fn(),
 }));
