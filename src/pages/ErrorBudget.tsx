@@ -50,9 +50,9 @@ const STATUS_COPY: Record<BudgetStatus, { label: string; className: string }> = 
 
 function burnBarColor(status: BudgetStatus): string {
   if (status === "critical") return "bg-destructive";
-  if (status === "high") return "bg-warning/10";
-  if (status === "warning") return "bg-warning/10";
-  return "bg-success/10";
+  if (status === "high") return "bg-warning";
+  if (status === "warning") return "bg-warning";
+  return "bg-success";
 }
 
 function BudgetCard({
