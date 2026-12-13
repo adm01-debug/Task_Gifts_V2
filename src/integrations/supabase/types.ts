@@ -11572,6 +11572,18 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string | null
       }
+      weekly_challenge_start: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      weekly_challenge_settle: {
+        Args: { p_challenge_id: string }
+        Returns: Json
+      }
+      weekly_challenges_settle_vencidos: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       advance_challenge: {
         Args: { p_type: string; p_increment?: number }
         Returns: Json
