@@ -14,6 +14,8 @@
   "webhook-health-monitor"
  ],
  "shared": [
+  "supabase/functions/_shared/apiMetrics.ts",
+  "supabase/functions/_shared/apiMetrics_test.ts",
   "supabase/functions/_shared/blocklist.ts",
   "supabase/functions/_shared/blocklist_test.ts",
   "supabase/functions/_shared/cache.ts",
@@ -113,7 +115,7 @@
    "nome": "ai-coach",
    "entrada": "supabase/functions/ai-coach/index.ts",
    "arquivos": 1,
-   "linhas": 202,
+   "linhas": 203,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -130,6 +132,7 @@
    ],
    "usa_shared": [
     "ai-coach.ts",
+    "apiMetrics.ts",
     "rate-limiter.ts",
     "security.ts",
     "sentry.ts",
@@ -147,7 +150,7 @@
    "nome": "ai-course-builder",
    "entrada": "supabase/functions/ai-course-builder/index.ts",
    "arquivos": 1,
-   "linhas": 316,
+   "linhas": 317,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -174,6 +177,7 @@
    ],
    "usa_shared": [
     "ai-course-builder.ts",
+    "apiMetrics.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -222,7 +226,7 @@
    "nome": "churn-prediction",
    "entrada": "supabase/functions/churn-prediction/index.ts",
    "arquivos": 1,
-   "linhas": 289,
+   "linhas": 290,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -248,6 +252,7 @@
     "openrouter.ai"
    ],
    "usa_shared": [
+    "apiMetrics.ts",
     "rate-limiter.ts",
     "security.ts"
    ],
@@ -306,7 +311,7 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 210,
+   "linhas": 211,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -330,6 +335,7 @@
     "api.resend.com"
    ],
    "usa_shared": [
+    "apiMetrics.ts",
     "clientIp.ts",
     "detect-new-device.ts",
     "security.ts",
@@ -417,7 +423,7 @@
    "nome": "generate-quiz-questions",
    "entrada": "supabase/functions/generate-quiz-questions/index.ts",
    "arquivos": 1,
-   "linhas": 218,
+   "linhas": 219,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -438,6 +444,7 @@
     "openrouter.ai"
    ],
    "usa_shared": [
+    "apiMetrics.ts",
     "generate-quiz-questions.ts",
     "rate-limiter.ts",
     "security.ts",
@@ -600,7 +607,7 @@
    "nome": "reward-approval-review",
    "entrada": "supabase/functions/reward-approval-review/index.ts",
    "arquivos": 2,
-   "linhas": 534,
+   "linhas": 535,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -625,6 +632,7 @@
     "openrouter.ai"
    ],
    "usa_shared": [
+    "apiMetrics.ts",
     "rate-limiter.ts",
     "reward-approval-review.ts",
     "validation.ts"

@@ -7097,6 +7097,9 @@
    "src/components/ui/progress.tsx",
    "src/lib/format.ts"
   ],
+  "supabase/functions/_shared/apiMetrics_test.ts": [
+   "supabase/functions/_shared/apiMetrics.ts"
+  ],
   "supabase/functions/_shared/blocklist.ts": [
    "supabase/functions/_shared/clientIp.ts"
   ],
@@ -7249,6 +7252,7 @@
    "supabase/functions/admin-alerts/uxRegression.ts"
   ],
   "supabase/functions/ai-coach/index.ts": [
+   "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/contracts/ai-coach.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/security.ts",
@@ -7256,6 +7260,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-course-builder/index.ts": [
+   "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/contracts/ai-course-builder.ts",
    "supabase/functions/_shared/validation.ts"
   ],
@@ -7263,6 +7268,7 @@
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/churn-prediction/index.ts": [
+   "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/security.ts"
   ],
@@ -7273,6 +7279,7 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/detect-new-device/index.ts": [
+   "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contracts/detect-new-device.ts",
    "supabase/functions/_shared/security.ts",
@@ -7288,6 +7295,7 @@
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/generate-quiz-questions/index.ts": [
+   "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/contracts/generate-quiz-questions.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/security.ts",
@@ -7309,6 +7317,7 @@
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/reward-approval-review/index.ts": [
+   "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/contracts/reward-approval-review.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/validation.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2078967beb666dcf2f5a8af5e5ede05e4120aee8",
+  "sha": "c57b43c2a81aac1496661616120a8919a7cb41dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 10:38 UTC",
-  "files_total": 2310,
-  "code_files": 2171,
-  "code_lines": 364788
+  "generated_at": "2026-12-13 11:05 UTC",
+  "files_total": 2312,
+  "code_files": 2173,
+  "code_lines": 365067
  },
  "version": "1.3.2",
- "facts_hash": "5d2f054cf5a21c0d",
+ "facts_hash": "4b589b10ecadebe1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 887,
+   ".ts": 889,
    ".tsx": 847,
    ".sql": 401,
    ".mjs": 28,
@@ -54728,9 +54728,7 @@
     "env": [
      "OPENROUTER_API_KEY"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [
@@ -54761,9 +54759,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [
@@ -54831,9 +54827,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [
@@ -54890,9 +54884,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://api.resend.com/emails"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -54964,9 +54956,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -55097,9 +55087,7 @@
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
-    "external": [
-     "https://openrouter.ai/api/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -60708,8 +60696,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 79,
-   "lines": 10643,
+   "files": 81,
+   "lines": 10922,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -60748,6 +60736,7 @@
     "webhook_subscriptions"
    ],
    "exports": [
+    "apiMetrics.ts: ChamadaApiRegistrada, endpointDeUrl, registrarChamadaApi, fetchComMetrica",
     "blocklist.ts: ConsultaBlocklist, ClienteRpc, ipConsultavel, consultarIpBloqueado",
     "cache.ts: getCache, setCache",
     "campaignPush.ts: CampaignPushDedupeInput, MAX_CAMPAIGN_DEDUPE_BASE, truncateCodePoints, campaignPushDedupeKey",
@@ -60786,16 +60775,15 @@
     "webhook-health-monitor.ts: WebhookHealthMonitorResponseSchema, webhookHealthMonitorContract",
     "webhook-ping.ts: webhookPingContract",
     "index.ts: emptyBodyFixtures, fixturesFor, FIXTURE_NAMES",
-    "responses.ts: ResponseFixtures, responsesFor",
-    "types.ts: InvalidCase, ValidCase, ContractFixtures, UUID_A, UUID_B"
+    "responses.ts: ResponseFixtures, responsesFor"
    ],
    "docs": [
+    "apiMetrics_test.ts: Testes do produtor de `api_request_logs`. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
     "blocklist.ts: Aplicação da blocklist de IPs (`public.blocked_ips`) no gate de acesso. `blocked_ips` é alimentada pelo painel administrativo e por `auto_block_ip` (força bruta). Até esta versão nenhuma camada consultava a tabela: bloquear um IP na tela não impedia nenhum acesso, e `is_ip_blocked` era uma função ór …",
     "blocklist_test.ts: Testes Deno da aplicação da blocklist no gate de IP. Rodam no CI pelo job \"Tipos e testes das Edge Functions\"; local: `bun run test:edge`.",
     "cache.ts: Shared Cache Utility using Upstash Redis Essential for high-performance rankings and dashboards.",
     "campaignPush.ts: Chave de dedupe dos avisos de campanha de vendas. O `campaign_id` sozinho nao identifica o aviso: os marcos de 25/50/75% e a conclusao saem na mesma campanha, com o mesmo tipo, e `push_outbox.dedupe_key` e' unica — o segundo aviso seria descartado em silencio. Por isso a chave usa a identidade do av …",
-    "campaignPush_test.ts: Testes Deno da chave de dedupe dos avisos de campanha. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
-    "geoBlock.ts: Aplicação do geobloqueio (`public.geo_settings` + `public.geo_allowed_countries`). O banco tem a regra pronta desde 2026-08 (`geo_settings`, 10 países na allowlist, `is_country_allowed` e `log_geo_access`), mas nenhuma camada de aplicação consultava nada disso: `geo_access_logs` nunca teve uma linha …"
+    "campaignPush_test.ts: Testes Deno da chave de dedupe dos avisos de campanha. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`."
    ],
    "deps": [
     "https:",
@@ -60807,6 +60795,8 @@
    ],
    "imports_modules": [],
    "file_list": [
+    "supabase/functions/_shared/apiMetrics.ts",
+    "supabase/functions/_shared/apiMetrics_test.ts",
     "supabase/functions/_shared/blocklist.ts",
     "supabase/functions/_shared/blocklist_test.ts",
     "supabase/functions/_shared/cache.ts",
@@ -60884,8 +60874,7 @@
     "supabase/functions/trail-recommendations/recomendacoes.ts",
     "supabase/functions/verify-ip/index.ts",
     "supabase/functions/webhook-dispatcher/index.ts",
-    "supabase/functions/webhook-health-monitor/index.ts",
-    "supabase/functions/webhook-ping/index.ts"
+    "supabase/functions/webhook-health-monitor/index.ts"
    ]
   },
   {
@@ -64284,6 +64273,7 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "SUPABASE_SERVICE_ROLE_KEY": [
+    "supabase/functions/_shared/apiMetrics.ts",
     "supabase/functions/_shared/rate-limiter.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/admin-alerts/index.ts",
@@ -64312,6 +64302,7 @@
    ],
    "SUPABASE_URL": [
     "scripts/ai-context/cenarios.mjs",
+    "supabase/functions/_shared/apiMetrics.ts",
     "supabase/functions/_shared/rate-limiter.ts",
     "supabase/functions/_shared/security.ts",
     "supabase/functions/admin-alerts/index.ts",
@@ -65226,21 +65217,13 @@
     "src/lib/authValidations.ts"
    ],
    "https://api.resend.com": [
-    "scripts/ai-context/gerar.unit.mjs",
-    "supabase/functions/detect-new-device/index.ts"
+    "scripts/ai-context/gerar.unit.mjs"
    ],
    "https://api.supabase.com": [
     "scripts/db-audit/apply-migrations.mjs"
    ],
    "https://api.x.com": [
     "scripts/ai-context/cenarios.mjs"
-   ],
-   "https://openrouter.ai": [
-    "supabase/functions/ai-coach/index.ts",
-    "supabase/functions/ai-course-builder/index.ts",
-    "supabase/functions/churn-prediction/index.ts",
-    "supabase/functions/generate-quiz-questions/index.ts",
-    "supabase/functions/reward-approval-review/index.ts"
    ]
   },
   "dynamic_from": [
@@ -85028,6 +85011,11 @@
     "file": "src/services/wagerBudgetService.ts",
     "name": "MAX_PLAYERS",
     "value": "100"
+   },
+   {
+    "file": "supabase/functions/_shared/apiMetrics.ts",
+    "name": "TIMEOUT_INSERT_MS",
+    "value": "5000"
    },
    {
     "file": "supabase/functions/_shared/campaignPush.ts",
@@ -139526,6 +139514,8 @@
    "scripts/regras_negocio/generate.py",
    "scripts/supabase_snapshot/snapshot.py",
    "src/test/useLoginLockout.test.ts",
+   "supabase/functions/_shared/apiMetrics.ts",
+   "supabase/functions/_shared/apiMetrics_test.ts",
    "supabase/functions/_shared/contracts/common.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/rate-limiter_test.ts",
@@ -196610,6 +196600,33 @@
    ],
    "doc": "Validators for the application"
   },
+  "supabase/functions/_shared/apiMetrics.ts": {
+   "path": "supabase/functions/_shared/apiMetrics.ts",
+   "lines": 116,
+   "exports": [
+    "interface ChamadaApiRegistrada",
+    "function endpointDeUrl",
+    "function registrarChamadaApi",
+    "function fetchComMetrica"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_INSERT_MS",
+     "value": "5000"
+    }
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/apiMetrics_test.ts": {
+   "path": "supabase/functions/_shared/apiMetrics_test.ts",
+   "lines": 157,
+   "doc": "Testes do produtor de `api_request_logs`. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/blocklist.ts": {
    "path": "supabase/functions/_shared/blocklist.ts",
    "lines": 54,
@@ -198320,10 +198337,7 @@
   },
   "supabase/functions/ai-coach/index.ts": {
    "path": "supabase/functions/ai-coach/index.ts",
-   "lines": 202,
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
+   "lines": 203,
    "env": [
     "OPENROUTER_API_KEY"
    ],
@@ -198348,7 +198362,7 @@
   },
   "supabase/functions/ai-course-builder/index.ts": {
    "path": "supabase/functions/ai-course-builder/index.ts",
-   "lines": 316,
+   "lines": 317,
    "tables": [
     {
      "table": "user_roles",
@@ -198405,9 +198419,6 @@
    },
    "storage": [
     "course-uploads"
-   ],
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
    ],
    "env": [
     "OPENROUTER_API_KEY",
@@ -198636,7 +198647,7 @@
   },
   "supabase/functions/churn-prediction/index.ts": {
    "path": "supabase/functions/churn-prediction/index.ts",
-   "lines": 289,
+   "lines": 290,
    "tables": [
     {
      "table": "user_roles",
@@ -198712,9 +198723,6 @@
      "user_id"
     ]
    },
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
     "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -199013,7 +199021,7 @@
   },
   "supabase/functions/detect-new-device/index.ts": {
    "path": "supabase/functions/detect-new-device/index.ts",
-   "lines": 210,
+   "lines": 211,
    "tables": [
     {
      "table": "session_logs",
@@ -199037,9 +199045,6 @@
    },
    "rpc": [
     "register_device"
-   ],
-   "external_urls": [
-    "https://api.resend.com/emails"
    ],
    "env": [
     "RESEND_API_KEY",
@@ -199145,7 +199150,7 @@
   },
   "supabase/functions/generate-quiz-questions/index.ts": {
    "path": "supabase/functions/generate-quiz-questions/index.ts",
-   "lines": 218,
+   "lines": 219,
    "tables": [
     {
      "table": "learning_trails",
@@ -199171,9 +199176,6 @@
      "trail_id"
     ]
    },
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
     "OPENROUTER_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -199527,7 +199529,7 @@
   },
   "supabase/functions/reward-approval-review/index.ts": {
    "path": "supabase/functions/reward-approval-review/index.ts",
-   "lines": 244,
+   "lines": 245,
    "tables": [
     {
      "table": "user_roles",
@@ -199582,9 +199584,6 @@
      "user_id"
     ]
    },
-   "external_urls": [
-    "https://openrouter.ai/api/v1/chat/…"
-   ],
    "env": [
     "OPENROUTER_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -202280,10 +202279,26 @@
   }
  },
  "git": {
-  "sha": "2078967beb666dcf2f5a8af5e5ede05e4120aee8",
+  "sha": "c57b43c2a81aac1496661616120a8919a7cb41dc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "c57b43c",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(sre): registra chamadas a APIs externas para o error budget (#845)",
+    "files": [
+     "supabase/functions/_shared/apiMetrics.ts",
+     "supabase/functions/_shared/apiMetrics_test.ts",
+     "supabase/functions/ai-coach/index.ts",
+     "supabase/functions/ai-course-builder/index.ts",
+     "supabase/functions/churn-prediction/index.ts",
+     "supabase/functions/detect-new-device/index.ts",
+     "supabase/functions/generate-quiz-questions/index.ts",
+     "supabase/functions/reward-approval-review/index.ts"
+    ]
+   },
    {
     "sha": "2078967",
     "date": "2026-12-13",
@@ -202587,15 +202602,6 @@
     "files": [
      "docs/pendencias/12-resposta-do-quiz-nao-gravava.md"
     ]
-   },
-   {
-    "sha": "e7d8481",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): teto de warnings do lint sobe para 1823 (#813)",
-    "files": [
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -202624,6 +202630,10 @@
     3
    ],
    [
+    "supabase/functions/reward-approval-review/index.ts",
+    2
+   ],
+   [
     "src/vite-env.d.ts",
     2
    ],
@@ -202636,6 +202646,34 @@
     2
    ],
    [
+    "supabase/functions/_shared/apiMetrics.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/apiMetrics_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-coach/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-course-builder/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/churn-prediction/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/detect-new-device/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/generate-quiz-questions/index.ts",
+    1
+   ],
+   [
     "docs/estado/08-migrations.md",
     1
    ],
@@ -202645,38 +202683,6 @@
    ],
    [
     "src/lib/edgeAvailability.ts",
-    1
-   ],
-   [
-    "src/test/edgeAvailability.test.ts",
-    1
-   ],
-   [
-    "vite.config.ts",
-    1
-   ],
-   [
-    "vitest.config.ts",
-    1
-   ],
-   [
-    "src/pages/BurnRate.tsx",
-    1
-   ],
-   [
-    "src/pages/ReliabilitySLO.tsx",
-    1
-   ],
-   [
-    ".github/workflows/deploy-edge-functions.yml",
-    1
-   ],
-   [
-    "src/components/CelebrationsBanner.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCelebrations.ts",
     1
    ]
   ]

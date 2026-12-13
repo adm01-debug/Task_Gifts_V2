@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1732)",
+   "TypeScript (1734)",
    "SQL (401)",
    "Markdown (79)",
    "JavaScript (28)",
@@ -622,7 +622,7 @@
   "hosts_externos": [
    {
     "host": "openrouter.ai",
-    "arquivos": 6
+    "arquivos": 7
    },
    {
     "host": "a.png",
@@ -635,6 +635,10 @@
    {
     "host": "task-gifts-v2.vercel.app",
     "arquivos": 3
+   },
+   {
+    "host": "api.resend.com",
+    "arquivos": 2
    },
    {
     "host": "app.exemplo.com",
@@ -654,6 +658,10 @@
    },
    {
     "host": "i.pravatar.cc",
+    "arquivos": 2
+   },
+   {
+    "host": "projeto.exemplo.com",
     "arquivos": 2
    },
    {
@@ -678,10 +686,6 @@
    },
    {
     "host": "api.pwnedpasswords.com",
-    "arquivos": 1
-   },
-   {
-    "host": "api.resend.com",
     "arquivos": 1
    },
    {
@@ -746,10 +750,6 @@
    },
    {
     "host": "production.supabase.co",
-    "arquivos": 1
-   },
-   {
-    "host": "projeto.exemplo.com",
     "arquivos": 1
    },
    {

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2078967beb666dcf2f5a8af5e5ede05e4120aee8` (2026-12-13T07:29:52-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c57b43c2a81aac1496661616120a8919a7cb41dc` (2026-12-13T08:00:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1732), SQL (401), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1734), SQL (401), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2297 |
-| arquivos_codigo | 1764 |
-| linhas_codigo | 308094 |
+| arquivos_total | 2299 |
+| arquivos_codigo | 1766 |
+| linhas_codigo | 308373 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -276,7 +276,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com, api.example.test, api.pwnedpasswords.com
+- hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, api.resend.com, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, projeto.exemplo.com, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com
 - webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
 - env de integração (só nomes): CRON_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD
 
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14761 nós · 38911 arestas · 1053 comunidades · grafo do commit `2078967b`
-- comunidades maiores: Button (285), Badge (269), lucide-react (248), vitest (237), skeleton.tsx (218), client.ts (209), react (171), @testing-library/react (161), badge.tsx (160), cn (144), @testing-library/user-event (117), App.tsx (109)
+- 14773 nós · 38944 arestas · 1075 comunidades · grafo do commit `c57b43c2`
+- comunidades maiores: button.tsx (368), lucide-react (357), cn (306), react (249), framer-motion (230), vitest (210), QuizAdmin.tsx (166), @testing-library/react (140), MobileBottomNav.tsx (117), AdminPanel.tsx (110), App.tsx (106), @tanstack/react-query (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `c57b43c` feat(sre): registra chamadas a APIs externas para o error budget (#845)
 - 2026-12-13 `2078967` fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)
 - 2026-12-13 `840534c` feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)
 - 2026-12-13 `f023cee` fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `fca35da` feat(gamificacao): nomes e cores dos niveis vem de level_configs (#835)
 - 2026-12-13 `e7c3ee9` docs(pendencias): audita as branches remotas por conteudo e confirma zero perda (#833)
 - 2026-12-13 `3a74937` fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)
-- 2026-12-13 `70af9e9` docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2078967beb666dcf2f5a8af5e5ede05e4120aee8",
+  "commit": "c57b43c2a81aac1496661616120a8919a7cb41dc",
   "branch": "main",
-  "data_commit": "2026-12-13T07:29:52-03:00",
+  "data_commit": "2026-12-13T08:00:24-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "c57b43c",
+    "data": "2026-12-13",
+    "assunto": "feat(sre): registra chamadas a APIs externas para o error budget (#845)"
+   },
    {
     "sha": "2078967",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "729d32f",
     "data": "2026-12-13",
     "assunto": "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)"
-   },
-   {
-    "sha": "cbe5e42",
-    "data": "2026-12-13",
-    "assunto": "docs(estado): prova em producao do produtor de session_logs (#818)"
    }
   ],
-  "arquivos_mudados_7d": 2333,
+  "arquivos_mudados_7d": 2335,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 57
+    "mudancas": 59
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2297,
-  "arquivos_codigo": 1764,
-  "linhas_codigo": 308094,
+  "arquivos_total": 2299,
+  "arquivos_codigo": 1766,
+  "linhas_codigo": 308373,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -443,8 +443,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 79,
-   "linhas": 10643
+   "arquivos": 81,
+   "linhas": 10922
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2078967beb` · branch `main` · 2026-12-13 10:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57b43c2a8` · branch `main` · 2026-12-13 11:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3344,7 +3344,7 @@ _nenhum item encontrado_
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
 | `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
-| … +34 linhas — lista completa em `context.json` | | |
+| … +35 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
