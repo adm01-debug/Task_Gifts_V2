@@ -1136,3 +1136,54 @@ commit da `main` de 2026-12-14, linha a linha, porque eram as últimas sem revis
 
 Nenhum trabalho parcial novo na seção. As três pendências reais de gamificação são de **dado** (volume zero
 em leilões/palpite/torneio/etc., já listadas em "Features dormentes"), não de código.
+
+### RH e Gestão — o que continua valendo
+
+Reconferido contra o código, item por item dos "Achados graves" e das "Menções honrosas":
+
+- **Achado #1 (clima inalcançável, `MIN_RESPONDENTS = 5`)** — confirmado: `services/engagementDiagnosticsService.ts:12`
+  continua com 5 e o banco aplica a mesma regra. É limitação de **tamanho do tenant** (6 perfis, 4 departamentos),
+  não defeito; fica registrado como decisão de produto em aberto, não como trabalho perdido de agente.
+- **Achado #2 (funil de engajamento)** — o diagnóstico de 2026-12-12 (RPC executada com `ROLLBACK` em produção,
+  retornou uuid) encerra a dúvida: é **adoção**, não defeito. As 24 atribuições seguem `answered_at IS NULL`.
+- **Achado #3 (`SuccessionPanel` com classes Tailwind dinâmicas)** — **resolvido de fato**: `SuccessionPanel.tsx:74-77`
+  traz `cardClass`/`iconBgClass`/`iconClass` como literais completos (nenhuma interpolação `from-${...}` restou no arquivo).
+- **Achado #4 (`TeamCompetencyDashboard` com top-20 global e chave pública)** — resolvido: `invokeEdgeSafe` +
+  `useAllTeamMembers()` cruzado com `useProfiles()` (`:43-51`), com teste `src/test/equipeRealGestor.test.ts`.
+- **Menção honrosa "Ver Detalhes sem `onClick`"** — resolvida: `ManagerComponents.tsx:74` passou a ter
+  `onClick={() => setDetalhesAbertos(true)}` + `aria-label`, e o diálogo `:77-122` lista XP, streak, quests,
+  última atividade e departamento de cada membro em risco.
+- **Menção honrosa `TeamMemberRow` divide por `questsTotal` sem guarda** — resolvida: `:50` usa
+  `Math.max(member.questsTotal, 1)` e `:68` mostra "sem quests atribuídas" quando não há atribuição.
+- **Menção honrosa `DashboardHeader` `streak={7}`** — resolvida: `DashboardHeader.tsx:220` usa
+  `perfilAtual?.streak ?? 0`.
+- **Menção honrosa `DashboardFooter` com telemetria fabricada** — resolvida: `DashboardFooter.tsx:44-47` mostra
+  conexão real (`navigator.onLine` + listeners `online`/`offline`), `:62` a versão real do build
+  (`VITE_APP_VERSION`) e `:63-70` o relógio local. Não há mais "Security: Max", "Latency: 12ms" nem "Engine v4.2.0".
+- **`GoalCard` com paleta dark-only** — resolvida: só tokens do tema; guarda em `src/test/temaClaroGoalCard.test.ts`.
+- **`EngagementCharts.tsx` com `Math.random()`** — **resolvido**: `Math.random` saiu; o skeleton usa
+  `ALTURAS_DO_SKELETON` fixo (`EngagementCharts.tsx:79-80`), justamente para a tela não piscar. O que restou no
+  arquivo é o comentário que documenta o bug antigo.
+
+### UI, Segurança, Auth e Mobile — o que continua valendo
+
+- **Barrel `components/security/index.ts`** — confirmado órfão: `grep -rn 'from "@/components/security"' src/` → **0**.
+  É um arquivo de reexportação sem importador; os 11 componentes têm import direto. Inofensivo (o bundler
+  elimina por tree-shaking), fica registrado como candidato a remoção — não é funcionalidade perdida.
+- **`FocusTrap` montado** — confirmado nos três overlays base: `ui/dialog.tsx:7,95`, `ui/sheet.tsx:8,83`,
+  `ui/alert-dialog.tsx:7,66`; regressão em `src/test/focusTrapNosOverlays.test.tsx`.
+- **`GestureHandler` montado** — confirmado: consumido por `components/TrailDependencyTree.tsx:14,398`
+  (`onPinch`/`onPinchEnd` ligados a `handlePinch`/`handlePinchEnd`), com regressão
+  `src/test/gestureHandlerPinch.test.tsx`. **Não é mais órfão**; o item de backlog anterior está encerrado.
+- **Achado #3 (IP whitelist / geo-blocking)** — fechado nas rodadas de 2026-12-12/13 (PRs #789 e #791);
+  `verify-ip` aplica geo-block e o admin edita as regras. O serviço `ipWhitelistService.checkIpWhitelisted`
+  segue sem chamador **por redundância** com a edge `verify-ip`, não por falta de enforcement.
+- **Achado #4 (dashboard de segurança com "protegido" por tabela vazia)** — fechado: exige 2FA + passkey
+  reais, e "Indisponível" aparece quando a RPC falha (`securityOverviewTelemetria.test.tsx`).
+
+### Veredito das três seções
+
+Nenhum trabalho parcial novo. O que sobra é: (a) **dado** — tabelas vazias por adoção; (b) **decisão de
+produto** — `MIN_RESPONDENTS = 5` num tenant de 6 pessoas e `PRIZE_LADDER` sem tabela de configuração;
+(c) **limpeza opcional** — o barrel `components/security/index.ts`. Com isso, a fila item 3 ("Gamificação",
+"RH e Gestão", "UI, Segurança, Auth e Mobile") fica **encerrada**.
