@@ -3,6 +3,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { avaliarRegressaoDeUx, type LinhaDeUx } from "./uxRegression.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 interface AlertResult {
   type: string;
@@ -17,6 +18,10 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  // Limite de taxa do endpoint `/functions/admin-alerts` pela regra cadastrada em
+  // `rate_limit_rules`; o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "admin-alerts", corsHeaders, RATE_LIMITS.standard);
+  if (respostaLimite) return respostaLimite;
 
   try {
     // Verify user JWT

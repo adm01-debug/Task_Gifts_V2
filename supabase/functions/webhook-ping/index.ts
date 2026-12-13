@@ -4,6 +4,7 @@ import { corsHeaders, verifyUser, errorResponse } from "../_shared/security.ts";
 import { parseJsonBody, validationErrorResponse, z } from "../_shared/validation.ts";
 import { resolveWebhookDispatch } from "../_shared/contracts/webhook-dispatcher.ts";
 import { withSentry, addBreadcrumb } from "../_shared/sentry.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 // Ponte de autenticacao admin -> webhook-dispatcher (service-only).
 // O front chama webhook-ping com o JWT de sessao do admin; aqui valida a role,
@@ -13,6 +14,10 @@ serve(withSentry("webhook-ping", async (req, { requestId }) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  // Limite de taxa do endpoint `/functions/webhook-ping` pela regra cadastrada em
+  // `rate_limit_rules`; o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "webhook-ping", corsHeaders, RATE_LIMITS.standard);
+  if (respostaLimite) return respostaLimite;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;

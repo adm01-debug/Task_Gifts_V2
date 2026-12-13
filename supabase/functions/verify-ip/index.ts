@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { resolveClientIp } from "../_shared/clientIp.ts";
 import { consultarIpBloqueado, ipConsultavel } from "../_shared/blocklist.ts";
 import { consultarPaisBloqueado, paisDoCliente } from "../_shared/geoBlock.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -15,6 +16,11 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // Limite de taxa do endpoint `/functions/verify-ip` pela regra cadastrada em
+    // `rate_limit_rules`; o bloqueio grava em `rate_limit_logs` (painel do admin).
+    const respostaLimite = await aplicarLimiteDeTaxa(req, "verify-ip", corsHeaders, RATE_LIMITS.standard);
+    if (respostaLimite) return respostaLimite;
+
     // Só o header sobrescrito pelo proxy é confiável. Ver _shared/clientIp.ts.
     const { ip: resolvedIp, trusted } = resolveClientIp(req);
     const clientIp = resolvedIp ?? 'unknown';
