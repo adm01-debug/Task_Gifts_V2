@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)",
    "fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)",
    "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)",
    "chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)",
-   "fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)",
-   "fix(deps): fixa @radix-ui/react-dialog em 1.3.2 para desbloquear 38 suites (#792)"
+   "fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c976ec5264bccc7c98b13361ffe5e0a3705b1419",
+  "commit": "887d307fe9a6d1e125f587a37866eaadd8fda35f",
   "branch": "main",
-  "data_commit": "2026-12-12T20:17:28-03:00",
+  "data_commit": "2026-12-12T20:17:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "887d307",
+    "data": "2026-12-12",
+    "assunto": "perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)"
+   },
    {
     "sha": "c976ec5",
     "data": "2026-12-12",
@@ -126,11 +131,6 @@
     "sha": "459c321",
     "data": "2026-12-12",
     "assunto": "docs: revalida orfaos de 02-componentes contra o codigo atual (#772)"
-   },
-   {
-    "sha": "de198b0",
-    "data": "2026-12-12",
-    "assunto": "feat(ux): funil dos 5 fluxos instrumentados e painel em Analytics (#771)"
    }
   ],
   "arquivos_mudados_7d": 2327,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/components/security",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": "src/App.tsx",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2269,
   "arquivos_codigo": 1759,
-  "linhas_codigo": 306990,
+  "linhas_codigo": 307051,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24039
+   "linhas": 24047
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 577,
-   "linhas": 71846
+   "linhas": 71899
   },
   "src/types": {
    "arquivos": 2,

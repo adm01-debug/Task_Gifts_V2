@@ -6115,7 +6115,7 @@
     "certificationsService"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 415,
    "tabelas": [
     "certifications",
     "profiles",

@@ -1246,11 +1246,11 @@
   {
    "arquivo": "src/test/certificationsService.test.ts",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 138,
    "testa": [
     "src/services/certificationsService.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/test/chaveApiPedeConfirmacao.test.tsx",
