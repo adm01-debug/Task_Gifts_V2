@@ -194,3 +194,43 @@ Medicao sobre `origin/main` depois do merge de #851 (aba Execucao das tarefas do
 
 Nao ha trabalho parcial de agente de IA fora da `main` nesta data. A fila aberta e de
 aprovacao humana (regra 8: #827, #843, #844, #850) e rotacao de segredos no painel.
+
+## Varredura final de orfaos e backend sem UI (2026-12-16)
+
+Reconferencia pedida pelo dono: o que foi "descartado" nas rodadas anteriores nao pode ser
+trabalho de agente deixado pela metade. Medicoes sobre `origin/main` `4bccb251` (pos #867).
+
+**RPCs: 363 funcoes em `public`, 200 nomes chamados literalmente no front.** Das 163 restantes,
+todas as que sobraram depois de descontar hooks de trigger, cron (`cron.job`), edge functions e
+funcoes citadas no corpo de outra funcao sao helpers internos ou tem ACL `service_role`
+(`search_all`, `db_health_check`, `get_reliability_slo/timeline`, `log_*`, `complete_external_task`,
+`process_external_task`). Nenhuma regra de negocio pronta ficou sem caminho de uso:
+
+- `search_all` (busca global server-side) esta superada por `components/GlobalSearch.tsx`, que
+  busca telas, acoes, recompensas, trilhas, quests e pessoas no cliente via `useFuseSearch`;
+- `complete_external_task`/`process_external_task` sao do fluxo de tarefa externa via service role;
+- SRE/observabilidade (`db_health_check`, `detect_long_running_queries`, `get_reliability_*`) e
+  gerada por cron/edge, nao por tela.
+
+**Tabelas: 112 com linha viva.** As 17 sem nenhuma referencia em `src/` (bingo, quiz relampago,
+raspadinha, NR-1, clima, engajamento, torneios, `leaderboard_cache`, `cron_job_watch_baseline`)
+sao lidas por RPC que a tela chama (`bingo_metric_value`, `start_lightning_round`,
+`answer_lightning_question`, `reveal_scratch_card`, `register_war_contribution` etc.) ou pelo
+`service_role` — ou seja, funcionam sem leitura direta de tabela. Nenhuma tabela com dado real
+ficou sem leitor.
+
+**Sinais de trabalho parcial:** 0 `TODO`/`FIXME`/`HACK`, 0 `onClick` vazio, 0 teste pulado fora
+do `describe.skip` condicional por `SUPABASE_TEST_*` (`src/test/rpcAccess.test.ts`, `rls.test.ts`),
+0 pagina sem rota e 0 componente sem importador.
+
+**Ligado nesta rodada:** `useActivePositions` (`hooks/usePositions.ts:13`), ultimo hook sem
+importador, passou a alimentar o seletor de cargo da aba "Vinculos" (`PositionsManager` ->
+`AssignmentsTab`). Cargo inativo nao pode mais ser atribuido a ninguem, e a aba avisa quando
+nao ha nenhum cargo ativo. `useTaskScores` ja era consumido pelo admin (`PositionsManager.tsx:53`);
+os demais hooks de tarefa foram ligados na PR #868.
+
+**Mantido com nota, sem remocao:** `ipWhitelistService.checkIpWhitelisted` e `logAccess` seguem no
+codigo como API nao usada (o dono nao autoriza apagar trabalho de agente), agora com comentario no
+ponto explicando que a ACL das duas RPCs e `service_role` desde `20261259000000` e que o gate real
+de IP e a edge `verify-ip` (`src/lib/ipAccess.ts`). Chamada do cliente recebe `42501` — nao ha
+caminho silencioso de liberacao.

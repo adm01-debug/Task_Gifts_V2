@@ -64,6 +64,9 @@ export function AssignmentsTab({ userPositions, positions, profiles, onAssign, o
                       {positions.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>)}
                     </SelectContent>
                   </Select>
+                  {positions.length === 0 && (
+                    <p className="mt-1 text-caption">Nenhum cargo ativo. Ative um cargo na aba Cargos para poder vincular.</p>
+                  )}
                 </div>
                 <div className="flex items-center gap-2">
                   <Switch aria-label="Cargo principal" checked={form.is_primary} onCheckedChange={(c) => setForm({ ...form, is_primary: c })} />
