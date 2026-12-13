@@ -122,6 +122,23 @@ Varredura de **504** arquivos `.ts/.tsx` em `src/components`: 6 nao sao importad
 (so props, sem fetch) superados pelas versoes integradas ? a funcionalidade **vive** nas telas atuais, nada
 se perdeu.
 
+Campos que os prototipos exibem e as telas atuais nao exibem foram conferidos um a um contra o banco:
+
+* `timeLeft` — **coberto**: `DailyQuests` calcula `tempoAteViradaDoDia` e mostra o tempo restante em state
+  com `setInterval`;
+* `difficulty` — existe em `custom_quests.difficulty` (motor do `QuestBuilder`, exibido em
+  `/minhas-missoes`), mas **nao** existe em `department_missions`; no bloco de missoes diarias nao ha de
+  onde ler, entao nao foi portado;
+* `category` e `duration` (`2min`/`5min`) — nenhuma coluna em `public` (`department_missions`,
+  `custom_quests` e `mentorship_missions` foram inspecionadas); portar exigiria inventar o dado na tela;
+* `coinReward` — **coberto**: `department_missions.coin_reward` e creditado por `claim_mission_reward` e
+  passou a aparecer no card do `DailyQuests`; no motor `custom_quests` o campo e `coin_reward`.
+
+**Atualizacao 2026-12-13 ? missoes de departamento.** `department_missions` tinha **0 linhas** e nao havia
+`insert` em `src/`: o bloco `DailyQuests` do dashboard caia sempre no `EmptyState`, mesmo com
+`claim_mission_reward` creditando XP e moedas no servidor. A tela `/missoes/admin` (papel `admin`,
+`src/pages/MissoesDepartamentoAdmin.tsx`) passou a fazer o CRUD via `missionsService`.
+
 Atualizacao 2026-12-13 ? `ui/team-challenges.tsx` foi ligado. Nao precisa de backend novo: o progresso
 coletivo sai de `campaign_teams` (recalculado por `recalc_campaign_teams_impl`) e a contribuicao de cada
 membro sai de `campaign_participants.progress`. Servico `src/services/teamChallengesService.ts`, hook

@@ -93,6 +93,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   // Jogos e eventos
   "/roleta": { label: "Roleta da sorte", parent: "/", nivel: "tab", icon: Dice5, group: "gamificacao" },
   "/roleta/admin": { label: "Administrar roleta", parent: "/roleta", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
+  "/missoes/admin": { label: "Missoes de departamento", parent: "/minhas-missoes", nivel: "section", icon: Target, group: "gamificacao", minRole: "admin" },
   "/leilao": { label: "Leilao", parent: "/", nivel: "tab", icon: Gavel, group: "gamificacao" },
   "/leilao/admin": { label: "Administrar leilao", parent: "/leilao", nivel: "section", icon: Settings, group: "gamificacao", minRole: "admin" },
   "/raspadinha": { label: "Raspadinha", parent: "/", nivel: "tab", icon: Ticket, group: "gamificacao" },

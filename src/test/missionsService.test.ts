@@ -11,7 +11,7 @@ const db = vi.hoisted(() => {
   };
   const builder = (tabela: string) => {
     const b: any = {};
-    for (const op of ["select", "eq", "in", "or", "is", "gte", "order", "limit", "insert", "update"]) {
+    for (const op of ["select", "eq", "in", "or", "is", "gte", "order", "limit", "insert", "update", "delete"]) {
       b[op] = (...a: any[]) => { state.calls.push({ op, args: a, tabela }); return b; };
     }
     b.maybeSingle = async () => responder(tabela);
@@ -367,5 +367,72 @@ describe("missionsService", () => {
 
     const { logger } = await import("@/services/loggingService");
     expect(logger.apiError).toHaveBeenCalled();
+  });
+});
+
+describe("missionsService - administracao de missoes", () => {
+  const entrada = {
+    title: "Conclua 3 tarefas",
+    description: null,
+    department_id: "d1",
+    frequency: "daily" as const,
+    metric_key: "tasks_completed",
+    target_value: 3,
+    xp_reward: 40,
+    coin_reward: 12,
+    icon: "\ud83c\udfaf",
+    order_index: 2,
+    is_active: true,
+  };
+
+  it("createMission envia o payload e devolve a missao criada", async () => {
+    db.ler("department_missions", { data: missao({ id: "nova" }), error: null });
+
+    const criada = await missionsService.createMission(entrada);
+
+    expect(criada.id).toBe("nova");
+    const insert = db.state.calls.find((c: any) => c.op === "insert");
+    expect(insert.tabela).toBe("department_missions");
+    expect(insert.args[0]).toEqual(entrada);
+  });
+
+  it("createMission propaga o erro do insert", async () => {
+    db.ler("department_missions", { data: null, error: new Error("rls") });
+
+    await expect(missionsService.createMission(entrada)).rejects.toThrow("rls");
+  });
+
+  it("updateMission atualiza pela chave primaria", async () => {
+    db.ler("department_missions", { data: missao({ is_active: false }), error: null });
+
+    const atualizada = await missionsService.updateMission("m1", { is_active: false });
+
+    expect(atualizada.is_active).toBe(false);
+    const update = db.state.calls.find((c: any) => c.op === "update");
+    expect(update.args[0]).toEqual({ is_active: false });
+    const eq = db.state.calls.filter((c: any) => c.op === "eq").map((c: any) => c.args);
+    expect(eq).toContainEqual(["id", "m1"]);
+  });
+
+  it("deleteMission remove pela chave primaria e propaga erro", async () => {
+    db.ler("department_missions", { data: null, error: null });
+    await expect(missionsService.deleteMission("m1")).resolves.toBeUndefined();
+    expect(db.state.calls.filter((c: any) => c.op === "delete")).toHaveLength(1);
+
+    db.ler("department_missions", { data: null, error: new Error("fk") });
+    await expect(missionsService.deleteMission("m1")).rejects.toThrow("fk");
+  });
+
+  it("getMissionsForAdmin lista inclusive as inativas", async () => {
+    db.ler("department_missions", { data: [missao({ is_active: false })], error: null });
+
+    const lista = await missionsService.getMissionsForAdmin();
+
+    expect(lista).toHaveLength(1);
+    expect(db.state.calls.some((c: any) => c.op === "eq" && c.args[0] === "is_active")).toBe(false);
+    expect(db.state.calls.filter((c: any) => c.op === "order").map((c: any) => c.args[0])).toEqual([
+      "department_id",
+      "order_index",
+    ]);
   });
 });
