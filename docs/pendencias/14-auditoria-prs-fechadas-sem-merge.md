@@ -56,3 +56,30 @@ As duas unicas ausencias de arquivo em toda a varredura sao intencionais:
 dependencia fechados. Bump de dependencia nao e trabalho de agente: o estado efetivo esta em
 `package.json`/`bun.lock` da `main`, e qualquer versao pode ser reproduzida pelo Dependabot de novo.
 Nada a recuperar.
+
+## Trabalho que existia so no disco (fechado em 2026-12-13)
+
+Varredura de `git worktree list`, `git status` e `git rev-list --all --not --remotes` no clone
+`~/projetos/Task_Gifts_V2`:
+
+- **0 alteracao nao commitada** em todos os worktrees (o unico ruido recorrente e
+  `.impeccable/hook.cache.json`, artefato de hook).
+- **2 branches locais nunca enviadas** ao GitHub, ambas com 1 commit:
+
+| Branch | Commit | Situacao |
+| --- | --- | --- |
+| `claude/chore-errata-prs-fechadas-261213-0715` | `61529df7` | conteudo do `_ordem.md` **identico ao da `main`** (entrou pela `#833`) |
+| `claude/fix-teste-busca-recompensa-flaky-261213-0410` | `7e8019ac` | `src/test/buscaTelasAcoes173.test.tsx` **identico ao da `main`** (diff vazio) |
+
+Nenhuma das duas tinha trabalho exclusivo, mas as duas estavam **somente no disco**. Preservadas como
+tags remotas antes de apagar as branches locais:
+
+```
+arquivo/2026-12-13/errata-prs-fechadas      -> 61529df7
+arquivo/2026-12-13/busca-recompensa-flaky   -> 7e8019ac
+```
+
+- Os **723 commits** que `git rev-list --all --not --remotes` lista vivem em `refs/arquivo/bundles/...`
+  (424 refs locais de espelho do vigia, 173 refs de `pull/<N>/head`). Sao copias de refs que o GitHub
+  mantem: conferido por sha em amostra (`pull/126/head` local `ca5fac46` = `origin` `ca5fac46`). Nada
+  exclusivo do disco. O acervo fica como backup local; empurrar 424 refs de bundle nao agrega.
