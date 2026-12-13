@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { usuarioDaSessao } from "@/lib/authSessao";
 import { logger } from "@/services/loggingService";
 
 /**
@@ -81,8 +82,8 @@ export function marcarPromptMostrado(rota: string, agora = Date.now()): void {
 
 export async function salvarVotoDeTela(voto: VotoDeTela): Promise<void> {
   try {
-    const { data: sessao } = await supabase.auth.getUser();
-    const userId = sessao?.user?.id;
+    const usuario = await usuarioDaSessao();
+    const userId = usuario?.id;
     if (!userId) return;
 
     const { error } = await supabase.from("ux_feedback" as never).insert({
