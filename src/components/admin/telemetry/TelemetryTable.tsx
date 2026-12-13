@@ -22,7 +22,7 @@ export function TelemetryTable({ rows, isLoading, getSeverityBadge }: TelemetryT
         ) : rows.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
             <Activity className="h-12 w-12 mx-auto mb-3 opacity-30" />
-            <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="Sinal bom: nenhuma query passou do limite de tempo no período." />
+            <EmptyState compact icon={Gauge} title="Nenhuma consulta lenta" description="A coleta roda de 6 em 6 horas no banco. Vazio aqui significa que nenhuma query de tabela ou função passou do limite no período." />
             <p className="text-sm mt-1">Isso é bom! O sistema está performando bem.</p>
           </div>
         ) : (
