@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9faacd0cec` · branch `main` · 2026-12-13 05:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13b69a1045` · branch `main` · 2026-12-13 06:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2683,6 +2683,10 @@ _nenhum item encontrado_
   ```
   if (!categoryKey.trim()) throw new Error("Categoria de risco inválida."); const { data, error } = await supabase.rpc("generate_action_plan_from_nr1_category", { p_category_key: categoryKey, p_department_id: departmentId ?? undefined, p_days: days, }); if (error) { logger.error("Falha ao gerar plano de tratativa NR-1", error.message); throw error; } if (typeof data !== "string" || data.length === 0) { throw new Error("O plano de tratativa não pôde ser criado."); } return data;
   ```
+- **computeChurnRisk(context: Pick<OneOnOneContext, "recentPulses" | "lastCheckin" | "goals" | "pdiProgress" | "recentKudos">,)** — `src/services/oneOnOnePreparationService.ts`
+  ```
+  score: number; factors: string[]
+  ```
 - **generatePreparation(context: OneOnOneContext)** — `src/services/oneOnOnePreparationService.ts`
   ```
   const suggestedAgenda: SuggestedAgenda[] = []; const talkingPoints: string[] = []; const warningFlags: string[] = []; const positiveHighlights: string[] = []; const followUpFromLast: string[] = []; // Analyze mood trends const recentMoods = context.recentPulses.slice(0, 5); const avgMood = recentMoods.length > 0 ? recentMoods.reduce((acc, p) => acc + p.mood, 0) / recentMoods.length : 3; const moodTrend = recentMoods.length >= 2 ? recentMoods[0].mood - recentMoods[recentMoods.length - 1].mood : 0 …
@@ -3489,6 +3493,7 @@ _nenhum item encontrado_
 | `const since = new Date(Date.now() - safeDays * 24 * 60 * 60 * 1000)` | `src/services/luckyWheelService.ts` |
 | `const since = new Date(Date.now() - safeDays * 24 * 60 * 60 * 1000).toISOString();` | `src/services/luckyWheelService.ts` |
 | `(new Date().getTime() - new Date(context.lastCheckin.date).getTime()) / (1000 * 60 * 60 * 24)` | `src/services/oneOnOnePreparationService.ts` |
+| `: Math.floor((Date.now() - ultimoContato) / (1000 * 60 * 60 * 24));` | `src/services/oneOnOnePreparationService.ts` |
 | `const elapsedDays = (now.getTime() - quarterStart.getTime()) / (1000 * 60 * 60 * 24);` | `src/services/oneOnOnePreparationService.ts` |
 | `const totalDays = (quarterEnd.getTime() - quarterStart.getTime()) / (1000 * 60 * 60 * 24);` | `src/services/oneOnOnePreparationService.ts` |
 | `due_date: new Date(Date.now() + (30 + index * 15) * 24 * 60 * 60 * 1000).toISOString(), // Staggered deadlines` | `src/services/pdiGeneratorService.ts` |
@@ -4013,7 +4018,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (5945 testes em 590 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5951 testes em 590 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4070,6 +4075,7 @@ _nenhum item encontrado_
 | `src/test/bossReport.edgecases.test.ts` | 25 | buildBossReport — fronteiras da janela · inclui os extremos exatos e exclui 1 ms fora · janela 0 traz todo o histórico, inclusive o futuro registrado · normaliza dias inválidos (NaN, negativo, fracionário) … |
 | `src/test/bossWinRateGoalService.test.ts` | 25 | bossWinRateGoalService — leitura · converte a meta de porcentagem para fração · aceita meta em texto vindo do banco · prende valores fora da faixa … |
 | `src/test/climateSurveysFlow.test.tsx` | 25 | ClimateSurveyAnswerForm · envia a nota escolhida para cada pergunta respondida · bloqueia o envio quando nenhuma pergunta foi respondida · quando a pesquisa não permite pular, cobra todas as perguntas obrigatórias … |
+| `src/test/oneOnOnePreparationService.test.ts` | 25 | oneOnOnePreparationService.generatePreparation · sempre oferece a conversa periódica de carreira · humor baixo entra na agenda com prioridade alta e gera alerta · humor bom não abre pauta de bem-estar e vira ponto positivo … |
 | `src/test/wagerBulkImport.test.ts` | 25 | parseWagerImportCsv · importa uma linha válida · rejeita arquivo vazio · exige colunas obrigatórias … |
 | `src/test/departmentsService.test.ts` | 24 | departmentsService — leitura · lista em ordem alfabética · lista vazia devolve [] e erro propaga · busca pelo id … |
 | `src/test/achievementsService.test.ts` | 23 | achievementsService · getAllAchievements devolve [] quando o banco traz null · getAllAchievements devolve a lista · getAllAchievements propaga erro … |
@@ -4096,7 +4102,6 @@ _nenhum item encontrado_
 | `src/test/wagerLeaderboard.test.ts` | 20 | parseWagerLeaderboard · retorna vazio para payloads inválidos · descarta linhas sem identificador · mapeia uma linha completa … |
 | `src/test/apiKeysService.test.ts` | 19 | apiKeysService — listagem · normaliza permissions e converte números · permissions inválido vira lista vazia e campos ausentes viram 0 · devolve [] sem dado e propaga erro … |
 | `src/test/bossBattleService.test.ts` | 19 | bossBattleService.dealDamage · envia dedupe, origem e multiplicador padrão · repetição do mesmo evento não soma dano de novo · dano excedente é contabilizado como desperdiçado … |
-| `src/test/oneOnOnePreparationService.test.ts` | 19 | oneOnOnePreparationService.generatePreparation · sempre oferece a conversa periódica de carreira · humor baixo entra na agenda com prioridade alta e gera alerta · humor bom não abre pauta de bem-estar e vira ponto positivo … |
 | `src/test/purchaseRisk.simulation.test.ts` | 19 | purchaseRisk — invariantes fundamentais · mantém a pontuação sempre entre 0 e 100 em 500 cenários aleatórios · é determinístico: mesma entrada produz sempre a mesma saída · é monotônico no valor do resgate (mantendo os demais sinais) … |
 | `src/test/attendanceService.test.ts` | 18 | attendanceService · getSettings · devolve os padrões quando o departamento não tem configuração · filtra por departamento quando informado … |
 | `src/test/climateBenchmark.simulation.test.ts` | 18 | normalizeThresholds — monotonicidade garantida · corrige limiares invertidos em centenas de combinações · tolera nulos e lixo · benchmarkPosition — simulação exaustiva score × limiares … |

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(rh): risco de desengajamento na preparacao do 1:1 (#824)",
+   "docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)",
    "fix(edge): Sentry de edge function volta a inicializar (import 404) (#823)",
    "docs(estado): atualiza quadro de integracoes com Sentry, config.toml e push medidos (#821)",
-   "feat(guerra): seletor de departamentos mostra efetivo real (#819)",
-   "docs(estado): revalida exports orfaos de services contra o codigo e o banco (#820)",
-   "docs(estado): prova em producao do produtor de session_logs (#818)"
+   "feat(guerra): seletor de departamentos mostra efetivo real (#819)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

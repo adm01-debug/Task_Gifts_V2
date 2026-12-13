@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9faacd0cecc42ceea6f8ab132e5dd787a26f361c",
+  "sha": "13b69a104529222cab8e35991dd6a6b65813429a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 05:32 UTC",
+  "generated_at": "2026-12-13 06:46 UTC",
   "files_total": 2300,
   "code_files": 2165,
-  "code_lines": 363647
+  "code_lines": 363857
  },
  "version": "1.3.2",
- "facts_hash": "f4a4d62720da9378",
+ "facts_hash": "2f8fbbcf253563a6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -59205,7 +59205,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89244,
+   "lines": 89301,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59989,7 +59989,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24115,
+   "lines": 24212,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60385,7 +60385,7 @@
   {
    "module": "src/test",
    "files": 578,
-   "lines": 72160,
+   "lines": 72216,
    "tables": [
     "enps_responses",
     "kudos",
@@ -92838,6 +92838,12 @@
    },
    {
     "file": "src/services/oneOnOnePreparationService.ts",
+    "name": "computeChurnRisk",
+    "params": "context: Pick<OneOnOneContext, \"recentPulses\" | \"lastCheckin\" | \"goals\" | \"pdiProgress\" | \"recentKudos\">,",
+    "body": "score: number; factors: string[]"
+   },
+   {
+    "file": "src/services/oneOnOnePreparationService.ts",
     "name": "generatePreparation",
     "params": "context: OneOnOneContext",
     "body": "const suggestedAgenda: SuggestedAgenda[] = []; const talkingPoints: string[] = []; const warningFlags: string[] = []; const positiveHighlights: string[] = []; const followUpFromLast: string[] = []; // Analyze mood trends const recentMoods = context.recentPulses.slice(0, 5); const avgMood = recentMoods.length > 0 ? recentMoods.reduce((acc, p) => acc + p.mood, 0) / recentMoods.length : 3; const moodTrend = recentMoods.length >= 2 ? recentMoods[0].mood - recentMoods[recentMoods.length - 1].mood : 0 …"
@@ -93601,6 +93607,10 @@
    {
     "file": "src/services/oneOnOnePreparationService.ts",
     "line": "(new Date().getTime() - new Date(context.lastCheckin.date).getTime()) / (1000 * 60 * 60 * 24)"
+   },
+   {
+    "file": "src/services/oneOnOnePreparationService.ts",
+    "line": ": Math.floor((Date.now() - ultimoContato) / (1000 * 60 * 60 * 24));"
    },
    {
     "file": "src/services/oneOnOnePreparationService.ts",
@@ -108633,6 +108643,30 @@
    {
     "file": "src/test/oneOnOnePreparationService.test.ts",
     "name": "sempre termina com uma pauta de carreira, mesmo com todo o resto preenchido"
+   },
+   {
+    "file": "src/test/oneOnOnePreparationService.test.ts",
+    "name": "risco de desengajamento (heurística local)"
+   },
+   {
+    "file": "src/test/oneOnOnePreparationService.test.ts",
+    "name": "colaborador sem contato e sem reconhecimento já pontua"
+   },
+   {
+    "file": "src/test/oneOnOnePreparationService.test.ts",
+    "name": "humor muito baixo em queda com PDI atrasado satura o alerta alto"
+   },
+   {
+    "file": "src/test/oneOnOnePreparationService.test.ts",
+    "name": "contexto saudável fica abaixo do limiar e não abre pauta"
+   },
+   {
+    "file": "src/test/oneOnOnePreparationService.test.ts",
+    "name": "risco alto entra na agenda como prioridade alta e vira alerta"
+   },
+   {
+    "file": "src/test/oneOnOnePreparationService.test.ts",
+    "name": "risco médio entra como prioridade média e não vira alerta"
    },
    {
     "file": "src/test/opiniaoMudaSituacao.test.tsx",
@@ -159133,7 +159167,7 @@
   },
   "src/components/checkins/OneOnOnePreparationPanel.tsx": {
    "path": "src/components/checkins/OneOnOnePreparationPanel.tsx",
-   "lines": 292,
+   "lines": 349,
    "exports": [
     "function OneOnOnePreparationPanel"
    ]
@@ -180801,12 +180835,13 @@
   },
   "src/services/oneOnOnePreparationService.ts": {
    "path": "src/services/oneOnOnePreparationService.ts",
-   "lines": 453,
+   "lines": 550,
    "exports": [
     "interface OneOnOneContext",
     "interface SuggestedAgenda",
     "interface OneOnOnePreparation",
-    "const oneOnOnePreparationService"
+    "const oneOnOnePreparationService",
+    "function computeChurnRisk"
    ],
    "tables": [
     {
@@ -180910,6 +180945,11 @@
    ],
    "calc_fns": [
     {
+     "name": "computeChurnRisk",
+     "params": "context: Pick<OneOnOneContext, \"recentPulses\" | \"lastCheckin\" | \"goals\" | \"pdiProgress\" | \"recentKudos\">,",
+     "body": "score: number; factors: string[]"
+    },
+    {
      "name": "generatePreparation",
      "params": "context: OneOnOneContext",
      "body": "const suggestedAgenda: SuggestedAgenda[] = []; const talkingPoints: string[] = []; const warningFlags: string[] = []; const positiveHighlights: string[] = []; const followUpFromLast: string[] = []; // Analyze mood trends const recentMoods = context.recentPulses.slice(0, 5); const avgMood = recentMoods.length > 0 ? recentMoods.reduce((acc, p) => acc + p.mood, 0) / recentMoods.length : 3; const moodTrend = recentMoods.length >= 2 ? recentMoods[0].mood - recentMoods[recentMoods.length - 1].mood : 0 …"
@@ -180917,6 +180957,7 @@
    ],
    "temporal": [
     "(new Date().getTime() - new Date(context.lastCheckin.date).getTime()) / (1000 * 60 * 60 * 24)",
+    ": Math.floor((Date.now() - ultimoContato) / (1000 * 60 * 60 * 24));",
     "const elapsedDays = (now.getTime() - quarterStart.getTime()) / (1000 * 60 * 60 * 24);",
     "const totalDays = (quarterEnd.getTime() - quarterStart.getTime()) / (1000 * 60 * 60 * 24);"
    ],
@@ -191099,7 +191140,7 @@
   },
   "src/test/oneOnOnePreparationService.test.ts": {
    "path": "src/test/oneOnOnePreparationService.test.ts",
-   "lines": 209,
+   "lines": 265,
    "is_test": true,
    "tests": [
     "oneOnOnePreparationService.generatePreparation",
@@ -191120,7 +191161,13 @@
     "9-box Top Talent vira destaque e pauta de crescimento acelerado",
     "9-box Risk gera alerta com sugestão de suporte",
     "agenda sai ordenada: alta, média e baixa prioridade",
-    "sempre termina com uma pauta de carreira, mesmo com todo o resto preenchido"
+    "sempre termina com uma pauta de carreira, mesmo com todo o resto preenchido",
+    "risco de desengajamento (heurística local)",
+    "colaborador sem contato e sem reconhecimento já pontua",
+    "humor muito baixo em queda com PDI atrasado satura o alerta alto",
+    "contexto saudável fica abaixo do limiar e não abre pauta",
+    "risco alto entra na agenda como prioridade alta e vira alerta",
+    "risco médio entra como prioridade média e não vira alerta"
    ]
   },
   "src/test/opiniaoMudaSituacao.test.tsx": {
@@ -201654,10 +201701,31 @@
   }
  },
  "git": {
-  "sha": "9faacd0cecc42ceea6f8ab132e5dd787a26f361c",
+  "sha": "13b69a104529222cab8e35991dd6a6b65813429a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "13b69a1",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(rh): risco de desengajamento na preparacao do 1:1 (#824)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/checkins/OneOnOnePreparationPanel.tsx",
+     "src/services/oneOnOnePreparationService.ts",
+     "src/test/oneOnOnePreparationService.test.ts"
+    ]
+   },
+   {
+    "sha": "50014bb",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)",
+    "files": [
+     "docs/estado/05-edge-functions.md"
+    ]
+   },
    {
     "sha": "9faacd0",
     "date": "2026-12-13",
@@ -201982,51 +202050,19 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "3255fc5",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela de geobloqueio com allowlist de países e histórico (#791)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "src/components/admin/GeoBlockingManager.tsx",
-     "src/components/admin/IpWhitelistManager.tsx",
-     "src/hooks/useGeoBlocking.ts",
-     "src/services/geoBlockingService.ts",
-     "src/test/geoBlockingAdmin.test.tsx"
-    ]
-   },
-   {
-    "sha": "1cc36cd",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "docs(estado): registrar o geobloqueio aplicado e fechar a varredura (#790)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/06-integracoes.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "supabase/.temp/cli-latest",
-     "supabase/.temp/linked-project.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/03-hooks-services-lib.md",
-    8
+    9
    ],
    [
     "docs/estado/02-componentes.md",
-    7
-   ],
-   [
-    "docs/pendencias/_ordem.md",
     5
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
+    "docs/pendencias/_ordem.md",
     5
    ],
    [
@@ -202034,8 +202070,12 @@
     4
    ],
    [
+    "docs/estado/09-validacao-e-errata.md",
+    4
+   ],
+   [
     "docs/estado/06-integracoes.md",
-    3
+    2
    ],
    [
     "docs/pendencias/12-resposta-do-quiz-nao-gravava.md",
@@ -202066,6 +202106,22 @@
     2
    ],
    [
+    "src/components/checkins/OneOnOnePreparationPanel.tsx",
+    1
+   ],
+   [
+    "src/services/oneOnOnePreparationService.ts",
+    1
+   ],
+   [
+    "src/test/oneOnOnePreparationService.test.ts",
+    1
+   ],
+   [
+    "docs/estado/05-edge-functions.md",
+    1
+   ],
+   [
     "supabase/functions/_shared/sentry.ts",
     1
    ],
@@ -202075,22 +202131,6 @@
    ],
    [
     "src/services/departmentWarAdminService.ts",
-    1
-   ],
-   [
-    "src/test/departmentWarAdminService.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/13-caminho-de-security-alerts.md",
-    1
-   ],
-   [
-    "docs/pendencias/11-duelo-semanal-sem-apuracao.md",
-    1
-   ],
-   [
-    "src/hooks/useWeeklyChallenge.ts",
     1
    ]
   ]

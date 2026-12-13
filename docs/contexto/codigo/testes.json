@@ -3160,11 +3160,11 @@
   {
    "arquivo": "src/test/oneOnOnePreparationService.test.ts",
    "tipo": "unit",
-   "linhas": 209,
+   "linhas": 265,
    "testa": [
     "src/services/oneOnOnePreparationService.ts"
    ],
-   "casos": 18
+   "casos": 23
   },
   {
    "arquivo": "src/test/opiniaoMudaSituacao.test.tsx",

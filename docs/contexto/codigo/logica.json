@@ -7504,10 +7504,11 @@
     "OneOnOneContext",
     "OneOnOnePreparation",
     "SuggestedAgenda",
+    "computeChurnRisk",
     "oneOnOnePreparationService"
    ],
    "export_default": null,
-   "linhas": 453,
+   "linhas": 550,
    "tabelas": [
     "checkins",
     "development_plan_actions",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9faacd0cecc42ceea6f8ab132e5dd787a26f361c",
+  "commit": "13b69a104529222cab8e35991dd6a6b65813429a",
   "branch": "main",
-  "data_commit": "2026-12-13T02:27:20-03:00",
+  "data_commit": "2026-12-13T03:19:08-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "13b69a1",
+    "data": "2026-12-13",
+    "assunto": "feat(rh): risco de desengajamento na preparacao do 1:1 (#824)"
+   },
+   {
+    "sha": "50014bb",
+    "data": "2026-12-13",
+    "assunto": "docs(estado): marca a tabela do 05 como historica e lista as 15 edge functions podadas na #54 (#826)"
+   },
    {
     "sha": "9faacd0",
     "data": "2026-12-13",
@@ -121,16 +131,6 @@
     "sha": "887d307",
     "data": "2026-12-12",
     "assunto": "perf(certificacoes): status do time em consultas fixas em vez de 2 por membro (#800)"
-   },
-   {
-    "sha": "c976ec5",
-    "data": "2026-12-12",
-    "assunto": "fix(auditoria): grava o ator da sessao e para de esconder a falha do insert (#799)"
-   },
-   {
-    "sha": "301c4f4",
-    "data": "2026-12-12",
-    "assunto": "docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)"
    }
   ],
   "arquivos_mudados_7d": 2345,
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/components/security",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -234,6 +234,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/estado/05-edge-functions.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 9
    },
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 8
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2287,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307376,
+  "linhas_codigo": 307586,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89244
+   "linhas": 89301
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24115
+   "linhas": 24212
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72160
+   "linhas": 72216
   },
   "src/types": {
    "arquivos": 2,
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 34
+  "arquivos_acima_500_linhas": 35
  },
  "todos": [
   {

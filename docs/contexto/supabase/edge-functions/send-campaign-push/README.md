@@ -4,9 +4,9 @@
 |---|---|
 | nome | send-campaign-push |
 | status | ACTIVE |
-| versão | 18 |
+| versão | 19 |
 | verify_jwt | sim |
-| entrypoint | file:///home/joaquim_ataides/projetos/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
+| entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/send-campaign-push/index.ts |
 | import_map |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/send-campaign-push |
 | fonte no repo | `supabase/functions/send-campaign-push/` |
