@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 367,
+ "migrations": 368,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -410,6 +410,7 @@
   "purchase_shop_reward",
   "push_quiet_hours_until",
   "quiz_fifty_fifty",
+  "quiz_registrar_resposta",
   "raise_lucky_wheel_window_alerts",
   "rate_limit_registrar",
   "rate_limit_regra_efetiva",
@@ -34748,6 +34749,11 @@
   },
   {
    "nome": "quiz_fifty_fifty",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "quiz_registrar_resposta",
    "definida": true,
    "usada_em": 1
   },

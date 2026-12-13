@@ -3824,11 +3824,11 @@
   {
    "arquivo": "src/test/quizStatsService.test.ts",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 123,
    "testa": [
     "src/services/quizStatsService.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "src/test/rankingDepartamentalPorPeriodo.test.tsx",

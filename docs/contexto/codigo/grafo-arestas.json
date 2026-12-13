@@ -3007,7 +3007,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/services/loggingService.ts",
-   "src/services/quizQuestionsService.ts"
+   "src/services/quizQuestionsService.ts",
+   "src/services/quizStatsService.ts"
   ],
   "src/components/quiz/QuestionFormDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -6797,6 +6798,7 @@
   ],
   "src/services/quizStatsService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
    "src/services/loggingService.ts"
   ],
   "src/services/rbacService.ts": [

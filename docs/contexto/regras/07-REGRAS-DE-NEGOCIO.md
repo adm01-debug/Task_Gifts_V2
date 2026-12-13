@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8e70e549fe` · branch `main` · 2026-12-13 02:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5230fdfc7` · branch `main` · 2026-12-13 02:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1038,6 +1038,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `claim_mission_reward` | missao nao concluida ou recompensa ja resgatada | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
 | `attendance_check_in` | sessao obrigatoria | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
 | `attendance_check_in` | Você já registrou o ponto de hoje. | `supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql` |
+| `quiz_registrar_resposta` | sessao ausente | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
+| `quiz_registrar_resposta` | questao inexistente | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
+| `quiz_registrar_resposta` | opcao nao pertence a questao | `supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4002,7 +4005,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 
-## K. Testes como especificação (5960 testes em 590 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5963 testes em 590 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4180,6 +4183,7 @@ _nenhum item encontrado_
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
+| `src/test/quizStatsService.test.ts` | 11 | quizStatsService · não grava resposta sem sessão · grava pela RPC que decide o acerto no servidor, sem mandar is_correct · grava o tempo como zero quando não informado e a opção como nula … |
 | `src/test/rbacService.test.ts` | 11 | rbacService.getRolePermissionsMatrix · monta role x permissao com uma consulta so · rbacService.getUsersWithRoles · junta papéis e e-mail do diretório em cada perfil … |
 | `src/test/redirecionamentoSeguro.test.ts` | 11 | destino seguro do ?redirect= · aceita caminho interno, com query e hash · recusa URL absoluta e protocol-relative · recusa esquema perigoso e barra invertida … |
 | `src/test/scratchCardService.test.ts` | 11 | scratchCardService — listagem · list ordena por criação e limita a 50 · list devolve [] sem dado e propaga erro · scratchCardService — concessão … |
@@ -4235,7 +4239,6 @@ _nenhum item encontrado_
 | `src/test/pdiGeneratorService.test.ts` | 8 | pdiGeneratorService.generatePDIFromNineBox · gera plano com as ações do quadrante · cita o quadrante e as áreas de desenvolvimento no texto do plano · não cita áreas quando nenhuma é informada … |
 | `src/test/pontoNoServidor.test.ts` | 8 | ponto decidido no servidor · usa a RPC e devolve a pontualidade que o servidor decidiu, não a do relógio · a RPC grava o streak: o cliente não sobrescreve attendance_streaks · a RPC credita o XP na mesma transação: o cliente não credita de novo … |
 | `src/test/pullToRefreshResultado.test.tsx` | 8 | PullToRefresh mostra o resultado (etapa 57) · falha na atualização aparece com opção de tentar de novo · sucesso confirma que a página foi atualizada · o indicador de confirmação some sozinho depois de um instante … |
-| `src/test/quizStatsService.test.ts` | 8 | quizStatsService · não expõe mais gravação de resposta pelo cliente · converte os números do banco em número mesmo vindo como texto · usa zero no lugar de nulo/indefinido nas estatísticas por categoria … |
 | `src/test/screenFeedback196.test.tsx` | 8 | ScreenFeedback (etapa 196) · aparece depois de 2 s e some com  · nao aparece em /loja nem em /auth · nao aparece dentro dos 14 dias do ultimo prompt … |
 | `src/test/semanaLiga.test.ts` | 8 | semanaLiga · o ciclo fecha 7 dias depois de week_start (segunda 00:00 em SP) · esconde o prazo quando week_start vem nulo ou inválido · formata dias, horas e minutos e zera no fim … |
 | `src/test/shopPurchaseRpc.test.ts` | 8 | compra da loja · usa a RPC transacional e manda só recompensa e quantidade · sem a RPC no banco, a compra falha em vez de cair no caminho inseguro · erro de negócio da RPC vira mensagem em português … |

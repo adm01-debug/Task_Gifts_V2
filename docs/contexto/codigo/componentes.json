@@ -5306,7 +5306,7 @@
     "MillionaireQuiz"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 165,
    "dominio": "components/quiz",
    "hooks_locais": [],
    "tabelas": [],

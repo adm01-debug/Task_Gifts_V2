@@ -19,7 +19,7 @@
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 2 | `question_id` | `uuid` | não |  |  |  |
 | 3 | `text` | `text` | não |  |  |  |
-| 4 | `is_correct` | `boolean` | não | `false` |  |  |
+| 4 | `is_correct` | `boolean` | não | `false` |  | Gabarito. Sem SELECT para anon/authenticated desde 20261268000000: o admin le pela RPC get_quiz_options_admin e o jogador nunca recebe a resposta certa antes de responder. |
 | 5 | `order_index` | `integer` | não | `0` |  |  |
 | 6 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 
@@ -79,5 +79,16 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE, INSERT, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| created_at | authenticated | SELECT |
+| id | authenticated | SELECT |
+| order_index | authenticated | SELECT |
+| question_id | authenticated | SELECT |
+| text | authenticated | SELECT |

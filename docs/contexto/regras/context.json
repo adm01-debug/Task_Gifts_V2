@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8e70e549fe7762872fd519653a565a4383e3abcd",
+  "sha": "d5230fdfc73fae9bbfee4085fa557b30976b7ea9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 02:02 UTC",
-  "files_total": 2294,
-  "code_files": 2163,
-  "code_lines": 363484
+  "generated_at": "2026-12-13 02:42 UTC",
+  "files_total": 2296,
+  "code_files": 2164,
+  "code_lines": 363622
  },
  "version": "1.3.2",
- "facts_hash": "d2a4ade0a811c0e5",
+ "facts_hash": "10d3d392d0396009",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 884,
    ".tsx": 846,
-   ".sql": 397,
+   ".sql": 398,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -33293,6 +33293,28 @@
      "v_xp"
     ]
    },
+   "quiz_registrar_resposta": {
+    "args": "p_question_id uuid, p_option_id uuid DEFAULT NULL, p_time_spent_ms integer DEFAULT 0",
+    "returns": "public.quiz_answers",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_existe boolean; v_correto boolean; v_linha public.quiz_answers; begin if v_uid is null then raise exception 'sessao ausente' using errcode = '28000'; end if; select true into v_existe from public.quiz_questions q where q.id = p_question_id; if v_existe is null then raise exception 'questao inexistente' using errcode = '22023'; end if; if p_option_id is not null then select o.is_correct into v_correto from public.quiz_options o where o.id = p_option_id and o.question_id = p_question_id; if v_correto is null then raise exception 'opcao nao pertence a questao' using errcode = '22023'; end if; end if; insert into public.quiz_answers (user_id, question_id, sele …",
+    "raises": [
+     "sessao ausente",
+     "questao inexistente",
+     "opcao nao pertence a questao"
+    ],
+    "tables": [
+     "quiz_answers",
+     "quiz_options",
+     "quiz_questions",
+     "v_correto",
+     "v_existe",
+     "v_linha"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -38715,6 +38737,7 @@
    "supabase/migrations/20261266000000_ultimo_acesso_registrado.sql",
    "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
    "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql",
+   "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
    "src/integrations/supabase/types.ts"
@@ -50253,6 +50276,38 @@
     "src": "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_resposta",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_resposta",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quiz_registrar_resposta",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "quiz_answers",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -51651,6 +51706,21 @@
     "function": "attendance_check_in",
     "msg": "Você já registrou o ponto de hoje.",
     "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "quiz_registrar_resposta",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_resposta",
+    "msg": "questao inexistente",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_resposta",
+    "msg": "opcao nao pertence a questao",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
    }
   ],
   "seed": [],
@@ -52447,6 +52517,7 @@
      "new_device_alerts",
      "notifications",
      "profiles",
+     "quiz_answers",
      "quiz_options",
      "quiz_questions",
      "quiz_scores",
@@ -52459,15 +52530,17 @@
     "rpc_transitive": [
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "get_quiz_category_stats",
      "get_quiz_lifeline",
      "get_quiz_options_admin",
      "get_quiz_play_set",
      "grade_quiz_answer",
      "quiz_fifty_fifty",
+     "quiz_registrar_resposta",
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -53638,6 +53711,7 @@
      "increment_streak",
      "open_mission_progress",
      "quiz_fifty_fifty",
+     "quiz_registrar_resposta",
      "registrar_meu_acesso",
      "reveal_scratch_card",
      "settle_boss_battle",
@@ -58984,7 +59058,7 @@
   {
    "module": "src/components",
    "files": 507,
-   "lines": 89232,
+   "lines": 89241,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -59412,7 +59486,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13593,
+   "lines": 13597,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -59768,7 +59842,7 @@
   {
    "module": "src/services",
    "files": 110,
-   "lines": 24159,
+   "lines": 24185,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -60164,7 +60238,7 @@
   {
    "module": "src/test",
    "files": 578,
-   "lines": 72223,
+   "lines": 72250,
    "tables": [
     "enps_responses",
     "kudos",
@@ -60523,8 +60597,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 367,
-   "lines": 50159,
+   "files": 368,
+   "lines": 50231,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64535,6 +64609,9 @@
    ],
    "quiz_fifty_fifty": [
     "src/services/quizQuestionsService.ts"
+   ],
+   "quiz_registrar_resposta": [
+    "src/services/quizStatsService.ts"
    ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
@@ -111861,7 +111938,19 @@
    },
    {
     "file": "src/test/quizStatsService.test.ts",
-    "name": "não expõe mais gravação de resposta pelo cliente"
+    "name": "não grava resposta sem sessão"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "grava pela RPC que decide o acerto no servidor, sem mandar is_correct"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "grava o tempo como zero quando não informado e a opção como nula"
+   },
+   {
+    "file": "src/test/quizStatsService.test.ts",
+    "name": "devolve null em vez de estourar quando a gravação falha"
    },
    {
     "file": "src/test/quizStatsService.test.ts",
@@ -130999,6 +131088,28 @@
      "v_xp"
     ]
    },
+   "quiz_registrar_resposta": {
+    "args": "p_question_id uuid, p_option_id uuid DEFAULT NULL, p_time_spent_ms integer DEFAULT 0",
+    "returns": "public.quiz_answers",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_uid uuid := auth.uid(); v_existe boolean; v_correto boolean; v_linha public.quiz_answers; begin if v_uid is null then raise exception 'sessao ausente' using errcode = '28000'; end if; select true into v_existe from public.quiz_questions q where q.id = p_question_id; if v_existe is null then raise exception 'questao inexistente' using errcode = '22023'; end if; if p_option_id is not null then select o.is_correct into v_correto from public.quiz_options o where o.id = p_option_id and o.question_id = p_question_id; if v_correto is null then raise exception 'opcao nao pertence a questao' using errcode = '22023'; end if; end if; insert into public.quiz_answers (user_id, question_id, sele …",
+    "raises": [
+     "sessao ausente",
+     "questao inexistente",
+     "opcao nao pertence a questao"
+    ],
+    "tables": [
+     "quiz_answers",
+     "quiz_options",
+     "quiz_questions",
+     "v_correto",
+     "v_existe",
+     "v_linha"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -132705,6 +132816,21 @@
     "function": "attendance_check_in",
     "msg": "Você já registrou o ponto de hoje.",
     "src": "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql"
+   },
+   {
+    "function": "quiz_registrar_resposta",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_resposta",
+    "msg": "questao inexistente",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "function": "quiz_registrar_resposta",
+    "msg": "opcao nao pertence a questao",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
    }
   ],
   "db_generated": [
@@ -138979,7 +139105,8 @@
    "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql",
    "supabase/migrations/20261261000000_blocklist_aplicada_e_varredura_brute_force.sql",
    "supabase/migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql",
-   "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql"
+   "supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql",
+   "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -139199,6 +139326,7 @@
    "purchase_shop_reward",
    "push_quiet_hours_until",
    "quiz_fifty_fifty",
+   "quiz_registrar_resposta",
    "raise_lucky_wheel_window_alerts",
    "rate_limit_registrar",
    "rate_limit_regra_efetiva",
@@ -150593,6 +150721,38 @@
     "src": "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_resposta",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quiz_registrar_resposta",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quiz_registrar_resposta",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "quiz_answers",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -161113,7 +161273,7 @@
   },
   "src/components/quiz/MillionaireQuiz.tsx": {
    "path": "src/components/quiz/MillionaireQuiz.tsx",
-   "lines": 156,
+   "lines": 165,
    "exports": [
     "interface MillionaireQuestion",
     "function MillionaireQuiz"
@@ -167277,7 +167437,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13537,
+   "lines": 13541,
    "exports": [
     "type Json",
     "type Database",
@@ -181938,7 +182098,7 @@
   },
   "src/services/quizStatsService.ts": {
    "path": "src/services/quizStatsService.ts",
-   "lines": 138,
+   "lines": 164,
    "exports": [
     "interface QuizAnswer",
     "interface CategoryStats",
@@ -181973,7 +182133,8 @@
     ]
    },
    "rpc": [
-    "get_quiz_category_stats"
+    "get_quiz_category_stats",
+    "quiz_registrar_resposta"
    ]
   },
   "src/services/rbacService.ts": {
@@ -192269,11 +192430,14 @@
   },
   "src/test/quizStatsService.test.ts": {
    "path": "src/test/quizStatsService.test.ts",
-   "lines": 96,
+   "lines": 123,
    "is_test": true,
    "tests": [
     "quizStatsService",
-    "não expõe mais gravação de resposta pelo cliente",
+    "não grava resposta sem sessão",
+    "grava pela RPC que decide o acerto no servidor, sem mandar is_correct",
+    "grava o tempo como zero quando não informado e a opção como nula",
+    "devolve null em vez de estourar quando a gravação falha",
     "converte os números do banco em número mesmo vindo como texto",
     "usa zero no lugar de nulo/indefinido nas estatísticas por categoria",
     "devolve lista vazia quando a RPC de categoria falha",
@@ -201175,6 +201339,11 @@
    "path": "supabase/migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql",
    "lines": 36
   },
+  "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql": {
+   "path": "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+   "lines": 72,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -201292,10 +201461,35 @@
   }
  },
  "git": {
-  "sha": "8e70e549fe7762872fd519653a565a4383e3abcd",
+  "sha": "d5230fdfc73fae9bbfee4085fa557b30976b7ea9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d5230fd",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "src/components/quiz/MillionaireQuiz.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/services/quizStatsService.ts",
+     "src/test/quizStatsService.test.ts",
+     "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql"
+    ]
+   },
+   {
+    "sha": "55fc649",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)",
+    "files": [
+     "docs/estado/09-validacao-e-errata.md",
+     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "8e70e54",
     "date": "2026-12-12",
@@ -201634,59 +201828,27 @@
     "files": [
      "supabase/migrations/20261260000000_webhook_e_dispositivo_no_check_de_alerta.sql"
     ]
-   },
-   {
-    "sha": "b6334ec",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "Produtor de rate_limit_logs e rate_limit_rules efetivas nas Edge Functions (#765)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/05-edge-functions.md",
-     "docs/estado/08-migrations.md",
-     "supabase/functions/_shared/rate-limiter.ts",
-     "supabase/functions/_shared/rate-limiter_test.ts",
-     "supabase/functions/ai-coach/index.ts",
-     "supabase/functions/churn-prediction/index.ts",
-     "supabase/functions/competency-alerts/index.ts",
-     "supabase/functions/generate-quiz-questions/index.ts",
-     "supabase/functions/trail-recommendations/index.ts",
-     "supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql"
-    ]
-   },
-   {
-    "sha": "0d2c219",
-    "date": "2026-12-12",
-    "author": "adm01-debug",
-    "subject": "fix(ui): segura o esqueleto de rota em cache pelo minimo visivel (etapa 70) (#776)",
-    "files": [
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/test/cargaUnica.test.ts",
-     "src/test/indicadorAtrasado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/estado/02-componentes.md",
-    9
+    "docs/estado/09-validacao-e-errata.md",
+    8
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
-    7
+    "docs/estado/02-componentes.md",
+    8
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
     6
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "docs/pendencias/_ordem.md",
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -201702,11 +201864,19 @@
     3
    ],
    [
-    "docs/estado/08-migrations.md",
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/components/quiz/MillionaireQuiz.tsx",
+    2
+   ],
+   [
+    "src/services/quizStatsService.ts",
+    2
+   ],
+   [
+    "src/test/quizStatsService.test.ts",
     2
    ],
    [
@@ -201714,8 +201884,16 @@
     2
    ],
    [
-    "docs/estado/05-edge-functions.md",
+    "docs/estado/08-migrations.md",
     2
+   ],
+   [
+    "supabase/migrations/20261269000000_quiz_resposta_no_servidor.sql",
+    1
+   ],
+   [
+    "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+    1
    ],
    [
     "docs/pendencias/08-credito-junto-do-fato.md",
@@ -201731,22 +201909,6 @@
    ],
    [
     "src/test/missionClaimRpc.test.ts",
-    1
-   ],
-   [
-    "src/test/pontoNoServidor.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql",
-    1
-   ],
-   [
-    "docs/pendencias/09-gabarito-do-quiz-fechado.md",
-    1
-   ],
-   [
-    "src/components/quiz/MagicCardQuiz.tsx",
     1
    ]
   ]

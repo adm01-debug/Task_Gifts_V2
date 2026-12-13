@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -27016,7 +27016,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Gabarito. Sem SELECT para anon/authenticated desde 20261268000000: o admin le pela RPC get_quiz_options_admin e o jogador nunca recebe a resposta certa antes de responder.",
         "default": "false",
         "generated": null,
         "identity": null,
@@ -52589,6 +52589,15 @@
           "jobname": "varredura-brute-force",
           "schedule": "*/15 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.weekly_challenges_settle_vencidos();",
+          "database": "postgres",
+          "jobid": 69,
+          "jobname": "weekly-challenge-settle",
+          "schedule": "10 3 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -53364,9 +53373,11 @@
           "cron": [],
           "db": [
             "public.advance_challenge",
+            "public.claim_mission_reward",
             "public.claim_onboarding_step_reward",
             "public.sync_trail_progress",
-            "public.unlock_achievement_secure"
+            "public.unlock_achievement_secure",
+            "public.weekly_challenge_settle"
           ],
           "triggers": [],
           "views": []
@@ -53459,10 +53470,13 @@
           "cron": [],
           "db": [
             "public.advance_challenge",
+            "public.attendance_check_in",
+            "public.claim_mission_reward",
             "public.claim_onboarding_step_reward",
             "public.complete_trail_module",
             "public.sync_trail_progress",
-            "public.unlock_achievement_secure"
+            "public.unlock_achievement_secure",
+            "public.weekly_challenge_settle"
           ],
           "triggers": [],
           "views": []
@@ -53935,12 +53949,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Bate o ponto com horário do servidor no fuso de São Paulo, calcula pontualidade/atraso e atualiza o streak. Uma batida por dia por usuário.",
+        "comment": "Bate o ponto com horário do servidor no fuso de São Paulo, calcula pontualidade/atraso, atualiza o streak e credita o XP (base + bônus de marco de streak) na mesma transação. Uma batida por dia por usuário.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5378803595ab6b63",
+        "definition_sha": "bcf501c1bfacfb5c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -53949,7 +53963,7 @@
         "leakproof": false,
         "name": "attendance_check_in",
         "owner": "postgres",
-        "returns": "TABLE(record_id uuid, check_in timestamp with time zone, is_punctual boolean, late_minutes integer, current_streak integer, streak_updated boolean, streak_milestone_reached boolean)",
+        "returns": "TABLE(record_id uuid, check_in timestamp with time zone, is_punctual boolean, late_minutes integer, current_streak integer, streak_updated boolean, streak_milestone_reached boolean, xp_credited integer, xp_base integer, bonus_xp integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -55352,12 +55366,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Marca a recompensa da missão como resgatada numa única operação condicional (dono, concluída, ainda não resgatada). O crédito em si continua passando por economy_credit.",
+        "comment": "Resgata a recompensa da missão numa única operação: marca claimed (dono, concluída, ainda não resgatada) e credita XP/moedas do catálogo na mesma transação, devolvendo xp_credited/coins_credited.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a191a426eea786cb",
+        "definition_sha": "740233df65fade54",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55366,7 +55380,7 @@
         "leakproof": false,
         "name": "claim_mission_reward",
         "owner": "postgres",
-        "returns": "TABLE(progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer)",
+        "returns": "TABLE(progress_id uuid, mission_id uuid, xp_reward integer, coin_reward integer, xp_credited integer, coins_credited integer)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56448,6 +56462,7 @@
           "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.attendance_check_in",
             "public.claim_onboarding_step_reward",
             "public.economy_credit"
           ],
@@ -60465,7 +60480,8 @@
             "public.start_tournament",
             "public.sync_department_war_headcount",
             "public.transition_prediction_market",
-            "public.unblock_board_players"
+            "public.unblock_board_players",
+            "public.weekly_challenge_settle"
           ],
           "triggers": [],
           "views": [
@@ -62472,6 +62488,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_question_id uuid, p_option_id uuid, p_time_spent_ms integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/quizStatsService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava a resposta do quiz decidindo o acerto no servidor (quiz_options.is_correct).",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "871e5c01060cc80e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quiz_registrar_resposta",
+        "owner": "postgres",
+        "returns": "quiz_answers",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_window_days integer, p_coins_per_spin_budget numeric, p_min_cost_increase numeric, p_max_volume_drop numeric, p_min_spins integer, p_min_days integer, p_end_date date",
         "callers": {
           "code": [
@@ -62922,6 +62973,41 @@
         "name": "register_war_contribution",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useAuth.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava profiles.last_access_at = now() do servidor para a sessão atual, no máximo uma vez a cada 5 minutos. Alimenta \"último acesso\" no painel do gestor e o KPI de adesão do relatório de engajamento.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bfa8903136ef9113",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_meu_acesso",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -66569,6 +66655,100 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_challenge_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.weekly_challenges_settle_vencidos"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3261e6cb52f6b129",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "weekly_challenge_settle",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0406deb83246ab9d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "weekly_challenge_start",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [
+            "69:weekly-challenge-settle"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "182e2e1faad41c04",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "weekly_challenges_settle_vencidos",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       }
     ],
     "grants": {
@@ -66684,6 +66864,41 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "profiles"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "quiz_options"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "quiz_options"
+        },
+        {
+          "column": "order_index",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "quiz_options"
+        },
+        {
+          "column": "question_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "quiz_options"
+        },
+        {
+          "column": "text",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "quiz_options"
         },
         {
           "column": "created_at",
@@ -69412,7 +69627,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "quiz_answers"
         },
@@ -69424,7 +69639,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "DELETE, INSERT, UPDATE",
           "schema": "public",
           "table": "quiz_options"
         },
@@ -86702,6 +86917,33 @@
         "statements": 1,
         "statements_sha": "2c879ead10dc16f2",
         "version": "20261265000000"
+      },
+      {
+        "name": "ultimo_acesso_registrado",
+        "statements": [],
+        "version": "20261266000000"
+      },
+      {
+        "name": "credito_junto_do_fato_missao_e_ponto",
+        "statements": [],
+        "version": "20261267000000"
+      },
+      {
+        "name": "quiz_options_sem_gabarito_aberto",
+        "statements": [],
+        "version": "20261268000000"
+      },
+      {
+        "name": "quiz_resposta_no_servidor",
+        "statements": 6,
+        "statements_sha": "98968e942cd44af1",
+        "version": "20261269000000"
+      },
+      {
+        "name": "duelo_semanal_no_servidor",
+        "statements": 10,
+        "statements_sha": "88839a094d317c28",
+        "version": "20261270000000"
       }
     ],
     "policies": [

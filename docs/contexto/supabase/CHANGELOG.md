@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 02:40 UTC
+
+- **colunas** alterado (1): `public.quiz_options.is_correct`
+- **cron jobs** adicionado (1): `69:weekly-challenge-settle`
+- **functions** adicionado (5): `public.quiz_registrar_resposta(p_question_id uuid, p_option_id uuid, p_time_spent_ms integer)`, `public.registrar_meu_acesso()`, `public.weekly_challenge_settle(p_challenge_id uuid)`, `public.weekly_challenge_start()`, `public.weekly_challenges_settle_vencidos()`
+- **functions** alterado (6): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.attendance_check_in()`, `public.claim_mission_reward(p_progress_id uuid)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`
+- **grants** alterado (2): `public.quiz_answers:authenticated`, `public.quiz_options:authenticated`
+- **migrations** adicionado (5): `20261266000000_ultimo_acesso_registrado`, `20261267000000_credito_junto_do_fato_missao_e_ponto`, `20261268000000_quiz_options_sem_gabarito_aberto`, `20261269000000_quiz_resposta_no_servidor`, `20261270000000_duelo_semanal_no_servidor`
+
 ## 2026-12-13 02:00 UTC
 
 - **functions** alterado (5): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.attendance_check_in()`, `public.claim_mission_reward(p_progress_id uuid)`, `public.economy_reward_source(p_kind text, p_source_id text)`

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8e70e549fe7762872fd519653a565a4383e3abcd",
+  "commit": "d5230fdfc73fae9bbfee4085fa557b30976b7ea9",
   "branch": "main",
-  "data_commit": "2026-12-12T22:54:36-03:00",
+  "data_commit": "2026-12-12T23:38:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5230fd",
+    "data": "2026-12-12",
+    "assunto": "fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)"
+   },
+   {
+    "sha": "55fc649",
+    "data": "2026-12-12",
+    "assunto": "docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)"
+   },
    {
     "sha": "8e70e54",
     "data": "2026-12-12",
@@ -121,23 +131,13 @@
     "sha": "c0c5ec7",
     "data": "2026-12-12",
     "assunto": "fix(humor): periodo do seletor filtra as consultas do MoodAnalytics (#783)"
-   },
-   {
-    "sha": "c6a0639",
-    "data": "2026-12-12",
-    "assunto": "perf(rbac): matriz de permissoes em uma consulta + correcoes da varredura (#782)"
-   },
-   {
-    "sha": "115b253",
-    "data": "2026-12-12",
-    "assunto": "docs(ui): RBACProvider montado, FocusTrap em uso e login por passkey funcional (#781)"
    }
   ],
-  "arquivos_mudados_7d": 2339,
+  "arquivos_mudados_7d": 2341,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "src/components/ui",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/components/security",
@@ -188,11 +188,11 @@
     "mudancas": 21
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 19
+    "pasta": "src/components/quiz",
+    "mudancas": 20
    },
    {
-    "pasta": "src/components/quiz",
+    "pasta": "src/components/campaigns",
     "mudancas": 19
    }
   ],
@@ -203,23 +203,23 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 13
+    "mudancas": 14
+   },
+   {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 12
    },
    {
     "arquivo": "src/App.tsx",
     "mudancas": 12
-   },
-   {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 11
    },
    {
     "arquivo": "package.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2281,
+  "arquivos_total": 2283,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307497,
+  "linhas_codigo": 307563,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,12 +322,12 @@
   "hooks": 181,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 367,
+  "migrations": 368,
   "cron_jobs": 43,
   "testes": 607,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 71
+  "docs_md": 72
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 507,
-   "linhas": 89232
+   "linhas": 89241
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13593
+   "linhas": 13597
   },
   "src/lib": {
    "arquivos": 150,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 110,
-   "linhas": 24159
+   "linhas": 24185
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72223
+   "linhas": 72250
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13537
+   "linhas": 13541
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

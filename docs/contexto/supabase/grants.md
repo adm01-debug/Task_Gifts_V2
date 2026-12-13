@@ -393,9 +393,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.quest_assignments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.quest_steps | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.quest_steps | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.quiz_answers | authenticated | DELETE, SELECT, UPDATE |
+| public.quiz_answers | authenticated | SELECT |
 | public.quiz_answers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.quiz_options | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.quiz_options | authenticated | DELETE, INSERT, UPDATE |
 | public.quiz_options | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.quiz_questions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.quiz_questions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -576,6 +576,11 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.profiles.tour_completed | authenticated | SELECT, UPDATE |
 | public.profiles.updated_at | authenticated | SELECT |
 | public.profiles.xp | authenticated | SELECT |
+| public.quiz_options.created_at | authenticated | SELECT |
+| public.quiz_options.id | authenticated | SELECT |
+| public.quiz_options.order_index | authenticated | SELECT |
+| public.quiz_options.question_id | authenticated | SELECT |
+| public.quiz_options.text | authenticated | SELECT |
 | public.user_two_factor.created_at | authenticated | SELECT |
 | public.user_two_factor.id | authenticated | SELECT |
 | public.user_two_factor.is_enabled | authenticated | SELECT |

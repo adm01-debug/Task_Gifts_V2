@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8e70e549fe7762872fd519653a565a4383e3abcd` (2026-12-12T22:54:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d5230fdfc73fae9bbfee4085fa557b30976b7ea9` (2026-12-12T23:38:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1728), SQL (397), Markdown (71), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1728), SQL (398), Markdown (72), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2281 |
+| arquivos_total | 2283 |
 | arquivos_codigo | 1760 |
-| linhas_codigo | 307497 |
+| linhas_codigo | 307563 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 181 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 367 |
+| migrations | 368 |
 | cron_jobs | 43 |
 | testes | 607 |
 | workflows | 7 |
 | scripts | 51 |
-| docs_md | 71 |
+| docs_md | 72 |
 
 ## Onde ficam as coisas
 - telas: src/pages (81), src/components (2)
@@ -303,18 +303,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14666 nós · 38745 arestas · 1064 comunidades · grafo do commit `8e70e549`
-- comunidades maiores: card.tsx (299), react (289), badge.tsx (256), vitest (230), lucide-react (218), @testing-library/react (211), utils.ts (196), Mentoria.tsx (155), react-router-dom (153), cn (129), useAuth (123), Shop.tsx (116)
+- 14681 nós · 38766 arestas · 1066 comunidades · grafo do commit `d5230fdf`
+- comunidades maiores: lucide-react (382), button.tsx (319), Mentoria.tsx (235), react (226), vitest (193), client.ts (164), @testing-library/react (154), cn (140), MobileBottomNav.tsx (127), useAuth (116), Shop.tsx (111), AdminPanel.tsx (110)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (56)
-- docs/estado/03-hooks-services-lib.md (41)
-- src/integrations/supabase/types.ts (16)
-- docs/pendencias/_ordem.md (13)
+- docs/estado/03-hooks-services-lib.md (42)
+- src/integrations/supabase/types.ts (17)
+- docs/pendencias/_ordem.md (14)
+- docs/estado/09-validacao-e-errata.md (12)
 - src/App.tsx (12)
-- docs/estado/09-validacao-e-errata.md (11)
 - package.json (11)
 - src/services/profilesService.ts (10)
 - docs/estado/07-infra-ci-testes.md (9)
@@ -392,10 +392,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
-- subpastas de docs/: docs/pendencias (14), docs/estado (11), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
+- subpastas de docs/: docs/pendencias (15), docs/estado (11), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-12 `d5230fd` fix(quiz): resposta volta a ser gravada e o acerto passa a ser decidido no servidor (#810)
+- 2026-12-12 `55fc649` docs(pendencias): 2FA sem enforcement no servidor e fase 1 do plano verificada (#809)
 - 2026-12-12 `8e70e54` fix(economia): credito do ponto e do resgate de missao na mesma transacao (#807)
 - 2026-12-12 `a08eb02` fix(quiz): gabarito do quiz deixa de ser legivel pelo cliente (#808)
 - 2026-12-12 `56d4fd6` docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)
@@ -409,8 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `301c4f4` docs(estado): leitura anonima, deploy de edge parado e errata do RBAC (#796)
 - 2026-12-12 `95c6b2d` chore(admin): OrganizationSettings usa meetsWCAG_AA em vez de repetir o limiar (#798)
 - 2026-12-12 `c6cc18c` fix(rbac): tela de permissoes do papel passa a usar a RPC atomica (#795)
-- 2026-12-12 `d362d62` fix(deps): fixa @radix-ui/react-dialog em 1.3.2 para desbloquear 38 suites (#792)
-- 2026-12-12 `3255fc5` feat(admin): tela de geobloqueio com allowlist de países e histórico (#791)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

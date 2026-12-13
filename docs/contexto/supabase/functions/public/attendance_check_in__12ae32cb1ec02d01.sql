@@ -1,5 +1,5 @@
 CREATE OR REPLACE FUNCTION public.attendance_check_in()
- RETURNS TABLE(record_id uuid, check_in timestamp with time zone, is_punctual boolean, late_minutes integer, current_streak integer, streak_updated boolean, streak_milestone_reached boolean)
+ RETURNS TABLE(record_id uuid, check_in timestamp with time zone, is_punctual boolean, late_minutes integer, current_streak integer, streak_updated boolean, streak_milestone_reached boolean, xp_credited integer, xp_base integer, bonus_xp integer)
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -12,6 +12,7 @@ DECLARE
   v_inicio time;
   v_tolerancia integer;
   v_marco integer;
+  v_bonus_marco integer := 0;
   v_limite time;
   v_pontual boolean;
   v_atraso integer;
@@ -19,6 +20,8 @@ DECLARE
   v_streak public.attendance_streaks;
   v_novo integer;
   v_atingiu_marco boolean := false;
+  v_xp integer := 0;
+  v_base integer := 0;
 BEGIN
   IF v_uid IS NULL THEN
     RAISE EXCEPTION 'sessao obrigatoria' USING ERRCODE = '28000';
@@ -32,12 +35,8 @@ BEGIN
     RAISE EXCEPTION 'Você já registrou o ponto de hoje.' USING ERRCODE = '23505';
   END IF;
 
-  -- Mesma regra do front antes: departamento do usuário quando existir,
-  -- senão a configuração global (department_id IS NULL). ORDER BY explícito em
-  -- cada coluna: com LIMIT 1 o Postgres não promete qual linha sobrevive ao
-  -- filtro OR, e sem dep JOIN (1) vs NULL global (NULLS LAST) a global vencia.
-  SELECT s.work_start_time, s.tolerance_minutes, s.streak_milestone
-    INTO v_inicio, v_tolerancia, v_marco
+  SELECT s.work_start_time, s.tolerance_minutes, s.streak_milestone, s.xp_streak_bonus
+    INTO v_inicio, v_tolerancia, v_marco, v_bonus_marco
     FROM public.attendance_settings s
    WHERE s.department_id = (
            SELECT t.department_id
@@ -54,6 +53,7 @@ BEGIN
     v_inicio := '08:00'::time;
     v_tolerancia := 10;
     v_marco := 5;
+    v_bonus_marco := 0;
   END IF;
 
   v_limite := v_inicio + make_interval(mins => v_tolerancia);
@@ -95,8 +95,26 @@ BEGIN
      WHERE user_id = v_uid;
   END IF;
 
+  -- Crédito na mesma transação: se o combo ou o catálogo falharem, a batida
+  -- também desfaz, e o colaborador pode bater o ponto de novo.
+  IF v_pontual THEN
+    SELECT COALESCE(r.xp_amount, 0) INTO v_base
+      FROM public.economy_reward_source('checkin', v_id::text) r;
+
+    SELECT c.amount INTO v_xp
+      FROM public.add_xp(
+        v_uid,
+        'checkin',
+        v_id::text,
+        CASE WHEN v_atingiu_marco THEN GREATEST(COALESCE(v_bonus_marco, 0), 0) ELSE 0 END
+      ) c;
+  END IF;
+
   RETURN QUERY SELECT v_id, v_agora, v_pontual, v_atraso, v_novo,
                       v_pontual AND v_streak.last_punctual_date IS DISTINCT FROM v_hoje,
-                      v_atingiu_marco;
+                      v_atingiu_marco,
+                      COALESCE(v_xp, 0),
+                      COALESCE(v_base, 0),
+                      CASE WHEN v_atingiu_marco THEN GREATEST(COALESCE(v_bonus_marco, 0), 0) ELSE 0 END;
 END;
 $function$

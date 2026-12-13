@@ -324,7 +324,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 13537,
+   "linhas": 13541,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -471,7 +471,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_modulos": [
     "lib",
     "pages",
@@ -8165,13 +8165,14 @@
     "quizStatsService"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 164,
    "tabelas": [
     "quiz_answers",
     "quiz_questions"
    ],
    "rpcs": [
-    "get_quiz_category_stats"
+    "get_quiz_category_stats",
+    "quiz_registrar_resposta"
    ],
    "edges": [],
    "env": [],
@@ -8179,8 +8180,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
+    "components/quiz",
     "hooks"
    ],
    "coberto_por_testes": 1,

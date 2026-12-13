@@ -368,3 +368,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261263000000 | [revoga_anon_em_oraculo_e_log_geo](migrations/20261263000000_revoga_anon_em_oraculo_e_log_geo.sql) | 0 |
 | 20261264000000 | [leitura_de_dados_de_usuario_so_autenticado](migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql) | 21 |
 | 20261265000000 | [remove_audit_lucky_wheel_prize_orfao](migrations/20261265000000_remove_audit_lucky_wheel_prize_orfao.sql) | 1 |
+| 20261266000000 | [ultimo_acesso_registrado](migrations/20261266000000_ultimo_acesso_registrado.sql) | 0 |
+| 20261267000000 | [credito_junto_do_fato_missao_e_ponto](migrations/20261267000000_credito_junto_do_fato_missao_e_ponto.sql) | 0 |
+| 20261268000000 | [quiz_options_sem_gabarito_aberto](migrations/20261268000000_quiz_options_sem_gabarito_aberto.sql) | 0 |
+| 20261269000000 | [quiz_resposta_no_servidor](migrations/20261269000000_quiz_resposta_no_servidor.sql) | 6 |
+| 20261270000000 | [duelo_semanal_no_servidor](migrations/20261270000000_duelo_semanal_no_servidor.sql) | 10 |
