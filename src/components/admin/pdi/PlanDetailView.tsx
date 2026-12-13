@@ -19,6 +19,7 @@ import {
   useCreatePlanAction,
   useUpdatePlanAction,
   useDeletePlanAction,
+  useCompetencies,
 } from "@/hooks/useDevelopmentPlans";
 import { ACTION_TYPES, PRIORITY_COLORS } from "@/services/developmentPlanService";
 import { format } from "date-fns";
@@ -128,8 +129,11 @@ export function PlanDetailInline({ planId }: { planId: string }) {
   const [excluirAcao, setExcluirAcao] = useState<{ id: string; titulo: string } | null>(null);
 
   const [newAction, setNewAction] = useState({
-    title: "", description: "", action_type: "learning", priority: "medium", due_date: "",
+    title: "", description: "", action_type: "learning", priority: "medium", due_date: "", competency_id: "",
   });
+  // O PDI ja lia `competency_id` da acao (gargalos no 1:1 e no radar), mas o formulario
+  // nao oferecia escolher a competencia: toda acao nascia sem vinculo.
+  const { data: competencias = [] } = useCompetencies();
 
   const handleAddAction = async () => {
     if (!newAction.title) return;
@@ -140,8 +144,9 @@ export function PlanDetailInline({ planId }: { planId: string }) {
       action_type: newAction.action_type,
       priority: newAction.priority,
       due_date: newAction.due_date || undefined,
+      competency_id: newAction.competency_id || undefined,
     });
-    setNewAction({ title: "", description: "", action_type: "learning", priority: "medium", due_date: "" });
+    setNewAction({ title: "", description: "", action_type: "learning", priority: "medium", due_date: "", competency_id: "" });
     setShowAddAction(false);
   };
 
@@ -182,6 +187,20 @@ export function PlanDetailInline({ planId }: { planId: string }) {
               </Select>
               <Input type="date" value={newAction.due_date} onChange={(e) => setNewAction({ ...newAction, due_date: e.target.value })} />
             </div>
+            <Select
+              value={newAction.competency_id || "nenhuma"}
+              onValueChange={(v) => setNewAction({ ...newAction, competency_id: v === "nenhuma" ? "" : v })}
+            >
+              <SelectTrigger aria-label="Competência que esta ação desenvolve">
+                <SelectValue placeholder="Competência (opcional)" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="nenhuma">Sem competência vinculada</SelectItem>
+                {competencias.filter((c) => c.is_active).map((c) => (
+                  <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <div className="flex justify-end gap-2">
               <Button size="sm" variant="ghost" onClick={() => setShowAddAction(false)}>Cancelar</Button>
               <Button size="sm" onClick={handleAddAction} disabled={!newAction.title}>Adicionar</Button>
@@ -205,6 +224,9 @@ export function PlanDetailInline({ planId }: { planId: string }) {
               <span className="text-sm">{typeInfo.icon}</span>
               <div className="flex-1 min-w-0">
                 <p className={`text-sm font-medium truncate ${action.status === "completed" ? "line-through text-muted-foreground" : ""}`}>{action.title}</p>
+                {action.competencies?.name && (
+                  <p className="text-xs text-muted-foreground truncate">Competência: {action.competencies.name}</p>
+                )}
                 {action.due_date && <p className="text-xs text-muted-foreground">{format(new Date(action.due_date), "dd/MM/yyyy")}</p>}
               </div>
               <Badge className={`text-xs ${PRIORITY_COLORS[action.priority]}`}>{action.priority}</Badge>

@@ -77,6 +77,7 @@ const PredictionMarketsPage = lazyComCarregador("PredictionMarketsPage");
 const PredictionAdminPage = lazyComCarregador("PredictionAdminPage");
 const LuckyWheelAdmin = lazyComCarregador("LuckyWheelAdmin");
 const MissoesDepartamentoAdmin = lazyComCarregador("MissoesDepartamentoAdmin");
+const CompetenciasAdmin = lazyComCarregador("CompetenciasAdmin");
 const ScratchCardPage = lazyComCarregador("ScratchCardPage");
 const CardAlbumPage = lazyComCarregador("CardAlbumPage");
 const AuctionsPage = lazyComCarregador("AuctionsPage");
@@ -317,6 +318,7 @@ const RotasDoApp = () => {
         <Route path="/engajamento/nr1" element={<RotaProtegida role="manager"><Nr1Risks /></RotaProtegida>} />
         <Route path="/checkins" element={<RotaProtegida role="manager"><Checkins /></RotaProtegida>} />
         <Route path="/pdi" element={<RotaProtegida><Pdi /></RotaProtegida>} />
+        <Route path="/competencias/admin" element={<RotaProtegida role="admin"><CompetenciasAdmin /></RotaProtegida>} />
         <Route path="/leagues" element={<RotaProtegida><Leagues /></RotaProtegida>} />
         <Route path="/mentoria" element={<RotaProtegida><Mentoria /></RotaProtegida>} />
         <Route path="/surveys" element={<RotaProtegida><Surveys /></RotaProtegida>} />
