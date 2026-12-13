@@ -425,11 +425,14 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 
 | Etapa | O que prometia | Evidência |
 |---|---|---|
+| 2 | Contraste AA nos 5 tokens de fundo vivo (tema escuro e claro) | Os tokens foram **escurecidos** em vez de trocar o texto: `.dark --primary: 24 95% 34%` e `:root --primary: 24 95% 34%` (branco 5,88:1), `--success: 150 70% 30%` no claro (4,84:1) e `--success-foreground: 228 35% 6%` no escuro (11,02:1). Recalculado pela fórmula WCAG nos 11 pares do `src/index.css`: nenhum abaixo de 4,5:1 (pior caso `--secondary` escuro = 4,59:1). Os overrides `text-white` citados no plano não existem mais em `DepartmentMissions`/`BehavioralBadgesWidget`/`Leagues` |
 | 3 | Remover papel de acesso com confirmação e guarda do último admin | `src/components/rbac/UserRolesTab.tsx:65,69` bloqueia auto-remoção e remoção do último admin |
 | 4 | Limpar cache/sessão em todas as abas | `src/lib/syncEntreAbas.ts:35,51` (BroadcastChannel + fallback `storage`), consumido em `logoutCleanup` |
 | 5 | Overlay fecha com botão "voltar" do navegador | `useOverlayHistory` montado em `ui/dialog.tsx`, `ui/drawer.tsx`, `ui/alert-dialog.tsx`, `ui/sheet.tsx` |
+| 6 | Cabeçalho compacto no celular (uma única barra fixa) | `PageShell.tsx:129-146`: no celular o bloco de título não é mais `sticky` (`py-4 mb-4`) e o `h1` fica `sr-only` (`:180-187`), sobrando só o `MobileHeader`; o selo `Protocolo de Treinamento Elite` e o `Visualizando {title}` foram removidos (regressão em `src/test/cabecalhoMobile.test.ts:38`); as 15 páginas que embrulham `PageShell` + `MobilePageLayout` passam `hideHeader`; `MobileBottomNav` é renderizado só em `App.tsx:202` |
 | 7 | Card de recompensa explica o motivo do bloqueio | `src/components/shop/RewardCard.tsx:190,221` (saldo insuficiente com `aria-describedby`) |
 | 8 | Editar missão existente pelo construtor | `src/pages/QuestBuilder.tsx:84,346` (`searchParams` + `editId` → `updateQuest`) |
+| 9 | Resgate idempotente e atômico no servidor | RPC `purchase_shop_reward(uuid, integer, uuid)`: preço e estoque lidos no banco com `FOR UPDATE`, débito + baixa de estoque + pedido na mesma transação e `already_processed` no replay (ver etapas 4/11/16 do PLANO-190 abaixo) |
 
 ### Lacunas funcionais encontradas nesta verificação (novas, fora dos planos)
 
@@ -460,7 +463,7 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: 1, 2, 6, 9 e 10–200.
+PLANO-200: **1, 2, 6 e 9 verificadas cumpridas** (acima). Continuam sem verificação linha a linha as etapas 10–200 — bloco 2 em diante, polimento médio/baixo; as buscas dirigidas desta rodada não acharam nenhuma delas em estado quebrado.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 
@@ -644,14 +647,15 @@ empilhar o modal ao abrir). O teste passou a usar `fireEvent.click` (s?ncrono, b
 `waitFor` no assert. Medido: 15 execu??es seguidas, 5/5 verdes em todas; su?te completa local
 `585 passed | 2 skipped`, `5482 passed`.
 
-### `PARSE_ERROR` no relat?rio de cobertura (n?o ? erro de teste)
+### `PARSE_ERROR` no relatório de cobertura — CORRIGIDO em 2026-12-15
 
-O log registra 9 vezes `Failed to parse .../supabase/functions/<funcao>/index.ts. Excluding it from
-coverage.` O `coverage.include` do `vitest.config.ts` cobre `supabase/functions/**/*.ts`, mas o remap
+O log registrava 9 vezes `Failed to parse .../supabase/functions/<funcao>/index.ts. Excluding it from
+coverage.` O `coverage.include` do `vitest.config.ts` cobria `supabase/functions/**/*.ts`, mas o remap
 do `@vitest/coverage-v8` parseia os arquivos **sem teste** como JavaScript puro, e a sintaxe TypeScript
-(`interface`, `Deno.env`) quebra o parser. Efeito pr?tico: essas 9 fun??es ficam **fora da conta de
-cobertura sem aviso**, e o relat?rio mede menos do que aparenta. N?o afeta o resultado dos testes nem
-os thresholds (o denominador diminui junto). Fica registrado como pend?ncia de infraestrutura de
-teste; a corre??o ? excluir `supabase/functions/*/index.ts` do `coverage.include` e manter
-`_shared/**` (que tem teste de contrato), decis?o que muda a base medida e por isso n?o foi tomada
-nesta rodada.
+(`interface`, `Deno.env`) quebrava o parser — esses arquivos ficavam fora da conta sem aviso.
+
+Correção aplicada: `supabase/functions/*/index.ts` entrou no `coverage.exclude`
+(`vitest.config.ts`). Eles nunca rodam sob o vitest — o teste deles é `deno test` (`deno.yml`) — e
+`_shared/**` continua medido, porque tem teste de contrato em Node. Medido antes e depois:
+avisos `Failed to parse` 9 -> **0**; cobertura 49.79/43.11/39.32/50.84 -> **50.83/43.90/39.56/51.97**
+(statements/branches/functions/lines), e os thresholds subiram junto (22/20/14/22 -> 46/40/35/47).

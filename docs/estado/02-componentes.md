@@ -530,7 +530,7 @@ Todas verificadas linha a linha. Ordenadas por gravidade.
 | **auction/BidDialog** (130 l) | ✅ | `pages/AuctionsPage.tsx` | `auction_bids` | ✅ 9 lances | `auction/BidDialog.tsx:44,62` — dedupe key por abertura | — |
 | **auction/AuctionCard** (90 l) | ✅ | `AuctionsPage.tsx` | `auctions`/`auction_bids` | ✅ | `auction/AuctionCard.tsx:23-28` | — |
 | **auction/AuctionCountdown** (38 l) | ✅ | interno: `AuctionCard.tsx:6,46`, `AuctionAdminTable.tsx:18,99` | — | ✅ | `auction/AuctionCountdown.tsx:22` | — |
-| **auction/AuctionAuditTrail** (111 l) | 🟨 | `AuctionsAdmin.tsx` | `auction_admin_events` (**não consta** no inventário medido) | ❓ | `auction/AuctionAuditTrail.tsx:55,79` | Tabela não verificada |
+| **auction/AuctionAuditTrail** (111 l) | ✅ | `AuctionsAdmin.tsx` | `auction_admin_events` (**3 linhas**, medido 2026-12-15) | ✅ | `auction/AuctionAuditTrail.tsx:55,79` | **Verificado em 2026-12-15**: a tabela existe com `id`/`auction_id`/`actor_id`/`action`/`details` (jsonb)/`created_at`; as 3 linhas têm `action='settled'`, que está em `ACTION_LABEL`/`ACTION_VARIANT:13,22`, e `formatDetails:32` lê o `winning_bid` do `details`. Não é tabela inventada |
 | **cards/PackList** (92 l) | ✅ | `pages/CardAlbumPage.tsx` | `card_packs`, `user_cards` | ✅ 6/14 | `cards/PackList.tsx:25,28` | — |
 | **cards/CardTile** (61 l) | ✅ | `CardAlbumPage.tsx` | `card_definitions` | ✅ 12 | `cards/CardTile.tsx:22` | — |
 | **cards/CollectionProgressBar** (36 l) | ✅ | `CardAlbumPage.tsx` | derivado de `user_cards` | ✅ 14 | `cards/CollectionProgressBar.tsx:9` | — |
