@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import confetti from "canvas-confetti";
 import { AudienceHelp, PhoneHelp, PrizeLadder, GameOverScreen, PRIZE_LADDER, CHECKPOINTS, formatPrize } from "./MillionaireHelpers";
 import { quizPlayService } from "@/services/quizQuestionsService";
+import { quizStatsService } from "@/services/quizStatsService";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
 
@@ -37,6 +38,7 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
   const [timeLeft, setTimeLeft] = useState(30);
   const [isTimerPaused, setIsTimerPaused] = useState(false);
   const questionStartTime = useRef<number>(Date.now());
+  const respostaEmBrancoRegistrada = useRef(false);
   const [usedLifelines, setUsedLifelines] = useState({ fifty: false, audience: false, phone: false });
   const [eliminatedOptions, setEliminatedOptions] = useState<Set<string>>(new Set());
   const [showAudience, setShowAudience] = useState(false);
@@ -46,11 +48,18 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
   const currentPrize = PRIZE_LADDER[currentLevel];
   const guaranteedPrize = CHECKPOINTS.filter(cp => cp < currentLevel).length > 0 ? PRIZE_LADDER[CHECKPOINTS.filter(cp => cp < currentLevel).pop()!] : 0;
 
-  useEffect(() => { questionStartTime.current = Date.now(); }, [currentLevel]);
+  useEffect(() => { questionStartTime.current = Date.now(); respostaEmBrancoRegistrada.current = false; }, [currentLevel]);
 
   useEffect(() => {
     if (isRevealed || isGameOver || isTimerPaused || showAudience || showPhone) return;
-    if (timeLeft === 0) { setIsGameOver(true); setWonPrize(guaranteedPrize); onComplete?.(currentLevel, guaranteedPrize); return; }
+    if (timeLeft === 0) {
+      if (!respostaEmBrancoRegistrada.current && currentQuestion) {
+        respostaEmBrancoRegistrada.current = true;
+        // Sem alternativa escolhida: a RPC grava is_correct = false no servidor.
+        void quizStatsService.recordAnswer({ question_id: currentQuestion.id, time_spent_ms: 30_000 });
+      }
+      setIsGameOver(true); setWonPrize(guaranteedPrize); onComplete?.(currentLevel, guaranteedPrize); return;
+    }
     const timer = setTimeout(() => setTimeLeft(t => t - 1), 1000);
     return () => clearTimeout(timer);
   }, [timeLeft, isRevealed, isGameOver, isTimerPaused, showAudience, showPhone]);
