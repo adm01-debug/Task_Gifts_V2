@@ -22,6 +22,9 @@ vi.mock("@/hooks/usePositions", () => ({
   useDeleteTaskTemplate: () => ({ mutate: vi.fn(), isPending: false }),
   useAssignUserPosition: () => ({ mutate: vi.fn(), isPending: false }),
   useRemoveUserPosition: () => ({ mutate: vi.fn(), isPending: false }),
+  useTaskScores: () => ({ data: [] }),
+  useCreateTaskScore: () => ({ mutateAsync: vi.fn(), isPending: false }),
+  useCompleteTaskScore: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));
 vi.mock("@/components/positions/PositionFormDialog", () => ({ PositionFormDialog: () => null }));
 vi.mock("@/components/positions/TaskTemplateFormDialog", () => ({ TaskTemplateFormDialog: () => null }));
