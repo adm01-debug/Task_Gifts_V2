@@ -2854,13 +2854,13 @@
   {
    "arquivo": "src/test/missionsService.test.ts",
    "tipo": "unit",
-   "linhas": 372,
+   "linhas": 439,
    "testa": [
     "src/services/loggingService.ts",
     "src/services/missionsService.ts",
     "src/services/profilesService.ts"
    ],
-   "casos": 28
+   "casos": 33
   },
   {
    "arquivo": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
@@ -6233,6 +6233,7 @@
    "src/pages/MemoryDeckAdminPage.tsx",
    "src/pages/MemoryGamePage.tsx",
    "src/pages/Mentoria.tsx",
+   "src/pages/MissoesDepartamentoAdmin.tsx",
    "src/pages/Notifications.tsx",
    "src/pages/Nr1Risks.tsx",
    "src/pages/OpinionChannel.tsx",

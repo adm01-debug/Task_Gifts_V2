@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f28d0ad09b96c4c135a9e24e82ffc41ea7ceebfc",
+  "sha": "65757db2aca02f26501ebd226db06f64de9888c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 21:28 UTC",
-  "files_total": 2336,
-  "code_files": 2196,
-  "code_lines": 368564
+  "generated_at": "2026-12-13 22:19 UTC",
+  "files_total": 2337,
+  "code_files": 2197,
+  "code_lines": 369190
  },
  "version": "1.3.2",
- "facts_hash": "647463b46edfd7f2",
+ "facts_hash": "c02363c292ef3455",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 895,
-   ".tsx": 856,
+   ".tsx": 857,
    ".sql": 409,
    ".mjs": 28,
    ".py": 5,
@@ -54055,6 +54055,49 @@
    },
    {
     "path": "",
+    "file": "src/pages/MissoesDepartamentoAdmin.tsx",
+    "component": "MissoesDepartamentoAdmin",
+    "tables_transitive": [
+     "audit_logs",
+     "department_missions",
+     "departments",
+     "direct_duels",
+     "league_history",
+     "leagues",
+     "new_device_alerts",
+     "notification_templates",
+     "notifications",
+     "profiles",
+     "profiles_public",
+     "role_permissions",
+     "roles",
+     "team_members",
+     "user_devices",
+     "user_leagues",
+     "user_mission_progress",
+     "user_roles"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "add_coins",
+     "add_league_weekly_xp",
+     "add_xp",
+     "advance_mission",
+     "claim_mission_reward",
+     "claim_seasonal_reward",
+     "complete_quest_assignment",
+     "get_department_rankings",
+     "get_my_profile_private",
+     "increment_quests_completed",
+     "increment_streak",
+     "open_mission_progress",
+     "registrar_meu_acesso",
+     "settle_duel"
+    ],
+    "deps_count": 99
+   },
+   {
+    "path": "",
     "file": "src/pages/Notifications.tsx",
     "component": "Notifications",
     "tables_transitive": [
@@ -56782,6 +56825,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/missoes/admin",
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/notificacoes",
     "component": "RotaProtegida",
     "guard": "",
@@ -58535,6 +58585,22 @@
     "file": "src/hooks/useMissions.ts"
    },
    {
+    "name": "useMissionsForAdmin",
+    "file": "src/hooks/useMissions.ts"
+   },
+   {
+    "name": "useCreateMission",
+    "file": "src/hooks/useMissions.ts"
+   },
+   {
+    "name": "useUpdateMission",
+    "file": "src/hooks/useMissions.ts"
+   },
+   {
+    "name": "useDeleteMission",
+    "file": "src/hooks/useMissions.ts"
+   },
+   {
     "name": "useUpdateMissionProgress",
     "file": "src/hooks/useMissions.ts"
    },
@@ -59835,7 +59901,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 647,
+   "lines": 649,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -59869,7 +59935,7 @@
   {
    "module": "src/components",
    "files": 512,
-   "lines": 90264,
+   "lines": 90270,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60109,7 +60175,7 @@
   {
    "module": "src/hooks",
    "files": 159,
-   "lines": 18026,
+   "lines": 18080,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -60323,7 +60389,7 @@
   {
    "module": "src/lib",
    "files": 151,
-   "lines": 25728,
+   "lines": 25730,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -60481,8 +60547,8 @@
   },
   {
    "module": "src/pages",
-   "files": 90,
-   "lines": 27278,
+   "files": 91,
+   "lines": 27715,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -60621,6 +60687,7 @@
     "src/pages/MemoryGamePage.tsx",
     "src/pages/Mentoria.tsx",
     "src/pages/MinhasMissoes.tsx",
+    "src/pages/MissoesDepartamentoAdmin.tsx",
     "src/pages/NotFound.tsx",
     "src/pages/Notifications.tsx",
     "src/pages/Nr1Risks.tsx",
@@ -60647,14 +60714,13 @@
     "src/pages/SecurityRunbook.tsx",
     "src/pages/SequenceGamePage.tsx",
     "src/pages/SequenceProcedureAdminPage.tsx",
-    "src/pages/Shop.tsx",
-    "src/pages/ShopAdmin.tsx"
+    "src/pages/Shop.tsx"
    ]
   },
   {
    "module": "src/services",
    "files": 112,
-   "lines": 24757,
+   "lines": 24815,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61052,7 +61118,7 @@
   {
    "module": "src/test",
    "files": 585,
-   "lines": 73319,
+   "lines": 73386,
    "tables": [
     "enps_responses",
     "kudos",
@@ -62010,6 +62076,15 @@
    },
    "department_missions": {
     "select": [
+     "src/services/missionsService.ts"
+    ],
+    "insert": [
+     "src/services/missionsService.ts"
+    ],
+    "update": [
+     "src/services/missionsService.ts"
+    ],
+    "delete": [
      "src/services/missionsService.ts"
     ]
    },
@@ -67620,6 +67695,31 @@
     "file": "src/pages/Mentoria.tsx",
     "field": "mission-coins",
     "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/pages/MissoesDepartamentoAdmin.tsx",
+    "field": "missao-icone",
+    "rules": "max"
+   },
+   {
+    "file": "src/pages/MissoesDepartamentoAdmin.tsx",
+    "field": "missao-meta",
+    "rules": "type=number, min=1"
+   },
+   {
+    "file": "src/pages/MissoesDepartamentoAdmin.tsx",
+    "field": "missao-xp",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/pages/MissoesDepartamentoAdmin.tsx",
+    "field": "missao-moedas",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/pages/MissoesDepartamentoAdmin.tsx",
+    "field": "missao-ordem",
+    "rules": "type=number"
    },
    {
     "file": "src/pages/Pdi.tsx",
@@ -108390,6 +108490,30 @@
    {
     "file": "src/test/missionsService.test.ts",
     "name": "incrementByMetricKey não propaga erro (só registra)"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "missionsService - administracao de missoes"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "createMission envia o payload e devolve a missao criada"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "createMission propaga o erro do insert"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "updateMission atualiza pela chave primaria"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "deleteMission remove pela chave primaria e propaga erro"
+   },
+   {
+    "file": "src/test/missionsService.test.ts",
+    "name": "getMissionsForAdmin lista inclusive as inativas"
    },
    {
     "file": "src/test/mobileBottomNavGavetaVoltar.test.tsx",
@@ -156457,7 +156581,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 463,
+   "lines": 465,
    "exports": [
     "default App"
    ],
@@ -156617,6 +156741,12 @@
     },
     {
      "path": "/roleta/admin",
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/missoes/admin",
      "component": "RotaProtegida",
      "guard": "",
      "roles": []
@@ -157664,7 +157794,7 @@
   },
   "src/components/DailyQuests.tsx": {
    "path": "src/components/DailyQuests.tsx",
-   "lines": 252,
+   "lines": 258,
    "exports": [
     "const DailyQuestsLazy",
     "const DailyQuests"
@@ -168088,11 +168218,15 @@
   },
   "src/hooks/useMissions.ts": {
    "path": "src/hooks/useMissions.ts",
-   "lines": 109,
+   "lines": 163,
    "exports": [
     "const missionKeys",
     "function useDepartmentMissions",
     "function useAllMissions",
+    "function useMissionsForAdmin",
+    "function useCreateMission",
+    "function useUpdateMission",
+    "function useDeleteMission",
     "function useUpdateMissionProgress",
     "function useClaimMissionReward",
     "function useDepartmentRankings",
@@ -168101,6 +168235,10 @@
    "hooks": [
     "useDepartmentMissions",
     "useAllMissions",
+    "useMissionsForAdmin",
+    "useCreateMission",
+    "useUpdateMission",
+    "useDeleteMission",
     "useUpdateMissionProgress",
     "useClaimMissionReward",
     "useDepartmentRankings",
@@ -174425,7 +174563,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 161,
+   "lines": 162,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -174441,7 +174579,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 300,
+   "lines": 301,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -177120,6 +177258,35 @@
    "lines": 200,
    "exports": [
     "function MinhasMissoes"
+   ]
+  },
+  "src/pages/MissoesDepartamentoAdmin.tsx": {
+   "path": "src/pages/MissoesDepartamentoAdmin.tsx",
+   "lines": 437,
+   "exports": [
+    "function MissoesDepartamentoAdmin"
+   ],
+   "html_constraints": [
+    {
+     "field": "missao-icone",
+     "rules": "max"
+    },
+    {
+     "field": "missao-meta",
+     "rules": "type=number, min=1"
+    },
+    {
+     "field": "missao-xp",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "missao-moedas",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "missao-ordem",
+     "rules": "type=number"
+    }
    ]
   },
   "src/pages/NotFound.tsx": {
@@ -182722,12 +182889,13 @@
   },
   "src/services/missionsService.ts": {
    "path": "src/services/missionsService.ts",
-   "lines": 304,
+   "lines": 362,
    "exports": [
     "interface DepartmentMission",
     "interface UserMissionProgress",
     "interface MissionWithProgress",
     "interface DepartmentRanking",
+    "interface MissionAdminInput",
     "const missionsService"
    ],
    "tables": [
@@ -182738,6 +182906,22 @@
     {
      "table": "department_missions",
      "op": "select"
+    },
+    {
+     "table": "department_missions",
+     "op": "select"
+    },
+    {
+     "table": "department_missions",
+     "op": "insert,select"
+    },
+    {
+     "table": "department_missions",
+     "op": "select,update"
+    },
+    {
+     "table": "department_missions",
+     "op": "delete"
     },
     {
      "table": "user_mission_progress",
@@ -192735,7 +192919,7 @@
   },
   "src/test/missionsService.test.ts": {
    "path": "src/test/missionsService.test.ts",
-   "lines": 372,
+   "lines": 439,
    "is_test": true,
    "tests": [
     "missionsService",
@@ -192766,7 +192950,13 @@
     "getDepartmentRankings mapeia a linha da RPC",
     "getAllRankings não passa departamento",
     "incrementByMetricKey resolve as missões da métrica numa RPC só",
-    "incrementByMetricKey não propaga erro (só registra)"
+    "incrementByMetricKey não propaga erro (só registra)",
+    "missionsService - administracao de missoes",
+    "createMission envia o payload e devolve a missao criada",
+    "createMission propaga o erro do insert",
+    "updateMission atualiza pela chave primaria",
+    "deleteMission remove pela chave primaria e propaga erro",
+    "getMissionsForAdmin lista inclusive as inativas"
    ]
   },
   "src/test/mobileBottomNavGavetaVoltar.test.tsx": {
@@ -204279,10 +204469,37 @@
   }
  },
  "git": {
-  "sha": "f28d0ad09b96c4c135a9e24e82ffc41ea7ceebfc",
+  "sha": "65757db2aca02f26501ebd226db06f64de9888c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "65757db",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(missoes): tela de administracao das missoes de departamento (#866)",
+    "files": [
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "src/App.tsx",
+     "src/components/DailyQuests.tsx",
+     "src/hooks/useMissions.ts",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/pages/MissoesDepartamentoAdmin.tsx",
+     "src/services/missionsService.ts",
+     "src/test/missionsService.test.ts"
+    ]
+   },
+   {
+    "sha": "dfb7dfa",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)",
+    "files": [
+     "docs/pendencias/11-auditoria-branches-remotas.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "f28d0ad",
     "date": "2026-12-13",
@@ -204612,44 +204829,20 @@
      "docs/pendencias/06-orfaos-frontend-etapa-164.md",
      "docs/pendencias/15-backend-sem-ui.md"
     ]
-   },
-   {
-    "sha": "197a22f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): deploy de edge functions deixa de desistir quando o quality e cancelado (#794)",
-    "files": [
-     ".github/workflows/deploy-edge-functions.yml"
-    ]
-   },
-   {
-    "sha": "a523e38",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(celebracao): premio do banner passa a ser creditado no servidor (#825)",
-    "files": [
-     "src/components/CelebrationsBanner.tsx",
-     "src/hooks/useCelebrations.ts",
-     "src/integrations/supabase/types.ts",
-     "src/services/celebrationsService.ts",
-     "src/test/celebracoesBannerDismissPersistente.test.tsx",
-     "src/test/celebrationsService.test.ts",
-     "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/15-backend-sem-ui.md",
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     4
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
+    "docs/pendencias/_ordem.md",
+    4
    ],
    [
-    "docs/pendencias/_ordem.md",
-    3
+    "docs/pendencias/15-backend-sem-ui.md",
+    4
    ],
    [
     "src/pages/ErrorBudget.tsx",
@@ -204664,6 +204857,10 @@
     3
    ],
    [
+    "docs/pendencias/11-auditoria-branches-remotas.md",
+    2
+   ],
+   [
     "src/components/ui/team-challenges.tsx",
     2
    ],
@@ -204673,10 +204870,6 @@
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -204696,27 +204889,27 @@
     2
    ],
    [
-    "src/components/dashboard/DashboardLeftColumn.tsx",
+    "src/App.tsx",
     1
    ],
    [
-    "src/components/dashboard/TeamChallengesPanel.tsx",
+    "src/components/DailyQuests.tsx",
     1
    ],
    [
-    "src/hooks/useMyTeamChallenges.ts",
+    "src/hooks/useMissions.ts",
     1
    ],
    [
-    "src/services/teamChallengesService.ts",
+    "src/lib/routeChunks.ts",
     1
    ],
    [
-    "src/test/teamChallengesService.test.ts",
+    "src/lib/routes.ts",
     1
    ],
    [
-    "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
+    "src/pages/MissoesDepartamentoAdmin.tsx",
     1
    ]
   ]

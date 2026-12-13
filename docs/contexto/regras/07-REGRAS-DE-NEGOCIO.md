@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f28d0ad09b` · branch `main` · 2026-12-13 21:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65757db2ac` · branch `main` · 2026-12-13 22:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2122,6 +2122,11 @@ _nenhum item encontrado_
 | `participation` | type=number, min=0, max=100 | `src/pages/LuckyWheelAdmin.tsx` |
 | `mission-xp` | type=number, min=0 | `src/pages/Mentoria.tsx` |
 | `mission-coins` | type=number, min=0 | `src/pages/Mentoria.tsx` |
+| `missao-icone` | max | `src/pages/MissoesDepartamentoAdmin.tsx` |
+| `missao-meta` | type=number, min=1 | `src/pages/MissoesDepartamentoAdmin.tsx` |
+| `missao-xp` | type=number, min=0 | `src/pages/MissoesDepartamentoAdmin.tsx` |
+| `missao-moedas` | type=number, min=0 | `src/pages/MissoesDepartamentoAdmin.tsx` |
+| `missao-ordem` | type=number | `src/pages/MissoesDepartamentoAdmin.tsx` |
 | `pdi-template-months` | type=number, min=1 | `src/pages/Pdi.tsx` |
 | `checkin-date` | type=date | `src/pages/Pdi.tsx` |
 | `postmortems-2` | type=date | `src/pages/Postmortems.tsx` |
@@ -4055,7 +4060,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (6019 testes em 597 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6025 testes em 597 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4080,6 +4085,7 @@ _nenhum item encontrado_
 | `src/test/feedbackService.test.ts` | 37 | aggregateFeedbackSummary · média arredondada em uma casa · sem respostas devolve zero e listas vazias · respostas sem nota não entram na média nem na contagem … |
 | `src/test/behavioralBadgesService.test.ts` | 36 | behavioralBadgesService.getUserMetrics · conta feedbacks dados e recebidos · kudos consulta from_user_id e to_user_id separadamente · semanas consecutivas de check-in param na primeira falha … |
 | `src/test/celebrationsService.test.ts` | 36 | celebrationsService — consultas · celebrações de hoje filtram pela data local e por serem públicas · celebrações de hoje vêm da mais recente para a mais antiga · traz o perfil do homenageado junto … |
+| `src/test/missionsService.test.ts` | 35 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/nr1RiskService.test.ts` | 35 | riskGrade · aplica a matriz probabilidade x severidade · clima perfeito zera o grau · prende o score no intervalo 0 a 10 … |
 | `src/test/quizQuestionsService.test.ts` | 34 | quizQuestionsService · getQuestions aplica todos os filtros recebidos · getQuestions sem filtro não aplica eq · getQuestions respeita is_active false (não trata como ausência) … |
 | `src/test/wagerAdminService.test.ts` | 34 | wagerAdminService.list · mapeia o payload do banco para o formato do painel · passa o intervalo de datas para a RPC · sem intervalo envia undefined … |
@@ -4099,7 +4105,6 @@ _nenhum item encontrado_
 | `src/test/pulseSurveysService.test.ts` | 30 | pulseSurveysService — sessão · exige sessão nas operações de usuário · pulseSurveysService — listagem · getActiveSurveys filtra vigência e marca quem já respondeu … |
 | `src/test/xpBalancingService.test.ts` | 30 | median · lista vazia vale 0 · ímpar pega o elemento central · par faz a média dos dois centrais … |
 | `src/test/campaignTeamSplit.simulation.test.ts` | 29 | rateio team_split — arredondamento · replica ROUND() do Postgres (half away from zero) · rateio team_split — grade combinatória · t=${teams} m=${members} ${mode} xp=${pool.xp} coins=${pool.coins} … |
-| `src/test/missionsService.test.ts` | 29 | missionsService · getMissionsByDepartment busca missões do departamento e gerais · getMissionsByDepartment sem departamento filtra só as gerais · getMissionsByDepartment propaga erro … |
 | `src/test/pdiService.test.ts` | 29 | pdiService — modelos · lista apenas modelos ativos, em ordem alfabética · filtra por categoria quando informada · lista vazia vira [] … |
 | `src/test/successionService.test.ts` | 29 | successionService.calculateMatchScore · combina 50% do HiPo com 15% de performance e 15% de crescimento · acrescenta 20 pontos quando pronto para liderança · acrescenta 20 pontos quando pronto para promoção … |
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |

@@ -113,7 +113,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_arquivos": [
     "src/components/MobileDrawer.tsx",
     "src/components/ProfileKudosSection.tsx",
@@ -143,8 +143,8 @@
     "src/pages/ApiKeysAdmin.tsx",
     "src/pages/IncidentMetrics.tsx",
     "src/pages/LuckyWheelAdmin.tsx",
-    "src/pages/Postmortems.tsx",
-    "src/pages/SalesCampaignDetail.tsx"
+    "src/pages/MissoesDepartamentoAdmin.tsx",
+    "src/pages/Postmortems.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -310,7 +310,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/pages/Achievements.tsx",
@@ -1920,7 +1920,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "usado_por_arquivos": [
     "src/components/DepartmentMissions.tsx",
     "src/components/DepartmentRankings.tsx",
@@ -1945,6 +1945,7 @@
     "src/pages/ClimateDiagnostics.tsx",
     "src/pages/LearningTrails.tsx",
     "src/pages/ManagerDashboard.tsx",
+    "src/pages/MissoesDepartamentoAdmin.tsx",
     "src/pages/Nr1Risks.tsx",
     "src/pages/QuizAdmin.tsx",
     "src/pages/SalesCampaigns.tsx",
@@ -3064,11 +3065,15 @@
     "useAllMissions",
     "useAllRankings",
     "useClaimMissionReward",
+    "useCreateMission",
+    "useDeleteMission",
     "useDepartmentMissions",
     "useDepartmentRankings",
+    "useMissionsForAdmin",
+    "useUpdateMission",
     "useUpdateMissionProgress"
    ],
-   "linhas": 109,
+   "linhas": 163,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3080,11 +3085,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/DailyQuests.tsx",
     "src/components/DepartmentMissions.tsx",
-    "src/components/DepartmentRankings.tsx"
+    "src/components/DepartmentRankings.tsx",
+    "src/pages/MissoesDepartamentoAdmin.tsx"
    ],
    "coberto_por_testes": 1
   },

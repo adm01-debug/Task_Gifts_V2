@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1749)",
+   "TypeScript (1750)",
    "SQL (409)",
    "Markdown (80)",
    "JavaScript (28)",
@@ -1061,7 +1061,7 @@
    "src/components/rbac/ProtectedRoute.tsx",
    "src/contexts/NavigationGuardContext.tsx"
   ],
-  "rotas_protegidas": 18,
+  "rotas_protegidas": 19,
   "rotas_publicas": [
    "/",
    "/*",

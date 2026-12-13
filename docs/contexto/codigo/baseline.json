@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f28d0ad09b96c4c135a9e24e82ffc41ea7ceebfc",
+  "commit": "65757db2aca02f26501ebd226db06f64de9888c3",
   "branch": "main",
-  "data_commit": "2026-12-13T18:26:29-03:00",
+  "data_commit": "2026-12-13T19:12:51-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "65757db",
+    "data": "2026-12-13",
+    "assunto": "feat(missoes): tela de administracao das missoes de departamento (#866)"
+   },
+   {
+    "sha": "dfb7dfa",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)"
+   },
    {
     "sha": "f28d0ad",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "840534c",
     "data": "2026-12-13",
     "assunto": "feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)"
-   },
-   {
-    "sha": "f023cee",
-    "data": "2026-12-13",
-    "assunto": "fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)"
-   },
-   {
-    "sha": "812b4f5",
-    "data": "2026-12-13",
-    "assunto": "fix(admin): barra de burn do Error Budget volta a ser visível (#840)"
    }
   ],
-  "arquivos_mudados_7d": 2359,
+  "arquivos_mudados_7d": 2360,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/test/unit-legado",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "pasta": "src/components/mobile",
@@ -168,12 +168,12 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/manager",
+    "pasta": "docs/pendencias/_ordem.md",
     "mudancas": 25
    },
    {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 24
+    "pasta": "src/components/manager",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/engagement",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -242,6 +242,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/App.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
@@ -254,11 +258,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "src/services/missionsService.ts",
     "mudancas": 7
    },
    {
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/pages/BIDashboard.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/services/missionsService.ts",
     "mudancas": 6
    },
    {
@@ -310,15 +310,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2323,
-  "arquivos_codigo": 1781,
-  "linhas_codigo": 310875,
-  "rotas": 92,
+  "arquivos_total": 2324,
+  "arquivos_codigo": 1782,
+  "linhas_codigo": 311501,
+  "rotas": 93,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 570,
+  "componentes": 571,
   "hooks": 184,
   "edge_functions": 22,
   "tabelas": 247,
@@ -384,11 +384,11 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 463
+   "linhas": 465
   },
   "src/components": {
    "arquivos": 512,
-   "linhas": 90264
+   "linhas": 90270
   },
   "src/constants": {
    "arquivos": 1,
@@ -400,7 +400,7 @@
   },
   "src/hooks": {
    "arquivos": 159,
-   "linhas": 18026
+   "linhas": 18080
   },
   "src/i18n": {
    "arquivos": 2,
@@ -412,19 +412,19 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25728
+   "linhas": 25730
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 174
   },
   "src/pages": {
-   "arquivos": 90,
-   "linhas": 27278
+   "arquivos": 91,
+   "linhas": 27715
   },
   "src/services": {
    "arquivos": 112,
-   "linhas": 24757
+   "linhas": 24815
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 585,
-   "linhas": 73319
+   "linhas": 73386
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1457,
+  "any": 1465,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

@@ -4170,7 +4170,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 162,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4206,7 +4206,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 300,
+   "linhas": 301,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7321,12 +7321,13 @@
    "exports": [
     "DepartmentMission",
     "DepartmentRanking",
+    "MissionAdminInput",
     "MissionWithProgress",
     "UserMissionProgress",
     "missionsService"
    ],
    "export_default": null,
-   "linhas": 304,
+   "linhas": 362,
    "tabelas": [
     "department_missions",
     "user_mission_progress"
@@ -7343,10 +7344,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components",
     "hooks",
+    "pages",
     "services"
    ],
    "coberto_por_testes": 4,

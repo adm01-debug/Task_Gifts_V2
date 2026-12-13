@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 570,
+ "total": 571,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -32,7 +32,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 463,
+   "linhas": 465,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -2608,7 +2608,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "orfao": false
   },
   {
@@ -2648,7 +2648,7 @@
     "DailyQuestsLazy"
    ],
    "export_default": null,
-   "linhas": 252,
+   "linhas": 258,
    "dominio": "components",
    "hooks_locais": [
     "useAllMissions",
@@ -6647,7 +6647,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 260,
+   "usado_por": 261,
    "orfao": false
   },
   {
@@ -6684,7 +6684,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 327,
+   "usado_por": 328,
    "orfao": false
   },
   {
@@ -6719,7 +6719,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 312,
+   "usado_por": 313,
    "orfao": false
   },
   {
@@ -6976,7 +6976,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -7075,7 +7075,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 106,
+   "usado_por": 107,
    "orfao": false
   },
   {
@@ -7089,7 +7089,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -7409,7 +7409,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "orfao": false
   },
   {
@@ -7607,7 +7607,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -7637,7 +7637,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -7705,7 +7705,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "orfao": false
   },
   {
@@ -9150,6 +9150,26 @@
     "useQuest",
     "useQuestSteps",
     "useUpdateQuestProgress"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MissoesDepartamentoAdmin.tsx",
+   "exports": [
+    "MissoesDepartamentoAdmin"
+   ],
+   "export_default": "MissoesDepartamentoAdmin",
+   "linhas": 437,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useCreateMission",
+    "useDeleteMission",
+    "useDepartments",
+    "useMissionsForAdmin",
+    "useUpdateMission"
    ],
    "tabelas": [],
    "edges": [],
