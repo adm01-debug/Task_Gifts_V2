@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(seo): remove hooks de SEO mortos e corrige achados da auditoria (#857)",
    "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)",
    "feat(rh): seed com cargos base e modelos de tarefa (#854)",
    "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)",
-   "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)",
-   "chore(telemetria): remove a duplicata morta TopOffenders (#852)"
+   "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

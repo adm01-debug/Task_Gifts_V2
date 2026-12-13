@@ -4358,11 +4358,9 @@
   {
    "arquivo": "src/hooks/useSEO.ts",
    "hooks_exportados": [
-    "useCanonicalUrl",
-    "useSEO",
-    "useShouldIndex"
+    "useSEO"
    ],
-   "linhas": 161,
+   "linhas": 147,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

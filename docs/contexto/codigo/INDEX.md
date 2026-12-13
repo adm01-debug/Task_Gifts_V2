@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f2b5322c211a836029e81dee50c02d01549b3ab` (2026-12-13T11:23:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10de8749f5f366527902a8b8d50e9a1f51184c83` (2026-12-13T11:23:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2304 |
 | arquivos_codigo | 1770 |
-| linhas_codigo | 309446 |
+| linhas_codigo | 309432 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -69,9 +69,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| components | 1 | 1 | 84 | 557 | 15 | 185 |
+| components | 1 | 1 | 84 | 555 | 15 | 185 |
 | components/accessibility | 0 | 0 | 6 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 53 | 540 | 14 | 183 |
+| components/admin | 0 | 0 | 53 | 538 | 14 | 183 |
 | components/analytics | 0 | 0 | 5 | 5 | 0 | 1 |
 | components/auction | 0 | 0 | 7 | 45 | 2 | 16 |
 | components/auth | 0 | 0 | 7 | 16 | 2 | 4 |
@@ -85,8 +85,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/engagement | 0 | 0 | 20 | 17 | 0 | 9 |
 | components/luckywheel | 0 | 0 | 7 | 18 | 1 | 10 |
 | components/manager | 0 | 0 | 11 | 87 | 4 | 43 |
-| components/mobile | 0 | 0 | 16 | 540 | 14 | 183 |
-| components/navigation | 0 | 7 | 14 | 540 | 14 | 183 |
+| components/mobile | 0 | 0 | 16 | 538 | 14 | 183 |
+| components/navigation | 0 | 7 | 14 | 538 | 14 | 183 |
 | components/onboarding | 0 | 0 | 7 | 30 | 2 | 11 |
 | components/prediction | 0 | 0 | 17 | 35 | 3 | 16 |
 | components/profile | 0 | 0 | 5 | 45 | 2 | 21 |
@@ -94,15 +94,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/rbac | 0 | 0 | 10 | 27 | 1 | 7 |
 | components/security | 0 | 0 | 16 | 18 | 4 | 14 |
 | components/shop-admin | 0 | 0 | 7 | 40 | 3 | 14 |
-| components/sidebar | 0 | 0 | 8 | 540 | 14 | 183 |
+| components/sidebar | 0 | 0 | 8 | 538 | 14 | 183 |
 | components/trails | 0 | 0 | 6 | 45 | 3 | 31 |
 | components/ui | 0 | 0 | 71 | 31 | 2 | 12 |
 | contexts | 0 | 0 | 6 | 30 | 2 | 11 |
-| hooks | 0 | 0 | 155 | 553 | 10 | 166 |
-| lib | 0 | 0 | 150 | 540 | 15 | 183 |
-| pages | 12 | 81 | 89 | 567 | 15 | 188 |
+| hooks | 0 | 0 | 155 | 551 | 10 | 166 |
+| lib | 0 | 0 | 150 | 538 | 15 | 183 |
+| pages | 12 | 81 | 89 | 565 | 15 | 188 |
 | services | 0 | 0 | 107 | 8 | 9 | 173 |
-| stories | 0 | 0 | 30 | 540 | 14 | 183 |
+| stories | 0 | 0 | 30 | 538 | 14 | 183 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx
@@ -304,8 +304,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14810 nós · 39075 arestas · 1064 comunidades · grafo do commit `0f2b5322`
-- comunidades maiores: react (391), lucide-react (359), vitest (279), skeleton.tsx (213), badge.tsx (192), MobileDrawer.tsx (154), ManagerDashboard.tsx (147), ref_node_fs (142), cn (137), react-router-dom (126), App.tsx (111), supabase (111)
+- 14808 nós · 39073 arestas · 1077 comunidades · grafo do commit `10de8749`
+- comunidades maiores: lucide-react (417), react (317), vitest (219), button.tsx (214), date-fns (148), ref_node_fs (144), cn (138), MobileDrawer.tsx (135), Mentoria.tsx (133), Shop.tsx (104), supabase/types.ts (104), App.tsx (100)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -314,15 +314,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/03-hooks-services-lib.md (46)
 - docs/pendencias/_ordem.md (22)
 - src/integrations/supabase/types.ts (17)
-- docs/estado/09-validacao-e-errata.md (13)
+- docs/estado/09-validacao-e-errata.md (14)
 - docs/estado/06-integracoes.md (11)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (11)
 - docs/estado/05-edge-functions.md (10)
+- docs/estado/01-paginas-e-rotas.md (9)
 - docs/estado/07-infra-ci-testes.md (9)
 - docs/estado/08-migrations.md (9)
 - package.json (9)
 - src/App.tsx (9)
-- docs/estado/01-paginas-e-rotas.md (8)
 - src/services/leaguesService.ts (8)
 - src/components/GlobalSearch.tsx (7)
 
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `10de874` chore(seo): remove hooks de SEO mortos e corrige achados da auditoria (#857)
 - 2026-12-13 `0f2b532` feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)
 - 2026-12-13 `6b64596` feat(rh): seed com cargos base e modelos de tarefa (#854)
 - 2026-12-13 `2395a47` chore(cargos): empty state padrao + doc da varredura de orfaos (#853)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `f023cee` fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)
 - 2026-12-13 `812b4f5` fix(admin): barra de burn do Error Budget volta a ser visível (#840)
 - 2026-12-13 `9be9d82` docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)
-- 2026-12-13 `7faf957` fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
