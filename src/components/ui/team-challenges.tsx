@@ -242,8 +242,12 @@ export function TeamChallenges({
                             <span className="font-semibold">+{challenge.coinReward} coins</span>
                           </div>
                         </div>
-                        <Button size="sm" variant="outline">
-                          Ver Detalhes
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => setExpandedChallenge(null)}
+                        >
+                          Fechar detalhes
                         </Button>
                       </div>
                     </div>
