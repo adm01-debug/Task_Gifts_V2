@@ -1,14 +1,13 @@
-import { describe, it, expect, vi } from 'vitest';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useWeeklyChallenge } from '../../hooks/useWeeklyChallenge';
 
 const mockCreateNotification = vi.hoisted(() => vi.fn());
-const mockGetCurrentChallenge = vi.hoisted(() => vi.fn());
-const mockCreateChallenge = vi.hoisted(() => vi.fn());
+const mockStartChallenge = vi.hoisted(() => vi.fn());
+const mockSettleChallenge = vi.hoisted(() => vi.fn());
 const mockGetById = vi.hoisted(() => vi.fn());
-const mockProfilesOrder = vi.hoisted(() => vi.fn());
 
 vi.mock('../../services/notificationsService', () => ({
   notificationsService: { create: mockCreateNotification },
@@ -16,11 +15,8 @@ vi.mock('../../services/notificationsService', () => ({
 
 vi.mock('../../services/weeklyChallengesService', () => ({
   weeklyChallengesService: {
-    getCurrentChallenge: mockGetCurrentChallenge,
-    findOpponent: vi.fn().mockResolvedValue({ id: 'u2' }),
-    createChallenge: mockCreateChallenge,
-    updateXpGained: vi.fn().mockResolvedValue(undefined),
-    completeChallenge: vi.fn().mockResolvedValue(undefined),
+    startChallenge: mockStartChallenge,
+    settleChallenge: mockSettleChallenge,
     getPastChallenges: vi.fn().mockResolvedValue([]),
   },
 }));
@@ -28,8 +24,6 @@ vi.mock('../../services/weeklyChallengesService', () => ({
 vi.mock('../../services/profilesService', () => ({
   profilesService: {
     getById: mockGetById,
-    addXp: vi.fn(),
-    addCoins: vi.fn(),
   },
 }));
 
@@ -41,7 +35,6 @@ vi.mock('../../integrations/supabase/client', () => {
   channel.subscribe = () => channel;
   return {
     supabase: {
-      from: () => ({ select: () => ({ order: mockProfilesOrder }) }),
       channel: () => channel,
       removeChannel: vi.fn(),
     },
@@ -62,7 +55,7 @@ const buildChallenge = (id: string) => ({
   coin_reward: 10,
   status: 'active',
   week_start: '2026-11-23',
-  week_end: '2026-11-30T00:00:00Z',
+  week_end: '2026-11-29',
   created_at: '2026-11-23T00:00:00Z',
 });
 
@@ -73,17 +66,11 @@ const makeWrapper = () => {
   );
 };
 
-async function createChallengeAndCollectPayloads(challengeId: string) {
-  mockGetCurrentChallenge.mockResolvedValue(null);
+async function startChallengeAndCollectPayloads(challengeId: string) {
   mockGetById.mockResolvedValue(profile);
-  mockProfilesOrder.mockResolvedValue({
-    data: [
-      { id: 'u1', xp: 100 },
-      { id: 'u2', xp: 100 },
-    ],
-  });
-  mockCreateChallenge.mockResolvedValue(buildChallenge(challengeId));
-  mockCreateNotification.mockClear();
+  mockStartChallenge.mockResolvedValue({ created: true, challenge: buildChallenge(challengeId) });
+  mockCreateNotification.mockReset();
+  mockCreateNotification.mockResolvedValue({ id: 'n1' });
 
   const { unmount } = renderHook(() => useWeeklyChallenge(), { wrapper: makeWrapper() });
   await waitFor(() => expect(mockCreateNotification).toHaveBeenCalledTimes(2));
@@ -92,9 +79,21 @@ async function createChallengeAndCollectPayloads(challengeId: string) {
   return payloads;
 }
 
+beforeEach(() => {
+  vi.clearAllMocks();
+  // Padrao: duelo em andamento, sem apuracao pendente.
+  mockSettleChallenge.mockResolvedValue({
+    success: true,
+    already: false,
+    winner_id: null,
+    challenger_xp_gained: 0,
+    opponent_xp_gained: 0,
+  });
+});
+
 describe('useWeeklyChallenge - notificacao do desafio', () => {
   it('inclui o id do desafio no payload das notificacoes', async () => {
-    const payloads = await createChallengeAndCollectPayloads('c1');
+    const payloads = await startChallengeAndCollectPayloads('c1');
 
     expect(payloads).toEqual([
       JSON.stringify({ challenge_id: 'c1' }),
@@ -103,15 +102,8 @@ describe('useWeeklyChallenge - notificacao do desafio', () => {
   });
 
   it('mantem o desafio quando o aviso ao oponente e recusado pela RLS', async () => {
-    mockGetCurrentChallenge.mockResolvedValue(null);
     mockGetById.mockResolvedValue(profile);
-    mockProfilesOrder.mockResolvedValue({
-      data: [
-        { id: 'u1', xp: 100 },
-        { id: 'u2', xp: 100 },
-      ],
-    });
-    mockCreateChallenge.mockResolvedValue(buildChallenge('c9'));
+    mockStartChallenge.mockResolvedValue({ created: true, challenge: buildChallenge('c9') });
     mockCreateNotification.mockReset();
     mockCreateNotification
       .mockResolvedValueOnce({ id: 'n1' })
@@ -123,23 +115,39 @@ describe('useWeeklyChallenge - notificacao do desafio', () => {
     expect(mockCreateNotification).toHaveBeenCalledTimes(2);
   });
 
+  it('nao renotifica quando o servidor devolve um duelo que ja existia', async () => {
+    mockGetById.mockResolvedValue(profile);
+    mockStartChallenge.mockResolvedValue({ created: false, challenge: buildChallenge('c3') });
+    mockCreateNotification.mockReset();
+
+    const { result } = renderHook(() => useWeeklyChallenge(), { wrapper: makeWrapper() });
+
+    await waitFor(() => expect(result.current.challenge?.id).toBe('c3'));
+    expect(mockCreateNotification).not.toHaveBeenCalled();
+  });
+
   it('gera payloads distintos em desafios de semanas diferentes (nao colide no indice unico)', async () => {
-    const semana1 = await createChallengeAndCollectPayloads('c1');
-    const semana2 = await createChallengeAndCollectPayloads('c2');
+    const semana1 = await startChallengeAndCollectPayloads('c1');
+    const semana2 = await startChallengeAndCollectPayloads('c2');
 
     expect(new Set([...semana1, ...semana2]).size).toBe(2);
   });
 
-  it('inclui o id do desafio no aviso de vitoria', async () => {
-    mockGetCurrentChallenge.mockResolvedValue({
-      ...buildChallenge('c7'),
-      challenger_xp_start: 100,
-      opponent_xp_start: 140,
-      week_end: '2026-11-20T00:00:00Z',
-    });
+  it('mostra a vitoria a partir do resultado apurado no servidor', async () => {
     mockGetById.mockImplementation((id: string) =>
       Promise.resolve(id === 'u1' ? { ...profile, xp: 150 } : { ...profile, id: 'u2' })
     );
+    mockStartChallenge.mockResolvedValue({
+      created: false,
+      challenge: { ...buildChallenge('c7'), week_end: '2026-11-20' },
+    });
+    mockSettleChallenge.mockResolvedValue({
+      success: true,
+      already: false,
+      winner_id: 'u1',
+      challenger_xp_gained: 50,
+      opponent_xp_gained: 0,
+    });
     mockCreateNotification.mockReset();
     mockCreateNotification.mockResolvedValue({ id: 'n1' });
 
@@ -150,5 +158,6 @@ describe('useWeeklyChallenge - notificacao do desafio', () => {
         expect.objectContaining({ type: 'victory', data: { challenge_id: 'c7' } })
       )
     );
+    expect(mockSettleChallenge).toHaveBeenCalledWith('c7');
   });
 });
