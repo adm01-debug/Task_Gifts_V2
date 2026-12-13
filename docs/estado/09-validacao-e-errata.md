@@ -445,9 +445,21 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
    `MobilePageLayout.tsx` comenta que o header `fixed` dele e o `MobileHeader` do `PageShell` convivem
    empilhados. Não verificado visualmente — precisa de decisão de design antes de mexer.
 
+### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
+
+| Etapa | O que prometia | Evidência de que está cumprida |
+|---|---|---|
+| 4, 11 e 16 | Compra e resgate atômicos, com preço e estoque lidos no banco | RPC `purchase_shop_reward(uuid, integer, uuid)` `SECURITY DEFINER`: `SELECT ... FOR UPDATE` no reward e na promoção (linhas 50 e 76 do corpo), `estoque insuficiente` quando `stock < p_quantity` (:60), `v_unit := v_reward.price_coins` (:64) — o cliente não envia preço |
+| 7 | Promoção relâmpago respeita `max_claims` e janela | mesma função: `current_claims + p_quantity > max_claims` recusa com `22023` (:79-80) e recalcula o desconto no servidor (:86-88) |
+| 8 e 12 | Falha depois do débito não perde moeda | débito, baixa de estoque e gravação do pedido na mesma transação; retorno traz `already_processed` para a 2ª chamada não cobrar de novo |
+| 9 | Resgate de missão só com progresso concluído | `claim_mission_reward(p_progress_id)` faz `UPDATE ... WHERE ump.id = p_progress_id ... AND ump.completed_at IS NOT NULL` — sem linha atualizada não credita |
+| 17 | Progresso de missão calculado no servidor | RPCs `advance_mission`, `ensure_mission_progress` e `open_mission_progress`; a UI não grava `user_mission_progress` (INSERT/UPDATE revogados em `20261245010000`) |
+| 14 (ETAPA 1) | Tela de 2FA deixa de falhar aberta | `twoFactorService.verifyToken` (`src/services/twoFactorService.ts:163`) chama a RPC `two_factor_verify` e é fail-closed; `Auth.tsx:174` marca a pendência antes do `signOut` para não ler sob `anon` |
+| 14 (ETAPA 2) | Servidor exige o segundo fator | **PENDENTE** — nenhuma policy/RPC checa `aal` e o TOTP é tabela própria (`user_two_factor`), então `signInWithPassword` por curl basta. Ver `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md` |
+
 ### Etapas ainda não verificadas
 
-PLANO-190: 4, 7, 8, 9, 11, 12, 14, 16, 17 (resgate e progresso no servidor) e 25–39 (P2).
+PLANO-190: 25–39 (P2).
 PLANO-200: 1, 2, 6, 9 e 10–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
