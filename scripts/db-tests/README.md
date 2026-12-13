@@ -37,6 +37,14 @@ scripts/db-tests/rodar.sh supabase/migrations/20261256000000_fecha_forjas_critic
                           scripts/db-tests/forjas-criticas.sql esquema-forjas-criticas.sql
 ```
 
+Leitura de dado de usuário só para quem está logado (comentários, reações, notas de
+quiz e avatar deixam de ser legíveis com a chave anônima):
+
+```bash
+scripts/db-tests/rodar.sh supabase/migrations/20261264000000_leitura_de_dados_de_usuario_so_autenticado.sql \
+                          scripts/db-tests/leitura-de-dados-de-usuario.sql esquema-leitura-de-dados-de-usuario.sql
+```
+
 Segunda leva de segurança (S10 reset de senha por hierarquia, S15/S22/S21-A gabaritos
 dos jogos, S16 bloqueio de login só para service_role):
 
