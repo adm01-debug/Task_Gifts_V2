@@ -5,7 +5,7 @@ import { AdminTabsList } from "@/components/admin/AdminTabsList";
 
 /**
  * Anexo A23: mesma barra de abas em todas as telas, com rolagem horizontal no
- * celular. O admin tem 23 abas; sem rolagem a barra estourava a largura da
+ * celular. O admin tem 24 abas; sem rolagem a barra estourava a largura da
  * pagina e a ultima aba ficava fora do alcance.
  */
 
@@ -45,7 +45,7 @@ describe("barra de abas com rolagem (A23)", () => {
     );
 
     const abas = screen.getAllByRole("tab");
-    expect(abas.length).toBe(23);
+    expect(abas.length).toBe(24);
     expect(abas.every((aba) => aba.className.includes("shrink-0"))).toBe(true);
   });
 
