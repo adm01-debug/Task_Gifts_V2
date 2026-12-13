@@ -455,11 +455,11 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 | 9 | Resgate de missão só com progresso concluído | `claim_mission_reward(p_progress_id)` faz `UPDATE ... WHERE ump.id = p_progress_id ... AND ump.completed_at IS NOT NULL` — sem linha atualizada não credita |
 | 17 | Progresso de missão calculado no servidor | RPCs `advance_mission`, `ensure_mission_progress` e `open_mission_progress`; a UI não grava `user_mission_progress` (INSERT/UPDATE revogados em `20261245010000`) |
 | 14 (ETAPA 1) | Tela de 2FA deixa de falhar aberta | `twoFactorService.verifyToken` (`src/services/twoFactorService.ts:163`) chama a RPC `two_factor_verify` e é fail-closed; `Auth.tsx:174` marca a pendência antes do `signOut` para não ler sob `anon` |
-| 14 (ETAPA 2) | Servidor exige o segundo fator | **PENDENTE** — nenhuma policy/RPC checa `aal` e o TOTP é tabela própria (`user_two_factor`), então `signInWithPassword` por curl basta. Ver `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md` |
+| 14 (ETAPA 2) | Servidor exige o segundo fator | **PENDENTE** — nenhuma policy/RPC checa `aal` e o TOTP é tabela própria (`user_two_factor`), então `signInWithPassword` por curl basta. Ver `docs/pendencias/08-2fa-sem-enforcement-no-servidor.md` |
 
 ### Etapas ainda não verificadas
 
-PLANO-190: 25–39 (P2).
+PLANO-190: 36, 49 e 53 (P2) — ver §11.
 PLANO-200: 1, 2, 6, 9 e 10–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
@@ -492,6 +492,12 @@ registro é esse, e nada foi reimplementado.
 | 51 — fuso `toISOString().split('T')` | cumprida | só restam usos em **nome de arquivo CSV** (`SecurityDigests.tsx:93`, `ErrorBudget.tsx:152`, `ReliabilitySLO.tsx:83`) |
 | 52 — check-in duplicado e pontualidade no servidor | cumprida | `src/services/attendanceService.ts:157-162` (guarda antes do insert) + RPC `attendance_check_in` |
 | 54 — trilha >100% | cumprida | `src/services/trailsService.ts:245-255` devolve `already` sem creditar; `src/hooks/useTrails.ts:127-132,156-162` |
+| 35 — `getSession`/`SIGNED_OUT` no AuthProvider | cumprida | `src/hooks/useAuth.tsx:72-93` (`.finally` desarma o `loading` mesmo com falha de rede) e `:95-107` (`onAuthStateChange` troca a identidade para `null` no `SIGNED_OUT` e limpa `session`/`user`) |
+| 40 — fórmulas de nível na UI | cumprida | `grep "floor(xp / 1000"` em `src/` = **0**; o cálculo está centralizado em `src/lib/levels.ts` e é o único consumidor (`levels.test.ts`) |
+| 41 — `already=true` na RPC de quest | cumprida | `src/services/questsService.ts:235-238` retorna antes de qualquer efeito quando o banco devolve `already` |
+| 36 — `.single()` onde zero linhas é normal | **parcial, não fechada** | ainda há 76 `.single()` em `src/services`+`src/hooks`; muitos são legítimos (o filtro garante 1 linha), mas separar caso a caso exige leitura de cada consulta — pendência registrada, sem regressão conhecida |
+| 49 — mensagens e limites do nome no Auth | **não verificada** | não foi lida a comparação entre `maxLength` da UI e o limite do backend |
+| 53 — desempate de ranking nas ligas | **não verificada** | `src/services/leaguesService.ts` não tem critério explícito de desempate na leitura; falta confirmar se o `ORDER BY` do banco já resolve |
 | 55 — conclusão da equipe | cumprida | `src/pages/ManagerDashboard.tsx:64-90` (`progressoPorUsuario`, `questsAssigned`, "sem dado"), `src/components/manager/ManagerComponents.tsx:41-44,78-83` (`Math.min(100, …)`, "—" sem atribuição) |
 
 ### Errata de afirmação anterior
