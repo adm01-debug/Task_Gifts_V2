@@ -659,3 +659,54 @@ Correção aplicada: `supabase/functions/*/index.ts` entrou no `coverage.exclude
 `_shared/**` continua medido, porque tem teste de contrato em Node. Medido antes e depois:
 avisos `Failed to parse` 9 -> **0**; cobertura 49.79/43.11/39.32/50.84 -> **50.83/43.90/39.56/51.97**
 (statements/branches/functions/lines), e os thresholds subiram junto (22/20/14/22 -> 46/40/35/47).
+
+## Revalidacao de 2026-12-15 - mencoes honrosas e varredura de RLS
+
+### As 3 mencoes honrosas restantes da auditoria estavam superadas
+
+- **Allowlist de edge functions** - o `AdminAlertsPanel`/"Analisar com IA" nao esta trancado por env da
+  Vercel. `src/lib/edgeAvailability.ts` monta `EDGES_DO_REPOSITORIO` **no build**, a partir das pastas de
+  `supabase/functions` (`vite.config.ts:46` -> `__EDGES_DEPLOYADAS__`), com piso `VERIFIED_DEPLOYED`
+  (`passkey-auth`, `ai-coach`) e override por `localStorage "edge-skills:disabled"`. O painel e usado em
+  `src/components/admin/AdminPanel.tsx:31,254`, e a `reward-approval-review` e checada por
+  `isFunctionDeployed` em `PurchaseGovernanceDialog.tsx:80`. Funcao nova no repositorio passa a ser
+  chamavel sem editar variavel nenhuma.
+- **Cores HSL/hex em `OrganizationSettings`** - o arquivo e `src/components/admin/OrganizationSettings.tsx`
+  (nao existe em `src/pages/`). Ele importa `toHexColor`, `hexToHslString`, `getContrastRatio` e
+  `meetsWCAG_AA` de `@/utils/colorContrast` (`:15`, usado em `:67-69` e `:95-97`): o round-trip
+  hex <-> HSL existe, com previa e reset.
+- **4 UIs concorrentes de permissoes** - `src/components/admin/PermissionsAdmin.tsx:157,161` renderiza
+  `RolePermissionsManager` e `PermissionsManager`, e **as duas** gravam pela RPC atomica
+  `rbacService.setRolePermissions` (`RolePermissionsManager.tsx:242`, `PermissionsManager.tsx:39`).
+  `rbac/RBACDashboard.tsx:27-38` e outra pagina (4 abas, `RolesTab`/`UserRolesTab`, tambem via RPC).
+  `permissionsService.assignPermissionToRole`/`removePermissionFromRole` nao tem chamador - caminho morto,
+  sem efeito em producao.
+
+### Varredura de RLS em producao
+
+Medido no banco vivo (`eidsaqymojyuhprobfpn`, 2026-12-15) sobre `pg_tables`/`pg_class`/`pg_policies`:
+
+| Verificacao | Resultado |
+| --- | --- |
+| Tabelas em `public` | **243** |
+| Tabelas sem `relrowsecurity` | **0** |
+| Tabelas com `INSERT` concedido a `anon` | **0** |
+| Policies de escrita com `USING true`/`WITH CHECK true` | 2 - `ux_events` (`authenticated`, coleta opt-in) e `webhook_idempotency` (`service_role`) |
+
+### Tabelas vazias que **nao** sao defeito
+
+- `attendance_records` - nenhuma policy de `INSERT` e nenhum grant de `INSERT` para `authenticated` de
+  proposito: a escrita e so por `attendance_check_in()`/`attendance_check_out()`, ambas com `EXECUTE` para
+  `authenticated` e negadas a `anon`. Vazia por falta de uso, nao por falha de gravacao.
+- `campaign_progress_events` - idem, escrita so pela RPC `log_campaign_progress` (`EXECUTE` para
+  `authenticated`, negada a `anon`).
+- `ux_events`/`ux_flow_events`/`ux_feedback` - a coleta depende de `VITE_ENABLE_ANALYTICS === "true"`
+  (`src/lib/trackEventos.ts:43`) e as telas avisam isso (`TelemetriaDeNavegacao.tsx:86`).
+
+### `query_telemetry` era tela morta, nao "sinal bom"
+
+O painel `AdminTelemetria.tsx:149` lia a tabela e existia cron de **limpeza**
+(`20261228120000_cron_jobs_e_leaderboard_cache.sql:133`), mas nenhuma migration, funcao ou edge fazia
+INSERT - o estado vazio permanente parecia ausencia de problemas. A PR #860 cria o produtor
+(`coleta_telemetria_de_queries`, lendo `pg_stat_statements`, cron de 6 em 6 horas) e reescreve o texto do
+estado vazio para nao afirmar saude sem base.
