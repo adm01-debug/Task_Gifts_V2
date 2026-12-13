@@ -7,7 +7,7 @@ Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).
 
 | campo | valor |
 |---|---|
-| site_url | https://task-gifts-v2-juca1.vercel.app/ |
+| site_url | https://task-gifts-v2-promo-brindes-2027.vercel.app/ |
 | providers habilitados | email |
 | jwt_exp (s) | [REDACTED] |
 | signup desabilitado | não |
@@ -258,7 +258,7 @@ Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).
   "sessions_single_per_user": false,
   "sessions_tags": null,
   "sessions_timebox": 0,
-  "site_url": "https://task-gifts-v2-juca1.vercel.app/",
+  "site_url": "https://task-gifts-v2-promo-brindes-2027.vercel.app/",
   "sms_autoconfirm": false,
   "sms_max_frequency": 5,
   "sms_messagebird_access_key": null,
@@ -288,7 +288,7 @@ Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).
   "smtp_port": null,
   "smtp_sender_name": null,
   "smtp_user": null,
-  "uri_allow_list": "https://task-gifts-v2-juca1.vercel.app/,https://task-gifts-v2-juca1.vercel.app/**,https://task-*-gifts-v2-juca1.vercel.app,https://task-*-gifts-v2-juca1.vercel.app/**",
+  "uri_allow_list": "https://task-gifts-v2-juca1.vercel.app/,https://task-gifts-v2-juca1.vercel.app/**,https://task-*-gifts-v2-juca1.vercel.app,https://task-*-gifts-v2-juca1.vercel.app/**,https://task-gifts-v2-promo-brindes-2027.vercel.app/,https://task-gifts-v2-promo-brindes-2027.vercel.app/**,https://task-*-gifts-v2-promo-brindes-2027.vercel.app,https://task-*-gifts-v2-promo-brindes-2027.vercel.app/**",
   "webauthn_rp_display_name": null,
   "webauthn_rp_id": null,
   "webauthn_rp_origins": null

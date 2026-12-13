@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "838da781cf009621778ca5fd90e16354bffa09fd",
+  "commit": "f28d0ad09b96c4c135a9e24e82ffc41ea7ceebfc",
   "branch": "main",
-  "data_commit": "2026-12-13T13:27:11-03:00",
+  "data_commit": "2026-12-13T18:26:29-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f28d0ad",
+    "data": "2026-12-13",
+    "assunto": "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)"
+   },
+   {
+    "sha": "d899f45",
+    "data": "2026-12-13",
+    "assunto": "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)"
+   },
    {
     "sha": "838da78",
     "data": "2026-12-13",
@@ -121,19 +131,9 @@
     "sha": "812b4f5",
     "data": "2026-12-13",
     "assunto": "fix(admin): barra de burn do Error Budget volta a ser visível (#840)"
-   },
-   {
-    "sha": "9be9d82",
-    "data": "2026-12-13",
-    "assunto": "docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)"
-   },
-   {
-    "sha": "7faf957",
-    "data": "2026-12-13",
-    "assunto": "fix(admin): tela de SLO deixa de mostrar 100% quando não há medição (#838)"
    }
   ],
-  "arquivos_mudados_7d": 2355,
+  "arquivos_mudados_7d": 2359,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -218,11 +218,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": "docs/estado/06-integracoes.md",
-    "mudancas": 11
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "arquivo": "docs/estado/06-integracoes.md",
     "mudancas": 11
    },
    {
@@ -242,12 +242,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/leaguesService.ts",
-    "mudancas": 8
+    "arquivo": "package.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 7
    },
    {
     "arquivo": "src/App.tsx",
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 6
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2319,
-  "arquivos_codigo": 1777,
-  "linhas_codigo": 310277,
+  "arquivos_total": 2323,
+  "arquivos_codigo": 1781,
+  "linhas_codigo": 310875,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 569,
-  "hooks": 183,
+  "componentes": 570,
+  "hooks": 184,
   "edge_functions": 22,
   "tabelas": 247,
   "migrations": 378,
   "cron_jobs": 45,
-  "testes": 613,
+  "testes": 614,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -387,8 +387,8 @@
    "linhas": 463
   },
   "src/components": {
-   "arquivos": 511,
-   "linhas": 90167
+   "arquivos": 512,
+   "linhas": 90264
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 158,
-   "linhas": 18007
+   "arquivos": 159,
+   "linhas": 18026
   },
   "src/i18n": {
    "arquivos": 2,
@@ -423,16 +423,16 @@
    "linhas": 27278
   },
   "src/services": {
-   "arquivos": 111,
-   "linhas": 24518
+   "arquivos": 112,
+   "linhas": 24757
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 584,
-   "linhas": 73076
+   "arquivos": 585,
+   "linhas": 73319
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1445,
+  "any": 1457,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -650,7 +650,6 @@
    "src/components/ui/navigation-menu.tsx",
    "src/components/ui/power-ups.tsx",
    "src/components/ui/sidebar.tsx",
-   "src/components/ui/team-challenges.tsx",
    "src/components/ui/toast.tsx",
    "src/components/ui/weekly-goals-tracker.tsx"
   ],

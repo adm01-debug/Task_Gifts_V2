@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 569,
- "orfaos": 12,
+ "total": 570,
+ "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
@@ -2717,7 +2717,7 @@
     "DashboardLeftColumn"
    ],
    "export_default": null,
-   "linhas": 110,
+   "linhas": 117,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useBonusDiarioDoDashboard"
@@ -2755,6 +2755,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/TeamChallengesPanel.tsx",
+   "exports": [
+    "TeamChallengesPanel"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useMyTeamChallenges"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -6668,7 +6684,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 326,
+   "usado_por": 327,
    "orfao": false
   },
   {
@@ -6703,7 +6719,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 311,
+   "usado_por": 312,
    "orfao": false
   },
   {
@@ -7123,7 +7139,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -7669,13 +7685,13 @@
     "TeamChallenges"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 300,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",

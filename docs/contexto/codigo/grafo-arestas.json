@@ -2064,6 +2064,7 @@
    "src/components/StaggeredContainer.tsx",
    "src/components/TeamChallenges.tsx",
    "src/components/dashboard/LazyWidget.tsx",
+   "src/components/dashboard/TeamChallengesPanel.tsx",
    "src/components/ui/daily-login-bonus.tsx",
    "src/components/ui/lucky-drop.tsx",
    "src/hooks/useWidgetsDoDashboard.ts"
@@ -2092,6 +2093,14 @@
   "src/components/dashboard/LazyWidget.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/dashboard/TeamChallengesPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/loading-state.tsx",
+   "src/components/ui/team-challenges.tsx",
+   "src/hooks/useMyTeamChallenges.ts",
+   "src/services/teamChallengesService.ts"
   ],
   "src/components/dashboard/index.ts": [
    "src/components/dashboard/DashboardFooter.tsx",
@@ -4341,6 +4350,9 @@
   "src/hooks/useMoodTracker.ts": [
    "src/components/ui/sonner.tsx",
    "src/services/moodTrackerService.ts"
+  ],
+  "src/hooks/useMyTeamChallenges.ts": [
+   "src/services/teamChallengesService.ts"
   ],
   "src/hooks/useNavigationGuard.ts": [
    "src/components/ConfirmDialog.tsx"
@@ -6923,6 +6935,11 @@
   "src/services/successionService.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/highPotentialService.ts"
+  ],
+  "src/services/teamChallengesService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/authSessao.ts",
+   "src/services/loggingService.ts"
   ],
   "src/services/tournamentService.ts": [
    "src/integrations/supabase/client.ts",

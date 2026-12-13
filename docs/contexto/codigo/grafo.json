@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1166,
- "arestas": 5438,
+ "nos": 1169,
+ "arestas": 5449,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 329
+   "importado_por": 330
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 311
+   "importado_por": 312
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 193
+   "importado_por": 194
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/services/loggingService.ts",
-   "importado_por": 120
+   "importado_por": 121
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -113,15 +113,15 @@
    "importado_por": 33
   },
   {
+   "arquivo": "src/lib/authSessao.ts",
+   "importado_por": 33
+  },
+  {
    "arquivo": "src/services/predictionMarketService.ts",
    "importado_por": 33
   },
   {
    "arquivo": "src/components/ui/sonner.tsx",
-   "importado_por": 32
-  },
-  {
-   "arquivo": "src/lib/authSessao.ts",
    "importado_por": 32
   },
   {
@@ -224,7 +224,6 @@
   "src/components/ui/navigation-menu.tsx",
   "src/components/ui/power-ups.tsx",
   "src/components/ui/sidebar.tsx",
-  "src/components/ui/team-challenges.tsx",
   "src/components/ui/toast.tsx",
   "src/components/ui/toaster.tsx",
   "src/components/ui/weekly-goals-tracker.tsx",
@@ -264,7 +263,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "modulo": "components",
@@ -332,12 +331,12 @@
    "importado_por": 5
   },
   {
-   "modulo": "components/notifications",
-   "depende_de": 5,
-   "importado_por": 2
+   "modulo": "components/dashboard",
+   "depende_de": 6,
+   "importado_por": 1
   },
   {
-   "modulo": "components/prediction",
+   "modulo": "components/notifications",
    "depende_de": 5,
    "importado_por": 2
   }

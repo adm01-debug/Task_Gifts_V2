@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "838da781cf009621778ca5fd90e16354bffa09fd",
+  "sha": "f28d0ad09b96c4c135a9e24e82ffc41ea7ceebfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 16:42 UTC",
-  "files_total": 2332,
-  "code_files": 2192,
-  "code_lines": 367966
+  "generated_at": "2026-12-13 21:28 UTC",
+  "files_total": 2336,
+  "code_files": 2196,
+  "code_lines": 368564
  },
  "version": "1.3.2",
- "facts_hash": "ff116cf825fa75ed",
+ "facts_hash": "647463b46edfd7f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,8 +203,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 892,
-   ".tsx": 855,
+   ".ts": 895,
+   ".tsx": 856,
    ".sql": 409,
    ".mjs": 28,
    ".py": 5,
@@ -53590,6 +53590,9 @@
      "announcements",
      "attendance_records",
      "audit_logs",
+     "campaign_participants",
+     "campaign_team_members",
+     "campaign_teams",
      "certifications",
      "custom_quests",
      "department_missions",
@@ -53614,6 +53617,7 @@
      "quest_steps",
      "role_permissions",
      "roles",
+     "sales_campaigns",
      "scratch_cards",
      "seasonal_challenges",
      "seasonal_events",
@@ -53664,7 +53668,7 @@
      "start_trail_module",
      "sync_trail_progress"
     ],
-    "deps_count": 275
+    "deps_count": 280
    },
    {
     "path": "",
@@ -57176,7 +57180,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 517,
+  "components_count": 518,
   "hooks": [
    {
     "name": "useContacts",
@@ -58551,6 +58555,10 @@
     "file": "src/hooks/useMoodTracker.ts"
    },
    {
+    "name": "useMyTeamChallenges",
+    "file": "src/hooks/useMyTeamChallenges.ts"
+   },
+   {
     "name": "useNavigationGuard",
     "file": "src/hooks/useNavigationGuard.ts"
    },
@@ -59860,8 +59868,8 @@
   },
   {
    "module": "src/components",
-   "files": 511,
-   "lines": 90167,
+   "files": 512,
+   "lines": 90264,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60100,8 +60108,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 158,
-   "lines": 18007,
+   "files": 159,
+   "lines": 18026,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -60645,8 +60653,8 @@
   },
   {
    "module": "src/services",
-   "files": 111,
-   "lines": 24518,
+   "files": 112,
+   "lines": 24757,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61043,8 +61051,8 @@
   },
   {
    "module": "src/test",
-   "files": 584,
-   "lines": 73076,
+   "files": 585,
+   "lines": 73319,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61800,7 +61808,8 @@
     "select": [
      "src/components/campaigns/MyCampaignBadgeCard.tsx",
      "src/pages/CampaignHistory.tsx",
-     "src/services/salesCampaignsService.ts"
+     "src/services/salesCampaignsService.ts",
+     "src/services/teamChallengesService.ts"
     ]
    },
    "campaign_progress_events": {
@@ -61829,7 +61838,8 @@
    },
    "campaign_team_members": {
     "select": [
-     "src/services/campaignTeamsService.ts"
+     "src/services/campaignTeamsService.ts",
+     "src/services/teamChallengesService.ts"
     ],
     "upsert": [
      "src/services/campaignTeamsService.ts"
@@ -61850,7 +61860,8 @@
    },
    "campaign_teams": {
     "select": [
-     "src/services/campaignTeamsService.ts"
+     "src/services/campaignTeamsService.ts",
+     "src/services/teamChallengesService.ts"
     ],
     "insert": [
      "src/services/campaignTeamsService.ts"
@@ -62805,6 +62816,7 @@
      "src/services/rbacService.ts",
      "src/services/socialFeedService.ts",
      "src/services/successionService.ts",
+     "src/services/teamChallengesService.ts",
      "src/test/rls.test.ts",
      "supabase/functions/admin-alerts/index.ts",
      "supabase/functions/churn-prediction/index.ts",
@@ -63034,7 +63046,8 @@
    },
    "sales_campaigns": {
     "select": [
-     "src/services/salesCampaignsService.ts"
+     "src/services/salesCampaignsService.ts",
+     "src/services/teamChallengesService.ts"
     ],
     "insert": [
      "src/services/salesCampaignsService.ts"
@@ -63722,7 +63735,12 @@
    ],
    "campaign_teams": [
     "campaign_id",
-    "id"
+    "color",
+    "id",
+    "name",
+    "progress",
+    "rank_position",
+    "target_team"
    ],
    "card_definitions": [
     "code",
@@ -64340,7 +64358,15 @@
     "step_title"
    ],
    "sales_campaigns": [
-    "id"
+    "coin_reward",
+    "description",
+    "end_date",
+    "id",
+    "metric_key",
+    "metric_unit",
+    "name",
+    "status",
+    "xp_reward"
    ],
    "saved_filters": [
     "entity_type",
@@ -91678,6 +91704,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/services/teamChallengesService.ts",
+    "field": "tipo",
+    "value": "collaborative",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/services/teamChallengesService.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/teamChallengesService.ts",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
     "file": "src/services/tournamentService.ts",
     "field": "status",
     "value": "pending",
@@ -94226,6 +94270,10 @@
    {
     "file": "src/components/ui/streak-tracker.tsx",
     "line": "setTimeout(() => setShowCelebration(false), 3000);"
+   },
+   {
+    "file": "src/components/ui/team-challenges.tsx",
+    "line": "const id = setInterval(() => setAgora(Date.now()), 60 * 60 * 1000);"
    },
    {
     "file": "src/components/ui/team-challenges.tsx",
@@ -115624,6 +115672,58 @@
     "name": "escolher template do cargo herda o prazo e o título"
    },
    {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "montarDesafios"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "usa o progresso da equipe e ordena a contribuição dos membros"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "ignora campanha concluída, pausada ou fora da vigência"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "não duplica o desafio quando o usuário tem vínculo repetido na campanha"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "marca como competitivo quando a equipe não tem meta coletiva"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "cai para metric_key e depois para "
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "mostra "
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "ordena os desafios pelo prazo mais próximo"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "buscarMeusDesafios"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "devolve vazio quando não há sessão"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "devolve vazio quando o usuário não está em nenhuma equipe"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "monta o desafio a partir das tabelas de campanha"
+   },
+   {
+    "file": "src/test/teamChallengesService.test.ts",
+    "name": "propaga erro de leitura em vez de esconder falha como "
+   },
+   {
     "file": "src/test/telasDiarias177.test.tsx",
     "name": "Telas diárias renderizam com dados vazios (etapa 177)"
    },
@@ -136173,6 +136273,7 @@
       "compara:src/pages/Mentoria.tsx",
       "compara:src/pages/QuestBuilder.tsx",
       "compara:src/services/certificationsService.ts",
+      "compara:src/services/teamChallengesService.ts",
       "escreve:src/components/admin/enps/ENPSSubComponents.tsx",
       "escreve:src/components/admin/pdi/CreatePlanForm.tsx",
       "escreve:src/hooks/usePulseSurveys.ts",
@@ -136720,6 +136821,9 @@
      ],
      "multi_select": [
       "compara:src/services/demographicsService.ts"
+     ],
+     "collaborative": [
+      "escreve:src/services/teamChallengesService.ts"
      ]
     },
     "etapa": {
@@ -161283,7 +161387,7 @@
   },
   "src/components/dashboard/DashboardLeftColumn.tsx": {
    "path": "src/components/dashboard/DashboardLeftColumn.tsx",
-   "lines": 110,
+   "lines": 117,
    "exports": [
     "const DashboardLeftColumn"
    ]
@@ -161300,6 +161404,13 @@
    "lines": 99,
    "exports": [
     "const LazyWidget"
+   ]
+  },
+  "src/components/dashboard/TeamChallengesPanel.tsx": {
+   "path": "src/components/dashboard/TeamChallengesPanel.tsx",
+   "lines": 83,
+   "exports": [
+    "function TeamChallengesPanel"
    ]
   },
   "src/components/dashboard/index.ts": {
@@ -165458,7 +165569,7 @@
   },
   "src/components/ui/team-challenges.tsx": {
    "path": "src/components/ui/team-challenges.tsx",
-   "lines": 293,
+   "lines": 300,
    "exports": [
     "function TeamChallenges",
     "function MiniTeamChallenge"
@@ -165486,6 +165597,7 @@
     }
    ],
    "temporal": [
+    "const id = setInterval(() => setAgora(Date.now()), 60 * 60 * 1000);",
     "return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));"
    ],
    "percents": [
@@ -168006,6 +168118,17 @@
    ],
    "hooks": [
     "useMoodTracker"
+   ]
+  },
+  "src/hooks/useMyTeamChallenges.ts": {
+   "path": "src/hooks/useMyTeamChallenges.ts",
+   "lines": 19,
+   "exports": [
+    "const teamChallengeKeys",
+    "function useMyTeamChallenges"
+   ],
+   "hooks": [
+    "useMyTeamChallenges"
    ]
   },
   "src/hooks/useNavigationGuard.ts": {
@@ -185459,6 +185582,99 @@
     "score += hipo.overallScore * 0.5;"
    ]
   },
+  "src/services/teamChallengesService.ts": {
+   "path": "src/services/teamChallengesService.ts",
+   "lines": 239,
+   "exports": [
+    "interface ContribuicaoDeMembro",
+    "interface DesafioEmEquipe",
+    "interface CampanhaResumo",
+    "interface EquipeResumo",
+    "interface EntradaDosDesafios",
+    "function montarDesafios",
+    "function buscarMeusDesafios"
+   ],
+   "tables": [
+    {
+     "table": "campaign_team_members",
+     "op": "select"
+    },
+    {
+     "table": "sales_campaigns",
+     "op": "select"
+    },
+    {
+     "table": "campaign_teams",
+     "op": "select"
+    },
+    {
+     "table": "campaign_team_members",
+     "op": "select"
+    },
+    {
+     "table": "campaign_participants",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "campaign_team_members": [
+     "campaign_id",
+     "team_id",
+     "user_id"
+    ],
+    "sales_campaigns": [
+     "coin_reward",
+     "description",
+     "end_date",
+     "id",
+     "metric_key",
+     "metric_unit",
+     "name",
+     "status",
+     "xp_reward"
+    ],
+    "campaign_teams": [
+     "campaign_id",
+     "color",
+     "id",
+     "name",
+     "progress",
+     "rank_position",
+     "target_team"
+    ],
+    "campaign_participants": [
+     "campaign_id",
+     "progress",
+     "user_id"
+    ],
+    "profiles": [
+     "avatar_url",
+     "display_name",
+     "id"
+    ]
+   },
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "collaborative",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/services/tournamentService.ts": {
    "path": "src/services/tournamentService.ts",
    "lines": 144,
@@ -196286,6 +196502,26 @@
     "escolher template do cargo herda o prazo e o título"
    ]
   },
+  "src/test/teamChallengesService.test.ts": {
+   "path": "src/test/teamChallengesService.test.ts",
+   "lines": 243,
+   "is_test": true,
+   "tests": [
+    "montarDesafios",
+    "usa o progresso da equipe e ordena a contribuição dos membros",
+    "ignora campanha concluída, pausada ou fora da vigência",
+    "não duplica o desafio quando o usuário tem vínculo repetido na campanha",
+    "marca como competitivo quando a equipe não tem meta coletiva",
+    "cai para metric_key e depois para ",
+    "mostra ",
+    "ordena os desafios pelo prazo mais próximo",
+    "buscarMeusDesafios",
+    "devolve vazio quando não há sessão",
+    "devolve vazio quando o usuário não está em nenhuma equipe",
+    "monta o desafio a partir das tabelas de campanha",
+    "propaga erro de leitura em vez de esconder falha como "
+   ]
+  },
   "src/test/telasDiarias177.test.tsx": {
    "path": "src/test/telasDiarias177.test.tsx",
    "lines": 205,
@@ -204043,10 +204279,34 @@
   }
  },
  "git": {
-  "sha": "838da781cf009621778ca5fd90e16354bffa09fd",
+  "sha": "f28d0ad09b96c4c135a9e24e82ffc41ea7ceebfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f28d0ad",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)",
+    "files": [
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "src/components/dashboard/DashboardLeftColumn.tsx",
+     "src/components/dashboard/TeamChallengesPanel.tsx",
+     "src/components/ui/team-challenges.tsx",
+     "src/hooks/useMyTeamChallenges.ts",
+     "src/services/teamChallengesService.ts",
+     "src/test/teamChallengesService.test.ts"
+    ]
+   },
+   {
+    "sha": "d899f45",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json"
+    ]
+   },
    {
     "sha": "838da78",
     "date": "2026-12-13",
@@ -204376,43 +204636,20 @@
      "src/test/celebrationsService.test.ts",
      "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "5e47e16",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edge): aplica o rate limit do banco em 5 funções chamadas pela tela (#836)",
-    "files": [
-     "supabase/functions/_shared/rateLimitCobertura_test.ts",
-     "supabase/functions/admin-alerts/index.ts",
-     "supabase/functions/reward-approval-review/index.ts",
-     "supabase/functions/send-campaign-push/index.ts",
-     "supabase/functions/verify-ip/index.ts",
-     "supabase/functions/webhook-ping/index.ts"
-    ]
-   },
-   {
-    "sha": "a26e675",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(estado): verificacao ao vivo pos-merges de 2026-12-13 (#834)",
-    "files": [
-     "docs/estado/10-verificacao-ao-vivo-2026-12-13.md",
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md",
-     "docs/pendencias/15-backend-sem-ui.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/15-backend-sem-ui.md",
-    5
+    4
+   ],
+   [
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    3
    ],
    [
     "docs/pendencias/_ordem.md",
-    4
+    3
    ],
    [
     "src/pages/ErrorBudget.tsx",
@@ -204427,8 +204664,12 @@
     3
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
+    "src/components/ui/team-challenges.tsx",
+    2
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    2
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -204443,10 +204684,6 @@
     2
    ],
    [
-    "docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md",
-    2
-   ],
-   [
     "vitest.config.ts",
     2
    ],
@@ -204455,35 +204692,31 @@
     2
    ],
    [
-    "supabase/functions/reward-approval-review/index.ts",
-    2
-   ],
-   [
     "src/vite-env.d.ts",
     2
    ],
    [
+    "src/components/dashboard/DashboardLeftColumn.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/TeamChallengesPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/useMyTeamChallenges.ts",
+    1
+   ],
+   [
+    "src/services/teamChallengesService.ts",
+    1
+   ],
+   [
+    "src/test/teamChallengesService.test.ts",
+    1
+   ],
+   [
     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
-    1
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
-    1
-   ],
-   [
-    "src/components/auth/SegundoFatorGate.tsx",
-    1
-   ],
-   [
-    "src/components/rbac/ProtectedRoute.tsx",
-    1
-   ],
-   [
-    "src/hooks/useTwoFactor.ts",
-    1
-   ],
-   [
-    "src/services/twoFactorService.ts",
     1
    ]
   ]

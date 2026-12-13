@@ -371,6 +371,7 @@
     "useMyPredictionStakes",
     "useMyQuests",
     "useMyTaskScores",
+    "useMyTeamChallenges",
     "useMyWarContributions",
     "useNavigate",
     "useNavigationGuard",
@@ -952,6 +953,7 @@
     "useMyPredictionStakes",
     "useMyQuests",
     "useMyTaskScores",
+    "useMyTeamChallenges",
     "useMyWarContributions",
     "useNavigationGuard",
     "useNavigationGuardContext",
@@ -1665,7 +1667,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 933
+   "arquivos_puxados": 937
   },
   {
    "protegida": false,

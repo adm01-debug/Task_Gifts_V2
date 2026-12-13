@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 613,
+ "total": 614,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 601
+  "unit": 602
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 586
+   "arquivos": 587
   },
   {
    "padrao": "outro",
@@ -4641,6 +4641,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/test/teamChallengesService.test.ts",
+   "tipo": "unit",
+   "linhas": 243,
+   "testa": [
+    "src/services/teamChallengesService.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/test/telasDiarias177.test.tsx",
    "tipo": "unit",
    "linhas": 205,
@@ -6158,6 +6167,7 @@
   "src/services/slaTargetsService.ts": 1,
   "src/services/socialFeedService.ts": 1,
   "src/services/successionService.ts": 1,
+  "src/services/teamChallengesService.ts": 1,
   "src/services/tournamentService.ts": 1,
   "src/services/tradingCardsService.ts": 1,
   "src/services/trailsService.ts": 5,
@@ -6326,6 +6336,7 @@
    "src/hooks/useLuckyWheel.ts",
    "src/hooks/useMemoryGame.ts",
    "src/hooks/useMentorship.ts",
+   "src/hooks/useMyTeamChallenges.ts",
    "src/hooks/useNetworkStatus.ts",
    "src/hooks/useNineBox.ts",
    "src/hooks/useNivelCatalogo.ts",

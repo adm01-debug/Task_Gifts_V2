@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `838da781cf` · branch `main` · 2026-12-13 16:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f28d0ad09b` · branch `main` · 2026-12-13 21:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1291,7 +1291,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `TIMED_OUT` | compara | `src/lib/realtimeStatus.ts` |
 | `status` | `absent` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `accepted` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/hooks/useMentorship.ts`<br>`src/pages/Mentoria.tsx`<br>`src/services/mentorshipService.ts` |
-| `status` | `active` | compara, escreve, filtra | `src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/TeamChallenges.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +41 |
+| `status` | `active` | compara, escreve, filtra | `src/components/CertificationsPanel.tsx`<br>`src/components/GoalsWidget.tsx`<br>`src/components/MyDevelopmentPlanWidget.tsx`<br>`src/components/TeamChallenges.tsx`<br>`src/components/admin/DevelopmentPlanManager.tsx`<br>… +42 |
 | `status` | `all` | compara | `src/components/PushNotificationHistory.tsx`<br>`src/components/manager/QuestsList.tsx`<br>`src/pages/ActionPlans.tsx`<br>`src/services/actionPlansService.ts` |
 | `status` | `anomaly` | compara | `src/lib/luckyWheelPayout.ts` |
 | `status` | `applied` | compara, filtra | `src/components/campaigns/CampaignImportHistory.tsx`<br>`src/services/campaignImportService.ts` |
@@ -1372,6 +1372,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `weekend` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `won` | compara | `src/components/auction/AuctionCard.tsx` |
 | `tipo` | `carregando` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
+| `tipo` | `collaborative` | escreve | `src/services/teamChallengesService.ts` |
 | `tipo` | `erro` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `tipo` | `event` | compara | `src/lib/webVitals.ts` |
 | `tipo` | `largest-contentful-paint` | compara | `src/lib/webVitals.ts` |
@@ -3429,6 +3430,7 @@ _nenhum item encontrado_
 | `const showTimer = setTimeout(() => setVisible(true), 30000);` | `src/components/ui/command-trigger.tsx` |
 | `setTimeout(() => setShowConfetti(false), 2000);` | `src/components/ui/daily-login-bonus.tsx` |
 | `setTimeout(() => setShowCelebration(false), 3000);` | `src/components/ui/streak-tracker.tsx` |
+| `const id = setInterval(() => setAgora(Date.now()), 60 * 60 * 1000);` | `src/components/ui/team-challenges.tsx` |
 | `return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));` | `src/components/ui/team-challenges.tsx` |
 | `const ate = Date.now() + DIAS_DE_ADIAMENTO * 24 * 60 * 60 * 1000;` | `src/contexts/OnboardingTourContext.tsx` |
 | `refetchInterval: 10 * 60 * 1000, // Refetch every 10 minutes` | `src/hooks/useAdminAlerts.ts` |
@@ -4053,7 +4055,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 
-## K. Testes como especificação (6006 testes em 596 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6019 testes em 597 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4203,6 +4205,7 @@ _nenhum item encontrado_
 | `src/test/feedback360Flow.test.tsx` | 13 | aggregateFeedbackSummary · ranks repeated comments by real frequency, ignoring case and extra spaces · caps the ranking at the 5 most cited comments · computes average and breakdown by relationship … |
 | `src/test/goalBetStakePreview.test.ts` | 13 | computeGoalBetStakePreview · bloqueia sem mercado · bloqueia opção inexistente · bloqueia mercado fora de  … |
 | `src/test/memoryGame.simulation.test.ts` | 13 | buildMemoryBoard · gera duas cartas por par e limita o tamanho do tabuleiro · é determinístico para o mesmo seed e varia entre seeds · descarta pares com texto vazio e tolera baralhos menores que o limite … |
+| `src/test/teamChallengesService.test.ts` | 13 | montarDesafios · usa o progresso da equipe e ordena a contribuição dos membros · ignora campanha concluída, pausada ou fora da vigência · não duplica o desafio quando o usuário tem vínculo repetido na campanha … |
 | `src/test/auction.simulation.test.ts` | 12 | auctionEngine — regras de lance · exige o lance inicial no primeiro lance · exige incremento mínimo ao aumentar o próprio lance · retém apenas a diferença ao aumentar (caução incremental) … |
 | `src/test/backLink.test.tsx` | 12 | BackLink · nomeia o destino no rotulo e no aria-label · sem label usa o rotulo do manifesto para o destino · sem destino usa o pai da tela atual segundo o manifesto … |
 | `src/test/bingoService.test.ts` | 12 | bingoService — cartela · board %s vira %s · devolve o resultado do servidor · sem corpo devolve falha segura … |
@@ -4356,8 +4359,7 @@ _nenhum item encontrado_
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
 | `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
 | `src/test/overlayHistory.test.ts` | 6 | useOverlayHistory: Voltar do sistema fecha o overlay · abrir empilha uma entrada preservando o estado do router · popstate sem a marcacao fecha o overlay · overlay aninhado: o popstate do filho nao fecha o pai … |
-| `src/test/paletaGraficos.test.ts` | 6 | paleta unica de graficos (etapa 107) · nenhum grafico usa cor fixa em stroke/fill · cada serie passa de 3:1 contra o card no tema %s · series vizinhas se distinguem por traco e marcador alem da cor … |
-| … +296 linhas — lista completa em `context.json` | | |
+| … +297 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

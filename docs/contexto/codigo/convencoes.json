@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (471)",
+   "src/components (472)",
    "src/pages (89)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (156)",
+   "src/hooks (157)",
    "src/components (21)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (151)",
-   "src/services (111)",
+   "src/services (112)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (586)",
+   "co-localizado (*.test) (587)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (569)"
+  ".tsx (570)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)",
+   "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)",
    "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)",
    "fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)",
-   "feat(sre): error budget passa a medir automacao do banco (#844)",
-   "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)",
-   "fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)"
+   "feat(sre): error budget passa a medir automacao do banco (#844)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
