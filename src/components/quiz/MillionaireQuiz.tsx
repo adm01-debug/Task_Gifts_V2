@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import confetti from "canvas-confetti";
-import { useRecordAnswer } from "@/hooks/useQuizStats";
 import { AudienceHelp, PhoneHelp, PrizeLadder, GameOverScreen, PRIZE_LADDER, CHECKPOINTS, formatPrize } from "./MillionaireHelpers";
 import { quizPlayService } from "@/services/quizQuestionsService";
 import { logger } from "@/services/loggingService";
@@ -38,7 +37,6 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
   const [timeLeft, setTimeLeft] = useState(30);
   const [isTimerPaused, setIsTimerPaused] = useState(false);
   const questionStartTime = useRef<number>(Date.now());
-  const recordAnswer = useRecordAnswer();
   const [usedLifelines, setUsedLifelines] = useState({ fifty: false, audience: false, phone: false });
   const [eliminatedOptions, setEliminatedOptions] = useState<Set<string>>(new Set());
   const [showAudience, setShowAudience] = useState(false);
@@ -61,10 +59,9 @@ export function MillionaireQuiz({ questions, title = "Show do milhão", onComple
     if (!selectedOption || isGrading) return;
     setIsGrading(true);
     try {
-      const result = await quizPlayService.gradeAnswer(currentQuestion.id, selectedOption);
+      const result = await quizPlayService.gradeAnswer(currentQuestion.id, selectedOption, Date.now() - questionStartTime.current);
       setCorrectOptionId(result.correct_option_id);
       setIsRevealed(true);
-      recordAnswer.mutate({ question_id: currentQuestion.id, selected_option_id: selectedOption, is_correct: result.is_correct, time_spent_ms: Date.now() - questionStartTime.current });
       if (result.is_correct) confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 }, colors: ['#fbbf24', '#f59e0b', '#d97706'] });
     } catch (err: unknown) {
       logger.apiError("grade_quiz_answer", err, "MillionaireQuiz");

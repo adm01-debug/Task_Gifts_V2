@@ -12553,6 +12553,10 @@ export type Database = {
         Args: { p_kind: string; p_question_id: string }
         Returns: Json
       }
+      get_quiz_options_admin: {
+        Args: { p_question_ids: string[] }
+        Returns: Json
+      }
       get_quiz_play_set: {
         Args: { p_limit?: number; p_quiz_type: string }
         Returns: Json
@@ -12676,7 +12680,7 @@ export type Database = {
       }
       get_webhook_executive_metrics_7d: { Args: never; Returns: Json }
       grade_quiz_answer: {
-        Args: { p_option_id: string; p_question_id: string }
+        Args: { p_option_id: string; p_question_id: string; p_time_spent_ms?: number | null }
         Returns: Json
       }
       grant_card_pack: {

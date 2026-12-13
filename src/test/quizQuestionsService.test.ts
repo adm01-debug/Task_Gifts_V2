@@ -271,14 +271,23 @@ describe("quizPlayService", () => {
     await expect(quizPlayService.getPlaySet("x")).rejects.toThrow("rpc");
   });
 
-  it("gradeAnswer chama a RPC de correção com os ids", async () => {
+  it("gradeAnswer chama a RPC de correção com os ids e sem tempo quando não informado", async () => {
     db.state.rpcRes = { data: { is_correct: true, correct_option_id: "o1", explanation: null }, error: null };
 
     const r = await quizPlayService.gradeAnswer("q1", "o1");
 
     expect(r.is_correct).toBe(true);
     expect(db.state.calls.find((c: any) => c.op === "rpc").args)
-      .toEqual(["grade_quiz_answer", { p_question_id: "q1", p_option_id: "o1" }]);
+      .toEqual(["grade_quiz_answer", { p_question_id: "q1", p_option_id: "o1", p_time_spent_ms: null }]);
+  });
+
+  it("gradeAnswer manda o tempo da resposta na mesma chamada (o insert direto saiu)", async () => {
+    db.state.rpcRes = { data: { is_correct: false, correct_option_id: "o2", explanation: "x" }, error: null };
+
+    await quizPlayService.gradeAnswer("q1", "o1", 4200);
+
+    expect(db.state.calls.find((c: any) => c.op === "rpc").args)
+      .toEqual(["grade_quiz_answer", { p_question_id: "q1", p_option_id: "o1", p_time_spent_ms: 4200 }]);
   });
 
   it("fiftyFifty devolve [] quando a RPC não retorna nada", async () => {

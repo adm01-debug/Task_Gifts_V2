@@ -321,11 +321,14 @@ export const quizPlayService = {
     }));
   },
 
-  /** Corrige a resposta no servidor e devolve o gabarito somente após o envio. */
-  async gradeAnswer(questionId: string, optionId: string): Promise<QuizGradeResult> {
+  /** Corrige a resposta no servidor, grava em `quiz_answers` e devolve o gabarito
+   *  somente após o envio. O tempo vai junto (parâmetro opcional para não quebrar
+   *  chamador antigo). */
+  async gradeAnswer(questionId: string, optionId: string, timeSpentMs?: number): Promise<QuizGradeResult> {
     const { data, error } = await supabase.rpc('grade_quiz_answer', {
       p_question_id: questionId,
       p_option_id: optionId,
+      p_time_spent_ms: timeSpentMs ?? null,
     });
     if (error) throw error;
     return data as unknown as QuizGradeResult;

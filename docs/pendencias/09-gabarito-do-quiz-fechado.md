@@ -87,8 +87,21 @@ A RPC exige admin/manager. Se um dia existir tela de jogador que dependa do gaba
 feedback (verde/vermelho), ela tera que receber isso do servidor **depois** da resposta
 (`grade_quiz_answer`, `answer_lightning_question`) — nunca de um select em `quiz_options`.
 
-## Proximo achado (nao corrigido aqui)
+## Achado vizinho, corrigido junto
 
-`MagicCardQuiz.tsx:212` envia `is_correct` calculado no cliente ao gravar a resposta. Se a gravacao for
-direto em `quiz_answers` (e nao por RPC), o jogador pode forjar acerto e inflar estatistica/ranking.
-Fica em `docs/pendencias/` como item separado para nao expandir o escopo desta PR.
+`MagicCardQuiz` e `MillionaireQuiz` chamavam `quizStatsService.recordAnswer` **depois** de
+`grade_quiz_answer` (que já grava em `quiz_answers`). Como a `20261257000000` revogou o INSERT direto,
+cada resposta gerava um `42501` engolido e um evento no Sentry (`quizStatsService.ts:46-49`); e o
+`is_correct` enviado era o do próprio bundle, ou seja, a gravação de estatística era forjável.
+
+O que mudou:
+
+- `quizStatsService.recordAnswer` **removido** (era o único insert em `quiz_answers`);
+- `useRecordAnswer` removido junto (só era usado por essas duas telas);
+- `gradeAnswer(questionId, optionId, timeSpentMs?)` passa `p_time_spent_ms` na própria RPC, então o tempo
+  da resposta continua sendo registrado, agora pelo servidor;
+- `types.ts` ganhou o parâmetro `p_time_spent_ms` de `grade_quiz_answer` e a entrada
+  `get_quiz_options_admin`, que faltavam nos tipos gerados.
+
+Regressão: caso novo provando que `quizStatsService` não expõe mais gravação e dois casos de
+`gradeAnswer` (com e sem tempo).

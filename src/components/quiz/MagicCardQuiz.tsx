@@ -6,7 +6,6 @@ import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import confetti from "canvas-confetti";
-import { useRecordAnswer } from "@/hooks/useQuizStats";
 import { quizPlayService } from "@/services/quizQuestionsService";
 import { logger } from "@/services/loggingService";
 import { toast } from "sonner";
@@ -170,7 +169,6 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
   const [isComplete, setIsComplete] = useState(false);
   const [streak, setStreak] = useState(0);
   const questionStartTime = useRef<number>(Date.now());
-  const recordAnswer = useRecordAnswer();
 
   const currentQuestion = questions[currentIndex];
   const isCurrentFlipped = flippedCards.has(currentIndex);
@@ -193,7 +191,7 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
 
     let isCorrect = false;
     try {
-      const result = await quizPlayService.gradeAnswer(currentQuestion.id, optionId);
+      const result = await quizPlayService.gradeAnswer(currentQuestion.id, optionId, timeSpent);
       isCorrect = result.is_correct;
       setAnswers(prev => new Map([...prev, [currentIndex, optionId]]));
       setGradedAnswers(prev => new Map([...prev, [currentIndex, { correctOptionId: result.correct_option_id, isCorrect }]]));
@@ -204,14 +202,6 @@ export function MagicCardQuiz({ questions, title = "Quiz Cartas mágicas", onCom
       return;
     }
     setIsGrading(false);
-
-    // Record answer for statistics
-    recordAnswer.mutate({
-      question_id: currentQuestion.id,
-      selected_option_id: optionId,
-      is_correct: isCorrect,
-      time_spent_ms: timeSpent,
-    });
 
     if (isCorrect) {
       const streakBonus = streak >= 2 ? Math.floor(currentQuestion.points * 0.1 * streak) : 0;

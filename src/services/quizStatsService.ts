@@ -1,6 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "./loggingService";
-import { usuarioDaSessao } from "@/lib/authSessao";
 
 export interface QuizAnswer {
   id: string;
@@ -22,34 +21,6 @@ export interface CategoryStats {
 }
 
 export const quizStatsService = {
-  async recordAnswer(data: {
-    question_id: string;
-    selected_option_id?: string;
-    is_correct: boolean;
-    time_spent_ms?: number;
-  }): Promise<QuizAnswer | null> {
-    const user = await usuarioDaSessao();
-    if (!user) return null;
-
-    const { data: answer, error } = await supabase
-      .from('quiz_answers')
-      .insert({
-        user_id: user.id,
-        question_id: data.question_id,
-        selected_option_id: data.selected_option_id || null,
-        is_correct: data.is_correct,
-         time_spent_ms: data.time_spent_ms ?? 0,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      logger.apiError('recordAnswer', error, 'quizStatsService');
-      return null;
-    }
-
-    return answer as unknown as QuizAnswer;
-  },
 
   async getCategoryStats(): Promise<CategoryStats[]> {
     const { data, error } = await supabase.rpc('get_quiz_category_stats');
