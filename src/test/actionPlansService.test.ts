@@ -12,7 +12,7 @@ const db = vi.hoisted(() => {
   const resposta = (t: string) => state.porTabela.get(t) ?? { data: [], error: null };
   const builder = (tabela: string) => {
     const b: any = {};
-    for (const op of ["select", "eq", "order", "update", "returns"]) {
+    for (const op of ["select", "eq", "order", "update", "insert", "returns"]) {
       b[op] = (...a: any[]) => {
         state.calls.push({ op, args: a, tabela });
         return b;
@@ -21,17 +21,34 @@ const db = vi.hoisted(() => {
     b.then = (ok: any, err: any) => Promise.resolve(resposta(tabela)).then(ok, err);
     return b;
   };
-  return { state, from: (t: string) => builder(t), definir: (t: string, r: any) => state.porTabela.set(t, r) };
+  return {
+    state,
+    from: (t: string) => builder(t),
+    definir: (t: string, r: any) => state.porTabela.set(t, r),
+    usuario: { id: "u-1" } as { id: string } | null,
+  };
 });
 
 const espiao = vi.hoisted(() => ({ error: vi.fn() }));
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: db.from } }));
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: db.from,
+    auth: {
+      getUser: () =>
+        Promise.resolve({
+          data: { user: db.usuario },
+          error: db.usuario ? null : { message: "sessão ausente" },
+        }),
+    },
+  },
+}));
 vi.mock("@/services/loggingService", () => ({ logger: { error: espiao.error } }));
 
 beforeEach(() => {
   db.state.porTabela.clear();
   db.state.calls.length = 0;
+  db.usuario = { id: "u-1" };
   espiao.error.mockClear();
 });
 
@@ -199,5 +216,102 @@ describe("rótulos e classes", () => {
     for (const cls of Object.values(PRIORITY_CLASS)) {
       expect(cls).not.toMatch(/bg-(red|blue|green|yellow|orange)-/);
     }
+  });
+});
+
+describe("progresso do plano", () => {
+  it("recompoe o percentual a partir das ações e ignora as canceladas", async () => {
+    db.definir("action_plan_items", {
+      data: [
+        { status: "completed" },
+        { status: "in_progress" },
+        { status: "pending" },
+        { status: "cancelled" },
+      ],
+      error: null,
+    });
+
+    const percentual = await actionPlansService.recalcularProgresso("p1");
+
+    // (100 + 50 + 0) / 3 = 50
+    expect(percentual).toBe(50);
+    const update = db.state.calls.find((c: any) => c.op === "update" && c.tabela === "action_plans");
+    expect(update.args[0]).toEqual({ progress_percent: 50 });
+  });
+
+  it("plano sem ações fica em 0% em vez de NaN", async () => {
+    db.definir("action_plan_items", { data: [], error: null });
+
+    await expect(actionPlansService.recalcularProgresso("p1")).resolves.toBe(0);
+  });
+
+  it("altera a ação, recompoe o plano e registra o andamento", async () => {
+    db.definir("action_plan_items", { data: [{ status: "completed" }], error: null });
+
+    const percentual = await actionPlansService.alterarStatusItem("i1", "p1", "completed");
+
+    expect(percentual).toBe(100);
+    const updateItem = db.state.calls.find((c: any) => c.op === "update" && c.tabela === "action_plan_items");
+    expect(updateItem.args[0].status).toBe("completed");
+    const historico = db.state.calls.find((c: any) => c.op === "insert" && c.tabela === "action_plan_updates");
+    expect(historico.args[0]).toMatchObject({
+      plan_id: "p1",
+      user_id: "u-1",
+      update_type: "item",
+      new_value: "completed",
+    });
+  });
+
+  it("registra a troca de status do plano no histórico", async () => {
+    await actionPlansService.updatePlanStatus("p1", "completed");
+
+    const historico = db.state.calls.find((c: any) => c.op === "insert" && c.tabela === "action_plan_updates");
+    expect(historico.args[0]).toMatchObject({ update_type: "status", new_value: "completed" });
+  });
+
+  it("falha no histórico não derruba a alteração já gravada", async () => {
+    db.definir("action_plan_items", { data: [{ status: "in_progress" }], error: null });
+    db.definir("action_plan_updates", { data: null, error: { message: "rls" } });
+
+    await expect(actionPlansService.alterarStatusItem("i1", "p1", "in_progress")).resolves.toBe(50);
+    expect(espiao.error).toHaveBeenCalled();
+  });
+});
+
+describe("histórico do plano (action_plan_updates)", () => {
+  it("lê os andamentos do plano do mais recente para o mais antigo", async () => {
+    db.definir("action_plan_updates", { data: [{ id: "a1" }], error: null });
+
+    await expect(actionPlansService.listUpdates("p1")).resolves.toEqual([{ id: "a1" }]);
+    const eq = db.state.calls.find((c: any) => c.op === "eq" && c.tabela === "action_plan_updates");
+    expect(eq.args).toEqual(["plan_id", "p1"]);
+    const order = db.state.calls.find((c: any) => c.op === "order" && c.tabela === "action_plan_updates");
+    expect(order.args).toEqual(["created_at", { ascending: false }]);
+  });
+
+  it("grava o comentário com o autor da sessão", async () => {
+    const r = await actionPlansService.addUpdate("p1", "  Reunião feita  ");
+
+    expect(r).toBe(true);
+    const insert = db.state.calls.find((c: any) => c.op === "insert" && c.tabela === "action_plan_updates");
+    expect(insert.args[0]).toEqual({
+      plan_id: "p1",
+      user_id: "u-1",
+      update_type: "comment",
+      comment: "Reunião feita",
+    });
+  });
+
+  it("recusa andamento vazio ou acima de 2000 caracteres", async () => {
+    await expect(actionPlansService.addUpdate("p1", "   ")).rejects.toThrow("Escreva o andamento");
+    await expect(actionPlansService.addUpdate("p1", "x".repeat(2001))).rejects.toThrow("2000");
+    expect(db.state.calls.filter((c: any) => c.op === "insert")).toHaveLength(0);
+  });
+
+  it("explica a sessão expirada em vez de gravar sem autor", async () => {
+    db.usuario = null;
+
+    await expect(actionPlansService.addUpdate("p1", "ok")).rejects.toThrow("sessão expirou");
+    expect(db.state.calls.filter((c: any) => c.op === "insert")).toHaveLength(0);
   });
 });

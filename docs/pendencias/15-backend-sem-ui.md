@@ -42,9 +42,15 @@ sem UI** de **estrutura planejada que nunca foi ligada**.
 | `position_competencies` | 0 | competencias exigidas por cargo |
 | `user_competency_assessments` | 0 | avaliacao de competencia por pessoa |
 | `user_permission_groups` | 0 | grupos de permissoes por usuario |
-| `action_plan_updates` | 0 | andamentos de plano de acao (NR-1) |
 
 ### Os dois casos com dados reais
+
+**`action_plan_updates` (0 linhas)** — ligada nesta rodada. Os planos 5W2H tinham a tabela de
+andamentos com policies de leitura e escrita desde a origem, mas nenhuma camada lia nem gravava:
+o plano não guardava rastro de quem mudou o quê. Agora `actionPlansService` grava um andamento
+a cada troca de situação (ação ou plano) e a página `/planos-acao` mostra o histórico com campo
+para comentário livre (`ActionPlanUpdatesTimeline`). O mesmo serviço passou a recompor
+`action_plans.progress_percent` a partir das ações — antes ficava em 0% mesmo com tudo concluído.
 
 **`level_configs` (20 linhas)** ? era o unico com conteudo util e sem leitura. Os nomes
 (Iniciante?Lendario) e as cores agora aparecem no modal de subir de nivel e na gaveta do
