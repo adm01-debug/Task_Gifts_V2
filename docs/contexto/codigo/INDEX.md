@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f023ceeb7a2ae149e849de8762064e3eb4297a74` (2026-12-13T07:01:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `840534cbb6fe0d46281a7b4da53e0c06bdd90406` (2026-12-13T07:18:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1732), SQL (400), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1732), SQL (401), Markdown (79), JavaScript (28), JSON (16), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2296 |
+| arquivos_total | 2297 |
 | arquivos_codigo | 1764 |
 | linhas_codigo | 308094 |
 | rotas | 92 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 182 |
 | edge_functions | 22 |
 | tabelas | 246 |
-| migrations | 370 |
+| migrations | 371 |
 | cron_jobs | 44 |
 | testes | 608 |
 | workflows | 7 |
@@ -304,14 +304,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14757 nós · 38908 arestas · 1072 comunidades · grafo do commit `f023ceeb`
-- comunidades maiores: lucide-react (254), react (226), vitest (188), badge.tsx (182), select.tsx (155), Mentoria.tsx (151), PersonalStats.tsx (150), sonner (128), QuizAdmin.tsx (122), cn (121), profilesService.ts (119), spinner.tsx (118)
+- 14761 nós · 38911 arestas · 1053 comunidades · grafo do commit `840534cb`
+- comunidades maiores: Button (285), Badge (269), lucide-react (248), vitest (237), skeleton.tsx (218), client.ts (209), react (171), @testing-library/react (161), badge.tsx (160), cn (144), @testing-library/user-event (117), App.tsx (109)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (59)
-- docs/estado/03-hooks-services-lib.md (45)
+- docs/estado/03-hooks-services-lib.md (46)
 - docs/pendencias/_ordem.md (21)
 - src/integrations/supabase/types.ts (17)
 - docs/estado/09-validacao-e-errata.md (13)
@@ -319,12 +319,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/05-edge-functions.md (10)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (10)
 - docs/estado/07-infra-ci-testes.md (9)
+- docs/estado/08-migrations.md (9)
 - package.json (9)
 - src/App.tsx (9)
 - docs/estado/01-paginas-e-rotas.md (8)
-- docs/estado/08-migrations.md (8)
-- src/pages/Auth.tsx (8)
 - src/services/leaguesService.ts (8)
+- src/services/missionsService.ts (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -397,6 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `840534c` feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)
 - 2026-12-13 `f023cee` fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)
 - 2026-12-13 `812b4f5` fix(admin): barra de burn do Error Budget volta a ser visível (#840)
 - 2026-12-13 `9be9d82` docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)
@@ -411,7 +412,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `3a74937` fix(permissoes): as duas abas de /admin/permissions salvam pela RPC atomica (#832)
 - 2026-12-13 `70af9e9` docs(estado): registra a revalidacao das secoes e o que o log da CI escondia (#831)
 - 2026-12-13 `bd5226f` docs(pendencias): registra que as PRs 802 e 803 foram absorvidas por 810 e 811 (#829)
-- 2026-12-13 `3d2b5f7` fix(teste): clique da recompensa na busca deixa de falhar de forma intermitente (#830)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

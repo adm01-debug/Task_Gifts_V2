@@ -69,7 +69,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| badge_hook_user_seasonal_progress | AFTER | INSERT OR UPDATE | ROW | enabled | public.badge_hook_user_seasonal_progress |
 
 
 ## Grants

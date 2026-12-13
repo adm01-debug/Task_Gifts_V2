@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 370,
+ "migrations": 371,
  "seeds": [],
  "avisos": [
   "21 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -181,6 +181,7 @@
   "_card_rarity_value",
   "_card_set_milestone_split",
   "_climate_recompute_pillar_scores",
+  "_grant_badge_internal",
   "_grant_card_pack_internal",
   "_guard_manager_or_admin_if_user",
   "_require_admin",
@@ -214,6 +215,8 @@
   "auto_promote_expired_webhook_secrets",
   "auto_unblock_board_players",
   "award_campaign_team_split",
+  "badge_hook_trail_enrollments",
+  "badge_hook_user_seasonal_progress",
   "bingo_metric_value",
   "boss_hook_attendance_streaks",
   "boss_hook_task_scores",
@@ -1311,6 +1314,13 @@
    "funcao": "handle_updated_at"
   },
   {
+   "nome": "badge_hook_trail_enrollments",
+   "quando": "after",
+   "evento": "insert or update of completed_at",
+   "tabela": "trail_enrollments",
+   "funcao": "badge_hook_trail_enrollments"
+  },
+  {
    "nome": "trail_enrollments_progresso_real",
    "quando": "before",
    "evento": "insert or update",
@@ -1393,6 +1403,13 @@
    "evento": "update",
    "tabela": "user_leagues",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "badge_hook_user_seasonal_progress",
+   "quando": "after",
+   "evento": "insert or update of completed_at",
+   "tabela": "user_seasonal_progress",
+   "funcao": "badge_hook_user_seasonal_progress"
   },
   {
    "nome": "update_user_two_factor_updated_at",
@@ -29938,6 +29955,7 @@
     "trail-recommendations"
    ],
    "triggers": [
+    "badge_hook_trail_enrollments",
     "trail_enrollments_progresso_real",
     "trg_boss_damage_trail_enrollments",
     "trg_card_pack_trail_enrollments",
@@ -32038,7 +32056,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "badge_hook_user_seasonal_progress"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },

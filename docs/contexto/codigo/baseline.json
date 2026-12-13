@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f023ceeb7a2ae149e849de8762064e3eb4297a74",
+  "commit": "840534cbb6fe0d46281a7b4da53e0c06bdd90406",
   "branch": "main",
-  "data_commit": "2026-12-13T07:01:49-03:00",
+  "data_commit": "2026-12-13T07:18:12-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "840534c",
+    "data": "2026-12-13",
+    "assunto": "feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)"
+   },
    {
     "sha": "f023cee",
     "data": "2026-12-13",
@@ -126,22 +131,17 @@
     "sha": "85d6f88",
     "data": "2026-12-13",
     "assunto": "docs(estado): rate_limit_logs tem linha real de bloqueio, nao zero (#817)"
-   },
-   {
-    "sha": "3707a08",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): valida o caminho de security_alerts ate o runbook (#816)"
    }
   ],
-  "arquivos_mudados_7d": 2332,
+  "arquivos_mudados_7d": 2333,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 124
+    "mudancas": 110
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 101
+    "mudancas": 98
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -153,23 +153,23 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 45
-   },
-   {
-    "pasta": "src/components/security",
-    "mudancas": 31
+    "mudancas": 46
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 30
-   },
-   {
-    "pasta": "src/components/manager",
     "mudancas": 28
    },
    {
     "pasta": "src/test/unit-legado",
     "mudancas": 28
+   },
+   {
+    "pasta": "src/components/security",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/engagement",
@@ -181,19 +181,19 @@
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "pasta": "src/components/prediction",
     "mudancas": 20
    },
    {
-    "pasta": "src/components/quiz",
-    "mudancas": 20
-   },
-   {
     "pasta": "src/components/rbac",
     "mudancas": 19
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -234,6 +234,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/estado/08-migrations.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 9
    },
@@ -246,14 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/estado/08-migrations.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Auth.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
@@ -262,19 +258,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/profilesService.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/BIDashboard.tsx",
+    "arquivo": "src/pages/Auth.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/Profile.tsx",
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 7
    },
    {
@@ -290,12 +282,20 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/mobile/MobileBottomNav.tsx",
+    "arquivo": "src/pages/Profile.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/test/profilesService.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2296,
+  "arquivos_total": 2297,
   "arquivos_codigo": 1764,
   "linhas_codigo": 308094,
   "rotas": 92,
@@ -322,7 +322,7 @@
   "hooks": 182,
   "edge_functions": 22,
   "tabelas": 246,
-  "migrations": 370,
+  "migrations": 371,
   "cron_jobs": 44,
   "testes": 608,
   "workflows": 7,

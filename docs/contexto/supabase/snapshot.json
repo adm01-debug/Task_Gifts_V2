@@ -52832,6 +52832,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.badge_hook_trail_enrollments",
+            "public.badge_hook_user_seasonal_progress"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "6797e62ff27cc06b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_grant_badge_internal",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_user_id uuid, p_source text, p_source_ref text, p_size integer",
         "callers": {
           "code": [
@@ -54273,6 +54311,80 @@
         "name": "award_campaign_team_split",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.trail_enrollments.badge_hook_trail_enrollments"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "11144371e6f34ca7",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "badge_hook_trail_enrollments",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.user_seasonal_progress.badge_hook_user_seasonal_progress"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b95bad63f42628ba",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "badge_hook_user_seasonal_progress",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -85049,6 +85161,12 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.advance_mission(p_user_id uuid, p_metric_key text, p_increment integer)",
         "severity": "INFO"
       },
@@ -87061,6 +87179,12 @@
         "statements": 10,
         "statements_sha": "88839a094d317c28",
         "version": "20261270000000"
+      },
+      {
+        "name": "badges_de_trilha_e_temporada",
+        "statements": 8,
+        "statements_sha": "a1557e2d66ed8c18",
+        "version": "20261271000000"
       },
       {
         "name": "celebracao_upsert_e_premio_no_servidor",
@@ -98845,6 +98969,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER badge_hook_trail_enrollments AFTER INSERT OR UPDATE OF completed_at ON trail_enrollments FOR EACH ROW EXECUTE FUNCTION badge_hook_trail_enrollments()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.badge_hook_trail_enrollments",
+        "level": "ROW",
+        "name": "badge_hook_trail_enrollments",
+        "schema": "public",
+        "status": "enabled",
+        "table": "trail_enrollments",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trail_enrollments_progresso_real BEFORE INSERT OR UPDATE ON trail_enrollments FOR EACH ROW EXECUTE FUNCTION trail_enrollment_progresso_real()",
         "events": "INSERT OR UPDATE",
         "function": "public.trail_enrollment_progresso_real",
@@ -98986,6 +99121,17 @@
         "status": "enabled",
         "table": "user_leagues",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER badge_hook_user_seasonal_progress AFTER INSERT OR UPDATE OF completed_at ON user_seasonal_progress FOR EACH ROW EXECUTE FUNCTION badge_hook_user_seasonal_progress()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.badge_hook_user_seasonal_progress",
+        "level": "ROW",
+        "name": "badge_hook_user_seasonal_progress",
+        "schema": "public",
+        "status": "enabled",
+        "table": "user_seasonal_progress",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_user_two_factor_updated_at BEFORE UPDATE ON user_two_factor FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

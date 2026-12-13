@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f023ceeb7a` · branch `main` · 2026-12-13 10:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840534cbb6` · branch `main` · 2026-12-13 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -755,6 +755,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_log_wager_integrity_review_event | AFTER INSERT OR UPDATE | `wager_integrity_reviews` | `log_wager_integrity_review_event` |  |
 | trail_enrollments_progresso_real | BEFORE INSERT OR UPDATE | `trail_enrollments` | `trail_enrollment_progresso_real` |  |
 | direct_duels_guarda_cliente | BEFORE INSERT OR UPDATE | `direct_duels` | `direct_duels_guarda_cliente` |  |
+| badge_hook_trail_enrollments | AFTER INSERT OR UPDATE OF COMPLETED_AT | `trail_enrollments` | `badge_hook_trail_enrollments` |  |
+| badge_hook_user_seasonal_progress | AFTER INSERT OR UPDATE OF COMPLETED_AT | `user_seasonal_progress` | `badge_hook_user_seasonal_progress` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 

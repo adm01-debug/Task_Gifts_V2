@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-13 10:21 UTC
+
+- **functions** adicionado (3): `public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)`, `public.badge_hook_trail_enrollments()`, `public.badge_hook_user_seasonal_progress()`
+- **lints** adicionado (1): `rpc_anon_executable:public._grant_badge_internal(p_user uuid, p_key text, p_name text, p_icon text, p_description text, p_category text, p_origem text, p_origem_id text)`
+- **migrations** adicionado (1): `20261271000000_badges_de_trilha_e_temporada`
+- **triggers** adicionado (2): `public.trail_enrollments.badge_hook_trail_enrollments`, `public.user_seasonal_progress.badge_hook_user_seasonal_progress`
+
 ## 2026-12-13 10:07 UTC
 
 - **edge functions** alterado (8): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `webhook-health-monitor`

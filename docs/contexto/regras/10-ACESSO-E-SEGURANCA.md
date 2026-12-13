@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f023ceeb7a` · branch `main` · 2026-12-13 10:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `840534cbb6` · branch `main` · 2026-12-13 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -423,6 +423,7 @@
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
 - `_climate_recompute_pillar_scores`
+- `_grant_badge_internal`
 - `_grant_card_pack_internal`
 - `_guard_manager_or_admin_if_user`
 - `_require_admin`
@@ -454,6 +455,8 @@
 - `auto_promote_expired_webhook_secrets`
 - `auto_unblock_board_players`
 - `award_campaign_team_split`
+- `badge_hook_trail_enrollments`
+- `badge_hook_user_seasonal_progress`
 - `bingo_metric_value`
 - `boss_hook_attendance_streaks`
 - `boss_hook_task_scores`
@@ -822,7 +825,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | insert, update, delete, truncate | `user_achievements` |
 | revoke | authenticated, anon | insert, update, delete, truncate, references, trigger | `challenge_templates` |
 | revoke | authenticated, anon | select | `quiz_options` |
-| revoke | public | all | `quiz_registrar_resposta` |
+| revoke | public | all | `quiz_registrar_resposta`, `_grant_badge_internal` |
 | revoke | public, anon | all | `unblock_board_players`, `list_stuck_board_players`, `unblock_board_players`, `unblock_board_players`, `unblock_board_players` |
 | revoke | public, anon | execute | `refresh_weekly_challenges` |
 | revoke | public, anon, authenticated | all | `direct_duels_guarda_cliente` |

@@ -59,6 +59,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| badge_hook_trail_enrollments | AFTER | INSERT OR UPDATE | ROW | enabled | public.badge_hook_trail_enrollments |
 | trail_enrollments_progresso_real | BEFORE | INSERT OR UPDATE | ROW | enabled | public.trail_enrollment_progresso_real |
 | trg_boss_damage_trail_enrollments | AFTER | INSERT OR UPDATE | ROW | enabled | public.boss_hook_trail_enrollments |
 | trg_card_pack_trail_enrollments | AFTER | INSERT OR UPDATE | ROW | enabled | public.card_pack_hook_trail_enrollments |
