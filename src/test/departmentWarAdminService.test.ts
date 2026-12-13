@@ -11,7 +11,7 @@ const h = vi.hoisted(() => {
   };
   const builder = (tabela: string) => {
     const b: any = {};
-    for (const op of ["select", "insert", "update", "delete", "eq", "order"]) {
+    for (const op of ["select", "insert", "update", "delete", "eq", "is", "order"]) {
       b[op] = (...a: any[]) => { state.calls.push({ op, args: a, tabela }); return b; };
     }
     b.maybeSingle = () => Promise.resolve(proxima(tabela));
@@ -31,9 +31,9 @@ const h = vi.hoisted(() => {
   };
 });
 
-const espiao = vi.hoisted(() => ({ error: vi.fn() }));
+const espiao = vi.hoisted(() => ({ error: vi.fn(), warn: vi.fn() }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { from: h.from, rpc: h.rpc } }));
-vi.mock("@/services/loggingService", () => ({ logger: { error: espiao.error } }));
+vi.mock("@/services/loggingService", () => ({ logger: { error: espiao.error, warn: espiao.warn } }));
 
 const AGORA = new Date("2026-12-01T12:00:00Z");
 
@@ -57,6 +57,7 @@ beforeEach(() => {
   h.state.filas.clear();
   h.state.calls.length = 0;
   espiao.error.mockClear();
+  espiao.warn.mockClear();
 });
 
 describe("departmentWarAdminService.departmentOptions", () => {
@@ -77,6 +78,63 @@ describe("departmentWarAdminService.departmentOptions", () => {
     h.ler("departments", { data: null, error: null });
 
     await expect(departmentWarAdminService.departmentOptions()).resolves.toEqual([]);
+  });
+
+  it("conta o efetivo pela regra do servidor: vinculo aberto, cargo com area e perfil confirmado", async () => {
+    h.ler("departments", {
+      data: [
+        { id: "d1", name: "Comercial" },
+        { id: "d2", name: "Operacoes" },
+        { id: "d3", name: "Marketing" },
+      ],
+      error: null,
+    });
+    h.ler("positions", {
+      data: [
+        { id: "p1", department_id: "d1" },
+        { id: "p2", department_id: "d1" },
+        { id: "p3", department_id: "d2" },
+        { id: "p4", department_id: null },
+      ],
+      error: null,
+    });
+    h.ler("user_positions", {
+      data: [
+        { user_id: "u1", position_id: "p1" },
+        { user_id: "u2", position_id: "p1" },
+        { user_id: "u1", position_id: "p2" },
+        { user_id: "u3", position_id: "p2" },
+        { user_id: "u4", position_id: "p3" },
+        { user_id: "u5", position_id: "p4" },
+        { user_id: "u6", position_id: "p3" },
+      ],
+      error: null,
+    });
+    h.ler("profiles", { data: [{ id: "u1" }, { id: "u2" }, { id: "u3" }, { id: "u4" }], error: null });
+
+    const r = await departmentWarAdminService.departmentOptions();
+
+    expect(r).toEqual([
+      { id: "d1", name: "Comercial", headcount: 3 },
+      { id: "d2", name: "Operacoes", headcount: 1 },
+      { id: "d3", name: "Marketing", headcount: 0 },
+    ]);
+    expect(espiao.warn).not.toHaveBeenCalled();
+    expect(h.ops("user_positions", "select")).toHaveLength(1);
+  });
+
+  it("efetivo nao medido vira zero com aviso, sem derrubar o seletor", async () => {
+    h.ler("departments", { data: [{ id: "d1", name: "Comercial" }], error: null });
+    h.ler("profiles", { data: null, error: new Error("permissao negada") });
+
+    await expect(departmentWarAdminService.departmentOptions()).resolves.toEqual([
+      { id: "d1", name: "Comercial", headcount: 0 },
+    ]);
+    expect(espiao.warn).toHaveBeenCalledWith(
+      "Efetivo indisponivel no seletor de departamentos",
+      "departmentWarAdminService.departmentOptions",
+      expect.any(Error),
+    );
   });
 
   it("erro é registrado e propagado", async () => {

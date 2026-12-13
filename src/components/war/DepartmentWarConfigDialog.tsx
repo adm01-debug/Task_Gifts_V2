@@ -104,7 +104,7 @@ export function DepartmentWarConfigDialog({
         : (options ?? []).map((option) => ({
             department_id: option.id,
             name: option.name,
-            headcount: 0,
+            headcount: option.headcount,
           }));
     return renewWarWindow(
       departmentWarAdminService.buildDraftFrom(base, base.metrics ?? [], deptos),
@@ -123,11 +123,11 @@ export function DepartmentWarConfigDialog({
   const patch = (changes: Partial<WarConfigDraft>) =>
     setDraft((current) => ({ ...current, ...changes }));
 
-  const toggleDepartment = (id: string, name: string, checked: boolean) => {
+  const toggleDepartment = (id: string, name: string, headcount: number, checked: boolean) => {
     setDraft((current) => ({
       ...current,
       departments: checked
-        ? [...current.departments, { department_id: id, name, headcount: 0 }]
+        ? [...current.departments, { department_id: id, name, headcount }]
         : current.departments.filter((dept) => dept.department_id !== id),
     }));
   };
@@ -262,10 +262,13 @@ export function DepartmentWarConfigDialog({
                         <Checkbox
                           checked={checked}
                           onCheckedChange={(value) =>
-                            toggleDepartment(option.id, option.name, value === true)
+                            toggleDepartment(option.id, option.name, option.headcount, value === true)
                           }
                         />
                         <span>{option.name}</span>
+                        <span className="ml-auto text-xs text-muted-foreground">
+                          {option.headcount > 0 ? `${option.headcount} pessoas` : "sem efetivo"}
+                        </span>
                       </label>
                     );
                   })}
