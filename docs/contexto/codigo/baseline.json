@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a608fc523c4231c3eb70438985e91ce4ed2255d",
+  "commit": "56d4fd65680babdee1b9ef900e13d81288234481",
   "branch": "main",
-  "data_commit": "2026-12-12T21:57:08-03:00",
+  "data_commit": "2026-12-12T22:21:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "56d4fd6",
+    "data": "2026-12-12",
+    "assunto": "docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)"
+   },
    {
     "sha": "3a608fc",
     "data": "2026-12-12",
@@ -126,18 +131,13 @@
     "sha": "d1e04f8",
     "data": "2026-12-12",
     "assunto": "security(db): revoga anon de validate_api_key, log_geo_access e is_country_allowed (#777)"
-   },
-   {
-    "sha": "3560768",
-    "data": "2026-12-12",
-    "assunto": "fix(sql): aceita os tipos de alerta de webhook e de novo dispositivo no CHECK (#775)"
    }
   ],
   "arquivos_mudados_7d": 2335,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "pasta": "src/components/ui",
@@ -214,16 +214,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 11
    },
    {
     "arquivo": "package.json",
     "mudancas": 11
-   },
-   {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 10
    },
    {
     "arquivo": "src/services/profilesService.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2277,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 307336,
+  "linhas_codigo": 307392,
   "rotas": 92,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 578,
-   "linhas": 72072
+   "linhas": 72128
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1458,
+  "any": 1464,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

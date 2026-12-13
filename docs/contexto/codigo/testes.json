@@ -207,14 +207,14 @@
   {
    "arquivo": "src/test/acessoNegadoRecuperacao.test.tsx",
    "tipo": "unit",
-   "linhas": 63,
+   "linhas": 119,
    "testa": [
     "src/components/accessibility/AccessibilityProvider.tsx",
     "src/components/rbac/ProtectedRoute.tsx",
     "src/hooks/useAuth.tsx",
     "src/hooks/useRBAC.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/test/achievementsService.test.ts",

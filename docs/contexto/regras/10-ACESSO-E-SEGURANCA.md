@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a608fc523` · branch `main` · 2026-12-13 01:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56d4fd6568` · branch `main` · 2026-12-13 01:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -750,6 +750,7 @@
 | /admin/saude-navegacao | ProtectedRoute | admin | `src/App.tsx` |
 | /app | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
 | /checkins | ProtectedRoute |  | `src/test/unit-legado/access.test.tsx` |
+| /painel-admin | ProtectedRoute | admin | `src/test/acessoNegadoRecuperacao.test.tsx` |
 | /protected | ProtectedRoute |  | `src/test/unit-legado/access.test.tsx` |
 
 Guards usados: Protected, ProtectedRoute

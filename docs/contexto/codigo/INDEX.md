@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a608fc523c4231c3eb70438985e91ce4ed2255d` (2026-12-12T21:57:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56d4fd65680babdee1b9ef900e13d81288234481` (2026-12-12T22:21:49-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2277 |
 | arquivos_codigo | 1760 |
-| linhas_codigo | 307336 |
+| linhas_codigo | 307392 |
 | rotas | 92 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -303,7 +303,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14643 nós · 38732 arestas · 1054 comunidades · grafo do commit `3a608fc5`
+- 14643 nós · 38732 arestas · 1054 comunidades · grafo do commit `56d4fd65`
 - comunidades maiores: lucide-react (366), button.tsx (284), Mentoria.tsx (225), react (205), vitest (188), AdminPanel.tsx (188), cn (143), react-router-dom (115), Checkins.tsx (108), UsersManager.tsx (106), App.tsx (106), @tanstack/react-query (103)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), toast (src/components/ui/sonner.tsx), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -313,9 +313,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/03-hooks-services-lib.md (41)
 - src/integrations/supabase/types.ts (15)
 - src/App.tsx (12)
+- docs/estado/09-validacao-e-errata.md (11)
 - docs/pendencias/_ordem.md (11)
 - package.json (11)
-- docs/estado/09-validacao-e-errata.md (10)
 - src/services/profilesService.ts (10)
 - docs/estado/07-infra-ci-testes.md (9)
 - docs/estado/01-paginas-e-rotas.md (8)
@@ -396,6 +396,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `56d4fd6` docs(estado): registra etapas dos planos verificadas e corrige errata do geobloqueio (#806)
 - 2026-12-12 `3a608fc` feat(acesso): último acesso passa a ser gravado no servidor e adesão conta pessoas (#804)
 - 2026-12-12 `9a613a9` fix(rls): fecha leitura anônima de comentários, reações, notas de quiz e avatar (#793)
 - 2026-12-12 `6a493e6` chore(db): remove trigger function orfa da auditoria da roleta (#797)
@@ -410,7 +411,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-12 `3255fc5` feat(admin): tela de geobloqueio com allowlist de países e histórico (#791)
 - 2026-12-12 `1cc36cd` docs(estado): registrar o geobloqueio aplicado e fechar a varredura (#790)
 - 2026-12-12 `30dd173` feat(security): geobloqueio passa a ser aplicado no gate de IP (#789)
-- 2026-12-12 `cae074b` docs(estado): registra o deploy manual de verify-ip v14 e as provas ao vivo (#788)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
