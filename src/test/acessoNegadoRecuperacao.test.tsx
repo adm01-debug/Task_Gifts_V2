@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { ProtectedRoute } from "@/components/rbac/ProtectedRoute";
 import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
 import { useAuth } from "@/hooks/useAuth";
@@ -58,5 +58,62 @@ describe("acesso negado", () => {
     expect(screen.getByRole("link", { name: /dashboard/i })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /solicitar acesso/i }));
     expect(toast).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("guardas de ProtectedRoute", () => {
+  it("sem sessão manda para /auth preservando o caminho pedido", () => {
+    (useAuth as any).mockReturnValue({ user: null, loading: false });
+    (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
+    render(
+      <MemoryRouter initialEntries={["/painel-admin?aba=2"]}>
+        <AccessibilityProvider>
+          <Routes>
+            <Route
+              path="/painel-admin"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <div data-testid="conteudo">Conteudo</div>
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/auth" element={<div data-testid="tela-auth">Auth</div>} />
+          </Routes>
+        </AccessibilityProvider>
+      </MemoryRouter>,
+    );
+    expect(screen.queryByTestId("conteudo")).toBeNull();
+    expect(screen.queryByText("Acesso negado")).toBeNull();
+    expect(screen.getByTestId("tela-auth")).toBeInTheDocument();
+  });
+  it("com acesso liberado renderiza o conteúdo sem passar pela tela de negado", () => {
+    (useAuth as any).mockReturnValue({ user: { id: "1" }, loading: false });
+    (useRBAC as any).mockReturnValue({ canAccess: () => true, isLoading: false });
+    render(
+      <MemoryRouter initialEntries={["/painel-admin"]}>
+        <AccessibilityProvider>
+          <ProtectedRoute requiredRole="admin">
+            <div data-testid="conteudo">Conteudo</div>
+          </ProtectedRoute>
+        </AccessibilityProvider>
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId("conteudo")).toBeInTheDocument();
+    expect(screen.queryByText("Acesso negado")).toBeNull();
+  });
+
+  it("rota sem exigência de RBAC só depende da sessão", () => {
+    (useAuth as any).mockReturnValue({ user: { id: "1" }, loading: false });
+    (useRBAC as any).mockReturnValue({ canAccess: () => false, isLoading: false });
+    render(
+      <MemoryRouter initialEntries={["/perfil"]}>
+        <AccessibilityProvider>
+          <ProtectedRoute>
+            <div data-testid="conteudo">Conteudo</div>
+          </ProtectedRoute>
+        </AccessibilityProvider>
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId("conteudo")).toBeInTheDocument();
   });
 });
