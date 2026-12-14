@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): esqueleto de carga vira alvo do skip link e foco espera o conteúdo real (#886)",
+   "chore(docs): verifica as etapas 51-70 do PLANO-200 (Bloco 4) no código atual (#887)",
    "fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)",
    "chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)",
-   "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)",
-   "chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)",
-   "chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)"
+   "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

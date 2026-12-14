@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ec1ceb8f5a09cb7a62925bb162b2b2158d4b7163",
+  "commit": "1720a17f3cecdb4e97b79bc6f00fab77f5ae13f5",
   "branch": "main",
-  "data_commit": "2026-12-14T12:38:32-03:00",
+  "data_commit": "2026-12-14T12:45:07-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1720a17",
+    "data": "2026-12-14",
+    "assunto": "fix(a11y): esqueleto de carga vira alvo do skip link e foco espera o conteúdo real (#886)"
+   },
+   {
+    "sha": "c2a1c19",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): verifica as etapas 51-70 do PLANO-200 (Bloco 4) no código atual (#887)"
+   },
    {
     "sha": "ec1ceb8",
     "data": "2026-12-14",
@@ -121,16 +131,6 @@
     "sha": "07bd70f",
     "data": "2026-12-13",
     "assunto": "fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)"
-   },
-   {
-    "sha": "ccb9127",
-    "data": "2026-12-13",
-    "assunto": "fix(quiz): placar do quiz passa a ser calculado no servidor (#858)"
-   },
-   {
-    "sha": "d7c9b43",
-    "data": "2026-12-13",
-    "assunto": "feat(admin): telemetria de queries passa a ter produtor no banco (#860)"
    }
   ],
   "arquivos_mudados_7d": 2376,
@@ -180,20 +180,20 @@
     "mudancas": 24
    },
    {
+    "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 20
+   },
+   {
+    "pasta": "src/components/navigation",
+    "mudancas": 20
+   },
+   {
     "pasta": "src/components/prediction",
     "mudancas": 20
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 20
-   },
-   {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 19
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 6
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2340,
   "arquivos_codigo": 1794,
-  "linhas_codigo": 313322,
+  "linhas_codigo": 313356,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 513,
-   "linhas": 90542
+   "linhas": 90562
   },
   "src/constants": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 592,
-   "linhas": 74025
+   "linhas": 74039
   },
   "src/types": {
    "arquivos": 2,

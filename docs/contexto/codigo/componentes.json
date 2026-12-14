@@ -4314,7 +4314,7 @@
     "AppShellSkeleton"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 48,
    "dominio": "components/navigation",
    "hooks_locais": [],
    "tabelas": [],
@@ -4427,7 +4427,7 @@
     "PageTransition"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 108,
    "dominio": "components/navigation",
    "hooks_locais": [
     "useReducedMotion"

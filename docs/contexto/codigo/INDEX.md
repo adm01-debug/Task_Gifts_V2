@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ec1ceb8f5a09cb7a62925bb162b2b2158d4b7163` (2026-12-14T12:38:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1720a17f3cecdb4e97b79bc6f00fab77f5ae13f5` (2026-12-14T12:45:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2340 |
 | arquivos_codigo | 1794 |
-| linhas_codigo | 313322 |
+| linhas_codigo | 313356 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -308,8 +308,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15043 nós · 39677 arestas · 1112 comunidades · grafo do commit `ec1ceb8f`
-- comunidades maiores: button.tsx (318), card.tsx (302), lucide-react (276), react (248), client.ts (244), vitest (179), @testing-library/react (162), @tanstack/react-query (150), Mentoria.tsx (148), cn (127), Checkins.tsx (119), Providers.tsx (117)
+- 15043 nós · 39679 arestas · 1107 comunidades · grafo do commit `1720a17f`
+- comunidades maiores: lucide-react (351), button.tsx (295), client.ts (190), vitest (175), skeleton.tsx (166), AdminPanel.tsx (153), cn (129), @testing-library/react (125), Profile.tsx (120), App.tsx (117), PersonalStats.tsx (115), react-router-dom (114)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -317,7 +317,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/02-componentes.md (62)
 - docs/estado/03-hooks-services-lib.md (49)
 - docs/pendencias/_ordem.md (32)
-- docs/estado/09-validacao-e-errata.md (19)
+- docs/estado/09-validacao-e-errata.md (20)
 - src/integrations/supabase/types.ts (19)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
 - docs/estado/06-integracoes.md (11)
@@ -401,6 +401,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `1720a17` fix(a11y): esqueleto de carga vira alvo do skip link e foco espera o conteúdo real (#886)
+- 2026-12-14 `c2a1c19` chore(docs): verifica as etapas 51-70 do PLANO-200 (Bloco 4) no código atual (#887)
 - 2026-12-14 `ec1ceb8` fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)
 - 2026-12-14 `8cf2901` chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)
 - 2026-12-14 `b821942` chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)
@@ -414,8 +416,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `e49e4bc` chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)
 - 2026-12-13 `b5610ba` chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)
 - 2026-12-13 `1bbf68f` chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)
-- 2026-12-13 `4bccb25` feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)
-- 2026-12-13 `65757db` feat(missoes): tela de administracao das missoes de departamento (#866)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
