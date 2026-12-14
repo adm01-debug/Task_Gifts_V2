@@ -571,6 +571,39 @@ Verificado por código em 2026-12-15, contra a main `8cf29018`. Cada linha cita 
 1. **Altura de controle.** `Input` e `Select` são `h-10` (40px) — `src/components/ui/input.tsx:11`, `ui/select.tsx:20` — e o `Button` é `h-11 min-h-[44px]` (`button.tsx:30-31`), então em barra de filtros há degrau de 4px. Unificar exige token `--control-h` e revisão de ~200 telas densas; não foi feito para não mexer em layout sem revisão visual.
 2. **Variantes de marketing.** As 12 variantes continuam: `hero`/`glow`/`premium`/`glass`/`subtle` somam 57 usos explícitos. Enxugar para 5 + `tone` reescreveria essas 57 chamadas sem ganho funcional.
 3. **Slot `actions` no `PageShell`.** Hoje cada página põe a ação primária no próprio corpo; o shell não tem slot `actions`. É acréscimo de API, não defeito.
+### PLANO-200 — Bloco 6 (hierarquia visual e contraste, etapas 91–110)
+
+Verificado por código em 2026-12-15, contra a main `c2a1c194`, e corrigido o que estava pendente na PR #889. Cada linha cita `arquivo:linha`.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 91 | Cor crua do Tailwind vira token semântico | **Parcialmente cumprida:** o que importa em texto está tokenizado, mas restam **569** ocorrências de `bg/text/border/ring-(cores)-NNN` em `.tsx` (medido agora) e **não existe lint** que barre cor crua nova (`grep no-restricted` no eslint = 0). Não há como fechar sem decidir cor por cor; ver resíduo 1 |
+| 92 | Contorno de campo com 3:1 | `src/index.css:138` (`--input: 225 18% 48%`) e `:214` (`228 22% 48%`, tema escuro); guarda em `src/test/contrasteContornoCampo.test.ts` |
+| 93 | Microcopy SNAKE_CASE/inglês vira PT-BR | 13 componentes traduzidos na PR #889 (`Acquire Module` → `Resgatar`, `NO_OBJECTIVES_IN_SECTOR` → `Nenhuma missão diária ativa`, `PROJECTED_SPOILS_V4` → `Prêmios previstos`); aceite `grep -rnoE ">[^<>{]*[A-Z]{3,}_[A-Z]{3,}[^<>}]*<" src/components src/pages` = **0** |
+| 94 | Primário com 4,5:1 nos dois temas | `src/test/contrasteTokens.test.ts` cobre `primary-foreground`/`primary`, `.dark` e `primary-vivid` |
+| 95 | Rótulo de navegação em 12px com estado atual | `tailwind.config.ts:263` (`text-caption` = 0,75rem/12px) e `MobileBottomNav.tsx:285` (`aria-current={active ? "page" : undefined}`) |
+| 96 | Foco visível em alto contraste forçado | `src/index.css:358` (`outline: 2px solid Highlight`) dentro do bloco `forced-colors` iniciado em `:354` |
+| 97 | Ação rápida primária única por perfil | `src/components/StatsGrid.tsx:458` (`data-acao-primaria`), uma por perfil; guarda em `src/test/acoesRapidas.test.tsx:42` |
+| 98 | Título da tela não aparece 3 vezes no celular | `PageShell.tsx:183` — no celular o `h1` é `sr-only`; o chip "Visualizando {title}" foi removido e o header não é `sticky` no celular (estilo só quando `!isMobile`, `:133`); guarda em `src/test/cabecalhoMobile.test.ts:39` |
+| 99 | Barra de progresso acessível e única | `src/components/ui/progress.tsx:15` (`aria-label` obrigatório por tipo), `:47` (`aria-valuetext`), `value` no Root; `DailyQuests.tsx:201` passou a usar `<Progress>` no lugar do `<div>` manual |
+| 100 | Notificação diz "não lida" e mostra a ação no foco | `NotificationCenter.tsx:157` (`group-focus-within:opacity-100`) e rótulo "Não lida" |
+| 101 | Texto de aviso com token próprio | `src/index.css:128` (`--warning-text: 38 92% 28%`) e `:205` (`45 100% 62%`, escuro), expostos em `tailwind.config.ts:44` como `text-warning-strong`; **142 usos de `text-warning` cru foram trocados em 92 arquivos** — restam 4, todos em `src/test/telemetry.test.tsx` (função local do próprio teste, não UI) |
+| 102 | Selo de status com variante por significado | `src/components/ui/badge.tsx:17-21` — `success`/`warning`/`danger`/`info`/`neutral`; a variante `warning` usa `text-warning-strong` (`:18`), não `text-warning` |
+| 103 | Sem opacidade sobre texto secundário | `grep -rn "text-muted-foreground/" src --include=*.tsx` = **0**; não foi preciso criar `--text-subtle` |
+| 104 | Botão desabilitado explica o motivo | `src/components/ui/button.tsx:55` (`disabledReason`), `:88` (assinatura), `:114` (liga `aria-describedby` ao motivo) |
+| 105 | Alto contraste sem filtro que estoure cor | `src/styles/accessibility.css` — `grep "filter:"` = **0**; guarda em `src/test/altoContrastePorTokens.test.ts` |
+| 106 | Cabeçalho sticky que encolhe ao rolar | `PageShell.tsx:131-133` (`data-fixo`/`data-compacto` e `position: sticky` só no desktop), `:144` (`py-8` → `py-2` no compacto), ícone, breadcrumb e subtítulo somem no compacto, `h1` vira `text-xl truncate`; observador em `:84-93` |
+| 107 | Paleta de gráficos por token | `src/index.css:172-181` (claro) e `:220-229` (escuro) definem `--chart-1..8`, `--chart-grid`, `--chart-axis`; `grep 'stroke="#\|fill="#' src/components src/pages` só acha o logo do Google (`auth/GoogleOAuthButton.tsx:32-35`, cor de marca) e o ponteiro do `luckywheel/LuckyWheel.tsx:99` |
+| 108 | Tema claro sem cor fixa de tema escuro | `grep "text-white\|text-zinc-[56]00"` nos 10 arquivos do escopo = **0**; `DailyQuests` trocou `bg-black/40`/`bg-black/20` por `bg-muted`/`bg-muted/60`, `RewardCard` trocou `bg-warning/10` por `bg-warning` na barra |
+| 109 | Nada de fonte abaixo de 12px | `node scripts/ci/check-font-scale.mjs` — "Piso de fonte ok"; rodado na CI (`ci.yml:122`) |
+| 110 | Escala tipográfica sem tudo-maiúsculo/itálico/black | `RewardCard.tsx:150-156` — título `text-lg font-semibold` e descrição `text-sm` sem caixa-alta; caixa-alta só no eyebrow curto de categoria (`:148`) e em rótulo de 1 palavra (`:168`) |
+
+**Resíduos declarados, não silenciados** (medidos agora):
+
+1. **Cor crua do Tailwind (etapa 91).** 569 ocorrências de `bg/text/border/ring-(cor)-NNN` continuam. Boa parte é legítima (gradiente decorativo, estado de gráfico, marca), mas sem lint que barre cor nova (`eslint` não tem `no-restricted-syntax` para cor) a regra volta sozinha. Fechar exige lint + varredura visual, não um sed.
+2. **`--text-subtle` não foi criado (etapa 103).** A opacidade sobre `muted-foreground` já era 0, então o token seria API sem uso.
+3. **`text-warning` em `src/test/telemetry.test.tsx:309-322`.** É a função `getColorClass` do próprio teste, que continua esperando `text-warning`; nenhum componente de produção usa o token cru.
+
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -586,7 +619,7 @@ Verificado por código em 2026-12-15, contra a main `8cf29018`. Cada linha cita 
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Blocos 1 a 5 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70 e 71–90, todas com `arquivo:linha` nas cinco tabelas acima. Restam sem verificação linha a linha as etapas 91–200.
+PLANO-200: **Blocos 1 a 6 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70, 71–90 e 91–110, todas com `arquivo:linha` nas seis tabelas acima. Restam sem verificação linha a linha as etapas 111–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 
