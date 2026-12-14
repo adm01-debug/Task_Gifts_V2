@@ -26,16 +26,26 @@ function aoTrocarDeRota(pathname: string) {
   if (agora - ultimaTrocaDeRota < 500) return;
   ultimaTrocaDeRota = agora;
 
-  const principal = document.getElementById("main-content");
-  if (principal) {
-    const ativo = document.activeElement as HTMLElement | null;
-    const digitando = !!ativo && (ativo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ativo.tagName));
-    // Dentro de um dialog aberto o foco pertence ao dialog, não à página.
-    const emDialogo = !!ativo?.closest('[role="dialog"], [role="alertdialog"]');
-    if (!emDialogo && (!ativo || ativo === document.body || digitando)) {
-      principal.focus({ preventScroll: true });
+  // O `#main-content` do esqueleto de carga (etapa 59) tem `data-esqueleto`:
+  // focar nele perderia o foco quando o chunk chegasse e ele fosse trocado pelo
+  // conteúdo real, então esperamos o miolo de verdade aparecer.
+  const inicio = Date.now();
+  const focarQuandoHouverConteudo = () => {
+    const principal = document.getElementById("main-content");
+    if (principal && principal.dataset.esqueleto !== "true") {
+      const ativo = document.activeElement as HTMLElement | null;
+      const digitando = !!ativo && (ativo.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(ativo.tagName));
+      // Dentro de um dialog aberto o foco pertence ao dialog, não à página.
+      const emDialogo = !!ativo?.closest('[role="dialog"], [role="alertdialog"]');
+      if (!emDialogo && (!ativo || ativo === document.body || digitando)) {
+        principal.focus({ preventScroll: true });
+      }
+      return;
     }
-  }
+    if (Date.now() - inicio > 1500) return;
+    requestAnimationFrame(focarQuandoHouverConteudo);
+  };
+  focarQuandoHouverConteudo();
 
   anunciarRota(pathname);
 }
