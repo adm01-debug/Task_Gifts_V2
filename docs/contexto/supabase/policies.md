@@ -364,6 +364,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.positions | Everyone can view positions | SELECT | PERMISSIVE | public | `true` |  |
 | public.postmortem_actions | Admins manage postmortem actions | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.postmortems | Admins manage postmortems | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.power_ups | power_ups ativos para logado | SELECT | PERMISSIVE | authenticated | `(is_active OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.prediction_admin_events | prediction_admin_events_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.prediction_markets | prediction_markets_admin_all | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.prediction_markets | prediction_markets_user_select | SELECT | PERMISSIVE | authenticated | `((status <> 'draft'::text) OR has_role(auth.uid(), 'admin'::app_role))` |  |
@@ -501,6 +502,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_positions | Admins can manage user positions | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_positions | Managers can view team positions | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.user_positions | Users can view own positions | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
+| public.user_power_ups | user_power_ups do proprio usuario | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.user_roles | Admins can manage all roles | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.user_roles | Users can view their own roles | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |
 | public.user_seasonal_progress | Managers can view all progress | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |

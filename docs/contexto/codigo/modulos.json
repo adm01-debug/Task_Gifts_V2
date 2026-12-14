@@ -1233,7 +1233,7 @@
    "modulo": "components/admin",
    "arquivos": 54,
    "testes": 0,
-   "linhas": 12991,
+   "linhas": 13116,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12268,7 +12268,7 @@
    "modulo": "lib",
    "arquivos": 150,
    "testes": 0,
-   "linhas": 25634,
+   "linhas": 25637,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13456,9 +13456,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 91,
+   "arquivos": 92,
    "testes": 0,
-   "linhas": 27869,
+   "linhas": 28096,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -13530,6 +13530,7 @@
     "/memoria/admin",
     "/mentoria",
     "/minhas-missoes",
+    "/minhas-tarefas",
     "/missoes/admin",
     "/notificacoes",
     "/pdi",
@@ -13559,7 +13560,7 @@
     "/trails/:id"
    ],
    "rotas_http": [],
-   "componentes": 91,
+   "componentes": 92,
    "hooks_locais": [
     "useAICoach",
     "useAberturasDoLuckyDropHoje",
@@ -16693,7 +16694,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 588,
+   "testes": 589,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

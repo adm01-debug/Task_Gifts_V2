@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 572,
+ "total": 573,
  "orfaos": 11,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -32,7 +32,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 467,
+   "linhas": 469,
    "dominio": null,
    "hooks_locais": [
     "useAuth",
@@ -899,7 +899,7 @@
     "TaskExecutionTab"
    ],
    "export_default": null,
-   "linhas": 354,
+   "linhas": 467,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -913,10 +913,11 @@
     "PositionsManager"
    ],
    "export_default": null,
-   "linhas": 503,
+   "linhas": 515,
    "dominio": "components/admin",
    "hooks_locais": [
     "useActivePositions",
+    "useApplyPenalty",
     "useAssignUserPosition",
     "useAuth",
     "useCompleteTaskScore",
@@ -6649,7 +6650,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 262,
+   "usado_por": 263,
    "orfao": false
   },
   {
@@ -6686,7 +6687,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 330,
    "orfao": false
   },
   {
@@ -6721,7 +6722,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 314,
+   "usado_por": 315,
    "orfao": false
   },
   {
@@ -6963,7 +6964,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -6978,7 +6979,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -7511,7 +7512,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 191,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -8113,7 +8114,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "orfao": false
   },
   {
@@ -9172,6 +9173,26 @@
     "useQuest",
     "useQuestSteps",
     "useUpdateQuestProgress"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MinhasTarefas.tsx",
+   "exports": [
+    "MinhasTarefas"
+   ],
+   "export_default": "MinhasTarefas",
+   "linhas": 227,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAuth",
+    "useCompleteTaskScore",
+    "useMyTaskScores",
+    "useTaskPenalties",
+    "useUserTaskStats"
    ],
    "tabelas": [],
    "edges": [],

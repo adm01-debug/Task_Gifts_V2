@@ -4170,7 +4170,7 @@
     "prefetchRoute"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 164,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4206,7 +4206,7 @@
     "tituloDaRota"
    ],
    "export_default": null,
-   "linhas": 302,
+   "linhas": 304,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -7823,10 +7823,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/admin",
-    "hooks"
+    "hooks",
+    "pages"
    ],
    "coberto_por_testes": 3,
    "orfao": false

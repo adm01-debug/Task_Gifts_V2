@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4047ba54abd9744765002a8afa648b41e6a20e51",
+  "sha": "ffbff16f49e7676d52c620a996864136a0b445d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 11:14 UTC",
-  "files_total": 2342,
-  "code_files": 2202,
-  "code_lines": 370112
+  "generated_at": "2026-12-14 11:20 UTC",
+  "files_total": 2346,
+  "code_files": 2206,
+  "code_lines": 370907
  },
  "version": "1.3.2",
- "facts_hash": "ed78d690a3abae2d",
+ "facts_hash": "f42c1b502cf62bb3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,8 +204,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 896,
-   ".tsx": 860,
-   ".sql": 410,
+   ".tsx": 862,
+   ".sql": 412,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -27897,33 +27897,38 @@
     ]
    },
    "apply_task_penalty": {
-    "args": "p_user_id UUID, p_task_score_id UUID, p_penalty_type TEXT, p_xp_deducted INTEGER, p_coins_deducted INTEGER DEFAULT 0, p_reason TEXT DEFAULT NULL, p_applied_by UUID DEFAULT NULL",
-    "returns": "UUID",
+    "args": "p_user_id uuid, p_task_score_id uuid, p_penalty_type text, p_xp_deducted integer, p_coins_deducted integer DEFAULT 0, p_reason text DEFAULT NULL::text, p_applied_by uuid DEFAULT NULL::uuid",
+    "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_penalty_id UUID; BEGIN INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, coins_deducted, reason, applied_by) VALUES (p_user_id, p_task_score_id, p_penalty_type, p_xp_deducted, p_coins_deducted, p_reason, p_applied_by) RETURNING id INTO v_penalty_id; UPDATE profiles SET xp = GREATEST(0, xp - p_xp_deducted), coins = GREATEST(0, coins - p_coins_deducted), updated_at = now() WHERE id = p_user_id; UPDATE task_scores SET xp_penalty = xp_penalty + p_xp_deducted WHERE id = p_task_score_id; RETURN v_penalty_id; END;",
-    "raises": [],
+    "body": "DECLARE v_penalty_id UUID; v_uid UUID := auth.uid(); v_task_user UUID; BEGIN IF v_uid IS NOT NULL AND NOT (public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager')) THEN RAISE EXCEPTION 'Acesso negado: apenas gestores podem aplicar penalidades' USING ERRCODE = '42501'; END IF; IF p_task_score_id IS NOT NULL THEN SELECT user_id INTO v_task_user FROM task_scores WHERE id = p_task_score_id; IF v_task_user IS NOT NULL AND v_task_user IS DISTINCT FROM p_user_id THEN RAISE EXCEPTION 'A tarefa informada pertence a outro colaborador' USING ERRCODE = '42501'; END IF; END IF; INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, coins_deducted, reason, applied_by) …",
+    "raises": [
+     "Acesso negado: apenas gestores podem aplicar penalidades",
+     "A tarefa informada pertence a outro colaborador"
+    ],
     "tables": [
+     "p_user_id",
      "profiles",
      "task_penalties",
      "task_scores",
-     "v_penalty_id"
+     "v_penalty_id",
+     "v_task_user"
     ]
    },
    "complete_task_score": {
     "args": "p_task_score_id uuid, p_status task_completion_status DEFAULT 'on_time'::task_completion_status",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_task task_scores%ROWTYPE; v_template position_task_templates%ROWTYPE; v_xp_earned INTEGER := 0; v_coins_earned INTEGER := 0; v_xp_penalty INTEGER := 0; v_is_late BOOLEAN := false; v_late_hours INTEGER := 0; v_uid UUID := auth.uid(); v_privileged BOOLEAN; BEGIN SELECT * INTO v_task FROM task_scores WHERE id = p_task_score_id; IF v_task IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Task not found'); END IF; IF v_uid IS NOT NULL THEN v_privileged := public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager'); IF NOT v_privileged THEN IF v_task.user_id IS DISTINCT FROM v_uid THEN RAISE EXCEPTION 'Acesso negado: apenas gestores podem concluir tarefas de out …",
+    "body": "DECLARE v_task task_scores%ROWTYPE; v_template position_task_templates%ROWTYPE; v_xp_earned INTEGER := 0; v_coins_earned INTEGER := 0; v_xp_penalty INTEGER := 0; v_coins_penalty INTEGER := 0; v_regra JSONB; v_regra_nome TEXT; v_is_late BOOLEAN := false; v_late_hours INTEGER := 0; v_uid UUID := auth.uid(); v_privileged BOOLEAN; BEGIN SELECT * INTO v_task FROM task_scores WHERE id = p_task_score_id; IF v_task IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Task not found'); END IF; IF v_uid IS NOT NULL THEN v_privileged := public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager'); IF NOT v_privileged THEN IF v_task.user_id IS DISTINCT FROM v_uid THEN RAISE EXCEPTI …",
     "raises": [
-     "Acesso negado: apenas gestores podem concluir tarefas de outros usuários",
+     "Acesso negado: apenas gestores podem concluir tarefas de outros usuarios",
      "Acesso negado: apenas gestores podem rejeitar ou devolver tarefas",
-     "Tarefa já finalizada"
+     "Tarefa ja finalizada"
     ],
     "tables": [
      "position_task_templates",
@@ -33632,6 +33637,22 @@
      "query_telemetry"
     ]
    },
+   "penalidade_da_regra": {
+    "args": "p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_rule penalty_rules%ROWTYPE; v_tipos text[]; v_ocorrencias INTEGER := 0; v_mult NUMERIC := 1; v_xp INTEGER; v_coins INTEGER; BEGIN IF p_penalty_type IS NULL THEN RETURN jsonb_build_object('found', false); END IF; v_tipos := CASE p_penalty_type WHEN 'incomplete' THEN ARRAY['incomplete', 'quality'] ELSE ARRAY[p_penalty_type] END; SELECT * INTO v_rule FROM penalty_rules WHERE is_active = true AND penalty_type = ANY (v_tipos) ORDER BY array_position(v_tipos, penalty_type) LIMIT 1; IF v_rule IS NULL THEN RETURN jsonb_build_object('found', false); END IF; IF v_rule.is_escalating THEN SELECT count(*) INTO v_ocorrencias FROM task_penalties WHERE user_id = p_user_id AND penalty_type = v_rule …",
+    "raises": [],
+    "tables": [
+     "penalty_rules",
+     "task_penalties",
+     "v_ocorrencias",
+     "v_rule"
+    ]
+   },
    "avancar_desafio_do_usuario": {
     "args": "p_user uuid, p_type text, p_increment integer default 1",
     "returns": "jsonb",
@@ -39136,6 +39157,8 @@
    "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql",
    "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
    "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
+   "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+   "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
@@ -51046,6 +51069,62 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "penalidade_da_regra",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "penalidade_da_regra",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "penalidade_da_regra",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "avancar_desafio_do_usuario",
     "objkind": "function",
@@ -51909,21 +51988,6 @@
     "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
    },
    {
-    "function": "complete_task_score",
-    "msg": "Acesso negado: apenas gestores podem concluir tarefas de outros usuários",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
-    "function": "complete_task_score",
-    "msg": "Acesso negado: apenas gestores podem rejeitar ou devolver tarefas",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
-    "function": "complete_task_score",
-    "msg": "Tarefa já finalizada",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
     "function": "generate_certificate_code",
     "msg": "Não foi possível gerar um código de certificado único",
     "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
@@ -52587,6 +52651,31 @@
     "function": "quiz_registrar_score",
     "msg": "nenhuma resposta registrada hoje",
     "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "complete_task_score",
+    "msg": "Acesso negado: apenas gestores podem concluir tarefas de outros usuarios",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "function": "complete_task_score",
+    "msg": "Acesso negado: apenas gestores podem rejeitar ou devolver tarefas",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "function": "complete_task_score",
+    "msg": "Tarefa ja finalizada",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "function": "apply_task_penalty",
+    "msg": "Acesso negado: apenas gestores podem aplicar penalidades",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "function": "apply_task_penalty",
+    "msg": "A tarefa informada pertence a outro colaborador",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
    }
   ],
   "seed": [],
@@ -54182,6 +54271,36 @@
      "unlock_achievement_secure"
     ],
     "deps_count": 96
+   },
+   {
+    "path": "",
+    "file": "src/pages/MinhasTarefas.tsx",
+    "component": "MinhasTarefas",
+    "tables_transitive": [
+     "boss_battle_damage",
+     "boss_battles",
+     "new_device_alerts",
+     "penalty_rules",
+     "position_task_templates",
+     "positions",
+     "role_permissions",
+     "roles",
+     "task_penalties",
+     "task_scores",
+     "user_devices",
+     "user_positions",
+     "user_roles"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "apply_task_penalty",
+     "complete_task_score",
+     "deal_boss_damage",
+     "get_boss_battle_leaderboard",
+     "registrar_meu_acesso",
+     "settle_boss_battle"
+    ],
+    "deps_count": 91
    },
    {
     "path": "",
@@ -56956,6 +57075,13 @@
    },
    {
     "path": "/minhas-missoes",
+    "component": "RotaProtegida",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "/minhas-tarefas",
     "component": "RotaProtegida",
     "guard": "",
     "roles": [],
@@ -60050,7 +60176,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 651,
+   "lines": 653,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -60084,7 +60210,7 @@
   {
    "module": "src/components",
    "files": 512,
-   "lines": 90293,
+   "lines": 90418,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60538,7 +60664,7 @@
   {
    "module": "src/lib",
    "files": 151,
-   "lines": 25731,
+   "lines": 25734,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -60697,8 +60823,8 @@
   },
   {
    "module": "src/pages",
-   "files": 92,
-   "lines": 28056,
+   "files": 93,
+   "lines": 28283,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -60838,6 +60964,7 @@
     "src/pages/MemoryGamePage.tsx",
     "src/pages/Mentoria.tsx",
     "src/pages/MinhasMissoes.tsx",
+    "src/pages/MinhasTarefas.tsx",
     "src/pages/MissoesDepartamentoAdmin.tsx",
     "src/pages/NotFound.tsx",
     "src/pages/Notifications.tsx",
@@ -60863,8 +60990,7 @@
     "src/pages/SecurityDashboard.tsx",
     "src/pages/SecurityDigests.tsx",
     "src/pages/SecurityRunbook.tsx",
-    "src/pages/SequenceGamePage.tsx",
-    "src/pages/SequenceProcedureAdminPage.tsx"
+    "src/pages/SequenceGamePage.tsx"
    ]
   },
   {
@@ -61267,8 +61393,8 @@
   },
   {
    "module": "src/test",
-   "files": 588,
-   "lines": 73619,
+   "files": 589,
+   "lines": 73744,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61642,8 +61768,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 379,
-   "lines": 52034,
+   "files": 381,
+   "lines": 52347,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -67364,6 +67490,16 @@
     "rules": "type=datetime-local"
    },
    {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "penalidade-xp",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/admin/positions/TaskExecutionTab.tsx",
+    "field": "penalidade-moedas",
+    "rules": "type=number, min=0"
+   },
+   {
     "file": "src/components/auction/AuctionAdminForm.tsx",
     "field": "auction-starting-bid",
     "rules": "type=number, min=1, step=1"
@@ -71399,6 +71535,22 @@
    {
     "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+    "value": "manager"
+   },
+   {
+    "file": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
+    "value": "manager"
    }
   ],
   "comments": [
@@ -90701,6 +90853,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/MinhasTarefas.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/MinhasTarefas.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/MinhasTarefas.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/MinhasTarefas.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/Pdi.tsx",
     "field": "status",
     "value": "active",
@@ -95257,6 +95433,10 @@
    {
     "file": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
     "line": "expires_at = now() + interval '12 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+    "line": "AND created_at > now() - interval '90 days';"
    }
   ],
   "percents": [
@@ -108551,6 +108731,22 @@
     "name": "mostra estado vazio quando nada foi atribuido"
    },
    {
+    "file": "src/test/minhasTarefasEntrega.test.tsx",
+    "name": "Minhas tarefas — entrega pelo colaborador"
+   },
+   {
+    "file": "src/test/minhasTarefasEntrega.test.tsx",
+    "name": "entrega a tarefa pendente informando o status escolhido"
+   },
+   {
+    "file": "src/test/minhasTarefasEntrega.test.tsx",
+    "name": "mostra o estado vazio quando não há tarefa atribuída"
+   },
+   {
+    "file": "src/test/minhasTarefasEntrega.test.tsx",
+    "name": "não oferece entrega para tarefa já concluída"
+   },
+   {
     "file": "src/test/missionClaimRpc.test.ts",
     "name": "resgate de recompensa de missão"
    },
@@ -116001,6 +116197,18 @@
    {
     "file": "src/test/tarefasDoCargoTela.test.tsx",
     "name": "escolher template do cargo herda o prazo e o título"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "penalidade manual na tarefa"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "aplica penalidade informando valores e motivo"
+   },
+   {
+    "file": "src/test/tarefasDoCargoTela.test.tsx",
+    "name": "sem permissao de penalidade o botao nao aparece"
    },
    {
     "file": "src/test/teamChallengesService.test.ts",
@@ -127422,33 +127630,38 @@
     ]
    },
    "apply_task_penalty": {
-    "args": "p_user_id UUID, p_task_score_id UUID, p_penalty_type TEXT, p_xp_deducted INTEGER, p_coins_deducted INTEGER DEFAULT 0, p_reason TEXT DEFAULT NULL, p_applied_by UUID DEFAULT NULL",
-    "returns": "UUID",
+    "args": "p_user_id uuid, p_task_score_id uuid, p_penalty_type text, p_xp_deducted integer, p_coins_deducted integer DEFAULT 0, p_reason text DEFAULT NULL::text, p_applied_by uuid DEFAULT NULL::uuid",
+    "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251223002456_a5001762-a7bf-4e65-a1be-b366060925b7.sql",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_penalty_id UUID; BEGIN INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, coins_deducted, reason, applied_by) VALUES (p_user_id, p_task_score_id, p_penalty_type, p_xp_deducted, p_coins_deducted, p_reason, p_applied_by) RETURNING id INTO v_penalty_id; UPDATE profiles SET xp = GREATEST(0, xp - p_xp_deducted), coins = GREATEST(0, coins - p_coins_deducted), updated_at = now() WHERE id = p_user_id; UPDATE task_scores SET xp_penalty = xp_penalty + p_xp_deducted WHERE id = p_task_score_id; RETURN v_penalty_id; END;",
-    "raises": [],
+    "body": "DECLARE v_penalty_id UUID; v_uid UUID := auth.uid(); v_task_user UUID; BEGIN IF v_uid IS NOT NULL AND NOT (public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager')) THEN RAISE EXCEPTION 'Acesso negado: apenas gestores podem aplicar penalidades' USING ERRCODE = '42501'; END IF; IF p_task_score_id IS NOT NULL THEN SELECT user_id INTO v_task_user FROM task_scores WHERE id = p_task_score_id; IF v_task_user IS NOT NULL AND v_task_user IS DISTINCT FROM p_user_id THEN RAISE EXCEPTION 'A tarefa informada pertence a outro colaborador' USING ERRCODE = '42501'; END IF; END IF; INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, coins_deducted, reason, applied_by) …",
+    "raises": [
+     "Acesso negado: apenas gestores podem aplicar penalidades",
+     "A tarefa informada pertence a outro colaborador"
+    ],
     "tables": [
+     "p_user_id",
      "profiles",
      "task_penalties",
      "task_scores",
-     "v_penalty_id"
+     "v_penalty_id",
+     "v_task_user"
     ]
    },
    "complete_task_score": {
     "args": "p_task_score_id uuid, p_status task_completion_status DEFAULT 'on_time'::task_completion_status",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_task task_scores%ROWTYPE; v_template position_task_templates%ROWTYPE; v_xp_earned INTEGER := 0; v_coins_earned INTEGER := 0; v_xp_penalty INTEGER := 0; v_is_late BOOLEAN := false; v_late_hours INTEGER := 0; v_uid UUID := auth.uid(); v_privileged BOOLEAN; BEGIN SELECT * INTO v_task FROM task_scores WHERE id = p_task_score_id; IF v_task IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Task not found'); END IF; IF v_uid IS NOT NULL THEN v_privileged := public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager'); IF NOT v_privileged THEN IF v_task.user_id IS DISTINCT FROM v_uid THEN RAISE EXCEPTION 'Acesso negado: apenas gestores podem concluir tarefas de out …",
+    "body": "DECLARE v_task task_scores%ROWTYPE; v_template position_task_templates%ROWTYPE; v_xp_earned INTEGER := 0; v_coins_earned INTEGER := 0; v_xp_penalty INTEGER := 0; v_coins_penalty INTEGER := 0; v_regra JSONB; v_regra_nome TEXT; v_is_late BOOLEAN := false; v_late_hours INTEGER := 0; v_uid UUID := auth.uid(); v_privileged BOOLEAN; BEGIN SELECT * INTO v_task FROM task_scores WHERE id = p_task_score_id; IF v_task IS NULL THEN RETURN jsonb_build_object('success', false, 'error', 'Task not found'); END IF; IF v_uid IS NOT NULL THEN v_privileged := public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager'); IF NOT v_privileged THEN IF v_task.user_id IS DISTINCT FROM v_uid THEN RAISE EXCEPTI …",
     "raises": [
-     "Acesso negado: apenas gestores podem concluir tarefas de outros usuários",
+     "Acesso negado: apenas gestores podem concluir tarefas de outros usuarios",
      "Acesso negado: apenas gestores podem rejeitar ou devolver tarefas",
-     "Tarefa já finalizada"
+     "Tarefa ja finalizada"
     ],
     "tables": [
      "position_task_templates",
@@ -133157,6 +133370,22 @@
      "query_telemetry"
     ]
    },
+   "penalidade_da_regra": {
+    "args": "p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_rule penalty_rules%ROWTYPE; v_tipos text[]; v_ocorrencias INTEGER := 0; v_mult NUMERIC := 1; v_xp INTEGER; v_coins INTEGER; BEGIN IF p_penalty_type IS NULL THEN RETURN jsonb_build_object('found', false); END IF; v_tipos := CASE p_penalty_type WHEN 'incomplete' THEN ARRAY['incomplete', 'quality'] ELSE ARRAY[p_penalty_type] END; SELECT * INTO v_rule FROM penalty_rules WHERE is_active = true AND penalty_type = ANY (v_tipos) ORDER BY array_position(v_tipos, penalty_type) LIMIT 1; IF v_rule IS NULL THEN RETURN jsonb_build_object('found', false); END IF; IF v_rule.is_escalating THEN SELECT count(*) INTO v_ocorrencias FROM task_penalties WHERE user_id = p_user_id AND penalty_type = v_rule …",
+    "raises": [],
+    "tables": [
+     "penalty_rules",
+     "task_penalties",
+     "v_ocorrencias",
+     "v_rule"
+    ]
+   },
    "avancar_desafio_do_usuario": {
     "args": "p_user uuid, p_type text, p_increment integer default 1",
     "returns": "jsonb",
@@ -134308,21 +134537,6 @@
     "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
    },
    {
-    "function": "complete_task_score",
-    "msg": "Acesso negado: apenas gestores podem concluir tarefas de outros usuários",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
-    "function": "complete_task_score",
-    "msg": "Acesso negado: apenas gestores podem rejeitar ou devolver tarefas",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
-    "function": "complete_task_score",
-    "msg": "Tarefa já finalizada",
-    "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
-   },
-   {
     "function": "generate_certificate_code",
     "msg": "Não foi possível gerar um código de certificado único",
     "src": "supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql"
@@ -134986,6 +135200,31 @@
     "function": "quiz_registrar_score",
     "msg": "nenhuma resposta registrada hoje",
     "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "complete_task_score",
+    "msg": "Acesso negado: apenas gestores podem concluir tarefas de outros usuarios",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "function": "complete_task_score",
+    "msg": "Acesso negado: apenas gestores podem rejeitar ou devolver tarefas",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "function": "complete_task_score",
+    "msg": "Tarefa ja finalizada",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "function": "apply_task_penalty",
+    "msg": "Acesso negado: apenas gestores podem aplicar penalidades",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "function": "apply_task_penalty",
+    "msg": "A tarefa informada pertence a outro colaborador",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
    }
   ],
   "db_generated": [
@@ -136781,6 +137020,7 @@
       "compara:src/lib/pushOutbox.ts",
       "compara:src/pages/CardAlbumPage.tsx",
       "compara:src/pages/Mentoria.tsx",
+      "compara:src/pages/MinhasTarefas.tsx",
       "compara:src/pages/ScratchCardPage.tsx",
       "compara:src/pages/Shop.tsx",
       "compara:src/services/positionsService.ts",
@@ -141305,6 +141545,8 @@
    "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
    "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
    "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+   "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+   "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
   ],
   "security_definer_fns": [
@@ -141524,6 +141766,7 @@
    "open_card_pack",
    "open_lucky_drop",
    "open_mission_progress",
+   "penalidade_da_regra",
    "place_auction_bid",
    "place_prediction_stake",
    "pode_revisar_reset_senha",
@@ -153305,6 +153548,62 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "penalidade_da_regra",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "penalidade_da_regra",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "penalidade_da_regra",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_task_penalty",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "avancar_desafio_do_usuario",
     "objkind": "function",
@@ -156900,7 +157199,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 467,
+   "lines": 469,
    "exports": [
     "default App"
    ],
@@ -157216,6 +157515,12 @@
     },
     {
      "path": "/minhas-missoes",
+     "component": "RotaProtegida",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/minhas-tarefas",
      "component": "RotaProtegida",
      "guard": "",
      "roles": []
@@ -159963,7 +160268,7 @@
   },
   "src/components/admin/PositionsManager.tsx": {
    "path": "src/components/admin/PositionsManager.tsx",
-   "lines": 503,
+   "lines": 515,
    "exports": [
     "const PositionsManager"
    ],
@@ -160326,7 +160631,7 @@
   },
   "src/components/admin/positions/TaskExecutionTab.tsx": {
    "path": "src/components/admin/positions/TaskExecutionTab.tsx",
-   "lines": 354,
+   "lines": 467,
    "exports": [
     "function TaskExecutionTab"
    ],
@@ -160334,6 +160639,14 @@
     {
      "field": "tarefa-prazo",
      "rules": "type=datetime-local"
+    },
+    {
+     "field": "penalidade-xp",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "penalidade-moedas",
+     "rules": "type=number, min=0"
     }
    ],
    "status_values": [
@@ -174887,7 +175200,7 @@
   },
   "src/lib/routeChunks.ts": {
    "path": "src/lib/routeChunks.ts",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "type CarregadorDeRota",
     "const carregadoresPorRota",
@@ -174903,7 +175216,7 @@
   },
   "src/lib/routes.ts": {
    "path": "src/lib/routes.ts",
-   "lines": 302,
+   "lines": 304,
    "exports": [
     "type NivelRota",
     "interface RotaManifesto",
@@ -177589,6 +177902,35 @@
    "lines": 200,
    "exports": [
     "function MinhasMissoes"
+   ]
+  },
+  "src/pages/MinhasTarefas.tsx": {
+   "path": "src/pages/MinhasTarefas.tsx",
+   "lines": 227,
+   "exports": [
+    "function MinhasTarefas"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
    ]
   },
   "src/pages/MissoesDepartamentoAdmin.tsx": {
@@ -187724,7 +188066,7 @@
   },
   "src/test/acaoDestrutivaConfirma.test.tsx": {
    "path": "src/test/acaoDestrutivaConfirma.test.tsx",
-   "lines": 66,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "exclusao de cargo pede confirmacao",
@@ -189919,7 +190261,7 @@
   },
   "src/test/cargoDialogoTela.test.tsx": {
    "path": "src/test/cargoDialogoTela.test.tsx",
-   "lines": 59,
+   "lines": 60,
    "is_test": true,
    "tests": [
     "cadastro de cargo",
@@ -193273,6 +193615,17 @@
     "Minhas missoes",
     "avanca uma etapa por vez e conclui a missao na ultima",
     "mostra estado vazio quando nada foi atribuido"
+   ]
+  },
+  "src/test/minhasTarefasEntrega.test.tsx": {
+   "path": "src/test/minhasTarefasEntrega.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "Minhas tarefas — entrega pelo colaborador",
+    "entrega a tarefa pendente informando o status escolhido",
+    "mostra o estado vazio quando não há tarefa atribuída",
+    "não oferece entrega para tarefa já concluída"
    ]
   },
   "src/test/missionClaimRpc.test.ts": {
@@ -197061,7 +197414,7 @@
   },
   "src/test/tarefasDoCargoTela.test.tsx": {
    "path": "src/test/tarefasDoCargoTela.test.tsx",
-   "lines": 162,
+   "lines": 193,
    "is_test": true,
    "tests": [
     "execução das tarefas do cargo",
@@ -197069,7 +197422,10 @@
     "concluir no prazo registra a entrega sem pedir confirmação",
     "devolver para retrabalho pede confirmação antes de penalizar",
     "atribuir tarefa envia colaborador, título e prazo",
-    "escolher template do cargo herda o prazo e o título"
+    "escolher template do cargo herda o prazo e o título",
+    "penalidade manual na tarefa",
+    "aplica penalidade informando valores e motivo",
+    "sem permissao de penalidade o botao nao aparece"
    ]
   },
   "src/test/teamChallengesService.test.ts": {
@@ -204732,6 +205088,27 @@
    "path": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
    "lines": 102
   },
+  "supabase/migrations/20261286000000_motor_de_penalidades.sql": {
+   "path": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+   "lines": 249,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "temporal": [
+    "AND created_at > now() - interval '90 days';"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql": {
+   "path": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
+   "lines": 64,
+   "role_checks": [
+    "admin",
+    "manager"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql": {
    "path": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
    "lines": 245,
@@ -204854,10 +205231,32 @@
   }
  },
  "git": {
-  "sha": "4047ba54abd9744765002a8afa648b41e6a20e51",
+  "sha": "ffbff16f49e7676d52c620a996864136a0b445d7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ffbff16",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): tela do colaborador e motor de penalidades",
+    "files": [
+     "docs/estado/03-hooks-services-lib.md",
+     "docs/estado/08-migrations.md",
+     "src/App.tsx",
+     "src/components/admin/PositionsManager.tsx",
+     "src/components/admin/positions/TaskExecutionTab.tsx",
+     "src/lib/routeChunks.ts",
+     "src/lib/routes.ts",
+     "src/pages/MinhasTarefas.tsx",
+     "src/test/acaoDestrutivaConfirma.test.tsx",
+     "src/test/cargoDialogoTela.test.tsx",
+     "src/test/minhasTarefasEntrega.test.tsx",
+     "src/test/tarefasDoCargoTela.test.tsx",
+     "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+     "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+    ]
+   },
    {
     "sha": "4047ba5",
     "date": "2026-12-14",
@@ -205212,23 +205611,40 @@
     "files": [
      "src/vite-env.d.ts"
     ]
-   },
-   {
-    "sha": "840534c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(gamificacao): badge de trilha e de desafio sazonal passa a ser concedido (#822)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/08-migrations.md",
-     "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     8
+   ],
+   [
+    "src/App.tsx",
+    3
+   ],
+   [
+    "src/components/admin/PositionsManager.tsx",
+    3
+   ],
+   [
+    "src/components/admin/positions/TaskExecutionTab.tsx",
+    3
+   ],
+   [
+    "src/lib/routeChunks.ts",
+    3
+   ],
+   [
+    "src/lib/routes.ts",
+    3
+   ],
+   [
+    "src/test/acaoDestrutivaConfirma.test.tsx",
+    3
+   ],
+   [
+    "src/test/cargoDialogoTela.test.tsx",
+    3
    ],
    [
     "docs/pendencias/15-backend-sem-ui.md",
@@ -205247,27 +205663,11 @@
     3
    ],
    [
-    "src/components/admin/PositionsManager.tsx",
+    "docs/estado/03-hooks-services-lib.md",
     2
    ],
    [
-    "src/test/acaoDestrutivaConfirma.test.tsx",
-    2
-   ],
-   [
-    "src/test/cargoDialogoTela.test.tsx",
-    2
-   ],
-   [
-    "src/App.tsx",
-    2
-   ],
-   [
-    "src/lib/routeChunks.ts",
-    2
-   ],
-   [
-    "src/lib/routes.ts",
+    "src/test/tarefasDoCargoTela.test.tsx",
     2
    ],
    [
@@ -205283,27 +205683,15 @@
     2
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    2
-   ],
-   [
     "src/components/admin/telemetry/TelemetryTable.tsx",
     2
    ],
    [
-    "src/components/admin/positions/TaskExecutionTab.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "docs/estado/08-migrations.md",
     1
    ],
    [
-    "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-    1
-   ],
-   [
-    "src/lib/exportReports.ts",
+    "src/pages/MinhasTarefas.tsx",
     1
    ]
   ]

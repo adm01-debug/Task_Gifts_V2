@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 617,
+ "total": 618,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 605
+  "unit": 606
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 590
+   "arquivos": 591
   },
   {
    "padrao": "outro",
@@ -198,7 +198,7 @@
   {
    "arquivo": "src/test/acaoDestrutivaConfirma.test.tsx",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 67,
    "testa": [
     "src/components/admin/PositionsManager.tsx"
    ],
@@ -1193,7 +1193,7 @@
   {
    "arquivo": "src/test/cargoDialogoTela.test.tsx",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 60,
    "testa": [
     "src/components/admin/PositionsManager.tsx"
    ],
@@ -2859,6 +2859,15 @@
     "src/pages/MinhasMissoes.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/test/minhasTarefasEntrega.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/pages/MinhasTarefas.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/missionClaimRpc.test.ts",
@@ -4660,12 +4669,12 @@
   {
    "arquivo": "src/test/tarefasDoCargoTela.test.tsx",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 193,
    "testa": [
     "src/components/admin/positions/TaskExecutionTab.tsx",
     "src/services/positionsService.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "src/test/teamChallengesService.test.ts",
@@ -6091,6 +6100,7 @@
   "src/pages/Leagues.tsx": 2,
   "src/pages/LearningTrails.tsx": 2,
   "src/pages/MinhasMissoes.tsx": 1,
+  "src/pages/MinhasTarefas.tsx": 1,
   "src/pages/NotFound.tsx": 5,
   "src/pages/Profile.tsx": 2,
   "src/pages/QuestBuilder.tsx": 4,

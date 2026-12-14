@@ -24282,6 +24282,175 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "power_ups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "slug",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "name",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "description",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "icon",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "multiplier",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "numeric(4,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "duration_minutes",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_coins",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "color",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gradient",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "is_active",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_index",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "prediction_admin_events",
         "type": "uuid"
       },
@@ -33526,6 +33695,97 @@
         "position": 7,
         "schema": "public",
         "table": "user_positions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "power_up_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "multiplier",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "numeric(4,2)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cost_coins",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "activated_at",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expires_at",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "user_power_ups",
         "type": "timestamp with time zone"
       },
       {
@@ -46852,6 +47112,91 @@
       },
       {
         "columns": [
+          "cost_coins"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (cost_coins > 0)",
+        "name": "power_ups_cost_coins_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "duration_minutes"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (duration_minutes >= 5 AND duration_minutes <= 1440)",
+        "name": "power_ups_duration_minutes_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "multiplier"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (multiplier > 1::numeric AND multiplier <= 2::numeric)",
+        "name": "power_ups_multiplier_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "power_ups_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "slug"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (slug)",
+        "name": "power_ups_slug_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "power_ups",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "action"
         ],
         "deferrable": false,
@@ -51261,6 +51606,61 @@
         ],
         "deferrable": false,
         "definition": "PRIMARY KEY (id)",
+        "name": "user_power_ups_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "power_up_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (power_up_id) REFERENCES power_ups(id) ON DELETE RESTRICT",
+        "name": "user_power_ups_power_up_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "power_ups",
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "user_power_ups_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "user_power_ups",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
         "name": "user_roles_pkey",
         "on_delete": null,
         "on_update": null,
@@ -53684,6 +54084,36 @@
         "name": "acknowledge_security_digest",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_slug text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "34c780aa159e20d7",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "activate_power_up",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56975,7 +57405,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c3dc5994abc6fa8f",
+        "definition_sha": "4b5b9a076a3e482f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60965,7 +61395,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 159,
+          "code_total_files": 161,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -62459,6 +62889,36 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b457ed34d555178f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "my_active_power_up",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql",
@@ -62668,8 +63128,13 @@
       {
         "args": "p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.complete_task_score"
@@ -70192,6 +70657,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
+          "table": "power_ups"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "power_ups"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
           "table": "prediction_admin_events"
         },
         {
@@ -71003,6 +71480,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "user_positions"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "user_power_ups"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "user_power_ups"
         },
         {
           "grantee": "authenticated",
@@ -78597,6 +79086,34 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX power_ups_pkey ON public.power_ups USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "power_ups_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "power_ups"
+      },
+      {
+        "columns": [
+          "slug"
+        ],
+        "definition": "CREATE UNIQUE INDEX power_ups_slug_key ON public.power_ups USING btree (slug)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "power_ups_slug_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "power_ups"
+      },
+      {
+        "columns": [
           "market_id",
           "created_at"
         ],
@@ -81754,6 +82271,35 @@
         "columns": [
           "id"
         ],
+        "definition": "CREATE UNIQUE INDEX user_power_ups_pkey ON public.user_power_ups USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "user_power_ups_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "user_power_ups"
+      },
+      {
+        "columns": [
+          "user_id",
+          "expires_at"
+        ],
+        "definition": "CREATE INDEX user_power_ups_user_expira_idx ON public.user_power_ups USING btree (user_id, expires_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "user_power_ups_user_expira_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "user_power_ups"
+      },
+      {
+        "columns": [
+          "id"
+        ],
         "definition": "CREATE UNIQUE INDEX user_roles_pkey ON public.user_roles USING btree (id)",
         "is_primary": true,
         "is_unique": true,
@@ -82897,6 +83443,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['card_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.user_cards.user_cards_card_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['power_up_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.user_power_ups.user_power_ups_power_up_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -84810,6 +85362,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.power_ups.power_ups ativos para logado",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.prediction_admin_events.prediction_admin_events_admin_all",
         "severity": "BAIXA"
       },
@@ -85543,6 +86101,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.user_positions.Users can view own positions",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.user_power_ups.user_power_ups do proprio usuario",
         "severity": "BAIXA"
       },
       {
@@ -87860,6 +88424,12 @@
         "statements": 5,
         "statements_sha": "64fc36af655bbcf1",
         "version": "20261283000000"
+      },
+      {
+        "name": "power_ups_no_servidor",
+        "statements": 23,
+        "statements_sha": "57c89e3746c86577",
+        "version": "20261284000000"
       },
       {
         "name": "motor_de_penalidades",
@@ -92190,6 +92760,18 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
+        "cmd": "SELECT",
+        "name": "power_ups ativos para logado",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "power_ups",
+        "using": "(is_active OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "prediction_admin_events_admin_all",
         "permissive": "PERMISSIVE",
@@ -93831,6 +94413,18 @@
         "schema": "public",
         "table": "user_positions",
         "using": "(auth.uid() = user_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "user_power_ups do proprio usuario",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "user_power_ups",
+        "using": "((user_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))",
         "with_check": null
       },
       {
@@ -97180,6 +97774,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "power_ups",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "prediction_admin_events",
         "owner": "postgres",
         "parent": null,
@@ -98126,6 +98735,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "user_positions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "user_power_ups",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

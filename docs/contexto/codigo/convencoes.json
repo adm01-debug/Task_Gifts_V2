@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (83)",
+   "src/pages (84)",
    "src/components (2)"
   ],
   "componentes": [
    "src/components (472)",
-   "src/pages (91)",
+   "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (590)",
+   "co-localizado (*.test) (591)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (572)"
+  ".tsx (573)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tarefas): tela do colaborador e motor de penalidades",
    "feat(desafios): avanca desafio semanal no servidor por trigger",
    "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)",
    "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)",
-   "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)",
-   "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)"
+   "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

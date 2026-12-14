@@ -287,6 +287,8 @@
 | public.user_mission_progress | mission_id | public.department_missions | id | CASCADE | NO ACTION |
 | public.user_permission_groups | permission_group_id | public.permission_groups | id | CASCADE | NO ACTION |
 | public.user_positions | position_id | public.positions | id | CASCADE | NO ACTION |
+| public.user_power_ups | power_up_id | public.power_ups | id | RESTRICT | NO ACTION |
+| public.user_power_ups | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.user_roles | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_seasonal_progress | challenge_id | public.seasonal_challenges | id | CASCADE | NO ACTION |
 | public.user_titles | title_id | public.custom_titles | id | CASCADE | NO ACTION |

@@ -357,6 +357,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.postmortem_actions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.postmortems | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.postmortems | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.power_ups | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.power_ups | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.prediction_admin_events | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.prediction_admin_events | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.prediction_markets | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -493,6 +495,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.user_permission_groups | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_positions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_positions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.user_power_ups | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.user_power_ups | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_roles | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.user_roles | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_seasonal_progress | authenticated | SELECT |

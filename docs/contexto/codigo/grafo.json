@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1171,
- "arestas": 5485,
+ "nos": 1172,
+ "arestas": 5496,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 332
+   "importado_por": 333
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 314
+   "importado_por": 315
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 263
+   "importado_por": 264
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,11 +26,11 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 191
+   "importado_por": 192
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
-   "importado_por": 125
+   "importado_por": 126
   },
   {
    "arquivo": "src/services/loggingService.ts",
@@ -58,11 +58,11 @@
   },
   {
    "arquivo": "src/components/navigation/index.ts",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -169,7 +169,7 @@
   "total": 4,
   "maiores": [
    {
-    "tamanho": 78,
+    "tamanho": 79,
     "arquivos": [
      "src/components/AppSidebar.tsx",
      "src/components/MobileDrawer.tsx",

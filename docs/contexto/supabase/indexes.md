@@ -509,6 +509,8 @@ Uso e tamanho em `stats.md`.
 | public.postmortems | idx_postmortems_status_created | btree | status, created_at | não | sim |  |
 | public.postmortems | postmortems_alert_id_key | btree | alert_id | sim | sim |  |
 | public.postmortems | postmortems_pkey | btree | id | sim | sim |  |
+| public.power_ups | power_ups_pkey | btree | id | sim | sim |  |
+| public.power_ups | power_ups_slug_key | btree | slug | sim | sim |  |
 | public.prediction_admin_events | idx_prediction_admin_events_market | btree | market_id, created_at | não | sim |  |
 | public.prediction_admin_events | prediction_admin_events_pkey | btree | id | sim | sim |  |
 | public.prediction_markets | idx_prediction_markets_status | btree | status, locks_at | não | sim |  |
@@ -729,6 +731,8 @@ Uso e tamanho em `stats.md`.
 | public.user_positions | idx_user_positions_position_id | btree | position_id | não | sim |  |
 | public.user_positions | user_positions_pkey | btree | id | sim | sim |  |
 | public.user_positions | user_positions_user_id_position_id_key | btree | user_id, position_id | sim | sim |  |
+| public.user_power_ups | user_power_ups_pkey | btree | id | sim | sim |  |
+| public.user_power_ups | user_power_ups_user_expira_idx | btree | user_id, expires_at | não | sim |  |
 | public.user_roles | user_roles_pkey | btree | id | sim | sim |  |
 | public.user_roles | user_roles_user_id_role_key | btree | user_id, role | sim | sim |  |
 | public.user_seasonal_progress | idx_user_seasonal_progress_challenge_id | btree | challenge_id | não | sim |  |

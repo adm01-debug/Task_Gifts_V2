@@ -4888,6 +4888,7 @@
    "src/pages/MemoryGamePage.tsx",
    "src/pages/Mentoria.tsx",
    "src/pages/MinhasMissoes.tsx",
+   "src/pages/MinhasTarefas.tsx",
    "src/pages/MissoesDepartamentoAdmin.tsx",
    "src/pages/Notifications.tsx",
    "src/pages/Nr1Risks.tsx",
@@ -5858,6 +5859,18 @@
    "src/hooks/useQuests.ts",
    "src/lib/utils.ts",
    "src/services/questsService.ts"
+  ],
+  "src/pages/MinhasTarefas.tsx": [
+   "src/components/navigation/index.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useAuth.tsx",
+   "src/hooks/usePositions.ts",
+   "src/services/positionsService.ts"
   ],
   "src/pages/MissoesDepartamentoAdmin.tsx": [
    "src/components/ConfirmDialog.tsx",

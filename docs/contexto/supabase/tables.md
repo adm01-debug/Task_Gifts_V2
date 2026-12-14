@@ -168,6 +168,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.positions](tables/public/positions.md) | table | sim | 2 | 8 | não |  |
 | [public.postmortem_actions](tables/public/postmortem_actions.md) | table | sim | 1 | 12 | não |  |
 | [public.postmortems](tables/public/postmortems.md) | table | sim | 1 | 19 | não |  |
+| [public.power_ups](tables/public/power_ups.md) | table | sim | 1 | 13 | não |  |
 | [public.prediction_admin_events](tables/public/prediction_admin_events.md) | table | sim | 1 | 6 | não |  |
 | [public.prediction_markets](tables/public/prediction_markets.md) | table | sim | 2 | 17 | não |  |
 | [public.prediction_options](tables/public/prediction_options.md) | table | sim | 2 | 6 | não |  |
@@ -232,6 +233,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_mission_progress](tables/public/user_mission_progress.md) | table | sim | 1 | 9 | não |  |
 | [public.user_permission_groups](tables/public/user_permission_groups.md) | table | sim | 2 | 4 | não |  |
 | [public.user_positions](tables/public/user_positions.md) | table | sim | 3 | 7 | não |  |
+| [public.user_power_ups](tables/public/user_power_ups.md) | table | sim | 1 | 7 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 4 | não |  |
 | [public.user_seasonal_progress](tables/public/user_seasonal_progress.md) | table | sim | 2 | 8 | não |  |
 | [public.user_titles](tables/public/user_titles.md) | table | sim | 2 | 6 | não |  |

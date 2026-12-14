@@ -12,6 +12,7 @@ DECLARE
   v_base INTEGER;
   v_owner UUID;
   v_multiplicador NUMERIC := 1.0;
+  v_multiplicador_power NUMERIC := 1.0;
   v_bonus_combo INTEGER := 0;
   v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0);
 BEGIN
@@ -68,7 +69,17 @@ BEGIN
        AND uc.combo_date = CURRENT_DATE
     RETURNING LEAST(GREATEST(uc.max_multiplier_reached, 1.0), 2.0) INTO v_multiplicador;
 
-    v_multiplicador := COALESCE(v_multiplicador, 1.0);
+    -- Power-up vigente do destinatario, tambem decidido aqui.
+    SELECT LEAST(GREATEST(up.multiplier, 1.0), 2.0) INTO v_multiplicador_power
+      FROM public.user_power_ups up
+     WHERE up.user_id = p_user_id
+       AND up.expires_at > now()
+     ORDER BY up.expires_at DESC
+     LIMIT 1;
+
+    -- Nao empilha: combo e power-up dividem o mesmo teto de 2x.
+    v_multiplicador := GREATEST(COALESCE(v_multiplicador, 1.0),
+                                COALESCE(v_multiplicador_power, 1.0));
     v_bonus_combo := ROUND(v_base * (v_multiplicador - 1));
 
     -- Bonus de combo limitado a 2x o valor autorizado; o bonus vindo do

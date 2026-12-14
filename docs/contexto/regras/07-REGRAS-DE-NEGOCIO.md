@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4047ba54ab` · branch `main` · 2026-12-14 11:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffbff16f49` · branch `main` · 2026-12-14 11:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -920,9 +920,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `submit_engagement_answer` | pergunta nao atribuida ao usuario neste ciclo | `supabase/migrations/20261227120000_engagement_integridade_e_anon.sql` |
 | `guard_engagement_answer_assignment` | resposta sem atribuicao no ciclo | `supabase/migrations/20261227120000_engagement_integridade_e_anon.sql` |
 | `cleanup_old_security_logs` | p_days_to_keep deve ser >= 1 | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
-| `complete_task_score` | Acesso negado: apenas gestores podem concluir tarefas de outros usuários | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
-| `complete_task_score` | Acesso negado: apenas gestores podem rejeitar ou devolver tarefas | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
-| `complete_task_score` | Tarefa já finalizada | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
 | `generate_certificate_code` | Não foi possível gerar um código de certificado único | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
 | `get_boss_battle_leaderboard` | not authenticated | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
 | `get_lucky_wheel_status` | Não autenticado | `supabase/migrations/20261228170000_reaplica_funcoes_desatualizadas_em_producao.sql` |
@@ -1056,6 +1053,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `quiz_registrar_score` | tipo de quiz invalido | `supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql` |
 | `quiz_registrar_score` | nenhuma questao informada | `supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql` |
 | `quiz_registrar_score` | nenhuma resposta registrada hoje | `supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql` |
+| `complete_task_score` | Acesso negado: apenas gestores podem concluir tarefas de outros usuarios | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
+| `complete_task_score` | Acesso negado: apenas gestores podem rejeitar ou devolver tarefas | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
+| `complete_task_score` | Tarefa ja finalizada | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
+| `apply_task_penalty` | Acesso negado: apenas gestores podem aplicar penalidades | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
+| `apply_task_penalty` | A tarefa informada pertence a outro colaborador | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1342,7 +1344,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +27 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +28 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -2024,6 +2026,8 @@ _nenhum item encontrado_
 | `e-n-p-s-sub-components-4` | type=date | `src/components/admin/enps/ENPSSubComponents.tsx` |
 | `create-plan-form-4` | type=date | `src/components/admin/pdi/CreatePlanForm.tsx` |
 | `tarefa-prazo` | type=datetime-local | `src/components/admin/positions/TaskExecutionTab.tsx` |
+| `penalidade-xp` | type=number, min=0 | `src/components/admin/positions/TaskExecutionTab.tsx` |
+| `penalidade-moedas` | type=number, min=0 | `src/components/admin/positions/TaskExecutionTab.tsx` |
 | `auction-starting-bid` | type=number, min=1, step=1 | `src/components/auction/AuctionAdminForm.tsx` |
 | `auction-min-increment` | min, type=number, min=1, step=1, min | `src/components/auction/AuctionAdminForm.tsx` |
 | `auction-starts-at` | type=datetime-local | `src/components/auction/AuctionAdminForm.tsx` |
@@ -3615,6 +3619,7 @@ _nenhum item encontrado_
 | `OR v_row.last_verified_at < now() - interval '5 minutes' THEN` | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `VALUES (p_uid, public._two_factor_sessao_atual(), now() + interval '12 hours')` | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
 | `expires_at = now() + interval '12 hours';` | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
+| `AND created_at > now() - interval '90 days';` | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 
 ### H.3 Limites de paginação
 
@@ -4055,8 +4060,12 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `manager` | `supabase/migrations/20261257000000_segunda_leva_seguranca.sql` |
 | `admin` | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
+| `admin` | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
+| `manager` | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
+| `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
+| `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6039 testes em 600 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6046 testes em 601 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4276,6 +4285,7 @@ _nenhum item encontrado_
 | `src/test/reauthAcoesSensiveis160.test.tsx` | 9 | reauth das ações sensíveis (etapa 160) · sem provider montado a ação não fica sem saída · primeira vez pede senha (não executa a ação ainda) · dentro da janela de 5 minutos do mesmo tipo de ação não pede senha de novo … |
 | `src/test/sequenceProcedureStats.test.ts` | 9 | parseSequenceProcedureStats · devolve estrutura vazia para payloads inválidos · sanea números negativos, NaN e acertos maiores que a amostra · ordena a série diária e descarta linhas sem chave … |
 | `src/test/sequenceProcedureStatsExport.test.ts` | 9 | buildSequenceStatsCsv · emite todas as seções na ordem esperada · usa CRLF e aspas em todas as células (RFC 4180) · neutraliza fórmulas e escapa aspas/vírgulas … |
+| `src/test/tarefasDoCargoTela.test.tsx` | 9 | execução das tarefas do cargo · mostra o resumo, o atraso e o XP já creditado · concluir no prazo registra a entrega sem pedir confirmação · devolver para retrabalho pede confirmação antes de penalizar … |
 | `src/test/telemetriaDeRota193.test.tsx` | 9 | etapa 193 - page_view por rota · padraoDaRota troca id por :id e descarta query e hash · sem sessao nao enfileira page_view · com sessao registra page_view com rota em padrao, papel e release … |
 | `src/test/useTypePreferences.test.tsx` | 9 | useTypePreferences · aplica defaults quando o banco esta vazio · hidrata valores existentes do banco · escreve de forma aditiva, preservando tipos de outros modulos … |
 | `src/test/acessoNegadoRecuperacao.test.tsx` | 8 | acesso negado · diz qual papel a rota exige · explica permissao e nivel minimo quando e o caso · oferece sair da tela sem historico e pedir acesso … |
@@ -4359,8 +4369,7 @@ _nenhum item encontrado_
 | `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
 | `src/test/mobileBottomNavHistorico.test.tsx` | 6 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo … |
 | `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
-| `src/test/notificationPrefsCrossModule.simulation.test.ts` | 6 | preferencias compartilhadas entre modulos · nao perde tipos de outros modulos em 400 sequencias aleatorias · preserva a prioridade do modulo executivo apos escritas de outros modulos · silenciar push em lote nos jogos nao altera campanhas nem executivo … |
-| … +300 linhas — lista completa em `context.json` | | |
+| … +301 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

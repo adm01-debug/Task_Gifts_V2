@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1754)",
-   "SQL (410)",
+   "TypeScript (1756)",
+   "SQL (412)",
    "Markdown (80)",
    "JavaScript (28)",
    "JSON (16)",
@@ -1113,6 +1113,7 @@
    "/memoria",
    "/mentoria",
    "/minhas-missoes",
+   "/minhas-tarefas",
    "/notificacoes",
    "/pdi",
    "/pergunta-do-dia",

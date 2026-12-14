@@ -62,6 +62,7 @@
 | public.league_history | league_history_user_id_fkey | user_id | CASCADE |
 | public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |
 | public.user_leagues | user_leagues_user_id_fkey | user_id | CASCADE |
+| public.user_power_ups | user_power_ups_user_id_fkey | user_id | CASCADE |
 
 
 ## Índices

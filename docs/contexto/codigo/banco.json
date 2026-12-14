@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 379,
+ "migrations": 381,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -412,6 +412,7 @@
   "open_card_pack",
   "open_lucky_drop",
   "open_mission_progress",
+  "penalidade_da_regra",
   "place_auction_bid",
   "place_prediction_stake",
   "pode_revisar_reset_senha",

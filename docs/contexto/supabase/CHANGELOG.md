@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 11:20 UTC
+
+- **colunas** adicionado (20): `public.power_ups.color`, `public.power_ups.cost_coins`, `public.power_ups.created_at`, `public.power_ups.description`, `public.power_ups.duration_minutes`, `public.power_ups.gradient`, `public.power_ups.icon`, `public.power_ups.id`, `public.power_ups.is_active`, `public.power_ups.multiplier`, `public.power_ups.name`, `public.power_ups.order_index`, `public.power_ups.slug`, `public.user_power_ups.activated_at`, `public.user_power_ups.cost_coins`, `public.user_power_ups.expires_at`, `public.user_power_ups.id`, `public.user_power_ups.multiplier`, `public.user_power_ups.power_up_id`, `public.user_power_ups.user_id`
+- **constraints** adicionado (8): `public.power_ups.power_ups_cost_coins_check`, `public.power_ups.power_ups_duration_minutes_check`, `public.power_ups.power_ups_multiplier_check`, `public.power_ups.power_ups_pkey`, `public.power_ups.power_ups_slug_key`, `public.user_power_ups.user_power_ups_pkey`, `public.user_power_ups.user_power_ups_power_up_id_fkey`, `public.user_power_ups.user_power_ups_user_id_fkey`
+- **functions** adicionado (2): `public.activate_power_up(_slug text)`, `public.my_active_power_up()`
+- **functions** alterado (3): `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.penalidade_da_regra(p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid)`
+- **grants** adicionado (4): `public.power_ups:authenticated`, `public.power_ups:service_role`, `public.user_power_ups:authenticated`, `public.user_power_ups:service_role`
+- **indexes** adicionado (4): `public.power_ups_pkey`, `public.power_ups_slug_key`, `public.user_power_ups_pkey`, `public.user_power_ups_user_expira_idx`
+- **lints** adicionado (3): `fk_without_index:public.user_power_ups.user_power_ups_power_up_id_fkey`, `policy_auth_fn_not_wrapped:public.power_ups.power_ups ativos para logado`, `policy_auth_fn_not_wrapped:public.user_power_ups.user_power_ups do proprio usuario`
+- **migrations** adicionado (1): `20261284000000_power_ups_no_servidor`
+- **policies (RLS)** adicionado (2): `public.power_ups.power_ups ativos para logado`, `public.user_power_ups.user_power_ups do proprio usuario`
+- **tabelas** adicionado (2): `public.power_ups`, `public.user_power_ups`
+
 ## 2026-12-14 11:15 UTC
 
 - **functions** adicionado (4): `public.avancar_desafio_do_usuario(p_user uuid, p_type text, p_increment integer)`, `public.penalidade_da_regra(p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid)`, `public.tg_desafio_feedback()`, `public.tg_desafio_semanal()`
