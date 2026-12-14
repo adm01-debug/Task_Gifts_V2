@@ -11,6 +11,10 @@ interface MobileHidingHeaderProps {
   alwaysShow?: boolean;
   /** Threshold in pixels before direction change triggers */
   threshold?: number;
+  /** "sticky" (padrao, dentro do fluxo) ou "fixed" (MobilePageLayout, pagina rola por baixo) */
+  position?: "sticky" | "fixed";
+  /** Substitui as classes de superficie (fundo, borda, blur) quando a tela tem gradiente proprio */
+  surfaceClassName?: string;
 }
 
 /**
@@ -27,21 +31,27 @@ export const MobileHidingHeader = memo(function MobileHidingHeader({
   className,
   alwaysShow = false,
   threshold = 15,
+  position = "sticky",
+  surfaceClassName,
 }: MobileHidingHeaderProps) {
   const { direction, isAtTop } = useScrollDirection({ threshold });
   const isMobile = useIsMobile();
 
-  // On desktop, always show
-  if (!isMobile) {
+  const posicao = position === "fixed" ? "fixed inset-x-0 top-0" : "sticky top-0";
+  const superficie =
+    surfaceClassName ?? "bg-background/95 backdrop-blur-xl border-b border-border/50 safe-area-top";
+
+  // No desktop (ou quando o chamador pede) o header nunca esconde.
+  if (!isMobile || alwaysShow) {
     return (
-      <header className={cn("sticky top-0 z-40", className)}>
+      <header className={cn(posicao, "z-40", superficie, className)}>
         {children}
       </header>
     );
   }
 
   // Calculate visibility
-  const isVisible = alwaysShow || isAtTop || direction === "up";
+  const isVisible = isAtTop || direction === "up";
 
   return (
     <AnimatePresence>
@@ -56,13 +66,7 @@ export const MobileHidingHeader = memo(function MobileHidingHeader({
           damping: 40,
           mass: 0.8,
         }}
-        className={cn(
-          "sticky top-0 z-40",
-          "bg-background/95 backdrop-blur-xl",
-          "border-b border-border/50",
-          "safe-area-top",
-          className
-        )}
+        className={cn(posicao, "z-40", superficie, className)}
       >
         {children}
       </motion.header>

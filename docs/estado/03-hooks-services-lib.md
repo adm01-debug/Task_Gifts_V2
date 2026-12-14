@@ -1021,19 +1021,25 @@ impacto é integridade de dado, não economia. O contraste é gritante com `pred
 `scratchCardService`, `tradingCardsService`, `tournamentService` e `sequenceGameService`, que fazem
 tudo por RPC `SECURITY DEFINER`.
 
-### 5. 🔴 Retornos hardcoded que fazem módulos inteiros exibirem dados falsos
+### 5. ✅ Retornos hardcoded — os quatro casos foram corrigidos (revalidado 2026-12-14)
 
-- **Sucessão**: `successionService.ts:103-105` fixa `successorCount = 0`, `readyNowCount = 0`,
-  `readySoonCount = 0`. Consequência determinística: `riskLevel` é sempre `'critical'` (:107-112)
-  e `getOverallSuccessionHealth` sempre devolve `coveredPositions: 0` / `benchStrength: 0`
-  (:350-359) — **para qualquer base de dados**. `findSuccessorCandidates` existe e funciona
-  (:146-204), mas seu resultado nunca alimenta esses contadores. O painel de sucessão é ficção.
-- **Pesquisas de clima**: `pulseSurveysService.ts:236` retorna
-  `completion_rate: 0, // Would need total eligible users` — a taxa de adesão é sempre 0%.
-- **Trilhas**: recompensa da trilha (`xp_reward`, `coin_reward`, `badge_name`) nunca é creditada
-  na conclusão (trailsService.ts:295-333); apenas o XP do módulo (:261).
-- **9-Box**: `getEvaluations(departmentId, period)` ignora `departmentId` (nineBoxService.ts:44-56)
-  — filtro de departamento não tem efeito.
+Achado original de 2026-12: os quatro serviços abaixo devolviam número fixo e o módulo exibia dado falso.
+Todos foram reescritos depois. Evidência por item, no commit `4ac6027f`:
+
+- **Sucessão** — `successionService.getCriticalPositions` calcula os contadores a partir de
+  `identifyHighPotentials()` + `calculateMatchScore` (limiar 50): `successorCount` (:124-127),
+  `readyNowCount` (:128-131), `readySoonCount` (:132-135) e `riskLevel` derivado em :137-140.
+  `getOverallSuccessionHealth` (:356-378) agrega esses `riskLevel` reais. O commit que removeu os
+  zeros foi `56d1147df`. A afirmação anterior de que "o painel de sucessão é ficção" está OBSOLETA.
+- **Pesquisas de clima** — `pulseSurveysService.ts:270` divisa as respostas pelo total de elegíveis:
+  `completion_rate: totalEligivel > 0 ? Math.round((allResponses.length / totalEligivel) * 100) : 0`.
+- **Trilhas** — a recompensa da trilha é creditada por `sync_trail_progress` (RPC), travada por
+  enrollment em `economy_grants`; `updateEnrollmentProgress` (:287-330) lê `just_completed`/`xp`/`coins`
+  do retorno e não soma nada no cliente (comentário explícito em :320-322). Não há mais crédito só do módulo.
+- **9-Box** — `getEvaluations(departmentId, period)` filtra por departamento via `team_members`
+  (`nineBoxService.ts:44-57`, retorna `[]` quando o time está vazio) e por `evaluation_period` (:60-62).
+
+Não abrir PR "consertando" estes quatro de novo: o problema é o texto antigo deste documento, já corrigido aqui.
 
 ### 6. 🟠 (bônus) Catch silencioso sistêmico + autorização duplicada
 

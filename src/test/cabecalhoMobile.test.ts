@@ -22,7 +22,12 @@ describe("cabecalho no celular", () => {
 
   it("a barra do app e o cabecalho do fluxo mobile ficam fixos, sem depender um do outro", () => {
     expect(src("components/MobileHeader.tsx")).toContain('"fixed inset-x-0 top-0 z-40 w-full"');
-    expect(src("components/mobile/MobilePageLayout.tsx")).toContain('"fixed inset-x-0 top-0 z-40 transition-all duration-300"');
+    // O cabecalho do fluxo mobile agora mora no MobileHidingHeader (esconde ao rolar):
+    // continua fixed, nunca sticky, porque a pagina pode empilhar o MobileHeader.
+    expect(src("components/mobile/MobilePageLayout.tsx")).toContain('position="fixed"');
+    expect(src("components/mobile/MobileHidingHeader.tsx")).toContain(
+      'position === "fixed" ? "fixed inset-x-0 top-0" : "sticky top-0"'
+    );
   });
 
   it("toda pagina que usa MobilePageLayout esconde o header do PageShell", () => {
