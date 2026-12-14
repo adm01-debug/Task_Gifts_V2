@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 11:26 UTC
+
+- **functions** alterado (4): `public.activate_power_up(_slug text)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.my_active_power_up()`
+
 ## 2026-12-14 11:22 UTC
 
 - **colunas** adicionado (20): `public.power_ups.color`, `public.power_ups.cost_coins`, `public.power_ups.created_at`, `public.power_ups.description`, `public.power_ups.duration_minutes`, `public.power_ups.gradient`, `public.power_ups.icon`, `public.power_ups.id`, `public.power_ups.is_active`, `public.power_ups.multiplier`, `public.power_ups.name`, `public.power_ups.order_index`, `public.power_ups.slug`, `public.user_power_ups.activated_at`, `public.user_power_ups.cost_coins`, `public.user_power_ups.expires_at`, `public.user_power_ups.id`, `public.user_power_ups.multiplier`, `public.user_power_ups.power_up_id`, `public.user_power_ups.user_id`

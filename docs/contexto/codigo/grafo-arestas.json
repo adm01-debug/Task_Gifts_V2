@@ -3470,6 +3470,14 @@
    "src/components/shop-admin/RewardFormDialog.tsx",
    "src/components/shop-admin/RewardsManager.tsx"
   ],
+  "src/components/shop/PowerUpsPanel.tsx": [
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/error-state.tsx",
+   "src/components/ui/power-ups.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/usePowerUps.ts",
+   "src/services/powerUpService.ts"
+  ],
   "src/components/shop/PurchaseHistory.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4424,6 +4432,11 @@
   "src/hooks/usePositions.ts": [
    "src/lib/errorMessages.ts",
    "src/services/positionsService.ts"
+  ],
+  "src/hooks/usePowerUps.ts": [
+   "src/hooks/useAuth.tsx",
+   "src/hooks/useProfiles.ts",
+   "src/services/powerUpService.ts"
   ],
   "src/hooks/usePredictionMarkets.ts": [
    "src/hooks/useAuth.tsx",
@@ -6341,6 +6354,7 @@
    "src/components/SEOHead.tsx",
    "src/components/navigation/PageContainer.tsx",
    "src/components/navigation/index.ts",
+   "src/components/shop/PowerUpsPanel.tsx",
    "src/components/shop/PurchaseHistory.tsx",
    "src/components/shop/RewardCard.tsx",
    "src/components/ui/button.tsx",
@@ -6867,6 +6881,10 @@
   "src/services/postmortemActionsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/services/powerUpService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/loggingService.ts"
   ],
   "src/services/predictionMarketService.ts": [
    "src/integrations/supabase/client.ts",

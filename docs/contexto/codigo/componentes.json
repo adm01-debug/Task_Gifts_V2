@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 573,
- "orfaos": 11,
+ "total": 574,
+ "orfaos": 10,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
@@ -6081,6 +6081,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/shop/PowerUpsPanel.tsx",
+   "exports": [
+    "PowerUpsPanel"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "dominio": "components/shop",
+   "hooks_locais": [
+    "useActivatePowerUp",
+    "useActivePowerUp",
+    "usePowerUpCatalog"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/shop/PurchaseHistory.tsx",
    "exports": [
     "PurchaseHistory"
@@ -6979,7 +6997,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -6994,7 +7012,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -7306,8 +7324,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
@@ -7512,7 +7530,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -8114,7 +8132,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -9714,7 +9732,7 @@
     "Shop"
    ],
    "export_default": "Shop",
-   "linhas": 599,
+   "linhas": 606,
    "dominio": "pages",
    "hooks_locais": [
     "useActivePromotions",

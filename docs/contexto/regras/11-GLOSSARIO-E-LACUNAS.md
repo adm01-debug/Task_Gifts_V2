@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffbff16f49` · branch `main` · 2026-12-14 11:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c4a156f58` · branch `main` · 2026-12-14 11:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -171,6 +171,7 @@
 | `positions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `postmortem_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `postmortems` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `power_ups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `prediction_admin_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `prediction_markets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `prediction_options` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -236,6 +237,7 @@
 | `user_mission_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `user_permission_groups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `user_positions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `user_power_ups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `user_seasonal_progress` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `user_titles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -305,9 +307,7 @@
 | `ALERT_PHASES` (TS) | "wounded", "enraged", "critical", "defeated" |  | `src/lib/bossAlerts.ts` |
 | `TaskCompletionStatus` (TS) | pending \| on_time \| late \| rejected \| rework |  | `src/lib/bossAutoHooks.ts` |
 | `BossDamageSource` (TS) | task_score \| trail_completion \| attendance \| quiz \| manual |  | `src/lib/bossBattle.ts` |
-| `BossPhase` (TS) | healthy \| wounded \| enraged \| critical \| defeated |  | `src/lib/bossBattle.ts` |
-| `PlanLevel` (TS) | error \| warning |  | `src/lib/bossBattlePlanner.ts` |
-| … +144 linhas — lista completa em `context.json` | | | |
+| … +146 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -436,7 +436,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 239/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 241/250 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

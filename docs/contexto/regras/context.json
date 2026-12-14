@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ffbff16f49e7676d52c620a996864136a0b445d7",
+  "sha": "4c4a156f58379adf5efcf563f2f7c69478702af5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 11:21 UTC",
-  "files_total": 2346,
-  "code_files": 2206,
-  "code_lines": 370907
+  "generated_at": "2026-12-14 11:27 UTC",
+  "files_total": 2352,
+  "code_files": 2212,
+  "code_lines": 371851
  },
  "version": "1.3.2",
- "facts_hash": "f42c1b502cf62bb3",
+ "facts_hash": "81b6ba2025d367ea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 896,
-   ".tsx": 862,
-   ".sql": 412,
+   ".ts": 899,
+   ".tsx": 864,
+   ".sql": 413,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -20597,6 +20597,162 @@
     "comment": "Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto.",
     "origin": "migration"
    },
+   "power_ups": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "slug",
+      "type": "text NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "description",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "icon",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "multiplier",
+      "type": "numeric(4,2) NOT NULL CHECK (multiplier > 1 AND multiplier <= 2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "duration_minutes",
+      "type": "integer NOT NULL CHECK (duration_minutes BETWEEN 5 AND 1440)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "cost_coins",
+      "type": "integer NOT NULL CHECK (cost_coins > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "color",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "gradient",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "order_index",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "user_power_ups": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE",
+      "fk": "profiles.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "power_up_id",
+      "type": "uuid NOT NULL REFERENCES public.power_ups(id) ON DELETE RESTRICT",
+      "fk": "power_ups.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "multiplier",
+      "type": "numeric(4,2) NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "cost_coins",
+      "type": "integer NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "activated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     },
+     {
+      "name": "expires_at",
+      "type": "timestamptz NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -26354,6 +26510,26 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
+   },
+   {
+    "name": "power_ups ativos para logado",
+    "table": "power_ups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_active OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "name": "user_power_ups do proprio usuario",
+    "table": "user_power_ups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -32267,10 +32443,10 @@
     "args": "p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer DEFAULT 0",
     "returns": "TABLE(id uuid, xp integer, level integer, coins integer, amount integer, already boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0) ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING; IF NOT FOUND THEN RETURN QUERY SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE FROM public.profiles pr WHERE pr.id = p_user_id; RETURN; END IF; SELECT s.owner_id, CASE WHEN p_credit …",
+    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_multiplicador_power NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0) ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING; IF NOT FOUND THEN RETURN QUERY SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE FROM public.profiles pr WHERE pr.id = p_user_id; RETURN; END IF; …",
     "raises": [
      "credito invalido: %",
      "perfil nao encontrado"
@@ -32281,7 +32457,9 @@
      "id",
      "profiles",
      "user_combos",
+     "user_power_ups",
      "v_multiplicador",
+     "v_multiplicador_power",
      "v_owner"
     ]
    },
@@ -33635,6 +33813,43 @@
      "extensions",
      "pg_class",
      "query_telemetry"
+    ]
+   },
+   "activate_power_up": {
+    "args": "_slug text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_pu public.power_ups; v_ativo public.user_power_ups; v_coins integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao ausente' USING ERRCODE = '28000'; END IF; SELECT * INTO v_pu FROM public.power_ups pu WHERE pu.slug = _slug AND pu.is_active; IF v_pu.id IS NULL THEN RAISE EXCEPTION 'power-up indisponivel' USING ERRCODE = '22023'; END IF; PERFORM pg_advisory_xact_lock(hashtext('power_up:' || v_user::text)); SELECT * INTO v_ativo FROM public.user_power_ups up WHERE up.user_id = v_user AND up.expires_at > now() ORDER BY up.expires_at DESC LIMIT 1; IF v_ativo.id IS NOT NULL THEN RAISE EXCEPTION 'ja existe power-up ativo' USING ERRCODE = '22023', HINT = ' …",
+    "raises": [
+     "sessao ausente",
+     "power-up indisponivel",
+     "ja existe power-up ativo",
+     "moedas insuficientes"
+    ],
+    "tables": [
+     "power_ups",
+     "profiles",
+     "user_power_ups",
+     "v_ativo",
+     "v_coins",
+     "v_pu"
+    ]
+   },
+   "my_active_power_up": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT to_jsonb(x) FROM ( SELECT pu.slug, pu.name, pu.description, pu.icon, pu.color, pu.gradient, up.multiplier, pu.duration_minutes, up.expires_at, GREATEST(0, EXTRACT(EPOCH FROM (up.expires_at - now()))::integer) AS remaining_seconds FROM public.user_power_ups up JOIN public.power_ups pu ON pu.id = up.power_up_id WHERE up.user_id = auth.uid() AND up.expires_at > now() ORDER BY up.expires_at DESC LIMIT 1 ) x;",
+    "raises": [],
+    "tables": [
+     "power_ups",
+     "user_power_ups"
     ]
    },
    "penalidade_da_regra": {
@@ -38532,6 +38747,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   },
+   {
+    "name": "user_power_ups_user_expira_idx",
+    "table": "user_power_ups",
+    "columns": "user_id, expires_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    }
   ],
   "cron_jobs": [
@@ -39157,6 +39380,7 @@
    "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql",
    "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
    "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
+   "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
    "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
@@ -39408,7 +39632,9 @@
    "ux_flow_events": "enabled",
    "lucky_drop_claims": "enabled",
    "challenge_templates": "enabled",
-   "two_factor_sessions": "enabled"
+   "two_factor_sessions": "enabled",
+   "power_ups": "enabled",
+   "user_power_ups": "enabled"
   },
   "grants": [
    {
@@ -51070,6 +51296,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "power_ups",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_power_ups",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "power_ups",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_power_ups",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "power_ups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "user_power_ups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "activate_power_up",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_active_power_up",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "activate_power_up",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_active_power_up",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "penalidade_da_regra",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -52138,16 +52444,6 @@
     "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
-    "function": "economy_credit",
-    "msg": "credito invalido: %",
-    "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
-   },
-   {
-    "function": "economy_credit",
-    "msg": "perfil nao encontrado",
-    "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
-   },
-   {
     "function": "add_xp",
     "msg": "add_xp so credita na propria economia",
     "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
@@ -52651,6 +52947,36 @@
     "function": "quiz_registrar_score",
     "msg": "nenhuma resposta registrada hoje",
     "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "power-up indisponivel",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "ja existe power-up ativo",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "moedas insuficientes",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "credito invalido: %",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "perfil nao encontrado",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
     "function": "complete_task_score",
@@ -55080,6 +55406,7 @@
      "new_device_alerts",
      "notification_templates",
      "notifications",
+     "power_ups",
      "profiles",
      "profiles_public",
      "role_permissions",
@@ -55093,6 +55420,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
+     "activate_power_up",
      "add_coins",
      "add_league_weekly_xp",
      "add_xp",
@@ -55102,11 +55430,12 @@
      "get_my_profile_private",
      "increment_quests_completed",
      "increment_streak",
+     "my_active_power_up",
      "purchase_shop_reward",
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 117
+    "deps_count": 122
    },
    {
     "path": "",
@@ -57493,7 +57822,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 518,
+  "components_count": 519,
   "hooks": [
    {
     "name": "useContacts",
@@ -59172,6 +59501,18 @@
     "file": "src/hooks/usePositions.ts"
    },
    {
+    "name": "usePowerUpCatalog",
+    "file": "src/hooks/usePowerUps.ts"
+   },
+   {
+    "name": "useActivePowerUp",
+    "file": "src/hooks/usePowerUps.ts"
+   },
+   {
+    "name": "useActivatePowerUp",
+    "file": "src/hooks/usePowerUps.ts"
+   },
+   {
     "name": "useOracleAggregates",
     "file": "src/hooks/usePredictionMarkets.ts"
    },
@@ -60209,8 +60550,8 @@
   },
   {
    "module": "src/components",
-   "files": 512,
-   "lines": 90418,
+   "files": 513,
+   "lines": 90542,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60449,8 +60790,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 159,
-   "lines": 18123,
+   "files": 160,
+   "lines": 18178,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -60639,7 +60980,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13620,
+   "lines": 13715,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -60824,7 +61165,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28283,
+   "lines": 28290,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -60995,8 +61336,8 @@
   },
   {
    "module": "src/services",
-   "files": 112,
-   "lines": 24849,
+   "files": 113,
+   "lines": 24949,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61110,6 +61451,7 @@
     "position_task_templates",
     "positions",
     "postmortem_actions",
+    "power_ups",
     "prediction_admin_events",
     "prediction_markets",
     "prediction_stakes",
@@ -61298,14 +61640,14 @@
     "src/services/permissionsService.ts",
     "src/services/positionsService.ts",
     "src/services/postmortemActionsService.ts",
+    "src/services/powerUpService.ts",
     "src/services/predictionMarketService.ts",
     "src/services/predictiveFeedbackService.ts",
     "src/services/profilesService.ts",
     "src/services/pulseSurveysService.ts",
     "src/services/purchaseGovernanceService.ts",
     "src/services/pushHistoryService.ts",
-    "src/services/pushSubscriptionService.ts",
-    "src/services/questsService.ts"
+    "src/services/pushSubscriptionService.ts"
    ]
   },
   {
@@ -61393,8 +61735,8 @@
   },
   {
    "module": "src/test",
-   "files": 589,
-   "lines": 73744,
+   "files": 591,
+   "lines": 73994,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61768,8 +62110,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 381,
-   "lines": 52347,
+   "files": 382,
+   "lines": 52660,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63129,6 +63471,11 @@
     ],
     "update": [
      "src/pages/Postmortems.tsx"
+    ]
+   },
+   "power_ups": {
+    "select": [
+     "src/services/powerUpService.ts"
     ]
    },
    "prediction_admin_events": {
@@ -64576,6 +64923,20 @@
     "metadata",
     "updated_at"
    ],
+   "power_ups": [
+    "color",
+    "cost_coins",
+    "description",
+    "duration_minutes",
+    "gradient",
+    "icon",
+    "id",
+    "is_active",
+    "multiplier",
+    "name",
+    "order_index",
+    "slug"
+   ],
    "prediction_admin_events": [
     "action",
     "actor_id",
@@ -65379,6 +65740,9 @@
    "acknowledge_security_alert": [
     "src/pages/BurnRate.tsx"
    ],
+   "activate_power_up": [
+    "src/services/powerUpService.ts"
+   ],
    "add_coins": [
     "src/services/profilesService.ts"
    ],
@@ -65809,6 +66173,9 @@
    "mark_mentorship_mission_part": [
     "src/services/mentorshipService.ts"
    ],
+   "my_active_power_up": [
+    "src/services/powerUpService.ts"
+   ],
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
@@ -66192,6 +66559,7 @@
     "announcement_reads",
     "lightning_quiz_sessions",
     "lightning_quiz_answers",
+    "user_power_ups",
     "user_roles",
     "team_members",
     "attendance_records",
@@ -66262,7 +66630,8 @@
     "announcement_reactions",
     "announcement_reads",
     "lightning_quiz_sessions",
-    "lightning_quiz_answers"
+    "lightning_quiz_answers",
+    "user_power_ups"
    ],
    "shop_rewards": [
     "shop_purchases",
@@ -66576,6 +66945,7 @@
    "two_factor_sessions",
    "user_competency_assessments",
    "user_permission_groups",
+   "user_power_ups",
    "user_titles",
    "ux_feedback",
    "ux_flow_events",
@@ -71011,6 +71381,10 @@
     "msg": "Template não encontrado."
    },
    {
+    "file": "src/services/powerUpService.ts",
+    "msg": "Nao foi possivel ativar o power-up."
+   },
+   {
     "file": "src/services/profilesService.ts",
     "msg": "Atribuição não encontrada."
    },
@@ -73545,6 +73919,10 @@
    {
     "file": "supabase/migrations/20261232070000_ux_events_navegacao.sql",
     "text": "Policy de INSERT apenas para `authenticated`: o hook nao enfileira sem"
+   },
+   {
+    "file": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "text": "um usuario tem no maximo UM power-up ativo por vez (checado sob advisory"
    }
   ],
   "db_constraints": [
@@ -84467,6 +84845,106 @@
     "table": "two_factor_sessions",
     "column": "(tabela)",
     "rule": "UNIQUE (user_id, session_id)"
+   },
+   {
+    "table": "power_ups",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "power_ups",
+    "column": "slug",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "power_ups",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "power_ups",
+    "column": "description",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "power_ups",
+    "column": "icon",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "power_ups",
+    "column": "multiplier",
+    "rule": "obrigatório; CHECK multiplier > 1 AND multiplier <= 2"
+   },
+   {
+    "table": "power_ups",
+    "column": "duration_minutes",
+    "rule": "obrigatório; CHECK duration_minutes BETWEEN 5 AND 1440"
+   },
+   {
+    "table": "power_ups",
+    "column": "cost_coins",
+    "rule": "obrigatório; CHECK cost_coins > 0"
+   },
+   {
+    "table": "power_ups",
+    "column": "color",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "power_ups",
+    "column": "gradient",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "power_ups",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "power_ups",
+    "column": "order_index",
+    "rule": "default 0"
+   },
+   {
+    "table": "power_ups",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "user_id",
+    "rule": "obrigatório; FK → profiles.id ON DELETE CASCADE"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "power_up_id",
+    "rule": "obrigatório; FK → power_ups.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "multiplier",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "cost_coins",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "activated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "user_power_ups",
+    "column": "expires_at",
+    "rule": "obrigatório"
    },
    {
     "table": "lucky_wheel_prizes",
@@ -111651,6 +112129,70 @@
     "name": "remove filtra pelo id e propaga erro"
    },
    {
+    "file": "src/test/powerUpsPanel.test.tsx",
+    "name": "PowerUpsPanel"
+   },
+   {
+    "file": "src/test/powerUpsPanel.test.tsx",
+    "name": "lista o catalogo real com preco e duracao"
+   },
+   {
+    "file": "src/test/powerUpsPanel.test.tsx",
+    "name": "ativa pela RPC quando o saldo cobre o preco"
+   },
+   {
+    "file": "src/test/powerUpsPanel.test.tsx",
+    "name": "nao deixa ativar sem saldo"
+   },
+   {
+    "file": "src/test/powerUpsPanel.test.tsx",
+    "name": "mostra o banner do power-up vigente e bloqueia nova compra"
+   },
+   {
+    "file": "src/test/powerUpsPanel.test.tsx",
+    "name": "catalogo vazio mostra estado vazio em vez de card sem dados"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "powerUpService.getCatalog"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "so lista os ativos, em ordem, e converte o multiplicador para numero"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "erro de leitura vira excecao com log"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "powerUpService.getActive"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "devolve o power-up vigente da RPC"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "sem power-up vigente devolve null, nao erro"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "powerUpService.activate"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "ativa pelo slug e normaliza o multiplicador"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "traduz as recusas de negocio do servidor"
+   },
+   {
+    "file": "src/test/powerUpsService.test.ts",
+    "name": "erro de infraestrutura nao mostra o texto cru do Postgres"
+   },
+   {
     "file": "src/test/predictionAdmin.simulation.test.ts",
     "name": "predictionAdmin — validação de rascunho"
    },
@@ -126089,6 +126631,26 @@
     "src": "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
    },
    {
+    "name": "power_ups ativos para logado",
+    "table": "power_ups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_active OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "name": "user_power_ups do proprio usuario",
+    "table": "user_power_ups",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -132000,10 +132562,10 @@
     "args": "p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer DEFAULT 0",
     "returns": "TABLE(id uuid, xp integer, level integer, coins integer, amount integer, already boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0) ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING; IF NOT FOUND THEN RETURN QUERY SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE FROM public.profiles pr WHERE pr.id = p_user_id; RETURN; END IF; SELECT s.owner_id, CASE WHEN p_credit …",
+    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_multiplicador_power NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0) ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING; IF NOT FOUND THEN RETURN QUERY SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE FROM public.profiles pr WHERE pr.id = p_user_id; RETURN; END IF; …",
     "raises": [
      "credito invalido: %",
      "perfil nao encontrado"
@@ -132014,7 +132576,9 @@
      "id",
      "profiles",
      "user_combos",
+     "user_power_ups",
      "v_multiplicador",
+     "v_multiplicador_power",
      "v_owner"
     ]
    },
@@ -133370,6 +133934,43 @@
      "query_telemetry"
     ]
    },
+   "activate_power_up": {
+    "args": "_slug text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid := auth.uid(); v_pu public.power_ups; v_ativo public.user_power_ups; v_coins integer; BEGIN IF v_user IS NULL THEN RAISE EXCEPTION 'sessao ausente' USING ERRCODE = '28000'; END IF; SELECT * INTO v_pu FROM public.power_ups pu WHERE pu.slug = _slug AND pu.is_active; IF v_pu.id IS NULL THEN RAISE EXCEPTION 'power-up indisponivel' USING ERRCODE = '22023'; END IF; PERFORM pg_advisory_xact_lock(hashtext('power_up:' || v_user::text)); SELECT * INTO v_ativo FROM public.user_power_ups up WHERE up.user_id = v_user AND up.expires_at > now() ORDER BY up.expires_at DESC LIMIT 1; IF v_ativo.id IS NOT NULL THEN RAISE EXCEPTION 'ja existe power-up ativo' USING ERRCODE = '22023', HINT = ' …",
+    "raises": [
+     "sessao ausente",
+     "power-up indisponivel",
+     "ja existe power-up ativo",
+     "moedas insuficientes"
+    ],
+    "tables": [
+     "power_ups",
+     "profiles",
+     "user_power_ups",
+     "v_ativo",
+     "v_coins",
+     "v_pu"
+    ]
+   },
+   "my_active_power_up": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT to_jsonb(x) FROM ( SELECT pu.slug, pu.name, pu.description, pu.icon, pu.color, pu.gradient, up.multiplier, pu.duration_minutes, up.expires_at, GREATEST(0, EXTRACT(EPOCH FROM (up.expires_at - now()))::integer) AS remaining_seconds FROM public.user_power_ups up JOIN public.power_ups pu ON pu.id = up.power_up_id WHERE up.user_id = auth.uid() AND up.expires_at > now() ORDER BY up.expires_at DESC LIMIT 1 ) x;",
+    "raises": [],
+    "tables": [
+     "power_ups",
+     "user_power_ups"
+    ]
+   },
    "penalidade_da_regra": {
     "args": "p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid",
     "returns": "jsonb",
@@ -134687,16 +135288,6 @@
     "src": "supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql"
    },
    {
-    "function": "economy_credit",
-    "msg": "credito invalido: %",
-    "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
-   },
-   {
-    "function": "economy_credit",
-    "msg": "perfil nao encontrado",
-    "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
-   },
-   {
     "function": "add_xp",
     "msg": "add_xp so credita na propria economia",
     "src": "supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql"
@@ -135200,6 +135791,36 @@
     "function": "quiz_registrar_score",
     "msg": "nenhuma resposta registrada hoje",
     "src": "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "sessao ausente",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "power-up indisponivel",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "ja existe power-up ativo",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "activate_power_up",
+    "msg": "moedas insuficientes",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "credito invalido: %",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "perfil nao encontrado",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
     "function": "complete_task_score",
@@ -140055,6 +140676,15 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "power_ups": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: is_active OR public.has_role(auth.uid(), 'admin'::public.app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "prediction_admin_events": {
     "rls": "enabled",
     "SELECT": [
@@ -140976,6 +141606,15 @@
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "user_power_ups": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: user_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "user_roles": {
     "rls": "enabled",
     "SELECT": [
@@ -141545,6 +142184,7 @@
    "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
    "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
    "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+   "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
    "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
@@ -141564,6 +142204,7 @@
    "achievement_condition_met",
    "acknowledge_security_alert",
    "acknowledge_security_digest",
+   "activate_power_up",
    "add_coins",
    "add_league_weekly_xp",
    "add_xp",
@@ -141762,6 +142403,7 @@
    "log_runbook_step",
    "log_wager_integrity_review_event",
    "mark_mentorship_mission_part",
+   "my_active_power_up",
    "notify_admins_of_monthly_report",
    "open_card_pack",
    "open_lucky_drop",
@@ -153549,6 +154191,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "power_ups",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "user_power_ups",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "power_ups",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "user_power_ups",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "power_ups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "user_power_ups",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "activate_power_up",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "my_active_power_up",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "activate_power_up",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "my_active_power_up",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "penalidade_da_regra",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -153958,6 +154680,10 @@
    ],
    [
     "wager_questions",
+    "is_active"
+   ],
+   [
+    "power_ups",
     "is_active"
    ],
    [
@@ -154825,6 +155551,10 @@
     "created_at"
    ],
    "two_factor_sessions": [],
+   "power_ups": [
+    "created_at"
+   ],
+   "user_power_ups": [],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -155050,6 +155780,16 @@
    [
     "lucky_drop_claims",
     "amount",
+    "integer"
+   ],
+   [
+    "power_ups",
+    "cost_coins",
+    "integer"
+   ],
+   [
+    "user_power_ups",
+    "cost_coins",
     "integer"
    ],
    [
@@ -155742,7 +156482,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "239/248 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "241/250 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -165112,6 +165852,13 @@
    "path": "src/components/sequence/index.ts",
    "lines": 2
   },
+  "src/components/shop/PowerUpsPanel.tsx": {
+   "path": "src/components/shop/PowerUpsPanel.tsx",
+   "lines": 124,
+   "exports": [
+    "function PowerUpsPanel"
+   ]
+  },
   "src/components/shop/PurchaseHistory.tsx": {
    "path": "src/components/shop/PurchaseHistory.tsx",
    "lines": 181,
@@ -169397,6 +170144,21 @@
     "useUserTaskStats"
    ]
   },
+  "src/hooks/usePowerUps.ts": {
+   "path": "src/hooks/usePowerUps.ts",
+   "lines": 55,
+   "exports": [
+    "const powerUpKeys",
+    "function usePowerUpCatalog",
+    "function useActivePowerUp",
+    "function useActivatePowerUp"
+   ],
+   "hooks": [
+    "usePowerUpCatalog",
+    "useActivePowerUp",
+    "useActivatePowerUp"
+   ]
+  },
   "src/hooks/usePredictionMarkets.ts": {
    "path": "src/hooks/usePredictionMarkets.ts",
    "lines": 133,
@@ -170587,7 +171349,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13564,
+   "lines": 13659,
    "exports": [
     "type Json",
     "type Database",
@@ -178573,7 +179335,7 @@
   },
   "src/pages/Shop.tsx": {
    "path": "src/pages/Shop.tsx",
-   "lines": 599,
+   "lines": 606,
    "exports": [
     "function Shop"
    ],
@@ -184759,6 +185521,45 @@
      "id"
     ]
    }
+  },
+  "src/services/powerUpService.ts": {
+   "path": "src/services/powerUpService.ts",
+   "lines": 100,
+   "exports": [
+    "interface PowerUpCatalogItem",
+    "interface ActivePowerUp",
+    "interface PowerUpActivation",
+    "const powerUpService"
+   ],
+   "tables": [
+    {
+     "table": "power_ups",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "power_ups": [
+     "color",
+     "cost_coins",
+     "description",
+     "duration_minutes",
+     "gradient",
+     "icon",
+     "id",
+     "is_active",
+     "multiplier",
+     "name",
+     "order_index",
+     "slug"
+    ]
+   },
+   "rpc": [
+    "activate_power_up",
+    "my_active_power_up"
+   ],
+   "errors": [
+    "Nao foi possivel ativar o power-up."
+   ]
   },
   "src/services/predictionMarketService.ts": {
    "path": "src/services/predictionMarketService.ts",
@@ -195074,6 +195875,36 @@
     "remove filtra pelo id e propaga erro"
    ]
   },
+  "src/test/powerUpsPanel.test.tsx": {
+   "path": "src/test/powerUpsPanel.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "tests": [
+    "PowerUpsPanel",
+    "lista o catalogo real com preco e duracao",
+    "ativa pela RPC quando o saldo cobre o preco",
+    "nao deixa ativar sem saldo",
+    "mostra o banner do power-up vigente e bloqueia nova compra",
+    "catalogo vazio mostra estado vazio em vez de card sem dados"
+   ]
+  },
+  "src/test/powerUpsService.test.ts": {
+   "path": "src/test/powerUpsService.test.ts",
+   "lines": 144,
+   "is_test": true,
+   "tests": [
+    "powerUpService.getCatalog",
+    "so lista os ativos, em ordem, e converte o multiplicador para numero",
+    "erro de leitura vira excecao com log",
+    "powerUpService.getActive",
+    "devolve o power-up vigente da RPC",
+    "sem power-up vigente devolve null, nao erro",
+    "powerUpService.activate",
+    "ativa pelo slug e normaliza o multiplicador",
+    "traduz as recusas de negocio do servidor",
+    "erro de infraestrutura nao mostra o texto cru do Postgres"
+   ]
+  },
   "src/test/predictionAdmin.simulation.test.ts": {
    "path": "src/test/predictionAdmin.simulation.test.ts",
    "lines": 246,
@@ -205088,6 +205919,14 @@
    "path": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
    "lines": 102
   },
+  "supabase/migrations/20261284000000_power_ups_no_servidor.sql": {
+   "path": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+   "lines": 313,
+   "rule_comments": [
+    "um usuario tem no maximo UM power-up ativo por vez (checado sob advisory"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261286000000_motor_de_penalidades.sql": {
    "path": "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "lines": 249,
@@ -205231,10 +206070,28 @@
   }
  },
  "git": {
-  "sha": "ffbff16f49e7676d52c620a996864136a0b445d7",
+  "sha": "4c4a156f58379adf5efcf563f2f7c69478702af5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4c4a156",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(loja): aba de power-ups com ativacao no servidor",
+    "files": [
+     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/components/shop/PowerUpsPanel.tsx",
+     "src/hooks/usePowerUps.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Shop.tsx",
+     "src/services/powerUpService.ts",
+     "src/test/powerUpsPanel.test.tsx",
+     "src/test/powerUpsService.test.ts",
+     "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+    ]
+   },
    {
     "sha": "ffbff16",
     "date": "2026-12-14",
@@ -205602,21 +206459,20 @@
      "supabase/functions/generate-quiz-questions/index.ts",
      "supabase/functions/reward-approval-review/index.ts"
     ]
-   },
-   {
-    "sha": "2078967",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(ci): volta a passar o typecheck do PWA na main (#839 mergeou sem o fix) (#842)",
-    "files": [
-     "src/vite-env.d.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     8
+   ],
+   [
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    4
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    3
    ],
    [
     "src/App.tsx",
@@ -205651,16 +206507,16 @@
     3
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
-   ],
-   [
     "docs/estado/09-validacao-e-errata.md",
     3
    ],
    [
     "docs/estado/02-componentes.md",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -205679,19 +206535,11 @@
     2
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    2
-   ],
-   [
     "src/components/admin/telemetry/TelemetryTable.tsx",
     2
    ],
    [
-    "docs/estado/08-migrations.md",
-    1
-   ],
-   [
-    "src/pages/MinhasTarefas.tsx",
+    "src/components/shop/PowerUpsPanel.tsx",
     1
    ]
   ]

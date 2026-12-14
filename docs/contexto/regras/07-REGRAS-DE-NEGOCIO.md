@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ffbff16f49` · branch `main` · 2026-12-14 11:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c4a156f58` · branch `main` · 2026-12-14 11:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +250 linhas — lista completa em `context.json` | | | | | | |
+| … +252 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1900 linhas — lista completa em `context.json` | | |
+| … +1920 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -950,8 +950,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
-| `economy_credit` | credito invalido: % | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
-| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `add_xp` | add_xp so credita na propria economia | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | nao autenticado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | destinatario invalido | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
@@ -1053,6 +1051,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `quiz_registrar_score` | tipo de quiz invalido | `supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql` |
 | `quiz_registrar_score` | nenhuma questao informada | `supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql` |
 | `quiz_registrar_score` | nenhuma resposta registrada hoje | `supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql` |
+| `activate_power_up` | sessao ausente | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
+| `activate_power_up` | power-up indisponivel | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
+| `activate_power_up` | ja existe power-up ativo | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
+| `activate_power_up` | moedas insuficientes | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
+| `economy_credit` | credito invalido: % | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
+| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
 | `complete_task_score` | Acesso negado: apenas gestores podem concluir tarefas de outros usuarios | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `complete_task_score` | Acesso negado: apenas gestores podem rejeitar ou devolver tarefas | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `complete_task_score` | Tarefa ja finalizada | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
@@ -3985,7 +3989,7 @@ _nenhum item encontrado_
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
 | Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| … +265 linhas — lista completa em `context.json` | |
+| … +266 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4065,7 +4069,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6046 testes em 601 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6062 testes em 603 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4262,6 +4266,7 @@ _nenhum item encontrado_
 | `src/test/memoryGameService.test.ts` | 10 | memoryGameService · lista baralhos ativos e devolve vazio quando não há nenhum · propaga a falha ao listar baralhos · inicia a partida pela RPC do baralho … |
 | `src/test/notificationTemplatesLigados.test.ts` | 10 | aplicarVariaveis · troca as variaveis e mantem a desconhecida para o admin ver o que faltou · aceita numero e tolera espacos dentro das chaves · textoDoModelo … |
 | `src/test/playerResume.simulation.test.ts` | 10 | retomada do player — simulação · isola a chave por usuário e módulo (400 combinações) · rejeita payloads hostis ou malformados · descarta sessões expiradas e relógios adiantados (300 cenários) … |
+| `src/test/powerUpsService.test.ts` | 10 | powerUpService.getCatalog · so lista os ativos, em ordem, e converte o multiplicador para numero · erro de leitura vira excecao com log · powerUpService.getActive … |
 | `src/test/pushHistoryService.test.ts` | 10 | pushHistoryService — histórico · listMine usa limite 100 por padrão · listMine filtra pelo dispositivo quando informado · listMine sem sessão devolve [] sem consultar … |
 | `src/test/pushNotificationGlobalToggle.test.tsx` | 10 | PushNotificationGlobalToggle · comeca ligado quando a conta nao tem linha (COALESCE default true) · reflete push_enabled=false salvo no banco · primeira gravacao cria a linha sem os padroes por tipo do banco … |
 | `src/test/tradingCardsService.test.ts` | 10 | tradingCardsService · abre o pacote pelo id informado · não inventa sucesso quando a abertura volta sem corpo · propõe a troca com a mensagem opcional … |
@@ -4368,8 +4373,7 @@ _nenhum item encontrado_
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
 | `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
 | `src/test/mobileBottomNavHistorico.test.tsx` | 6 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo … |
-| `src/test/navigationGuardRouter.test.tsx` | 6 | NavigationGuardProvider com data router · formulario limpo navega pelo link sem perguntar · link do router com alteracao pendente abre a confirmacao e nao navega · Voltar do navegador com alteracao pendente abre a confirmacao … |
-| … +301 linhas — lista completa em `context.json` | | |
+| … +303 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4730,4 +4734,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +198 linhas — lista completa em `context.json` | |
+| … +199 linhas — lista completa em `context.json` | |

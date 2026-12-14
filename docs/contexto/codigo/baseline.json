@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ffbff16f49e7676d52c620a996864136a0b445d7",
+  "commit": "4c4a156f58379adf5efcf563f2f7c69478702af5",
   "branch": "main",
-  "data_commit": "2026-12-14T08:11:04-03:00",
+  "data_commit": "2026-12-14T08:19:09-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c4a156",
+    "data": "2026-12-14",
+    "assunto": "feat(loja): aba de power-ups com ativacao no servidor"
+   },
    {
     "sha": "ffbff16",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "00a6c71",
     "data": "2026-12-13",
     "assunto": "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)"
-   },
-   {
-    "sha": "c5f74f1",
-    "data": "2026-12-13",
-    "assunto": "chore(telemetria): remove a duplicata morta TopOffenders (#852)"
    }
   ],
-  "arquivos_mudados_7d": 2369,
+  "arquivos_mudados_7d": 2375,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -184,16 +184,16 @@
     "mudancas": 20
    },
    {
+    "pasta": "src/integrations/supabase",
+    "mudancas": 20
+   },
+   {
     "pasta": "src/components/campaigns",
     "mudancas": 19
    },
    {
-    "pasta": "src/components/rbac",
-    "mudancas": 19
-   },
-   {
-    "pasta": "src/integrations/supabase",
-    "mudancas": 19
+    "pasta": "src/components/dashboard",
+    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -246,15 +246,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
    {
     "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 7
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/BIDashboard.tsx",
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/services/profilesService.ts",
+    "arquivo": "src/test/profilesService.test.ts",
     "mudancas": 6
    }
   ],
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2333,
-  "arquivos_codigo": 1788,
-  "linhas_codigo": 312660,
+  "arquivos_total": 2339,
+  "arquivos_codigo": 1793,
+  "linhas_codigo": 313291,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 573,
-  "hooks": 184,
+  "componentes": 574,
+  "hooks": 185,
   "edge_functions": 22,
-  "tabelas": 247,
-  "migrations": 381,
+  "tabelas": 249,
+  "migrations": 382,
   "cron_jobs": 45,
-  "testes": 618,
+  "testes": 620,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -387,8 +387,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 512,
-   "linhas": 90418
+   "arquivos": 513,
+   "linhas": 90542
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 159,
-   "linhas": 18123
+   "arquivos": 160,
+   "linhas": 18178
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13620
+   "linhas": 13715
   },
   "src/lib": {
    "arquivos": 151,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28283
+   "linhas": 28290
   },
   "src/services": {
-   "arquivos": 112,
-   "linhas": 24849
+   "arquivos": 113,
+   "linhas": 24949
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 589,
-   "linhas": 73744
+   "arquivos": 591,
+   "linhas": 73994
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13564
+   "linhas": 13659
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -554,7 +554,7 @@
   },
   {
    "arquivo": "src/pages/Shop.tsx",
-   "linhas": 599
+   "linhas": 606
   },
   {
    "arquivo": "src/services/highPotentialService.ts",
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1465,
+  "any": 1479,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,
@@ -648,7 +648,6 @@
    "src/components/ui/menubar.tsx",
    "src/components/ui/micro-quest-card.tsx",
    "src/components/ui/navigation-menu.tsx",
-   "src/components/ui/power-ups.tsx",
    "src/components/ui/sidebar.tsx",
    "src/components/ui/toast.tsx",
    "src/components/ui/weekly-goals-tracker.tsx"

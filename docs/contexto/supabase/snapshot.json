@@ -54092,8 +54092,13 @@
       {
         "args": "_slug text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/powerUpService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -57451,9 +57456,13 @@
             {
               "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.attendance_check_in",
@@ -61395,7 +61404,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 161,
+          "code_total_files": 162,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -62889,8 +62898,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/services/powerUpService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

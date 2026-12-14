@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 381,
+ "migrations": 382,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -199,6 +199,7 @@
   "achievement_condition_met",
   "acknowledge_security_alert",
   "acknowledge_security_digest",
+  "activate_power_up",
   "add_coins",
   "add_league_weekly_xp",
   "add_xp",
@@ -407,6 +408,7 @@
   "lucky_drop_rewards",
   "mark_mentorship_mission_part",
   "mission_period",
+  "my_active_power_up",
   "notify_admins_of_monthly_report",
   "onboarding_step_rewards",
   "open_card_pack",
@@ -23381,6 +23383,137 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "power_ups": {
+   "colunas": {
+    "color": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cost_coins": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "duration_minutes": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gradient": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "icon": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "multiplier": {
+     "tipo": "numeric(4,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "order_index": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "slug": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "power_ups ativos para logado",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261284000000_power_ups_no_servidor.sql",
+   "colunas_types": {
+    "color": "string",
+    "cost_coins": "number",
+    "created_at": "string",
+    "description": "string",
+    "duration_minutes": "number",
+    "gradient": "string",
+    "icon": "string",
+    "id": "string",
+    "is_active": "boolean",
+    "multiplier": "number",
+    "name": "string",
+    "order_index": "number",
+    "slug": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "prediction_admin_events": {
    "colunas": {
     "action": {
@@ -32057,6 +32190,98 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "user_power_ups": {
+   "colunas": {
+    "activated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "cost_coins": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "multiplier": {
+     "tipo": "numeric(4,2)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "power_up_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "power_ups"
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "user_power_ups do proprio usuario",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "user_power_ups_user_expira_idx",
+     "colunas": "user_id, expires_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "power_up_id->power_ups",
+    "user_id->profiles"
+   ],
+   "criada_em": "20261284000000_power_ups_no_servidor.sql",
+   "colunas_types": {
+    "activated_at": "string",
+    "cost_coins": "number",
+    "expires_at": "string",
+    "id": "string",
+    "multiplier": "number",
+    "power_up_id": "string",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "user_roles": {
    "colunas": {
     "created_at": {
@@ -34262,6 +34487,11 @@
    "usada_em": 1
   },
   {
+   "nome": "activate_power_up",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "add_coins",
    "definida": true,
    "usada_em": 1
@@ -34918,6 +35148,11 @@
   },
   {
    "nome": "mark_mentorship_mission_part",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "my_active_power_up",
    "definida": true,
    "usada_em": 1
   },

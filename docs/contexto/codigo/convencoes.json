@@ -7,22 +7,22 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (472)",
+   "src/components (473)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (157)",
+   "src/hooks (158)",
    "src/components (21)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (151)",
-   "src/services (112)",
+   "src/services (113)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (591)",
+   "co-localizado (*.test) (593)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -44,11 +44,11 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (100%)",
   "edge_functions": "kebab-case (100%)",
-  "tabelas": "snake_case (91%)"
+  "tabelas": "snake_case (92%)"
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (573)"
+  ".tsx (574)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(loja): aba de power-ups com ativacao no servidor",
    "feat(tarefas): tela do colaborador e motor de penalidades",
    "feat(desafios): avanca desafio semanal no servidor por trigger",
    "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)",
-   "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)",
-   "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)"
+   "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
