@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8cedcc189a64b985deb334685ff555f853abc2e4",
+  "commit": "13868cfe66e2d7a906569d04dab8375c1c04e830",
   "branch": "main",
-  "data_commit": "2026-12-14T14:05:43-03:00",
+  "data_commit": "2026-12-14T14:41:02-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "13868cf",
+    "data": "2026-12-14",
+    "assunto": "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)"
+   },
    {
     "sha": "8cedcc1",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "838da78",
     "data": "2026-12-13",
     "assunto": "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)"
-   },
-   {
-    "sha": "111d141",
-    "data": "2026-12-13",
-    "assunto": "fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)"
    }
   ],
-  "arquivos_mudados_7d": 838,
+  "arquivos_mudados_7d": 801,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "pasta": "src/components/campaigns",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2342,
-  "arquivos_codigo": 1796,
-  "linhas_codigo": 313686,
+  "arquivos_total": 2343,
+  "arquivos_codigo": 1797,
+  "linhas_codigo": 313733,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 249,
   "migrations": 382,
   "cron_jobs": 45,
-  "testes": 623,
+  "testes": 624,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -424,15 +424,15 @@
   },
   "src/services": {
    "arquivos": 113,
-   "linhas": 24949
+   "linhas": 24951
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 594,
-   "linhas": 74302
+   "arquivos": 595,
+   "linhas": 74347
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1479,
+  "any": 1485,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

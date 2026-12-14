@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8cedcc189a64b985deb334685ff555f853abc2e4",
+  "sha": "13868cfe66e2d7a906569d04dab8375c1c04e830",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 17:10 UTC",
-  "files_total": 2355,
-  "code_files": 2215,
-  "code_lines": 372246
+  "generated_at": "2026-12-14 17:43 UTC",
+  "files_total": 2356,
+  "code_files": 2216,
+  "code_lines": 372293
  },
  "version": "1.3.2",
- "facts_hash": "36dae50318aa93af",
+ "facts_hash": "ca474059e277df66",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 900,
+   ".ts": 901,
    ".tsx": 866,
    ".sql": 413,
    ".mjs": 28,
@@ -61337,7 +61337,7 @@
   {
    "module": "src/services",
    "files": 113,
-   "lines": 24949,
+   "lines": 24951,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61735,8 +61735,8 @@
   },
   {
    "module": "src/test",
-   "files": 594,
-   "lines": 74302,
+   "files": 595,
+   "lines": 74347,
    "tables": [
     "enps_responses",
     "kudos",
@@ -116591,6 +116591,14 @@
    {
     "file": "src/test/sucessaoPlanoCarregado.test.tsx",
     "name": "pede o plano do cargo escolhido e mostra o conteúdo"
+   },
+   {
+    "file": "src/test/sucessaoPosicaoInexistente36.test.ts",
+    "name": "successionService.findSuccessorCandidates com posicao inexistente (etapa 36)"
+   },
+   {
+    "file": "src/test/sucessaoPosicaoInexistente36.test.ts",
+    "name": "devolve lista vazia sem pedir linha unica obrigatoria ao PostgREST"
    },
    {
     "file": "src/test/surveyNotificationPreferences.test.tsx",
@@ -187230,7 +187238,7 @@
   },
   "src/services/successionService.ts": {
    "path": "src/services/successionService.ts",
-   "lines": 378,
+   "lines": 380,
    "exports": [
     "interface CriticalPosition",
     "interface SuccessorCandidate",
@@ -198216,6 +198224,16 @@
     "pede o plano do cargo escolhido e mostra o conteúdo"
    ]
   },
+  "src/test/sucessaoPosicaoInexistente36.test.ts": {
+   "path": "src/test/sucessaoPosicaoInexistente36.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "doc": "eslint-disable @typescript-eslint/no-explicit-any -- dublê do cliente Supabase: os operadores do builder são encadeados dinamicamente",
+   "tests": [
+    "successionService.findSuccessorCandidates com posicao inexistente (etapa 36)",
+    "devolve lista vazia sem pedir linha unica obrigatoria ao PostgREST"
+   ]
+  },
   "src/test/surveyNotificationPreferences.test.tsx": {
    "path": "src/test/surveyNotificationPreferences.test.tsx",
    "lines": 86,
@@ -206147,10 +206165,21 @@
   }
  },
  "git": {
-  "sha": "8cedcc189a64b985deb334685ff555f853abc2e4",
+  "sha": "13868cfe66e2d7a906569d04dab8375c1c04e830",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "13868cf",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)",
+    "files": [
+     "docs/estado/09-validacao-e-errata.md",
+     "src/services/successionService.ts",
+     "src/test/sucessaoPosicaoInexistente36.test.ts"
+    ]
+   },
    {
     "sha": "8cedcc1",
     "date": "2026-12-14",
@@ -206617,16 +206646,6 @@
      "src/test/quizService.test.ts",
      "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "d7c9b43",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(admin): telemetria de queries passa a ter produtor no banco (#860)",
-    "files": [
-     "src/components/admin/telemetry/TelemetryTable.tsx",
-     "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -206636,7 +206655,7 @@
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
-    7
+    8
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -206675,10 +206694,6 @@
     2
    ],
    [
-    "src/components/admin/telemetry/TelemetryTable.tsx",
-    2
-   ],
-   [
     "src/components/ui/team-challenges.tsx",
     2
    ],
@@ -206708,6 +206723,10 @@
    ],
    [
     "src/test/powerUpsService.test.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ]
   ]

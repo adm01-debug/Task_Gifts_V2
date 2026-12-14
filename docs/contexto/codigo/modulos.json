@@ -14823,7 +14823,7 @@
    "modulo": "services",
    "arquivos": 110,
    "testes": 0,
-   "linhas": 24379,
+   "linhas": 24381,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16763,7 +16763,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 594,
+   "testes": 595,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
