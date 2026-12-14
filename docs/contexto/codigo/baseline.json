@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a9bbe836d5b6f4b5c625ca78ca6ef7309850df9",
+  "commit": "8cf29018551e2b53b7745b6c2581ad69808b9e54",
   "branch": "main",
-  "data_commit": "2026-12-14T09:23:14-03:00",
+  "data_commit": "2026-12-14T11:05:06-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8cf2901",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)"
+   },
+   {
+    "sha": "b821942",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)"
+   },
+   {
+    "sha": "5503c6f",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)"
+   },
+   {
+    "sha": "8b974c9",
+    "data": "2026-12-14",
+    "assunto": "chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)"
+   },
    {
     "sha": "0a9bbe8",
     "data": "2026-12-14",
@@ -111,26 +131,6 @@
     "sha": "49cffaf",
     "data": "2026-12-13",
     "assunto": "chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)"
-   },
-   {
-    "sha": "43c69aa",
-    "data": "2026-12-13",
-    "assunto": "chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)"
-   },
-   {
-    "sha": "10de874",
-    "data": "2026-12-13",
-    "assunto": "chore(seo): remove hooks de SEO mortos e corrige achados da auditoria (#857)"
-   },
-   {
-    "sha": "0f2b532",
-    "data": "2026-12-13",
-    "assunto": "feat(planos-de-acao): historico de andamento e progresso que acompanha as acoes (#856)"
-   },
-   {
-    "sha": "6b64596",
-    "data": "2026-12-13",
-    "assunto": "feat(rh): seed com cargos base e modelos de tarefa (#854)"
    }
   ],
   "arquivos_mudados_7d": 2375,
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 30
+    "mudancas": 32
    },
    {
     "pasta": "src/test/unit-legado",
@@ -188,12 +188,12 @@
     "mudancas": 20
    },
    {
-    "pasta": "src/components/campaigns",
+    "pasta": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 19
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 18
+    "pasta": "src/components/campaigns",
+    "mudancas": 19
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 30
+    "mudancas": 32
+   },
+   {
+    "arquivo": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 19
-   },
-   {
-    "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 16
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "src/services/leaguesService.ts",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)",
-   "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo",
-   "feat(loja): aba de power-ups com ativacao no servidor",
-   "feat(tarefas): tela do colaborador e motor de penalidades",
-   "feat(desafios): avanca desafio semanal no servidor por trigger"
+   "chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)",
+   "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)",
+   "chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)",
+   "chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)",
+   "chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

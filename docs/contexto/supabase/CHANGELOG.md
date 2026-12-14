@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 14:22 UTC
+
+- **edge functions** alterado (1): `dispatch-critical-alert`
+
 ## 2026-12-14 11:26 UTC
 
 - **functions** alterado (4): `public.activate_power_up(_slug text)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.has_role(_user_id uuid, _role app_role)`, `public.my_active_power_up()`
