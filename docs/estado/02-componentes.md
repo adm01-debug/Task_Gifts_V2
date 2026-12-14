@@ -1206,3 +1206,37 @@ Fechado o achado #3 (whitelist "órfã"). A cadeia está viva; o que faltava era
   protege **usuário logado**, não visitante anônimo — para anônimo o `ipAccess.ts` cai em fail-open. O
   `whitelist_check_error` histórico é do bug antigo de `head:true` + `data.length`, já corrigido por `count`
   (`supabase/functions/verify-ip/index.ts:126-131`).
+
+## Varredura total de órfãos por referência literal — 2026-12-15
+
+Método: **932** arquivos em `src/components`, `src/hooks`, `src/services` e `src/lib` cruzados contra
+referência literal ao próprio nome (import `"@/…/nome"`) em qualquer arquivo do repo fora de
+`src/test`. Medida na main `46dfecc8`. Diferente da seção "Órfãos em `ui/`", que conta importadores
+(exatos), esta varredura é por string e por isso tem falso negativo em nome genérico (`sidebar` casa com
+textos como `"sidebar"`); para `ui/` vale a contagem anterior.
+
+Resultado: **17 órfãos (2.387 linhas)**, todos triados. Nenhum é feature pérdida que precise ser ligada.
+
+| Órfão | Linhas | Veredito |
+| --- | --- | --- |
+| `ui/aspect-ratio`, `ui/carousel`, `ui/context-menu`, `ui/hover-card`, `ui/navigation-menu` | 554 | boilerplate shadcn sem importador; as dependências Radix continuam em `package.json:52,56,59,61,62`, então apagar não remove dependência — candidatos a limpeza opcional |
+| `ui/toast.tsx` + `ui/toaster.tsx` | 109 | substituídos por `sonner` em todo o app; a guarda `src/test/avisoUnico.test.tsx:52` proíbe `Providers` de importar `ui/toaster` (impede aviso duplicado). Manter os arquivos é a única razão de a guarda existir |
+| `ui/micro-quest-card.tsx` (269) e `ui/weekly-goals-tracker.tsx` (292) | 561 | telas alternativas de desafio. A fonte real — `user_challenges` (30 linhas) lida por `autoChallengesService.ts:188` — **já tem UI montada**: `AutoChallengesWidget` em `components/dashboard/DashboardLeftColumn.tsx:53`. Ligar duplicaria a mesma lista com outro visual |
+| `lib/pushOutbox` (217), `bossAutoHooks` (220), `warAutoHooks` (262), `campaignTeamSplitRevert` (136), `auctionEngine` (103), `bossAlerts` (124), `cardPackNotifications` (84) | 1.146 | motores **puros** que espelham RPC/trigger do banco; cada um tem teste `*.simulation.test.ts` e o cabeçalho declara que não escrevem nada. São contrato executável (SQL ↔ TS), não feature parada |
+| `lib/copy.ts` | 17 | vocabulário único (`TERMS`). O PLANO-200 manda **cortar** (`docs/planos/PLANO-200-ETAPAS-UX-NAVEGACAO.md:2988`), mas existe guarda `src/test/vocabularioUnico.test.ts` que valida `docs/agentes/regras-dominio.md` contra `TERMS`. Decisão de produto pendente; **não apagar** |
+
+Frentes mecânicas conferidas na mesma rodada, com resultado limpo:
+
+- **Páginas fora de rota: zero.** 91 páginas entram por `lazyComCarregador("Nome")` em `src/App.tsx` e
+  `Auth.tsx` é importada direta; nenhum arquivo de `src/pages/` ficou sem rota.
+- **Botão morto: zero** — `grep 'onClick={() => {}}'`, `onClick={undefined}` e `disabled={true}` em `src/`
+  (fora de teste): 0 ocorrência.
+- **`console.log` em produção: zero.** Restam apenas `import.meta.env.DEV` em
+  `src/hooks/usePerformanceTrack.ts:16,24,34` (hook montado por `PageWrapper.tsx:21`) e stories.
+- **RPC de negócio sem tela: zero.** Das **236** funções de `public` com ACL para `authenticated`, 21 não
+  são chamadas por `src/` nem por edge function — e todas as 21 são helper de trigger/RLS/cron
+  (`set_*_updated_at`, `badge_hook_*`, `sync_board_blocked_at`, `trim_push_sync_events`,
+  `check_stale_cron_jobs`, `validate_auction_window`, `rls_auto_enable`…), chamadas dentro do próprio banco.
+  Nenhuma RPC de produto ficou pronta e sem UI.
+- **`TODO`/`FIXME`/`WIP`: zero** no código de produção (as 4 ocorrências da busca são a palavra "TODOS" em
+  comentário).
