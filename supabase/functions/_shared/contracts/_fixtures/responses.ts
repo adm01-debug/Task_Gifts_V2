@@ -264,6 +264,22 @@ const RESPONSES: Record<string, ResponseFixtures> = {
         { nome: "sem tokenHash nem challenge", payload: { ok: true, email: "ana@empresa.com", userId: UUID_A } },
       ],
     },
+
+  // zapp-mensagens/index.ts: enviar (200) / diagnosticar (200) / notificar_pendentes (200).
+  // `falhou` (502), `sem_destino` (422) e `zapp_indisponivel` (503) NAO entram como validos:
+  // o schema de resposta descreve corpo 2xx, e estas amostras provariam o contrario.
+  "zapp-mensagens": {
+    valid: [
+      { nome: "mensagem enviada pelo Zapp", payload: { status: "enviado", mensagemId: UUID_A, destino: "5511999998888", erro: null } },
+      { nome: "diagnostico com conexao aberta", payload: { ok: true, conexao: "open", provedor: "evolution" } },
+      { nome: "cron sem nada pendente", payload: { tentadas: 0, enviadas: 0, semDestino: 0 } },
+    ],
+    invalid: [
+      { nome: "status fora do enum", payload: { status: "queued", mensagemId: UUID_A, destino: "5511999998888", erro: null } },
+      { nome: "sem status nem resumo do cron", payload: { mensagemId: UUID_A } },
+      { nome: "contador negativo", payload: { tentadas: -1, enviadas: 0, semDestino: 0 } },
+    ],
+  },
 };
 
 export function responsesFor(name: string): ResponseFixtures | undefined {
