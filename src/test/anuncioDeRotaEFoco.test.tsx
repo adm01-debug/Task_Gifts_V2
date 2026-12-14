@@ -2,6 +2,7 @@ import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, useNavigate } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { AppShellSkeleton } from "@/components/navigation/AppShellSkeleton";
 import { PageShell } from "@/components/navigation/PageShell";
 import { atualizarAnuncioDeRota, navegacaoPorClique } from "@/lib/anuncioDeRota";
 
@@ -78,6 +79,16 @@ describe("anuncio da troca de rota e foco no conteudo", () => {
     expect(document.getElementById("main-content")!.tabIndex).toBe(-1);
     await waitFor(() => expect(screen.getByRole("heading", { name: "Ranking" })).toBeTruthy());
     await waitFor(() => expect(document.getElementById("route-announcer")?.textContent).toBe("Página: Ranking"));
+  });
+
+  it("o esqueleto de carga tambem e alvo do skip link (etapa 59)", () => {
+    const { unmount } = render(<AppShellSkeleton />);
+    const alvo = document.getElementById("main-content");
+    expect(alvo).toBeTruthy();
+    expect(alvo?.dataset.esqueleto).toBe("true");
+    expect(alvo?.tabIndex).toBe(-1);
+    expect(document.querySelectorAll("#main-content")).toHaveLength(1);
+    unmount();
   });
 
   it("o skip link encontra o main em qualquer tela com PageShell", () => {

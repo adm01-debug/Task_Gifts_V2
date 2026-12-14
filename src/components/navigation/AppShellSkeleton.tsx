@@ -13,7 +13,17 @@ import { cn } from "@/lib/utils";
  */
 export function AppShellSkeleton({ className, linhas = 3 }: { className?: string; linhas?: number }) {
   return (
-    <div className={cn("min-h-dvh bg-background", className)}>
+    // `id="main-content"` + `data-esqueleto`: o Skip Links ("Ir para conteúdo
+    // principal") precisa de alvo também durante a carga; o marcador permite ao
+    // PageTransition saber que ainda é esqueleto e não roubar o foco de um nó
+    // que vai desaparecer quando o chunk chegar.
+    <main
+      id="main-content"
+      data-esqueleto="true"
+      tabIndex={-1}
+      aria-busy="true"
+      className={cn("min-h-dvh bg-background focus:outline-none", className)}
+    >
       <p className="sr-only" role="status" aria-live="polite" aria-label="Carregando a página">
         Carregando…
       </p>
@@ -32,6 +42,6 @@ export function AppShellSkeleton({ className, linhas = 3 }: { className?: string
           <div key={i} className="h-16 rounded-xl bg-muted/50" style={{ opacity: 1 - i * 0.15 }} />
         ))}
       </div>
-    </div>
+    </main>
   );
 }
