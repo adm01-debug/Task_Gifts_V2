@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8cf29018551e2b53b7745b6c2581ad69808b9e54",
+  "sha": "ec1ceb8f5a09cb7a62925bb162b2b2158d4b7163",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 14:22 UTC",
-  "files_total": 2352,
-  "code_files": 2212,
-  "code_lines": 371852
+  "generated_at": "2026-12-14 15:44 UTC",
+  "files_total": 2353,
+  "code_files": 2213,
+  "code_lines": 371882
  },
  "version": "1.3.2",
- "facts_hash": "7dc0668426ccea09",
+ "facts_hash": "ed34a77a651f93d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 899,
+   ".ts": 900,
    ".tsx": 864,
    ".sql": 413,
    ".mjs": 28,
@@ -61735,8 +61735,8 @@
   },
   {
    "module": "src/test",
-   "files": 591,
-   "lines": 73995,
+   "files": 592,
+   "lines": 74025,
    "tables": [
     "enps_responses",
     "kudos",
@@ -103263,6 +103263,18 @@
    {
     "file": "src/test/coresSemanticas91.test.ts",
     "name": "os tokens de medalha existem e sao usados"
+   },
+   {
+    "file": "src/test/ctaPrimarioComTokens.test.ts",
+    "name": "CTA primario usa tokens de tema (etapa 71)"
+   },
+   {
+    "file": "src/test/ctaPrimarioComTokens.test.ts",
+    "name": "o botao "
+   },
+   {
+    "file": "src/test/ctaPrimarioComTokens.test.ts",
+    "name": "nenhuma pagina reimplementa o primario com bg-white text-black"
    },
    {
     "file": "src/test/ctrlKRespeitaModalA17.test.tsx",
@@ -191737,6 +191749,16 @@
     "os tokens de medalha existem e sao usados"
    ]
   },
+  "src/test/ctaPrimarioComTokens.test.ts": {
+   "path": "src/test/ctaPrimarioComTokens.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "CTA primario usa tokens de tema (etapa 71)",
+    "o botao ",
+    "nenhuma pagina reimplementa o primario com bg-white text-black"
+   ]
+  },
   "src/test/ctrlKRespeitaModalA17.test.tsx": {
    "path": "src/test/ctrlKRespeitaModalA17.test.tsx",
    "lines": 71,
@@ -206071,10 +206093,21 @@
   }
  },
  "git": {
-  "sha": "8cf29018551e2b53b7745b6c2581ad69808b9e54",
+  "sha": "ec1ceb8f5a09cb7a62925bb162b2b2158d4b7163",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ec1ceb8",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/pages/Goals.tsx",
+     "src/test/ctaPrimarioComTokens.test.ts"
+    ]
+   },
    {
     "sha": "8cf2901",
     "date": "2026-12-14",
@@ -206443,22 +206476,12 @@
     "files": [
      "supabase/seed.sql"
     ]
-   },
-   {
-    "sha": "2395a47",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "src/components/admin/positions/TaskExecutionTab.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    11
+    10
    ],
    [
     "docs/estado/09-validacao-e-errata.md",
@@ -206517,10 +206540,6 @@
     2
    ],
    [
-    "src/components/admin/positions/TaskExecutionTab.tsx",
-    2
-   ],
-   [
     "src/test/acaoDestrutivaConfirma.test.tsx",
     2
    ],
@@ -206529,11 +206548,15 @@
     2
    ],
    [
-    "docs/agentes/mapa-repo.md",
+    ".impeccable/hook.cache.json",
     1
    ],
    [
-    "docs/pendencias/backlog-herdado-02-12.md",
+    "src/pages/Goals.tsx",
+    1
+   ],
+   [
+    "src/test/ctaPrimarioComTokens.test.ts",
     1
    ]
   ]

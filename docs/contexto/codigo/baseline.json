@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8cf29018551e2b53b7745b6c2581ad69808b9e54",
+  "commit": "ec1ceb8f5a09cb7a62925bb162b2b2158d4b7163",
   "branch": "main",
-  "data_commit": "2026-12-14T11:05:06-03:00",
+  "data_commit": "2026-12-14T12:38:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec1ceb8",
+    "data": "2026-12-14",
+    "assunto": "fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)"
+   },
    {
     "sha": "8cf2901",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "d7c9b43",
     "data": "2026-12-13",
     "assunto": "feat(admin): telemetria de queries passa a ter produtor no banco (#860)"
-   },
-   {
-    "sha": "49cffaf",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)"
    }
   ],
-  "arquivos_mudados_7d": 2375,
+  "arquivos_mudados_7d": 2376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/services/profilesService.ts",
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/test/profilesService.test.ts",
+    "arquivo": "src/services/profilesService.ts",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2339,
-  "arquivos_codigo": 1793,
-  "linhas_codigo": 313292,
+  "arquivos_total": 2340,
+  "arquivos_codigo": 1794,
+  "linhas_codigo": 313322,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 249,
   "migrations": 382,
   "cron_jobs": 45,
-  "testes": 620,
+  "testes": 621,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 591,
-   "linhas": 73995
+   "arquivos": 592,
+   "linhas": 74025
   },
   "src/types": {
    "arquivos": 2,
