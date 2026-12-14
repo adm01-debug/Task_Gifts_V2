@@ -45,7 +45,7 @@ const LEVEL_ICON: Record<ExecutiveAlertLevel, React.ComponentType<{ className?: 
 
 const LEVEL_STYLE: Record<ExecutiveAlertLevel, string> = {
   critical: "border-destructive/40 bg-destructive/10 text-destructive",
-  warning: "border-warning/40 bg-warning/10 text-warning dark:text-warning-strong",
+  warning: "border-warning/40 bg-warning/10 text-warning-strong dark:text-warning-strong",
   info: "border-border/60 bg-muted/40 text-muted-foreground",
 };
 

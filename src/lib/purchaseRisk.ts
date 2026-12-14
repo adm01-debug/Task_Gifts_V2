@@ -292,7 +292,7 @@ export const RISK_LEVEL_CONFIG: Record<
   { label: string; badgeClass: string; textClass: string }
 > = {
   low: { label: "Baixo", badgeClass: "bg-success/10 text-success border-success/40", textClass: "text-success" },
-  medium: { label: "Médio", badgeClass: "bg-warning/10 text-warning border-warning/40", textClass: "text-warning" },
-  high: { label: "Alto", badgeClass: "bg-warning/10 text-warning border-warning/40", textClass: "text-warning" },
+  medium: { label: "Médio", badgeClass: "bg-warning/10 text-warning-strong border-warning/40", textClass: "text-warning-strong" },
+  high: { label: "Alto", badgeClass: "bg-warning/10 text-warning-strong border-warning/40", textClass: "text-warning-strong" },
   critical: { label: "Crítico", badgeClass: "bg-destructive/15 text-destructive border-destructive/30", textClass: "text-destructive" },
 };

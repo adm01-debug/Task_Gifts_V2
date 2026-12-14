@@ -23,8 +23,8 @@ interface StreakTrackerProps {
 
 const streakLevels = [
   { min: 0, max: 2, color: "text-muted-foreground", bg: "bg-muted", label: "Iniciante" },
-  { min: 3, max: 6, color: "text-warning", bg: "bg-warning/10", label: "Aquecendo" },
-  { min: 7, max: 13, color: "text-warning", bg: "bg-warning/10", label: "Em Chamas" },
+  { min: 3, max: 6, color: "text-warning-strong", bg: "bg-warning/10", label: "Aquecendo" },
+  { min: 7, max: 13, color: "text-warning-strong", bg: "bg-warning/10", label: "Em Chamas" },
   { min: 14, max: 29, color: "text-destructive", bg: "bg-destructive/10", label: "Incandescente" },
   { min: 30, max: 59, color: "text-destructive", bg: "bg-destructive/10", label: "Inferno" },
   { min: 60, max: Infinity, color: "text-purple-500", bg: "bg-purple-500/20", label: "Lendário" },

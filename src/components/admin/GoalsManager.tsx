@@ -234,7 +234,7 @@ export function GoalsManager() {
   const typeColors = {
     personal: "bg-purple-500/10 text-purple-500",
     team: "bg-success/10 text-success",
-    company: "bg-warning/10 text-warning",
+    company: "bg-warning/10 text-warning-strong",
   };
 
   return (

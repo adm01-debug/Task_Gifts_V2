@@ -61,7 +61,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
   const getPriorityColor = (priority: SuggestedAgenda["priority"]) => {
     switch (priority) {
       case "high": return "bg-destructive/10 text-destructive border-destructive/40";
-      case "medium": return "bg-warning/10 text-warning border-warning/40";
+      case "medium": return "bg-warning/10 text-warning-strong border-warning/40";
       case "low": return "bg-blue-500/10 text-blue-600 border-blue-500/30";
     }
   };
@@ -216,7 +216,7 @@ export function OneOnOnePreparationPanel({ preparation, isLoading, onClose }: On
       {followUpFromLast.length > 0 && (
         <Card className="border-warning/40 bg-warning/10">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-warning">
+            <CardTitle className="text-sm flex items-center gap-2 text-warning-strong">
               <Calendar className="h-4 w-4" />
               Pendências do Último 1:1
             </CardTitle>

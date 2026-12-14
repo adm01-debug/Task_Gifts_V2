@@ -45,7 +45,7 @@ const activityConfig: Record<string, { icon: string; color: string; getMessage: 
   },
   achievement_unlocked: {
     icon: "🏆",
-    color: "text-warning",
+    color: "text-warning-strong",
     getMessage: (data, userName) => `${userName} desbloqueou "${data.achievement_name || "Conquista"}"`,
   },
   streak_updated: {

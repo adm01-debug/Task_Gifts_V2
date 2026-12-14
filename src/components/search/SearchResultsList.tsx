@@ -233,7 +233,7 @@ export function SearchResultsList({
               const match = result.matches?.find(m => m.key === "name");
               return (
                 <CommandItem key={recompensa.id} onSelect={() => onRecompensaSelect?.(recompensa)} className="flex items-center gap-3 cursor-pointer">
-                  <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center"><Gift className="w-4 h-4 text-warning" /></div>
+                  <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center"><Gift className="w-4 h-4 text-warning-strong" /></div>
                   <div className="flex-1 min-w-0">
                     <p className="font-medium truncate"><HighlightText text={recompensa.name} indices={match?.indices as [number, number][] | undefined} /></p>
                     <p className="text-xs text-muted-foreground">{recompensa.price_coins} moedas</p>

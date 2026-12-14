@@ -18,8 +18,8 @@ import { PageContainer } from "@/components/navigation/PageContainer";
 
 const SEV_STYLE: Record<string, string> = {
   critical: "bg-destructive/15 text-destructive border-destructive/30",
-  high: "bg-warning/10 text-warning border-warning/40",
-  warning: "bg-warning/10 text-warning border-warning/40",
+  high: "bg-warning/10 text-warning-strong border-warning/40",
+  warning: "bg-warning/10 text-warning-strong border-warning/40",
 };
 
 const PHASE_LABEL: Record<string, string> = {
@@ -32,7 +32,7 @@ const PHASE_LABEL: Record<string, string> = {
 
 const PHASE_COLOR: Record<string, string> = {
   diagnose: "bg-primary/15 text-primary border-primary/30",
-  mitigate: "bg-warning/10 text-warning border-warning/40",
+  mitigate: "bg-warning/10 text-warning-strong border-warning/40",
   recover: "bg-success/10 text-success border-success/40",
   postmortem: "bg-violet-500/15 text-violet-600 border-violet-500/30",
   note: "bg-muted text-muted-foreground border-border",
@@ -233,7 +233,7 @@ export default function Runbook() {
       )}
 
       <StepList steps={rb.diagnose} icon={<ShieldAlert className="w-4 h-4 text-primary" />} title="1. Diagnosticar" phase="diagnose" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
-      <StepList steps={rb.mitigate} icon={<Wrench className="w-4 h-4 text-warning" />} title="2. Mitigar" phase="mitigate" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
+      <StepList steps={rb.mitigate} icon={<Wrench className="w-4 h-4 text-warning-strong" />} title="2. Mitigar" phase="mitigate" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
       <StepList steps={rb.recover} icon={<LifeBuoy className="w-4 h-4 text-success" />} title="3. Recuperar" phase="recover" onLog={handleLogStep} loggingKey={logging} disabled={logStep.isPending} />
 
       <Card>

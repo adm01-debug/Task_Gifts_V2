@@ -101,11 +101,11 @@ export function SeasonalEventBanner() {
                    animate={{ scale: [1, 1.1, 1], y: [0, -2, 0] }}
                    transition={{ duration: 1.5, repeat: Infinity }}
                  >
-                   {event.xp_multiplier}x XP MULTIPLIER
+                   Multiplicador {event.xp_multiplier}x XP
                  </motion.div>
                </div>
-               <p className="text-sm text-foreground/80 font-bold line-clamp-1 uppercase tracking-tight">
-                 <span className="text-primary mr-2">PROTOCOL_ACTIVE:</span>
+               <p className="text-sm text-foreground/80 font-medium line-clamp-1">
+                 <span className="text-primary mr-2">Evento ativo:</span>
                  {event.description}
                </p>
                <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">

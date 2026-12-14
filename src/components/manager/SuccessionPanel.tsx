@@ -13,7 +13,7 @@ import { SuccessionPlanDetails } from "@/components/succession/SuccessionPlanDet
 const getRiskColor = (risk: string) => {
   switch (risk) {
     case "critical": return "text-destructive bg-destructive/10";
-    case "at_risk": case "high": return "text-warning bg-warning/10";
+    case "at_risk": case "high": return "text-warning-strong bg-warning/10";
     case "medium": return "text-warning-strong bg-warning/10";
     default: return "text-success bg-success/10";
   }
@@ -74,7 +74,7 @@ export function SuccessionPanel() {
           { label: "Posições críticas", value: healthData?.criticalPositions || 0, icon: Briefcase, cardClass: "from-primary/10 to-primary/5", iconBgClass: "bg-primary/20", iconClass: "text-primary" },
           { label: "Cobertas", value: healthData?.coveredPositions || 0, icon: Shield, cardClass: "from-success/10 to-success/5", iconBgClass: "bg-success/20", iconClass: "text-success" },
           { label: "Descobertas", value: uncoveredPositions, icon: AlertTriangle, cardClass: "from-destructive/10 to-destructive/5", iconBgClass: "bg-destructive/20", iconClass: "text-destructive" },
-          { label: "Bench strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, cardClass: "from-warning/10 to-warning/5", iconBgClass: "bg-warning/20", iconClass: "text-warning" },
+          { label: "Bench strength", value: `${healthData?.benchStrength || 0}%`, icon: TrendingUp, cardClass: "from-warning/10 to-warning/5", iconBgClass: "bg-warning/20", iconClass: "text-warning-strong" },
         ].map((stat) => (
           <Card key={stat.label} className={`bg-gradient-to-br ${stat.cardClass}`}>
             <CardContent className="p-4">

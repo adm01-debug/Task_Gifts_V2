@@ -211,7 +211,7 @@ export function SequenceProcedureStatsCard({
 
                 {weak.length > 0 && (
                   <div className="rounded-lg border border-warning/40 bg-warning/10 p-3">
-                    <p className="flex items-center gap-2 text-sm font-semibold text-warning dark:text-warning-strong">
+                    <p className="flex items-center gap-2 text-sm font-semibold text-warning-strong dark:text-warning-strong">
                       <AlertTriangle className="h-4 w-4" aria-hidden />
                       Etapas que mais confundem
                     </p>

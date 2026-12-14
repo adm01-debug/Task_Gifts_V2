@@ -52,7 +52,7 @@ const toastStyles: Record<ToastType, {
   streak: {
     icon: <Flame className="w-5 h-5" />,
     gradient: "from-warning/10 to-destructive/10",
-    textColor: "text-warning",
+    textColor: "text-warning-strong",
     emoji: "🔥",
   },
   reward: {
@@ -80,7 +80,7 @@ const toastStyles: Record<ToastType, {
   warning: {
     icon: <AlertCircle className="w-5 h-5" />,
     gradient: "from-warning/10 to-warning/10",
-    textColor: "text-warning",
+    textColor: "text-warning-strong",
   },
   info: {
     icon: <Info className="w-5 h-5" />,

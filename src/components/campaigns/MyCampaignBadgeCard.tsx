@@ -86,7 +86,7 @@ export function MyCampaignBadgeCard() {
             </span>
           )}
           {hasBadge && (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-warning/10 text-warning dark:text-warning-strong">
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-warning/10 text-warning-strong dark:text-warning-strong">
               {data.completed}× conquistada{data.completed > 1 ? "s" : ""}
             </span>
           )}

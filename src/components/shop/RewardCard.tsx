@@ -176,7 +176,7 @@ interface RewardCardProps {
               {/* O motivo do bloqueio fica em fluxo, acima do botao: e a informacao mais util de quem nao consegue resgatar. */}
               <div id={motivoId} aria-live="polite" className="space-y-1.5">
                 {isOffline && (
-                  <p className="text-xs font-bold text-warning flex items-center gap-1.5">
+                  <p className="text-xs font-bold text-warning-strong flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5" aria-hidden="true" />
                     Sem conexão: resgate indisponível
                   </p>
@@ -201,7 +201,7 @@ interface RewardCardProps {
                       aria-valuenow={Math.min(userCoins, reward.price_coins)}
                       className="h-1.5 rounded-full bg-muted overflow-hidden"
                     >
-                      <div className="h-full rounded-full bg-warning/10" style={{ width: `${progresso}%` }} />
+                      <div className="h-full rounded-full bg-warning" style={{ width: `${progresso}%` }} />
                     </div>
                   </>
                 )}

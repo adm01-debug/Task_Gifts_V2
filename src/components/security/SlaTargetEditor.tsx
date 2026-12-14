@@ -123,7 +123,7 @@ export function SlaTargetEditor({
             </ul>
           )}
           {validation.warnings.length > 0 && (
-            <ul className="space-y-1 text-xs text-warning">
+            <ul className="space-y-1 text-xs text-warning-strong">
               {validation.warnings.map((w) => <li key={w}>• {w}</li>)}
             </ul>
           )}

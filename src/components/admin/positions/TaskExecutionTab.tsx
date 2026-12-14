@@ -19,8 +19,8 @@ type StatusConclusao = "on_time" | "late" | "rejected" | "rework";
 const STATUS_APARENCIA: Record<string, { rotulo: string; classe: string }> = {
   pending: { rotulo: "Pendente", classe: "bg-muted text-muted-foreground" },
   on_time: { rotulo: "No prazo", classe: "bg-success/10 text-success" },
-  late: { rotulo: "Com atraso", classe: "bg-warning/10 text-warning" },
-  rework: { rotulo: "Retrabalho", classe: "bg-warning/10 text-warning" },
+  late: { rotulo: "Com atraso", classe: "bg-warning/10 text-warning-strong" },
+  rework: { rotulo: "Retrabalho", classe: "bg-warning/10 text-warning-strong" },
   rejected: { rotulo: "Rejeitada", classe: "bg-destructive/10 text-destructive" },
 };
 

@@ -63,7 +63,7 @@ const actionConfig: Record<string, { label: string; color: string; icon: React.E
   department_created: { label: "Depto criado", color: "bg-blue-500/20 text-blue-500", icon: Building2 },
   department_updated: { label: "Depto atualizado", color: "bg-warning/10 text-warning-strong", icon: Building2 },
   team_member_added: { label: "Membro adicionado", color: "bg-success/10 text-success", icon: User },
-  team_member_removed: { label: "Membro removido", color: "bg-warning/10 text-warning", icon: User },
+  team_member_removed: { label: "Membro removido", color: "bg-warning/10 text-warning-strong", icon: User },
   quest_created: { label: "Quest criada", color: "bg-purple-500/20 text-purple-500", icon: Calendar },
   quest_updated: { label: "Quest atualizada", color: "bg-indigo-500/20 text-indigo-500", icon: Calendar },
   quest_deleted: { label: "Quest excluída", color: "bg-destructive/20 text-destructive", icon: Calendar },

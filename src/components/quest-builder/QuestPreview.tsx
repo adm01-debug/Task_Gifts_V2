@@ -26,7 +26,7 @@ interface QuestPreviewProps {
 const difficultyConfig = {
   easy: { label: "Fácil", color: "bg-success/10 text-success border-success/40" },
   medium: { label: "Médio", color: "bg-warning/10 text-warning-strong border-warning/40" },
-  hard: { label: "Difícil", color: "bg-warning/10 text-warning border-warning/40" },
+  hard: { label: "Difícil", color: "bg-warning/10 text-warning-strong border-warning/40" },
   expert: { label: "Expert", color: "bg-destructive/10 text-destructive border-destructive/40" },
 };
 

@@ -149,7 +149,7 @@ export function AnnouncementPublisher() {
     urgent: "bg-destructive/10 text-destructive",
     event: "bg-purple-500/10 text-purple-500",
     achievement: "bg-success/10 text-success",
-    policy: "bg-warning/10 text-warning",
+    policy: "bg-warning/10 text-warning-strong",
   };
 
   const categoryLabels: Record<string, string> = {

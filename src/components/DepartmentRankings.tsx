@@ -71,7 +71,7 @@ interface RankingUser {
 function getRankIcon(rank: number) {
   if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
   if (rank === 2) return <Medal className="h-5 w-5 text-slate-400" />;
-  if (rank === 3) return <Medal className="h-5 w-5 text-warning" />;
+  if (rank === 3) return <Medal className="h-5 w-5 text-warning-strong" />;
   return <span className="text-sm font-bold text-muted-foreground">#{rank}</span>;
 }
 
@@ -362,12 +362,12 @@ export default function DepartmentRankings() {
             {/* 3rd Place */}
             <div className="flex flex-col items-center">
               <Avatar className="h-10 w-10 border-2 border-warning/40">
-                <AvatarFallback className="bg-warning/10 text-warning text-sm">
+                <AvatarFallback className="bg-warning/10 text-warning-strong text-sm">
                   {rankings[2].name.split(" ").map(n => n[0]).join("").slice(0, 2)}
                 </AvatarFallback>
               </Avatar>
               <div className="w-16 h-16 bg-warning/10 rounded-t-lg flex items-center justify-center mt-2">
-                <Medal className="h-6 w-6 text-warning" />
+                <Medal className="h-6 w-6 text-warning-strong" />
               </div>
               <span className="text-xs font-medium mt-1">3º</span>
             </div>

@@ -83,7 +83,7 @@ const RankingItem = memo(({ entry, index, isCurrentUser, getRankIcon, getRankSty
           transition={{ type: "spring", stiffness: 300 }}
         >
           {entry.total_score}
-          <Flame className="w-4 h-4 text-warning" />
+          <Flame className="w-4 h-4 text-warning-strong" />
         </motion.div>
         <span className="text-xs text-muted-foreground">pontos</span>
       </div>
@@ -117,7 +117,7 @@ export function QuizDailyRanking() {
       case 2:
         return <Medal className="w-5 h-5 text-gray-400" />;
       case 3:
-        return <Medal className="w-5 h-5 text-warning" />;
+        return <Medal className="w-5 h-5 text-warning-strong" />;
       default:
         return <span className="text-sm font-bold text-muted-foreground">#{rank}</span>;
     }

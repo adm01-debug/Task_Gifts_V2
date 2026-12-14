@@ -97,7 +97,7 @@ export function BlockedIPsPanel() {
 
   const getBlockTypeBadge = (type: string) => {
     const colors: Record<string, string> = {
-      rate_limit: "bg-warning/10 text-warning",
+      rate_limit: "bg-warning/10 text-warning-strong",
       manual: "bg-blue-500/10 text-blue-500",
       suspicious: "bg-purple-500/10 text-purple-500",
       brute_force: "bg-destructive/10 text-destructive",

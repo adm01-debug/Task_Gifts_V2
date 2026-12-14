@@ -284,7 +284,7 @@ export default function WebhookSubscriptionDetail() {
               {rotationCountdown && (
                 <Badge
                   variant={rotationCountdown.expired ? "destructive" : "outline"}
-                  className="flex items-center gap-1 border-warning/40 text-warning dark:text-warning-strong"
+                  className="flex items-center gap-1 border-warning/40 text-warning-strong dark:text-warning-strong"
                 >
                   <KeyRound className="w-3 h-3" />
                   Rotação pendente · {rotationCountdown.label}

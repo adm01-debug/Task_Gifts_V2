@@ -48,7 +48,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
       case 'high':
         return <Badge variant="destructive" className="gap-1"><AlertTriangle className="h-3 w-3" />Alto risco</Badge>;
       case 'medium':
-        return <Badge variant="secondary" className="bg-warning/10 text-warning border-warning/40 gap-1"><Shield className="h-3 w-3" />Médio</Badge>;
+        return <Badge variant="secondary" className="bg-warning/10 text-warning-strong border-warning/40 gap-1"><Shield className="h-3 w-3" />Médio</Badge>;
       case 'low':
         return <Badge variant="secondary" className="bg-success/10 text-success border-success/40 gap-1"><Shield className="h-3 w-3" />Baixo</Badge>;
     }
@@ -88,7 +88,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                     </Avatar>
                     {index < 3 && (
                       <div className="absolute -top-1 -right-1">
-                        <Crown className={`h-4 w-4 ${index === 0 ? 'text-warning-strong' : index === 1 ? 'text-gray-400' : 'text-warning'}`} />
+                        <Crown className={`h-4 w-4 ${index === 0 ? 'text-warning-strong' : index === 1 ? 'text-gray-400' : 'text-warning-strong'}`} />
                       </div>
                     )}
                   </div>
@@ -249,7 +249,7 @@ export function HighPotentialsPanel({ initialDepartmentId }: HighPotentialsPanel
                   <div className="text-xs text-muted-foreground">Star players</div>
                 </Card>
                 <Card className="p-3 text-center bg-warning/10 border-warning/40">
-                  <div className="text-2xl font-bold text-warning">
+                  <div className="text-2xl font-bold text-warning-strong">
                     {hiPos.filter(h => h.overallScore >= 60 && h.overallScore < 80).length}
                   </div>
                   <div className="text-xs text-muted-foreground">Alto potencial</div>

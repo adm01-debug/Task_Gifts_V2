@@ -173,7 +173,7 @@ const Attendance = () => {
           {[
             { label: "Taxa pontualidade", value: `${monthlyStats.punctualityRate.toFixed(0)}%`, icon: Target, text: "text-success", iconText: "text-success/20" },
             { label: "Dias pontuais", value: monthlyStats.punctual, icon: CheckCircle2, text: "text-primary", iconText: "text-primary/20" },
-            { label: "Dias atrasados", value: monthlyStats.late, icon: Timer, text: "text-warning", iconText: "text-warning/20" },
+            { label: "Dias atrasados", value: monthlyStats.late, icon: Timer, text: "text-warning-strong", iconText: "text-warning-strong/20" },
             { label: "XP ganho", value: `+${monthlyStats.punctual * (settings?.xp_punctual_checkin || 15)}`, icon: Award, text: "text-xp", iconText: "text-xp/20" },
           ].map((stat, i) => (
             <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }}>

@@ -18,7 +18,7 @@ export const activityTypeConfig: Record<string, { label: string; icon: React.Ele
   quest_completed: { label: "Quests", icon: CheckCircle, color: "text-success" },
   kudos_given: { label: "Kudos enviados", icon: Star, color: "text-warning-strong" },
   kudos_received: { label: "Kudos recebidos", icon: Gift, color: "text-pink-500" },
-  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-warning" },
+  achievement_unlocked: { label: "Conquistas", icon: Trophy, color: "text-warning-strong" },
   streak_updated: { label: "Streaks", icon: Flame, color: "text-destructive" },
 };
 

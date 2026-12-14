@@ -86,7 +86,7 @@ export function BulkRotateDialog({ open, onOpenChange, selected }: BulkRotateDia
 
         <Alert variant="destructive" className="border-warning/40 bg-warning/10">
           <ShieldAlert className="h-4 w-4 text-warning-strong" />
-          <AlertTitle className="text-warning dark:text-warning-strong">Copie os secrets antes de confirmar</AlertTitle>
+          <AlertTitle className="text-warning-strong dark:text-warning-strong">Copie os secrets antes de confirmar</AlertTitle>
           <AlertDescription>
             Após a rotação, os secrets não poderão ser recuperados. Distribua-os aos consumidores durante a janela de graça.
           </AlertDescription>

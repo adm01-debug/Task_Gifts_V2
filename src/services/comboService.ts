@@ -17,7 +17,7 @@ export interface UserCombo {
 export const COMBO_TIERS = [
   { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" },
   { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" },
-  { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning", bgColor: "bg-warning/10" },
+  { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning-strong", bgColor: "bg-warning/10" },
   { minActions: 8, multiplier: 2.5, label: "Imparável!", color: "text-destructive", bgColor: "bg-destructive/10" },
   { minActions: 12, multiplier: 3.0, label: "LENDÁRIO!", color: "text-warning-strong", bgColor: "bg-warning/10" },
 ] as const;

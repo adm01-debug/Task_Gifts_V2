@@ -367,7 +367,7 @@ export default function WebhooksAdmin() {
                         </TableCell>
                         <TableCell>
                           {hasRotation ? (
-                            <Badge variant="outline" className="border-warning/40 text-warning dark:text-warning-strong gap-1">
+                            <Badge variant="outline" className="border-warning/40 text-warning-strong dark:text-warning-strong gap-1">
                               <RotateCw className="w-3 h-3" />
                               {rotationLabel}
                             </Badge>

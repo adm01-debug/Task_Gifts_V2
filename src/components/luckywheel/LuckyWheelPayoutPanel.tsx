@@ -28,7 +28,7 @@ const PERIODS = [
 
 const STATUS_META: Record<ReconciliationStatus, { label: string; className: string }> = {
   ok: { label: "Dentro do esperado", className: "bg-success/10 text-success dark:text-success" },
-  watch: { label: "Em observação", className: "bg-warning/10 text-warning dark:text-warning-strong" },
+  watch: { label: "Em observação", className: "bg-warning/10 text-warning-strong dark:text-warning-strong" },
   anomaly: { label: "Anomalia", className: "bg-destructive/15 text-destructive" },
   insufficient: { label: "Amostra pequena", className: "bg-muted text-muted-foreground" },
   unconfigured: { label: "Fora da calibração", className: "bg-destructive/15 text-destructive" },

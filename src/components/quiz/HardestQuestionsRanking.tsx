@@ -38,7 +38,7 @@ export default function HardestQuestionsRanking() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Flame className="h-5 w-5 text-warning" />
+          <Flame className="h-5 w-5 text-warning-strong" />
           Perguntas mais difíceis
         </CardTitle>
         <CardDescription>
@@ -93,7 +93,7 @@ export default function HardestQuestionsRanking() {
                     <div className={`
                       text-lg font-bold
                       ${q.accuracy_rate < 30 ? 'text-destructive' : ''}
-                      ${q.accuracy_rate >= 30 && q.accuracy_rate < 50 ? 'text-warning' : ''}
+                      ${q.accuracy_rate >= 30 && q.accuracy_rate < 50 ? 'text-warning-strong' : ''}
                       ${q.accuracy_rate >= 50 ? 'text-warning-strong' : ''}
                     `}>
                       {q.accuracy_rate}%
@@ -112,7 +112,7 @@ export default function HardestQuestionsRanking() {
 
                   {/* Warning indicator for very hard */}
                   {isVeryHard && (
-                    <AlertTriangle className="h-4 w-4 text-warning shrink-0" />
+                    <AlertTriangle className="h-4 w-4 text-warning-strong shrink-0" />
                   )}
                 </motion.div>
               );

@@ -186,7 +186,7 @@ export const navCategories = [
  * a visibilidade vem do `minRole` do manifesto, nunca de lista propria.
  */
 export const itensDoMenuMais: ItemMenu[] = [
-  { icon: Gamepad2, label: rotuloDoMenu("/quiz"), path: "/quiz", color: "text-warning" },
+  { icon: Gamepad2, label: rotuloDoMenu("/quiz"), path: "/quiz", color: "text-warning-strong" },
   { icon: BarChart3, label: rotuloDoMenu("/estatisticas"), path: "/estatisticas", color: "text-blue-500" },
   { icon: MessageSquare, label: rotuloDoMenu("/feed"), path: "/feed", color: "text-success" },
   { icon: BookOpen, label: rotuloDoMenu("/trails"), path: "/trails", color: "text-primary" },

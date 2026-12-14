@@ -68,7 +68,7 @@ const SEVERITY_META: Record<SeverityKey, { label: string; dot: string; badge: st
   high: {
     label: "Alta",
     dot: "bg-warning/10",
-    badge: "border-warning/40 text-warning dark:text-warning bg-warning/10",
+    badge: "border-warning/40 text-warning-strong dark:text-warning-strong bg-warning/10",
     ring: "border-l-orange-500",
   },
   medium: {
@@ -147,7 +147,7 @@ function IncidentTimeline({
 
   const toneClasses: Record<Milestone["tone"], string> = {
     muted: "bg-muted text-muted-foreground border-border",
-    warn: "bg-warning/10 text-warning border-warning/40 dark:text-warning",
+    warn: "bg-warning/10 text-warning-strong border-warning/40 dark:text-warning-strong",
     success: "bg-success/10 text-success border-success/40 dark:text-success",
     info: "bg-primary/10 text-primary border-primary/30",
   };
@@ -465,7 +465,7 @@ export default function Postmortems() {
                 aria-label="Resumo agregado dos postmortems"
                 title="Somatório em todos os postmortems visíveis"
               >
-                <span className="flex items-center gap-1 text-warning dark:text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
+                <span className="flex items-center gap-1 text-warning-strong dark:text-warning-strong" title="Ações pendentes (abertas ou em progresso)">
                   <span className="font-mono tabular-nums">{totalPendingActions}</span>
                   <span className="text-muted-foreground">pend.</span>
                 </span>
@@ -552,7 +552,7 @@ export default function Postmortems() {
               onClick={() => setPendingOnly((v) => !v)}
               className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border text-xs transition-colors ${
                 pendingOnly
-                  ? "bg-warning/10 border-warning/40 text-warning dark:text-warning-strong"
+                  ? "bg-warning/10 border-warning/40 text-warning-strong dark:text-warning-strong"
                   : "border-border hover:bg-muted/50 text-muted-foreground"
               }`}
               aria-pressed={pendingOnly}
@@ -564,7 +564,7 @@ export default function Postmortems() {
                 <Badge
                   variant="outline"
                   className={`text-caption font-mono px-1.5 py-0 ${
-                    pendingOnly ? "border-warning/40 text-warning dark:text-warning-strong" : ""
+                    pendingOnly ? "border-warning/40 text-warning-strong dark:text-warning-strong" : ""
                   }`}
                 >
                   {pendingCount}

@@ -106,7 +106,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                 >
                   <CardContent className="py-4">
                       {awaitingSecondApproval(purchase) && (
-                        <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-warning">
+                        <p className="mb-3 flex items-center gap-1.5 text-xs font-medium text-warning-strong">
                           <Clock className="w-3.5 h-3.5" />
                           Aguardando 2ª aprovação — primeira aprovação registrada
                         </p>
@@ -136,7 +136,7 @@ export const PurchasesManager = forwardRef<HTMLDivElement>(function PurchasesMan
                             )}
                           </div>
                           <div className="text-sm">
-                            <span className="text-warning font-medium">
+                            <span className="text-warning-strong font-medium">
                               🪙 {purchase.total_coins} moedas
                             </span>
                             {purchase.quantity > 1 && (

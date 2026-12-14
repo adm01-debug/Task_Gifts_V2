@@ -150,7 +150,7 @@ export function SecurityOverviewTab({
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
-          { label: "Violações Rate Limit", value: stats?.rate_limit_violations, icon: <div className="p-3 bg-warning/10 rounded-full"><AlertTriangle className="w-6 h-6 text-warning" /></div>, sub: "Últimas 24h" },
+          { label: "Violações Rate Limit", value: stats?.rate_limit_violations, icon: <div className="p-3 bg-warning/10 rounded-full"><AlertTriangle className="w-6 h-6 text-warning-strong" /></div>, sub: "Últimas 24h" },
           { label: "IPs bloqueados", value: stats?.blocked_ips, icon: <div className="p-3 bg-destructive/10 rounded-full"><AlertTriangle className="w-6 h-6 text-destructive" /></div>, sub: "Ativos agora" },
           { label: "Logins falhados", value: stats?.failed_logins, icon: <div className="p-3 bg-warning/10 rounded-full"><ShieldAlert className="w-6 h-6 text-warning-strong" /></div>, sub: "Últimas 24h" },
           { label: "Sessões ativas", value: stats?.active_sessions, icon: <div className="p-3 bg-success/10 rounded-full"><Users className="w-6 h-6 text-success" /></div>, sub: "Usuários online" },

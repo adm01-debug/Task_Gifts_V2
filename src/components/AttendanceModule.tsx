@@ -155,7 +155,7 @@ export const AttendanceModule = () => {
                   Dentro da tolerância (+{tolerance}min)
                 </Badge>
               ) : (
-                <Badge variant="outline" className="bg-warning/10 text-warning border-warning/40">
+                <Badge variant="outline" className="bg-warning/10 text-warning-strong border-warning/40">
                   <Clock className="h-3 w-3 mr-1" />
                   Fora da tolerância
                 </Badge>
@@ -222,7 +222,7 @@ export const AttendanceModule = () => {
                   {todayRecord.is_punctual ? (
                     <CheckCircle2 className="h-4 w-4 text-success" />
                   ) : (
-                    <span className="text-warning text-xs">
+                    <span className="text-warning-strong text-xs">
                       (+{todayRecord.late_minutes}min)
                     </span>
                   )}
@@ -245,7 +245,7 @@ export const AttendanceModule = () => {
       <Card variant="elevated" className="bg-gradient-to-br from-warning/10 to-destructive/10 border-warning/40">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Flame className="h-5 w-5 text-warning" />
+            <Flame className="h-5 w-5 text-warning-strong" />
             Streak de pontualidade
           </CardTitle>
         </CardHeader>
@@ -258,7 +258,7 @@ export const AttendanceModule = () => {
                 animate={{ scale: 1 }}
                 className="flex items-baseline gap-1"
               >
-                <span className="text-4xl font-bold text-warning">
+                <span className="text-4xl font-bold text-warning-strong">
                   {streak?.current_streak || 0}
                 </span>
                 <span className="text-muted-foreground text-sm">dias</span>
@@ -340,7 +340,7 @@ export const AttendanceModule = () => {
                       "w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium transition-colors",
                       !record && "bg-muted text-muted-foreground",
                       record?.is_punctual && "bg-success/10 text-success",
-                      record && !record.is_punctual && "bg-warning/10 text-warning",
+                      record && !record.is_punctual && "bg-warning/10 text-warning-strong",
                       isToday && "ring-2 ring-primary ring-offset-2 ring-offset-background"
                     )}
                   >
@@ -403,7 +403,7 @@ export const AttendanceModule = () => {
                       {profile?.display_name || 'Usuário'}
                     </span>
                     <div className="flex items-center gap-1">
-                      <Flame className="h-4 w-4 text-warning" />
+                      <Flame className="h-4 w-4 text-warning-strong" />
                       <span className="text-sm font-bold">{entry.current_streak}</span>
                     </div>
                   </motion.div>

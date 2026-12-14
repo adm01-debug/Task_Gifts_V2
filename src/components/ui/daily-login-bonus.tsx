@@ -61,13 +61,15 @@ export function DailyLoginBonus({
                <Calendar className="w-5 h-5 text-primary" />
              </div>
              <div>
-               <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Daily Protocol</CardTitle>
-               <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">REWARDS_SEQUENCE_ALPHA</p>
+               <CardTitle className="text-sm font-semibold leading-none mb-1">Prêmio de login diário</CardTitle>
+               <p className="text-caption text-muted-foreground">Uma recompensa por dia seguido</p>
              </div>
            </div>
            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-warning/10 border border-warning/40">
-             <Flame className="w-4 h-4 text-warning animate-pulse" />
-             <span className="text-caption font-black text-warning uppercase tracking-widest">{currentStreak}D STREAK</span>
+             <Flame className="w-4 h-4 text-warning-strong animate-pulse" />
+             <span className="text-caption font-semibold text-warning-strong">
+               {currentStreak === 1 ? "1 dia seguido" : `${currentStreak} dias seguidos`}
+             </span>
            </div>
          </div>
        </CardHeader>
@@ -274,8 +276,8 @@ export function MiniLoginBonus({
         "transition-all duration-200"
       )}
     >
-      <Flame className="w-4 h-4 text-warning" />
-      <span className="text-sm font-bold text-warning dark:text-warning">
+      <Flame className="w-4 h-4 text-warning-strong" />
+      <span className="text-sm font-bold text-warning-strong dark:text-warning-strong">
         {streak}
       </span>
       

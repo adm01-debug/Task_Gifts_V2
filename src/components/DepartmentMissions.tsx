@@ -82,8 +82,8 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
           </div>
           
           <div className="flex justify-between items-center">
-            <span className="text-caption font-bold text-muted-foreground tracking-tighter">
-              PROGRESS_PROTOCOL: {currentValue}/{mission.target_value}
+            <span className="text-caption text-muted-foreground">
+              Progresso: {currentValue} de {mission.target_value}
             </span>
             {isCompleted && !isClaimed && (
               <Button 
@@ -91,9 +91,9 @@ function MissionCard({ mission, onClaim, isClaiming }: { mission: MissionWithPro
                 disabled={isClaiming}
                 variant="success"
                 size="sm"
-                className="h-6 px-3 text-caption font-black uppercase tracking-widest animate-pulse"
+                className="h-7 px-3 text-caption font-semibold"
               >
-                {isClaiming ? "SYNC..." : "DEPLOY_REWARD"}
+                {isClaiming ? "Resgatando…" : "Resgatar prêmio"}
               </Button>
             )}
           </div>
@@ -186,7 +186,7 @@ function DepartmentMissions() {
             </div>
             <div>
               <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Tactical ops</CardTitle>
-              <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">MISSION_CONTROL_V4</p>
+              <p className="text-caption text-muted-foreground font-semibold">Missões do departamento</p>
             </div>
           </div>
           
@@ -242,7 +242,7 @@ function DepartmentMissions() {
                 <div className="w-16 h-16 rounded-full bg-muted/10 flex items-center justify-center border border-dashed border-muted/30">
                   <Target className="w-8 h-8 text-muted-foreground" />
                 </div>
-                <p className="text-caption font-black uppercase tracking-widest text-muted-foreground">NO_ACTIVE_MISSIONS_DETECTED</p>
+                <p className="text-sm font-medium text-muted-foreground">Nenhuma missão ativa agora</p>
               </motion.div>
             )}
           </div>
@@ -252,9 +252,9 @@ function DepartmentMissions() {
       <div className="px-5 py-2 bg-primary/5 border-t border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
-          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">SYSTEM_OPERATIONAL</span>
+          <span className="text-caption font-medium text-muted-foreground">Tudo em dia</span>
         </div>
-        <span className="text-caption font-black text-primary tracking-tighter italic">V4.0.0_STABLE</span>
+        <span className="text-caption font-medium text-muted-foreground">v4.0.0</span>
       </div>
     </Card>
   );
