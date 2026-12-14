@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-14 11:20 UTC
+## 2026-12-14 11:22 UTC
 
 - **colunas** adicionado (20): `public.power_ups.color`, `public.power_ups.cost_coins`, `public.power_ups.created_at`, `public.power_ups.description`, `public.power_ups.duration_minutes`, `public.power_ups.gradient`, `public.power_ups.icon`, `public.power_ups.id`, `public.power_ups.is_active`, `public.power_ups.multiplier`, `public.power_ups.name`, `public.power_ups.order_index`, `public.power_ups.slug`, `public.user_power_ups.activated_at`, `public.user_power_ups.cost_coins`, `public.user_power_ups.expires_at`, `public.user_power_ups.id`, `public.user_power_ups.multiplier`, `public.user_power_ups.power_up_id`, `public.user_power_ups.user_id`
 - **constraints** adicionado (8): `public.power_ups.power_ups_cost_coins_check`, `public.power_ups.power_ups_duration_minutes_check`, `public.power_ups.power_ups_multiplier_check`, `public.power_ups.power_ups_pkey`, `public.power_ups.power_ups_slug_key`, `public.user_power_ups.user_power_ups_pkey`, `public.user_power_ups.user_power_ups_power_up_id_fkey`, `public.user_power_ups.user_power_ups_user_id_fkey`
