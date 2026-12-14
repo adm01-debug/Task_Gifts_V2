@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)",
    "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)",
    "feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)",
    "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)",
-   "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)",
-   "feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)"
+   "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

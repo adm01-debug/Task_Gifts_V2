@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "e34be311b5c98d388604a7833f933e40baea5494",
+  "sha": "87fe918b9ef1e2c9bb84e627297b15ac6011bcd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 19:03 UTC",
+  "generated_at": "2026-12-14 19:16 UTC",
   "files_total": 2358,
   "code_files": 2218,
   "code_lines": 372506
@@ -206218,10 +206218,19 @@
   }
  },
  "git": {
-  "sha": "e34be311b5c98d388604a7833f933e40baea5494",
+  "sha": "87fe918b9ef1e2c9bb84e627297b15ac6011bcd8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "87fe918",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)",
+    "files": [
+     "docs/estado/02-componentes.md"
+    ]
+   },
    {
     "sha": "e34be31",
     "date": "2026-12-14",
@@ -206683,17 +206692,6 @@
     "files": [
      "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
     ]
-   },
-   {
-    "sha": "6e4879e",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(sre): error budget passa a medir automacao do banco (#844)",
-    "files": [
-     "src/pages/ErrorBudget.tsx",
-     "src/test/errorBudgetAutomacao.test.tsx",
-     "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -206708,6 +206706,10 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     4
+   ],
+   [
+    "docs/estado/02-componentes.md",
+    3
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -206734,10 +206736,6 @@
     3
    ],
    [
-    "docs/estado/02-componentes.md",
-    2
-   ],
-   [
     "src/components/DailyQuests.tsx",
     2
    ],
@@ -206747,10 +206745,6 @@
    ],
    [
     "src/components/ui/team-challenges.tsx",
-    2
-   ],
-   [
-    "src/pages/ErrorBudget.tsx",
     2
    ],
    [
@@ -206775,6 +206769,10 @@
    ],
    [
     "src/test/acaoDestrutivaConfirma.test.tsx",
+    2
+   ],
+   [
+    "src/test/cargoDialogoTela.test.tsx",
     2
    ]
   ]

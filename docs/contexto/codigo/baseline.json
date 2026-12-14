@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e34be311b5c98d388604a7833f933e40baea5494",
+  "commit": "87fe918b9ef1e2c9bb84e627297b15ac6011bcd8",
   "branch": "main",
-  "data_commit": "2026-12-14T15:51:00-03:00",
+  "data_commit": "2026-12-14T16:05:48-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "87fe918",
+    "data": "2026-12-14",
+    "assunto": "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)"
+   },
    {
     "sha": "e34be31",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "65757db",
     "data": "2026-12-13",
     "assunto": "feat(missoes): tela de administracao das missoes de departamento (#866)"
-   },
-   {
-    "sha": "dfb7dfa",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)"
    }
   ],
-  "arquivos_mudados_7d": 777,
+  "arquivos_mudados_7d": 774,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
