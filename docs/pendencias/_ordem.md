@@ -393,3 +393,22 @@ Sobraram **RPCs inertes** (nenhum chamador em nenhuma camada), todas restritas a
 Nenhuma dessas e trabalho de agente interrompido no meio de uma tela: nao existe
 componente, hook ou service apontando para elas. Ficam registradas aqui; ligar
 `search_all` e decisao de produto, nao correcao.
+
+## Fechamento da varredura dos "descartes" (2026-12-14, noite)
+
+Cinco itens que apareciam como pendencia em rodadas anteriores foram conferidos
+no codigo de hoje e **ja estao implementados** — nenhum precisa de trabalho:
+
+| Item que constava como pendente | Estado real hoje | Evidencia |
+| --- | --- | --- |
+| `UserRolesTab` gravando direto em `user_roles` | roteia pela RPC atomica `rbac_set_user_roles` | `src/components/rbac/UserRolesTab.tsx:39` -> `src/services/rbacService.ts:342` |
+| `rate_limit_logs` sem produtor (painel zerado para sempre) | produtor no servidor + limiter das edges gravando | `supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql:67`; `supabase/functions/_shared/rate-limiter.ts:214` |
+| `security_alerts` sem caminho de teste | produtores de lucky wheel + runbooks ligados ao painel | `src/lib/luckyWheelPayoutAlerts.ts:6`, `src/lib/runbooks.ts:41`, `src/components/security/SecurityAlertsPanel.tsx:66` |
+| `GestureHandler` com `onPinch` declarado e nao implementado | pinch implementado e em uso | `src/components/mobile/GestureHandler.tsx:68-92`, consumidor `src/components/TrailDependencyTree.tsx:398`, teste `src/test/gestureHandlerPinch.test.tsx` |
+| allowlist de edges derrubando `AdminAlertsPanel`/`ai-coach` | allowlist passou a ser gerada no build a partir de `supabase/functions` | `src/lib/edgeAvailability.ts:52-55` (`__EDGES_DEPLOYADAS__`, `vite.config.ts`) |
+
+Tambem reconferido: **nenhum doc de `docs/` tem item aberto** (`- [ ]` = 0) e
+**nenhum `src/services/*.ts` nem `src/hooks/*` esta sem importador**.
+
+O unico buraco funcional real que sobrou nesta varredura foi o dos desafios
+semanais (`0/N` eterno), corrigido pela migration desta PR.
