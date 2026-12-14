@@ -48,6 +48,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | profiles_contract_type_check | CHECK | `CHECK (contract_type = ANY (ARRAY['clt'::text, 'pj'::text, 'intern'::text, 'temporary'::text]))` |  |  | sim |
+| profiles_display_name_tamanho_check | CHECK | `CHECK (char_length(btrim(display_name)) >= 2 AND char_length(btrim(display_name)) <= 50 AND display_name = btrim(display_name) AND display_name !~ '[[:cntrl:]]'::text)` |  |  | sim |
 | profiles_id_fkey | FOREIGN KEY | `FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | profiles_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | profiles_status_check | CHECK | `CHECK (status = ANY (ARRAY['invited'::text, 'confirmed'::text, 'inactive'::text, 'deleted'::text]))` |  |  | sim |

@@ -47641,6 +47641,23 @@
       },
       {
         "columns": [
+          "display_name"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(btrim(display_name)) >= 2 AND char_length(btrim(display_name)) <= 50 AND display_name = btrim(display_name) AND display_name !~ '[[:cntrl:]]'::text)",
+        "name": "profiles_display_name_tamanho_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "profiles",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -61183,7 +61200,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a4a490a849eb719f",
+        "definition_sha": "3e1818373fcbaf22",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -62929,6 +62946,38 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_email text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.handle_new_user"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Nome de exibicao gerado do e-mail no cadastro, sempre dentro do limite de 2 a 50 caracteres do CHECK de profiles. Usado por handle_new_user.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f0979294a29331e0",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "nome_de_perfil_a_partir_do_email",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
