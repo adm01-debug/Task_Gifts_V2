@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)",
    "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo",
    "feat(loja): aba de power-ups com ativacao no servidor",
    "feat(tarefas): tela do colaborador e motor de penalidades",
-   "feat(desafios): avanca desafio semanal no servidor por trigger",
-   "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)"
+   "feat(desafios): avanca desafio semanal no servidor por trigger"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

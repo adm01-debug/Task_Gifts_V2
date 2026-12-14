@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f79900a3e832f5b00fff42572189e13cea1238a1` (2026-12-14T08:49:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a9bbe836d5b6f4b5c625ca78ca6ef7309850df9` (2026-12-14T09:23:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -308,15 +308,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15031 nós · 39660 arestas · 1142 comunidades · grafo do commit `f79900a3`
-- comunidades maiores: lucide-react (375), react (347), client.ts (192), @testing-library/react (190), skeleton.tsx (178), react-router-dom (177), cn (136), contracts/index.ts (120), Mentoria.tsx (115), navigation/index.ts (115), UsersManager.tsx (114), App.tsx (111)
+- 15037 nós · 39666 arestas · 1077 comunidades · grafo do commit `0a9bbe83`
+- comunidades maiores: lucide-react (371), button.tsx (266), vitest (244), client.ts (166), date-fns (159), AdminPanel.tsx (155), ref_node_fs (153), cn (140), App.tsx (131), MobileBottomNav.tsx (129), trackEventos.ts (124), skeleton.tsx (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (62)
 - docs/estado/03-hooks-services-lib.md (48)
-- docs/pendencias/_ordem.md (29)
+- docs/pendencias/_ordem.md (30)
 - src/integrations/supabase/types.ts (19)
 - docs/estado/09-validacao-e-errata.md (16)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
@@ -401,6 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `0a9bbe8` chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)
 - 2026-12-14 `f79900a` fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo
 - 2026-12-14 `4c4a156` feat(loja): aba de power-ups com ativacao no servidor
 - 2026-12-14 `ffbff16` feat(tarefas): tela do colaborador e motor de penalidades
@@ -415,7 +416,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `d899f45` fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)
 - 2026-12-13 `838da78` feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)
 - 2026-12-13 `111d141` fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)
-- 2026-12-13 `6e4879e` feat(sre): error budget passa a medir automacao do banco (#844)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
