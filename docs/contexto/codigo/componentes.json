@@ -2101,7 +2101,7 @@
     "CampaignImportErrorsDialogProps"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 83,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignImportRows"

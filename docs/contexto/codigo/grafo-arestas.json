@@ -1822,7 +1822,8 @@
    "src/components/ui/dialog.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/useCampaignImports.ts",
-   "src/services/campaignImportService.ts"
+   "src/services/campaignImportService.ts",
+   "src/utils/formatters.ts"
   ],
   "src/components/campaigns/CampaignImportHistory.tsx": [
    "src/components/ConfirmDialog.tsx",
@@ -4721,6 +4722,9 @@
   "src/lib/erroDeMutation.ts": [
    "src/lib/edgeErrors.ts",
    "src/lib/trackEventos.ts"
+  ],
+  "src/lib/exportReports.ts": [
+   "src/utils/formatters.ts"
   ],
   "src/lib/goalBetCountdown.ts": [
    "src/services/predictionMarketService.ts"

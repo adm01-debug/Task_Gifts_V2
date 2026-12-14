@@ -2184,7 +2184,7 @@
     "exportToPDF"
    ],
    "export_default": null,
-   "linhas": 546,
+   "linhas": 545,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9199,10 +9199,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/campaigns",
+    "lib"
+   ],
    "coberto_por_testes": 0,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/utils/validators.ts",

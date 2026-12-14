@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bbf68f136` · branch `main` · 2026-12-13 23:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e49e4bcffd` · branch `main` · 2026-12-14 00:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2212,10 +2212,6 @@ _nenhum item encontrado_
 - **valorParaInputLocal(data: Date)** — `src/components/admin/positions/TaskExecutionTab.tsx`
   ```
   const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);
-  ```
-- **formatarValor(valor: number)** — `src/components/campaigns/CampaignImportErrorsDialog.tsx`
-  ```
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   ```
 - **applyAutoSuggestions()** — `src/components/campaigns/CampaignReconciliationPanel.tsx`
   ```

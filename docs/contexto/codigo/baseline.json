@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1bbf68f1365eee3b779512a815dc0c447ae37a16",
+  "commit": "e49e4bcffd0142cb10d80bdceb321c8dae2ea12d",
   "branch": "main",
-  "data_commit": "2026-12-13T20:33:08-03:00",
+  "data_commit": "2026-12-13T21:18:28-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e49e4bc",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)"
+   },
+   {
+    "sha": "b5610ba",
+    "data": "2026-12-13",
+    "assunto": "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)"
+   },
    {
     "sha": "1bbf68f",
     "data": "2026-12-13",
@@ -121,23 +131,13 @@
     "sha": "7b01be2",
     "data": "2026-12-13",
     "assunto": "chore(docs): registra auditoria do RBAC, cores e metas do BI (#847)"
-   },
-   {
-    "sha": "56c7642",
-    "data": "2026-12-13",
-    "assunto": "chore(limpeza): remove imports mortos e liga o botao dos desafios de equipe (#846)"
-   },
-   {
-    "sha": "c57b43c",
-    "data": "2026-12-13",
-    "assunto": "feat(sre): registra chamadas a APIs externas para o error budget (#845)"
    }
   ],
   "arquivos_mudados_7d": 2364,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 117
+    "mudancas": 116
    },
    {
     "pasta": "src/components/ui",
@@ -156,16 +156,16 @@
     "mudancas": 47
    },
    {
+    "pasta": "docs/pendencias/_ordem.md",
+    "mudancas": 28
+   },
+   {
     "pasta": "src/test/unit-legado",
     "mudancas": 28
    },
    {
     "pasta": "src/components/security",
     "mudancas": 27
-   },
-   {
-    "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 26
    },
    {
     "pasta": "src/components/manager",
@@ -184,16 +184,16 @@
     "mudancas": 20
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 19
+   },
+   {
     "pasta": "src/components/rbac",
     "mudancas": 19
    },
    {
     "pasta": "src/integrations/supabase",
     "mudancas": 19
-   },
-   {
-    "pasta": "src/components/campaigns",
-    "mudancas": 18
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 26
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/admin/OrganizationSettings.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/test/profilesService.test.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2328,
   "arquivos_codigo": 1786,
-  "linhas_codigo": 312182,
+  "linhas_codigo": 312178,
   "rotas": 94,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 512,
-   "linhas": 90296
+   "linhas": 90293
   },
   "src/constants": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25732
+   "linhas": 25731
   },
   "src/main.tsx": {
    "arquivos": 1,

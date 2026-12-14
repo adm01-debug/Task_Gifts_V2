@@ -2969,7 +2969,7 @@
    "modulo": "components/campaigns",
    "arquivos": 12,
    "testes": 0,
-   "linhas": 2439,
+   "linhas": 2436,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3120,7 +3120,8 @@
     "hooks",
     "integrations/supabase",
     "lib",
-    "services"
+    "services",
+    "utils"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
@@ -12267,7 +12268,7 @@
    "modulo": "lib",
    "arquivos": 150,
    "testes": 0,
-   "linhas": 25635,
+   "linhas": 25634,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13353,7 +13354,8 @@
    "depende_de_modulos": [
     "integrations/supabase",
     "pages",
-    "services"
+    "services",
+    "utils"
    ],
    "pacotes_externos": [
     "@sentry/react",
@@ -16777,7 +16779,9 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
-    "components/theme"
+    "components/campaigns",
+    "components/theme",
+    "lib"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []

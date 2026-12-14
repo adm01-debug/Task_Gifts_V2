@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)",
+   "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)",
    "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)",
    "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)",
-   "feat(missoes): tela de administracao das missoes de departamento (#866)",
-   "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)",
-   "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)"
+   "feat(missoes): tela de administracao das missoes de departamento (#866)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

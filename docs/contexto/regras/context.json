@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1bbf68f1365eee3b779512a815dc0c447ae37a16",
+  "sha": "e49e4bcffd0142cb10d80bdceb321c8dae2ea12d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-13 23:36 UTC",
+  "generated_at": "2026-12-14 00:21 UTC",
   "files_total": 2341,
   "code_files": 2201,
-  "code_lines": 369871
+  "code_lines": 369867
  },
  "version": "1.3.2",
- "facts_hash": "8a68536813688950",
+ "facts_hash": "39a14a5fb9d39281",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -52866,7 +52866,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -53488,7 +53488,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -53938,7 +53938,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 173
+    "deps_count": 174
    },
    {
     "path": "",
@@ -54678,7 +54678,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -59976,7 +59976,7 @@
   {
    "module": "src/components",
    "files": 512,
-   "lines": 90296,
+   "lines": 90293,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60430,7 +60430,7 @@
   {
    "module": "src/lib",
    "files": 151,
-   "lines": 25732,
+   "lines": 25731,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -60501,7 +60501,8 @@
    ],
    "imports_modules": [
     "src/integrations",
-    "src/services"
+    "src/services",
+    "src/utils"
    ],
    "file_list": [
     "src/lib/anuncioDeRota.ts",
@@ -93256,12 +93257,6 @@
     "name": "valorParaInputLocal",
     "params": "data: Date",
     "body": "const local = new Date(data.getTime() - data.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 16);"
-   },
-   {
-    "file": "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-    "name": "formatarValor",
-    "params": "valor: number",
-    "body": "return valor.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
    },
    {
     "file": "src/components/campaigns/CampaignReconciliationPanel.tsx",
@@ -161078,17 +161073,10 @@
   },
   "src/components/campaigns/CampaignImportErrorsDialog.tsx": {
    "path": "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-   "lines": 86,
+   "lines": 83,
    "exports": [
     "interface CampaignImportErrorsDialogProps",
     "function CampaignImportErrorsDialog"
-   ],
-   "calc_fns": [
-    {
-     "name": "formatarValor",
-     "params": "valor: number",
-     "body": "return valor.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
-    }
    ]
   },
   "src/components/campaigns/CampaignImportHistory.tsx": {
@@ -172252,7 +172240,7 @@
   },
   "src/lib/exportReports.ts": {
    "path": "src/lib/exportReports.ts",
-   "lines": 546,
+   "lines": 545,
    "exports": [
     "interface ReportData",
     "interface ReportSection",
@@ -204642,10 +204630,30 @@
   }
  },
  "git": {
-  "sha": "1bbf68f1365eee3b779512a815dc0c447ae37a16",
+  "sha": "e49e4bcffd0142cb10d80bdceb321c8dae2ea12d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e49e4bc",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "src/components/campaigns/CampaignImportErrorsDialog.tsx",
+     "src/lib/exportReports.ts"
+    ]
+   },
+   {
+    "sha": "b5610ba",
+    "date": "2026-12-13",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "1bbf68f",
     "date": "2026-12-13",
@@ -204995,35 +205003,16 @@
      "vite.config.ts",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "812b4f5",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(admin): barra de burn do Error Budget volta a ser visível (#840)",
-    "files": [
-     "src/pages/ErrorBudget.tsx"
-    ]
-   },
-   {
-    "sha": "9be9d82",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs: mapa das 22 edges por camada que chama e correcao do chamador do dispatcher (#841)",
-    "files": [
-     "docs/estado/05-edge-functions.md",
-     "docs/pendencias/15-backend-sem-ui.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    7
    ],
    [
     "docs/pendencias/15-backend-sem-ui.md",
-    4
+    3
    ],
    [
     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -205074,10 +205063,6 @@
     2
    ],
    [
-    "src/pages/ErrorBudget.tsx",
-    2
-   ],
-   [
     "docs/estado/03-hooks-services-lib.md",
     2
    ],
@@ -205096,6 +205081,10 @@
    [
     "src/vite-env.d.ts",
     2
+   ],
+   [
+    "src/components/campaigns/CampaignImportErrorsDialog.tsx",
+    1
    ]
   ]
  }

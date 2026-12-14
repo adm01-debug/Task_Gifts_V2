@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1bbf68f1365eee3b779512a815dc0c447ae37a16` (2026-12-13T20:33:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e49e4bcffd0142cb10d80bdceb321c8dae2ea12d` (2026-12-13T21:18:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2328 |
 | arquivos_codigo | 1786 |
-| linhas_codigo | 312182 |
+| linhas_codigo | 312178 |
 | rotas | 94 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -307,15 +307,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14948 nós · 39464 arestas · 1063 comunidades · grafo do commit `1bbf68f1`
-- comunidades maiores: button.tsx (420), card.tsx (318), vitest (219), lucide-react (203), react (202), @testing-library/react (169), badge.tsx (165), supabase (153), Profile.tsx (152), react-router-dom (144), trackEventos.ts (136), lib.mjs (129)
+- 14950 nós · 39479 arestas · 1058 comunidades · grafo do commit `e49e4bcf`
+- comunidades maiores: lucide-react (291), vitest (202), client.ts (202), @testing-library/react (190), routeChunks.ts (189), react (155), react-router-dom (152), spinner.tsx (151), select.tsx (151), PersonalStats.tsx (135), MobileDrawer.tsx (127), sonner (123)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (62)
 - docs/estado/03-hooks-services-lib.md (47)
-- docs/pendencias/_ordem.md (26)
+- docs/pendencias/_ordem.md (28)
 - src/integrations/supabase/types.ts (18)
 - docs/estado/09-validacao-e-errata.md (16)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (13)
@@ -400,6 +400,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-13 `e49e4bc` chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)
+- 2026-12-13 `b5610ba` chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)
 - 2026-12-13 `1bbf68f` chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)
 - 2026-12-13 `4bccb25` feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)
 - 2026-12-13 `65757db` feat(missoes): tela de administracao das missoes de departamento (#866)
@@ -413,8 +415,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-13 `07bd70f` fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)
 - 2026-12-13 `ccb9127` fix(quiz): placar do quiz passa a ser calculado no servidor (#858)
 - 2026-12-13 `d7c9b43` feat(admin): telemetria de queries passa a ter produtor no banco (#860)
-- 2026-12-13 `49cffaf` chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)
-- 2026-12-13 `43c69aa` chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
