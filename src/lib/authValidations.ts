@@ -28,11 +28,12 @@ export const displayNameSchema = z
   .refine((valor) => NOME_PERMITIDO.test(valor), { message: "Nome deve conter apenas letras" })
   .optional();
 
-// Limite de tentativas de login: espelha check_login_lockout
-// (supabase/migrations/..._login_attempts). Só é usado para a mensagem
-// enquanto o banco ainda não devolve lockout_minutes; o estado real do
-// bloqueio (is_locked, remaining_seconds) vem sempre da RPC.
-export const MAX_TENTATIVAS_LOGIN = 10;
+// Primeiro degrau de bloqueio de `check_login_lockout` (funcao vigente em
+// producao): >= 5 falhas em 30 min ja bloqueia 5 min; >= 7 bloqueia 15; >= 10
+// bloqueia 30. Antes aqui havia 10, entao com 5 falhas a tela prometia 5
+// tentativas restantes enquanto o banco ja tinha bloqueado a conta.
+// O estado real (is_locked, remaining_seconds, lockout_minutes) vem sempre da RPC.
+export const MAX_TENTATIVAS_LOGIN = 5;
 
 /** Tentativas restantes antes do bloqueio, ou null se o banco não informar. */
 export function tentativasRestantes(lockout: { failed_attempts?: number } | null): number | null {

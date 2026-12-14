@@ -23,6 +23,14 @@ describe("tentativas restantes do login", () => {
     expect(tentativasRestantes({ failed_attempts: 12 })).toBe(0);
   });
 
+  it("o primeiro degrau de bloqueio e 5 falhas, como check_login_lockout em producao", () => {
+    // Antes a constante era 10: com 5 falhas (bloqueio ja aplicado no banco)
+    // a tela prometia 5 tentativas restantes. A RPC vigente bloqueia em 5/7/10.
+    expect(tentativasRestantes({ failed_attempts: 4 })).toBe(1);
+    expect(tentativasRestantes({ failed_attempts: 5 })).toBe(0);
+    expect(tentativasRestantes({ failed_attempts: 6 })).toBe(0);
+  });
+
   it("sem estado do banco não inventa contagem", () => {
     expect(tentativasRestantes(null)).toBeNull();
     expect(tentativasRestantes({})).toBeNull();
