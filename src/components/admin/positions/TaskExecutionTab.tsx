@@ -9,7 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { AlertTriangle, CheckCircle2, ChevronDown, Clock, ListTodo, Plus } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, Clock, ListTodo, Plus, Gavel } from "lucide-react";
 import { TaskScore } from "@/services/positionsService";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -63,8 +63,17 @@ interface TaskExecutionTabProps {
     deadline_at?: string | null;
   }) => Promise<void>;
   onComplete: (data: { id: string; status: StatusConclusao }) => Promise<void>;
+  onApplyPenalty?: (data: {
+    userId: string;
+    taskScoreId: string;
+    penaltyType: string;
+    xpDeducted: number;
+    coinsDeducted: number;
+    reason: string;
+  }) => Promise<void>;
   isAssigning: boolean;
   isCompleting: boolean;
+  isApplyingPenalty?: boolean;
 }
 
 export function TaskExecutionTab({
@@ -73,13 +82,22 @@ export function TaskExecutionTab({
   taskTemplates,
   onAssign,
   onComplete,
+  onApplyPenalty,
   isAssigning,
   isCompleting,
+  isApplyingPenalty = false,
 }: TaskExecutionTabProps) {
   const [filtro, setFiltro] = useState<(typeof FILTROS)[number]["valor"]>("todas");
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState({ user_id: "", template_id: "", title: "", deadline: "" });
   const [confirmacao, setConfirmacao] = useState<{ id: string; status: StatusConclusao; titulo: string } | null>(null);
+  const [penalidade, setPenalidade] = useState<{ taskScoreId: string; userId: string; titulo: string } | null>(null);
+  const [formPenalidade, setFormPenalidade] = useState({
+    penalty_type: "late",
+    xp: "10",
+    coins: "0",
+    reason: "",
+  });
 
   const agora = useState(() => Date.now())[0];
   const pendentes = taskScores.filter((t) => t.status === "pending");
@@ -300,6 +318,19 @@ export function TaskExecutionTab({
                           </span>
                         )}
                         <Badge className={aparencia.classe}>{aparencia.rotulo}</Badge>
+                        {onApplyPenalty && (
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`Aplicar penalidade em ${tarefa.title}`}
+                            onClick={() => {
+                              setPenalidade({ taskScoreId: tarefa.id, userId: tarefa.user_id, titulo: tarefa.title });
+                              setFormPenalidade({ penalty_type: "late", xp: "10", coins: "0", reason: "" });
+                            }}
+                          >
+                            <Gavel className="h-4 w-4" />
+                          </Button>
+                        )}
                         {tarefa.status === "pending" && (
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
@@ -331,6 +362,88 @@ export function TaskExecutionTab({
           )}
         </CardContent>
       </Card>
+      <Dialog open={!!penalidade} onOpenChange={(aberto) => { if (!aberto) setPenalidade(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Aplicar penalidade</DialogTitle>
+            <DialogDescription>
+              Desconta XP/moedas de {penalidade ? nomeDaPessoa(penalidade.userId) : "colaborador"} na tarefa
+              {" "}&quot;{penalidade?.titulo}&quot; e fica registrado no histórico.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="space-y-2">
+              <Label htmlFor="penalidade-tipo">Motivo da regra</Label>
+              <Select
+                value={formPenalidade.penalty_type}
+                onValueChange={(valor) => setFormPenalidade((atual) => ({ ...atual, penalty_type: valor }))}
+              >
+                <SelectTrigger id="penalidade-tipo">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="late">Atraso</SelectItem>
+                  <SelectItem value="rework">Retrabalho</SelectItem>
+                  <SelectItem value="incomplete">Incompleto</SelectItem>
+                  <SelectItem value="quality">Qualidade</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-2">
+                <Label htmlFor="penalidade-xp">XP a descontar</Label>
+                <Input
+                  id="penalidade-xp"
+                  type="number"
+                  min={0}
+                  value={formPenalidade.xp}
+                  onChange={(evento) => setFormPenalidade((atual) => ({ ...atual, xp: evento.target.value }))}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="penalidade-moedas">Moedas a descontar</Label>
+                <Input
+                  id="penalidade-moedas"
+                  type="number"
+                  min={0}
+                  value={formPenalidade.coins}
+                  onChange={(evento) => setFormPenalidade((atual) => ({ ...atual, coins: evento.target.value }))}
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="penalidade-motivo">Observação para o histórico</Label>
+              <Input
+                id="penalidade-motivo"
+                value={formPenalidade.reason}
+                onChange={(evento) => setFormPenalidade((atual) => ({ ...atual, reason: evento.target.value }))}
+                placeholder="Ex.: entregou sem revisar o anexo"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setPenalidade(null)}>Cancelar</Button>
+            <Button
+              variant="destructive"
+              disabled={isApplyingPenalty || Number(formPenalidade.xp) <= 0 && Number(formPenalidade.coins) <= 0}
+              onClick={() => {
+                if (!penalidade || !onApplyPenalty) return;
+                const alvo = penalidade;
+                void onApplyPenalty({
+                  userId: alvo.userId,
+                  taskScoreId: alvo.taskScoreId,
+                  penaltyType: formPenalidade.penalty_type,
+                  xpDeducted: Math.max(0, Number(formPenalidade.xp) || 0),
+                  coinsDeducted: Math.max(0, Number(formPenalidade.coins) || 0),
+                  reason: formPenalidade.reason.trim() || `Penalidade manual: ${formPenalidade.penalty_type}`,
+                }).then(() => setPenalidade(null));
+              }}
+            >
+              {isApplyingPenalty ? "Aplicando..." : "Aplicar penalidade"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <ConfirmDialog
         open={!!confirmacao}
         onOpenChange={(aberto) => { if (!aberto) setConfirmacao(null); }}

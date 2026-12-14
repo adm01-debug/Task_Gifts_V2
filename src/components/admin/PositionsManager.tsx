@@ -12,7 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Plus, Edit, Trash2, Briefcase, ListTodo, Users, Building2, ClipboardCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { usePositions, useActivePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition, useTaskScores, useCreateTaskScore, useCompleteTaskScore } from "@/hooks/usePositions";
+import { usePositions, useActivePositions, useCreatePosition, useUpdatePosition, useDeletePosition, useTaskTemplates, useCreateTaskTemplate, useUpdateTaskTemplate, useDeleteTaskTemplate, useUserPositions, useAssignUserPosition, useRemoveUserPosition, useTaskScores, useCreateTaskScore, useCompleteTaskScore, useApplyPenalty } from "@/hooks/usePositions";
 import { useDepartments } from "@/hooks/useDepartments";
 import { useProfiles } from "@/hooks/useProfiles";
 import { useAuth } from "@/hooks/useAuth";
@@ -63,6 +63,7 @@ export const PositionsManager = () => {
   const removeUserPosition = useRemoveUserPosition();
   const createTaskScore = useCreateTaskScore();
   const completeTaskScore = useCompleteTaskScore();
+  const aplicarPenalidade = useApplyPenalty();
   
   const [activeTab, setActiveTab] = useState("positions");
   const [isPositionDialogOpen, setIsPositionDialogOpen] = useState(false);
@@ -444,8 +445,19 @@ export const PositionsManager = () => {
             onComplete={async (data) => {
               await completeTaskScore.mutateAsync({ taskScoreId: data.id, status: data.status });
             }}
+            onApplyPenalty={async (data) => {
+              await aplicarPenalidade.mutateAsync({
+                userId: data.userId,
+                taskScoreId: data.taskScoreId,
+                penaltyType: data.penaltyType,
+                xpDeducted: data.xpDeducted,
+                coinsDeducted: data.coinsDeducted,
+                reason: data.reason,
+              });
+            }}
             isAssigning={createTaskScore.isPending}
             isCompleting={completeTaskScore.isPending}
+            isApplyingPenalty={aplicarPenalidade.isPending}
           />
         </TabsContent>
       </Tabs>

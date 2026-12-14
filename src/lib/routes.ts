@@ -23,6 +23,7 @@ import {
   HelpCircle,
   Home,
   Layers,
+  ListTodo,
   Map,
   MessageCircle,
   RefreshCw,
@@ -113,6 +114,7 @@ export const routeManifest: Record<string, RotaManifesto> = {
   // Desenvolvimento
   "/goals": { label: "Metas", shortLabel: "Metas", keywords: ["okr", "objetivos"], bottomNav: true, parent: "/", nivel: "tab", icon: Target, group: "desenvolvimento" },
   "/minhas-missoes": { label: "Minhas missoes", shortLabel: "Missoes", keywords: ["quest", "quests", "missao", "missões", "desafios", "atribuidas"], parent: "/", nivel: "tab", icon: Swords, group: "desenvolvimento" },
+  "/minhas-tarefas": { label: "Minhas tarefas", shortLabel: "Tarefas", keywords: ["tarefa", "tarefas", "task", "tasks", "prazo", "penalidade", "penalidades"], parent: "/", nivel: "tab", icon: ListTodo, group: "desenvolvimento" },
   "/trails": { label: "Trilhas", keywords: ["cursos", "aprendizado", "learning"], parent: "/", nivel: "tab", icon: BookOpen, group: "desenvolvimento" },
   "/trails/:id": { label: "Trilha", parent: "/trails", nivel: "detail", icon: BookOpen, group: "desenvolvimento", placeholder: "Detalhes da trilha" },
   "/mentoria": { label: "Mentoria", parent: "/", nivel: "tab", icon: Users, group: "desenvolvimento" },

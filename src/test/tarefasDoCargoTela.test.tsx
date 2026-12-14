@@ -6,6 +6,7 @@ import type { TaskScore } from "@/services/positionsService";
 
 const concluirSpy = vi.fn((_dados: { id: string; status: string }) => Promise.resolve());
 const atribuirSpy = vi.fn((_dados: Record<string, unknown>) => Promise.resolve());
+const penalidadeSpy = vi.fn((_dados: Record<string, unknown>) => Promise.resolve());
 
 Element.prototype.scrollIntoView = () => undefined;
 
@@ -158,5 +159,34 @@ describe("execução das tarefas do cargo", () => {
 
     await waitFor(() => expect(screen.getByLabelText("Título")).toHaveValue("Relatório semanal"));
     expect(screen.getByLabelText("Prazo")).not.toHaveValue("");
+  });
+});
+
+describe("penalidade manual na tarefa", () => {
+  it("aplica penalidade informando valores e motivo", async () => {
+    const usuario = userEvent.setup();
+    renderizar({ onApplyPenalty: penalidadeSpy });
+
+    await usuario.click(screen.getByRole("button", { name: "Aplicar penalidade em Conferir estoque" }));
+    const xp = screen.getByLabelText("XP a descontar");
+    await usuario.clear(xp);
+    await usuario.type(xp, "15");
+    await usuario.type(screen.getByLabelText("Observação para o histórico"), "entregou sem revisar");
+    await usuario.click(screen.getByRole("button", { name: "Aplicar penalidade" }));
+
+    await waitFor(() => expect(penalidadeSpy).toHaveBeenCalledTimes(1));
+    expect(penalidadeSpy.mock.calls[0][0]).toMatchObject({
+      userId: "u2",
+      taskScoreId: "t2",
+      penaltyType: "late",
+      xpDeducted: 15,
+      coinsDeducted: 0,
+      reason: "entregou sem revisar",
+    });
+  });
+
+  it("sem permissao de penalidade o botao nao aparece", () => {
+    renderizar();
+    expect(screen.queryByRole("button", { name: /Aplicar penalidade em/ })).toBeNull();
   });
 });
