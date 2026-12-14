@@ -17,6 +17,9 @@ describe("landmark principal único (etapa 80)", () => {
   it("só o shell, a página pública de verificação e o sidebar declaram <main>", () => {
     const permitidos = new Set([
       path.join("src", "components", "navigation", "PageShell.tsx"),
+      // O esqueleto de carga e fallback do Suspense da rota, que engloba o
+      // PageShell: enquanto ele aparece, nenhum outro <main> esta montado.
+      path.join("src", "components", "navigation", "AppShellSkeleton.tsx"),
       path.join("src", "components", "ui", "sidebar.tsx"),
       path.join("src", "pages", "CertificateVerify.tsx"),
       // 404 fica fora do PageShell (roteamento no servidor nao pode depender do shell).
