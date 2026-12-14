@@ -314,3 +314,50 @@ Decisao: manter `src/utils/formatters.ts` (nunca apagar) e dar consumidor real a
 (funcao local `formatarValor`) e `exportReports.formatValue("currency")`. As demais funcoes do
 arquivo (`formatNumber`, `formatDate`, `formatRelativeTime`) ficam como estao: `format.ts` ja cobre
 melhor e migrar por migrar seria churn sem efeito no negocio.
+
+## Desafios semanais: o produtor que faltava (2026-12-14)
+
+Varredura de fechamento do objetivo "nenhum trabalho de agente parcial fica para tras".
+O cartao **Desafios da semana** (`AutoChallengesWidget`, montado em
+`DashboardLeftColumn.tsx:53`) mostrava sempre `0/N` e `XP ganho 0/N` para todo mundo:
+`user_challenges` tinha 24 linhas e **nenhuma** com `completed_at`.
+
+Causa em duas camadas, ambas verificadas:
+
+1. **Nenhum produtor.** `advance_challenge` (migration `20261245010000`, linha 453)
+   avanca o primeiro desafio ativo e incompleto do tipo e paga o premio pelo fato
+   (`add_xp`/`add_coins` conferem `user_challenges.completed_at`). Mas quem chamava era
+   o navegador — e nenhuma tela nunca chamou. O comentario da migration
+   `20261256000000` (linha 285) registra isso: "nenhuma tela chama os dois".
+2. **A porta foi fechada sem abrir a de servidor.** A mesma `20261256000000`
+   revogou `advance_challenge` e `reset_weekly_challenges` de `authenticated`
+   (linhas 287-291) e nunca criou trigger nem edge function no lugar.
+
+Achado extra de **drift entre repo e producao**: a ACL viva continua com
+`authenticated=X` em `advance_challenge` e `reset_weekly_challenges`
+(`pg_proc.proacl` lido em producao), ou seja, o revoke da `20261256000000` **nao esta
+em vigor** no banco — hoje qualquer usuario logado pode chamar `advance_challenge`
+direto e se pagar XP/moedas sem executar a meta.
+
+Correcao em `supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql`:
+
+- `public.avancar_desafio_do_usuario(uuid, text, integer)` — mesma regra de
+  `advance_challenge`, mas com o usuario vindo do evento (nao de `auth.uid()`), para ser
+  chamada por trigger.
+- `public.tg_desafio_semanal()` — trigger generico; tipo do desafio e coluna do usuario
+  vem por `TG_ARGV`, leitura via `to_jsonb(NEW)`.
+- Produtores ligados por trigger, com guarda `to_regclass`: `kudos` (quem deu),
+  `module_progress` (UPDATE e INSERT com `completed_at`), `attendance_streaks`
+  (UPDATE e INSERT com streak > 0, alimenta `checkin` e `streak`), `pdi_checkins`
+  (`created_by`), `goal_updates` (`user_id`) e `feedback_responses`
+  (dono = `feedback_requests.from_user_id`, porque a resposta nao guarda autor).
+- Revoke/grant reaplicados de forma idempotente (fecha o drift acima).
+
+Verificacao real, em Postgres 16 descartavel (container `pg-desafio-teste`, ja removido):
+stubs do ambiente Supabase + migration + cenarios. Passaram: kudos 3/3 fechando e pagando
+**uma** vez; kudo extra sem segundo pagamento; learning por UPDATE e por INSERT; checkin e
+streak avancando so quando o streak aumenta; PDI; OKR; feedback pelo `from_user_id`;
+desafio expirado **nao** avanca; e `authenticated`/`anon` sem EXECUTE nos tres utilitarios,
+`service_role` com EXECUTE.
+
+Fica em PR aberta (DDL em producao = regra 8): precisa de autorizacao do dono para aplicar.
