@@ -103,3 +103,72 @@ apagar ? as refs continuam existindo exatamente como arquivo.
 O `vercel.json` da `main` nao tem mais `git.deploymentEnabled.contexto = false`. Na pratica nao muda
 nada: o projeto Vercel tem Ignored Build Step, e os checks de PR mostram `Canceled by Ignored Build
 Step` ? o build das branches nao-main e cancelado pelo painel, nao pelo arquivo.
+
+## Auditoria de 2026-12-15 — 16 branches `claude/*` e limpeza com prova byte a byte
+
+Depois do merge de #882 a main estava em `8b974c99` e sobraram **16 branches remotas `claude/*` sem PR
+aberta**. Cada uma foi medida contra a main, nunca pelo nome do commit.
+
+Metodo, por branch (o que falha o anterior passa para o seguinte):
+
+1. `git rev-list --count origin/main..origin/<branch>` — quantos commits a branch tem a mais.
+2. `git cherry origin/main origin/<branch>` — commits cujo patch ja existe na main (marcados `-`).
+3. `git diff <merge-base> origin/<branch> > p.diff; git apply -R --check p.diff` — o reverso do patch
+   aplica sobre a main? Se sim, a main contem exatamente aquele conteudo (**prova byte a byte**).
+4. Para quem falhou em 3: `grep` do conteudo alterado nos arquivos da main, arquivo por arquivo.
+
+Resultado, branch por branch:
+
+| Branch | Commits a mais | Prova | Veredito |
+| --- | --- | --- | --- |
+| `chore-auditoria-de-branches-261215-1630` | 1 | `git cherry` = 0 pendente | incorporada (#880) |
+| `chore-hooks-seo-mortos-261213-1045` | 1 | `git cherry` = 0 pendente | incorporada |
+| `chore-remove-topoffenders-morto-261214-1630` | 1 | `git cherry` = 0 pendente | incorporada |
+| `feat-desafio-equipe-261213-1721` | 2 | `git cherry` = 0 pendente | incorporada (#844) |
+| `feat-produtor-telemetria-queries-261215-1400` | 1 | `git cherry` = 0 pendente | incorporada |
+| `feat-seed-cargos-261214-1810` | 1 | `git cherry` = 0 pendente | incorporada |
+| `fix-grant-badge-fechado-261213-1530` | 1 | `git cherry` = 0 pendente | incorporada (#843) |
+| `fix-ligas-e-rankings-so-logado-261214-1930` | 1 | `git cherry` = 0 pendente | incorporada (#850) |
+| `fix-pendencia-2fa-obsoleta-261213-1759` | 1 | `git cherry` = 0 pendente | incorporada |
+| `chore-doc-gamificacao-revalidada-261214-1330` | 3 | reverse-apply OK | incorporada |
+| `chore-varredura-refs-261213-1747` | 3 | reverse-apply OK | incorporada |
+| `feat-sre-mede-automacao-261213-1600` | 2 | reverse-apply OK | incorporada (#852) |
+| `chore-varredura-orfaos-261214-1730` | 2 | conteudo conferido na main | incorporada |
+| `fix-edges-autodescobertas-261213-1130` | 3 | conteudo conferido na main | incorporada |
+| `chore-cobertura-edge-functions-261215-1150` | 5 | conteudo conferido na main | incorporada |
+| `chore-2fa-pendencia-declarada-261214-1300` | 1 | conteudo **contrario** a main | **obsoleta** |
+
+Detalhe das 5 que exigiram leitura de arquivo:
+
+- **`chore-varredura-orfaos-261214-1730`** — dois commits: a secao "Varredura de orfaos por importador
+  (2026-12-14)" esta em `docs/pendencias/_ordem.md:182` e o `EmptyState` da aba Execucao esta em
+  `src/components/admin/positions/TaskExecutionTab.tsx:15,281`. O que difere e so acentuacao: a branch
+  gravou `come?ar`/`atribu?da` (mojibake de latin-1) e a main tem `começar`/`atribuída` corrigidos depois.
+  A main e mais nova, nada a recuperar.
+- **`fix-edges-autodescobertas-261213-1130`** — a descoberta automatica de edge functions no build esta
+  inteira na main: `src/lib/edgeAvailability.ts:52` (`__EDGES_DEPLOYADAS__`), `src/vite-env.d.ts:8`,
+  `vite.config.ts:46` (`funcoesNoRepositorio()`), `vitest.config.ts:18`. `VITE_DEPLOYED_EDGE_FUNCTIONS`
+  continua valendo como lista extra (funcoes publicadas fora do repo), que era o desenho do commit.
+- **`chore-cobertura-edge-functions-261215-1150`** — o unico arquivo de codigo e `vitest.config.ts`: a
+  exclusao `supabase/functions/*/index.ts` esta em `:62` e as catracas `46/40/35/47` em `:70-73`. Os
+  commits de doc (item 07 fechado, placar do quiz no servidor) estao resumidos na secao "Varredura de
+  2026-12-15" de `_ordem.md:112-114` e no `Estado` de `07-fato-da-economia-forjavel-pelo-cliente.md:3`;
+  a migration `20261282000000_placar_do_quiz_no_servidor.sql` esta no repo. O texto "PLANO-200: 1, 2, 6
+  e 9 verificadas" foi superado pelo registro atual, que fecha o **Bloco 1 inteiro**.
+- **`chore-2fa-pendencia-declarada-261214-1300`** — **unico caso de conteudo contrario**: o commit
+  declarava `public.two_factor_sessions` em `scripts/db-audit/migration-pendentes.json` porque a tabela
+  ainda nao existia no banco. A tabela foi aplicada (ledger 382 = 382, `user_two_factor` e
+  `two_factor_sessions` existem) e a main tem `"tabelas": {}`. Reaplicar essa branch faria a guarda de
+  drift falhar cobrando a remocao da linha — trabalho descartado de proposito pelo proprio fluxo, nao
+  trabalho perdido.
+
+### Limpeza executada
+
+Antes de apagar, o conteudo de cada branch foi preservado em tag (regra "nada existe so no disco"):
+`arquivo/261215/<slug-da-branch>` para as 16, enviadas ao GitHub (`git ls-remote --tags` confirma 16).
+Depois as 16 branches foram apagadas por `DELETE /git/refs/heads/<branch>`. Restaram remotamente apenas
+`main`, `contexto` (bot gerado de hora em hora, `contexto.yml:21` manda nunca abrir PR) e as 8 branches
+`dependabot/*` que pertencem as PRs #873-#879.
+
+Zero trabalho de agente perdido: 15 branches eram copias do que ja esta na main e 1 era declaracao
+vencida que a propria main corrigiu.
