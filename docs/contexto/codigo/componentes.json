@@ -2651,7 +2651,7 @@
     "DailyQuestsLazy"
    ],
    "export_default": null,
-   "linhas": 258,
+   "linhas": 255,
    "dominio": "components",
    "hooks_locais": [
     "useAllMissions",
@@ -6899,7 +6899,7 @@
     "MiniLoginBonus"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 294,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7170,7 +7170,7 @@
     "LuckyDropTrigger"
    ],
    "export_default": null,
-   "linhas": 340,
+   "linhas": 348,
    "dominio": "components/ui",
    "hooks_locais": [
     "useAberturasDoLuckyDropHoje",

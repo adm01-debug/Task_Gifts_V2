@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1720a17f3c` · branch `main` · 2026-12-14 15:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccf039609b` · branch `main` · 2026-12-14 16:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1592,7 +1592,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | UnlockType | default \| level \| achievement \| purchase \| streak \| special | `src/services/avatarService.ts` |
 | BossBattleStatus | draft \| running \| defeated \| expired \| settled | `src/services/bossBattleService.ts` |
 | ClimatePillar | recognition \| autonomy \| growth \| leadership \| peers \| purpose \| environment \| communication \| benefits \| balance | `src/services/climateSurveyService.ts` |
-| COMBO_TIERS | { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" }, { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" }, { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning", bgColor: … | `src/services/comboService.ts` |
+| COMBO_TIERS | { minActions: 0, multiplier: 1.0, label: "Normal", color: "text-muted-foreground", bgColor: "bg-muted" }, { minActions: 3, multiplier: 1.5, label: "Aquecendo", color: "text-blue-500", bgColor: "bg-blue-500/20" }, { minActions: 5, multiplier: 2.0, label: "Em Chamas!", color: "text-warning-strong", bg … | `src/services/comboService.ts` |
 | EngagementAnswerFormat | slider \| stars \| emoji \| cards \| checkbox \| percentage \| text | `src/services/continuousEngagementService.ts` |
 | DemographicAttributeType | text \| single_select \| multi_select \| number \| date \| calculated | `src/services/demographicsService.ts` |
 | DepartmentWarStatus | draft \| running \| finished \| cancelled | `src/services/departmentWarService.ts` |
@@ -2775,7 +2775,7 @@ _nenhum item encontrado_
   ```
 - **RankBadge({ rank }: { rank: number })** — `src/stories/gamification/Leaderboard.stories.tsx`
   ```
-  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />; if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />; if (rank === 3) return <Medal className="h-5 w-5 text-warning" />; return <span className="w-5 text-center font-bold text-muted-foreground">{rank}</span>;
+  if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />; if (rank === 2) return <Medal className="h-5 w-5 text-gray-400" />; if (rank === 3) return <Medal className="h-5 w-5 text-warning-strong" />; return <span className="w-5 text-center font-bold text-muted-foreground">{rank}</span>;
   ```
 - **formatCurrency(value: number)** — `src/utils/formatters.ts`
   ```
@@ -3024,7 +3024,7 @@ _nenhum item encontrado_
 | `* A garantia existe para eliminar o pior caso motivacional (pacote 100% comum),` | `src/lib/tradingCards.ts` |
 | `* - O cálculo é 100% determinístico e puro (mesma entrada => mesma saída).` | `src/lib/wagerIntegrity.ts` |
 | `transition={{ duration: 0.2, delay: cell.position * 0.01 }}` | `src/pages/BingoPage.tsx` |
-| `if (burn >= threshold * 0.5) return "bg-warning/10 text-warning border-warning/40";` | `src/pages/BurnRate.tsx` |
+| `if (burn >= threshold * 0.5) return "bg-warning/10 text-warning-strong border-warning/40";` | `src/pages/BurnRate.tsx` |
 | `transition={{ delay: idx * 0.04 }}` | `src/pages/CampaignHistory.tsx` |
 | `// Aposta inicial sugerida: 25% do teto (ou o mínimo possível).` | `src/pages/DailyWagerPage.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/pages/DailyWagerPage.tsx` |

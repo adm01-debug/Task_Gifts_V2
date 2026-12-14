@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1720a17f3cecdb4e97b79bc6f00fab77f5ae13f5",
+  "commit": "ccf039609ba6daa65985e638ea6a9a52fbd13203",
   "branch": "main",
-  "data_commit": "2026-12-14T12:45:07-03:00",
+  "data_commit": "2026-12-14T12:52:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ccf0396",
+    "data": "2026-12-14",
+    "assunto": "feat(ui): contraste e copy PT-BR do Bloco 6 do PLANO-200 (etapas 91-110) (#889)"
+   },
    {
     "sha": "1720a17",
     "data": "2026-12-14",
@@ -126,22 +131,17 @@
     "sha": "555ce21",
     "data": "2026-12-13",
     "assunto": "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)"
-   },
-   {
-    "sha": "07bd70f",
-    "data": "2026-12-13",
-    "assunto": "fix(seguranca): liga e ranking de colaborador so para quem esta logado (#855)"
    }
   ],
   "arquivos_mudados_7d": 2376,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 118
+    "mudancas": 129
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 100
+    "mudancas": 109
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -160,15 +160,19 @@
     "mudancas": 32
    },
    {
+    "pasta": "src/components/security",
+    "mudancas": 32
+   },
+   {
+    "pasta": "src/components/manager",
+    "mudancas": 29
+   },
+   {
     "pasta": "src/test/unit-legado",
     "mudancas": 28
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 27
-   },
-   {
-    "pasta": "src/components/manager",
+    "pasta": "src/components/engagement",
     "mudancas": 25
    },
    {
@@ -176,23 +180,19 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 24
+    "pasta": "src/components/prediction",
+    "mudancas": 23
+   },
+   {
+    "pasta": "src/components/campaigns",
+    "mudancas": 22
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/components/prediction",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/integrations/supabase",
     "mudancas": 20
    }
   ],
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,15 +250,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/admin/PositionsManager.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/leaguesService.ts",
     "mudancas": 8
    },
    {
     "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 7
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/admin/enps/ENPSSubComponents.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/lib/routeChunks.ts",
     "mudancas": 6
    },
@@ -290,11 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/services/profilesService.ts",
+    "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2340,
   "arquivos_codigo": 1794,
-  "linhas_codigo": 313356,
+  "linhas_codigo": 313363,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 513,
-   "linhas": 90562
+   "linhas": 90569
   },
   "src/constants": {
    "arquivos": 1,
