@@ -3527,7 +3527,7 @@
   {
    "arquivo": "src/test/powerUpsService.test.ts",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 145,
    "testa": [
     "src/services/powerUpService.ts"
    ],

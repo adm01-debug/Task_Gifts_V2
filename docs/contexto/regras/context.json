@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c4a156f58379adf5efcf563f2f7c69478702af5",
+  "sha": "f79900a3e832f5b00fff42572189e13cea1238a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 11:27 UTC",
+  "generated_at": "2026-12-14 11:51 UTC",
   "files_total": 2352,
   "code_files": 2212,
-  "code_lines": 371851
+  "code_lines": 371852
  },
  "version": "1.3.2",
- "facts_hash": "81b6ba2025d367ea",
+ "facts_hash": "7dc0668426ccea09",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -61736,7 +61736,7 @@
   {
    "module": "src/test",
    "files": 591,
-   "lines": 73994,
+   "lines": 73995,
    "tables": [
     "enps_responses",
     "kudos",
@@ -195890,8 +195890,9 @@
   },
   "src/test/powerUpsService.test.ts": {
    "path": "src/test/powerUpsService.test.ts",
-   "lines": 144,
+   "lines": 145,
    "is_test": true,
+   "doc": "eslint-disable @typescript-eslint/no-explicit-any -- dublê do cliente Supabase: os operadores do builder são encadeados dinamicamente",
    "tests": [
     "powerUpService.getCatalog",
     "so lista os ativos, em ordem, e converte o multiplicador para numero",
@@ -206070,10 +206071,20 @@
   }
  },
  "git": {
-  "sha": "4c4a156f58379adf5efcf563f2f7c69478702af5",
+  "sha": "f79900a3e832f5b00fff42572189e13cea1238a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f79900a",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json",
+     "src/test/powerUpsService.test.ts"
+    ]
+   },
    {
     "sha": "4c4a156",
     "date": "2026-12-14",
@@ -206443,22 +206454,6 @@
      "src/components/TeamChallenges.tsx",
      "src/components/ui/team-challenges.tsx"
     ]
-   },
-   {
-    "sha": "c57b43c",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(sre): registra chamadas a APIs externas para o error budget (#845)",
-    "files": [
-     "supabase/functions/_shared/apiMetrics.ts",
-     "supabase/functions/_shared/apiMetrics_test.ts",
-     "supabase/functions/ai-coach/index.ts",
-     "supabase/functions/ai-course-builder/index.ts",
-     "supabase/functions/churn-prediction/index.ts",
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/functions/generate-quiz-questions/index.ts",
-     "supabase/functions/reward-approval-review/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -206467,12 +206462,12 @@
     8
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "scripts/db-audit/migration-pendentes.json",
     4
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    3
+    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    4
    ],
    [
     "src/App.tsx",
@@ -206515,6 +206510,10 @@
     3
    ],
    [
+    "src/test/powerUpsService.test.ts",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
     2
    ],
@@ -206537,10 +206536,6 @@
    [
     "src/components/admin/telemetry/TelemetryTable.tsx",
     2
-   ],
-   [
-    "src/components/shop/PowerUpsPanel.tsx",
-    1
    ]
   ]
  }

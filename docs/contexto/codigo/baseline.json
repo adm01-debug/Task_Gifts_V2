@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c4a156f58379adf5efcf563f2f7c69478702af5",
+  "commit": "f79900a3e832f5b00fff42572189e13cea1238a1",
   "branch": "main",
-  "data_commit": "2026-12-14T08:19:09-03:00",
+  "data_commit": "2026-12-14T08:49:40-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f79900a",
+    "data": "2026-12-14",
+    "assunto": "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo"
+   },
    {
     "sha": "4c4a156",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "2395a47",
     "data": "2026-12-13",
     "assunto": "chore(cargos): empty state padrao + doc da varredura de orfaos (#853)"
-   },
-   {
-    "sha": "00a6c71",
-    "data": "2026-12-13",
-    "assunto": "feat(cargos): liga as tarefas do cargo na aba Execucao (#851)"
    }
   ],
   "arquivos_mudados_7d": 2375,
@@ -242,12 +242,12 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 8
+    "arquivo": "src/App.tsx",
+    "mudancas": 9
    },
    {
     "arquivo": "src/services/leaguesService.ts",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2339,
   "arquivos_codigo": 1793,
-  "linhas_codigo": 313291,
+  "linhas_codigo": 313292,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 591,
-   "linhas": 73994
+   "linhas": 73995
   },
   "src/types": {
    "arquivos": 2,
