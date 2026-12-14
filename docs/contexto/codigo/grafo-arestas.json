@@ -3687,10 +3687,6 @@
   "src/components/ui/card.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/ui/carousel.tsx": [
-   "src/components/ui/button.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/chart.tsx": [
    "src/lib/format.ts",
    "src/lib/utils.ts"
@@ -3706,9 +3702,6 @@
   ],
   "src/components/ui/command.tsx": [
    "src/components/ui/dialog.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/context-menu.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/daily-challenges.tsx": [
@@ -3754,9 +3747,6 @@
    "src/hooks/useHaptics.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/ui/hover-card.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/icon-button.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
@@ -3787,9 +3777,6 @@
    "src/hooks/useLuckyDrop.ts",
    "src/services/luckyDropService.ts"
   ],
-  "src/components/ui/menubar.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/micro-interactions.tsx": [
    "src/hooks/useHaptics.ts",
    "src/lib/format.ts",
@@ -3798,9 +3785,6 @@
   "src/components/ui/micro-quest-card.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/progress.tsx"
-  ],
-  "src/components/ui/navigation-menu.tsx": [
-   "src/lib/utils.ts"
   ],
   "src/components/ui/pagination.tsx": [
    "src/components/ui/button.tsx",
@@ -3844,16 +3828,6 @@
    "src/components/accessibility/FocusTrap.tsx",
    "src/components/ui/close-button.tsx",
    "src/hooks/useOverlayHistory.ts",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/sidebar.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/separator.tsx",
-   "src/components/ui/sheet.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/use-mobile.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/skeleton.tsx": [

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 185,
+ "total": 184,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AccessibilityProvider.tsx",
@@ -520,29 +520,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "hooks_exportados": [
-    "useSidebar"
-   ],
-   "linhas": 644,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useContext",
-    "useEffect",
-    "useIsMobile",
-    "useMemo",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/contexts/AchievementNotificationContext.tsx",
    "hooks_exportados": [
     "useAchievementNotification"
@@ -730,7 +707,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 27,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/FloatingActionButton.tsx",
@@ -743,7 +720,6 @@
     "src/components/navigation/BotaoAtualizar.tsx",
     "src/components/navigation/PageShell.tsx",
     "src/components/ui/responsive-dialog.tsx",
-    "src/components/ui/sidebar.tsx",
     "src/pages/ActionPlans.tsx",
     "src/pages/Announcements.tsx",
     "src/pages/Attendance.tsx",

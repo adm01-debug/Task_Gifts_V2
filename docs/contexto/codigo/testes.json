@@ -6392,7 +6392,6 @@
    "src/components/security/index.ts",
    "src/components/ui/form.tsx",
    "src/components/ui/micro-interactions.tsx",
-   "src/components/ui/sidebar.tsx",
    "src/contexts/AchievementNotificationContext.tsx",
    "src/contexts/GamificationContext.tsx",
    "src/hooks/useAchievements.ts",

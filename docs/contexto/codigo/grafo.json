@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1175,
- "arestas": 5514,
+ "nos": 1168,
+ "arestas": 5500,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 333
+   "importado_por": 331
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 222
+   "importado_por": 216
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 193
+   "importado_por": 192
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 108
+   "importado_por": 107
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -129,10 +129,6 @@
    "importado_por": 30
   },
   {
-   "arquivo": "src/hooks/use-mobile.tsx",
-   "importado_por": 29
-  },
-  {
    "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 29
   },
@@ -141,8 +137,12 @@
    "importado_por": 28
   },
   {
+   "arquivo": "src/hooks/use-mobile.tsx",
+   "importado_por": 28
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 27
+   "importado_por": 26
   },
   {
    "arquivo": "src/lib/routes.ts",
@@ -214,15 +214,8 @@
   "public/push-handlers.js",
   "src/components/security/index.ts",
   "src/components/shop-admin/index.ts",
-  "src/components/ui/aspect-ratio.tsx",
-  "src/components/ui/carousel.tsx",
-  "src/components/ui/context-menu.tsx",
   "src/components/ui/daily-challenges.tsx",
-  "src/components/ui/hover-card.tsx",
-  "src/components/ui/menubar.tsx",
   "src/components/ui/micro-quest-card.tsx",
-  "src/components/ui/navigation-menu.tsx",
-  "src/components/ui/sidebar.tsx",
   "src/components/ui/toast.tsx",
   "src/components/ui/toaster.tsx",
   "src/components/ui/weekly-goals-tracker.tsx",

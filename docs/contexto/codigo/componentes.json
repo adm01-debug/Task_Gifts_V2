@@ -1,16 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 574,
- "orfaos": 10,
+ "total": 568,
+ "orfaos": 4,
  "nomes_duplicados": {
   "LevelUpCelebration": [
    "src/components/AchievementSystem.tsx",
    "src/components/ui/level-up-celebration.tsx"
-  ],
-  "SidebarFooter": [
-   "src/components/sidebar/SidebarFooter.tsx",
-   "src/components/ui/sidebar.tsx"
   ],
   "SkeletonList": [
    "src/components/ui/loading-state.tsx",
@@ -6705,7 +6701,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 330,
+   "usado_por": 328,
    "orfao": false
   },
   {
@@ -6742,24 +6738,6 @@
    "edges": [],
    "usado_por": 315,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/carousel.tsx",
-   "exports": [
-    "Carousel",
-    "CarouselContent",
-    "CarouselItem",
-    "CarouselNext",
-    "CarouselPrevious"
-   ],
-   "export_default": null,
-   "linhas": 225,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/chart.tsx",
@@ -6846,34 +6824,6 @@
    "edges": [],
    "usado_por": 3,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/context-menu.tsx",
-   "exports": [
-    "ContextMenu",
-    "ContextMenuCheckboxItem",
-    "ContextMenuContent",
-    "ContextMenuGroup",
-    "ContextMenuItem",
-    "ContextMenuLabel",
-    "ContextMenuPortal",
-    "ContextMenuRadioGroup",
-    "ContextMenuRadioItem",
-    "ContextMenuSeparator",
-    "ContextMenuShortcut",
-    "ContextMenuSub",
-    "ContextMenuSubContent",
-    "ContextMenuSubTrigger",
-    "ContextMenuTrigger"
-   ],
-   "export_default": null,
-   "linhas": 179,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/daily-challenges.tsx",
@@ -7038,22 +6988,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/hover-card.tsx",
-   "exports": [
-    "HoverCard",
-    "HoverCardContent",
-    "HoverCardTrigger"
-   ],
-   "export_default": null,
-   "linhas": 28,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/icon-button.tsx",
    "exports": [
     "IconButton",
@@ -7096,7 +7030,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 108,
+   "usado_por": 107,
    "orfao": false
   },
   {
@@ -7182,35 +7116,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/menubar.tsx",
-   "exports": [
-    "Menubar",
-    "MenubarCheckboxItem",
-    "MenubarContent",
-    "MenubarGroup",
-    "MenubarItem",
-    "MenubarLabel",
-    "MenubarMenu",
-    "MenubarPortal",
-    "MenubarRadioGroup",
-    "MenubarRadioItem",
-    "MenubarSeparator",
-    "MenubarShortcut",
-    "MenubarSub",
-    "MenubarSubContent",
-    "MenubarSubTrigger",
-    "MenubarTrigger"
-   ],
-   "export_default": null,
-   "linhas": 208,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/micro-interactions.tsx",
    "exports": [
     "AnimatedNumber",
@@ -7246,27 +7151,6 @@
    ],
    "export_default": null,
    "linhas": 270,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/ui/navigation-menu.tsx",
-   "exports": [
-    "NavigationMenu",
-    "NavigationMenuContent",
-    "NavigationMenuIndicator",
-    "NavigationMenuItem",
-    "NavigationMenuLink",
-    "NavigationMenuList",
-    "NavigationMenuTrigger",
-    "NavigationMenuViewport"
-   ],
-   "export_default": null,
-   "linhas": 121,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -7444,7 +7328,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -7469,47 +7353,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 3,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "exports": [
-    "Sidebar",
-    "SidebarContent",
-    "SidebarFooter",
-    "SidebarGroup",
-    "SidebarGroupAction",
-    "SidebarGroupContent",
-    "SidebarGroupLabel",
-    "SidebarHeader",
-    "SidebarInput",
-    "SidebarInset",
-    "SidebarMenu",
-    "SidebarMenuAction",
-    "SidebarMenuBadge",
-    "SidebarMenuButton",
-    "SidebarMenuItem",
-    "SidebarMenuSkeleton",
-    "SidebarMenuSub",
-    "SidebarMenuSubButton",
-    "SidebarMenuSubItem",
-    "SidebarProvider",
-    "SidebarRail",
-    "SidebarSeparator",
-    "SidebarTrigger"
-   ],
-   "export_default": null,
-   "linhas": 644,
-   "dominio": "components/ui",
-   "hooks_locais": [
-    "useIsMobile",
-    "useSidebar"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -7530,7 +7375,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -7792,7 +7637,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 20,
    "orfao": false
   },
   {

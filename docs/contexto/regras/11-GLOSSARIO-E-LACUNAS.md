@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87fe918b9e` · branch `main` · 2026-12-14 19:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e2e819c7f` · branch `main` · 2026-12-14 20:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -346,8 +346,6 @@ _nenhum item encontrado_
 | status | valor `preview` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `claimable` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/cards/SetRewardsPanel.tsx` |
 | status | valor `claimed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/cards/SetRewardsPanel.tsx` |
-| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
-| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `fresh` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhookSecurity.ts` |
 | status | valor `unavailable` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/webhookSecurity.ts` |
 | status | valor `fechado` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/navigation/ScreenFeedback.tsx` |

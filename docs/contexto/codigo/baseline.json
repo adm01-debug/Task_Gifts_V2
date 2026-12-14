@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "87fe918b9ef1e2c9bb84e627297b15ac6011bcd8",
+  "commit": "9e2e819c7f0bef564a9e990f71558552c21116ba",
   "branch": "main",
-  "data_commit": "2026-12-14T16:05:48-03:00",
+  "data_commit": "2026-12-14T16:31:14-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9e2e819",
+    "data": "2026-12-14",
+    "assunto": "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)"
+   },
    {
     "sha": "87fe918",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "4bccb25",
     "data": "2026-12-13",
     "assunto": "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)"
-   },
-   {
-    "sha": "65757db",
-    "data": "2026-12-13",
-    "assunto": "feat(missoes): tela de administracao das missoes de departamento (#866)"
    }
   ],
-  "arquivos_mudados_7d": 774,
+  "arquivos_mudados_7d": 781,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 109
+    "mudancas": 116
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 65
+    "mudancas": 66
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
@@ -254,7 +254,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
+    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
@@ -274,7 +278,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 6
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/Goals.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,16 +310,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2345,
-  "arquivos_codigo": 1799,
-  "linhas_codigo": 313946,
+  "arquivos_total": 2338,
+  "arquivos_codigo": 1792,
+  "linhas_codigo": 312525,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 574,
-  "hooks": 185,
+  "componentes": 568,
+  "hooks": 184,
   "edge_functions": 22,
   "tabelas": 249,
   "migrations": 382,
@@ -387,8 +387,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 513,
-   "linhas": 90660
+   "arquivos": 506,
+   "linhas": 89249
   },
   "src/constants": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 291
+   "linhas": 281
   },
   "tests/auth-flow.spec.ts": {
    "arquivos": 1,
@@ -533,10 +533,6 @@
    "linhas": 705
   },
   {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "linhas": 644
-  },
-  {
    "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 644
   },
@@ -567,6 +563,10 @@
   {
    "arquivo": "src/services/mentorshipService.ts",
    "linhas": 571
+  },
+  {
+   "arquivo": "src/pages/IncidentMetrics.tsx",
+   "linhas": 569
   }
  ],
  "qualidade": {
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 36
+  "arquivos_acima_500_linhas": 35
  },
  "todos": [
   {
@@ -641,20 +641,13 @@
   ],
   "rpcs_sem_definicao": [],
   "componentes_orfaos": [
-   "src/components/ui/carousel.tsx",
-   "src/components/ui/context-menu.tsx",
    "src/components/ui/daily-challenges.tsx",
-   "src/components/ui/hover-card.tsx",
-   "src/components/ui/menubar.tsx",
    "src/components/ui/micro-quest-card.tsx",
-   "src/components/ui/navigation-menu.tsx",
-   "src/components/ui/sidebar.tsx",
    "src/components/ui/toast.tsx",
    "src/components/ui/weekly-goals-tracker.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "LevelUpCelebration",
-   "SidebarFooter",
    "SkeletonList",
    "StatCard",
    "TeamChallenges"

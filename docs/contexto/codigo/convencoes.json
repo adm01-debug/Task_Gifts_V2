@@ -7,13 +7,13 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (473)",
+   "src/components (467)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
    "src/hooks (158)",
-   "src/components (21)",
+   "src/components (20)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (88%)",
+  "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (100%)",
   "edge_functions": "kebab-case (100%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 16,
  "extensao_componentes": [
-  ".tsx (574)"
+  ".tsx (568)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)",
    "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)",
    "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)",
    "feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)",
-   "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)",
-   "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)"
+   "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

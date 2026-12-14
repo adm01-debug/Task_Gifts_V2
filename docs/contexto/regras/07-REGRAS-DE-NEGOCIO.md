@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87fe918b9e` · branch `main` · 2026-12-14 19:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e2e819c7f` · branch `main` · 2026-12-14 20:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1397,10 +1397,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `state` | `claimable` | compara | `src/components/cards/SetRewardsPanel.tsx` |
 | `state` | `claimed` | compara | `src/components/cards/SetRewardsPanel.tsx` |
 | `state` | `closed` | escreve | `src/lib/opinionChannel.ts` |
-| `state` | `collapsed` | compara | `src/components/ui/sidebar.tsx` |
 | `state` | `due_soon` | escreve | `src/lib/opinionChannel.ts` |
 | `state` | `duplicate` | escreve | `supabase/functions/_shared/webhookSecurity.ts` |
-| `state` | `expanded` | escreve | `src/components/ui/sidebar.tsx` |
 | `state` | `fresh` | escreve | `supabase/functions/_shared/webhookSecurity.ts` |
 | `state` | `in_progress` | escreve | `supabase/functions/_shared/webhookSecurity.ts` |
 | `state` | `locked` | compara | `src/components/cards/SetRewardsPanel.tsx` |
@@ -3119,9 +3117,6 @@ _nenhum item encontrado_
 | `ACCEPT` | `".pdf,.txt,.md"` | `src/components/trails/AICourseBuilderDialog.tsx` |
 | `MAX_SIZE` | `10` | `src/components/trails/AICourseBuilderDialog.tsx` |
 | `SEM_DEPARTAMENTO` | `"nenhum"` | `src/components/trails/TrailFormDialog.tsx` |
-| `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
-| `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
-| `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
 | `CHAVE_USUARIO_ANONIMO` | `"anonimo"` | `src/contexts/OnboardingTourContext.tsx` |
 | `ATRASO_DO_AUTO_START_MS` | `800` | `src/contexts/OnboardingTourContext.tsx` |
 | `DIAS_DE_ADIAMENTO` | `7` | `src/contexts/OnboardingTourContext.tsx` |
@@ -3374,7 +3369,10 @@ _nenhum item encontrado_
 | `LIMITE_DE_LISTAGEM` | `1000` | `src/services/profilesService.ts` |
 | `COLUNAS_OPTION` | `'id, question_id, text, order_index'` | `src/services/quizQuestionsService.ts` |
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
-| … +35 linhas — lista completa em `context.json` | | |
+| `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
+| `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
+| `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
+| … +32 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3889,11 +3887,9 @@ _nenhum item encontrado_
 | Revise os campos destacados antes de salvar | `src/components/trails/TrailModuleEditor.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
 | Button:  | `src/components/ui/button.tsx` |
-| useCarousel must be used within a <Carousel /> | `src/components/ui/carousel.tsx` |
 | useChart must be used within a <ChartContainer /> | `src/components/ui/chart.tsx` |
 |  className={cn( | `src/components/ui/form.tsx` |
 | useFormField should be used within <FormField> | `src/components/ui/form.tsx` |
-| useSidebar must be used within a SidebarProvider. | `src/components/ui/sidebar.tsx` |
 | Não foi possível ler o arquivo selecionado. | `src/components/wager/WagerBulkImportDialog.tsx` |
 | Falha inesperada ao criar a guerra. | `src/components/war/DepartmentWarConfigDialog.tsx` |
 | ; import { ShieldAlert, KeyRound, Copy } from  | `src/components/webhooks/BulkRotateDialog.tsx` |
@@ -3989,7 +3985,9 @@ _nenhum item encontrado_
 | Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
 | Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
 | Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| … +266 linhas — lista completa em `context.json` | |
+| Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
+| Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
+| … +264 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

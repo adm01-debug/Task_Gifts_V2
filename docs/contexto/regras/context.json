@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "87fe918b9ef1e2c9bb84e627297b15ac6011bcd8",
+  "sha": "9e2e819c7f0bef564a9e990f71558552c21116ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 19:16 UTC",
-  "files_total": 2358,
-  "code_files": 2218,
-  "code_lines": 372506
+  "generated_at": "2026-12-14 20:07 UTC",
+  "files_total": 2351,
+  "code_files": 2211,
+  "code_lines": 371085
  },
  "version": "1.3.2",
- "facts_hash": "a476bd7d52dd086c",
+ "facts_hash": "c7def5b27dcd631c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -100,7 +100,7 @@
    "dev": "vite",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
    "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
-   "lint": "eslint . --max-warnings 1823",
+   "lint": "eslint . --max-warnings 1807",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 901,
-   ".tsx": 868,
+   ".tsx": 861,
    ".sql": 413,
    ".mjs": 28,
    ".py": 5,
@@ -57822,7 +57822,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 519,
+  "components_count": 512,
   "hooks": [
    {
     "name": "useContacts",
@@ -60293,7 +60293,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 758,
+   "lines": 748,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -60550,8 +60550,8 @@
   },
   {
    "module": "src/components",
-   "files": 513,
-   "lines": 90660,
+   "files": 506,
+   "lines": 89249,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60621,17 +60621,12 @@
    "deps": [
     "@radix-ui/react-accordion",
     "@radix-ui/react-alert-dialog",
-    "@radix-ui/react-aspect-ratio",
     "@radix-ui/react-avatar",
     "@radix-ui/react-checkbox",
     "@radix-ui/react-collapsible",
-    "@radix-ui/react-context-menu",
     "@radix-ui/react-dialog",
     "@radix-ui/react-dropdown-menu",
-    "@radix-ui/react-hover-card",
     "@radix-ui/react-label",
-    "@radix-ui/react-menubar",
-    "@radix-ui/react-navigation-menu",
     "@radix-ui/react-popover",
     "@radix-ui/react-progress",
     "@radix-ui/react-radio-group",
@@ -60643,7 +60638,12 @@
     "@radix-ui/react-switch",
     "@radix-ui/react-tabs",
     "@radix-ui/react-toast",
-    "@radix-ui/react-toggle"
+    "@radix-ui/react-toggle",
+    "@radix-ui/react-toggle-group",
+    "@radix-ui/react-tooltip",
+    "@tanstack/react-query",
+    "@testing-library/jest-dom",
+    "@testing-library/react"
    ],
    "imports_modules": [
     "src/contexts",
@@ -70169,10 +70169,6 @@
     "msg": "Button: "
    },
    {
-    "file": "src/components/ui/carousel.tsx",
-    "msg": "useCarousel must be used within a <Carousel />"
-   },
-   {
     "file": "src/components/ui/chart.tsx",
     "msg": "useChart must be used within a <ChartContainer />"
    },
@@ -70183,10 +70179,6 @@
    {
     "file": "src/components/ui/form.tsx",
     "msg": "useFormField should be used within <FormField>"
-   },
-   {
-    "file": "src/components/ui/sidebar.tsx",
-    "msg": "useSidebar must be used within a SidebarProvider."
    },
    {
     "file": "src/components/wager/WagerBulkImportDialog.tsx",
@@ -85250,21 +85242,6 @@
     "value": "\"nenhum\""
    },
    {
-    "file": "src/components/ui/sidebar.tsx",
-    "name": "SIDEBAR_COOKIE_MAX_AGE",
-    "value": "60"
-   },
-   {
-    "file": "src/components/ui/sidebar.tsx",
-    "name": "SIDEBAR_WIDTH",
-    "value": "\"16rem\""
-   },
-   {
-    "file": "src/components/ui/sidebar.tsx",
-    "name": "SIDEBAR_WIDTH_MOBILE",
-    "value": "\"18rem\""
-   },
-   {
     "file": "src/contexts/OnboardingTourContext.tsx",
     "name": "CHAVE_USUARIO_ANONIMO",
     "value": "\"anonimo\""
@@ -89344,24 +89321,6 @@
     "file": "src/components/ui/micro-quest-card.tsx",
     "field": "status",
     "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/sidebar.tsx",
-    "field": "state",
-    "value": "expanded",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/ui/sidebar.tsx",
-    "field": "state",
-    "value": "collapsed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/ui/sidebar.tsx",
-    "field": "state",
-    "value": "collapsed",
     "kind": "compara"
    },
    {
@@ -138170,12 +138129,6 @@
      "locked": [
       "compara:src/components/cards/SetRewardsPanel.tsx"
      ],
-     "expanded": [
-      "escreve:src/components/ui/sidebar.tsx"
-     ],
-     "collapsed": [
-      "compara:src/components/ui/sidebar.tsx"
-     ],
      "blocked": [
       "compara:src/contexts/NavigationGuardContext.tsx",
       "compara:src/hooks/useNavigationGuard.ts"
@@ -156082,20 +156035,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:src/components/ui/sidebar.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/ui/sidebar.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `fresh` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/_shared/webhookSecurity.ts"
@@ -156595,7 +156534,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 291
+   "lines": 281
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -166564,10 +166503,6 @@
     "const AllSelectItem"
    ]
   },
-  "src/components/ui/aspect-ratio.tsx": {
-   "path": "src/components/ui/aspect-ratio.tsx",
-   "lines": 6
-  },
   "src/components/ui/avatar.tsx": {
    "path": "src/components/ui/avatar.tsx",
    "lines": 64
@@ -166608,13 +166543,6 @@
    "lines": 133,
    "exports": [
     "interface CardProps"
-   ]
-  },
-  "src/components/ui/carousel.tsx": {
-   "path": "src/components/ui/carousel.tsx",
-   "lines": 225,
-   "errors": [
-    "useCarousel must be used within a <Carousel />"
    ]
   },
   "src/components/ui/chart.tsx": {
@@ -166668,10 +166596,6 @@
   "src/components/ui/command.tsx": {
    "path": "src/components/ui/command.tsx",
    "lines": 133
-  },
-  "src/components/ui/context-menu.tsx": {
-   "path": "src/components/ui/context-menu.tsx",
-   "lines": 179
   },
   "src/components/ui/daily-challenges.tsx": {
    "path": "src/components/ui/daily-challenges.tsx",
@@ -166768,10 +166692,6 @@
    "percents": [
     "delay: i * 0.1,"
    ]
-  },
-  "src/components/ui/hover-card.tsx": {
-   "path": "src/components/ui/hover-card.tsx",
-   "lines": 28
   },
   "src/components/ui/icon-button.tsx": {
    "path": "src/components/ui/icon-button.tsx",
@@ -166902,10 +166822,6 @@
     }
    ]
   },
-  "src/components/ui/menubar.tsx": {
-   "path": "src/components/ui/menubar.tsx",
-   "lines": 208
-  },
   "src/components/ui/micro-interactions.tsx": {
    "path": "src/components/ui/micro-interactions.tsx",
    "lines": 467,
@@ -166975,10 +166891,6 @@
     }
    ]
   },
-  "src/components/ui/navigation-menu.tsx": {
-   "path": "src/components/ui/navigation-menu.tsx",
-   "lines": 121
-  },
   "src/components/ui/pagination.tsx": {
    "path": "src/components/ui/pagination.tsx",
    "lines": 82
@@ -167041,44 +166953,6 @@
   "src/components/ui/sheet.tsx": {
    "path": "src/components/ui/sheet.tsx",
    "lines": 131
-  },
-  "src/components/ui/sidebar.tsx": {
-   "path": "src/components/ui/sidebar.tsx",
-   "lines": 644,
-   "errors": [
-    "useSidebar must be used within a SidebarProvider."
-   ],
-   "params": [
-    {
-     "name": "SIDEBAR_COOKIE_MAX_AGE",
-     "value": "60"
-    },
-    {
-     "name": "SIDEBAR_WIDTH",
-     "value": "\"16rem\""
-    },
-    {
-     "name": "SIDEBAR_WIDTH_MOBILE",
-     "value": "\"18rem\""
-    }
-   ],
-   "status_values": [
-    {
-     "field": "state",
-     "value": "expanded",
-     "kind": "escreve"
-    },
-    {
-     "field": "state",
-     "value": "collapsed",
-     "kind": "compara"
-    },
-    {
-     "field": "state",
-     "value": "collapsed",
-     "kind": "compara"
-    }
-   ]
   },
   "src/components/ui/skeleton.tsx": {
    "path": "src/components/ui/skeleton.tsx",
@@ -206218,10 +206092,29 @@
   }
  },
  "git": {
-  "sha": "87fe918b9ef1e2c9bb84e627297b15ac6011bcd8",
+  "sha": "9e2e819c7f0bef564a9e990f71558552c21116ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9e2e819",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)",
+    "files": [
+     "bun.lock",
+     "docs/estado/02-componentes.md",
+     "package.json",
+     "src/components/ui/aspect-ratio.tsx",
+     "src/components/ui/carousel.tsx",
+     "src/components/ui/context-menu.tsx",
+     "src/components/ui/hover-card.tsx",
+     "src/components/ui/menubar.tsx",
+     "src/components/ui/navigation-menu.tsx",
+     "src/components/ui/sidebar.tsx",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "87fe918",
     "date": "2026-12-14",
@@ -206683,15 +206576,6 @@
      "src/test/unit-legado/access.test.tsx",
      "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
     ]
-   },
-   {
-    "sha": "111d141",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): badge deixa de ser concedivel por qualquer visitante (#843)",
-    "files": [
-     "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -206704,12 +206588,12 @@
     9
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
+    "docs/estado/02-componentes.md",
     4
    ],
    [
-    "docs/estado/02-componentes.md",
-    3
+    "scripts/db-audit/migration-pendentes.json",
+    4
    ],
    [
     "docs/estado/03-hooks-services-lib.md",

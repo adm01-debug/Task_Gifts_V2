@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1767)",
+   "TypeScript (1760)",
    "SQL (413)",
    "Markdown (80)",
    "JavaScript (28)",
@@ -64,7 +64,7 @@
    "db:guard:test": "node --test scripts/ci/check-migration-drift.unit.mjs",
    "dev": "vite",
    "graph:setup": "bash scripts/graphify/setup.sh",
-   "lint": "eslint . --max-warnings 1823",
+   "lint": "eslint . --max-warnings 1807",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",
@@ -81,7 +81,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json"
   },
-  "dependencias": 63,
+  "dependencias": 57,
   "dev_dependencias": 36,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
@@ -893,10 +893,6 @@
     "ocorrencias": 3
    },
    {
-    "papel": "group",
-    "ocorrencias": 3
-   },
-   {
     "papel": "listbox",
     "ocorrencias": 3
    },
@@ -929,7 +925,7 @@
     "ocorrencias": 2
    },
    {
-    "papel": "region",
+    "papel": "group",
     "ocorrencias": 2
    },
    {
@@ -1002,6 +998,10 @@
    },
    {
     "papel": "presentation",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "region",
     "ocorrencias": 1
    },
    {
