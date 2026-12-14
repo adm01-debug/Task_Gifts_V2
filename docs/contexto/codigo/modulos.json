@@ -7,7 +7,7 @@
    "modulo": "components",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 19711,
+   "linhas": 19726,
    "itens_menu": [
     "Enviar kudos"
    ],
@@ -2981,7 +2981,7 @@
    "modulo": "components/campaigns",
    "arquivos": 12,
    "testes": 0,
-   "linhas": 2436,
+   "linhas": 2449,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4596,7 +4596,7 @@
    "modulo": "components/manager",
    "arquivos": 11,
    "testes": 0,
-   "linhas": 2151,
+   "linhas": 2166,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16763,7 +16763,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 592,
+   "testes": 593,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -167,7 +167,7 @@
     "ActivityComments"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 215,
    "dominio": "components",
    "hooks_locais": [
     "useActivityComments",
@@ -2182,7 +2182,7 @@
     "CampaignTeamsPanelProps"
    ],
    "export_default": null,
-   "linhas": 402,
+   "linhas": 415,
    "dominio": "components/campaigns",
    "hooks_locais": [
     "useCampaignTeams"
@@ -3899,7 +3899,7 @@
     "QuestsList"
    ],
    "export_default": null,
-   "linhas": 151,
+   "linhas": 166,
    "dominio": "components/manager",
    "hooks_locais": [
     "useActivateQuest",
@@ -7822,7 +7822,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 7,
    "orfao": false
   },
   {

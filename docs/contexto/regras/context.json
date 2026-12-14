@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ccf039609ba6daa65985e638ea6a9a52fbd13203",
+  "sha": "2c1e1ea6fb5ab80cf7d64f2740ef4ad85570d785",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 16:02 UTC",
-  "files_total": 2353,
-  "code_files": 2213,
-  "code_lines": 371923
+  "generated_at": "2026-12-14 16:40 UTC",
+  "files_total": 2354,
+  "code_files": 2214,
+  "code_lines": 372130
  },
  "version": "1.3.2",
- "facts_hash": "c8498ec146b6e6ab",
+ "facts_hash": "ca7c245f449f1147",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 900,
-   ".tsx": 864,
+   ".tsx": 865,
    ".sql": 413,
    ".mjs": 28,
    ".py": 5,
@@ -54461,7 +54461,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 174
+    "deps_count": 175
    },
    {
     "path": "",
@@ -55231,7 +55231,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -55498,7 +55498,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 115
+    "deps_count": 116
    },
    {
     "path": "",
@@ -60551,7 +60551,7 @@
   {
    "module": "src/components",
    "files": 513,
-   "lines": 90569,
+   "lines": 90612,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -61735,8 +61735,8 @@
   },
   {
    "module": "src/test",
-   "files": 592,
-   "lines": 74039,
+   "files": 593,
+   "lines": 74203,
    "tables": [
     "enps_responses",
     "kudos",
@@ -104027,6 +104027,22 @@
    {
     "file": "src/test/departmentsService.test.ts",
     "name": "setManager propaga erro"
+   },
+   {
+    "file": "src/test/desfazerItensReversiveis116.test.tsx",
+    "name": "etapa 116 - desfazer nos itens reversiveis"
+   },
+   {
+    "file": "src/test/desfazerItensReversiveis116.test.tsx",
+    "name": "arquivar quest oferece desfazer que reativa a mesma quest, com o nome no aviso"
+   },
+   {
+    "file": "src/test/desfazerItensReversiveis116.test.tsx",
+    "name": "ativar quest oferece desfazer que arquiva de volta"
+   },
+   {
+    "file": "src/test/desfazerItensReversiveis116.test.tsx",
+    "name": "comentario apagado volta com o mesmo texto do autor ao desfazer"
    },
    {
     "file": "src/test/destaqueNotificacao174.test.tsx",
@@ -158693,7 +158709,7 @@
   },
   "src/components/ActivityComments.tsx": {
    "path": "src/components/ActivityComments.tsx",
-   "lines": 200,
+   "lines": 215,
    "exports": [
     "const ActivityComments"
    ],
@@ -162468,7 +162484,7 @@
   },
   "src/components/campaigns/CampaignTeamsPanel.tsx": {
    "path": "src/components/campaigns/CampaignTeamsPanel.tsx",
-   "lines": 402,
+   "lines": 415,
    "exports": [
     "interface CampaignTeamsPanelProps",
     "function CampaignTeamsPanel"
@@ -163947,7 +163963,7 @@
   },
   "src/components/manager/QuestsList.tsx": {
    "path": "src/components/manager/QuestsList.tsx",
-   "lines": 151,
+   "lines": 166,
    "exports": [
     "function QuestsList"
    ],
@@ -192056,6 +192072,17 @@
     "setManager propaga erro"
    ]
   },
+  "src/test/desfazerItensReversiveis116.test.tsx": {
+   "path": "src/test/desfazerItensReversiveis116.test.tsx",
+   "lines": 164,
+   "is_test": true,
+   "tests": [
+    "etapa 116 - desfazer nos itens reversiveis",
+    "arquivar quest oferece desfazer que reativa a mesma quest, com o nome no aviso",
+    "ativar quest oferece desfazer que arquiva de volta",
+    "comentario apagado volta com o mesmo texto do autor ao desfazer"
+   ]
+  },
   "src/test/destaqueNotificacao174.test.tsx": {
    "path": "src/test/destaqueNotificacao174.test.tsx",
    "lines": 71,
@@ -206098,10 +206125,24 @@
   }
  },
  "git": {
-  "sha": "ccf039609ba6daa65985e638ea6a9a52fbd13203",
+  "sha": "2c1e1ea6fb5ab80cf7d64f2740ef4ad85570d785",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2c1e1ea",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)",
+    "files": [
+     "docs/estado/09-validacao-e-errata.md",
+     "src/components/ActivityComments.tsx",
+     "src/components/campaigns/CampaignTeamsPanel.tsx",
+     "src/components/manager/QuestsList.tsx",
+     "src/hooks/useCampaignTeams.ts",
+     "src/test/desfazerItensReversiveis116.test.tsx"
+    ]
+   },
    {
     "sha": "ccf0396",
     "date": "2026-12-14",
@@ -206560,25 +206601,12 @@
      "docs/pendencias/11-auditoria-branches-remotas.md",
      "docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md"
     ]
-   },
-   {
-    "sha": "43c69aa",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(testes): tira entrypoints Deno da cobertura e fecha verificacao do leilao (#859)",
-    "files": [
-     "docs/estado/02-componentes.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/07-fato-da-economia-forjavel-pelo-cliente.md",
-     "docs/pendencias/_ordem.md",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    10
+    9
    ],
    [
     "docs/estado/09-validacao-e-errata.md",

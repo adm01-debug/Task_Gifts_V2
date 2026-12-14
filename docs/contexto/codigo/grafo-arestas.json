@@ -70,6 +70,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ActivityComments.tsx": [
+   "src/components/UndoToast.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/icon-button.tsx",
@@ -77,7 +78,8 @@
    "src/hooks/useActivityComments.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useFormTelemetry.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/services/activityCommentsService.ts"
   ],
   "src/components/ActivityHeatmap.tsx": [
    "src/components/ui/tooltip.tsx",
@@ -1868,6 +1870,7 @@
   ],
   "src/components/campaigns/CampaignTeamsPanel.tsx": [
    "src/components/ConfirmDialog.tsx",
+   "src/components/UndoToast.tsx",
    "src/components/campaigns/CampaignTeamHealthAlert.tsx",
    "src/components/campaigns/CampaignTeamSplitTrail.tsx",
    "src/components/ui/avatar.tsx",
@@ -2495,6 +2498,7 @@
   ],
   "src/components/manager/QuestsList.tsx": [
    "src/components/ConfirmDialog.tsx",
+   "src/components/UndoToast.tsx",
    "src/components/manager/AtribuirQuestDialog.tsx",
    "src/components/manager/QuestCard.tsx",
    "src/components/manager/QuestStatsModal.tsx",

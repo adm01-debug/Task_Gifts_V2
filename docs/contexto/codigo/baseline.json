@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ccf039609ba6daa65985e638ea6a9a52fbd13203",
+  "commit": "2c1e1ea6fb5ab80cf7d64f2740ef4ad85570d785",
   "branch": "main",
-  "data_commit": "2026-12-14T12:52:21-03:00",
+  "data_commit": "2026-12-14T13:28:55-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2c1e1ea",
+    "data": "2026-12-14",
+    "assunto": "feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)"
+   },
    {
     "sha": "ccf0396",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "6e4879e",
     "data": "2026-12-13",
     "assunto": "feat(sre): error budget passa a medir automacao do banco (#844)"
-   },
-   {
-    "sha": "555ce21",
-    "data": "2026-12-13",
-    "assunto": "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)"
    }
   ],
-  "arquivos_mudados_7d": 2376,
+  "arquivos_mudados_7d": 860,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/test/unit-legado",
@@ -180,16 +180,16 @@
     "mudancas": 25
    },
    {
+    "pasta": "src/components/campaigns",
+    "mudancas": 23
+   },
+   {
     "pasta": "src/components/prediction",
     "mudancas": 23
    },
    {
-    "pasta": "src/components/campaigns",
-    "mudancas": 22
-   },
-   {
     "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "pasta": "src/components/navigation",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2340,
-  "arquivos_codigo": 1794,
-  "linhas_codigo": 313363,
+  "arquivos_total": 2341,
+  "arquivos_codigo": 1795,
+  "linhas_codigo": 313570,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 249,
   "migrations": 382,
   "cron_jobs": 45,
-  "testes": 621,
+  "testes": 622,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 513,
-   "linhas": 90569
+   "linhas": 90612
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 592,
-   "linhas": 74039
+   "arquivos": 593,
+   "linhas": 74203
   },
   "src/types": {
    "arquivos": 2,

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 621,
+ "total": 622,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 609
+  "unit": 610
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 594
+   "arquivos": 595
   },
   {
    "padrao": "outro",
@@ -1667,6 +1667,16 @@
     "src/services/departmentWarService.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/test/desfazerItensReversiveis116.test.tsx",
+   "tipo": "unit",
+   "linhas": 164,
+   "testa": [
+    "src/components/ActivityComments.tsx",
+    "src/components/manager/QuestsList.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/test/destaqueNotificacao174.test.tsx",
@@ -5776,6 +5786,7 @@
   "scripts/maintenance/run.mjs": 1,
   "src/App.tsx": 1,
   "src/components/AICoachDialog.tsx": 1,
+  "src/components/ActivityComments.tsx": 1,
   "src/components/AttendanceModule.tsx": 1,
   "src/components/AtualizacaoDoApp.tsx": 1,
   "src/components/CelebrationsBanner.tsx": 1,
@@ -5850,7 +5861,7 @@
   "src/components/manager/AtribuirQuestDialog.tsx": 1,
   "src/components/manager/CompetencyRecommendationsDialog.tsx": 1,
   "src/components/manager/ManagerComponents.tsx": 2,
-  "src/components/manager/QuestsList.tsx": 1,
+  "src/components/manager/QuestsList.tsx": 2,
   "src/components/manager/SuccessionPanel.tsx": 1,
   "src/components/mobile/GestureHandler.tsx": 1,
   "src/components/mobile/MobileBottomNav.tsx": 7,
