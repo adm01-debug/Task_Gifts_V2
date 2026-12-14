@@ -343,8 +343,37 @@ const FIXTURES: Record<string, ContractFixtures> = {
     notObject: [{ nome: "array", payload: [], field: "(body)", code: "invalid_type" }],
   },
 
-  "webhook-dispatcher": webhookDispatchFixtures,
-  "webhook-ping": webhookDispatchFixtures,
+  "zapp-mensagens": {
+    valid: [
+      {
+        nome: "enviar para colaborador (MensagensColaboradores)",
+        payload: { acao: "enviar", canal: "contato", texto: "Bom dia, equipe!", usuario_id: UUID_A },
+      },
+      {
+        nome: "enviar para grupo de trabalho",
+        payload: { acao: "enviar", canal: "grupo", texto: "Aviso do RH", grupo_id: UUID_B },
+      },
+      { nome: "diagnosticar conexao", payload: { acao: "diagnosticar" } },
+      { nome: "cron de pendentes", payload: { acao: "notificar_pendentes" } },
+    ],
+    missing: [
+      { nome: "sem acao", payload: { texto: "oi" }, field: "acao", code: "invalid_type" },
+    ],
+    wrongType: [
+      { nome: "acao fora do enum", payload: { acao: "spammar_todos" }, field: "acao", code: "invalid_enum_value" },
+      { nome: "canal fora do enum", payload: { acao: "enviar", canal: "sms", texto: "oi" }, field: "canal", code: "invalid_enum_value" },
+      { nome: "usuario_id nao-uuid", payload: { acao: "enviar", texto: "oi", usuario_id: "ana" }, field: "usuario_id", code: "invalid_string" },
+      { nome: "grupo_id nao-uuid", payload: { acao: "enviar", texto: "oi", grupo_id: "grupo-1" }, field: "grupo_id", code: "invalid_string" },
+      { nome: "campo desconhecido", payload: { acao: "enviar", texto: "oi", broadcast: true }, field: "(body)", code: "unrecognized_keys" },
+    ],
+    empty: [
+      { nome: "acao vazia", payload: { acao: "" }, field: "acao", code: "invalid_enum_value" },
+      { nome: "texto vazio", payload: { acao: "enviar", texto: "   " }, field: "texto", code: "too_small" },
+    ],
+    notObject: [{ nome: "string", payload: "enviar", field: "(body)", code: "invalid_type" }],
+  },
+
+  "webhook-dispatcher": webhookDispatchFixtures,  "webhook-ping": webhookDispatchFixtures,
 };
 
 export function fixturesFor(name: string): ContractFixtures | undefined {

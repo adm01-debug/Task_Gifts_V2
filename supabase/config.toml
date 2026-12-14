@@ -29,3 +29,7 @@ verify_jwt = false
 
 [functions.dispatch-critical-alert]
 verify_jwt = false
+
+[functions.zapp-mensagens]
+# Auth própria dentro da função (sessão + papel admin/manager ou segredo interno do cron).
+verify_jwt = true
