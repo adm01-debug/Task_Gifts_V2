@@ -68,12 +68,13 @@ export const ActivityComments = forwardRef<
           message: "Comentário apagado",
           undoneMessage: "Comentário restaurado",
           // Sem soft-delete no banco: o desfazer recoloca o mesmo texto do autor.
-          onUndo: () =>
-            addComment.mutateAsync({
+          onUndo: async () => {
+            await addComment.mutateAsync({
               activityId,
               userId: comentario.user_id,
               content: comentario.content,
-            }),
+            });
+          },
         }),
       onSettled: () => setDeletingId(null),
     });

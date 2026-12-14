@@ -52,7 +52,9 @@ export function QuestsList() {
           showUndoToast({
             message: `Quest "${q.title}" arquivada`,
             undoneMessage: `Quest "${q.title}" reativada`,
-            onUndo: () => ativarQuest.mutateAsync(q.id),
+            onUndo: async () => {
+              await ativarQuest.mutateAsync(q.id);
+            },
           }),
         onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
       }),
@@ -65,7 +67,9 @@ export function QuestsList() {
           showUndoToast({
             message: `Quest "${q.title}" ativada`,
             undoneMessage: `Quest "${q.title}" arquivada`,
-            onUndo: () => arquivarQuest.mutateAsync(q.id),
+            onUndo: async () => {
+              await arquivarQuest.mutateAsync(q.id);
+            },
           }),
         onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
       }),

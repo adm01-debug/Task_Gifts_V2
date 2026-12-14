@@ -96,7 +96,8 @@ import { QuestsList } from "@/components/manager/QuestsList";
 import { ActivityComments } from "@/components/ActivityComments";
 
 function ultimaOpcao() {
-  return desfazer.mock.calls.at(-1)?.[0] as { message: string; undoneMessage: string; onUndo: () => Promise<void> };
+  const chamadas = desfazer.mock.calls;
+  return chamadas[chamadas.length - 1]?.[0] as { message: string; undoneMessage: string; onUndo: () => Promise<void> };
 }
 
 describe("etapa 116 - desfazer nos itens reversiveis", () => {
