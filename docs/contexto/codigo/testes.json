@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 624,
+ "total": 625,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 612
+  "unit": 613
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 597
+   "arquivos": 598
   },
   {
    "padrao": "outro",
@@ -337,6 +337,16 @@
    "tipo": "unit",
    "linhas": 73,
    "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/test/animacoesDeterministicas261214.test.tsx",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/components/AchievementSystem.tsx",
+    "src/components/effects/MiniConfetti.tsx"
+   ],
    "casos": 2
   },
   {
@@ -5804,6 +5814,7 @@
   "scripts/maintenance/run.mjs": 1,
   "src/App.tsx": 1,
   "src/components/AICoachDialog.tsx": 1,
+  "src/components/AchievementSystem.tsx": 1,
   "src/components/ActivityComments.tsx": 1,
   "src/components/AttendanceModule.tsx": 1,
   "src/components/AtualizacaoDoApp.tsx": 1,
@@ -5870,6 +5881,7 @@
   "src/components/climate/ClimateSurveyForm.tsx": 1,
   "src/components/climate/ClimateSurveyQuestions.tsx": 1,
   "src/components/climate/ClimateSurveyResults.tsx": 1,
+  "src/components/effects/MiniConfetti.tsx": 1,
   "src/components/engagement/opinions/OpinionComposer.tsx": 1,
   "src/components/engagement/opinions/OpinionTreatmentDialog.tsx": 1,
   "src/components/engagement/plans/ActionPlanUpdatesTimeline.tsx": 1,
@@ -6361,7 +6373,6 @@
    "src/pages/WebhooksExecutive.tsx"
   ],
   "hooks": [
-   "src/components/AchievementSystem.tsx",
    "src/components/ActivityHeatmap.tsx",
    "src/components/GlobalMessageProvider.tsx",
    "src/components/mobile/HapticWrapper.tsx",

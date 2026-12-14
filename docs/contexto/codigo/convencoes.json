@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (597)",
+   "co-localizado (*.test) (598)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)",
    "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)",
    "feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)",
    "feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)",
-   "feat(ui): contraste e copy PT-BR do Bloco 6 do PLANO-200 (etapas 91-110) (#889)",
-   "fix(a11y): esqueleto de carga vira alvo do skip link e foco espera o conteúdo real (#886)"
+   "feat(ui): contraste e copy PT-BR do Bloco 6 do PLANO-200 (etapas 91-110) (#889)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "13868cfe66e2d7a906569d04dab8375c1c04e830",
+  "sha": "4ac6027f011d35f0da2074f33e9fd1c4998515bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 17:43 UTC",
-  "files_total": 2356,
-  "code_files": 2216,
-  "code_lines": 372293
+  "generated_at": "2026-12-14 18:06 UTC",
+  "files_total": 2357,
+  "code_files": 2217,
+  "code_lines": 372376
  },
  "version": "1.3.2",
- "facts_hash": "ca474059e277df66",
+ "facts_hash": "edadda007d02e12f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 901,
-   ".tsx": 866,
+   ".tsx": 867,
    ".sql": 413,
    ".mjs": 28,
    ".py": 5,
@@ -60551,7 +60551,7 @@
   {
    "module": "src/components",
    "files": 513,
-   "lines": 90627,
+   "lines": 90653,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -61735,8 +61735,8 @@
   },
   {
    "module": "src/test",
-   "files": 595,
-   "lines": 74347,
+   "files": 596,
+   "lines": 74404,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61803,6 +61803,7 @@
     "src/test/aiCourseBuilderHistorico.test.tsx",
     "src/test/aiCourseBuilderService.test.ts",
     "src/test/altoContrastePorTokens.test.ts",
+    "src/test/animacoesDeterministicas261214.test.tsx",
     "src/test/announcementsService.test.ts",
     "src/test/anuncioDeRotaEFoco.test.tsx",
     "src/test/apiKeysService.test.ts",
@@ -61864,8 +61865,7 @@
     "src/test/bossHistoryTrend.simulation.test.ts",
     "src/test/bossLeaderboard.simulation.test.ts",
     "src/test/bossReport.edgecases.test.ts",
-    "src/test/bossReport.simulation.test.ts",
-    "src/test/bossWinRateGoalService.test.ts"
+    "src/test/bossReport.simulation.test.ts"
    ]
   },
   {
@@ -95932,11 +95932,11 @@
    },
    {
     "file": "src/components/AchievementSystem.tsx",
-    "line": "delay: i * 0.1,"
+    "line": "delay: i * 0.05,"
    },
    {
     "file": "src/components/AchievementSystem.tsx",
-    "line": "transition={{ duration: 1.5, delay: i * 0.05 }}"
+    "line": "delay: i * 0.1,"
    },
    {
     "file": "src/components/ActivityComments.tsx",
@@ -96348,7 +96348,7 @@
    },
    {
     "file": "src/components/effects/MiniConfetti.tsx",
-    "line": "duration: 1.8 + Math.random() * 0.5,"
+    "line": "duration: 1.8 + (i % 5) * 0.1,"
    },
    {
     "file": "src/components/lms/ModuleViewer.tsx",
@@ -97631,6 +97631,18 @@
    {
     "file": "src/test/altoContrastePorTokens.test.ts",
     "name": "texto principal, apoio e controles passam de 7:1 no tema %s"
+   },
+   {
+    "file": "src/test/animacoesDeterministicas261214.test.tsx",
+    "name": "animacoes com valores determinísticos"
+   },
+   {
+    "file": "src/test/animacoesDeterministicas261214.test.tsx",
+    "name": "MiniConfetti mantém o estilo das partículas entre re-renders"
+   },
+   {
+    "file": "src/test/animacoesDeterministicas261214.test.tsx",
+    "name": "toast lendário mostra a celebração já no primeiro render"
    },
    {
     "file": "src/test/announcementsService.test.ts",
@@ -158687,7 +158699,7 @@
   },
   "src/components/AchievementSystem.tsx": {
    "path": "src/components/AchievementSystem.tsx",
-   "lines": 378,
+   "lines": 400,
    "exports": [
     "const useAchievements",
     "const SkeletonAchievementSystem",
@@ -158723,8 +158735,8 @@
     "const timer = setTimeout(onClose, 6000);"
    ],
    "percents": [
-    "delay: i * 0.1,",
-    "transition={{ duration: 1.5, delay: i * 0.05 }}"
+    "delay: i * 0.05,",
+    "delay: i * 0.1,"
    ]
   },
   "src/components/ActivityComments.tsx": {
@@ -163212,7 +163224,7 @@
   },
   "src/components/effects/MiniConfetti.tsx": {
    "path": "src/components/effects/MiniConfetti.tsx",
-   "lines": 205,
+   "lines": 209,
    "exports": [
     "function MiniConfetti"
    ],
@@ -163274,7 +163286,7 @@
    "percents": [
     "const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.5;",
     "delay: i * 0.15,",
-    "duration: 1.8 + Math.random() * 0.5,"
+    "duration: 1.8 + (i % 5) * 0.1,"
    ]
   },
   "src/components/effects/WeeklyChallengeVictory.tsx": {
@@ -189210,6 +189222,16 @@
     "texto principal, apoio e controles passam de 7:1 no tema %s"
    ]
   },
+  "src/test/animacoesDeterministicas261214.test.tsx": {
+   "path": "src/test/animacoesDeterministicas261214.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "animacoes com valores determinísticos",
+    "MiniConfetti mantém o estilo das partículas entre re-renders",
+    "toast lendário mostra a celebração já no primeiro render"
+   ]
+  },
   "src/test/announcementsService.test.ts": {
    "path": "src/test/announcementsService.test.ts",
    "lines": 132,
@@ -206165,10 +206187,22 @@
   }
  },
  "git": {
-  "sha": "13868cfe66e2d7a906569d04dab8375c1c04e830",
+  "sha": "4ac6027f011d35f0da2074f33e9fd1c4998515bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4ac6027",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)",
+    "files": [
+     "docs/estado/02-componentes.md",
+     "src/components/AchievementSystem.tsx",
+     "src/components/effects/MiniConfetti.tsx",
+     "src/test/animacoesDeterministicas261214.test.tsx"
+    ]
+   },
    {
     "sha": "13868cf",
     "date": "2026-12-14",
@@ -206632,20 +206666,6 @@
      "docs/pendencias/16-ligas-e-rankings-legiveis-por-visitante.md",
      "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql"
     ]
-   },
-   {
-    "sha": "ccb9127",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(quiz): placar do quiz passa a ser calculado no servidor (#858)",
-    "files": [
-     "docs/estado/03-hooks-services-lib.md",
-     "src/integrations/supabase/types.ts",
-     "src/pages/DailyQuiz.tsx",
-     "src/services/quizService.ts",
-     "src/test/quizService.test.ts",
-     "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -206663,10 +206683,6 @@
    ],
    [
     "src/components/admin/PositionsManager.tsx",
-    3
-   ],
-   [
-    "docs/estado/03-hooks-services-lib.md",
     3
    ],
    [
@@ -206714,6 +206730,10 @@
     2
    ],
    [
+    "docs/estado/03-hooks-services-lib.md",
+    2
+   ],
+   [
     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
     2
    ],
@@ -206726,7 +206746,7 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/test/acaoDestrutivaConfirma.test.tsx",
     2
    ]
   ]

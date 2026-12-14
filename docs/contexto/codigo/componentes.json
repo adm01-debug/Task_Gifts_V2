@@ -150,7 +150,7 @@
     "SkeletonAchievementSystem"
    ],
    "export_default": null,
-   "linhas": 378,
+   "linhas": 400,
    "dominio": "components",
    "hooks_locais": [
     "useHaptics",
@@ -2945,7 +2945,7 @@
     "MiniConfetti"
    ],
    "export_default": null,
-   "linhas": 205,
+   "linhas": 209,
    "dominio": "components/effects",
    "hooks_locais": [],
    "tabelas": [],

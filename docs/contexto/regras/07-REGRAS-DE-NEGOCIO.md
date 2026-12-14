@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13868cfe66` · branch `main` · 2026-12-14 17:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4ac6027f01` · branch `main` · 2026-12-14 18:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2841,8 +2841,8 @@ _nenhum item encontrado_
 | `// Reduz o tempo de setup de ~65% para ~20-30% do total.` | `vitest.config.ts` |
 | `delay: i * 0.15,` | `src/components/AICoachDialog.tsx` |
 | `transition={{ delay: 0.4 + idx * 0.1 }}` | `src/components/AICoachDialog.tsx` |
+| `delay: i * 0.05,` | `src/components/AchievementSystem.tsx` |
 | `delay: i * 0.1,` | `src/components/AchievementSystem.tsx` |
-| `transition={{ duration: 1.5, delay: i * 0.05 }}` | `src/components/AchievementSystem.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/ActivityComments.tsx` |
 | `delay: (weekIndex * 7 + dayIndex) * 0.001,` | `src/components/ActivityHeatmap.tsx` |
 | `transition={{ delay: 0.5 + i * 0.1 }}` | `src/components/AnalyticsWidget.tsx` |
@@ -2945,7 +2945,7 @@ _nenhum item encontrado_
 | `x{(1 + tier * 0.5).toFixed(1)}` | `src/components/effects/ComboExplosion.tsx` |
 | `const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.5;` | `src/components/effects/MiniConfetti.tsx` |
 | `delay: i * 0.15,` | `src/components/effects/MiniConfetti.tsx` |
-| `duration: 1.8 + Math.random() * 0.5,` | `src/components/effects/MiniConfetti.tsx` |
+| `duration: 1.8 + (i % 5) * 0.1,` | `src/components/effects/MiniConfetti.tsx` |
 | `transition={{ delay: index * 0.1 }}` | `src/components/lms/ModuleViewer.tsx` |
 | `const labelPos = polarToCartesian(start + sliceAngle / 2, RADIUS * 0.62);` | `src/components/luckywheel/LuckyWheel.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/manager/HighPotentialsPanel.tsx` |
@@ -4069,7 +4069,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6075 testes em 607 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6078 testes em 608 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4373,7 +4373,7 @@ _nenhum item encontrado_
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
 | `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
 | `src/test/mobileBottomNavHistorico.test.tsx` | 6 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo … |
-| … +307 linhas — lista completa em `context.json` | | |
+| … +308 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

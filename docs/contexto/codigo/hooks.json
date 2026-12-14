@@ -55,7 +55,7 @@
    "hooks_exportados": [
     "useAchievements"
    ],
-   "linhas": 378,
+   "linhas": 400,
    "dominio": "components",
    "tabelas": [],
    "rpcs": [],
@@ -72,7 +72,7 @@
    "usado_por_arquivos": [
     "src/contexts/AchievementNotificationContext.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ActivityHeatmap.tsx",
