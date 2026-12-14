@@ -314,3 +314,101 @@ Decisao: manter `src/utils/formatters.ts` (nunca apagar) e dar consumidor real a
 (funcao local `formatarValor`) e `exportReports.formatValue("currency")`. As demais funcoes do
 arquivo (`formatNumber`, `formatDate`, `formatRelativeTime`) ficam como estao: `format.ts` ja cobre
 melhor e migrar por migrar seria churn sem efeito no negocio.
+
+## Desafios semanais: o produtor que faltava (2026-12-14)
+
+Varredura de fechamento do objetivo "nenhum trabalho de agente parcial fica para tras".
+O cartao **Desafios da semana** (`AutoChallengesWidget`, montado em
+`DashboardLeftColumn.tsx:53`) mostrava sempre `0/N` e `XP ganho 0/N` para todo mundo:
+`user_challenges` tinha 24 linhas e **nenhuma** com `completed_at`.
+
+Causa em duas camadas, ambas verificadas:
+
+1. **Nenhum produtor.** `advance_challenge` (migration `20261245010000`, linha 453)
+   avanca o primeiro desafio ativo e incompleto do tipo e paga o premio pelo fato
+   (`add_xp`/`add_coins` conferem `user_challenges.completed_at`). Mas quem chamava era
+   o navegador — e nenhuma tela nunca chamou. O comentario da migration
+   `20261256000000` (linha 285) registra isso: "nenhuma tela chama os dois".
+2. **A porta foi fechada sem abrir a de servidor.** A mesma `20261256000000`
+   revogou `advance_challenge` e `reset_weekly_challenges` de `authenticated`
+   (linhas 287-291) e nunca criou trigger nem edge function no lugar.
+
+Achado extra de **drift entre repo e producao**: a ACL viva continua com
+`authenticated=X` em `advance_challenge` e `reset_weekly_challenges`
+(`pg_proc.proacl` lido em producao), ou seja, o revoke da `20261256000000` **nao esta
+em vigor** no banco — hoje qualquer usuario logado pode chamar `advance_challenge`
+direto e se pagar XP/moedas sem executar a meta.
+
+Correcao em `supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql`:
+
+- `public.avancar_desafio_do_usuario(uuid, text, integer)` — mesma regra de
+  `advance_challenge`, mas com o usuario vindo do evento (nao de `auth.uid()`), para ser
+  chamada por trigger.
+- `public.tg_desafio_semanal()` — trigger generico; tipo do desafio e coluna do usuario
+  vem por `TG_ARGV`, leitura via `to_jsonb(NEW)`.
+- Produtores ligados por trigger, com guarda `to_regclass`: `kudos` (quem deu),
+  `module_progress` (UPDATE e INSERT com `completed_at`), `attendance_streaks`
+  (UPDATE e INSERT com streak > 0, alimenta `checkin` e `streak`), `pdi_checkins`
+  (`created_by`), `goal_updates` (`user_id`) e `feedback_responses`
+  (dono = `feedback_requests.from_user_id`, porque a resposta nao guarda autor).
+- Revoke/grant reaplicados de forma idempotente (fecha o drift acima).
+
+Verificacao real, em Postgres 16 descartavel (container `pg-desafio-teste`, ja removido):
+stubs do ambiente Supabase + migration + cenarios. Passaram: kudos 3/3 fechando e pagando
+**uma** vez; kudo extra sem segundo pagamento; learning por UPDATE e por INSERT; checkin e
+streak avancando so quando o streak aumenta; PDI; OKR; feedback pelo `from_user_id`;
+desafio expirado **nao** avanca; e `authenticated`/`anon` sem EXECUTE nos tres utilitarios,
+`service_role` com EXECUTE.
+
+Fica em PR aberta (DDL em producao = regra 8): precisa de autorizacao do dono para aplicar.
+
+## RPCs de servidor sem chamador: inventario (2026-12-14)
+
+Varredura das **128 funcoes de `public` com EXECUTE restrito a `service_role`**
+(`has_function_privilege('authenticated', oid, 'execute') = false`) cruzadas com
+`src/`, `supabase/functions/`, triggers vivos (`pg_trigger`) e `cron.job`.
+46 nao aparecem em `src/` nem em edge function. Desses:
+
+- **25 sao hooks de trigger** com trigger vivo (`war_hook_*`, `boss_hook_*`,
+  `card_pack_hook_*`, `handle_updated_at`, `update_updated_at_column` ×100,
+  `_two_factor_guarda_porta_de_valor` ×6, `direct_duels_guarda_cliente`, …) — funcionam.
+- **9 rodam por `cron.job`** (`coleta_telemetria_de_queries`, `expire_climate_surveys`,
+  `fechar_ciclo_ligas`, `send_climate_survey_reminders`, `send_engagement_reminders`,
+  `varrer_brute_force_e_bloquear`, …) — funcionam.
+- **12 sao helpers internos** chamados por outra funcao (`_totp_code`, `_totp_validate`,
+  `_base32_decode`, `_grant_badge_internal`, `_climate_recompute_pillar_scores`,
+  `_two_factor_*`) — funcionam.
+
+Sobraram **RPCs inertes** (nenhum chamador em nenhuma camada), todas restritas a
+`service_role`, ou seja **sem exposicao ao navegador**:
+
+| RPC | O que e | Situacao |
+| --- | --- | --- |
+| `search_all(text, int)` | busca full-text server-side em profiles, achievements, announcements e departments | nunca foi ligada; o `GlobalSearch.tsx` e busca de missoes com filtros, nao busca global de entidades. Ligar exige decisao de produto (quais entidades entram no resultado) |
+| `db_health_check()` | diagnostico de saude do banco | ferramenta de operacao, nao de tela |
+| `detect_long_running_queries(int)` | lista queries lentas | idem |
+| `exec_sql(text)` | executa SQL arbitrario | idem; restrito a `service_role`, nunca chamado — nao apagar sem decisao, mas nao e feature |
+| `increment_user_xp_coins(uuid, int, int)` | credito direto de XP/moedas da economia antiga | **superado** por `add_xp`/`add_coins` com conferencia de fato |
+
+Nenhuma dessas e trabalho de agente interrompido no meio de uma tela: nao existe
+componente, hook ou service apontando para elas. Ficam registradas aqui; ligar
+`search_all` e decisao de produto, nao correcao.
+
+## Fechamento da varredura dos "descartes" (2026-12-14, noite)
+
+Cinco itens que apareciam como pendencia em rodadas anteriores foram conferidos
+no codigo de hoje e **ja estao implementados** — nenhum precisa de trabalho:
+
+| Item que constava como pendente | Estado real hoje | Evidencia |
+| --- | --- | --- |
+| `UserRolesTab` gravando direto em `user_roles` | roteia pela RPC atomica `rbac_set_user_roles` | `src/components/rbac/UserRolesTab.tsx:39` -> `src/services/rbacService.ts:342` |
+| `rate_limit_logs` sem produtor (painel zerado para sempre) | produtor no servidor + limiter das edges gravando | `supabase/migrations/20261260000000_produtor_rate_limit_logs_e_regras_efetivas.sql:67`; `supabase/functions/_shared/rate-limiter.ts:214` |
+| `security_alerts` sem caminho de teste | produtores de lucky wheel + runbooks ligados ao painel | `src/lib/luckyWheelPayoutAlerts.ts:6`, `src/lib/runbooks.ts:41`, `src/components/security/SecurityAlertsPanel.tsx:66` |
+| `GestureHandler` com `onPinch` declarado e nao implementado | pinch implementado e em uso | `src/components/mobile/GestureHandler.tsx:68-92`, consumidor `src/components/TrailDependencyTree.tsx:398`, teste `src/test/gestureHandlerPinch.test.tsx` |
+| allowlist de edges derrubando `AdminAlertsPanel`/`ai-coach` | allowlist passou a ser gerada no build a partir de `supabase/functions` | `src/lib/edgeAvailability.ts:52-55` (`__EDGES_DEPLOYADAS__`, `vite.config.ts`) |
+
+Tambem reconferido: **nenhum doc de `docs/` tem item aberto** (`- [ ]` = 0) e
+**nenhum `src/services/*.ts` nem `src/hooks/*` esta sem importador**.
+
+O unico buraco funcional real que sobrou nesta varredura foi o dos desafios
+semanais (`0/N` eterno), corrigido pela migration desta PR.
