@@ -458,12 +458,12 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 | 9 | Resgate de missão só com progresso concluído | `claim_mission_reward(p_progress_id)` faz `UPDATE ... WHERE ump.id = p_progress_id ... AND ump.completed_at IS NOT NULL` — sem linha atualizada não credita |
 | 17 | Progresso de missão calculado no servidor | RPCs `advance_mission`, `ensure_mission_progress` e `open_mission_progress`; a UI não grava `user_mission_progress` (INSERT/UPDATE revogados em `20261245010000`) |
 | 14 (ETAPA 1) | Tela de 2FA deixa de falhar aberta | `twoFactorService.verifyToken` (`src/services/twoFactorService.ts:163`) chama a RPC `two_factor_verify` e é fail-closed; `Auth.tsx:174` marca a pendência antes do `signOut` para não ler sob `anon` |
-| 14 (ETAPA 2) | Servidor exige o segundo fator | **PENDENTE** — nenhuma policy/RPC checa `aal` e o TOTP é tabela própria (`user_two_factor`), então `signInWithPassword` por curl basta. Ver `docs/pendencias/08-2fa-sem-enforcement-no-servidor.md` |
+| 14 (ETAPA 2) | Servidor exige o segundo fator | **FECHADO e aplicado em produção** — `20261275000000` no ledger, trigger `dois_fatores_guarda_valor` vivo nas 6 portas de valor, guarda `two_factor_exigir_sessao_verificada` barrando com `42501` (prova em `BEGIN/ROLLBACK` em 2026-12-15). Detalhe em `docs/pendencias/10-2fa-sem-enforcement-no-servidor.md` |
 
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **1, 2, 6 e 9 verificadas cumpridas** (acima). Continuam sem verificação linha a linha as etapas 10–200 — bloco 2 em diante, polimento médio/baixo; as buscas dirigidas desta rodada não acharam nenhuma delas em estado quebrado.
+PLANO-200: **Bloco 1 inteiro (etapas 1–9) verificado cumprido** — 2, 3, 4, 5, 6, 7, 8 e 9 na tabela acima e a 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas` (nenhum `route: "/shop"` ou `"/achievements"` restou). Continuam sem verificação linha a linha as etapas 10–200 — bloco 2 em diante, polimento médio/baixo; as buscas dirigidas desta rodada não acharam nenhuma delas em estado quebrado.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 

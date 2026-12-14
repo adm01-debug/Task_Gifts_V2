@@ -1,7 +1,7 @@
 # 16 — Liga e ranking de colaborador legiveis por visitante
 
-**Estado:** corrigido na migration `20261281000000_leitura_de_ligas_e_rankings_so_logado.sql`
-(PR aberta, aguardando aplicacao em producao).
+**Estado:** corrigido na migration `20261281000000_leitura_de_ligas_e_rankings_so_logado.sql`,
+**aplicada em produção** (presente no ledger de 2026-12-15; a PR que a trazia foi mergeada).
 
 ## O que estava errado
 
