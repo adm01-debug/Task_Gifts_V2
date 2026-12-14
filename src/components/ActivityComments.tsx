@@ -15,6 +15,8 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { useFormTelemetry } from "@/hooks/useFormTelemetry";
 import { cn } from "@/lib/utils";
+import type { ActivityComment } from "@/services/activityCommentsService";
+import { showUndoToast } from "@/components/UndoToast";
 
 interface ActivityCommentsProps {
   activityId: string;
@@ -58,9 +60,22 @@ export const ActivityComments = forwardRef<
     );
   };
 
-  const handleDelete = (commentId: string) => {
-    setDeletingId(commentId);
-    deleteComment.mutate(commentId, {
+  const handleDelete = (comentario: ActivityComment) => {
+    setDeletingId(comentario.id);
+    deleteComment.mutate(comentario.id, {
+      onSuccess: () =>
+        showUndoToast({
+          message: "Comentário apagado",
+          undoneMessage: "Comentário restaurado",
+          // Sem soft-delete no banco: o desfazer recoloca o mesmo texto do autor.
+          onUndo: async () => {
+            await addComment.mutateAsync({
+              activityId,
+              userId: comentario.user_id,
+              content: comentario.content,
+            });
+          },
+        }),
       onSettled: () => setDeletingId(null),
     });
   };
@@ -137,7 +152,7 @@ export const ActivityComments = forwardRef<
                           variant="ghost"
                           label="Excluir comentario"
                           className="h-5 w-5 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
-                          onClick={() => handleDelete(comment.id)}
+                          onClick={() => handleDelete(comment)}
                           disabled={deletingId === comment.id}
                           icon={deletingId === comment.id ? (
                             <motion.div

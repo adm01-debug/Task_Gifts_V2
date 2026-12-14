@@ -604,6 +604,35 @@ Verificado por código em 2026-12-15, contra a main `c2a1c194`, e corrigido o qu
 2. **`--text-subtle` não foi criado (etapa 103).** A opacidade sobre `muted-foreground` já era 0, então o token seria API sem uso.
 3. **`text-warning` em `src/test/telemetry.test.tsx:309-322`.** É a função `getColorClass` do próprio teste, que continua esperando `text-warning`; nenhum componente de produção usa o token cru.
 
+### PLANO-200 — Bloco 7 (segurança de ações destrutivas e feedback, etapas 111–126)
+
+Verificado por código em 2026-12-16, contra a main `ccf03960`. As etapas 111–115 e 117–126 já estavam implementadas com teste de guarda; a etapa 116 estava pela metade (tempo de 8 s aplicado, mas sem os três pontos reversíveis que ela nomeia) e foi fechada na PR #890. Cada linha cita `arquivo:linha`.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 111 | Revogar chave de API pede confirmação | `src/pages/ApiKeysAdmin.tsx:235` (`ConfirmDialog` `danger` com nome da chave e o caminho reversível "use o interruptor Ativa") e `:250` (`warning` para Rotacionar, que também invalida o segredo); guarda `src/test/chaveApiPedeConfirmacao.test.tsx` |
+| 112 | Diálogo de resgate só fecha quando o servidor confirma | `src/pages/Shop.tsx:438` (`if (!aberto && travadoPeloEnvio) return;`), `:440` (`aria-busy`), `:149`/`:178` — o bloqueio expira em `TEMPO_MAXIMO_DE_ESPERA_MS` para não prender o modal numa request pendurada; guarda `src/test/lojaResgateBloqueios158.test.tsx` |
+| 113 | Aprovar, entregar e estornar com resumo e motivo obrigatório | `src/components/shop-admin/PurchaseGovernanceDialog.tsx:110` (estorno sem motivo de 10+ caracteres não passa), `:223-240` (campo com `aria-describedby` no erro); guarda `src/test/governancaResgateConfirmacao.test.tsx` (2 testes) |
+| 114 | "Limpar todas" com contagem e desfazer | `src/components/NotificationCenter.tsx:406` (diálogo com a contagem real) e `:266` (`showUndoToast` para item individual, com commit adiado em `useExclusaoAdiadaDeNotificacoes`); guarda `src/test/notificacoesDesfazer.test.tsx` |
+| 115 | Sucesso de resgate diz o que mudou e o próximo passo | `src/pages/Shop.tsx:208` (recibo com nome, saldo novo e `aprovacao`), `:463` ("Aguardando aprovacao"/"Confirmado"), `src/hooks/useShop.ts:99` (aviso com o nome do item); guarda `src/test/lojaDialogoResgateClaro.test.tsx` |
+| 116 | UndoToast com tempo, acessibilidade e adoção nos reversíveis | **Fechada na PR #890.** `src/components/UndoToast.tsx:6` (`TEMPO_DESFAZER_MS = 8000`), `:44` erro usa a explicação do servidor. Adoção que faltava: `QuestsList.tsx:52` e `:65` (arquivar/ativar quest, com o nome no aviso e desfazer que inverte o status), `ActivityComments.tsx:67` (comentário apagado volta com o mesmo texto do autor), `CampaignTeamsPanel.tsx:366` (membro removido volta para a mesma equipe por `setMembers`); guarda `src/test/desfazerItensReversiveis116.test.tsx` (3 testes) |
+| 117 | Check-in/check-out com horário e próximo passo | `src/hooks/useAttendance.ts:99` ("Check-in às HH:MM", XP e streak), `:105` (atraso não pune e confirma que o ponto está gravado); guarda `src/test/pontoDizHorarioERede.test.tsx` |
+| 118 | Kudos com prévia do destinatário e XP real | `src/components/PeerRecognition.tsx:191` (botão nomeia o colega e a visibilidade) e o aviso usa o XP devolvido pela API; guarda `src/test/kudosDestinatarioEEnvio.test.tsx` |
+| 119 | Mercado de predição confirma ação de alto impacto | `src/components/prediction/PredictionAdminRow.tsx:143` (`ConfirmDialog` com nome, apostas e pote antes de travar); guarda `src/test/mercadoConfirmaAcao.test.tsx` |
+| 120 | Exclusão de linha com confirmar ou desfazer nos 9 gerenciadores | `PositionsManager.tsx:477`, `DevelopmentPlanManager.tsx:177`, `ENPSDashboard.tsx:225`, `Postmortems.tsx:898`, `ClimateSurveyQuestions.tsx:203`, `UserRolesTab.tsx:146`, `PlanDetailView.tsx:240`, `RateLimitRulesPanel.tsx:275` (todos `ConfirmDialog`) e `GoalsManager.tsx:213` (Desfazer otimista com a exclusão aplicada ao sair da aba); guarda `src/test/acaoDestrutivaConfirma.test.tsx` |
+| 121 | Aviso ao sair de formulário preenchido | `src/hooks/useUnsavedChanges.ts:52` (`useDirtyDialog`) e o listener nativo duplicado saiu (`:15` só `useBeforeUnload`); aplicado em `AnnouncementPublisher.tsx:86` e `SurveyCreator.tsx:92`, com `closeNow()` para o fechamento programático após salvar |
+| 122 | Fim do `window.confirm` | `grep -rn "window.confirm(" src/` = **1** ocorrência, e ela é a própria guarda (`src/test/confirmacaoNomeadaAcoes.test.tsx:15`) |
+| 123 | Erro de formulário inline com foco e retentativa | `src/components/auction/AuctionAdminForm.tsx:84` (foco no campo que falhou), `:120` (ação "Tentar de novo" no aviso), `:262` (botão inline no formulário); guarda `src/test/erroFormularioRetentativa.test.tsx` |
+| 124 | Duelo com um único caminho de segurança e desfazer que respeita o estado | `src/services/duelsService.ts:34` (`JANELA_DESFAZER_DUELO_MS`) e a recusa explica quando o duelo já mudou; guarda `src/test/dueloDesfazer.test.ts` |
+| 125 | Um único sistema de avisos | `src/hooks/use-toast.ts` e `src/components/ui/use-toast.ts` **não existem**; guarda `src/test/avisoUnico.test.tsx:63-64`; 161 arquivos usam `sonner` |
+| 126 | Aviso de offline diz o que foi e o que não foi salvo | `src/components/OfflineIndicator.tsx:78` ("Nada pendente — enviado sozinho: conclua estas ações quando reconectar"); guarda `src/test/avisoOfflineA2.test.tsx` |
+
+Resíduos declarados (nenhum bloqueia o bloco):
+
+1. **`CampaignTeamsPanel` sem teste próprio do desfazer.** Os outros dois pontos reversíveis da etapa 116 têm teste; o painel de equipes depende de `useCampaignTeams` com seis mutations e ficou coberto só por leitura de código e typecheck. Se a rota de desfazer quebrar, ninguém avisa antes do usuário.
+2. **Desfazer de comentário recria a linha, não restaura o id.** `activity_comments` não tem soft-delete: o desfazer recoloca o mesmo texto e autor, mas com id novo — quem já tinha o id antigo em cache (ex.: link de notificação) perde a referência.
+3. **`window.confirm` continua permitido por lint.** Não há regra que barre `window.confirm` novo; a proteção hoje é o teste de guarda, que só olha `src/`.
+
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -619,7 +648,7 @@ Verificado por código em 2026-12-15, contra a main `c2a1c194`, e corrigido o qu
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Blocos 1 a 6 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70, 71–90 e 91–110, todas com `arquivo:linha` nas seis tabelas acima. Restam sem verificação linha a linha as etapas 111–200.
+PLANO-200: **Blocos 1 a 7 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70, 71–90, 91–110 e 111–126, todas com `arquivo:linha` nas sete tabelas acima. Restam sem verificação linha a linha as etapas 127–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 

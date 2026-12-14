@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { Users, Plus, Trash2, Coins, HandCoins, UserMinus, BarChart3 } from "lucide-react";
 import { useCampaignTeams } from "@/hooks/useCampaignTeams";
+import { showUndoToast } from "@/components/UndoToast";
 import { CampaignTeamSplitTrail } from "./CampaignTeamSplitTrail";
 import { CampaignTeamHealthAlert } from "./CampaignTeamHealthAlert";
 import { analyzeTeamHealth } from "@/lib/campaignTeamHealth";
@@ -358,7 +359,19 @@ export function CampaignTeamsPanel({
                               type="button"
                               aria-label={`Remover ${m.profile?.display_name ?? "membro"} da equipe`}
                               className="text-muted-foreground hover:text-destructive transition-colors"
-                              onClick={() => removeMember(m.user_id)}
+                              onClick={() =>
+                                removeMember(m.user_id, {
+                                  onSuccess: () => {
+                                    const nome = m.profile?.display_name ?? "Colaborador";
+                                    showUndoToast({
+                                      message: `${nome} removido da equipe`,
+                                      undoneMessage: `${nome} de volta à equipe`,
+                                      onUndo: () =>
+                                        addMembers({ teamId: m.team_id, userIds: [m.user_id] }),
+                                    });
+                                  },
+                                })
+                              }
                             >
                               <UserMinus className="h-3.5 w-3.5" />
                             </button>

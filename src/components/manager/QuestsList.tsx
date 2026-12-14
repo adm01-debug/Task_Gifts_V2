@@ -12,6 +12,7 @@ import { QuestCard } from "./QuestCard";
 import { AtribuirQuestDialog } from "./AtribuirQuestDialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ConfirmDialog";
+import { showUndoToast } from "@/components/UndoToast";
 
 export function QuestsList() {
   const navigate = useNavigate();
@@ -47,7 +48,14 @@ export function QuestsList() {
   const handleArchive = useCallback(
     (q: Quest) =>
       arquivarQuest.mutate(q.id, {
-        onSuccess: () => toast({ title: "Status atualizado!" }),
+        onSuccess: () =>
+          showUndoToast({
+            message: `Quest "${q.title}" arquivada`,
+            undoneMessage: `Quest "${q.title}" reativada`,
+            onUndo: async () => {
+              await ativarQuest.mutateAsync(q.id);
+            },
+          }),
         onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
       }),
     [arquivarQuest],
@@ -55,7 +63,14 @@ export function QuestsList() {
   const handleActivate = useCallback(
     (q: Quest) =>
       ativarQuest.mutate(q.id, {
-        onSuccess: () => toast({ title: "Status atualizado!" }),
+        onSuccess: () =>
+          showUndoToast({
+            message: `Quest "${q.title}" ativada`,
+            undoneMessage: `Quest "${q.title}" arquivada`,
+            onUndo: async () => {
+              await arquivarQuest.mutateAsync(q.id);
+            },
+          }),
         onError: (error: Error) => toast({ title: "Erro", description: error.message, variant: "destructive" }),
       }),
     [ativarQuest],
