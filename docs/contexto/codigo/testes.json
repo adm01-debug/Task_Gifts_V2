@@ -228,7 +228,7 @@
   {
    "arquivo": "src/test/acoesRapidas.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 69,
    "testa": [
     "src/components/StatsGrid.tsx"
    ],
@@ -1120,7 +1120,7 @@
   {
    "arquivo": "src/test/campaignTeamHealth.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 181,
    "testa": [
     "src/lib/campaignTeamHealth.ts"
    ],
@@ -2947,7 +2947,7 @@
   {
    "arquivo": "src/test/mobileHeaderEsconde261214.test.tsx",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 105,
    "testa": [
     "src/components/mobile/MobilePageLayout.tsx"
    ],
@@ -3573,7 +3573,7 @@
   {
    "arquivo": "src/test/powerUpsService.test.ts",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 144,
    "testa": [
     "src/services/powerUpService.ts"
    ],
@@ -4664,7 +4664,7 @@
   {
    "arquivo": "src/test/sucessaoPosicaoInexistente36.test.ts",
    "tipo": "unit",
-   "linhas": 45,
+   "linhas": 44,
    "testa": [
     "src/services/successionService.ts"
    ],

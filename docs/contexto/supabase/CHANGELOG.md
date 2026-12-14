@@ -2,7 +2,7 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-14 21:24 UTC
+## 2026-12-14 21:38 UTC
 
 - **constraints** adicionado (1): `public.profiles.profiles_display_name_tamanho_check`
 - **functions** adicionado (1): `public.nome_de_perfil_a_partir_do_email(p_email text)`

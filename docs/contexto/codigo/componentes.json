@@ -1284,7 +1284,7 @@
     "AttendanceCharts"
    ],
    "export_default": null,
-   "linhas": 69,
+   "linhas": 70,
    "dominio": "components/attendance",
    "hooks_locais": [],
    "tabelas": [],

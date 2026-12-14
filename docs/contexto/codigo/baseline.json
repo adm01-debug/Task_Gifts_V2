@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e2e819c7f0bef564a9e990f71558552c21116ba",
+  "commit": "26198d43035433d53204eba66013474ce13d6b87",
   "branch": "main",
-  "data_commit": "2026-12-14T16:31:14-03:00",
+  "data_commit": "2026-12-14T18:16:19-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "26198d4",
+    "data": "2026-12-14",
+    "assunto": "chore(lint): troca teto global de warnings por baseline por arquivo (#900)"
+   },
    {
     "sha": "9e2e819",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "1bbf68f",
     "data": "2026-12-13",
     "assunto": "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)"
-   },
-   {
-    "sha": "4bccb25",
-    "data": "2026-12-13",
-    "assunto": "feat(competencias): tela de administracao e vinculo da competencia na acao do PDI (#867)"
    }
   ],
-  "arquivos_mudados_7d": 781,
+  "arquivos_mudados_7d": 787,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "pasta": "src/components/engagement",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 8
    },
@@ -254,7 +258,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2338,
+  "arquivos_total": 2339,
   "arquivos_codigo": 1792,
-  "linhas_codigo": 312525,
+  "linhas_codigo": 312547,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -332,7 +332,7 @@
  "por_pasta": {
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 65
+   "linhas": 91
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 506,
-   "linhas": 89249
+   "linhas": 89250
   },
   "src/constants": {
    "arquivos": 1,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 597,
-   "linhas": 74523
+   "linhas": 74518
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1487,
+  "any": 1476,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,

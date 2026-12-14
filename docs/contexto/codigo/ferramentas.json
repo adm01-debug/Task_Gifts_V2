@@ -7,7 +7,7 @@
    "SQL (413)",
    "Markdown (80)",
    "JavaScript (28)",
-   "JSON (16)",
+   "JSON (17)",
    "YAML (9)",
    "Shell (6)",
    "Python (5)"
@@ -64,7 +64,7 @@
    "db:guard:test": "node --test scripts/ci/check-migration-drift.unit.mjs",
    "dev": "vite",
    "graph:setup": "bash scripts/graphify/setup.sh",
-   "lint": "eslint . --max-warnings 1807",
+   "lint": "eslint . --max-warnings 0",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "maintenance:check": "sh scripts/maintenance/run.sh check --root . --ref origin/main",

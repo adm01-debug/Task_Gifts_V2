@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9e2e819c7f0bef564a9e990f71558552c21116ba",
+  "sha": "26198d43035433d53204eba66013474ce13d6b87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 20:07 UTC",
-  "files_total": 2351,
+  "generated_at": "2026-12-14 21:24 UTC",
+  "files_total": 2352,
   "code_files": 2211,
-  "code_lines": 371085
+  "code_lines": 371107
  },
  "version": "1.3.2",
- "facts_hash": "c7def5b27dcd631c",
+ "facts_hash": "0d85f4052880d81c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -100,7 +100,7 @@
    "dev": "vite",
    "build": "node scripts/ci/check-supabase-env.mjs && vite build",
    "build:dev": "node scripts/ci/check-supabase-env.mjs && vite build --mode development",
-   "lint": "eslint . --max-warnings 1807",
+   "lint": "eslint . --max-warnings 0",
    "lint:a11y": "node scripts/ci/check-botoes-icone.mjs",
    "lint:copy": "node scripts/ci/check-copy.mjs",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.tests.json",
@@ -60293,7 +60293,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 748,
+   "lines": 774,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -60551,7 +60551,7 @@
   {
    "module": "src/components",
    "files": 506,
-   "lines": 89249,
+   "lines": 89250,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -61171,6 +61171,7 @@
     "executive_monthly_reports",
     "postmortem_actions",
     "postmortems",
+    "query_telemetry",
     "runbook_executions",
     "security_alerts",
     "sla_targets",
@@ -61736,7 +61737,7 @@
   {
    "module": "src/test",
    "files": 597,
-   "lines": 74523,
+   "lines": 74518,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63625,6 +63626,14 @@
      "src/services/pushSubscriptionService.ts"
     ]
    },
+   "query_telemetry": {
+    "select": [
+     "src/pages/AdminTelemetria.tsx"
+    ],
+    "delete": [
+     "src/pages/AdminTelemetria.tsx"
+    ]
+   },
    "quest_assignments": {
     "select": [
      "src/services/competencyService.ts",
@@ -65020,6 +65029,9 @@
     "event",
     "id",
     "user_id"
+   ],
+   "query_telemetry": [
+    "created_at"
    ],
    "quest_assignments": [
     "completed_at",
@@ -66935,7 +66947,6 @@
    "position_competencies",
    "prediction_options",
    "push_outbox_health_snapshots",
-   "query_telemetry",
    "rate_limit_logs",
    "scratch_card_prizes",
    "sequence_steps",
@@ -71920,6 +71931,10 @@
    }
   ],
   "comments": [
+   {
+    "file": "eslint.config.js",
+    "text": "`eslint-suppressions.json` (baseline por arquivo e por regra). O script"
+   },
    {
     "file": "vite.config.ts",
     "text": "Anexo A19: o \"vendor\" catch-all juntava toda lib sem regra propria"
@@ -156510,9 +156525,12 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 65,
+   "lines": 91,
    "exports": [
     "default tseslint"
+   ],
+   "rule_comments": [
+    "`eslint-suppressions.json` (baseline por arquivo e por regra). O script"
    ]
   },
   "playwright.config.ts": {
@@ -161619,7 +161637,7 @@
   },
   "src/components/attendance/AttendanceCharts.tsx": {
    "path": "src/components/attendance/AttendanceCharts.tsx",
-   "lines": 69,
+   "lines": 70,
    "exports": [
     "function AttendanceCharts"
    ]
@@ -177339,6 +177357,21 @@
     "function exportTelemetryPDF",
     "function AdminTelemetriaPage"
    ],
+   "tables": [
+    {
+     "table": "query_telemetry",
+     "op": "select"
+    },
+    {
+     "table": "query_telemetry",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "query_telemetry": [
+     "created_at"
+    ]
+   },
    "errors": [
     "Erro ao limpar dados antigos"
    ],
@@ -188897,7 +188930,7 @@
   },
   "src/test/acoesRapidas.test.tsx": {
    "path": "src/test/acoesRapidas.test.tsx",
-   "lines": 70,
+   "lines": 69,
    "is_test": true,
    "tests": [
     "Ações rápidas do dashboard (etapa 97)",
@@ -190769,7 +190802,7 @@
   },
   "src/test/campaignTeamHealth.simulation.test.ts": {
    "path": "src/test/campaignTeamHealth.simulation.test.ts",
-   "lines": 182,
+   "lines": 181,
    "is_test": true,
    "tests": [
     "campaignTeamHealth — casos base",
@@ -194606,12 +194639,11 @@
   },
   "src/test/mobileHeaderEsconde261214.test.tsx": {
    "path": "src/test/mobileHeaderEsconde261214.test.tsx",
-   "lines": 106,
+   "lines": 105,
    "is_test": true,
    "errors": [
     "header nao renderizado"
    ],
-   "doc": "eslint-disable @typescript-eslint/no-explicit-any -- dublês dos módulos externos",
    "tests": [
     "header mobile esconde ao rolar",
     "esconde o cabecalho quando a pagina desce e mostra quando sobe",
@@ -195900,9 +195932,8 @@
   },
   "src/test/powerUpsService.test.ts": {
    "path": "src/test/powerUpsService.test.ts",
-   "lines": 145,
+   "lines": 144,
    "is_test": true,
-   "doc": "eslint-disable @typescript-eslint/no-explicit-any -- dublê do cliente Supabase: os operadores do builder são encadeados dinamicamente",
    "tests": [
     "powerUpService.getCatalog",
     "so lista os ativos, em ordem, e converte o multiplicador para numero",
@@ -198153,9 +198184,8 @@
   },
   "src/test/sucessaoPosicaoInexistente36.test.ts": {
    "path": "src/test/sucessaoPosicaoInexistente36.test.ts",
-   "lines": 45,
+   "lines": 44,
    "is_test": true,
-   "doc": "eslint-disable @typescript-eslint/no-explicit-any -- dublê do cliente Supabase: os operadores do builder são encadeados dinamicamente",
    "tests": [
     "successionService.findSuccessorCandidates com posicao inexistente (etapa 36)",
     "devolve lista vazia sem pedir linha unica obrigatoria ao PostgREST"
@@ -206092,10 +206122,33 @@
   }
  },
  "git": {
-  "sha": "9e2e819c7f0bef564a9e990f71558552c21116ba",
+  "sha": "26198d43035433d53204eba66013474ce13d6b87",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "26198d4",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(lint): troca teto global de warnings por baseline por arquivo (#900)",
+    "files": [
+     "docs/estado/09-validacao-e-errata.md",
+     "eslint-suppressions.json",
+     "eslint.config.js",
+     "package.json",
+     "src/components/attendance/AttendanceCharts.tsx",
+     "src/pages/AdminTelemetria.tsx",
+     "src/pages/Goals.tsx",
+     "src/pages/Runbook.tsx",
+     "src/pages/SocialFeed.tsx",
+     "src/services/goalsService.ts",
+     "src/test/acoesRapidas.test.tsx",
+     "src/test/campaignTeamHealth.simulation.test.ts",
+     "src/test/mobileHeaderEsconde261214.test.tsx",
+     "src/test/powerUpsService.test.ts",
+     "src/test/sucessaoPosicaoInexistente36.test.ts"
+    ]
+   },
    {
     "sha": "9e2e819",
     "date": "2026-12-14",
@@ -206555,45 +206608,24 @@
     "files": [
      "scripts/db-audit/migration-pendentes.json"
     ]
-   },
-   {
-    "sha": "838da78",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): sessao passa a exigir o segundo fator nas portas de valor (#827)",
-    "files": [
-     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
-     "docs/pendencias/_ordem.md",
-     "scripts/db-audit/migration-pendentes.json",
-     "src/components/auth/SegundoFatorGate.tsx",
-     "src/components/rbac/ProtectedRoute.tsx",
-     "src/hooks/useTwoFactor.ts",
-     "src/services/twoFactorService.ts",
-     "src/test/acessoNegadoRecuperacao.test.tsx",
-     "src/test/indicadorAtrasado.test.tsx",
-     "src/test/segundoFatorGate.test.tsx",
-     "src/test/twoFactorService.test.ts",
-     "src/test/unit-legado/access.test.tsx",
-     "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
-    9
+    10
    ],
    [
     "docs/pendencias/_ordem.md",
-    9
+    8
    ],
    [
     "docs/estado/02-componentes.md",
     4
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    4
+    "src/test/powerUpsService.test.ts",
+    3
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
@@ -206601,6 +206633,10 @@
    ],
    [
     "src/components/admin/PositionsManager.tsx",
+    3
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
     3
    ],
    [
@@ -206620,6 +206656,30 @@
     3
    ],
    [
+    "package.json",
+    2
+   ],
+   [
+    "src/pages/AdminTelemetria.tsx",
+    2
+   ],
+   [
+    "src/pages/Goals.tsx",
+    2
+   ],
+   [
+    "src/pages/Runbook.tsx",
+    2
+   ],
+   [
+    "src/test/mobileHeaderEsconde261214.test.tsx",
+    2
+   ],
+   [
+    "src/test/sucessaoPosicaoInexistente36.test.ts",
+    2
+   ],
+   [
     "src/components/DailyQuests.tsx",
     2
    ],
@@ -206629,34 +206689,6 @@
    ],
    [
     "src/components/ui/team-challenges.tsx",
-    2
-   ],
-   [
-    "src/pages/MinhasTarefas.tsx",
-    2
-   ],
-   [
-    "src/pages/Shop.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/11-auditoria-branches-remotas.md",
-    2
-   ],
-   [
-    "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
-    2
-   ],
-   [
-    "src/test/powerUpsService.test.ts",
-    2
-   ],
-   [
-    "src/test/acaoDestrutivaConfirma.test.tsx",
-    2
-   ],
-   [
-    "src/test/cargoDialogoTela.test.tsx",
     2
    ]
   ]

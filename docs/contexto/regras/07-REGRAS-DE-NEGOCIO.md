@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e2e819c7f` · branch `main` · 2026-12-14 20:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26198d4303` · branch `main` · 2026-12-14 21:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4432,6 +4432,7 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
+| `eslint-suppressions.json` (baseline por arquivo e por regra). O script | `eslint.config.js` |
 | Anexo A19: o "vendor" catch-all juntava toda lib sem regra propria | `vite.config.ts` |
 | key do pathname no RotasBase, por isso o PageTransition não pode ter key própria. | `src/App.tsx` |
 | - Em dev/preview: sem replays de sessão contínua (apenas em erro), traces amostrados. | `src/main.tsx` |
@@ -4731,5 +4732,4 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| devolvendo apenas os inéditos. Espelha o `ON CONFLICT DO NOTHING` do banco. | `src/lib/warAutoHooks.ts` |
-| … +198 linhas — lista completa em `context.json` | |
+| … +199 linhas — lista completa em `context.json` | |
