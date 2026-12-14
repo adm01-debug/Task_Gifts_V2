@@ -1,7 +1,8 @@
 # 10 — 2FA sem enforcement no servidor
 
-**Estado:** fechado na migration `20261275000000_two_factor_exige_sessao_verificada.sql`
-(aguardando aplicação em produção).
+**Estado:** fechado **e aplicado em produção** — migration
+`20261275000000_two_factor_exige_sessao_verificada.sql`, presente no ledger de produção,
+com aceite verificado no banco real em 2026-12-15 (ver § "Aceite em produção" no fim).
 
 ## Diagnóstico (medido em produção)
 
@@ -88,7 +89,35 @@ Hoje não há fator ativo em produção (0 linhas), então aplicar a migration n
 Rollback: `DROP TRIGGER` nas 6 tabelas + `DROP TABLE two_factor_sessions` e restaurar as 4 RPCs
 da migration `20261250000000_two_factor_no_servidor.sql`.
 
-## Aceite em produção (pendente)
+## Aceite em produção (verificado em 2026-12-15)
 
-Conta **com** fator: sessão nova tenta resgatar → 403 até apresentar o código; depois → passa.
-Conta **sem** fator: acesso normal inalterado.
+Medições no banco real (`psql`, transação com `ROLLBACK`, nada gravado):
+
+- Ledger: `20261275000000` presente em `supabase_migrations.schema_migrations`
+  (ledger com 382 versões = 382 arquivos do repo).
+- Triggers `dois_fatores_guarda_valor` presentes e `enabled = 'O'` nas 6 tabelas
+  (`economy_grants`, `shop_purchases`, `shop_rewards`, `purchase_approvals`,
+  `boss_battle_rewards`, `user_roles`).
+- `two_factor_sessions`: `relrowsecurity = true` e **0 policies** (só `SECURITY DEFINER`
+  escreve — como projetado).
+- ACL: `_two_factor_registrar_sessao` só `postgres`/`service_role`;
+  `two_factor_exigir_sessao_verificada` `postgres`/`authenticated`/`service_role`.
+- `user_two_factor` = **0 linhas** hoje: nenhum fator ativo, a guarda sai no primeiro `IF`.
+
+Prova de bloqueio real (conta com fator, sessão nova, JWT de `authenticated` via
+`set_config('request.jwt.claims', ...)`):
+
+| Passo | Resultado medido |
+| --- | --- |
+| `INSERT INTO user_roles (user_id, role)` | **barrado** — `ERROR: verificação em duas etapas necessária para esta sessão`, `ERRCODE 42501`, levantado em `two_factor_exigir_sessao_verificada()` chamado por `_two_factor_guarda_porta_de_valor()` |
+| `two_factor_status()` antes | `session_verified: false` |
+| `_two_factor_registrar_sessao(uid)` | cria a sessão (12h) |
+| `two_factor_status()` depois | `session_verified: true` |
+| mesmo `INSERT` outra vez | **grava** |
+| `ROLLBACK` | `user_two_factor = 0`, `two_factor_sessions = 0` — nenhum dado persistido |
+
+A conta **sem** fator continua passando direto (guarda retorna antes da checagem) — caminho
+inalterado, confirmado pelo `0` de linhas em `user_two_factor`.
+
+Observação de operação: `user_roles.role` é o enum `app_role` (`admin|manager|employee`) e a
+tabela **não** tem `role_id`; o teste acima usa `(user_id, role)`.
