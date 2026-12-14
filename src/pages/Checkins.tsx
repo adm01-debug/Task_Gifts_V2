@@ -205,7 +205,7 @@ export default function Checkins() {
               <CheckinHistoryPanel employeeId={selectedCheckin.employee_id} excludeId={selectedCheckin.id} />
               {selectedCheckin.status !== "completed" && (
                 <div className="space-y-2">
-                  {isOffline && <p className="text-xs font-bold text-warning">Sem conexão: conclua quando a internet voltar.</p>}
+                  {isOffline && <p className="text-xs font-bold text-warning-strong">Sem conexão: conclua quando a internet voltar.</p>}
                   <Button onClick={handleCompleteCheckin} className="w-full" disabled={isOffline}><CheckCircle2 className="h-4 w-4 mr-2" />{isOffline ? "Sem conexão" : `Concluir Check-in (+${selectedCheckin.xp_reward} XP)`}</Button>
                 </div>
               )}

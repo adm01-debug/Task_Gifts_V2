@@ -215,7 +215,7 @@ export function MicroQuestCard({ quest, onComplete, onStart }: MicroQuestCardPro
             >
               <div className="inline-flex items-center gap-2 text-success">
                 <Trophy className="w-4 h-4 animate-bounce" />
-                <span className="font-black text-caption uppercase tracking-widest italic">MISSION_ACCOMPLISHED</span>
+                <span className="font-semibold text-caption">Missão concluída</span>
               </div>
             </motion.div>
           )}

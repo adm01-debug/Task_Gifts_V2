@@ -14,7 +14,7 @@ const rarityColors: Record<LuckyDropRarity, string> = {
   common: "from-slate-400 to-slate-500",
   rare: "from-blue-400 to-blue-600",
   epic: "from-purple-400 to-purple-600",
-  legendary: "from-warning/10 to-warning/10",
+  legendary: "from-warning to-warning-strong",
 };
 
 const rarityGlow: Record<LuckyDropRarity, string> = {
@@ -25,10 +25,17 @@ const rarityGlow: Record<LuckyDropRarity, string> = {
 };
 
 const legendaDaRaridade: Record<LuckyDropRarity, string> = {
-  legendary: "LEGENDARY_ASSET_ACQUIRED // CRITICAL_SUCCESS",
-  epic: "EPIC_UPGRADE_DETECTED // HIGH_VALUE",
-  rare: "RARE_RESOURCE_EXTRACTED // SUCCESS",
-  common: "STANDARD_ISSUE_REWARD // COMPLETED",
+  legendary: "Recompensa lendária liberada",
+  epic: "Recompensa épica liberada",
+  rare: "Recompensa rara liberada",
+  common: "Recompensa comum liberada",
+};
+
+const rotuloDaRaridade: Record<LuckyDropRarity, string> = {
+  legendary: "Lendário",
+  epic: "Épico",
+  rare: "Raro",
+  common: "Comum",
 };
 
 type Fase = "intro" | "opening" | "reveal" | "limite" | "erro";
@@ -130,23 +137,23 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                   <Gift className="w-16 h-16 animate-pulse" />
                 </motion.div>
 
-                <h2 className="text-3xl font-black mb-2 text-white uppercase italic tracking-widest">
-                  Tactical Drop
+                <h2 className="text-2xl font-bold mb-2 text-foreground">
+                  Baú surpresa
                 </h2>
-                <p className="text-xs text-muted-foreground mb-8 font-black uppercase tracking-tighter opacity-70">
-                  SECURE_CONTAINER_LOCATED // AUTHORIZATION_REQUIRED
+                <p className="text-sm text-muted-foreground mb-8">
+                  Uma abertura gratuita está disponível agora.
                 </p>
 
                 <Button
                   onClick={handleOpen}
                   variant="hero"
-                  className="w-full shadow-glow-primary uppercase font-black italic tracking-[0.2em] py-6"
+                  className="w-full shadow-glow-primary py-6"
                 >
-                  <Sparkles className="w-5 h-5 mr-3" />
-                  INITIALIZE_EXTRACTION
+                  <Sparkles className="w-5 h-5 mr-2" aria-hidden />
+                  Abrir baú
                 </Button>
 
-                <p className="mt-4 text-caption font-black uppercase tracking-widest text-muted-foreground">
+                <p className="mt-4 text-caption text-muted-foreground">
                   {restantes} de {LUCKY_DROP_ABERTURAS_POR_DIA} aberturas restantes hoje
                 </p>
               </motion.div>
@@ -162,7 +169,7 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                 >
                   <Gift className="w-16 h-16" />
                 </motion.div>
-                <p className="text-sm font-black text-primary animate-pulse uppercase tracking-[0.3em] italic">DECRYPTING_CONTAINER...</p>
+                <p role="status" className="text-sm font-semibold text-primary animate-pulse">Abrindo o baú…</p>
               </motion.div>
             )}
 
@@ -192,16 +199,16 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                   transition={{ delay: 0.4 }}
                   className="relative z-10"
                 >
-                  <span className={`text-caption font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-lg bg-gradient-to-r ${rarityColors[resultado.rarity]} text-white italic shadow-lg`}>
-                    RARE_ITEM_DETECTION: {resultado.rarity}
+                  <span className={`text-caption font-semibold tracking-wide px-4 py-1.5 rounded-lg bg-gradient-to-r ${rarityColors[resultado.rarity]} text-white shadow-lg`}>
+                    Raridade: {rotuloDaRaridade[resultado.rarity]}
                   </span>
 
-                  <h2 className="text-4xl font-black mt-6 mb-2 text-white italic uppercase tracking-tighter">
+                  <h2 className="text-4xl font-bold mt-6 mb-2 text-foreground">
                     {resultado.rewardType === "xp" && `+${resultado.amount} XP`}
-                    {resultado.rewardType === "coins" && `+${resultado.amount} CREDITS`}
+                    {resultado.rewardType === "coins" && `+${resultado.amount} moedas`}
                   </h2>
 
-                  <p className="text-caption text-muted-foreground mb-8 font-black uppercase tracking-widest opacity-80 italic">
+                  <p className="text-caption text-muted-foreground mb-8">
                     {legendaDaRaridade[resultado.rarity]}
                   </p>
                 </motion.div>
@@ -215,13 +222,13 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                   <Button
                     onClick={onClose}
                     variant="hero"
-                    className={`w-full uppercase font-black text-xs italic tracking-widest shadow-glow-primary bg-gradient-to-r ${rarityColors[resultado.rarity]}`}
+                    className={`w-full text-white text-sm shadow-glow-primary bg-gradient-to-r ${rarityColors[resultado.rarity]}`}
                   >
-                    TRANSFER_TO_INVENTORY
+                    Guardar recompensa
                   </Button>
 
-                  <p className="mt-4 text-caption text-muted-foreground font-black uppercase tracking-widest">
-                    Saldo: {resultado.coins} CREDITS // {resultado.xp} XP
+                  <p className="mt-4 text-caption text-muted-foreground">
+                    Saldo: {resultado.coins} moedas e {resultado.xp} XP
                   </p>
                 </motion.div>
               </motion.div>
@@ -233,14 +240,14 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                 animate={{ scale: 1, opacity: 1 }}
                 className="bg-card rounded-3xl p-10 text-center border border-warning/40 backdrop-blur-2xl"
               >
-                <ShieldAlert className="w-12 h-12 mx-auto mb-4 text-warning" />
-                <h2 className="text-xl font-black text-white uppercase italic tracking-widest mb-2">
-                  Drop esgotado
+                <ShieldAlert className="w-12 h-12 mx-auto mb-4 text-warning-strong" />
+                <h2 className="text-xl font-bold text-foreground mb-2">
+                  Aberturas de hoje esgotadas
                 </h2>
-                <p className="text-caption text-muted-foreground font-black uppercase tracking-widest mb-6">
-                  Voce ja abriu {LUCKY_DROP_ABERTURAS_POR_DIA} containers hoje // volte amanha
+                <p className="text-caption text-muted-foreground mb-6">
+                  Você já abriu {LUCKY_DROP_ABERTURAS_POR_DIA} baús hoje. Volte amanhã.
                 </p>
-                <Button onClick={onClose} variant="outline" className="w-full uppercase font-black italic tracking-widest">
+                <Button onClick={onClose} variant="outline" className="w-full">
                   Fechar
                 </Button>
               </motion.div>
@@ -253,13 +260,13 @@ function LuckyDropDialog({ onClose }: { onClose: () => void }) {
                 className="bg-card rounded-3xl p-10 text-center border border-destructive/40 backdrop-blur-2xl"
               >
                 <ShieldAlert className="w-12 h-12 mx-auto mb-4 text-destructive" />
-                <h2 className="text-xl font-black text-white uppercase italic tracking-widest mb-2">
-                  Falha na extracao
+                <h2 className="text-xl font-bold text-foreground mb-2">
+                  Não foi possível abrir o baú
                 </h2>
-                <p className="text-caption text-muted-foreground font-black uppercase tracking-widest mb-6">
-                  O servidor nao confirmou a abertura // nenhum premio foi creditado
+                <p className="text-caption text-muted-foreground mb-6">
+                  O servidor não confirmou a abertura e nenhum prêmio foi creditado.
                 </p>
-                <Button onClick={() => { setFase("intro"); abrir.reset(); }} variant="hero" className="w-full uppercase font-black italic tracking-widest">
+                <Button onClick={() => { setFase("intro"); abrir.reset(); }} variant="hero" className="w-full">
                   Tentar novamente
                 </Button>
               </motion.div>
@@ -278,10 +285,11 @@ export function LuckyDropTrigger() {
 
   return (
     <div data-tour="lucky-drop">
-      <motion.div
+      <motion.button
+        type="button"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="relative overflow-hidden rounded-2xl bg-black/40 border border-primary/20 p-5 cursor-pointer shadow-lg hover:border-primary/50 transition-all duration-500 group"
+        className="relative w-full overflow-hidden rounded-2xl bg-muted/60 border border-primary/20 p-5 cursor-pointer text-left shadow-lg hover:border-primary/50 transition-all duration-500 group"
         onClick={() => setAberto(true)}
       >
         {/* Animated background grid */}
@@ -297,22 +305,22 @@ export function LuckyDropTrigger() {
           </motion.div>
 
           <div className="flex-1">
-            <h3 className="font-black text-sm text-white uppercase italic tracking-[0.1em] flex items-center gap-2">
-              Tactical Cargo
+            <h3 className="font-semibold text-sm text-foreground flex items-center gap-2">
+              Baú surpresa
               <motion.span
                 animate={esgotado ? undefined : { opacity: [1, 0.4, 1] }}
                 transition={{ duration: 1, repeat: Infinity }}
-                className="text-caption bg-primary text-primary-foreground dark:text-background font-black px-2 py-0.5 rounded-md italic"
+                className="text-caption bg-primary text-primary-foreground font-semibold px-2 py-0.5 rounded-md"
               >
                 {esgotado
-                  ? "EXHAUSTED"
+                  ? "esgotado"
                   : aberturasHoje === undefined
-                    ? "UNCLAIMED"
-                    : `${restantes} LEFT`}
+                    ? "disponível"
+                    : `${restantes} restantes`}
               </motion.span>
             </h3>
-            <p className="text-caption text-muted-foreground font-black uppercase tracking-tighter opacity-70 italic mt-0.5">
-              SECURE_DROP_AVAILABLE // EXTRACT_NOW
+            <p className="text-caption text-muted-foreground mt-0.5">
+              Uma abertura grátis por dia
             </p>
           </div>
 
@@ -331,7 +339,7 @@ export function LuckyDropTrigger() {
           animate={{ x: ["-100%", "100%"] }}
           transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
         />
-      </motion.div>
+      </motion.button>
 
       <LuckyDrop isOpen={aberto} onClose={() => setAberto(false)} />
     </div>

@@ -124,7 +124,7 @@ export const PasswordStrengthIndicator = forwardRef<HTMLDivElement, PasswordStre
           className={cn(
             "transition-all duration-300",
             score <= 2 ? "bg-destructive/20 text-destructive border-destructive/30" : 
-            score <= 4 ? "bg-warning/10 text-warning border-warning/40" : 
+            score <= 4 ? "bg-warning/10 text-warning-strong border-warning/40" : 
             "bg-success/10 text-success border-success/40"
           )}
         >

@@ -143,7 +143,7 @@ const PromotionCard = forwardRef<HTMLDivElement, PromotionCardProps>(
                   <span className="text-muted-foreground line-through text-sm">
                     🪙 {originalPrice}
                   </span>
-                  <span className="text-xl font-bold text-warning">
+                  <span className="text-xl font-bold text-warning-strong">
                     🪙 {discountedPrice}
                   </span>
                 </div>
@@ -219,7 +219,7 @@ export function FlashSalesBanner({ onPurchase }: FlashSalesBannerProps) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <Flame className="w-5 h-5 text-warning" />
+        <Flame className="w-5 h-5 text-warning-strong" />
         <h2 className="text-lg font-bold">Ofertas relâmpago</h2>
         <Badge variant="destructive" className="animate-pulse">
           Por tempo limitado!

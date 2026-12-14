@@ -47,8 +47,8 @@ interface ErrorBudgetData {
 
 const STATUS_COPY: Record<BudgetStatus, { label: string; className: string }> = {
   healthy: { label: "Saudável", className: "bg-success/10 text-success border-success/40" },
-  warning: { label: "Atenção (50%+)", className: "bg-warning/10 text-warning border-warning/40" },
-  high: { label: "Alto (75%+)", className: "bg-warning/10 text-warning border-warning/40" },
+  warning: { label: "Atenção (50%+)", className: "bg-warning/10 text-warning-strong border-warning/40" },
+  high: { label: "Alto (75%+)", className: "bg-warning/10 text-warning-strong border-warning/40" },
   critical: { label: "Crítico (90%+)", className: "bg-destructive/15 text-destructive border-destructive/30" },
 };
 
@@ -89,7 +89,7 @@ function BudgetCard({
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex items-baseline gap-2">
-          <div className={`text-3xl font-bold ${semDados ? "text-muted-foreground" : block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-warning" : block.status === "warning" ? "text-warning-strong" : "text-success"}`}>
+          <div className={`text-3xl font-bold ${semDados ? "text-muted-foreground" : block.status === "critical" ? "text-destructive" : block.status === "high" ? "text-warning-strong" : block.status === "warning" ? "text-warning-strong" : "text-success"}`}>
             {semDados ? "—" : `${block.burn_pct}%`}
           </div>
           <span className="text-xs text-muted-foreground">consumido em 30d</span>
@@ -221,7 +221,7 @@ export default function ErrorBudget() {
             {(anyCritical || anyHigh) && (
               <Card className={anyCritical ? "border-destructive/60 bg-destructive/5" : "border-warning/40 bg-warning/10"}>
                 <CardContent className="p-4 flex items-start gap-3">
-                  <AlertTriangle className={`w-5 h-5 mt-0.5 ${anyCritical ? "text-destructive" : "text-warning"}`} />
+                  <AlertTriangle className={`w-5 h-5 mt-0.5 ${anyCritical ? "text-destructive" : "text-warning-strong"}`} />
                   <div className="text-sm">
                     <div className="font-semibold">
                       {anyCritical ? "Orçamento crítico — congelar releases não-essenciais" : "Orçamento em alerta — reduza mudanças arriscadas"}

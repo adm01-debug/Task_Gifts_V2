@@ -66,18 +66,18 @@ export function PowerUps({
                <Rocket className="w-6 h-6 text-primary animate-pulse" />
              </div>
              <div>
-               <CardTitle className="text-sm font-black uppercase tracking-widest leading-none mb-1 text-white">
-                 Tactical Armory
+               <CardTitle className="text-sm font-semibold leading-none mb-1 text-foreground">
+                 Loja de power-ups
                </CardTitle>
                <div className="flex items-center gap-2">
                  <span className="flex h-1.5 w-1.5 rounded-full bg-success/10 animate-pulse" />
-                 <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SYS_READY_FOR_DEPLOYMENT</p>
+                 <p className="text-caption text-muted-foreground font-medium">Pronto para usar</p>
                </div>
              </div>
            </div>
-           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-black/60 border border-white/10 shadow-inner">
+           <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-muted/60 border border-border shadow-inner">
              <Star className="w-3.5 h-3.5 text-warning-strong fill-warning animate-bounce" />
-             <span className="text-xs font-black text-white italic tracking-wider">
+             <span className="text-xs font-semibold text-foreground">
                {formatNumber(userCoins)}
              </span>
            </div>

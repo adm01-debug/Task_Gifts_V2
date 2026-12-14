@@ -129,7 +129,7 @@ export function WeeklyChallengeCard() {
               </div>
               <div>
                 <CardTitle className="text-xs font-black uppercase tracking-widest leading-none mb-1">Weekly duel</CardTitle>
-                <p className="text-caption text-muted-foreground font-black opacity-70 uppercase tracking-tighter italic">SECTOR_DOMINATION_PROTOCOL</p>
+                <p className="text-caption text-muted-foreground font-semibold">Domínio do setor</p>
               </div>
             </div>
             <Badge variant="outline" className="h-8 px-4 rounded-xl border-border bg-background/60 text-caption font-black uppercase tracking-widest text-foreground italic shadow-glow-sm">
@@ -193,7 +193,7 @@ export function WeeklyChallengeCard() {
                 />
                 <div className="relative w-14 h-14 rounded-full bg-black/60 border border-border flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-warning/10 to-transparent" />
-                  <Flame className="h-7 w-7 text-warning z-10" />
+                  <Flame className="h-7 w-7 text-warning-strong z-10" />
                   <span className="absolute text-caption font-black text-on-media italic z-20 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 tracking-tighter">VS</span>
                 </div>
               </div>
@@ -243,13 +243,13 @@ export function WeeklyChallengeCard() {
           <div className="space-y-4 bg-muted/50 p-5 rounded-[2rem] border border-border">
             <div className="flex justify-between items-end">
               <div className="space-y-1">
-                <span className="text-caption font-black text-muted-foreground tracking-widest uppercase">Combat dominance</span>
-                <div className="text-lg font-black text-foreground italic tracking-tighter">
-                  {isTie ? "PROTOCOL_STALEMATE" : isWinning ? "DOMINATION_ACTIVE" : "SECTOR_RECOVERY_REQUIRED"}
+                <span className="text-caption text-muted-foreground">Quem está na frente</span>
+                <div className="text-lg font-semibold text-foreground">
+                  {isTie ? "Empate técnico" : isWinning ? "Você está na frente" : "Você está atrás"}
                 </div>
               </div>
               <div className="text-right">
-                <span className="text-2xl font-black text-primary italic tracking-tighter">
+                <span className="text-2xl font-bold text-primary tabular-nums">
                   {Math.round(myProgress)}% <span className="text-caption text-muted-foreground font-normal">VS</span> {Math.round(opponentProgress)}%
                 </span>
               </div>
@@ -274,7 +274,7 @@ export function WeeklyChallengeCard() {
               
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <div className="px-3 py-0.5 rounded-md bg-background/80 backdrop-blur-md border border-border">
-                  <span className="text-caption font-black text-foreground tracking-[0.3em] uppercase italic">SYNC_STATUS</span>
+                  <span className="text-caption font-semibold text-foreground">Progresso</span>
                 </div>
               </div>
             </div>
@@ -287,17 +287,17 @@ export function WeeklyChallengeCard() {
                 <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
                   <TrendingUp className="h-4 w-4 text-primary" />
                 </div>
-                <span className="text-caption font-black text-foreground italic">+{challenge.xp_reward} XP_CREDITS</span>
+                <span className="text-caption font-semibold text-foreground">+{challenge.xp_reward} XP</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-warning/10 flex items-center justify-center border border-warning/40">
                   <span className="text-sm">🪙</span>
                 </div>
-                <span className="text-caption font-black text-foreground italic">+{challenge.coin_reward} TACTICAL_COINS</span>
+                <span className="text-caption font-semibold text-foreground">+{challenge.coin_reward} moedas</span>
               </div>
             </div>
             <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent mx-4 hidden sm:block" />
-            <span className="text-caption font-black text-muted-foreground tracking-tighter uppercase italic">PROJECTED_SPOILS_V4</span>
+            <span className="text-caption font-medium text-muted-foreground">Prêmios previstos</span>
           </div>
         </CardContent>
         
@@ -305,7 +305,7 @@ export function WeeklyChallengeCard() {
         <div className="px-6 py-3 bg-muted/60 border-t border-border flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2">
             <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-glow-primary" />
-            <span className="text-caption font-black uppercase tracking-widest text-muted-foreground italic">DUEL_ENGINE_ACTIVE_STABLE</span>
+            <span className="text-caption font-medium text-muted-foreground">Motor de duelos ativo</span>
           </div>
           <div className="flex gap-1">
             {[1, 2, 3, 4, 5].map(i => (

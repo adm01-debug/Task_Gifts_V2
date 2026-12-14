@@ -33,7 +33,7 @@ const alertTypeConfig: Record<
   pdi_overdue: { icon: Clock, color: "text-destructive", label: "PDI vencido" },
   pdi_expiring: { icon: Clock, color: "text-warning-strong", label: "PDI vencendo" },
   low_performance: { icon: TrendingDown, color: "text-destructive", label: "Baixo desempenho" },
-  competency_gap: { icon: Target, color: "text-warning", label: "Gap de competência" },
+  competency_gap: { icon: Target, color: "text-warning-strong", label: "Gap de competência" },
   certification_expiring: { icon: Award, color: "text-blue-500", label: "Certificação" },
 };
 

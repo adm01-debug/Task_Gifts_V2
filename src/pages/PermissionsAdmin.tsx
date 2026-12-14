@@ -117,7 +117,7 @@ export default function PermissionsAdmin() {
                   </p>
                 </div>
                 <div className="p-3 bg-warning/10 rounded-full">
-                  <UserCog className="h-6 w-6 text-warning" />
+                  <UserCog className="h-6 w-6 text-warning-strong" />
                 </div>
               </div>
             </CardContent>

@@ -38,7 +38,7 @@ const categoryBadges = {
   social: { label: "Social", color: "bg-blue-500/20 text-blue-500" },
   learning: { label: "Aprendizado", color: "bg-purple-500/20 text-purple-500" },
   productivity: { label: "Produtividade", color: "bg-success/10 text-success" },
-  wellness: { label: "Bem-estar", color: "bg-warning/10 text-warning" },
+  wellness: { label: "Bem-estar", color: "bg-warning/10 text-warning-strong" },
 };
 
 const difficultyStars = {
@@ -298,7 +298,7 @@ export function DailyChallengesWidget({
             animate={{ opacity: 1, y: 0 }}
             className="p-3 rounded-lg bg-gradient-to-r from-warning/10 to-warning/10 border border-warning/40 text-center"
           >
-            <p className="text-sm font-medium text-warning dark:text-warning-strong">
+            <p className="text-sm font-medium text-warning-strong dark:text-warning-strong">
               🎉 Todos os desafios completos!
             </p>
             <p className="text-xs text-muted-foreground">

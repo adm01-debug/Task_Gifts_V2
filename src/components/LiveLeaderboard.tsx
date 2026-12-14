@@ -87,7 +87,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
     return (
       <div className="rounded-[2.5rem] overflow-hidden border border-white/10 bg-black/40 backdrop-blur-2xl relative shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/10 via-transparent to-transparent opacity-50" />
-        <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/5 relative z-10">
+        <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
           <div className="flex items-center gap-4">
             <Skeleton variant="elite" shape="card" className="w-12 h-12" />
             <div className="space-y-2">
@@ -161,16 +161,16 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
       </div>
 
       {/* Header */}
-      <div className="p-6 border-b border-white/5 flex items-center justify-between bg-white/5 relative z-10">
+      <div className="p-6 border-b border-border flex items-center justify-between bg-muted/40 relative z-10">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-warning/10 flex items-center justify-center shadow-glow ring-1 ring-warning/40">
             <Trophy className="w-6 h-6 text-warning-strong" />
           </div>
           <div>
-            <h3 className="font-black uppercase tracking-[0.2em] text-xs text-foreground">Tactical ranking</h3>
+            <h3 className="font-semibold text-sm text-foreground">Ranking da equipe</h3>
             <div className="flex items-center gap-2">
-              <span className="text-caption text-primary font-black uppercase tracking-tighter italic">ALPHA_SECTOR_01</span>
-              <Badge variant="outline" className="h-4 text-caption border-primary/20 text-primary/70 font-black">ACTIVE</Badge>
+              <span className="text-caption text-muted-foreground font-medium">Temporada atual</span>
+              <Badge variant="outline" className="h-4 text-caption border-success/40 text-success font-semibold">Ativo</Badge>
             </div>
           </div>
         </div>
@@ -292,7 +292,7 @@ export const LiveLeaderboard = memo(function LiveLeaderboard() {
               </div>
               <div className="flex items-center justify-end gap-2">
                 <div className="px-2 py-0.5 rounded-full bg-black/40 border border-white/5 flex items-center gap-1.5">
-                  <span className="text-caption font-black text-warning">{player.streak}D</span>
+                  <span className="text-caption font-black text-warning-strong">{player.streak}D</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-warning/10 shadow-[0_0_8px_#f97316]" />
                 </div>
                 {getTrendIcon(player.trend)}

@@ -447,7 +447,7 @@ export default function SecurityRunbook() {
             const mttrColor =
               ratio === null ? "text-muted-foreground" :
               ratio <= 1 ? "text-success" :
-              ratio <= 1.5 ? "text-warning" : "text-destructive";
+              ratio <= 1.5 ? "text-warning-strong" : "text-destructive";
             const MttrIcon = ratio === null ? Minus : ratio <= 1 ? TrendingDown : TrendingUp;
             return (
               <Card
@@ -511,7 +511,7 @@ export default function SecurityRunbook() {
                       <p className="font-semibold text-sm">
                         {stats?.total_count ?? 0}
                         {stats?.unresolved_count ? (
-                          <span className="ml-1 text-caption text-warning">
+                          <span className="ml-1 text-caption text-warning-strong">
                             ({stats.unresolved_count} abertos)
                           </span>
                         ) : null}

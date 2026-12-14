@@ -46,8 +46,8 @@ describe("DailyQuests — rodapé", () => {
 
   it("mostra a sequência do perfil e o progresso real do dia", () => {
     render(<DailyQuests />);
-    expect(screen.getByText("SEQUENCIA: 12D")).toBeTruthy();
-    expect(screen.getByText("2/2 DO DIA")).toBeTruthy();
+    expect(screen.getByText("Sequência: 12 dias")).toBeTruthy();
+    expect(screen.getByText("2 de 2 concluídas hoje")).toBeTruthy();
   });
 
   it("não exibe mais a telemetria fixa", () => {
@@ -60,6 +60,6 @@ describe("DailyQuests — rodapé", () => {
   it("sem perfil carregado não inventa sequência", () => {
     estado.perfil = null;
     render(<DailyQuests />);
-    expect(screen.getByText("SEQUENCIA: —")).toBeTruthy();
+    expect(screen.getByText("Sequência: —")).toBeTruthy();
   });
 });

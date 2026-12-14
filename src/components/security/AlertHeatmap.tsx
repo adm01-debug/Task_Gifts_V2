@@ -57,7 +57,7 @@ export function AlertHeatmap() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
-          <Flame className="w-4 h-4 text-warning" />
+          <Flame className="w-4 h-4 text-warning-strong" />
           Heatmap de Alertas — últimos 30 dias
           {peak && (
             <span className="ml-auto text-xs font-normal text-muted-foreground">

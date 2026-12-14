@@ -225,7 +225,7 @@ export default function ReliabilitySLO() {
                       <Badge variant="destructive">{slo.security_alerts.critical} críticos</Badge>
                     )}
                     {slo.security_alerts.high > 0 && (
-                      <Badge className="bg-warning/10 text-warning border-warning/40">
+                      <Badge className="bg-warning/10 text-warning-strong border-warning/40">
                         {slo.security_alerts.high} altos
                       </Badge>
                     )}

@@ -48,7 +48,7 @@ const PHASE_LABEL: Record<BossPhase, string> = {
 const PHASE_STYLE: Record<BossPhase, string> = {
   healthy: "border-primary/30 bg-primary/10 text-primary",
   wounded: "border-warning/40 bg-warning/10 text-warning-strong",
-  enraged: "border-warning/40 bg-warning/10 text-warning",
+  enraged: "border-warning/40 bg-warning/10 text-warning-strong",
   critical: "border-destructive/40 bg-destructive/10 text-destructive",
   defeated: "border-muted-foreground/30 bg-muted text-muted-foreground",
 };

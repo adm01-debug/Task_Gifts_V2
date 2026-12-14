@@ -377,7 +377,7 @@ export function SurveyDetailView({ surveyId }: { surveyId: string }) {
         {stats && (
           <div className="grid grid-cols-4 gap-4">
             <Card className="bg-success/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-success">{stats.promoters}</p><p className="text-xs text-muted-foreground">Promotores</p></CardContent></Card>
-            <Card className="bg-warning/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-warning">{stats.passives}</p><p className="text-xs text-muted-foreground">Neutros</p></CardContent></Card>
+            <Card className="bg-warning/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-warning-strong">{stats.passives}</p><p className="text-xs text-muted-foreground">Neutros</p></CardContent></Card>
             <Card className="bg-destructive/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-destructive">{stats.detractors}</p><p className="text-xs text-muted-foreground">Detratores</p></CardContent></Card>
             <Card className="bg-primary/10"><CardContent className="p-3 text-center"><p className="text-2xl font-bold text-primary">{stats.score}</p><p className="text-xs text-muted-foreground">Score</p></CardContent></Card>
           </div>

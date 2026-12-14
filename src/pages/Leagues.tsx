@@ -21,7 +21,7 @@ const ICONES_DOS_PERKS = [Zap, Crown, Award] as const;
 // Classes literais: Tailwind JIT nao gera `bg-${cor}`.
 const CLASSES_DOS_PERKS = [
   ["bg-primary/20", "border-primary/30", "text-primary"],
-  ["bg-warning/20", "border-warning/30", "text-warning"],
+  ["bg-warning/20", "border-warning/30", "text-warning-strong"],
   ["bg-chart-4/20", "border-chart-4/30", "text-chart-4"],
 ] as const;
  

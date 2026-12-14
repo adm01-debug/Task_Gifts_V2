@@ -118,7 +118,7 @@ export function TeamChallenges({
                         "px-1.5 py-0.5 rounded-full text-caption font-medium",
                         challenge.type === "collaborative"
                           ? "bg-blue-500/10 text-blue-600"
-                          : "bg-warning/10 text-warning"
+                          : "bg-warning/10 text-warning-strong"
                       )}>
                         {challenge.type === "collaborative" ? "Colaborativo" : "Competitivo"}
                       </span>
@@ -290,7 +290,7 @@ export function MiniTeamChallenge({
           <>
             <span className="text-muted-foreground">•</span>
             <Trophy className="w-3 h-3 text-warning-strong" />
-            <span className="text-warning">#{teamRank}</span>
+            <span className="text-warning-strong">#{teamRank}</span>
           </>
         )}
       </div>

@@ -107,7 +107,7 @@ export const ProfileCard: StoryObj = {
     <Card className="w-80">
       <CardHeader className="relative pb-0">
         <div className="absolute right-4 top-4">
-          <Badge variant="secondary" className="bg-warning/10 text-warning">
+          <Badge variant="secondary" className="bg-warning/10 text-warning-strong">
             <Crown className="mr-1 h-3 w-3" /> Nível 42
           </Badge>
         </div>

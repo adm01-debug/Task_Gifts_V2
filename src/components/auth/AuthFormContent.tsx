@@ -190,7 +190,7 @@ export function AuthFormContent({
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
           <Alert className="border-warning/40 bg-warning/10">
             <AlertTriangle className="h-4 w-4 text-warning-strong" />
-            <AlertDescription className="text-warning dark:text-warning-strong">
+            <AlertDescription className="text-warning-strong dark:text-warning-strong">
               Atenção: {5 - failedAttempts} tentativa(s) restante(s) antes do bloqueio temporário.
             </AlertDescription>
           </Alert>

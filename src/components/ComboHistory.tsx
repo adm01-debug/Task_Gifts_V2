@@ -25,7 +25,7 @@ export function ComboHistory() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Flame className="h-5 w-5 text-warning" />
+            <Flame className="h-5 w-5 text-warning-strong" />
             Histórico de combos
           </CardTitle>
         </CardHeader>
@@ -81,7 +81,7 @@ export function ComboHistory() {
       <Card variant="subtle" className="overflow-hidden">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Flame className="h-5 w-5 text-warning" />
+            <Flame className="h-5 w-5 text-warning-strong" />
             Histórico de combos - Últimos 7 Dias
           </CardTitle>
         </CardHeader>
@@ -96,7 +96,7 @@ export function ComboHistory() {
                 <Zap className="h-3 w-3" />
                 Máximo
               </div>
-              <p className="text-xl font-bold text-warning">{maxMultiplier.toFixed(1)}x</p>
+              <p className="text-xl font-bold text-warning-strong">{maxMultiplier.toFixed(1)}x</p>
             </motion.div>
 
             <motion.div

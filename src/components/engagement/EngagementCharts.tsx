@@ -126,7 +126,7 @@ export function StrugglingAreasSection({ strugglingAreas, loading }: {
                     <div className="flex items-center gap-2 mb-1"><AlertTriangle className="w-4 h-4 text-destructive" /><h4 className="font-semibold text-foreground">{area.name}</h4></div>
                     <p className="text-sm text-muted-foreground">Taxa de abandono: <span className="text-destructive font-medium">{area.dropRate}%</span></p>
                   </div>
-                  <Badge variant="outline" className={area.difficulty === "Expert" ? "border-destructive/40 text-destructive" : area.difficulty === "Difícil" ? "border-warning/40 text-warning" : "border-warning/40 text-warning-strong"}>{area.difficulty}</Badge>
+                  <Badge variant="outline" className={area.difficulty === "Expert" ? "border-destructive/40 text-destructive" : area.difficulty === "Difícil" ? "border-warning/40 text-warning-strong" : "border-warning/40 text-warning-strong"}>{area.difficulty}</Badge>
                 </div>
                 <div className="mt-3"><Progress
             aria-label="Taxa de permanência da área" value={100 - area.dropRate} className="h-2" /></div>

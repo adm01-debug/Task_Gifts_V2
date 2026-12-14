@@ -32,8 +32,8 @@ interface SearchFiltersProps {
 export const getDifficultyColor = (difficulty: string) => {
   switch (difficulty) {
     case "easy": return "bg-success/10 text-success";
-    case "medium": return "bg-warning/10 text-warning";
-    case "hard": return "bg-warning/10 text-warning";
+    case "medium": return "bg-warning/10 text-warning-strong";
+    case "hard": return "bg-warning/10 text-warning-strong";
     case "expert": return "bg-destructive/10 text-destructive";
     default: return "bg-muted text-muted-foreground";
   }

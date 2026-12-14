@@ -32,7 +32,7 @@ const statusConfig = {
 const categoryConfig: Record<string, { label: string; color: string }> = {
   onboarding: { label: 'Onboarding', color: 'bg-blue-500/20 text-blue-400' },
   compliance: { label: 'Compliance', color: 'bg-purple-500/20 text-purple-400' },
-  operacional: { label: 'Operacional', color: 'bg-warning/10 text-warning' },
+  operacional: { label: 'Operacional', color: 'bg-warning/10 text-warning-strong' },
   tecnico: { label: 'Técnico', color: 'bg-cyan-500/20 text-cyan-400' },
   comercial: { label: 'Comercial', color: 'bg-success/10 text-success' },
   general: { label: 'Geral', color: 'bg-gray-500/20 text-gray-400' },

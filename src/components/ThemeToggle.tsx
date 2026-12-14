@@ -42,7 +42,7 @@ export function ThemeToggle() {
                   transition={{ duration: 0.2 }}
                   className="absolute"
                 >
-                  <Sun className="h-5 w-5 text-warning" />
+                  <Sun className="h-5 w-5 text-warning-strong" />
                 </motion.span>
               )}
             </AnimatePresence>

@@ -465,7 +465,7 @@ export default function QuestBuilder() {
             aria-live="polite"
             className="mb-6 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-muted/50 px-4 py-3 text-sm"
           >
-            <AlertTriangle className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-warning-strong" aria-hidden="true" />
             <span>
               Rascunho de {rascunho.quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} encontrado. Retomar o que voc\u00ea digitou?
             </span>

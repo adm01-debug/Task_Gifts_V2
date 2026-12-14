@@ -163,7 +163,7 @@ export const PositionsManager = () => {
   const priorityColors: Record<string, string> = {
     low: "bg-success/10 text-success",
     medium: "bg-warning/10 text-warning-strong",
-    high: "bg-warning/10 text-warning",
+    high: "bg-warning/10 text-warning-strong",
     critical: "bg-destructive/10 text-destructive"
   };
 

@@ -10,7 +10,7 @@ export interface CampaignTeamHealthAlertProps {
 
 const SEVERITY_STYLE: Record<TeamHealthSeverity, { icon: typeof AlertTriangle; className: string; label: string }> = {
   critical: { icon: ShieldAlert, className: "text-destructive", label: "Bloqueio" },
-  warning: { icon: AlertTriangle, className: "text-warning dark:text-warning-strong", label: "Alerta" },
+  warning: { icon: AlertTriangle, className: "text-warning-strong dark:text-warning-strong", label: "Alerta" },
   info: { icon: Info, className: "text-muted-foreground", label: "Info" },
 };
 

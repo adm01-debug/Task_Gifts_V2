@@ -100,7 +100,7 @@ export function QuestStatsModal({ quest, open, onClose }: QuestStatsModalProps) 
             {quest.deadline_days && (
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-lg bg-warning/10">
-                  <Clock className="h-4 w-4 text-warning" />
+                  <Clock className="h-4 w-4 text-warning-strong" />
                 </div>
                 <div>
                   <p className="text-sm font-medium">{quest.deadline_days} dias</p>

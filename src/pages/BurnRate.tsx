@@ -36,7 +36,7 @@ async function fetchBurn(minutes: number): Promise<BurnResp> {
 
 function burnBadge(burn: number, threshold: number) {
   if (burn >= threshold) return "bg-destructive/15 text-destructive border-destructive/30";
-  if (burn >= threshold * 0.5) return "bg-warning/10 text-warning border-warning/40";
+  if (burn >= threshold * 0.5) return "bg-warning/10 text-warning-strong border-warning/40";
   return "bg-success/10 text-success border-success/40";
 }
 
@@ -111,7 +111,7 @@ export default function BurnRate() {
         <div>
           <BackLink to="/admin/reliability" label="SLO de confiabilidade" />
           <h1 className="text-3xl font-bold mt-1 flex items-center gap-2">
-            <Flame className="w-7 h-7 text-warning" /> Burn Rate — Multi-Window (SRE)
+            <Flame className="w-7 h-7 text-warning-strong" /> Burn Rate — Multi-Window (SRE)
           </h1>
           <p className="text-muted-foreground text-sm">
             Padrão Google SRE: alertas disparam quando <b>janela longa</b> e <b>janela curta</b> excedem o threshold simultaneamente.
@@ -216,7 +216,7 @@ export default function BurnRate() {
             {alerts.data?.map((a) => (
               <div key={a.id} className="border rounded-lg p-3 space-y-2">
                 <div className="flex items-start gap-3">
-                  <Badge variant="outline" className={a.severity === "critical" ? "bg-destructive/15 text-destructive border-destructive/30" : "bg-warning/10 text-warning border-warning/40"}>
+                  <Badge variant="outline" className={a.severity === "critical" ? "bg-destructive/15 text-destructive border-destructive/30" : "bg-warning/10 text-warning-strong border-warning/40"}>
                     {a.severity}
                   </Badge>
                   <div className="text-sm flex-1">

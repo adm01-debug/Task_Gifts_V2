@@ -135,7 +135,7 @@ function CandidateCard({
   const getRankIcon = () => {
     if (rank === 1) return <Crown className="h-5 w-5 text-warning-strong" />;
     if (rank === 2) return <Award className="h-5 w-5 text-gray-400" />;
-    if (rank === 3) return <Award className="h-5 w-5 text-warning" />;
+    if (rank === 3) return <Award className="h-5 w-5 text-warning-strong" />;
     return <Star className="h-5 w-5 text-muted-foreground" />;
   };
 

@@ -120,7 +120,7 @@ const DailyQuestsComponent = () => {
           <Progress
             aria-label="Progresso das missões do dia"
             value={dailyMissions.length > 0 ? (completedCount / dailyMissions.length) * 100 : 0}
-            className="h-2 bg-black/40 ring-1 ring-border"
+            className="h-2"
           />
         </div>
 
@@ -128,15 +128,15 @@ const DailyQuestsComponent = () => {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 p-3 rounded-2xl bg-success/10 border border-success/40 flex items-center justify-between group cursor-pointer"
+            className="mt-4 p-3 rounded-2xl bg-success/10 border border-success/40 flex items-center justify-between gap-3 flex-wrap"
           >
             <div className="flex items-center gap-3">
-              <Sparkles className="w-4 h-4 text-success animate-pulse" />
-              <span className="text-caption font-black text-success uppercase tracking-widest">
-                {claimableCount} Rewards Available
+              <Sparkles className="w-4 h-4 text-success animate-pulse" aria-hidden />
+              <span className="text-caption font-semibold text-foreground">
+                {claimableCount === 1 ? "1 recompensa esperando" : `${claimableCount} recompensas esperando`}
               </span>
             </div>
-            <div className="text-caption font-black text-success/60 tracking-tighter italic group-hover:translate-x-1 transition-transform">PROCEED_TO_COORDINATES {" >>"}</div>
+            <span className="text-caption font-semibold text-success-strong">Coletar abaixo ↓</span>
           </motion.div>
         )}
       </div>
@@ -144,9 +144,10 @@ const DailyQuestsComponent = () => {
       <div className="flex-1 overflow-y-auto custom-scrollbar p-2">
         <div className="space-y-1">
           {dailyMissions.length === 0 ? (
-            <div className="py-12 flex flex-col items-center justify-center opacity-30">
-              <Target className="w-12 h-12 mb-4" />
-              <p className="text-caption font-black uppercase tracking-widest">NO_OBJECTIVES_IN_SECTOR</p>
+            <div className="py-12 flex flex-col items-center justify-center text-center">
+              <Target className="w-12 h-12 mb-4 text-muted-foreground" aria-hidden />
+              <p className="text-caption font-semibold text-muted-foreground">Nenhuma missão diária ativa</p>
+              <p className="text-caption text-muted-foreground">Novas missões aparecem na virada do dia.</p>
             </div>
           ) : (
             dailyMissions.map((mission, i) => {
@@ -171,7 +172,7 @@ const DailyQuestsComponent = () => {
                 >
                   <div className="flex items-start gap-4">
                     <div className={cn(
-                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-black/40 border border-border shadow-inner transition-transform group-hover:scale-110",
+                      "w-10 h-10 rounded-xl flex items-center justify-center text-xl bg-muted border border-border shadow-inner transition-transform group-hover:scale-110",
                       isCompleted && !isClaimed && "animate-bounce"
                     )}>
                       {mission.icon}
@@ -180,15 +181,15 @@ const DailyQuestsComponent = () => {
                     <div className="flex-1 min-w-0 space-y-1.5">
                       <div className="flex items-center justify-between">
                         <h4 className={cn(
-                          "font-black text-caption uppercase tracking-widest truncate",
+                          "text-sm font-semibold truncate",
                           isClaimed ? "text-muted-foreground" : "text-foreground"
                         )}>
                           {mission.title}
                         </h4>
                         <div className="flex items-center gap-2">
-                          <span className="text-caption font-black text-primary italic">+{mission.xp_reward}XP</span>
+                          <span className="text-caption font-semibold text-primary">+{mission.xp_reward} XP</span>
                           {mission.coin_reward > 0 && (
-                            <span className="inline-flex items-center gap-0.5 text-caption font-black text-muted-foreground italic">
+                            <span className="inline-flex items-center gap-0.5 text-caption font-semibold text-muted-foreground">
                               <Coins className="h-3 w-3" aria-hidden />
                               {mission.coin_reward}
                             </span>
@@ -197,19 +198,15 @@ const DailyQuestsComponent = () => {
                       </div>
 
                       {!isClaimed ? (
-                        <div className="relative h-1 w-full bg-muted rounded-full overflow-hidden">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${progressPercent}%` }}
-                            className={cn(
-                              "h-full rounded-full",
-                              isCompleted ? "bg-success/10 shadow-glow-success" : "bg-primary shadow-glow-primary"
-                            )}
-                          />
-                        </div>
+                        <Progress
+                          aria-label={`Progresso de ${mission.title}`}
+                          value={progressPercent}
+                          valueText={`${currentValue} de ${mission.target_value}`}
+                          className="h-1"
+                        />
                       ) : (
-                        <div className="flex items-center gap-1.5 text-caption font-black text-success/60 uppercase tracking-tighter">
-                          <CheckCircle2 className="w-3 h-3" /> OBJECTIVE_SECURED
+                        <div className="flex items-center gap-1.5 text-caption font-semibold text-success-strong">
+                          <CheckCircle2 className="w-3 h-3" aria-hidden /> Objetivo concluído
                         </div>
                       )}
                     </div>
@@ -220,9 +217,9 @@ const DailyQuestsComponent = () => {
                         whileTap={{ scale: 0.95 }}
                         onClick={() => handleClaim(mission)}
                         disabled={claimingIds.has(mission.progress.id)}
-                        className="shrink-0 h-8 px-4 rounded-xl bg-success/15 text-success-strong text-caption font-black uppercase tracking-widest shadow-glow-success"
+                        className="shrink-0 h-8 px-4 rounded-xl bg-success/15 text-success-strong text-caption font-semibold border border-success/40"
                       >
-                        {claimingIds.has(mission.progress.id) ? "..." : "COLLECT"}
+                        {claimingIds.has(mission.progress.id) ? "Coletando…" : "Resgatar"}
                       </motion.button>
                     )}
                   </div>
@@ -236,17 +233,17 @@ const DailyQuestsComponent = () => {
       {/* O rodape mostrava "ACTIVE_OPS_STREAK: 7D" e "V4.0_DELTA" fixos: uma
           sequencia de 7 dias que nao vinha de lugar nenhum. Agora sai do perfil
           e do progresso real das missoes do dia. */}
-      <div className="p-4 bg-black/20 border-t border-border flex items-center justify-between">
+      <div className="p-4 bg-muted/60 border-t border-border flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Flame className="w-3 h-3 text-warning" />
-          <span className="text-caption font-black uppercase tracking-widest text-muted-foreground">
-            {profile ? `SEQUENCIA: ${profile.streak ?? 0}D` : "SEQUENCIA: —"}
+          <Flame className="w-3 h-3 text-warning-strong" aria-hidden />
+          <span className="text-caption font-semibold text-muted-foreground">
+            {profile ? `Sequência: ${profile.streak ?? 0} dias` : "Sequência: —"}
           </span>
         </div>
-        <span className="text-caption font-black text-primary tracking-tighter italic">
+        <span className="text-caption font-semibold text-primary">
           {dailyMissions.length > 0
-            ? `${completedCount}/${dailyMissions.length} DO DIA`
-            : "SEM MISSOES"}
+            ? `${completedCount} de ${dailyMissions.length} concluídas hoje`
+            : "Sem missões hoje"}
         </span>
       </div>
     </motion.div>

@@ -266,7 +266,7 @@ export function WeeklyPerformanceComparison() {
       previous: previousWeek.maxComboMultiplier,
       format: (v: number) => `${v.toFixed(1)}x`,
       color: "from-warning/10 to-destructive/10",
-      iconColor: "text-warning"
+      iconColor: "text-warning-strong"
     },
     {
       label: "Dias pontuais",

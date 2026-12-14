@@ -163,7 +163,7 @@ export function SecurityNotificationsToggle() {
               {/* Blocked IPs */}
               <div className="flex items-center justify-between py-2">
                 <div className="flex items-center gap-3">
-                  <AlertTriangle className="h-4 w-4 text-warning" />
+                  <AlertTriangle className="h-4 w-4 text-warning-strong" />
                   <div>
                     <p className="text-sm font-medium">IPs bloqueados</p>
                     <p className="text-xs text-muted-foreground">

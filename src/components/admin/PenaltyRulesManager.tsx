@@ -41,7 +41,7 @@ export const PenaltyRulesManager = () => {
 
   const penaltyTypeIcons: Record<string, React.ReactNode> = {
     late: <Clock className="h-4 w-4 text-warning-strong" />,
-    rework: <RotateCcw className="h-4 w-4 text-warning" />,
+    rework: <RotateCcw className="h-4 w-4 text-warning-strong" />,
     incomplete: <XCircle className="h-4 w-4 text-destructive" />,
     quality: <AlertTriangle className="h-4 w-4 text-purple-500" />
   };
