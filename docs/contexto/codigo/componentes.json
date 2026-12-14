@@ -4055,7 +4055,7 @@
     "MobileHidingHeader"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 76,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useIsMobile",
@@ -4063,7 +4063,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -4086,7 +4086,7 @@
     "MobilePageLayout"
    ],
    "export_default": "MobilePageLayout",
-   "linhas": 209,
+   "linhas": 212,
    "dominio": "components/mobile",
    "hooks_locais": [
     "useHapticFeedback",

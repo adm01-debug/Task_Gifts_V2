@@ -4880,7 +4880,7 @@
    "modulo": "components/mobile",
    "arquivos": 16,
    "testes": 0,
-   "linhas": 2099,
+   "linhas": 2106,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16763,7 +16763,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 596,
+   "testes": 597,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

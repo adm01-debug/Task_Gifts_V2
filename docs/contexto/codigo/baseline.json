@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ac6027f011d35f0da2074f33e9fd1c4998515bd",
+  "commit": "46dfecc899330659f68f42117a5b4a516d42d36a",
   "branch": "main",
-  "data_commit": "2026-12-14T15:01:06-03:00",
+  "data_commit": "2026-12-14T15:28:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "46dfecc",
+    "data": "2026-12-14",
+    "assunto": "feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)"
+   },
    {
     "sha": "4ac6027",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "f28d0ad",
     "data": "2026-12-13",
     "assunto": "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)"
-   },
-   {
-    "sha": "d899f45",
-    "data": "2026-12-13",
-    "assunto": "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)"
    }
   ],
-  "arquivos_mudados_7d": 794,
+  "arquivos_mudados_7d": 796,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
@@ -172,11 +172,11 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/engagement",
-    "mudancas": 25
+    "pasta": "src/components/mobile",
+    "mudancas": 27
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/engagement",
     "mudancas": 25
    },
    {
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/estado/02-componentes.md",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "arquivo": "docs/estado/03-hooks-services-lib.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/services/leaguesService.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -266,7 +262,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/services/missionsService.ts",
+    "arquivo": "src/services/leaguesService.ts",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/Goals.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2344,
-  "arquivos_codigo": 1798,
-  "linhas_codigo": 313816,
+  "arquivos_total": 2345,
+  "arquivos_codigo": 1799,
+  "linhas_codigo": 313934,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "tabelas": 249,
   "migrations": 382,
   "cron_jobs": 45,
-  "testes": 625,
+  "testes": 626,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 513,
-   "linhas": 90653
+   "linhas": 90660
   },
   "src/constants": {
    "arquivos": 1,
@@ -431,8 +431,8 @@
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 596,
-   "linhas": 74404
+   "arquivos": 597,
+   "linhas": 74515
   },
   "src/types": {
    "arquivos": 2,
@@ -570,7 +570,7 @@
   }
  ],
  "qualidade": {
-  "any": 1485,
+  "any": 1487,
   "console_log": 82,
   "ts_ignore": 0,
   "eslint_disable": 0,
