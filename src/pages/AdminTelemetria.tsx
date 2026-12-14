@@ -146,7 +146,7 @@ function AdminTelemetriaContent() {
     queryKey: ["query-telemetry", severityFilter, timeFilter, customStartDate?.toISOString(), customEndDate?.toISOString()],
     queryFn: async () => {
       let query = supabase
-        .from("query_telemetry" as any)
+        .from("query_telemetry")
         .select("*")
         .gte("created_at", threshold)
         .order("created_at", { ascending: false })
@@ -171,7 +171,7 @@ function AdminTelemetriaContent() {
   const handleCleanup = async () => {
     const cleanupThreshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const { error } = await supabase
-      .from("query_telemetry" as any)
+      .from("query_telemetry")
       .delete()
       .lt("created_at", cleanupThreshold);
     if (error) {

@@ -112,7 +112,6 @@ describe("campaignTeamHealth — casos base", () => {
   });
 
   it("tolera entradas nulas sem lançar", () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     expect(() => analyzeTeamHealth(null as any, null as any, null as any)).not.toThrow();
   });
 });

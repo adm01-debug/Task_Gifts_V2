@@ -188,7 +188,7 @@ export default function SocialFeedPage() {
             ) : (
               <div className="space-y-1">
                 <AnimatePresence mode="popLayout">
-                  {(filteredActivities as any[]).map((activity, index) => (
+                  {filteredActivities.map((activity, index) => (
                     <ItemDoFeed key={activity.id} activity={activity} index={index}>
                       {/* Timeline connector */}
                       {index < filteredActivities.length - 1 && (
@@ -210,7 +210,7 @@ export default function SocialFeedPage() {
                             animate={{ scale: 1 }}
                             transition={{ delay: 0.1, type: "spring" }}
                           >
-                             {activity.icon as any}
+                             {activity.icon}
                           </motion.div>
                         </div>
 
@@ -252,12 +252,12 @@ export default function SocialFeedPage() {
                         </div>
 
                         {/* XP badge */}
-                        {activity.metadata?.xp_amount && (
+                        {typeof activity.metadata?.xp_amount === "number" && (
                           <Badge
                             variant="outline"
                             className="shrink-0 text-warning-strong border-warning/40 bg-warning/10"
                           >
-                            +{activity.metadata.xp_amount as number} XP
+                            +{activity.metadata.xp_amount} XP
                           </Badge>
                         )}
                       </div>

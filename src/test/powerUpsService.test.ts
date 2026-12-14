@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any -- dublê do cliente Supabase: os operadores do builder são encadeados dinamicamente */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { powerUpService } from "@/services/powerUpService";
 
