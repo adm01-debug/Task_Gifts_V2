@@ -153,12 +153,15 @@ const Auth = () => {
         if (error) {
           const lr = await logFailedAttempt(error.message);
           if (error.message.includes("Invalid login credentials")) {
+            const restantes = tentativasRestantes(lr);
             const aviso = lr?.is_locked
               ? `Conta bloqueada por ${Math.ceil(lr.remaining_seconds / 60)} min.`
               : lr && lr.failed_attempts >= 3
-                ? (tentativasRestantes(lr) === null
+                ? (restantes === null
                     ? "Credenciais incorretas."
-                    : `Credenciais incorretas. ${tentativasRestantes(lr)} tentativa(s) restante(s).`)
+                    : restantes === 0
+                      ? "Credenciais incorretas. A próxima tentativa bloqueia a conta."
+                      : `Credenciais incorretas. ${restantes} tentativa(s) restante(s).`)
                 : "Email ou senha incorretos.";
             setErrors({ password: aviso });
             window.setTimeout(() => document.getElementById("auth-senha")?.focus(), 0);
