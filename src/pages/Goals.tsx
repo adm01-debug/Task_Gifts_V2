@@ -68,7 +68,7 @@ export default function Goals() {
               newKeyResult={newKeyResult}
               setNewKeyResult={setNewKeyResult}
               onAddKeyResult={(goalId) => createKeyResult({ goal_id: goalId, ...newKeyResult })}
-              onUpdateGoal={({ goalId, updates }) => updateGoal({ goalId, updates: updates as any })}
+              onUpdateGoal={({ goalId, updates }) => updateGoal({ goalId, updates })}
               onDeleteGoal={deleteGoal}
             />
           ))}

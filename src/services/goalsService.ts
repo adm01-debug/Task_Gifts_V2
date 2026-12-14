@@ -49,14 +49,14 @@ export interface GoalUpdate {
 
 export interface GoalInsert {
   title: string;
-  description?: string;
+  description?: string | null;
   goal_type?: 'personal' | 'team' | 'company';
   priority?: 'low' | 'medium' | 'high' | 'critical';
   status?: 'draft' | 'active' | 'completed' | 'cancelled';
   progress_percent?: number;
   start_date?: string;
-  due_date?: string;
-  department_id?: string;
+  due_date?: string | null;
+  department_id?: string | null;
   xp_reward?: number;
   coin_reward?: number;
 }

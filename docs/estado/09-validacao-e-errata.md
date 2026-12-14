@@ -874,7 +874,7 @@ outro agente parado nelas. As exceções estão na seção "Lacunas que permanec
 | 169/181 — teste contra `vite preview` | cumprida | `ci.yml:199` |
 | 171 — secret anon no CI | cumprida | `ci.yml:162,217,233` (`VITE_SUPABASE_PUBLISHABLE_KEY`) |
 | 173 — limites do `ci.yml` | cumprida | `concurrency:15`, `permissions:22`, `timeout-minutes:25` |
-| 174 — gate de lint | cumprida (teto alto) | `package.json:18` (`--max-warnings 1820`) — gate existe, teto herdado alto |
+| 174 — gate de lint | cumprida e reposicionada em 2026-12-15 | `package.json:18` (`eslint . --max-warnings 0`) + `eslint-suppressions.json` (baseline 288 violacoes em 161 arquivos) — o teto global de 1.807 saiu; ver nota abaixo |
 | 175 — typecheck dos testes | cumprida | `package.json:21` inclui `tsconfig.tests.json` |
 | 176 — deploy de edge após quality | cumprida | `deploy-edge-functions.yml:13,29-44` (`workflow_run` + job `aguardar-quality`) |
 | 179 — testes de hook/tela | cumprida | `src/hooks/__tests__/useAuth.test.tsx`, `useShop.test.tsx`; `src/pages/__tests__/Auth.test.tsx` |
@@ -1002,3 +1002,28 @@ O painel `AdminTelemetria.tsx:149` lia a tabela e existia cron de **limpeza**
 INSERT - o estado vazio permanente parecia ausencia de problemas. A PR #860 cria o produtor
 (`coleta_telemetria_de_queries`, lendo `pg_stat_statements`, cron de 6 em 6 horas) e reescreve o texto do
 estado vazio para nao afirmar saude sem base.
+
+### Teto global de warnings trocado por baseline por arquivo
+
+O gate de lint era um contador unico (`--max-warnings 1823`). O passivo chegou a **1.807** e qualquer
+warning nova — de qualquer arquivo, inclusive de PR de outro agente — estourava o teto e derrubava o job
+`quality`, parando a fila inteira sem apontar a linha culpada. Com 1.519 `any` explicitos, 1.508 deles em
+arquivos de teste, o numero tambem nao dizia nada sobre a qualidade do codigo de producao.
+
+Desde 2026-12-15:
+
+- todas as regras de lint valem `error` (nenhuma `warn`);
+- o passivo existente esta em `eslint-suppressions.json`, com contagem por arquivo e por regra
+  (**288 violacoes em 161 arquivos**: `set-state-in-effect` 83, `react-refresh/only-export-components` 85,
+  `purity` 39, `exhaustive-deps` 31, `refs` 15, `preserve-manual-memoization` 14, `no-useless-assignment` 10,
+  `immutability` 5, `static-components` 4, `use-memo` 1, `incompatible-library` 1);
+- `lint` = `eslint . --max-warnings 0`: violacao **nova** falha apontando `arquivo:linha`; passivo antigo nao
+  bloqueia PR alheia;
+- `@typescript-eslint/no-explicit-any` e `error` em `src/**` e desligado em `src/test/**`, `src/tests/**`,
+  `src/**/__tests__/**`, `src/stories/**` e `*.test/spec.*` — os 11 `any` que existiam em producao foram
+  tipados (`AttendanceCharts`, `Runbook`, `SocialFeed`, `Goals`, `AdminTelemetria`);
+- ao zerar um grupo, `bunx eslint . --prune-suppressions` encolhe a baseline; ela nunca cresce.
+
+Provado: `any` novo em `src/pages/Goals.tsx` derruba o lint na linha 1; violacao nova de
+`react-refresh/only-export-components` derruba em `ProfileKudosSection.tsx:367`; baseline restaurada devolve
+exit 0. Typecheck limpo, 603 arquivos / 5.584 testes verdes, build OK.

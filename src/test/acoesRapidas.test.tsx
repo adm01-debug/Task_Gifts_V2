@@ -7,7 +7,6 @@ vi.mock("@/hooks/useRBAC", () => ({ useRBAC: () => papel }));
 vi.mock("framer-motion", async () => {
   const real = await vi.importActual<typeof import("framer-motion")>("framer-motion");
   const criar = (tag: string) =>
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ({ children, variants, initial, animate, whileHover, whileTap, transition, ...props }: any) => {
       const Componente = real.motion[tag as "div"] as unknown as React.ComponentType<Record<string, unknown>>;
       return <Componente {...props}>{children}</Componente>;

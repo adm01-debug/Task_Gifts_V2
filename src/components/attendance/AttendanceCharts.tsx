@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Clock } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Cell } from "recharts";
+import type { TooltipValueType } from "recharts";
 
 interface WeeklyTrendItem { week: string; rate: number; punctual: number; total: number }
 interface CheckInTimeItem { day: string; time: number; displayTime: string; isPunctual: boolean }
@@ -48,7 +49,7 @@ export function AttendanceCharts({ weeklyTrendData, checkInTimesData, targetMinu
                 <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} domain={[420, 600]}
                   tickFormatter={(value) => { const h = Math.floor(value / 60); const m = value % 60; return `${h}:${m.toString().padStart(2, '0')}`; }} />
                 <Tooltip contentStyle={tooltipStyle}
-                  formatter={(_v: any, _n: any, props: any) => [props.payload?.displayTime || '', 'Horário']}
+                  formatter={(_v: TooltipValueType | undefined, _n: number | string | undefined, props: { payload?: CheckInTimeItem }) => [props.payload?.displayTime || '', 'Horário']}
                   labelFormatter={(label) => `Dia: ${label}`} />
                 {targetMinutes > 0 && (
                   <Line type="monotone" dataKey={() => targetMinutes} stroke="hsl(var(--destructive))" strokeDasharray="5 5" strokeWidth={2} dot={false} name="Limite" />

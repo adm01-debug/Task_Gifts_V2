@@ -159,13 +159,13 @@ export default function Runbook() {
   };
 
   const filtered = useMemo(
-    () => (phaseFilter === "all" ? timeline : timeline.filter((t: any) => t.phase === phaseFilter)),
+    () => (phaseFilter === "all" ? timeline : timeline.filter((t) => t.phase === phaseFilter)),
     [timeline, phaseFilter]
   );
 
   const exportCSV = () => {
     const rows = [["created_at", "phase", "step_index", "step_title", "notes", "alert_id"]];
-    filtered.forEach((t: any) => {
+    filtered.forEach((t) => {
       rows.push([
         new Date(t.created_at).toISOString(),
         t.phase,
@@ -294,7 +294,7 @@ export default function Runbook() {
             </div>
           ) : (
             <ol className="relative border-l-2 border-border pl-4 space-y-3">
-              {filtered.map((t: any) => (
+              {filtered.map((t) => (
                 <li key={t.id} className="relative">
                   <span className="absolute -left-[22px] top-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-background" />
                   <div className="flex flex-wrap items-center gap-2 text-xs">
