@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e49e4bcffd0142cb10d80bdceb321c8dae2ea12d",
+  "sha": "4047ba54abd9744765002a8afa648b41e6a20e51",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 00:21 UTC",
-  "files_total": 2341,
-  "code_files": 2201,
-  "code_lines": 369867
+  "generated_at": "2026-12-14 11:14 UTC",
+  "files_total": 2342,
+  "code_files": 2202,
+  "code_lines": 370112
  },
  "version": "1.3.2",
- "facts_hash": "39a14a5fb9d39281",
+ "facts_hash": "ed78d690a3abae2d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 896,
    ".tsx": 860,
-   ".sql": 409,
+   ".sql": 410,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -33632,6 +33632,49 @@
      "query_telemetry"
     ]
    },
+   "avancar_desafio_do_usuario": {
+    "args": "p_user uuid, p_type text, p_increment integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_linha public.user_challenges; v_xp integer := 0; v_coins integer := 0; v_antigo integer := 0; begin if p_user is null or p_type is null or coalesce(p_increment, 0) <= 0 then return jsonb_build_object('success', false, 'reason', 'parametros_invalidos'); end if; select * into v_linha from public.user_challenges uc where uc.user_id = p_user and uc.type = p_type and uc.is_active and uc.expires_at > now() and coalesce(uc.current, 0) < uc.target order by uc.created_at, uc.id limit 1; if v_linha.id is null then return jsonb_build_object('success', true, 'challenge', null, 'completed', false); end if; v_antigo := coalesce(v_linha.current, 0); update public.user_challenges set current = lea …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "user_challenges",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "tg_desafio_semanal": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid; v_type text := TG_ARGV[0]; v_col text := TG_ARGV[1]; begin begin v_user := nullif(to_jsonb(NEW) ->> v_col, '')::uuid; exception when others then return null; end; if v_user is null then return null; end if; perform public.avancar_desafio_do_usuario(v_user, v_type, 1); return null; end;",
+    "raises": [],
+    "tables": []
+   },
+   "tg_desafio_feedback": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid; begin select fr.from_user_id into v_user from public.feedback_requests fr where fr.id = NEW.request_id; if v_user is not null then perform public.avancar_desafio_do_usuario(v_user, 'feedback', 1); end if; return null; end;",
+    "raises": [],
+    "tables": [
+     "feedback_requests",
+     "v_user"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -39093,6 +39136,7 @@
    "supabase/migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql",
    "supabase/migrations/20261282000000_placar_do_quiz_no_servidor.sql",
    "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
+   "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -51001,6 +51045,70 @@
     "src": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "avancar_desafio_do_usuario",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "tg_desafio_semanal",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "tg_desafio_feedback",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "avancar_desafio_do_usuario",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -61534,8 +61642,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 378,
-   "lines": 51789,
+   "files": 379,
+   "lines": 52034,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -133049,6 +133157,49 @@
      "query_telemetry"
     ]
    },
+   "avancar_desafio_do_usuario": {
+    "args": "p_user uuid, p_type text, p_increment integer default 1",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_linha public.user_challenges; v_xp integer := 0; v_coins integer := 0; v_antigo integer := 0; begin if p_user is null or p_type is null or coalesce(p_increment, 0) <= 0 then return jsonb_build_object('success', false, 'reason', 'parametros_invalidos'); end if; select * into v_linha from public.user_challenges uc where uc.user_id = p_user and uc.type = p_type and uc.is_active and uc.expires_at > now() and coalesce(uc.current, 0) < uc.target order by uc.created_at, uc.id limit 1; if v_linha.id is null then return jsonb_build_object('success', true, 'challenge', null, 'completed', false); end if; v_antigo := coalesce(v_linha.current, 0); update public.user_challenges set current = lea …",
+    "raises": [],
+    "tables": [
+     "add_coins",
+     "add_xp",
+     "user_challenges",
+     "v_coins",
+     "v_linha",
+     "v_xp"
+    ]
+   },
+   "tg_desafio_semanal": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid; v_type text := TG_ARGV[0]; v_col text := TG_ARGV[1]; begin begin v_user := nullif(to_jsonb(NEW) ->> v_col, '')::uuid; exception when others then return null; end; if v_user is null then return null; end if; perform public.avancar_desafio_do_usuario(v_user, v_type, 1); return null; end;",
+    "raises": [],
+    "tables": []
+   },
+   "tg_desafio_feedback": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_user uuid; begin select fr.from_user_id into v_user from public.feedback_requests fr where fr.id = NEW.request_id; if v_user is not null then perform public.avancar_desafio_do_usuario(v_user, 'feedback', 1); end if; return null; end;",
+    "raises": [],
+    "tables": [
+     "feedback_requests",
+     "v_user"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -141153,7 +141304,8 @@
    "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
    "supabase/migrations/20261273000000_grant_badge_interno_fechado.sql",
    "supabase/migrations/20261274000000_error_budget_mede_automacao.sql",
-   "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql"
+   "supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql",
+   "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -141191,6 +141343,7 @@
    "auto_lock_prediction_markets",
    "auto_promote_expired_webhook_secrets",
    "auto_unblock_board_players",
+   "avancar_desafio_do_usuario",
    "award_campaign_team_split",
    "badge_hook_trail_enrollments",
    "badge_hook_user_seasonal_progress",
@@ -141445,6 +141598,8 @@
    "sync_bingo_card",
    "sync_department_war_headcount",
    "sync_trail_progress",
+   "tg_desafio_feedback",
+   "tg_desafio_semanal",
    "toggle_opinion_support",
    "tournament_place_winner",
    "tournament_propagate_byes",
@@ -153147,6 +153302,70 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "avancar_desafio_do_usuario",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "tg_desafio_semanal",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "tg_desafio_feedback",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "avancar_desafio_do_usuario",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "advance_challenge",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reset_weekly_challenges",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
    },
    {
     "kind": "grant",
@@ -204513,6 +204732,11 @@
    "path": "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql",
    "lines": 102
   },
+  "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql": {
+   "path": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+   "lines": 245,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -204630,10 +204854,20 @@
   }
  },
  "git": {
-  "sha": "e49e4bcffd0142cb10d80bdceb321c8dae2ea12d",
+  "sha": "4047ba54abd9744765002a8afa648b41e6a20e51",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "4047ba5",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(desafios): avanca desafio semanal no servidor por trigger",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+    ]
+   },
    {
     "sha": "e49e4bc",
     "date": "2026-12-13",
@@ -204989,26 +205223,12 @@
      "docs/estado/08-migrations.md",
      "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql"
     ]
-   },
-   {
-    "sha": "f023cee",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(edges): funcao nova em supabase/functions deixa de ficar trancada no bundle (#839)",
-    "files": [
-     "docs/estado/06-integracoes.md",
-     "src/lib/edgeAvailability.ts",
-     "src/test/edgeAvailability.test.ts",
-     "src/vite-env.d.ts",
-     "vite.config.ts",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    7
+    8
    ],
    [
     "docs/pendencias/15-backend-sem-ui.md",
@@ -205071,19 +205291,19 @@
     2
    ],
    [
-    "vitest.config.ts",
-    2
-   ],
-   [
     "src/components/admin/positions/TaskExecutionTab.tsx",
     2
    ],
    [
-    "src/vite-env.d.ts",
-    2
+    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+    1
    ],
    [
     "src/components/campaigns/CampaignImportErrorsDialog.tsx",
+    1
+   ],
+   [
+    "src/lib/exportReports.ts",
     1
    ]
   ]

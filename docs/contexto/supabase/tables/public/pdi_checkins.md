@@ -70,7 +70,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_desafio_pdi | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
 
 
 ## Grants

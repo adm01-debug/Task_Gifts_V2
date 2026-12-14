@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-14 11:15 UTC
+
+- **functions** adicionado (4): `public.avancar_desafio_do_usuario(p_user uuid, p_type text, p_increment integer)`, `public.penalidade_da_regra(p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid)`, `public.tg_desafio_feedback()`, `public.tg_desafio_semanal()`
+- **functions** alterado (7): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.advance_challenge(p_type text, p_increment integer)`, `public.apply_task_penalty(p_user_id uuid, p_task_score_id uuid, p_penalty_type text, p_xp_deducted integer, p_coins_deducted integer, p_reason text, p_applied_by uuid)`, `public.complete_task_score(p_task_score_id uuid, p_status task_completion_status)`, `public.has_role(_user_id uuid, _role app_role)`, `public.reset_weekly_challenges()`
+- **migrations** adicionado (3): `20261286000000_motor_de_penalidades`, `20261287000000_penalidade_manual_pelo_gestor`, `20261289000000_desafios_semanais_avancam_no_servidor`
+- **triggers** adicionado (10): `public.attendance_streaks.trg_desafio_checkin`, `public.attendance_streaks.trg_desafio_checkin_insert`, `public.attendance_streaks.trg_desafio_streak`, `public.attendance_streaks.trg_desafio_streak_insert`, `public.feedback_responses.trg_desafio_feedback`, `public.goal_updates.trg_desafio_goal`, `public.kudos.trg_desafio_kudos`, `public.module_progress.trg_desafio_learning`, `public.module_progress.trg_desafio_learning_insert`, `public.pdi_checkins.trg_desafio_pdi`
+
 ## 2026-12-13 21:28 UTC
 
 - **config: auth_config** alterado (1): `auth_config`

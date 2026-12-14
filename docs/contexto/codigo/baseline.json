@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e49e4bcffd0142cb10d80bdceb321c8dae2ea12d",
+  "commit": "4047ba54abd9744765002a8afa648b41e6a20e51",
   "branch": "main",
-  "data_commit": "2026-12-13T21:18:28-03:00",
+  "data_commit": "2026-12-14T08:07:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4047ba5",
+    "data": "2026-12-14",
+    "assunto": "feat(desafios): avanca desafio semanal no servidor por trigger"
+   },
    {
     "sha": "e49e4bc",
     "data": "2026-12-13",
@@ -126,14 +131,9 @@
     "sha": "d8b5ec2",
     "data": "2026-12-13",
     "assunto": "docs(estado): revalida Gamificacao, RH/Gestao e UI/Seguranca linha a linha (#849)"
-   },
-   {
-    "sha": "7b01be2",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): registra auditoria do RBAC, cores e metas do BI (#847)"
    }
   ],
-  "arquivos_mudados_7d": 2364,
+  "arquivos_mudados_7d": 2365,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "src/test/unit-legado",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2328,
+  "arquivos_total": 2329,
   "arquivos_codigo": 1786,
   "linhas_codigo": 312178,
   "rotas": 94,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 22,
   "tabelas": 247,
-  "migrations": 378,
+  "migrations": 379,
   "cron_jobs": 45,
   "testes": 617,
   "workflows": 7,

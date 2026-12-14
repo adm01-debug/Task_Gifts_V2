@@ -95,7 +95,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_desafio_feedback | AFTER | INSERT | ROW | enabled | public.tg_desafio_feedback |
 
 
 ## Grants

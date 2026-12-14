@@ -53716,12 +53716,17 @@
             {
               "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.advance_challenge",
+            "public.avancar_desafio_do_usuario",
             "public.claim_mission_reward",
             "public.claim_onboarding_step_reward",
             "public.sync_trail_progress",
@@ -53817,13 +53822,18 @@
             {
               "file": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.advance_challenge",
             "public.attendance_check_in",
+            "public.avancar_desafio_do_usuario",
             "public.claim_mission_reward",
             "public.claim_onboarding_step_reward",
             "public.complete_trail_module",
@@ -53969,7 +53979,7 @@
         ],
         "definition": null,
         "definition_sha": "5eb4e3aa477b6d01",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -54186,8 +54196,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4cd18eb76e2abc0a",
-        "execute_api_roles": "service_role",
+        "definition_sha": "997775504f2ee96f",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -54570,6 +54580,44 @@
         "name": "auto_unblock_board_players",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_user uuid, p_type text, p_increment integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tg_desafio_feedback",
+            "public.tg_desafio_semanal"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Avanca o primeiro desafio semanal ativo e incompleto do tipo e paga o premio pelo fato. Chamada pelos triggers de origem; nao e RPC de cliente.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b3d799f0c36ec4f9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "avancar_desafio_do_usuario",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56489,7 +56537,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "31262e7b4a800559",
+        "definition_sha": "8e26f85041dde52c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60926,6 +60974,7 @@
             "public.acknowledge_security_digest",
             "public.add_league_weekly_xp",
             "public.apply_campaign_import",
+            "public.apply_task_penalty",
             "public.auto_promote_expired_webhook_secrets",
             "public.bulk_enroll_campaign",
             "public.bulk_rotate_webhook_secrets",
@@ -62617,6 +62666,38 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_penalty_type text, p_xp_base integer, p_coins_base integer, p_user_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.complete_task_score"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "0c63563d8fc7a83e",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "penalidade_da_regra",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_auction_id uuid, p_amount integer, p_dedupe_key text",
         "callers": {
           "code": [
@@ -63902,7 +63983,7 @@
         ],
         "definition": null,
         "definition_sha": "47628c0f48fa348d",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -65591,6 +65672,88 @@
         "name": "sync_trail_progress",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.feedback_responses.trg_desafio_feedback"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "8987c395842282cd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tg_desafio_feedback",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+              "hits": 9
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.attendance_streaks.trg_desafio_checkin",
+            "public.attendance_streaks.trg_desafio_checkin_insert",
+            "public.attendance_streaks.trg_desafio_streak",
+            "public.attendance_streaks.trg_desafio_streak_insert",
+            "public.goal_updates.trg_desafio_goal",
+            "public.kudos.trg_desafio_kudos",
+            "public.module_progress.trg_desafio_learning",
+            "public.module_progress.trg_desafio_learning_insert",
+            "public.pdi_checkins.trg_desafio_pdi"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "abc625f8d8fcdf6c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tg_desafio_semanal",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -87697,6 +87860,24 @@
         "statements": 5,
         "statements_sha": "64fc36af655bbcf1",
         "version": "20261283000000"
+      },
+      {
+        "name": "motor_de_penalidades",
+        "statements": 5,
+        "statements_sha": "1e346afa92575cc1",
+        "version": "20261286000000"
+      },
+      {
+        "name": "penalidade_manual_pelo_gestor",
+        "statements": 5,
+        "statements_sha": "57b6110810b60f38",
+        "version": "20261287000000"
+      },
+      {
+        "name": "desafios_semanais_avancam_no_servidor",
+        "statements": 13,
+        "statements_sha": "243867d976b7f702",
+        "version": "20261289000000"
       }
     ],
     "policies": [
@@ -98293,6 +98474,50 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_desafio_checkin AFTER UPDATE ON attendance_streaks FOR EACH ROW WHEN (COALESCE(new.current_streak, 0) > COALESCE(old.current_streak, 0)) EXECUTE FUNCTION tg_desafio_semanal('checkin', 'user_id')",
+        "events": "UPDATE",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_checkin",
+        "schema": "public",
+        "status": "enabled",
+        "table": "attendance_streaks",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_checkin_insert AFTER INSERT ON attendance_streaks FOR EACH ROW WHEN (COALESCE(new.current_streak, 0) > 0) EXECUTE FUNCTION tg_desafio_semanal('checkin', 'user_id')",
+        "events": "INSERT",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_checkin_insert",
+        "schema": "public",
+        "status": "enabled",
+        "table": "attendance_streaks",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_streak AFTER UPDATE ON attendance_streaks FOR EACH ROW WHEN (COALESCE(new.current_streak, 0) > COALESCE(old.current_streak, 0)) EXECUTE FUNCTION tg_desafio_semanal('streak', 'user_id')",
+        "events": "UPDATE",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_streak",
+        "schema": "public",
+        "status": "enabled",
+        "table": "attendance_streaks",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_streak_insert AFTER INSERT ON attendance_streaks FOR EACH ROW WHEN (COALESCE(new.current_streak, 0) > 0) EXECUTE FUNCTION tg_desafio_semanal('streak', 'user_id')",
+        "events": "INSERT",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_streak_insert",
+        "schema": "public",
+        "status": "enabled",
+        "table": "attendance_streaks",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER auction_bids_updated_at BEFORE UPDATE ON auction_bids FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -98832,6 +99057,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_desafio_feedback AFTER INSERT ON feedback_responses FOR EACH ROW EXECUTE FUNCTION tg_desafio_feedback()",
+        "events": "INSERT",
+        "function": "public.tg_desafio_feedback",
+        "level": "ROW",
+        "name": "trg_desafio_feedback",
+        "schema": "public",
+        "status": "enabled",
+        "table": "feedback_responses",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER update_geo_blocking_rules_updated_at BEFORE UPDATE ON geo_blocking_rules FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -98852,6 +99088,17 @@
         "status": "enabled",
         "table": "goal_templates",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_goal AFTER INSERT ON goal_updates FOR EACH ROW EXECUTE FUNCTION tg_desafio_semanal('goal', 'user_id')",
+        "events": "INSERT",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_goal",
+        "schema": "public",
+        "status": "enabled",
+        "table": "goal_updates",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_goals_updated_at BEFORE UPDATE ON goals FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
@@ -98885,6 +99132,17 @@
         "status": "enabled",
         "table": "key_results",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_kudos AFTER INSERT ON kudos FOR EACH ROW EXECUTE FUNCTION tg_desafio_semanal('kudos', 'from_user_id')",
+        "events": "INSERT",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_kudos",
+        "schema": "public",
+        "status": "enabled",
+        "table": "kudos",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_war_hook_kudos AFTER INSERT ON kudos FOR EACH ROW EXECUTE FUNCTION war_hook_kudos()",
@@ -99052,6 +99310,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_desafio_learning AFTER UPDATE ON module_progress FOR EACH ROW WHEN (old.completed_at IS NULL AND new.completed_at IS NOT NULL) EXECUTE FUNCTION tg_desafio_semanal('learning', 'user_id')",
+        "events": "UPDATE",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_learning",
+        "schema": "public",
+        "status": "enabled",
+        "table": "module_progress",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_learning_insert AFTER INSERT ON module_progress FOR EACH ROW WHEN (new.completed_at IS NOT NULL) EXECUTE FUNCTION tg_desafio_semanal('learning', 'user_id')",
+        "events": "INSERT",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_learning_insert",
+        "schema": "public",
+        "status": "enabled",
+        "table": "module_progress",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_war_hook_module_progress AFTER INSERT OR UPDATE OF completed_at ON module_progress FOR EACH ROW EXECUTE FUNCTION war_hook_module_progress()",
         "events": "INSERT OR UPDATE",
         "function": "public.war_hook_module_progress",
@@ -99138,6 +99418,17 @@
         "status": "enabled",
         "table": "password_reset_requests",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_desafio_pdi AFTER INSERT ON pdi_checkins FOR EACH ROW EXECUTE FUNCTION tg_desafio_semanal('pdi', 'created_by')",
+        "events": "INSERT",
+        "function": "public.tg_desafio_semanal",
+        "level": "ROW",
+        "name": "trg_desafio_pdi",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pdi_checkins",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER update_penalty_rules_updated_at BEFORE UPDATE ON penalty_rules FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

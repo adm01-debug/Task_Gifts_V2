@@ -382,3 +382,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261281000000 | [leitura_de_ligas_e_rankings_so_logado](migrations/20261281000000_leitura_de_ligas_e_rankings_so_logado.sql) | 4 |
 | 20261282000000 | [placar_do_quiz_no_servidor](migrations/20261282000000_placar_do_quiz_no_servidor.sql) | 8 |
 | 20261283000000 | [coleta_de_telemetria_de_queries](migrations/20261283000000_coleta_de_telemetria_de_queries.sql) | 5 |
+| 20261286000000 | [motor_de_penalidades](migrations/20261286000000_motor_de_penalidades.sql) | 5 |
+| 20261287000000 | [penalidade_manual_pelo_gestor](migrations/20261287000000_penalidade_manual_pelo_gestor.sql) | 5 |
+| 20261289000000 | [desafios_semanais_avancam_no_servidor](migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql) | 13 |

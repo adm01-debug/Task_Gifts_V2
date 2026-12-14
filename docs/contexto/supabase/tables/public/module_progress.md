@@ -60,6 +60,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_desafio_learning | AFTER | UPDATE | ROW | enabled | public.tg_desafio_semanal |
+| trg_desafio_learning_insert | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
 | trg_war_hook_module_progress | AFTER | INSERT OR UPDATE | ROW | enabled | public.war_hook_module_progress |
 
 

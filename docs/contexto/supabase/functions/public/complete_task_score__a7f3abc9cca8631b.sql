@@ -10,6 +10,9 @@ DECLARE
   v_xp_earned INTEGER := 0;
   v_coins_earned INTEGER := 0;
   v_xp_penalty INTEGER := 0;
+  v_coins_penalty INTEGER := 0;
+  v_regra JSONB;
+  v_regra_nome TEXT;
   v_is_late BOOLEAN := false;
   v_late_hours INTEGER := 0;
   v_uid UUID := auth.uid();
@@ -21,12 +24,12 @@ BEGIN
     RETURN jsonb_build_object('success', false, 'error', 'Task not found');
   END IF;
 
-  -- Autorização: chamadas internas (cron/service_role, auth.uid() nulo) seguem livres.
+  -- Autorizacao: chamadas internas (cron/service_role, auth.uid() nulo) seguem livres.
   IF v_uid IS NOT NULL THEN
     v_privileged := public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager');
     IF NOT v_privileged THEN
       IF v_task.user_id IS DISTINCT FROM v_uid THEN
-        RAISE EXCEPTION 'Acesso negado: apenas gestores podem concluir tarefas de outros usuários'
+        RAISE EXCEPTION 'Acesso negado: apenas gestores podem concluir tarefas de outros usuarios'
           USING ERRCODE = '42501';
       END IF;
       IF p_status NOT IN ('on_time'::task_completion_status, 'late'::task_completion_status) THEN
@@ -34,7 +37,7 @@ BEGIN
           USING ERRCODE = '42501';
       END IF;
       IF v_task.status <> 'pending'::task_completion_status THEN
-        RAISE EXCEPTION 'Tarefa já finalizada' USING ERRCODE = '42501';
+        RAISE EXCEPTION 'Tarefa ja finalizada' USING ERRCODE = '42501';
       END IF;
     END IF;
   END IF;
@@ -48,7 +51,7 @@ BEGIN
     v_late_hours := EXTRACT(EPOCH FROM (now() - v_task.deadline_at)) / 3600;
   END IF;
 
-  -- Antifraude: colaborador não pode declarar "no prazo" após o prazo estourar.
+  -- Antifraude: colaborador nao pode declarar "no prazo" apos o prazo estourar.
   IF v_uid IS NOT NULL AND NOT COALESCE(v_privileged, true)
      AND v_is_late AND p_status = 'on_time'::task_completion_status THEN
     p_status := 'late'::task_completion_status;
@@ -88,6 +91,25 @@ BEGIN
     END IF;
   END IF;
 
+  -- Regra ativa de penalty_rules manda no valor da penalidade.
+  IF p_status <> 'on_time'::task_completion_status THEN
+    v_regra := public.penalidade_da_regra(
+      CASE p_status
+        WHEN 'late' THEN 'late'
+        WHEN 'rework' THEN 'rework'
+        WHEN 'rejected' THEN 'incomplete'
+      END,
+      COALESCE(NULLIF(v_template.xp_reward, 0), 50),
+      COALESCE(NULLIF(v_template.coin_reward, 0), 25),
+      v_task.user_id
+    );
+    IF COALESCE((v_regra ->> 'found')::BOOLEAN, false) THEN
+      v_xp_penalty := GREATEST(0, (v_regra ->> 'xp')::INTEGER);
+      v_coins_penalty := GREATEST(0, (v_regra ->> 'coins')::INTEGER);
+      v_regra_nome := v_regra ->> 'rule_name';
+    END IF;
+  END IF;
+
   UPDATE task_scores
   SET
     status = p_status,
@@ -103,20 +125,27 @@ BEGIN
   UPDATE profiles
   SET
     xp = GREATEST(0, xp + v_xp_earned - v_xp_penalty),
-    coins = coins + v_coins_earned,
+    coins = GREATEST(0, coins + v_coins_earned - v_coins_penalty),
     quests_completed = quests_completed + CASE WHEN p_status IN ('on_time', 'late') THEN 1 ELSE 0 END,
     updated_at = now()
   WHERE id = v_task.user_id;
 
-  IF v_xp_penalty > 0 THEN
-    INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, reason)
-    VALUES (v_task.user_id, p_task_score_id, p_status::TEXT, v_xp_penalty,
-            CASE
-              WHEN p_status = 'late' THEN 'Tarefa entregue com atraso de ' || v_late_hours || ' horas'
-              WHEN p_status = 'rework' THEN 'Tarefa devolvida para retrabalho'
-              WHEN p_status = 'rejected' THEN 'Tarefa rejeitada por qualidade insuficiente'
-              ELSE 'Penalidade aplicada'
-            END);
+  IF v_xp_penalty > 0 OR v_coins_penalty > 0 THEN
+    INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, coins_deducted, reason)
+    VALUES (
+      v_task.user_id,
+      p_task_score_id,
+      p_status::TEXT,
+      v_xp_penalty,
+      v_coins_penalty,
+      CASE
+        WHEN p_status = 'late' THEN 'Tarefa entregue com atraso de ' || v_late_hours || ' horas'
+        WHEN p_status = 'rework' THEN 'Tarefa devolvida para retrabalho'
+        WHEN p_status = 'rejected' THEN 'Tarefa rejeitada por qualidade insuficiente'
+        ELSE 'Penalidade aplicada'
+      END
+      || COALESCE(' (regra: ' || v_regra_nome || ')', '')
+    );
   END IF;
 
   RETURN jsonb_build_object(
@@ -125,6 +154,8 @@ BEGIN
     'xp_earned', v_xp_earned,
     'coins_earned', v_coins_earned,
     'xp_penalty', v_xp_penalty,
+    'coins_penalty', v_coins_penalty,
+    'penalty_rule', v_regra_nome,
     'is_late', v_is_late,
     'late_hours', v_late_hours
   );

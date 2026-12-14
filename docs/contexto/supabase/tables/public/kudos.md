@@ -82,6 +82,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| trg_desafio_kudos | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
 | trg_war_hook_kudos | AFTER | INSERT | ROW | enabled | public.war_hook_kudos |
 
 

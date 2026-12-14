@@ -71,6 +71,10 @@
 |---|---|---|---|---|---|
 | trg_boss_damage_attendance_streaks | AFTER | INSERT OR UPDATE | ROW | enabled | public.boss_hook_attendance_streaks |
 | trg_card_pack_attendance_streaks | AFTER | INSERT OR UPDATE | ROW | enabled | public.card_pack_hook_attendance_streaks |
+| trg_desafio_checkin | AFTER | UPDATE | ROW | enabled | public.tg_desafio_semanal |
+| trg_desafio_checkin_insert | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
+| trg_desafio_streak | AFTER | UPDATE | ROW | enabled | public.tg_desafio_semanal |
+| trg_desafio_streak_insert | AFTER | INSERT | ROW | enabled | public.tg_desafio_semanal |
 
 
 ## Grants

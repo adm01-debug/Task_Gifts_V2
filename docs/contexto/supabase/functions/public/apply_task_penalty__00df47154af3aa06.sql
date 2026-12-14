@@ -6,25 +6,40 @@ CREATE OR REPLACE FUNCTION public.apply_task_penalty(p_user_id uuid, p_task_scor
 AS $function$
 DECLARE
   v_penalty_id UUID;
+  v_uid UUID := auth.uid();
+  v_task_user UUID;
 BEGIN
-  -- Inserir registro de penalidade
+  IF v_uid IS NOT NULL AND NOT (public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'manager')) THEN
+    RAISE EXCEPTION 'Acesso negado: apenas gestores podem aplicar penalidades'
+      USING ERRCODE = '42501';
+  END IF;
+
+  IF p_task_score_id IS NOT NULL THEN
+    SELECT user_id INTO v_task_user FROM task_scores WHERE id = p_task_score_id;
+    IF v_task_user IS NOT NULL AND v_task_user IS DISTINCT FROM p_user_id THEN
+      RAISE EXCEPTION 'A tarefa informada pertence a outro colaborador'
+        USING ERRCODE = '42501';
+    END IF;
+  END IF;
+
   INSERT INTO task_penalties (user_id, task_score_id, penalty_type, xp_deducted, coins_deducted, reason, applied_by)
-  VALUES (p_user_id, p_task_score_id, p_penalty_type, p_xp_deducted, p_coins_deducted, p_reason, p_applied_by)
+  VALUES (p_user_id, p_task_score_id, p_penalty_type, GREATEST(0, p_xp_deducted), GREATEST(0, p_coins_deducted),
+          p_reason, COALESCE(v_uid, p_applied_by))
   RETURNING id INTO v_penalty_id;
-  
-  -- Deduzir do perfil (não deixar ficar negativo)
+
   UPDATE profiles
-  SET 
-    xp = GREATEST(0, xp - p_xp_deducted),
-    coins = GREATEST(0, coins - p_coins_deducted),
+  SET
+    xp = GREATEST(0, xp - GREATEST(0, p_xp_deducted)),
+    coins = GREATEST(0, coins - GREATEST(0, p_coins_deducted)),
     updated_at = now()
   WHERE id = p_user_id;
-  
-  -- Atualizar task_score
-  UPDATE task_scores
-  SET xp_penalty = xp_penalty + p_xp_deducted
-  WHERE id = p_task_score_id;
-  
+
+  IF p_task_score_id IS NOT NULL THEN
+    UPDATE task_scores
+    SET xp_penalty = xp_penalty + GREATEST(0, p_xp_deducted)
+    WHERE id = p_task_score_id;
+  END IF;
+
   RETURN v_penalty_id;
 END;
 $function$

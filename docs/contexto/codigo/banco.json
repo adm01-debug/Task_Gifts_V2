@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 378,
+ "migrations": 379,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -220,6 +220,7 @@
   "auto_lock_prediction_markets",
   "auto_promote_expired_webhook_secrets",
   "auto_unblock_board_players",
+  "avancar_desafio_do_usuario",
   "award_campaign_team_split",
   "badge_hook_trail_enrollments",
   "badge_hook_user_seasonal_progress",
@@ -489,6 +490,8 @@
   "sync_board_blocked_at",
   "sync_department_war_headcount",
   "sync_trail_progress",
+  "tg_desafio_feedback",
+  "tg_desafio_semanal",
   "toggle_opinion_support",
   "tournament_place_winner",
   "tournament_propagate_byes",
@@ -558,6 +561,34 @@
    "evento": "insert or update of current_streak",
    "tabela": "attendance_streaks",
    "funcao": "card_pack_hook_attendance_streaks"
+  },
+  {
+   "nome": "trg_desafio_checkin",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "attendance_streaks",
+   "funcao": "tg_desafio_semanal"
+  },
+  {
+   "nome": "trg_desafio_checkin_insert",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "attendance_streaks",
+   "funcao": "tg_desafio_semanal"
+  },
+  {
+   "nome": "trg_desafio_streak",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "attendance_streaks",
+   "funcao": "tg_desafio_semanal"
+  },
+  {
+   "nome": "trg_desafio_streak_insert",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "attendance_streaks",
+   "funcao": "tg_desafio_semanal"
   },
   {
    "nome": "trg_auction_bids_updated_at",
@@ -896,6 +927,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_desafio_feedback",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "feedback_responses",
+   "funcao": "tg_desafio_feedback"
+  },
+  {
    "nome": "update_geo_blocking_rules_updated_at",
    "quando": "before",
    "evento": "update",
@@ -908,6 +946,13 @@
    "evento": "update",
    "tabela": "goal_templates",
    "funcao": "set_goal_templates_updated_at"
+  },
+  {
+   "nome": "trg_desafio_goal",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "goal_updates",
+   "funcao": "tg_desafio_semanal"
   },
   {
    "nome": "update_goals_updated_at",
@@ -929,6 +974,13 @@
    "evento": "update",
    "tabela": "key_results",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_desafio_kudos",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "kudos",
+   "funcao": "tg_desafio_semanal"
   },
   {
    "nome": "trg_war_hook_kudos",
@@ -1029,6 +1081,20 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "trg_desafio_learning",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "module_progress",
+   "funcao": "tg_desafio_semanal"
+  },
+  {
+   "nome": "trg_desafio_learning_insert",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "module_progress",
+   "funcao": "tg_desafio_semanal"
+  },
+  {
    "nome": "trg_war_hook_module_progress",
    "quando": "after",
    "evento": "insert or update of completed_at",
@@ -1083,6 +1149,13 @@
    "evento": "update",
    "tabela": "password_reset_requests",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_desafio_pdi",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "pdi_checkins",
+   "funcao": "tg_desafio_semanal"
   },
   {
    "nome": "update_penalty_rules_updated_at",
@@ -3680,7 +3753,11 @@
    ],
    "triggers": [
     "trg_boss_damage_attendance_streaks",
-    "trg_card_pack_attendance_streaks"
+    "trg_card_pack_attendance_streaks",
+    "trg_desafio_checkin",
+    "trg_desafio_checkin_insert",
+    "trg_desafio_streak",
+    "trg_desafio_streak_insert"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -15087,7 +15164,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_desafio_feedback"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16040,7 +16119,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_desafio_goal"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -16729,6 +16810,7 @@
     "competency-alerts"
    ],
    "triggers": [
+    "trg_desafio_kudos",
     "trg_war_hook_kudos"
    ],
    "sem_rls": false,
@@ -19742,6 +19824,8 @@
     "trail-recommendations"
    ],
    "triggers": [
+    "trg_desafio_learning",
+    "trg_desafio_learning_insert",
     "trg_war_hook_module_progress"
    ],
    "sem_rls": false,
@@ -21967,7 +22051,9 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_desafio_pdi"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
