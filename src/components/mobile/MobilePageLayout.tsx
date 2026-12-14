@@ -8,6 +8,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollHeader } from "@/hooks/useScrollHeader";
 import { useSwipeBack } from "@/hooks/useSwipeBack";
 import { PullToRefresh } from "./PullToRefresh";
+import { MobileHidingHeader } from "./MobileHidingHeader";
 import { useHapticFeedback } from "@/hooks/useHaptics";
 import { useSmartBack } from "@/hooks/useNavigationHelpers";
 import { BackLink } from "@/components/navigation/BackLink";
@@ -113,15 +114,17 @@ export const MobilePageLayout = memo(function MobilePageLayout({
         />
       )}
 
-      {/* Sticky Header */}
-      <header
-        className={cn(
-          // fixed: a pagina pode renderizar MobileHeader (PageShell) e este cabecalho; sticky com offset do outro nao funciona.
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+      {/* Header fixo: esconde ao rolar para baixo e volta ao rolar para cima.
+          fixed (e nao sticky): a pagina pode renderizar MobileHeader (PageShell) e este
+          cabecalho; sticky com offset do outro nao funciona. */}
+      <MobileHidingHeader
+        position="fixed"
+        threshold={10}
+        surfaceClassName={cn(
           headerGradient || "bg-background/80 backdrop-blur-2xl border-b border-border/30 shadow-sm",
-          isScrolled && "shadow-md bg-background/95",
-          headerGradient && "text-white"
+          isScrolled && "shadow-md bg-background/95"
         )}
+        className={cn(headerGradient && "text-white")}
       >
         <div className="flex items-center justify-between h-16 px-4 gap-2">
           {/* Left: Back button */}
@@ -182,7 +185,7 @@ export const MobilePageLayout = memo(function MobilePageLayout({
             {headerActions}
           </div>
         </div>
-      </header>
+      </MobileHidingHeader>
 
       {/* Main Content with swipe transform and PullToRefresh */}
       <PullToRefresh onRefresh={handleRefresh}>

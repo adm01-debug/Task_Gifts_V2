@@ -890,15 +890,17 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 | `SwipeableCard.tsx` (187) | **só stories** | Componente completo, sem uso em produção | ⬛ |
 | `SwipeableListItem.tsx` (163) | **só stories** | Idem | ⬛ |
 | `GestureHandler.tsx` (206) | `TrailDependencyTree.tsx:14` | Pinch implementado (`:67-98`, handlers `:185-190`) e ligado ao zoom por gesto da árvore de dependências — PR #764 (`90317c08`) | ✅ |
-| `LazyImage.tsx` (156) | **NENHUM** | Órfão. Com `nativeLazy=true` (default) o IntersectionObserver é curto-circuitado (`:53-56`) — a lógica de observer é código morto no caminho padrão | ⬛ |
+| `LazyImage.tsx` (156) | **NENHUM** | Órfão. Com `nativeLazy=true` (default) o IntersectionObserver é curto-circuitado (`:53-56`). **Decisão 2026-12-14: superado, não ligar.** O alvo real é `RewardCard.tsx:117-127`, que já usa `loading="lazy" decoding="async" width/height` nativo (o browser decide; 64 cards em `Shop.tsx:406` sem custo de JS) | ⬛ |
 | `MobileSkeleton.tsx` (145) | **NENHUM** (6 presets exportados) | Órfão completo — `ui/skeleton.tsx` cobre o caso | ⬛ |
 | `SwipeablePage.tsx` (92) | **NENHUM** | Órfão; `MobilePageLayout` reimplementou o swipe-back inline (`:72-107`) | ⬛ |
-| `MobileHidingHeader.tsx` (71) | **NENHUM** | Órfão | ⬛ |
-| `MobileInput.tsx` (51) | **NENHUM** | Órfão | ⬛ |
+| `MobileHidingHeader.tsx` (88) | `MobilePageLayout.tsx:120` (`position="fixed"`) | **Ligado em 2026-12-14**: o cabeçalho do fluxo mobile esconde ao rolar para baixo e volta ao rolar para cima (`animate y: -100%`), sempre visível no topo da página. `position`/`surfaceClassName` foram adicionados para substituir o `<header>` inline do layout sem mudar fundo, borda ou gradiente das 20 telas. Guarda em `test/mobileHeaderEsconde261214.test.tsx` (3 casos, provado falhar contra o código anterior) | ✅ |
+| `MobileInput.tsx` (51) | **NENHUM** | Órfão. **Decisão 2026-12-14: superado.** Os campos de autenticação já setam `autoComplete` (`auth/AuthFormContent.tsx:120` `"name"`, `:134` `"email"`, `:147` `"current-password"`/`"new-password"`) e `ui/input.tsx` já traz `text-base` (anti-zoom iOS); a única lacuna é `inputMode`, que não muda teclado de senha | ⬛ |
 | `HapticWrapper.tsx` (68) | **NENHUM** | `withHapticFeedback` e `useHapticClick` sem nenhum consumidor | ⬛ |
 | `index.ts` (23) | ✅ 15 arquivos | Barrel real: `App.tsx:19`, `navigation/ScrollToTopFABDaRota.tsx:3` e 13 páginas importam `@/components/mobile` | ✅ |
 
-**Resumo mobile: 6 ✅ / 1 🟨 / 0 🟦 / 8 ⬛** (recontado em 2026-12-13: `GestureHandler` (206 l, pinch implementado e ligado na PR #764) e o barrel `index.ts` subiram a ✅; `MobilePageLayout` segue 🟨 pelo `window.location.reload()`; `SwipeableCard`/`SwipeableListItem` nunca saíram de ⬛ — só aparecem em barrel e stories). Órfãos somam **933 linhas** (`SwipeableCard` 187, `SwipeableListItem` 163, `LazyImage` 156, `MobileSkeleton` 145, `SwipeablePage` 92, `MobileHidingHeader` 71, `HapticWrapper` 68, `MobileInput` 51) — 46% do diretório.
+**Resumo mobile: 7 ✅ / 1 🟨 / 0 🟦 / 7 ⬛** (recontado em 2026-12-14: `MobileHidingHeader` subiu a ✅ ao ser ligado no `MobilePageLayout`; `GestureHandler` e o barrel `index.ts` subiram em 2026-12-13; `MobilePageLayout` segue 🟨 pelo `window.location.reload()`). Órfãos somam **862 linhas** (`SwipeableCard` 187, `SwipeableListItem` 163, `LazyImage` 156, `MobileSkeleton` 145, `SwipeablePage` 92, `HapticWrapper` 68, `MobileInput` 51) — 43% do diretório. **Nenhum arquivo foi apagado**: os 7 restantes têm decisão registrada na tabela.
+
+**Redundância provada (não apagar sem revisar esta nota):** `MobileSkeleton` — os 7 presets não têm consumidor e `ui/skeleton.tsx` exporta `SkeletonText`, `SkeletonAvatar`, `SkeletonCard`, `SkeletonStatCard`, `SkeletonTable`, `SkeletonList` e `SkeletonChart`; `HapticWrapper` — `useHaptics`/`useHapticFeedback` já tem 30 chamadores e `HapticWrapper` só reexporta o hook; `SwipeablePage` — `MobilePageLayout:73` usa `useSwipeBack` com `isSwiping`/`progress` (`:196-199`); `SwipeableCard`/`SwipeableListItem` — não existe swipe-action em lista no produto (`grep "onSwipe|swipeLeft" src` só acha o próprio `GestureHandler`).
 
 ### `effects/` (8 arquivos, 1.883 linhas)
 
