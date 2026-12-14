@@ -77,8 +77,8 @@ export function useCampaignTeams(campaignId: string | undefined) {
     mutationFn: (userId: string) =>
       campaignTeamsService.removeMember({ campaignId: campaignId!, userId }),
     onSuccess: () => {
+      // O aviso com Desfazer fica no painel (etapa 116): quem remove precisa poder voltar atras.
       invalidate();
-      toast({ title: "Colaborador removido da equipe" });
     },
     onError: failure("Erro ao remover colaborador"),
   });
