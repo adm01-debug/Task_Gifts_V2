@@ -163,7 +163,9 @@ export const successionService = {
       .from("positions")
       .select("*")
       .eq("id", positionId)
-      .single();
+      // Etapa 36 do PLANO-190: posicao inexistente e caso normal aqui (o
+      // retorno vazio logo abaixo e o contrato), nao erro do PostgREST.
+      .maybeSingle();
 
     if (!position) return [];
 
