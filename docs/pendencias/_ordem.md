@@ -51,8 +51,9 @@ inserido pelo cliente: provado ao vivo que um usuario nao-admin subiu o proprio 
    `{public}`). O front passou a ler o gabarito por `get_quiz_options_admin` e a
    `20261268000000` revoga o SELECT de tabela, reconcedendo so as 5 colunas da tela.
    Ver `docs/pendencias/09-gabarito-do-quiz-fechado.md`.
-10. **10-2fa-sem-enforcement-no-servidor** — IMPLEMENTADO na PR #827, aguardando aplicacao
-   em producao (DDL). A verificacao do codigo ja era server-side e fail-closed
+10. **10-2fa-sem-enforcement-no-servidor** — FECHADO e **aplicado em produção**
+   (`20261275000000` no ledger; aceite verificado em 2026-12-15). A verificacao do codigo ja era
+   server-side e fail-closed
    (`src/services/twoFactorService.ts:163` chama a RPC `two_factor_verify`); o que faltava era
    ligar a verificacao a sessao. A `20261275000000_two_factor_exige_sessao_verificada.sql`
    cria `two_factor_sessions` (RLS sem policy, so `SECURITY DEFINER` escreve), guarda por
