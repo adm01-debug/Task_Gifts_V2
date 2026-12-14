@@ -481,6 +481,35 @@ repositório; nenhuma etapa foi marcada por nome de commit ou de PR.
 `supabase/functions/`: **0 arquivos inválidos**; `grep -rlP '\xEF\xBF\xBD'` (caractere de substituição):
 **0 ocorrências**. Nenhuma string de UI corrompida por encoding.
 
+### PLANO-200 — Bloco 3 (histórico de navegação e breadcrumbs, etapas 29–50)
+
+Verificado por código em 2026-12-15, contra a main `b821942c`. Cada linha cita `arquivo:linha`.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 29 | Voltar à página original depois do login | `src/components/rbac/ProtectedRoute.tsx:109` manda para ``${redirectTo}?redirect=<caminho atual>``; `src/pages/Auth.tsx:100-101` e `:181,202,241` leem `destinoSeguro(...)` e navegam com `replace` |
+| 30 | Abas da Loja e do Admin na URL | `src/pages/Shop.tsx:142` (`useUrlState("aba", "shop", ABAS_LOJA)`) e `src/pages/LearningTrails.tsx:39` (`aba`); `AdminPanel.tsx:84` importa o mesmo hook |
+| 31 | Destino preservado no OAuth Google e no reset de senha | `src/pages/Auth.tsx:267-274` guarda `destinoSeguro(..., "")` antes de `signInWithOAuth` porque o OAuth volta para o origin sem `?redirect=`; login por passkey também navega para o destino (`:361`) |
+| 32 | Rolagem restaurada em containers internos | `src/hooks/useNavigationHelpers.ts:87,143` gravam o `scrollTop` do container rolável e `:194` restauram |
+| 33 | Contexto em vez de "Visualizando X" no celular | `PageShell.tsx:157` mostra `GlobalBreadcrumbs` no desktop; no celular o contexto vem do `MobileHeader` com "Voltar para {destino}" (`MobileHeader.tsx:66` + `BackLink.tsx:55`) e o selo "Visualizando {title}" foi removido (regressão em `src/test/cabecalhoMobile.test.ts:38`) |
+| 34 | Foco e anúncio de página a cada rota (a11y) | `src/lib/anuncioDeRota.ts` — região viva `role="status"` persistente, alimentada por `PageShell`, `SEOHead` e `BreadcrumbLabel` |
+| 35 | `replace` em trocas de estado da mesma tela | `src/hooks/useUrlState.ts:32` e `:61` — `setSearchParams(proximos, { replace: true })` nas abas e na paginação |
+| 36 | Gesto de borda sem concorrer com carrossel nem com o navegador | `src/hooks/useSwipeBack.ts:65` só inicia com `clientX <= edgeWidth` (30 px) e `:86` cancela quando o movimento é vertical (rolagem/carrossel); dono único do gesto em `src/test/swipeVoltarUnicoDono.test.tsx` |
+| 37 | Rolagem ao topo em navegação nova, restaurada só no Voltar | `useNavigationHelpers.ts:168-172` zera `window` e o container quando o tipo não é `POP`; `:181,192` restauram no POP |
+| 38 | Filtro de categoria da Loja e busca de logs na URL | `Shop.tsx:139` (`categoria`); `src/pages/AuditLogs.tsx:43-48` — `acao`, `usuario`, `q`, `de`, `ate`, e `:115` paginação por `usePaginaUrl` |
+| 39 | Módulo/lição ativo na URL e Voltar fecha o visualizador | teste `src/test/trailModuloNaUrl.test.tsx` + `ModuleViewer` fechando por `onClose` (`:846`) e com o Voltar do overlay |
+| 40 | Aviso de alterações não salvas na navegação interna | `src/contexts/NavigationGuardContext.tsx` + `src/hooks/useNavigationGuard.ts`, consumidos por `App.tsx`, `QuestBuilder.tsx` e `BackLink.tsx` |
+| 41 | Modal/gaveta fecha com o Voltar do celular | `useOverlayHistory` montado em `ui/dialog.tsx:32`, `ui/drawer.tsx:24`, `ui/alert-dialog.tsx`, `ui/sheet.tsx` |
+| 42 | Paginação e ordenação na URL | `src/hooks/useUrlState.ts:44,61` (`usePaginaUrl` + `paginar`, com `replace` e validação de página); uso em `AuditLogs.tsx:15,115` |
+| 43 | Título da aba único por rota | `src/hooks/useRouteTitle.ts:13,34` escreve `document.title` a partir de `src/lib/pageTitle.ts`; `anuncioDeRota.ts:47` reaproveita o título já escrito |
+| 44 | Notificação abre o destino com push/deep link | `public/push-handlers.js:24` (`notificationclick`) e `src/services/pushSubscriptionService.ts:398` (`url` no broadcast); guarda em `src/test/pushServiceWorker.test.ts:26` |
+| 45 | Busca global leva ao resultado certo | `src/components/GlobalSearch.tsx:112-120` mapeia tipo→rota (`/trails/:id`, `/manager?quest=`, `/profile?user=`) e `:132-137` usa `rotaDasTrilhas`/`/loja`/`/conquistas` |
+| 46 | Acesso negado e 404 com caminho de recuperação | `src/components/rbac/ProtectedRoute.tsx:157` (`title="Acesso negado"` com ação de voltar em `:172`) e `src/pages/NotFound.tsx:21,60` |
+| 47 | Link compartilhável de qualquer tela | `src/components/navigation/CopiarLink.tsx`, renderizado em `PageShell.tsx:208`; teste `src/test/copiarLinkTela.test.tsx` |
+| 48 | Mapa de rotas numa única fonte | `src/lib/routes.ts`, consumido por `GlobalSearch`, `MobileDrawer`, `ProtectedRoute`, `SEOHead`, `CommandPalette`, `destinosDaBusca`, `PageShell` e `GlobalBreadcrumbs` |
+| 49 | Item ativo correto na barra inferior e na sidebar | `src/components/mobile/MobileBottomNav.tsx:109,113,195` (`isActive` com correspondência de rota aninhada e `isMoreActive` para o menu "Mais") |
+| 50 | Transição respeita Voltar/Avançar e preferência de movimento | `src/components/navigation/PageTransition.tsx:81-86` (`deslocamento`/`voltando`, sem blur) e `src/components/accessibility/AccessibilityProvider.tsx:84,184` (`prefers-reduced-motion`) |
+
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -496,7 +525,7 @@ repositório; nenhuma etapa foi marcada por nome de commit ou de PR.
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Blocos 1 e 2 verificados** — etapas 1–9 (tabela acima, etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`) e 10–28 (tabela do Bloco 2 acima, arquivo:linha em cada etapa). Restam sem verificação linha a linha as etapas 29–200.
+PLANO-200: **Blocos 1, 2 e 3 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28 e 29–50, todas com `arquivo:linha` nas três tabelas acima. Restam sem verificação linha a linha as etapas 51–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 
