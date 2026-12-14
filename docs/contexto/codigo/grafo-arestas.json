@@ -461,6 +461,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/MobileHeader.tsx": [
+   "src/components/GlobalSearch.tsx",
    "src/components/MobileDrawer.tsx",
    "src/components/NotificationCenter.tsx",
    "src/components/mobile/MobileBottomNav.tsx",

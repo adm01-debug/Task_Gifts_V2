@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2c1e1ea6fb5ab80cf7d64f2740ef4ad85570d785",
+  "sha": "8cedcc189a64b985deb334685ff555f853abc2e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 16:40 UTC",
-  "files_total": 2354,
-  "code_files": 2214,
-  "code_lines": 372130
+  "generated_at": "2026-12-14 17:10 UTC",
+  "files_total": 2355,
+  "code_files": 2215,
+  "code_lines": 372246
  },
  "version": "1.3.2",
- "facts_hash": "ca7c245f449f1147",
+ "facts_hash": "36dae50318aa93af",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,7 +204,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 900,
-   ".tsx": 865,
+   ".tsx": 866,
    ".sql": 413,
    ".mjs": 28,
    ".py": 5,
@@ -53065,7 +53065,7 @@
      "registrar_meu_acesso",
      "unlock_achievement_secure"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -53100,7 +53100,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -53127,7 +53127,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -53140,7 +53140,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 71
+    "deps_count": 72
    },
    {
     "path": "",
@@ -53162,7 +53162,7 @@
      "two_factor_status",
      "two_factor_verify"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -53182,7 +53182,7 @@
      "increment_announcement_views",
      "registrar_meu_acesso"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -53201,7 +53201,7 @@
      "rotate_external_api_secret",
      "set_external_api_key_active"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -53257,7 +53257,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -53297,7 +53297,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -53337,7 +53337,7 @@
      "purchase_shop_reward",
      "registrar_meu_acesso"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -53389,7 +53389,7 @@
      "get_monthly_trends",
      "registrar_meu_acesso"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -53409,7 +53409,7 @@
      "registrar_meu_acesso",
      "sync_bingo_card"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -53442,7 +53442,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -53470,7 +53470,7 @@
      "save_board_trail",
      "unblock_board_players"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -53496,7 +53496,7 @@
      "run_boss_win_rate_alerts",
      "settle_boss_battle"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -53606,7 +53606,7 @@
      "registrar_meu_acesso",
      "respond_card_trade"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -53667,7 +53667,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -53702,7 +53702,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -53734,7 +53734,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -53766,7 +53766,7 @@
      "get_engagement_pillar_scores",
      "registrar_meu_acesso"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -53788,7 +53788,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -53824,7 +53824,7 @@
      "registrar_meu_acesso",
      "submit_engagement_answer"
     ],
-    "deps_count": 103
+    "deps_count": 104
    },
    {
     "path": "",
@@ -53860,7 +53860,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -53881,7 +53881,7 @@
      "registrar_meu_acesso",
      "submit_daily_wager"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -53919,7 +53919,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -53949,7 +53949,7 @@
      "settle_department_war",
      "sync_department_war_headcount"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -53984,7 +53984,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -54011,7 +54011,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -54037,7 +54037,7 @@
      "get_executive_metrics",
      "get_monthly_trends"
     ],
-    "deps_count": 88
+    "deps_count": 89
    },
    {
     "path": "",
@@ -54083,7 +54083,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -54113,7 +54113,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -54232,7 +54232,7 @@
     "rpc_transitive": [
      "add_league_weekly_xp"
     ],
-    "deps_count": 100
+    "deps_count": 101
    },
    {
     "path": "",
@@ -54300,7 +54300,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 125
+    "deps_count": 126
    },
    {
     "path": "",
@@ -54321,7 +54321,7 @@
      "registrar_meu_acesso",
      "start_lightning_round"
     ],
-    "deps_count": 90
+    "deps_count": 91
    },
    {
     "path": "",
@@ -54349,7 +54349,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -54377,7 +54377,7 @@
      "registrar_meu_acesso",
      "spin_lucky_wheel"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -54461,7 +54461,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 175
+    "deps_count": 176
    },
    {
     "path": "",
@@ -54484,7 +54484,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -54507,7 +54507,7 @@
      "registrar_meu_acesso",
      "start_memory_session"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -54547,7 +54547,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 114
+    "deps_count": 115
    },
    {
     "path": "",
@@ -54596,7 +54596,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -54626,7 +54626,7 @@
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -54669,7 +54669,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -54688,7 +54688,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -54723,7 +54723,7 @@
      "get_nr1_summary",
      "registrar_meu_acesso"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -54748,7 +54748,7 @@
      "set_opinion_status",
      "toggle_opinion_support"
     ],
-    "deps_count": 108
+    "deps_count": 109
    },
    {
     "path": "",
@@ -54789,7 +54789,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 107
+    "deps_count": 108
    },
    {
     "path": "",
@@ -54810,7 +54810,7 @@
      "rbac_set_user_roles",
      "registrar_meu_acesso"
     ],
-    "deps_count": 95
+    "deps_count": 96
    },
    {
     "path": "",
@@ -54870,7 +54870,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -54923,7 +54923,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -54975,7 +54975,7 @@
      "transition_prediction_market",
      "user_wants_in_app_notification"
     ],
-    "deps_count": 154
+    "deps_count": 155
    },
    {
     "path": "",
@@ -55064,7 +55064,7 @@
      "user_has_passkeys",
      "verify_certificate"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -55138,7 +55138,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -55173,7 +55173,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -55280,7 +55280,7 @@
      "registrar_meu_acesso",
      "reveal_scratch_card"
     ],
-    "deps_count": 89
+    "deps_count": 90
    },
    {
     "path": "",
@@ -55367,7 +55367,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -55392,7 +55392,7 @@
      "save_sequence_procedure",
      "submit_sequence_attempt"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -55435,7 +55435,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -55477,7 +55477,7 @@
      "review_purchase",
      "settle_duel"
     ],
-    "deps_count": 111
+    "deps_count": 112
    },
    {
     "path": "",
@@ -55498,7 +55498,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -55518,7 +55518,7 @@
     "rpc_transitive": [
      "registrar_meu_acesso"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -55540,7 +55540,7 @@
      "report_tournament_match",
      "start_tournament"
     ],
-    "deps_count": 92
+    "deps_count": 93
    },
    {
     "path": "",
@@ -55606,7 +55606,7 @@
      "unlock_achievement_secure",
      "verify_certificate"
     ],
-    "deps_count": 124
+    "deps_count": 125
    },
    {
     "path": "",
@@ -55634,7 +55634,7 @@
      "save_wager_question",
      "submit_daily_wager"
     ],
-    "deps_count": 117
+    "deps_count": 118
    },
    {
     "path": "",
@@ -55729,7 +55729,7 @@
      "registrar_meu_acesso",
      "settle_duel"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "/eventos/:eventId",
@@ -55813,7 +55813,7 @@
      "settle_duel",
      "unlock_achievement_secure"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "/reset-password",
@@ -60551,7 +60551,7 @@
   {
    "module": "src/components",
    "files": 513,
-   "lines": 90612,
+   "lines": 90627,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -60791,7 +60791,7 @@
   {
    "module": "src/hooks",
    "files": 160,
-   "lines": 18178,
+   "lines": 18180,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -61735,8 +61735,8 @@
   },
   {
    "module": "src/test",
-   "files": 593,
-   "lines": 74203,
+   "files": 594,
+   "lines": 74302,
    "tables": [
     "enps_responses",
     "kudos",
@@ -100623,6 +100623,18 @@
    {
     "file": "src/test/buscaMobileEstados172.test.tsx",
     "name": "nao consulta dados ate a busca ser aberta"
+   },
+   {
+    "file": "src/test/buscaNoHeaderMobile172.test.tsx",
+    "name": "busca na barra superior do celular (etapa 172)"
+   },
+   {
+    "file": "src/test/buscaNoHeaderMobile172.test.tsx",
+    "name": "mostra a lupa de 44px ao lado do sino e abre a busca"
+   },
+   {
+    "file": "src/test/buscaNoHeaderMobile172.test.tsx",
+    "name": "nao consulta trilhas, departamentos nem loja antes de abrir"
    },
    {
     "file": "src/test/buscaPorPapel179.test.tsx",
@@ -159659,7 +159671,7 @@
   },
   "src/components/MobileHeader.tsx": {
    "path": "src/components/MobileHeader.tsx",
-   "lines": 126,
+   "lines": 141,
    "exports": [
     "function MobileHeader"
    ]
@@ -168611,7 +168623,7 @@
   },
   "src/hooks/useDepartments.ts": {
    "path": "src/hooks/useDepartments.ts",
-   "lines": 126,
+   "lines": 127,
    "exports": [
     "const departmentKeys",
     "function useDepartments",
@@ -170765,7 +170777,7 @@
   },
   "src/hooks/useShop.ts": {
    "path": "src/hooks/useShop.ts",
-   "lines": 270,
+   "lines": 271,
    "exports": [
     "const shopKeys",
     "function useShopRewards",
@@ -190653,6 +190665,16 @@
     "nao consulta dados ate a busca ser aberta"
    ]
   },
+  "src/test/buscaNoHeaderMobile172.test.tsx": {
+   "path": "src/test/buscaNoHeaderMobile172.test.tsx",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "busca na barra superior do celular (etapa 172)",
+    "mostra a lupa de 44px ao lado do sino e abre a busca",
+    "nao consulta trilhas, departamentos nem loja antes de abrir"
+   ]
+  },
   "src/test/buscaPorPapel179.test.tsx": {
    "path": "src/test/buscaPorPapel179.test.tsx",
    "lines": 101,
@@ -198013,7 +198035,7 @@
   },
   "src/test/sinoMobileNotificacoes.test.tsx": {
    "path": "src/test/sinoMobileNotificacoes.test.tsx",
-   "lines": 145,
+   "lines": 147,
    "is_test": true,
    "routes": [
     {
@@ -206125,10 +206147,25 @@
   }
  },
  "git": {
-  "sha": "2c1e1ea6fb5ab80cf7d64f2740ef4ad85570d785",
+  "sha": "8cedcc189a64b985deb334685ff555f853abc2e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "8cedcc1",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)",
+    "files": [
+     "docs/estado/09-validacao-e-errata.md",
+     "src/components/GlobalSearch.tsx",
+     "src/components/MobileHeader.tsx",
+     "src/hooks/useDepartments.ts",
+     "src/hooks/useShop.ts",
+     "src/test/buscaNoHeaderMobile172.test.tsx",
+     "src/test/sinoMobileNotificacoes.test.tsx"
+    ]
+   },
    {
     "sha": "2c1e1ea",
     "date": "2026-12-14",
@@ -206590,17 +206627,6 @@
      "src/components/admin/telemetry/TelemetryTable.tsx",
      "supabase/migrations/20261283000000_coleta_de_telemetria_de_queries.sql"
     ]
-   },
-   {
-    "sha": "49cffaf",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): atualiza auditorias de branches e de PRs e registra a varredura de RLS (#861)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/11-auditoria-branches-remotas.md",
-     "docs/pendencias/14-auditoria-prs-fechadas-sem-merge.md"
-    ]
    }
   ],
   "hot_files": [
@@ -206618,10 +206644,6 @@
    ],
    [
     "src/components/admin/PositionsManager.tsx",
-    3
-   ],
-   [
-    "docs/pendencias/11-auditoria-branches-remotas.md",
     3
    ],
    [
@@ -206670,6 +206692,10 @@
    ],
    [
     "src/pages/Shop.tsx",
+    2
+   ],
+   [
+    "docs/pendencias/11-auditoria-branches-remotas.md",
     2
    ],
    [

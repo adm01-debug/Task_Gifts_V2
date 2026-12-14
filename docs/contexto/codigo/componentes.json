@@ -3494,7 +3494,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4247,7 +4247,7 @@
     "MobileHeader"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 141,
    "dominio": "components",
    "hooks_locais": [
     "useIsMobile"
