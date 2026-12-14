@@ -3,10 +3,11 @@
 - worktree: /home/joaquim_ataides/projetos/_worktrees/Task_Gifts_V2/zappmsg
 - branch: 
 - HEAD: 
-- capturado em: 2026-12-15
+- capturado em: 2026-12-15 (refresh 19:56)
 
 ## git status --porcelain
 ```
+ M .env.example
  M src/components/admin/AdminTabsList.tsx
  M src/pages/AdminPanel.tsx
  M supabase/config.toml

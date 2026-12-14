@@ -67,9 +67,17 @@ export interface ColaboradorComTelefone {
   phone: string | null;
 }
 
+// As tabelas do Zapp nascem nesta PR: o types.ts gerado ainda nao as conhece,
+// entao o cliente e tipado frouxo aqui e a conversao segue os tipos acima.
+type ClienteGenerico = {
+  from: (tabela: string) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
+};
+
+const banco = supabase as unknown as ClienteGenerico;
+
 export const zappMensagensService = {
   async listarMensagens(limite = 50): Promise<MensagemZapp[]> {
-    const { data, error } = await supabase
+    const { data, error } = await banco
       .from("zapp_mensagens")
       .select("*")
       .order("created_at", { ascending: false })
@@ -79,7 +87,7 @@ export const zappMensagensService = {
   },
 
   async listarGrupos(): Promise<GrupoTrabalho[]> {
-    const { data, error } = await supabase
+    const { data, error } = await banco
       .from("zapp_grupos_trabalho")
       .select("*")
       .order("nome");
@@ -95,13 +103,13 @@ export const zappMensagensService = {
   ): Promise<void> {
     const { id, ...campos } = grupo;
     const { error } = id
-      ? await supabase.from("zapp_grupos_trabalho").update(campos).eq("id", id)
-      : await supabase.from("zapp_grupos_trabalho").insert(campos);
+      ? await banco.from("zapp_grupos_trabalho").update(campos).eq("id", id)
+      : await banco.from("zapp_grupos_trabalho").insert(campos);
     if (error) throw error;
   },
 
   async excluirGrupo(id: string): Promise<void> {
-    const { error } = await supabase.from("zapp_grupos_trabalho").delete().eq("id", id);
+    const { error } = await banco.from("zapp_grupos_trabalho").delete().eq("id", id);
     if (error) throw error;
   },
 
