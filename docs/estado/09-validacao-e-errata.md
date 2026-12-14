@@ -510,6 +510,35 @@ Verificado por código em 2026-12-15, contra a main `b821942c`. Cada linha cita 
 | 49 | Item ativo correto na barra inferior e na sidebar | `src/components/mobile/MobileBottomNav.tsx:109,113,195` (`isActive` com correspondência de rota aninhada e `isMoreActive` para o menu "Mais") |
 | 50 | Transição respeita Voltar/Avançar e preferência de movimento | `src/components/navigation/PageTransition.tsx:81-86` (`deslocamento`/`voltando`, sem blur) e `src/components/accessibility/AccessibilityProvider.tsx:84,184` (`prefers-reduced-motion`) |
 
+### PLANO-200 — Bloco 4 (transição e carregamento, etapas 51–70)
+
+Verificado por código em 2026-12-15, contra a main `8cf29018`. Cada linha cita `arquivo:linha`.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 51 | Navegação em transição (tela anterior fica até o chunk chegar) | `src/App.tsx:453` — `createBrowserRouter(..., { future: { v7_startTransition: true, v7_relativeSplatPath: true } })`, com o porquê em `:451-452` |
+| 52 | Acabar com a transição dupla (App + PageShell) | `PageTransition` só existe em `src/App.tsx:238` (dentro do `RotasBase`, `:233-240`); `src/components/navigation/PageShell.tsx` não tem transição nem blur (`PageTransition.tsx:75-86` monta `deslocamento`/`voltando` sem `filter`) |
+| 53 | Sem `mode="wait"` e transição ≤150 ms | `src/App.tsx:252-254` (comentário: com `mode="wait"` a tela nova só montava depois da antiga sair); durações 0,1 s / 0,15 s em `PageTransition.tsx:81-86` |
+| 54 | `prefers-reduced-motion` nas animações do framer-motion | `src/components/accessibility/MotionProvider.tsx:16` — `<MotionConfig reducedMotion={... ? "always" : "user"}>` |
+| 55 | Fim do salto de layout do mobile (`useIsMobile` indefinido) | `src/hooks/use-mobile.tsx:12-16` — `telaEstreita()` lê `matchMedia` e `:18` inicializa o estado já com o valor (`useState<boolean>(telaEstreita)`), e `:38` idem no segundo hook |
+| 56 | Som/háptico só quando a ação conclui | `src/components/effects/AnimatedTrophyIndicator.tsx:41` (`playSound && rank >= 1 && rank <= 3`), háptico respeitando `hapticsEnabled` (`AccessibilityProvider.tsx:159`) |
+| 57 | Pull-to-refresh com sucesso e falha visíveis | `src/components/mobile/PullToRefresh.tsx:71` (`estado !== "idle"`), `:74` `aria-live="polite"`, `:89` "Atualizado agora" × "Falha ao atualizar" e `:90` a ação de tentar de novo |
+| 58 | Recuperar de falha de chunk com retry e tela específica | `src/lib/lazyWithRetry.ts:5,11,16` — detecta erro de chunk e recarrega **uma vez por aba**; `src/components/GlobalErrorBoundary.tsx:47,54` separa falha de chunk de bug real |
+| 59 | Cadeia única de loaders (auth → RBAC → chunk → hidratação) | `AppShellSkeleton` (`src/components/navigation/AppShellSkeleton.tsx:17-25`, com `role="status"` e formas `aria-hidden`) usado em `ProtectedRoute.tsx:95,101` (auth+RBAC num único `carregando`), no Suspense por rota (`App.tsx:168`) e no Suspense raiz (`App.tsx:418-421`); a cromia global saiu do Suspense (`App.tsx:388-396`) |
+| 60 | Barra de topo única, guiada por carregamento real | `grep TopLoadingBar src` só encontra `src/App.tsx:1,404` — uma única montagem; o fallback de rota avisa a barra (`App.tsx:146-155` via `useAvisarSuspensao`), sem timer próprio em `PageShell` |
+| 61 | PWA avisa antes de recarregar | `vite.config.ts:59` (`registerType: "prompt"`, com o motivo em `:55`) + `src/components/AtualizacaoDoApp.tsx:2,40-42` (`useRegisterSW`, `needRefresh`) e teste `src/test/atualizacaoDoApp.test.tsx` |
+| 62 | Pré-carregar chunks por intenção e em ociosidade | `src/components/MobileDrawer.tsx:210-212` e `src/components/mobile/MobileBottomNav.tsx:202-204` (`onPointerEnter`/`onFocus`/`onTouchStart`); ociosidade em `App.tsx:447` + `src/lib/routeChunks.ts:139-149`; não gasta dados em rede econômica (`:106-121`) |
+| 63 | Skeleton em vez de spinner de tela cheia | `src/App.tsx:155` e `:421` (`<AppShellSkeleton />` no fallback de rota e na raiz); `PageLoader` de tela cheia não é mais usado no fluxo de rota |
+| 64 | Botão com spinner, `aria-busy` e largura estável | `src/components/ui/button.tsx:52-53,88,93` (`loading`, `loadingText`, `useLarguraEstavel` mede o rótulo final) + `aria-busy` em `AuthFormContent.tsx:107`, `PowerUpsPanel.tsx:76`, `OrganizationSettings.tsx:146` |
+| 65 | Saldo e estoque refletidos no resgate, com rollback | `src/hooks/useShop.ts:81-82,120-121,165-196` invalidam `shopKeys.all`, `shopKeys.rewards()` e `profiles`; compra idempotente com `already_processed` (`src/services/shopService.ts:220-245`) sobre a RPC `purchase_shop_reward` |
+| 66 | Lista anterior visível durante filtro/paginação | `src/hooks/useAudit.ts:29,57,85` e `src/hooks/useShop.ts:1` — `placeholderData: keepPreviousData` |
+| 67 | Toasts unificados acima da barra inferior | `src/components/ui/sonner.tsx:11,15` — `Toaster` único com `position="top-center"`; a fachada Radix `hooks/use-toast` não existe mais (regressão em `src/test/avisoUnico.test.tsx:62-64`) |
+| 68 | Scroll restaurado só depois do conteúdo existir, num único hook | `src/hooks/useNavigationHelpers.ts:92` (`ESPERA_CONTEUDO_MS = 1000`), `:100` (`podeRolar`) e `:187-199` — re-tenta por `requestAnimationFrame` até dar para rolar |
+| 69 | Progresso determinado em operações longas | `src/components/campaigns/CampaignImportDialog.tsx:52` (`{ etapa, feitas, total }`), `:84-95,141-152` contagem por etapa, `:87-88` cancelamento e `:253` a `Progress` com valor |
+| 70 | Fallback atrasado (150 ms) com mínimo de 400 ms | `src/App.tsx:146-155` (`FallbackDaRota` + `IndicadorAtrasado`): nada aparece nos primeiros 150 ms e o esqueleto fica no mínimo 400 ms |
+
+**Lacuna encontrada e fechada depois desta tabela.** A etapa 59 pedia que o esqueleto carregasse `id="main-content"` (alvo dos Skip Links) — `AppShellSkeleton.tsx` não tinha; sem isso o "Ir para conteúdo principal" fica sem destino durante a carga. Corrigido em PR própria (`id="main-content"` + `tabIndex={-1}` no esqueleto), com teste em `src/test/skipLinksCincoRotas.test.tsx`.
+
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -525,7 +554,7 @@ Verificado por código em 2026-12-15, contra a main `b821942c`. Cada linha cita 
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Blocos 1, 2 e 3 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28 e 29–50, todas com `arquivo:linha` nas três tabelas acima. Restam sem verificação linha a linha as etapas 51–200.
+PLANO-200: **Blocos 1 a 4 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50 e 51–70, todas com `arquivo:linha` nas quatro tabelas acima. Restam sem verificação linha a linha as etapas 71–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 
