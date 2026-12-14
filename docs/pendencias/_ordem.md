@@ -361,3 +361,35 @@ desafio expirado **nao** avanca; e `authenticated`/`anon` sem EXECUTE nos tres u
 `service_role` com EXECUTE.
 
 Fica em PR aberta (DDL em producao = regra 8): precisa de autorizacao do dono para aplicar.
+
+## RPCs de servidor sem chamador: inventario (2026-12-14)
+
+Varredura das **128 funcoes de `public` com EXECUTE restrito a `service_role`**
+(`has_function_privilege('authenticated', oid, 'execute') = false`) cruzadas com
+`src/`, `supabase/functions/`, triggers vivos (`pg_trigger`) e `cron.job`.
+46 nao aparecem em `src/` nem em edge function. Desses:
+
+- **25 sao hooks de trigger** com trigger vivo (`war_hook_*`, `boss_hook_*`,
+  `card_pack_hook_*`, `handle_updated_at`, `update_updated_at_column` ×100,
+  `_two_factor_guarda_porta_de_valor` ×6, `direct_duels_guarda_cliente`, …) — funcionam.
+- **9 rodam por `cron.job`** (`coleta_telemetria_de_queries`, `expire_climate_surveys`,
+  `fechar_ciclo_ligas`, `send_climate_survey_reminders`, `send_engagement_reminders`,
+  `varrer_brute_force_e_bloquear`, …) — funcionam.
+- **12 sao helpers internos** chamados por outra funcao (`_totp_code`, `_totp_validate`,
+  `_base32_decode`, `_grant_badge_internal`, `_climate_recompute_pillar_scores`,
+  `_two_factor_*`) — funcionam.
+
+Sobraram **RPCs inertes** (nenhum chamador em nenhuma camada), todas restritas a
+`service_role`, ou seja **sem exposicao ao navegador**:
+
+| RPC | O que e | Situacao |
+| --- | --- | --- |
+| `search_all(text, int)` | busca full-text server-side em profiles, achievements, announcements e departments | nunca foi ligada; o `GlobalSearch.tsx` e busca de missoes com filtros, nao busca global de entidades. Ligar exige decisao de produto (quais entidades entram no resultado) |
+| `db_health_check()` | diagnostico de saude do banco | ferramenta de operacao, nao de tela |
+| `detect_long_running_queries(int)` | lista queries lentas | idem |
+| `exec_sql(text)` | executa SQL arbitrario | idem; restrito a `service_role`, nunca chamado — nao apagar sem decisao, mas nao e feature |
+| `increment_user_xp_coins(uuid, int, int)` | credito direto de XP/moedas da economia antiga | **superado** por `add_xp`/`add_coins` com conferencia de fato |
+
+Nenhuma dessas e trabalho de agente interrompido no meio de uma tela: nao existe
+componente, hook ou service apontando para elas. Ficam registradas aqui; ligar
+`search_all` e decisao de produto, nao correcao.
