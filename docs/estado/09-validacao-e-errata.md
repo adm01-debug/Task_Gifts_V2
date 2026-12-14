@@ -510,6 +510,67 @@ Verificado por código em 2026-12-15, contra a main `b821942c`. Cada linha cita 
 | 49 | Item ativo correto na barra inferior e na sidebar | `src/components/mobile/MobileBottomNav.tsx:109,113,195` (`isActive` com correspondência de rota aninhada e `isMoreActive` para o menu "Mais") |
 | 50 | Transição respeita Voltar/Avançar e preferência de movimento | `src/components/navigation/PageTransition.tsx:81-86` (`deslocamento`/`voltando`, sem blur) e `src/components/accessibility/AccessibilityProvider.tsx:84,184` (`prefers-reduced-motion`) |
 
+### PLANO-200 — Bloco 4 (transição e carregamento, etapas 51–70)
+
+Verificado por código em 2026-12-15, contra a main `8cf29018`. Cada linha cita `arquivo:linha`.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 51 | Navegação em transição (tela anterior fica até o chunk chegar) | `src/App.tsx:453` — `createBrowserRouter(..., { future: { v7_startTransition: true, v7_relativeSplatPath: true } })`, com o porquê em `:451-452` |
+| 52 | Acabar com a transição dupla (App + PageShell) | `PageTransition` só existe em `src/App.tsx:238` (dentro do `RotasBase`, `:233-240`); `src/components/navigation/PageShell.tsx` não tem transição nem blur (`PageTransition.tsx:75-86` monta `deslocamento`/`voltando` sem `filter`) |
+| 53 | Sem `mode="wait"` e transição ≤150 ms | `src/App.tsx:252-254` (comentário: com `mode="wait"` a tela nova só montava depois da antiga sair); durações 0,1 s / 0,15 s em `PageTransition.tsx:81-86` |
+| 54 | `prefers-reduced-motion` nas animações do framer-motion | `src/components/accessibility/MotionProvider.tsx:16` — `<MotionConfig reducedMotion={... ? "always" : "user"}>` |
+| 55 | Fim do salto de layout do mobile (`useIsMobile` indefinido) | `src/hooks/use-mobile.tsx:12-16` — `telaEstreita()` lê `matchMedia` e `:18` inicializa o estado já com o valor (`useState<boolean>(telaEstreita)`), e `:38` idem no segundo hook |
+| 56 | Som/háptico só quando a ação conclui | `src/components/effects/AnimatedTrophyIndicator.tsx:41` (`playSound && rank >= 1 && rank <= 3`), háptico respeitando `hapticsEnabled` (`AccessibilityProvider.tsx:159`) |
+| 57 | Pull-to-refresh com sucesso e falha visíveis | `src/components/mobile/PullToRefresh.tsx:71` (`estado !== "idle"`), `:74` `aria-live="polite"`, `:89` "Atualizado agora" × "Falha ao atualizar" e `:90` a ação de tentar de novo |
+| 58 | Recuperar de falha de chunk com retry e tela específica | `src/lib/lazyWithRetry.ts:5,11,16` — detecta erro de chunk e recarrega **uma vez por aba**; `src/components/GlobalErrorBoundary.tsx:47,54` separa falha de chunk de bug real |
+| 59 | Cadeia única de loaders (auth → RBAC → chunk → hidratação) | `AppShellSkeleton` (`src/components/navigation/AppShellSkeleton.tsx:17-25`, com `role="status"` e formas `aria-hidden`) usado em `ProtectedRoute.tsx:95,101` (auth+RBAC num único `carregando`), no Suspense por rota (`App.tsx:168`) e no Suspense raiz (`App.tsx:418-421`); a cromia global saiu do Suspense (`App.tsx:388-396`) |
+| 60 | Barra de topo única, guiada por carregamento real | `grep TopLoadingBar src` só encontra `src/App.tsx:1,404` — uma única montagem; o fallback de rota avisa a barra (`App.tsx:146-155` via `useAvisarSuspensao`), sem timer próprio em `PageShell` |
+| 61 | PWA avisa antes de recarregar | `vite.config.ts:59` (`registerType: "prompt"`, com o motivo em `:55`) + `src/components/AtualizacaoDoApp.tsx:2,40-42` (`useRegisterSW`, `needRefresh`) e teste `src/test/atualizacaoDoApp.test.tsx` |
+| 62 | Pré-carregar chunks por intenção e em ociosidade | `src/components/MobileDrawer.tsx:210-212` e `src/components/mobile/MobileBottomNav.tsx:202-204` (`onPointerEnter`/`onFocus`/`onTouchStart`); ociosidade em `App.tsx:447` + `src/lib/routeChunks.ts:139-149`; não gasta dados em rede econômica (`:106-121`) |
+| 63 | Skeleton em vez de spinner de tela cheia | `src/App.tsx:155` e `:421` (`<AppShellSkeleton />` no fallback de rota e na raiz); `PageLoader` de tela cheia não é mais usado no fluxo de rota |
+| 64 | Botão com spinner, `aria-busy` e largura estável | `src/components/ui/button.tsx:52-53,88,93` (`loading`, `loadingText`, `useLarguraEstavel` mede o rótulo final) + `aria-busy` em `AuthFormContent.tsx:107`, `PowerUpsPanel.tsx:76`, `OrganizationSettings.tsx:146` |
+| 65 | Saldo e estoque refletidos no resgate, com rollback | `src/hooks/useShop.ts:81-82,120-121,165-196` invalidam `shopKeys.all`, `shopKeys.rewards()` e `profiles`; compra idempotente com `already_processed` (`src/services/shopService.ts:220-245`) sobre a RPC `purchase_shop_reward` |
+| 66 | Lista anterior visível durante filtro/paginação | `src/hooks/useAudit.ts:29,57,85` e `src/hooks/useShop.ts:1` — `placeholderData: keepPreviousData` |
+| 67 | Toasts unificados acima da barra inferior | `src/components/ui/sonner.tsx:11,15` — `Toaster` único com `position="top-center"`; a fachada Radix `hooks/use-toast` não existe mais (regressão em `src/test/avisoUnico.test.tsx:62-64`) |
+| 68 | Scroll restaurado só depois do conteúdo existir, num único hook | `src/hooks/useNavigationHelpers.ts:92` (`ESPERA_CONTEUDO_MS = 1000`), `:100` (`podeRolar`) e `:187-199` — re-tenta por `requestAnimationFrame` até dar para rolar |
+| 69 | Progresso determinado em operações longas | `src/components/campaigns/CampaignImportDialog.tsx:52` (`{ etapa, feitas, total }`), `:84-95,141-152` contagem por etapa, `:87-88` cancelamento e `:253` a `Progress` com valor |
+| 70 | Fallback atrasado (150 ms) com mínimo de 400 ms | `src/App.tsx:146-155` (`FallbackDaRota` + `IndicadorAtrasado`): nada aparece nos primeiros 150 ms e o esqueleto fica no mínimo 400 ms |
+
+**Lacuna encontrada e fechada depois desta tabela.** A etapa 59 pedia que o esqueleto carregasse `id="main-content"` (alvo dos Skip Links) — `AppShellSkeleton.tsx` não tinha; sem isso o "Ir para conteúdo principal" fica sem destino durante a carga. Corrigido em PR própria (`id="main-content"` + `tabIndex={-1}` no esqueleto), com teste em `src/test/skipLinksCincoRotas.test.tsx`.
+
+### PLANO-200 — Bloco 5 (botões, textos e estados, etapas 71–90)
+
+Verificado por código em 2026-12-15, contra a main `8cf29018`. Cada linha cita `arquivo:linha`.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 71 | Desfazer na exclusão de template de meta | `src/components/admin/GoalsManager.tsx:208-225` — `handleDelete` tira o card do cache na hora, guarda a pendência e só executa no fim do prazo: `showUndoToast({ duration: 6000, onUndo })`; o rascunho anterior é restaurado no desfazer (`qc.setQueryData` com `anterior`) |
+| 72 | Fim da animação dupla (App + PageShell) | `src/components/navigation/PageShell.tsx:224` — comentário explícito "O App já envolve cada rota em PageTransition; embrulhar aqui de novo" e nenhum `motion.` na árvore do shell |
+| 73 | Botão de fechar único, 24px+, com nome acessível | `src/components/ui/close-button.tsx:20-38` — `aria-label={label}` (padrão "Fechar"), `size-8` no desktop e `before:-inset-1.5` (44px no toque), ícone `aria-hidden`; usado por `ui/dialog.tsx:77` e `ui/sheet.tsx:85` |
+| 74 | Som/háptico automático restrito | `src/components/ui/button.tsx:101-108` — háptico e som só com `haptic`/`sound` explícitos na prop; sem isso o clique não emite nada (antes tocava "erro" no Excluir) |
+| 75 | Números e datas sempre em pt-BR por helpers únicos | `src/lib/format.ts:13` (`formatNumber`), `:22` (`formatCoins`), `:28` (`formatCompacto`), `:54` (`formatDate`), `:72` (`formatRelative`) |
+| 76 | Dialog com altura máxima e rolagem interna | `src/components/ui/dialog.tsx:70` (`max-h-[calc(100dvh-2rem)]` + `flex-col overflow-hidden`) e `:81` (`min-h-0 flex-1 overflow-y-auto overscroll-contain`) |
+| 77 | Um único sistema de toast | `src/components/ui/sonner.tsx` + `src/test/avisoUnico.test.tsx:52` (Providers não importa mais `ui/toaster`) e `:62-64` (a fachada `hooks/use-toast` não existe) |
+| 78 | Sem título duplicado dentro do PageShell | `grep '<h1'` em `AdminPanel.tsx`, `ManagerDashboard.tsx` e `Attendance.tsx` retorna **0**; guarda em `src/test/tituloUnico.test.tsx` |
+| 79 | Fonte única de nomes de tela | `src/lib/routes.ts` alimenta menu, breadcrumb, busca e título; guarda em `src/test/fonteUnicaRotulos.test.ts:56`, com "Registro de Ponto" e "Loja de Recompensas" na lista de rótulos proibidos — `grep` desses dois no `src/` retorna **0** |
+| 80 | Um só `main` e foco movido na troca de rota | `src/components/navigation/PageShell.tsx:216` (`<main id="main-content" tabIndex={-1}>`); `PageTransition.tsx:29-40` move o foco para ele (pulando dialog e quem está digitando) e anuncia a rota; guarda em `src/test/mainUnicoPorTela.test.tsx` |
+| 81 | Nome acessível em todo botão só de ícone | `close-button.tsx:22`, `navigation/BackLink.tsx:100`, `BotaoAtualizar.tsx:56` ("Atualizar dados desta tela"), `CopiarLink.tsx:48` ("Copiar link desta tela"); lint `scripts/ci/check-botoes-icone.mjs` |
+| 82 | Botão Voltar padronizado | `src/components/navigation/BackLink.tsx:13-19,55` — usa `destinoRegistrado`/pai do manifesto de rotas, rótulo "Voltar para X" e variante `compacto`; renderizado pelo shell em `PageShell.tsx:154` (mobile) e `:164` (desktop) |
+| 83 | `EmptyState` em todas as listas vazias, aceitando link | `src/components/ui/empty-state.tsx:8-22,64` — ação aceita `to` (vira `Link`) além de `onClick`, com variantes `no-data`/`no-results`/`error`; 73 arquivos do `src/` já o importam |
+| 84 | Botão e página com estado de carregamento padrão | `src/components/ui/button.tsx:52-53,88,93` (`loading`, `loadingText`, largura reservada) e `AppShellSkeleton` como estado de página; guarda em `src/test/botaoCarregando.test.tsx` |
+| 85 | Vocabulário único de moeda e gamificação | `grep -rn 'Tokens\|Tesouro Acumulado\|| Gamify\|Gamify your work' src` retorna só o próprio teste (`src/test/vocabularioUnico.test.ts:18`), que é a guarda; glossário em `docs/agentes/regras-dominio.md` |
+| 86 | Guia de copy aplicado por lint | `scripts/ci/check-copy.mjs` existe e roda na CI local; `grep -rn 'Abortar\|SINCRONIZANDO' src` retorna **0** |
+| 87 | Fim do texto em px fixo | `grep -rn 'text-\[[0-9]*px\]' src/**/*.tsx` retorna **0**; escala em `src/styles/accessibility.css` (respeita o ajuste de fonte do sistema) |
+| 88 | Sem selo de notificação fixo | `grep -rn 'badge: [0-9]' src` retorna **0** — os contadores literais de `MobileDrawer.tsx:45,48` e `AppSidebar.tsx:125` foram removidos |
+| 89 | 404 e offline com a mesma estrutura e saída | `src/pages/NotFound.tsx:48,64-66` (foco no `<main id="main-content">` ao abrir, `BackLink` e rotas sugeridas) e `src/components/OfflineIndicator.tsx:56-57` (`role="alert"` + `aria-live="assertive"`) |
+| 90 | Botão primário só pela variante | 12 variantes semânticas + `tone` em `src/components/ui/button.tsx:15-31`; **resíduo:** `src/pages/Goals.tsx:137` ainda refazia o primário com `bg-white text-black` (corrigido na PR #888) |
+
+**Resíduos declarados, não silenciados** (medidos agora, fora do escopo de uma correção segura):
+
+1. **Altura de controle.** `Input` e `Select` são `h-10` (40px) — `src/components/ui/input.tsx:11`, `ui/select.tsx:20` — e o `Button` é `h-11 min-h-[44px]` (`button.tsx:30-31`), então em barra de filtros há degrau de 4px. Unificar exige token `--control-h` e revisão de ~200 telas densas; não foi feito para não mexer em layout sem revisão visual.
+2. **Variantes de marketing.** As 12 variantes continuam: `hero`/`glow`/`premium`/`glass`/`subtle` somam 57 usos explícitos. Enxugar para 5 + `tone` reescreveria essas 57 chamadas sem ganho funcional.
+3. **Slot `actions` no `PageShell`.** Hoje cada página põe a ação primária no próprio corpo; o shell não tem slot `actions`. É acréscimo de API, não defeito.
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -525,7 +586,7 @@ Verificado por código em 2026-12-15, contra a main `b821942c`. Cada linha cita 
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Blocos 1, 2 e 3 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28 e 29–50, todas com `arquivo:linha` nas três tabelas acima. Restam sem verificação linha a linha as etapas 51–200.
+PLANO-200: **Blocos 1 a 5 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70 e 71–90, todas com `arquivo:linha` nas cinco tabelas acima. Restam sem verificação linha a linha as etapas 91–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 
