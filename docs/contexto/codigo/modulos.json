@@ -12313,7 +12313,7 @@
    "modulo": "lib",
    "arquivos": 150,
    "testes": 0,
-   "linhas": 25637,
+   "linhas": 25638,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -13509,7 +13509,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28103,
+   "linhas": 28106,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",

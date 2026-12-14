@@ -8360,7 +8360,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 373,
+   "linhas": 376,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

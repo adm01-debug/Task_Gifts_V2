@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46dfecc899330659f68f42117a5b4a516d42d36a",
+  "commit": "e34be311b5c98d388604a7833f933e40baea5494",
   "branch": "main",
-  "data_commit": "2026-12-14T15:28:01-03:00",
+  "data_commit": "2026-12-14T15:51:00-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "e34be31",
+    "data": "2026-12-14",
+    "assunto": "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)"
+   },
    {
     "sha": "46dfecc",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "dfb7dfa",
     "data": "2026-12-13",
     "assunto": "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)"
-   },
-   {
-    "sha": "f28d0ad",
-    "data": "2026-12-13",
-    "assunto": "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)"
    }
   ],
-  "arquivos_mudados_7d": 796,
+  "arquivos_mudados_7d": 777,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -176,12 +176,12 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 25
    },
    {
-    "pasta": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 24
+    "pasta": "src/components/engagement",
+    "mudancas": 25
    },
    {
     "pasta": "src/components/campaigns",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/GlobalSearch.tsx",
     "mudancas": 7
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "docs/pendencias/15-backend-sem-ui.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 6
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2345,
   "arquivos_codigo": 1799,
-  "linhas_codigo": 313934,
+  "linhas_codigo": 313946,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/lib": {
    "arquivos": 151,
-   "linhas": 25734
+   "linhas": 25735
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -420,7 +420,7 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28290
+   "linhas": 28293
   },
   "src/services": {
    "arquivos": 113,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 597,
-   "linhas": 74515
+   "linhas": 74523
   },
   "src/types": {
    "arquivos": 2,

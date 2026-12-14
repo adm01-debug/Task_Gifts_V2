@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46dfecc899330659f68f42117a5b4a516d42d36a` (2026-12-14T15:28:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e34be311b5c98d388604a7833f933e40baea5494` (2026-12-14T15:51:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2345 |
 | arquivos_codigo | 1799 |
-| linhas_codigo | 313934 |
+| linhas_codigo | 313946 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -308,7 +308,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15064 nós · 39738 arestas · 1093 comunidades · grafo do commit `46dfecc8`
+- 15064 nós · 39738 arestas · 1093 comunidades · grafo do commit `e34be311`
 - comunidades maiores: lucide-react (340), button.tsx (311), CardContent (234), vitest (194), client.ts (190), badge.tsx (157), @testing-library/react (136), AdminPanel.tsx (134), useAuth (122), cn (119), react (116), App.tsx (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -317,7 +317,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/02-componentes.md (64)
 - docs/estado/03-hooks-services-lib.md (50)
 - docs/pendencias/_ordem.md (32)
-- docs/estado/09-validacao-e-errata.md (24)
+- docs/estado/09-validacao-e-errata.md (25)
 - src/integrations/supabase/types.ts (19)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
 - docs/estado/06-integracoes.md (11)
@@ -328,7 +328,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db-audit/migration-pendentes.json (9)
 - src/App.tsx (8)
 - src/components/admin/PositionsManager.tsx (8)
-- package.json (7)
+- src/components/GlobalSearch.tsx (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -401,6 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `e34be31` fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)
 - 2026-12-14 `46dfecc` feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)
 - 2026-12-14 `4ac6027` fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)
 - 2026-12-14 `13868cf` fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)
@@ -415,7 +416,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `5503c6f` chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)
 - 2026-12-14 `8b974c9` chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)
 - 2026-12-14 `0a9bbe8` chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)
-- 2026-12-14 `f79900a` fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

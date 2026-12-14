@@ -4087,11 +4087,11 @@
   {
    "arquivo": "src/test/regraDeNomeELimiteDeLogin.test.ts",
    "tipo": "unit",
-   "linhas": 31,
+   "linhas": 39,
    "testa": [
     "src/lib/authValidations.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/test/relatoriosSemNumerosInventados.test.ts",

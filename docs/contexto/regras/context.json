@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "46dfecc899330659f68f42117a5b4a516d42d36a",
+  "sha": "e34be311b5c98d388604a7833f933e40baea5494",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 18:40 UTC",
+  "generated_at": "2026-12-14 19:03 UTC",
   "files_total": 2358,
   "code_files": 2218,
-  "code_lines": 372494
+  "code_lines": 372506
  },
  "version": "1.3.2",
- "facts_hash": "8cb6e9cbf84ad318",
+ "facts_hash": "a476bd7d52dd086c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -61005,7 +61005,7 @@
   {
    "module": "src/lib",
    "files": 151,
-   "lines": 25734,
+   "lines": 25735,
    "tables": [
     "lucky_wheel_settings",
     "lucky_wheel_settings_audit",
@@ -61165,7 +61165,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28290,
+   "lines": 28293,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -61736,7 +61736,7 @@
   {
    "module": "src/test",
    "files": 597,
-   "lines": 74515,
+   "lines": 74523,
    "tables": [
     "enps_responses",
     "kudos",
@@ -72415,10 +72415,6 @@
    {
     "file": "src/lib/authValidations.ts",
     "text": "Password strength validation"
-   },
-   {
-    "file": "src/lib/authValidations.ts",
-    "text": "Limite de tentativas de login: espelha check_login_lockout"
    },
    {
     "file": "src/lib/bingoEngine.ts",
@@ -85471,7 +85467,7 @@
    {
     "file": "src/lib/authValidations.ts",
     "name": "MAX_TENTATIVAS_LOGIN",
-    "value": "10"
+    "value": "5"
    },
    {
     "file": "src/lib/authValidations.ts",
@@ -114883,6 +114879,10 @@
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
     "name": "usa o limite do banco e nunca mostra número negativo"
+   },
+   {
+    "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
+    "name": "o primeiro degrau de bloqueio e 5 falhas, como check_login_lockout em producao"
    },
    {
     "file": "src/test/regraDeNomeELimiteDeLogin.test.ts",
@@ -171707,7 +171707,7 @@
   },
   "src/lib/authValidations.ts": {
    "path": "src/lib/authValidations.ts",
-   "lines": 167,
+   "lines": 168,
    "exports": [
     "const passwordSchema",
     "const emailSchema",
@@ -171769,7 +171769,7 @@
    "params": [
     {
      "name": "MAX_TENTATIVAS_LOGIN",
-     "value": "10"
+     "value": "5"
     },
     {
      "name": "LEAKED_CACHE_MAX",
@@ -171777,8 +171777,7 @@
     }
    ],
    "rule_comments": [
-    "Password strength validation",
-    "Limite de tentativas de login: espelha check_login_lockout"
+    "Password strength validation"
    ],
    "temporal": [
     "const timeoutId = setTimeout(() => controller.abort(), 4000);"
@@ -177588,7 +177587,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 373,
+   "lines": 376,
    "exports": [
     "default Auth"
    ],
@@ -197222,7 +197221,7 @@
   },
   "src/test/regraDeNomeELimiteDeLogin.test.ts": {
    "path": "src/test/regraDeNomeELimiteDeLogin.test.ts",
-   "lines": 31,
+   "lines": 39,
    "is_test": true,
    "tests": [
     "nome de cadastro aceita nomes brasileiros reais",
@@ -197230,6 +197229,7 @@
     "recusa %s",
     "tentativas restantes do login",
     "usa o limite do banco e nunca mostra número negativo",
+    "o primeiro degrau de bloqueio e 5 falhas, como check_login_lockout em producao",
     "sem estado do banco não inventa contagem"
    ]
   },
@@ -206218,10 +206218,22 @@
   }
  },
  "git": {
-  "sha": "46dfecc899330659f68f42117a5b4a516d42d36a",
+  "sha": "e34be311b5c98d388604a7833f933e40baea5494",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "e34be31",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)",
+    "files": [
+     "docs/estado/09-validacao-e-errata.md",
+     "src/lib/authValidations.ts",
+     "src/pages/Auth.tsx",
+     "src/test/regraDeNomeELimiteDeLogin.test.ts"
+    ]
+   },
    {
     "sha": "46dfecc",
     "date": "2026-12-14",
@@ -206682,35 +206694,16 @@
      "src/test/errorBudgetAutomacao.test.tsx",
      "supabase/migrations/20261274000000_error_budget_mede_automacao.sql"
     ]
-   },
-   {
-    "sha": "555ce21",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(admin): liga os modelos de notificacao (7 modelos na tabela, nenhum leitor) (#850)",
-    "files": [
-     "docs/pendencias/15-backend-sem-ui.md",
-     "src/components/admin/AdminTabsList.tsx",
-     "src/components/admin/NotificationTemplatesAdmin.tsx",
-     "src/hooks/useNotificationTemplates.ts",
-     "src/pages/AdminPanel.tsx",
-     "src/services/notificationTemplatesService.ts",
-     "src/services/notificationsService.ts",
-     "src/test/adminLazyPorAba129.test.ts",
-     "src/test/barraAbasRolagemA23.test.tsx",
-     "src/test/notificationTemplatesLigados.test.ts",
-     "supabase/migrations/20261280000000_templates_de_notificacao_editaveis.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/_ordem.md",
+    "docs/estado/09-validacao-e-errata.md",
     9
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
-    8
+    "docs/pendencias/_ordem.md",
+    9
    ],
    [
     "scripts/db-audit/migration-pendentes.json",

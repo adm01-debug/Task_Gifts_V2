@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `46dfecc899` · branch `main` · 2026-12-14 18:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e34be311b5` · branch `main` · 2026-12-14 19:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3162,7 +3162,7 @@ _nenhum item encontrado_
 | `MAX_TITLE_LENGTH` | `120` | `src/lib/auctionAdmin.ts` |
 | `MAX_DESCRIPTION_LENGTH` | `800` | `src/lib/auctionAdmin.ts` |
 | `ENDING_SOON_MS` | `24` | `src/lib/auctionAdmin.ts` |
-| `MAX_TENTATIVAS_LOGIN` | `10` | `src/lib/authValidations.ts` |
+| `MAX_TENTATIVAS_LOGIN` | `5` | `src/lib/authValidations.ts` |
 | `LEAKED_CACHE_MAX` | `64` | `src/lib/authValidations.ts` |
 | `BINGO_SIZE` | `5` | `src/lib/bingoEngine.ts` |
 | `BINGO_FREE_POSITION` | `12` | `src/lib/bingoEngine.ts` |
@@ -4069,7 +4069,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6082 testes em 609 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6083 testes em 609 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4341,6 +4341,7 @@ _nenhum item encontrado_
 | `src/test/predictionOracle.simulation.test.ts` | 7 | ranking Oráculo — simulação massiva · preserva invariantes de pontuação, ordenação e elegibilidade · é indiferente à ordem de chegada dos aportes · não recompensa quem apenas copia o consenso … |
 | `src/test/progressoAcessivel.test.tsx` | 7 | Progress acessível (etapa 99) · repassa value ao Radix e expõe aria-valuenow · limita valor fora do intervalo entre 0 e 100 · sem valor fica indeterminado e não inventa número … |
 | `src/test/questBuilderDescarte.test.tsx` | 7 | QuestBuilder - alteracoes nao salvas · Voltar sem alteracao sai direto · Voltar com titulo digitado abre o dialogo e nao navega · Descartar navega para a origem … |
+| `src/test/regraDeNomeELimiteDeLogin.test.ts` | 7 | nome de cadastro aceita nomes brasileiros reais · aceita %s · recusa %s · tentativas restantes do login … |
 | `src/test/scratchCardOdds.simulation.test.ts` | 7 | Raspadinha — grade semeada · soma 100% de probabilidade e não tem prêmio inalcançável · não produz problemas bloqueantes de configuração · mapeia todos os rolls possíveis para um prêmio válido e contíguo … |
 | `src/test/telasDiarias177.test.tsx` | 7 | Telas diárias renderizam com dados vazios (etapa 177) · Checkins renderiza as seções de check-in mesmo sem dados · Leagues renderiza a página de ligas · Attendance renderiza registro de hoje e recentes … |
 | `src/test/useUnsavedChanges.test.tsx` | 7 | useUnsavedChanges · bloqueia beforeunload quando ha alteracoes nao salvas · nao bloqueia beforeunload quando o formulario esta limpo · remove o listener ao desmontar … |
@@ -4372,7 +4373,6 @@ _nenhum item encontrado_
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
 | `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
-| `src/test/mobileBottomNavHistorico.test.tsx` | 6 | MobileBottomNav - trocar de aba nao empilha historico · quatro abas seguidas e um Voltar terminam no Dashboard · a gaveta Mais e anunciada como dialogo modal e o Esc fecha · tocar na aba atual nao navega de novo … |
 | … +309 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -4556,7 +4556,6 @@ _nenhum item encontrado_
 | - cada participante recebe no máximo UMA notificação; | `src/lib/auctionAdmin.ts` |
 | - preferências desligadas suprimem a notificação, nunca o estorno; | `src/lib/auctionAdmin.ts` |
 | Password strength validation | `src/lib/authValidations.ts` |
-| Limite de tentativas de login: espelha check_login_lockout | `src/lib/authValidations.ts` |
 | * Espelha `sync_bingo_card`: credita apenas as linhas novas | `src/lib/bingoEngine.ts` |
 | * Invariantes de negócio (replicados na RPC `resolve_board_challenge`): | `src/lib/boardChallenge.ts` |
 | - a seção "Prioridades" repete apenas o subconjunto já classificado pelo | `src/lib/boardStatsPdf.ts` |
@@ -4734,4 +4733,5 @@ _nenhum item encontrado_
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
 | Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +199 linhas — lista completa em `context.json` | |
+| devolvendo apenas os inéditos. Espelha o `ON CONFLICT DO NOTHING` do banco. | `src/lib/warAutoHooks.ts` |
+| … +198 linhas — lista completa em `context.json` | |
