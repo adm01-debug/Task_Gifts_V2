@@ -633,6 +633,107 @@ Resíduos declarados (nenhum bloqueia o bloco):
 2. **Desfazer de comentário recria a linha, não restaura o id.** `activity_comments` não tem soft-delete: o desfazer recoloca o mesmo texto e autor, mas com id novo — quem já tinha o id antigo em cache (ex.: link de notificação) perde a referência.
 3. **`window.confirm` continua permitido por lint.** Não há regra que barre `window.confirm` novo; a proteção hoje é o teste de guarda, que só olha `src/`.
 
+### PLANO-200 — Bloco 8 (acessibilidade e inclusão na navegação, etapas 127–148)
+
+Sete das dezesseis etapas já estavam fechadas no `main` e só precisavam de verificação
+linha a linha; nenhuma exigiu código novo nesta rodada.
+
+| Etapa | Estado | Evidência no `main` |
+| --- | --- | --- |
+| 127 Skip links com alvo real | fechada | `src/App.tsx:175` `AtalhosDePulo` escolhe `#mobile-nav`/`#main-nav` por `useIsMobile`; `PageShell.tsx:216` é o único `<main id="main-content" tabIndex={-1}>`; `MobileBottomNav.tsx:247` tem `id="mobile-nav"`; `SkipLinks.tsx:24` retenta o foco 120 ms se a rota ainda não pintou. Teste `src/test/skipLinksAlvos.test.tsx:11`. |
+| 128 Rótulo, autocomplete e erro ligados ao campo | fechada | `AuthFormContent.tsx:255` `useId()` no `InputField`, `:260` `htmlFor`, `autoComplete` por campo; `:77` foca o primeiro `[aria-invalid="true"]`; o erro de `displayName` que nunca aparecia agora chega ao campo. `TwoFactorVerify.tsx:61` `aria-label="Código de 6 dígitos"`. |
+| 129 Sheet "Mais" como diálogo acessível | fechada | `MobileBottomNav.tsx:138-142` `role="dialog"` + `aria-modal` + `aria-labelledby` + `Escape`; `:184` botão Fechar; `:66` devolve foco ao botão "Mais opções". Testes `menuMaisAcessivel`, `mobileBottomNavGavetaVoltar`, `mobileBottomNavHistorico`. |
+| 130 Um único dono do Ctrl/Cmd+K | fechada | só `CommandPalette.tsx:96` escuta o atalho; `GlobalSearch.tsx:36` mapeia as rotas legadas (`/shop`→`/loja`, `/achievements`→`/conquistas`); `data-search-trigger`/`data-notifications-trigger` agora existem (`GlobalSearch.tsx:295-308`, `NotificationCenter.tsx:307-320`). Teste `buscaGlobalDestino.test.tsx:65`. |
+| 131 Tour sem sequestrar teclado | fechada | `TourSpotlight.tsx:255` `role="dialog"` com `aria-labelledby`. |
+| 132 Movimento reduzido no framer-motion | fechada | `MotionProvider.tsx:16` `MotionConfig reducedMotion={settings.reducedMotion ? "always" : "user"}` — vale para os 243 arquivos, não um a um. Teste `movimentoReduzido.test.tsx`. |
+| 133 Sidebar como disclosure | fechada | `SidebarNavGroup.tsx:132-134` `aria-expanded`/`aria-controls`/`aria-disabled`; `:115` tooltip aparece também com `group-focus-within`. |
+| 134 Um `<main>` por tela | fechada | `PageShell.tsx:216` é o único nas ~60 rotas; teste `src/test/mainUnicoPorTela.test.tsx:31`. |
+| 135 `document.title` automático | fechada | `src/lib/pageTitle.ts:8` `PageTitleContext` + `useRouteTitle` no `App.tsx:363`. |
+| 136 Estados de rede como região viva | fechada | `PageTransition.tsx:103` `#route-announcer role="status"`; `OfflineIndicator.tsx:57` `aria-live="assertive"`; `ScreenFeedback.tsx:79`; `AppShellSkeleton.tsx:27`. |
+| 137 `Progress` com valor no `role=progressbar` | fechada | `ui/progress.tsx:43` passa `value` ao `Root` e `aria-valuetext` com o texto da tela. Teste `progressoAcessivel.test.tsx:6`. |
+| 138 Swipe de voltar com `touchcancel` | fechada | `useSwipeBack.ts:148`, `useSwipeNavigation.ts:151`. |
+| 139 Atalhos G+letra (WCAG 2.1.4) | fechada | `useKeyboardShortcuts.ts:131` descarta Ctrl/Meta/Alt antes de armar o modo "G". |
+| 140 Botões só de ícone | fechada | `ui/close-button.tsx:24` nome PT-BR + 32 px (44 px no toque), usado por `dialog.tsx:77`, `sheet.tsx:85` e `MobileDrawer.tsx:131`; `GlobalSearch.tsx:331-333` com `aria-label`/`aria-expanded`/`aria-controls`. |
+| 141 Cabeçalho sticky não cobre o foco | fechada | `index.css:77-90` `scroll-margin-top`/`scroll-padding-top` (5 rem, 4.5 rem no celular); `PageShell.tsx:133` só é sticky em `!isMobile && compacto`. |
+| 142 Diálogo de resgate claro | fechada | herdada das etapas 113/115: `Shop.tsx:208` recibo com status, `:438` guarda de fechamento, `:440` `aria-busy`; `PurchaseGovernanceDialog.tsx:110` motivo obrigatório. |
+| 143 Anunciar rota e mover foco ao h1 | fechada | `src/lib/anuncioDeRota.ts` + `PageTransition.tsx:103`; teste `anuncioDeRotaEFoco.test.tsx:52`. |
+| 144 Painel de acessibilidade alcançável | fechada | `Profile.tsx:305-306` seção `#acessibilidade` com `AccessibilitySettings`; teste `painelAcessibilidadeAlcancavel.test.tsx:38`. |
+| 145 Textos 10–11 px fixos | fechada | zero ocorrências de `text-[10px]`/`text-[11px]` em `src/`; a escala é toda em rem. |
+| 146 Itens de menu são links | fechada | `SidebarNavGroup.tsx:71-74` + `LinkDeMenu.tsx` (Ctrl/clique do meio abrem em nova aba). |
+| 147 Sino do celular abre notificações reais | fechada | `MobileHeader.tsx:100-116` usa `NotificationCenter` com `ContagemDeNaoLidas`/`BolinhaDeNaoLidas` — não navega mais para `/profile`. |
+| 148 Paridade dos menus | fechada | `src/lib/routes.ts:299` `rotasDaBarraInferior()` e `itensDoMenuMaisPara()` em `components/sidebar/menus.tsx`. |
+
+Resíduos declarados do Bloco 8:
+
+1. `#search-input` existe em `GlobalSearch.tsx:326`, mas nenhum skip link aponta para ele — só o link de conteúdo e o de navegação são renderizados (`App.tsx:180-186`). É intencional (a busca não existe em todas as telas), não um link morto.
+2. `DashboardHeader.tsx:224-225` mantém `CommandTrigger` e `GlobalSearch` lado a lado: são dois destinos diferentes (paleta global × busca de trilhas), cada um abrindo um único diálogo. A colisão de dois diálogos no mesmo Ctrl+K foi eliminada.
+3. Etapas 140 e 141 têm aceite visual (área de toque medida, altura de headers em zoom 400%) que nenhum teste do repo cobre; a verificação foi por código, não por medição em navegador.
+
+### PLANO-200 — Bloco 9 (fluxos longos, atômicos e retomáveis, etapas 149–164)
+
+| Etapa | Estado | Evidência no `main` |
+| --- | --- | --- |
+| 149 Auto-save local do QuestBuilder e aviso ao sair com dados | fechada | `src/pages/QuestBuilder.tsx:134` `useDraftAutosave` com chave por pessoa e por quest (`:128`), `:121` `retrato` para o `isDirty`, `:93` `hydratedIdRef` evita regravar antes de hidratar, `:47` `validarEtapa`, `:474` botão "Descartar". |
+| 150 Rascunho persistente e validação em tempo real no editor de módulos | fechada | `TrailModuleEditor.tsx:47` importa `useDraftAutosave`; `:109` `rascunho`/`limpar`/`descartar`, `:196` limpa ao salvar. |
+| 151 "Salvar e criar outro" e "Duplicar" | fechada | `TrailModuleEditor.tsx:431` "Salvar e criar outro" e `:346` "Duplicar {módulo}"; `RewardsManager.tsx:192` + `RewardFormDialog.tsx:118` duplicam recompensa; `QuestBuilder.tsx:305` `handleSave("draft", { manterAberto: true })`. |
+| 152 Seleção em lote com limite por lote | fechada | `admin/UsersManager.tsx:41` `selectedUsers`, `:116` `idsSelecionadosNaPagina`, `:123` `handleSelectAll` (página inteira), `:275` bloqueio acima do limite por lote. |
+| 153 / 154 Importação em lote com reenvio só das falhas | fechada | `WagerBulkImportDialog.tsx:302` "Reenviar N que falharam"; teste `src/test/wagerReenvioFalhas154.test.tsx`. |
+| 155 Filtro/aba admin vindo da URL | fechada | `manager/QuestsList.tsx:24-25` `useSearchParams` + `?quest=` (destaca a quest vinda da busca), mesma técnica em `ModuleViewer`. |
+| 156 Guarda de navegação em formulários sujos (links, menu, voltar) | fechada | `contexts/NavigationGuardContext.tsx:17` `registrarInterceptador`, `:54` registro, `:87` confirmação única; consumido por `Mentoria.tsx`, `LuckyWheelAdmin.tsx`, `WagerQuestionAdminPage.tsx`, `QuestBuilder.tsx`, `SurveyCreator.tsx`, `AnnouncementPublisher.tsx`, `WebhookSubscriptionNew.tsx` e, na saída, `MobileDrawer.tsx:98`, `BackLink.tsx:37`, `AtualizacaoDoApp.tsx:32`. |
+| 157 QuestBuilder em 3 etapas com progresso | fechada | `QuestBuilder.tsx:33` etapas com validação própria, `:47` `validarEtapa`, `:7` `Progress`. |
+| 158 Resgate bloqueado sem saldo/sem conexão, idempotente, com próximo passo | fechada | `Shop.tsx:174-177` `podeConfirmar` considera `semEstoque`/`saldoInsuficiente`/`isOffline`; `:550` e `:593` aviso com `aria-describedby`; `:38` chave de idempotência por recompensa e saldo; `:208` recibo pós-resgate. Testes `lojaResgateBloqueios158`, `lojaResgateIdempotente`, `resgateDizSaldoEProximoPasso`. |
+| 159 Ativação de 2FA em 3 passos | fechada | `auth/TwoFactorSetup.tsx:60` `passo`, `:140` códigos de backup, `:126` `requireReauth`. |
+| 160 Reautenticação antes de ação sensível | fechada | `components/security/ReauthProvider.tsx:33` `useReauth`, montado em `Providers.tsx:125-137`; consumido por `TwoFactorSetup.tsx:126`. |
+| 161 / 177 Tour persistido e retomado do passo | fechada | `lib/progressoDoTour.ts:18` persistência; `services/onboardingService.ts:127` lê `onboarding_progress` e `:144` RPC `init_onboarding_progress`; teste `tourRetomaDoPasso`. |
+| 162 Rodapé fixo em formulário longo | fechada | `ui/responsive-dialog.tsx:125` folha inferior com título e rodapé fixos, só o corpo rola; teste `rodapeFixoFormulario162.test.tsx`. |
+| 163 Check-in offline com motivo visível | fechada | `pages/Attendance.tsx:75` `useOnlineStatus`, `:98` aviso, `:116-122` botão desabilitado com rótulo "Sem conexão (Check-in)" e `aria-describedby`. |
+| 164 Quest e passos gravados sem deixar quest órfã nem duplicar no retry | fechada | `hooks/useQuests.ts:87-124` `questCriadaRef` reusa a quest criada e, se os passos falharem, compensa com `deleteSteps`; `QuestBuilder.tsx:339-355` guarda `criadaId` e promove a página para `?edit=<id>` no catch. |
+
+### PLANO-200 — Bloco 10 (busca, notificações e entrega, etapas 165–179)
+
+| Etapa | Estado | Evidência no `main` |
+| --- | --- | --- |
+| 165 Atalhos de página da busca sem 404 | fechada | `GlobalSearch.tsx:36` `ROTAS_LEGADAS` (`/shop`→`/loja`, `/achievements`→`/conquistas`); aplicado em `GlobalSearch.tsx:154` ao montar os atalhos recentes. |
+| 166 Push abre a tela certa | fechada | `lib/notificationUrl.ts` `resolveNotificationUrl`, usado em `NotificationCenter.tsx:88` e `:276`. |
+| 167 Saldo e estoque sincronizados entre abas e ao voltar o foco | fechada | `lib/syncEntreAbas.ts:32` `publicarMudanca`; `useShopRewards` (`hooks/useShop.ts:26`) com `staleTime: 30_000` + `refetchOnWindowFocus`. |
+| 168 Histórico de busca por usuário, com os termos | fechada | `components/search/searchUtils.ts:123` `saveSearchTerm`; `GlobalSearch.tsx:89` `getRecentSearches(userId)` e `:91` `saveSearchScope(..., userId)`. |
+| 169 SWs de push órfãos eliminados | fechada | `public/` só tem `push-handlers.js` (nenhum `sw.js`/`sw-push.js`). |
+| 170 Toast em tempo real com ação "Ver" | fechada | `hooks/useNotifications.ts:21` `rotuloAgrupado`; ação "Ver" faz `markAsRead` + `navigate`. |
+| 171 Reconexão do realtime ao voltar do segundo plano | fechada | `hooks/useNotifications.ts:202-210` reassina o canal em `visibilitychange` quando ele caiu. |
+| 172 Busca no mobile fora do drawer, sem consultar antes de abrir | fechada nesta rodada | `MobileHeader.tsx` ganhou a lupa `size-11` (44 px) ao lado do sino, abrindo o mesmo `CommandDialog` com `data-search-trigger`; `GlobalSearch.tsx:66-79` passou a carregar trilhas, quests, perfis, departamentos e loja só com `enabled: open` (`useTrails.ts:21`, `useDepartments.ts:14`, `useShop.ts:26` ganharam `opcoes.enabled`). Estados "Carregando…"/erro com "Tentar de novo" já vinham de `GlobalSearch.tsx:230-250`. Teste `src/test/buscaNoHeaderMobile172.test.tsx`. |
+| 173 Escopo da busca por telas, ações e prefixos, filtrado por papel | fechada | `components/search/destinosDaBusca.ts:112` telas do manifesto, `:126-133` prefixos `>` ações, `@` pessoas, `#` trilhas, `$` loja; `destinosVisiveis`/`acoesVisiveis` recebem os papéis em `GlobalSearch.tsx:74-76`. |
+| 174 Deep link com item destacado | fechada | `lib/notificationUrl.ts:108` `?highlight=<tipo>:<id>`; teste `deepLinkHash.test.ts`. |
+| 175 Notificações agrupadas com filtro | fechada | `components/notifications/agruparNotificacoes.ts:69` + `ListaDeNotificacoes.tsx:8`. |
+| 176 Recompensa, desafio e kudos como rota/parâmetro compartilhável | fechada | `Shop.tsx:83-99` `?reward=<id>` (legado `?item`) abre o detalhe e `:99`/`:130` removem o param ao fechar; `/minhas-missoes` cobre desafio em `lib/routes.ts:116`. |
+| 178 Atualização do PWA sem recarregar no meio da tarefa | fechada | `components/AtualizacaoDoApp.tsx:18` + `:32` consulta a guarda de navegação antes de recarregar. |
+| 179 Resultado de quest/usuário abre o item certo e respeita o papel | fechada | `GlobalSearch.tsx` navega para `?quest=` só com `podeGerirQuests` (`manager`/`admin`) e para `?user=<id>`; teste `buscaGlobalDestino.test.tsx`. |
+
+### PLANO-200 — Bloco 11 (Voltar, telemetria e métricas, etapas 180–200)
+
+| Etapa | Estado | Evidência no `main` |
+| --- | --- | --- |
+| 180 Voltar do celular fecha modal/folha | fechada | `hooks/useHistoryModal.ts:32`; usado em `Shop.tsx`, `GlobalSearch.tsx:58` (`busca-global`) e `MobileDrawer.tsx`; teste `historicoModal180.test.tsx`. |
+| 181 Modal de resgate travado durante a compra | fechada | `Shop.tsx:178` `travadoPeloEnvio`, `:438` ignora `onOpenChange(false)` nesse estado, `:441` esconde o fechar, `:583-584` desabilita "Cancelar" com motivo e `:596` mostra "Resgatando…". |
+| 182 Roteiro de teste de usabilidade com 5 pessoas por perfil | fechada | `docs/ux/roteiro-usabilidade.md:1` (tarefas, critério de sucesso, consentimento e planilha de achados). |
+| 183 Voltar medido (botão, gesto e popstate) | fechada | `App.tsx:219` `useTelemetriaDeVoltarDoNavegador`; evento `nav_back` em `lib/trackEventos.ts:14`. |
+| 184 404 e rota morta registrados em produção | fechada | `pages/NotFound.tsx:11` e `:39` `registrarQuatroCentoEQuatro` (uma vez por caminho), evento `route_404`. |
+| 185 Web Vitals marcados com a rota | fechada | `lib/webVitals.ts` + `App.tsx:220-224` `informarRotaAtualDeVitals`, com `padraoDaRota` (`webVitals.ts:55`). |
+| 186 Transação do Sentry nomeada pelo padrão da rota | fechada | `main.tsx:41` `Sentry.reactRouterBrowserTracingIntegration({ useLocation, useNavigationType, createRoutesFromChildren, matchRoutes })` (teste de contrato em `sentryPrivacy.test.ts`, um dos 6 arquivos vermelhos pré-existentes por falta de DSN no ambiente). |
+| 187 SUS trimestral no motor de Pulse | fechada | `lib/sus.ts:2` (10 itens, `sus()`, meta 68); `services/pulseSurveysService.ts:2` reconhece a pesquisa SUS; `SurveyCreator.tsx:35` usa `PERGUNTAS_SUS`/`susMedio`. Testes `sus187`, `pulseSus187`. |
+| 188 Integridade rota × menu | fechada | `src/test/integridadeRotaMenu188.test.ts:67`. |
+| 189 Skip links com alvo real, cobertos por teste | fechada | `SkipLinks.tsx:24` + `PageShell.tsx:216` (único `<main id="main-content">`) + `mobile-nav`/`main-nav`; teste `skipLinksAlvos.test.tsx:11`. Nada aponta para `#search-input` por decisão (o `<main>` cobre o caso). |
+| 190 Linha de base e metas por KPI | fechada | `docs/ux/kpis-navegacao.md` (fórmula, fonte, baseline, meta e regra de decisão por KPI). |
+| 191 Sentry em produção com release e source maps | fechada | `main.tsx:25-32` release/ambiente (Vercel separa preview de produção), `vite.config.ts:220` `sourcemap: "hidden"`. |
+| 192 Erro do GlobalErrorBoundary no Sentry com código de suporte | fechada | `GlobalErrorBoundary.tsx:150` envia uma vez dentro do fallback e mostra o código; teste `codigoSuporte192.test.tsx` (vermelho pré-existente no ambiente). |
+| 193 `useRouteTelemetry` (page_view first-party) | fechada | `hooks/useRouteTelemetry.ts:28`, usado em `App.tsx:35`. |
+| 194 Erro de mutation tratado e medido | fechada | `lib/erroDeMutation.ts:3` `registrarErroDeMutation`/`mensagemDeErroDeMutation`, ligado em `Providers.tsx` via `MutationCache`. |
+| 195 Funil do formulário | fechada | `hooks/useFormTelemetry.ts` (26 arquivos consomem), `:118` `visibilitychange` para `form_abandon`; eventos `form_*` em `trackEventos.ts:22-25`. |
+| 196 CES por rota | fechada | `admin/telemetry/SatisfacaoPorRotaCard.tsx:10` (CES = % de "esta tela ajudou" + comentários anônimos). |
+| 197 Painel de telemetria de navegação | fechada | `admin/telemetry/TelemetriaDeNavegacao.tsx:15`, renderizado em `AdminTelemetria.tsx:232`. |
+| 198 Alerta de regressão de UX | fechada | `src/test/uxRegression198.test.ts:7`. |
+| 199 Funil de fluxos (missão, ponto) | fechada | `hooks/useFlow.ts:11` `useFlow`, usado em `Attendance.tsx:35` (`ponto`) e `QuestBuilder` (`missao_criar`). |
+| 200 Guarda contra sair com dado sujo | fechada | `contexts/NavigationGuardContext.tsx:2` `useBeforeUnload` + `useBlocker`. |
+
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -648,7 +749,13 @@ Resíduos declarados (nenhum bloqueia o bloco):
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Blocos 1 a 7 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70, 71–90, 91–110 e 111–126, todas com `arquivo:linha` nas sete tabelas acima. Restam sem verificação linha a linha as etapas 127–200.
+PLANO-200: **Blocos 1 a 11 verificados** — etapas 1–9 (etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`), 10–28, 29–50, 51–70, 71–90, 91–110, 111–126, 127–148, 149–164, 165–179 e 180–200, todas com `arquivo:linha` nas onze tabelas acima. Nenhuma etapa do plano ficou sem evidência; a única que ainda precisava de código era a 172 (busca fora do drawer no celular), fechada nesta rodada.
+
+**Resíduos declarados do PLANO-200** — não são etapas em aberto no código; são verificações que dependem de ambiente ou de gente:
+- **182** — o roteiro existe e está completo (`docs/ux/roteiro-usabilidade.md`), mas a rodada com 5 pessoas por perfil ainda não foi executada: depende de agenda com usuários reais.
+- **190** — `docs/ux/kpis-navegacao.md` traz fórmula, fonte, meta e regra de decisão por KPI; a linha de base de 14 dias só ganha número depois de tráfego real.
+- **186 e 191** — o código está no lugar (`main.tsx:41` integração de rota; `vite.config.ts:220` `sourcemap: "hidden"`), mas "Sentry recebendo transação nomeada com release" só se prova com DSN configurado em produção.
+- **192** — o código de suporte está aplicado (`GlobalErrorBoundary.tsx:150`); `sentryPrivacy`, `sentryRelease191`, `sentryTokenReset` e `codigoSuporte192` falham no ambiente local por falta de DSN — vermelho pré-existente da `main`, não regressão desta rodada.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 

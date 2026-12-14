@@ -23,10 +23,11 @@ export const shopKeys = {
   adminPurchases: () => [...shopKeys.all, "admin", "purchases"] as const,
 };
 
-export function useShopRewards() {
+export function useShopRewards(opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: shopKeys.rewards(),
     queryFn: () => shopService.getRewards(),
+    enabled: opcoes?.enabled ?? true,
     // Etapa 167: estoque muda quando outra pessoa (ou outra aba) resgata.
     staleTime: 30_000,
     refetchOnWindowFocus: true,

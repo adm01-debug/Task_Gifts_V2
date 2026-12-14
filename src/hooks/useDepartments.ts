@@ -11,10 +11,11 @@ export const departmentKeys = {
 };
 
 // Queries
-export function useDepartments() {
+export function useDepartments(opcoes?: { enabled?: boolean }) {
   return useQuery({
     queryKey: departmentKeys.lists(),
     queryFn: () => departmentsService.getAll(),
+    enabled: opcoes?.enabled ?? true,
   });
 }
 
