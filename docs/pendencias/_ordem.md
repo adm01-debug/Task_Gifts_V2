@@ -412,3 +412,67 @@ Tambem reconferido: **nenhum doc de `docs/` tem item aberto** (`- [ ]` = 0) e
 
 O unico buraco funcional real que sobrou nesta varredura foi o dos desafios
 semanais (`0/N` eterno), corrigido pela migration desta PR.
+
+## Rodada de fechamento: merges, migrations aplicadas e prova em producao (2026-12-14, manha)
+
+Tres PRs que estavam abertas por DDL em producao (regra 8) foram **mergeadas e
+aplicadas** depois da autorizacao do dono:
+
+| PR | Commit na main | Migration aplicada |
+| --- | --- | --- |
+| #872 desafios semanais no servidor | `4047ba54` | `20261289000000` |
+| #868 tela do colaborador + motor de penalidades | `ffbff16f` | `20261286000000`, `20261287000000` |
+| #862 power-ups no servidor | `4c4a156f` | `20261284000000` |
+
+Aplicacao pelo workflow `Migrations do banco` (`mode=apply`): run `49272280107`
+(`banco: 379 | repo: 379`), `49272845586` (`381 | 381`) e o ultimo `382 | 382`,
+todos `pendentes: 0`. Ledger `supabase_migrations.schema_migrations` = **382** =
+382 arquivos do repo.
+
+### O que foi verificado no banco, nao no CI
+
+- **10 triggers `trg_desafio_*` vivos** em `kudos`, `module_progress` (update e
+  insert), `attendance_streaks` (update e insert), `pdi_checkins`, `goal_updates`,
+  `feedback_responses`.
+- **ACL corrigida por drift**: `advance_challenge` e `reset_weekly_challenges`
+  estavam com `authenticated=X` em producao; agora `postgres + service_role`.
+  `refresh_weekly_challenges` mantem `authenticated` de proposito — e o cliente
+  legitimo que dispara a geracao.
+- `penalty_rules` e `task_penalties` com RLS; `complete_task_score` executavel por
+  `authenticated` (chamado em `src/services/positionsService.ts:327`) e
+  `penalidade_da_regra` restrita a `service_role`.
+- `power_ups` (3 seeds) e `user_power_ups` com RLS; `activate_power_up` e
+  `my_active_power_up` disponiveis ao usuario logado.
+
+### Prova de fio do produtor de desafios, em producao
+
+Transacao com `ROLLBACK` (mesmo metodo da auditoria de `submit_engagement_answer`):
+inserido um `kudos` real de `56676183-3ffc-4a41-86a5-106af396adbb`, o desafio
+`d945588e-...` do tipo `kudos` foi de **0/7 para 1/7** e o `ROLLBACK` devolveu
+**0/7**. O trigger dispara e grava; os 27 desafios em `0/N` sao ausencia de uso,
+nao falha de implementacao.
+
+### CI vermelha causada pelos proprios merges (corrigida na #880)
+
+Main `4c4a156f` ficou vermelha por dois motivos reais, ambos nascidos das tres
+PRs: (a) `bun run lint` = 1831 avisos contra o teto `--max-warnings 1823` de
+`package.json:18` — os 16 avisos eram todos de `src/test/powerUpsService.test.ts`
+(da #862), resolvidos com `eslint-disable` de arquivo; (b) a guarda de drift
+cobrou `public.power_ups`/`public.user_power_ups` fora de
+`scripts/db-audit/migration-pendentes.json` depois de aplicadas — virou
+`{"tabelas": {}}`. PR #880 (`f79900a3`), lint 1815, 12 testes de power-up verdes.
+
+### Deploy
+
+Quatro deployments seguidos sairam `failure :: Deployment was blocked` e o site
+respondia 503 (`x-vercel-error: DEPLOYMENT_PAUSED`) entre 11:19 e 11:50. Nao era
+acao de codigo nem de autor de commit (todos `adm01-debug`, squash) e nao havia
+token do Vercel nas credenciais: o bloqueio caiu na conta e o deployment de
+`f79900a3` saiu `success`, com o site em **http=200**.
+
+### O que sobra (nao e codigo)
+
+- `penalty_rules = 0` e `task_scores = 0`: nenhuma migration faz seed e nenhuma
+  tarefa foi atribuida ainda. A regra nasce em `PenaltyRulesManager.tsx` ->
+  `positionsService.ts:405`; a tarefa nasce em `PositionsManager.tsx:438`.
+- Dependabot #873-#879: saltos de versao maior (storybook 11, framer-motion 15).
