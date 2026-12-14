@@ -1233,5 +1233,10 @@ Frentes mecânicas conferidas na mesma rodada, com resultado limpo:
   (fora de teste): 0 ocorrência.
 - **`console.log` em produção: zero.** Restam apenas `import.meta.env.DEV` em
   `src/hooks/usePerformanceTrack.ts:16,24,34` (hook montado por `PageWrapper.tsx:21`) e stories.
+- **RPC de negócio sem tela: zero.** Das **236** funções de `public` com ACL para `authenticated`, 21 não
+  são chamadas por `src/` nem por edge function — e todas as 21 são helper de trigger/RLS/cron
+  (`set_*_updated_at`, `badge_hook_*`, `sync_board_blocked_at`, `trim_push_sync_events`,
+  `check_stale_cron_jobs`, `validate_auction_window`, `rls_auto_enable`…), chamadas dentro do próprio banco.
+  Nenhuma RPC de produto ficou pronta e sem UI.
 - **`TODO`/`FIXME`/`WIP`: zero** no código de produção (as 4 ocorrências da busca são a palavra "TODOS" em
   comentário).
