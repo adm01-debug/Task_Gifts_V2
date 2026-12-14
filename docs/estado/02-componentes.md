@@ -902,7 +902,7 @@ Legenda: ✅ IMPLEMENTADO_TOTAL · 🟨 IMPLEMENTADO_PARCIAL · 🟦 SUGERIDO_OU
 
 ### `effects/` (8 arquivos, 1.883 linhas)
 
-Todos têm consumidor. `Math.random()` presente é **puramente cosmético** (posição/velocidade de partículas), não decide recompensa:
+Todos têm consumidor. Em 2026-12-14 as duas animações que chamavam `Math.random()` **durante o render** (`AchievementSystem.tsx` no toast lendário e na explosão de nível, `effects/MiniConfetti.tsx` no estilo e na `transition` das partículas) passaram a usar valores estáveis — `AchievementSystem` com leque/círculo determinístico por índice, `MiniConfetti` com `duration`/`round` na partícula. As 4 warnings `react-hooks/purity` desses arquivos sumiram (restam 2 estruturais: barrel `react-refresh` e o `setState` do `MiniConfetti`), e o efeito visual pretendido é o mesmo. `Math.random()` presente é **puramente cosmético** (posição/velocidade de partículas), não decide recompensa:
 
 | Arquivo | Consumidor | Observação | Cls |
 |---|---|---|---|
@@ -911,7 +911,7 @@ Todos têm consumidor. `Math.random()` presente é **puramente cosmético** (pos
 | `AnimatedCoinsIndicator.tsx` (238) | `StatsGrid.tsx` | Idem. Não aceita `playSound` (dispara sempre que `coins>=100`, `:17`) — inconsistente com os irmãos | ✅ |
 | `AnimatedFireIndicator.tsx` (225) | `StatsGrid.tsx` | Idem | ✅ |
 | `AnimatedXPParticles.tsx` (159) | `StatsGrid.tsx` | 6× `Math.random()` cosmético | ✅ |
-| `MiniConfetti.tsx` (204) | `StatsGrid.tsx` | 8× `Math.random()`; `:167` chama `Math.random()` **dentro do `style` de render** (borda 50%/2px) → valor muda a cada re-render | ✅ |
+| `MiniConfetti.tsx` (204) | `StatsGrid.tsx` | 8× `Math.random()` **na criação das partículas** (cosmético); `:167` chamava `Math.random()` **dentro do `style` de render** (borda 50%/2px) → valor mudava a cada re-render. **Corrigido em 2026-12-14:** `round` e `duration` passaram a ser campos da partícula (`createParticles`), então o estilo é estável entre renders; regressão em `src/test/animacoesDeterministicas261214.test.tsx` (falha com o código antigo, passa com o novo) | ✅ |
 | `ComboExplosion.tsx` (225) | `components/ComboIndicator.tsx` | Também exporta `ComboShockwave` (`:197`) — **sem consumidor** | ✅ (parcial: 1 export morto) |
 | `WeeklyChallengeVictory.tsx` (294) | `components/WeeklyChallengeCard.tsx` | `canvas-confetti` em 4 rajadas | ✅ |
 

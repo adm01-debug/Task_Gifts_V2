@@ -40,13 +40,23 @@ interface AchievementToastProps {
    const Icon = iconMap[achievement.icon];
    const { vibrate } = useHaptics();
    const { playAchievementSound, playLegendaryCelebrationSound } = useSoundEffects();
-   const [showCelebration, setShowCelebration] = useState(false);
+   // O toast remonta por conquista (`key={achievement.id}` no container), entao o
+   // valor inicial ja basta: escrever no efeito re-renderizava sem necessidade.
+   const [showCelebration, setShowCelebration] = useState(achievement.rarity === "legendary");
+   // Posicoes deterministicas: sortear dentro do render reanimava as particulas
+   // a cada re-render (funcao impura no render). O leque abaixo e estavel e
+   // distribui os pontos por toda a largura do cartao.
+   const particulas = Array.from({ length: 8 }, (_, i) => ({
+     id: i,
+     x: 20 + ((i * 37) % 260),
+     y: 15 + ((i * 23) % 70),
+     delay: i * 0.1,
+   }));
  
    useEffect(() => {
      if (achievement.rarity === "legendary") {
        vibrate("heavy");
        playLegendaryCelebrationSound();
-       setShowCelebration(true);
      } else {
        vibrate("medium");
        playAchievementSound();
@@ -88,9 +98,9 @@ interface AchievementToastProps {
       {/* Particles */}
       {achievement.rarity === "legendary" && (
         <div className="absolute inset-0 overflow-hidden">
-          {[...Array(8)].map((_, i) => (
+          {particulas.map((particula) => (
             <motion.div
-              key={i}
+              key={particula.id}
               className="absolute w-1 h-1 rounded-full bg-gold"
               initial={{ 
                 x: 150, 
@@ -98,14 +108,14 @@ interface AchievementToastProps {
                 scale: 0,
               }}
               animate={{ 
-                x: Math.random() * 300,
-                y: Math.random() * 100,
+                x: particula.x,
+                y: particula.y,
                 scale: [0, 1, 0],
                 opacity: [0, 1, 0],
               }}
               transition={{ 
                 duration: 1.5,
-                delay: i * 0.1,
+                delay: particula.delay,
                 repeat: Infinity,
                 repeatDelay: 1,
               }}
@@ -201,6 +211,18 @@ interface LevelUpProps {
    const { vibrate } = useHaptics();
    const { playLevelUpSound } = useSoundEffects();
  
+   // Explosao em circulo deterministico (mesmo motivo das particulas do toast).
+   const explosao = Array.from({ length: 20 }, (_, i) => {
+     const angulo = (Math.PI * 2 * i) / 20;
+     const raio = 140 + (i % 5) * 20;
+     return {
+       id: i,
+       x: Math.cos(angulo) * raio,
+       y: Math.sin(angulo) * raio,
+       delay: i * 0.05,
+     };
+   });
+
    useEffect(() => {
      vibrate("heavy");
      playLevelUpSound();
@@ -225,20 +247,20 @@ interface LevelUpProps {
       />
 
       {/* Particles */}
-      {[...Array(20)].map((_, i) => (
+      {explosao.map((particula) => (
         <motion.div
-          key={i}
+          key={particula.id}
           className="absolute w-2 h-2 rounded-full"
           style={{
-            background: i % 3 === 0 ? "hsl(var(--primary))" : i % 3 === 1 ? "hsl(var(--secondary))" : "hsl(var(--gold))",
+            background: particula.id % 3 === 0 ? "hsl(var(--primary))" : particula.id % 3 === 1 ? "hsl(var(--secondary))" : "hsl(var(--gold))",
           }}
           initial={{ x: 0, y: 0, scale: 0 }}
           animate={{
-            x: (Math.random() - 0.5) * 400,
-            y: (Math.random() - 0.5) * 400,
+            x: particula.x,
+            y: particula.y,
             scale: [0, 1, 0],
           }}
-          transition={{ duration: 1.5, delay: i * 0.05 }}
+          transition={{ duration: 1.5, delay: particula.delay }}
         />
       ))}
 
