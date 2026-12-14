@@ -67,7 +67,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const { data: quests } = useQuests(undefined, { enabled: open });
   const { data: profiles, isLoading: carregandoPerfis, isError: erroPerfis, refetch: refazerPerfis } =
     useProfiles({ enabled: open });
-  const { data: departments } = useDepartments();
+  const { data: departments } = useDepartments({ enabled: open });
   // Etapa 173: telas e acoes respeitam o mesmo papel do menu lateral.
   const { isAdmin, isManager, hasAnyRole } = useRBAC();
   // Etapa 179: /manager exige papel manager; sem ele o grupo "Quests" nao pode
@@ -76,7 +76,7 @@ export function GlobalSearch({ trigger }: GlobalSearchProps) {
   const papeis = useMemo(() => ({ isAdmin, isManager }), [isAdmin, isManager]);
   const destinos = useMemo(() => destinosVisiveis(papeis), [papeis]);
   const acoes = useMemo(() => acoesVisiveis(papeis), [papeis]);
-  const { data: rewards } = useShopRewards();
+  const { data: rewards } = useShopRewards({ enabled: open });
 
   const hasActiveFilters = categoryFilter !== "all" || difficultyFilter !== "all" || selectedDepartments.length > 0;
 

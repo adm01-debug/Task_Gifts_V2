@@ -1,8 +1,9 @@
 import { useState, useCallback } from "react";
- import { Menu, Bell } from "lucide-react";
+ import { Menu, Bell, Search } from "lucide-react";
 import { motion } from "framer-motion";
  import { useNavigate, useLocation } from "react-router-dom";
 import { MobileDrawer } from "./MobileDrawer";
+import { GlobalSearch } from "./GlobalSearch";
 import {
   BolinhaDeNaoLidas,
   ContagemDeNaoLidas,
@@ -97,25 +98,39 @@ export function MobileHeader({
             </motion.div>
           )}
 
-          {showNotifications ? (
-            // Etapa 147: o sino do celular abre as notificacoes reais, como no
-            // desktop (antes navegava para /profile com uma bolinha eterna).
-            <ContagemDeNaoLidas>
-              <NotificationCenter
-                trigger={
-                  <motion.button
-                    whileTap={{ scale: 0.9 }}
-                    className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-muted/60 hover:bg-muted active:bg-muted/80 transition-colors"
-                  >
-                    <Bell className="h-5 w-5" />
-                    <BolinhaDeNaoLidas />
-                  </motion.button>
-                }
-              />
-            </ContagemDeNaoLidas>
-          ) : (
-            <div className="w-10" />
-          )}
+          <div className="flex items-center gap-1">
+            {/* Etapa 172: a busca estava dois toques adiante (menu > Buscar) e
+                so' existia no drawer. A lupa abre o mesmo CommandDialog direto
+                da barra superior, em qualquer tela, com 44px de alvo. */}
+            <GlobalSearch
+              trigger={
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
+                  aria-label="Abrir busca"
+                  className="flex items-center justify-center size-11 rounded-xl bg-muted/60 hover:bg-muted active:bg-muted/80 transition-colors"
+                >
+                  <Search className="h-5 w-5" />
+                </motion.button>
+              }
+            />
+            {showNotifications ? (
+              // Etapa 147: o sino do celular abre as notificacoes reais, como no
+              // desktop (antes navegava para /profile com uma bolinha eterna).
+              <ContagemDeNaoLidas>
+                <NotificationCenter
+                  trigger={
+                    <motion.button
+                      whileTap={{ scale: 0.9 }}
+                      className="relative flex items-center justify-center size-11 rounded-xl bg-muted/60 hover:bg-muted active:bg-muted/80 transition-colors"
+                    >
+                      <Bell className="h-5 w-5" />
+                      <BolinhaDeNaoLidas />
+                    </motion.button>
+                  }
+                />
+              </ContagemDeNaoLidas>
+            ) : null}
+          </div>
         </div>
       </header>
 

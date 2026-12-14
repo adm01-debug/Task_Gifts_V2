@@ -56,6 +56,8 @@ vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ signOut: vi.fn(), user: { id: "u1", email: "a@b.com" } }),
 }));
 vi.mock("@/components/MobileDrawer", () => ({ MobileDrawer: () => null }));
+// Etapa 172: a barra superior tambem tem a lupa da busca; aqui o teste e do sino.
+vi.mock("@/components/GlobalSearch", () => ({ GlobalSearch: () => null }));
 
 import { MobileHeader } from "@/components/MobileHeader";
 import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
