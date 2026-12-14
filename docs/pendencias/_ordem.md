@@ -477,3 +477,10 @@ token do Vercel nas credenciais: o bloqueio caiu na conta e o deployment de
   tarefa foi atribuida ainda. A regra nasce em `PenaltyRulesManager.tsx` ->
   `positionsService.ts:405`; a tarefa nasce em `PositionsManager.tsx:438`.
 - Dependabot #873-#879: saltos de versao maior (storybook 11, framer-motion 15).
+
+## Auditoria e limpeza de branches (2026-12-15)
+
+As 16 branches `claude/*` sem PR aberta foram medidas contra a main `8b974c99` por `git cherry`,
+reverse-apply do patch e leitura de arquivo: **15 eram copia do que ja esta na main** e 1
+(`chore-2fa-pendencia-declarada`) era declaracao de pendencia vencida. Conteudo preservado em tags
+`arquivo/261215/*` antes de apagar as 16. Tabela completa em `11-auditoria-branches-remotas.md`.
