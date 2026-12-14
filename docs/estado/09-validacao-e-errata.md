@@ -448,6 +448,39 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
    `MobilePageLayout.tsx` comenta que o header `fixed` dele e o `MobileHeader` do `PageShell` convivem
    empilhados. Não verificado visualmente — precisa de decisão de design antes de mexer.
 
+### PLANO-200 — Bloco 2 (botão Voltar e controle de fluxo, etapas 10–28)
+
+Verificado por código em 2026-12-15, contra a main `5503c6f9`. Toda linha cita o arquivo e a linha do
+repositório; nenhuma etapa foi marcada por nome de commit ou de PR.
+
+| Etapa | O que prometia | Evidência |
+|---|---|---|
+| 10 | Voltar não sai da página com overlay aberto | `useOverlayHistory` montado em `src/components/ui/dialog.tsx:32`, `ui/drawer.tsx:24`, `ui/alert-dialog.tsx` e `ui/sheet.tsx`; o mesmo hook fecha o menu do `MobileBottomNav`; teste `src/test/overlayHistory.test.ts` |
+| 11 | Rótulo contextual do Voltar | `src/components/navigation/BackLink.tsx:15,17` (props `label`/`rotuloCompleto`) monta `Voltar para ${nomeDoDestino}` em `:55`; o rótulo por rota vem de `src/lib/routes.ts:53` |
+| 12 | Voltar do cabeçalho mobile respeita `backPath`/`backFallback` | `src/components/navigation/PageShell.tsx:32,65` repassa `backFallback` ao `MobileHeader.tsx:22,66`, que renderiza `<BackLink to={backFallback} onBack={onBack}>` |
+| 13 | Pós-resgate com destino claro em vez de só celebração | `src/test/resgateComprovante.test.tsx:11,75`: há duas saídas homologadas — ver o comprovante ou continuar na loja |
+| 14 | `replace` depois de login, cadastro e criação de registro | 12 chamadas `navigate(..., { replace: true })` em `src/`; no construtor de missão em `src/pages/QuestBuilder.tsx:354,371` o rascunho recém-criado entra na URL por `replace` |
+| 15 | 404 com Voltar seguro | `src/pages/NotFound.tsx:21` detecta que `history.back()` não faz nada quando o 404 é a primeira página; `:60` oferece busca como saída |
+| 16 | Voltar das telas `MobilePageLayout` respeita a origem | `src/components/mobile/MobilePageLayout.tsx:24,45` (prop `backPath`) e `:58-60` — `useSmartBack(backPath ?? "/")` prefere o histórico interno e usa o `backPath` como fallback; `:131` consome o mesmo destino no link |
+| 17 | Trocar aba na barra inferior com `replace` | `src/components/mobile/MobileBottomNav.tsx:71` (comentário + `replace`): o Voltar não percorre todas as abas visitadas |
+| 18 | Aba/filtros na URL | `src/pages/Shop.tsx:142` — `useUrlState("aba", "shop", ABAS_LOJA)`, ou seja a aba vive no parâmetro `aba` (o plano dizia `?tab=`, o nome escolhido no código foi `?aba=`); a mesma página já lê `?reward=`/`?item=` em `:85` |
+| 19 | Construtor de missão sem publicação duplicada | `src/pages/QuestBuilder.tsx:301` limpa o `edit` com `replace`, `:354,371` troca para o `id` recém-salvo com `replace` e `:440` sai para `/manager` com `replace` |
+| 20 | Guarda de alterações não salvas cobrindo o Voltar in-app | `src/contexts/NavigationGuardContext.tsx` + `src/hooks/useNavigationGuard.ts`, consultados em `src/App.tsx`, `QuestBuilder.tsx` e no próprio `BackLink.tsx` |
+| 21 | `ModuleViewer` com saída rotulada e próximo passo | `src/components/lms/ModuleViewer.tsx:846` (`aria-label` "Fechar módulo e voltar à trilha"), `:87` (`nextModuleTitle` vira o CTA "Próximo") e `:655-689` (confirmação antes de fechar); teste `src/test/moduleViewerVoltar.test.tsx` |
+| 22 | Manifesto único de rotas | `src/lib/routes.ts` reunindo pai, rótulo e rótulo do Voltar (`:53`); consumido por `BackLink`, `GlobalBreadcrumbs` e pela busca |
+| 23 | Componente único de Voltar fora de `PageShell`/`MobilePageLayout` | `src/components/navigation/BackLink.tsx`, usado em `MobileHeader.tsx:66`, `PageShell.tsx` e `src/pages/TrailDetail.tsx:293` |
+| 24 | Rolagem restaurada só no Voltar (POP) | `src/hooks/useNavigationHelpers.ts:120,125,168` — `useScrollRestoration` grava e restaura apenas quando `tipoNavegacao === "POP"` |
+| 25 | Retomar trilha/módulo ao voltar de deep link | `src/pages/TrailDetail.tsx:5,293` usa `BackLink to="/trails"`; módulo ativo na URL com teste `src/test/trailModuloNaUrl.test.tsx` |
+| 26 | Transição direcional, sem blur, sem animação dupla | `src/components/navigation/PageTransition.tsx:75-86` — sem `filter`/blur, `deslocamento` define o sentido e `voltando ? 0.1 : 0.15` a duração; teste `src/test/transicaoDirecional.test.tsx` |
+| 27 | ESC e Voltar consistentes no desktop | `src/hooks/useKeyboardShortcuts.ts:111,140` trata `Escape` como fechar/voltar |
+| 28 | `navigate()` fora do render | `src/pages/SeasonalEventDetail.tsx:99` navega dentro do `onClick`, não no corpo do componente |
+
+### Encoding do código — verificado (2026-12-15)
+
+`iconv -f UTF-8 -t UTF-8` em todos os `.ts/.tsx/.css/.json` versionados de `src/` e
+`supabase/functions/`: **0 arquivos inválidos**; `grep -rlP '\xEF\xBF\xBD'` (caractere de substituição):
+**0 ocorrências**. Nenhuma string de UI corrompida por encoding.
+
 ### PLANO-190 — Fase 1, o restante (verificado 2026-12-13, contra o banco de produção)
 
 | Etapa | O que prometia | Evidência de que está cumprida |
@@ -463,7 +496,7 @@ cumpridas; nenhuma exigiu implementação nova. As não listadas continuam por v
 ### Etapas ainda não verificadas
 
 PLANO-190: 36 e 49 (P2) — ver §11.
-PLANO-200: **Bloco 1 inteiro (etapas 1–9) verificado cumprido** — 2, 3, 4, 5, 6, 7, 8 e 9 na tabela acima e a 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas` (nenhum `route: "/shop"` ou `"/achievements"` restou). Continuam sem verificação linha a linha as etapas 10–200 — bloco 2 em diante, polimento médio/baixo; as buscas dirigidas desta rodada não acharam nenhuma delas em estado quebrado.
+PLANO-200: **Blocos 1 e 2 verificados** — etapas 1–9 (tabela acima, etapa 1 com `GlobalSearch.tsx:135-136` apontando para `/loja`/`/conquistas`) e 10–28 (tabela do Bloco 2 acima, arquivo:linha em cada etapa). Restam sem verificação linha a linha as etapas 29–200.
 
 ## 11. Etapas 1–55 do PLANO-190 — verificação por código (rodada 2, 2026-12-13)
 
