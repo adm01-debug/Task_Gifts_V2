@@ -172,7 +172,7 @@ export function TarefaPontuacaoManager() {
                 </p>
                 <Button onClick={() => salvar.mutate()} disabled={salvar.isPending}>
                   <Save className="h-4 w-4" aria-hidden="true" />
-                  {salvar.isPending ? "Salvando..." : "Salvar pontuacao"}
+                  {salvar.isPending ? "Salvando…" : "Salvar pontuacao"}
                 </Button>
               </div>
             </>
@@ -219,7 +219,7 @@ export function TarefaPontuacaoManager() {
               />
             </div>
             <Button type="submit" disabled={invalido || vincular.isPending}>
-              {vincular.isPending ? "Vinculando..." : "Vincular"}
+              {vincular.isPending ? "Vinculando…" : "Vincular"}
             </Button>
           </form>
 
