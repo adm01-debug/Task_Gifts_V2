@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)",
+   "chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)",
    "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)",
    "chore(lint): troca teto global de warnings por baseline por arquivo (#900)",
-   "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)",
-   "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)",
-   "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)"
+   "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "831f20412e118b07f901e9b4a5bffef5709f6bbc",
+  "sha": "b5e4dd542224c3379b9c098ee9b52af3eed98747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 00:02 UTC",
+  "generated_at": "2026-12-15 00:30 UTC",
   "files_total": 2353,
   "code_files": 2212,
   "code_lines": 371201
@@ -206153,10 +206153,30 @@
   }
  },
  "git": {
-  "sha": "831f20412e118b07f901e9b4a5bffef5709f6bbc",
+  "sha": "b5e4dd542224c3379b9c098ee9b52af3eed98747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b5e4dd5",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "5d058fc",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "831f204",
     "date": "2026-12-14",
@@ -206614,31 +206634,6 @@
      "src/services/missionsService.ts",
      "src/test/missionsService.test.ts"
     ]
-   },
-   {
-    "sha": "dfb7dfa",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra varredura de conteudo das 424 refs arquivadas (#864)",
-    "files": [
-     "docs/pendencias/11-auditoria-branches-remotas.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "f28d0ad",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): liga desafio colaborativo de equipe na tela inicial (#863)",
-    "files": [
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "src/components/dashboard/DashboardLeftColumn.tsx",
-     "src/components/dashboard/TeamChallengesPanel.tsx",
-     "src/components/ui/team-challenges.tsx",
-     "src/hooks/useMyTeamChallenges.ts",
-     "src/services/teamChallengesService.ts",
-     "src/test/teamChallengesService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -206648,11 +206643,19 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    8
+    7
+   ],
+   [
+    "package.json",
+    4
    ],
    [
     "docs/estado/02-componentes.md",
     4
+   ],
+   [
+    "bun.lock",
+    3
    ],
    [
     "src/test/powerUpsService.test.ts",
@@ -206667,10 +206670,6 @@
     3
    ],
    [
-    "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    3
-   ],
-   [
     "src/App.tsx",
     3
    ],
@@ -206681,10 +206680,6 @@
    [
     "src/lib/routes.ts",
     3
-   ],
-   [
-    "package.json",
-    2
    ],
    [
     "src/pages/AdminTelemetria.tsx",
@@ -206715,11 +206710,11 @@
     2
    ],
    [
-    "src/components/ui/team-challenges.tsx",
+    "src/pages/MinhasTarefas.tsx",
     2
    ],
    [
-    "src/pages/MinhasTarefas.tsx",
+    "src/pages/Shop.tsx",
     2
    ]
   ]

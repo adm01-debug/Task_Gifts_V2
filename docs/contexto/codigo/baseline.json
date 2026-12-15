@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "831f20412e118b07f901e9b4a5bffef5709f6bbc",
+  "commit": "b5e4dd542224c3379b9c098ee9b52af3eed98747",
   "branch": "main",
-  "data_commit": "2026-12-14T20:58:39-03:00",
+  "data_commit": "2026-12-14T20:59:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b5e4dd5",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)"
+   },
+   {
+    "sha": "5d058fc",
+    "data": "2026-12-14",
+    "assunto": "chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)"
+   },
    {
     "sha": "831f204",
     "data": "2026-12-14",
@@ -121,16 +131,6 @@
     "sha": "4047ba5",
     "data": "2026-12-14",
     "assunto": "feat(desafios): avanca desafio semanal no servidor por trigger"
-   },
-   {
-    "sha": "e49e4bc",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)"
-   },
-   {
-    "sha": "b5610ba",
-    "data": "2026-12-13",
-    "assunto": "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)"
    }
   ],
   "arquivos_mudados_7d": 711,
@@ -234,6 +234,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 9
    },
@@ -246,7 +250,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
@@ -258,16 +262,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/services/leaguesService.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Shop.tsx",
     "mudancas": 6
    }
   ],
