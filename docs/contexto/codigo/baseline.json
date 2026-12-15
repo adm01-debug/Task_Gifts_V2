@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f1a6ab608edb8362dde9dd7d9cbbf052c95ae347",
+  "commit": "87b38528dacc30d87324b97852f498b51ed63b1d",
   "branch": "main",
-  "data_commit": "2026-12-15T14:21:41-03:00",
+  "data_commit": "2026-12-15T15:34:29-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "87b3852",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)"
+   },
    {
     "sha": "f1a6ab6",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "87fe918",
     "data": "2026-12-14",
     "assunto": "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)"
-   },
-   {
-    "sha": "e34be31",
-    "data": "2026-12-14",
-    "assunto": "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)"
    }
   ],
   "arquivos_mudados_7d": 712,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 97
+    "mudancas": 98
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -294,8 +294,8 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Shop.tsx",
-    "mudancas": 6
+    "arquivo": "scripts/db-tests/README.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2388,
   "arquivos_codigo": 1834,
-  "linhas_codigo": 324006,
+  "linhas_codigo": 324068,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 508,
-   "linhas": 90110
+   "linhas": 90115
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 115,
-   "linhas": 25202
+   "linhas": 25204
   },
   "src/stories": {
    "arquivos": 30,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 20859
+   "linhas": 20914
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -509,12 +509,12 @@
    "linhas": 977
   },
   {
-   "arquivo": "scripts/maintenance/lib.mjs",
-   "linhas": 937
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 950
   },
   {
-   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 921
+   "arquivo": "scripts/maintenance/lib.mjs",
+   "linhas": 937
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 5,
-  "arquivos_acima_500_linhas": 42
+  "arquivos_acima_500_linhas": 43
  },
  "todos": [
   {

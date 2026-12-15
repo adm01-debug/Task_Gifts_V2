@@ -9233,7 +9233,7 @@
     "zappMensagensService"
    ],
    "export_default": null,
-   "linhas": 177,
+   "linhas": 179,
    "tabelas": [
     "profiles",
     "zapp_grupos_trabalho",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f1a6ab608edb8362dde9dd7d9cbbf052c95ae347",
+  "sha": "87b38528dacc30d87324b97852f498b51ed63b1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 17:25 UTC",
+  "generated_at": "2026-12-15 18:54 UTC",
   "files_total": 2401,
   "code_files": 2258,
-  "code_lines": 384225
+  "code_lines": 384287
  },
  "version": "1.3.2",
- "facts_hash": "590a985c4d78d3fd",
+ "facts_hash": "5186f58b5f8efce7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57478,7 +57478,8 @@
      "SUPABASE_URL",
      "ZAPP_ENVIO_TOKEN",
      "ZAPP_ENVIO_URL",
-     "ZAPP_MENSAGENS_CRON_SECRET"
+     "ZAPP_MENSAGENS_CRON_SECRET",
+     "ZAPP_PROJETO"
     ],
     "external": [],
     "invokes": [],
@@ -61628,7 +61629,7 @@
   {
    "module": "src/components",
    "files": 508,
-   "lines": 90110,
+   "lines": 90115,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62415,7 +62416,7 @@
   {
    "module": "src/services",
    "files": 115,
-   "lines": 25202,
+   "lines": 25204,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63010,7 +63011,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 20859,
+   "lines": 20914,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -67108,6 +67109,9 @@
     "supabase/functions/zapp-mensagens/index.ts"
    ],
    "ZAPP_MENSAGENS_CRON_SECRET": [
+    "supabase/functions/zapp-mensagens/index.ts"
+   ],
+   "ZAPP_PROJETO": [
     "supabase/functions/zapp-mensagens/index.ts"
    ]
   },
@@ -164867,7 +164871,7 @@
   },
   "src/components/admin/MensagensColaboradores.tsx": {
    "path": "src/components/admin/MensagensColaboradores.tsx",
-   "lines": 600,
+   "lines": 605,
    "exports": [
     "function MensagensColaboradores"
    ],
@@ -192112,7 +192116,7 @@
   },
   "src/services/zappMensagensService.ts": {
    "path": "src/services/zappMensagensService.ts",
-   "lines": 177,
+   "lines": 179,
    "exports": [
     "type CanalZapp",
     "type StatusMensagemZapp",
@@ -208405,7 +208409,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 921,
+   "lines": 950,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -208515,7 +208519,8 @@
     "SUPABASE_URL",
     "ZAPP_ENVIO_TOKEN",
     "ZAPP_ENVIO_URL",
-    "ZAPP_MENSAGENS_CRON_SECRET"
+    "ZAPP_MENSAGENS_CRON_SECRET",
+    "ZAPP_PROJETO"
    ],
    "params": [
     {
@@ -208691,7 +208696,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 482,
+   "lines": 508,
    "errors": [
     "email invalido"
    ],
@@ -212161,10 +212166,22 @@
   }
  },
  "git": {
-  "sha": "f1a6ab608edb8362dde9dd7d9cbbf052c95ae347",
+  "sha": "87b38528dacc30d87324b97852f498b51ed63b1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "87b3852",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)",
+    "files": [
+     "src/components/admin/MensagensColaboradores.tsx",
+     "src/services/zappMensagensService.ts",
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
    {
     "sha": "f1a6ab6",
     "date": "2026-12-15",
@@ -212545,29 +212562,19 @@
      "src/test/buscaNoHeaderMobile172.test.tsx",
      "src/test/sinoMobileNotificacoes.test.tsx"
     ]
-   },
-   {
-    "sha": "2c1e1ea",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "src/components/ActivityComments.tsx",
-     "src/components/campaigns/CampaignTeamsPanel.tsx",
-     "src/components/manager/QuestsList.tsx",
-     "src/hooks/useCampaignTeams.ts",
-     "src/test/desfazerItensReversiveis116.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "package.json",
+    "supabase/functions/zapp-mensagens/index.ts",
     5
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
+    "supabase/functions/zapp-mensagens/index_test.ts",
+    5
+   ],
+   [
+    "package.json",
     5
    ],
    [
@@ -212583,15 +212590,11 @@
     4
    ],
    [
-    "supabase/functions/zapp-mensagens/index.ts",
-    4
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index_test.ts",
-    4
-   ],
-   [
     "scripts/db-audit/consultas.sql",
+    4
+   ],
+   [
+    "docs/estado/09-validacao-e-errata.md",
     4
    ],
    [
@@ -212609,6 +212612,14 @@
    [
     "supabase/functions/_shared/contracts/index.ts",
     3
+   ],
+   [
+    "src/components/admin/MensagensColaboradores.tsx",
+    2
+   ],
+   [
+    "src/services/zappMensagensService.ts",
+    2
    ],
    [
     "src/components/admin/AdminTabsList.tsx",
@@ -212632,14 +212643,6 @@
    ],
    [
     "src/test/setup.ts",
-    2
-   ],
-   [
-    "src/test/mobileHeaderEsconde261214.test.tsx",
-    2
-   ],
-   [
-    "src/test/sucessaoPosicaoInexistente36.test.ts",
     2
    ]
   ]

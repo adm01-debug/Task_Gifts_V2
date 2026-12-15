@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f1a6ab608edb8362dde9dd7d9cbbf052c95ae347` (2026-12-15T14:21:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `87b38528dacc30d87324b97852f498b51ed63b1d` (2026-12-15T15:34:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2388 |
 | arquivos_codigo | 1834 |
-| linhas_codigo | 324006 |
+| linhas_codigo | 324068 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15603 nós · 40708 arestas · 1106 comunidades · grafo do commit `f1a6ab60`
+- 15603 nós · 40708 arestas · 1106 comunidades · grafo do commit `87b38528`
 - comunidades maiores: card.tsx (351), button.tsx (292), vitest (254), react (247), cn (205), lucide-react (170), ref_node_fs (147), ManagerDashboard.tsx (144), client.ts (143), App.tsx (140), QuizAdmin.tsx (123), trackEventos.ts (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `87b3852` fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)
 - 2026-12-15 `f1a6ab6` fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)
 - 2026-12-15 `65c3041` chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)
 - 2026-12-15 `5abd705` feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `06ff277` chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)
 - 2026-12-15 `0f6e408` fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)
 - 2026-12-14 `42daca8` feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)
-- 2026-12-14 `7fbab59` feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
