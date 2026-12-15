@@ -222,6 +222,22 @@ export const zappMensagensService = {
     return data as ResultadoEnvioZapp;
   },
 
+  /**
+   * Colaborador cadastrado sem conta no Task Gifts (vem do Departamento
+   * Pessoal). O aviso vai ao telefone dele; sem telefone, ao grupo do
+   * departamento.
+   */
+  async enviarParaSemConta(
+    colaboradorId: string,
+    texto: string,
+  ): Promise<ResultadoEnvioZapp> {
+    const { data, error } = await invokeEdge<ResultadoEnvioZapp>("zapp-mensagens", {
+      body: { acao: "enviar", canal: "contato", sem_conta_id: colaboradorId, texto },
+    });
+    if (error) throw error;
+    return data as ResultadoEnvioZapp;
+  },
+
   async enviarParaGrupo(grupoId: string, texto: string): Promise<ResultadoEnvioZapp> {
     const { data, error } = await invokeEdge<ResultadoEnvioZapp>("zapp-mensagens", {
       body: { acao: "enviar", canal: "grupo", grupo_id: grupoId, texto },
