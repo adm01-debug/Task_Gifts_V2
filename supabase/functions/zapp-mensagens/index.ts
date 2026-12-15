@@ -157,7 +157,7 @@ export interface PedidoEnvio {
 }
 
 export interface ResultadoEnvio {
-  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel" | "sem_credencial";
+  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
   mensagemId: string | null;
   destino: string | null;
   erro: string | null;
@@ -351,8 +351,12 @@ export async function enviarMensagem(
     }
   }
 
+  // Aviso individual que saiu pelo grupo e' logado como `grupo`: a coluna
+  // `destino` passa a ser o JID, e o CHECK `zapp_mensagens_destino_coerente`
+  // recusa JID em linha de canal `contato` (perderia o registro e o dedupe).
+  const canalLog = pedido.canal === "grupo" || viaGrupo ? "grupo" : "contato";
   const mensagemId = await deps.repo.registrarMensagem({
-    canal: pedido.canal,
+    canal: canalLog,
     destino: destinoFinal as string,
     destino_nome: destinoNome,
     texto,

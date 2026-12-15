@@ -527,6 +527,9 @@ Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", a
   assertEquals(resultado.viaGrupo, true);
   assertEquals(resultado.destino, grupoAtivo.jid);
   assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  // Logar como `contato` com o JID no destino violaria o CHECK
+  // `zapp_mensagens_destino_coerente` e perderia o registro (e o dedupe).
+  assertEquals(registro.linhas[0].canal, "grupo");
   const corpo = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(corpo.audience, "group");
   assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
