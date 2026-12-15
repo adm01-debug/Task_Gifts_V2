@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "06ff2778afbe3ae06249e06fb6eebbd4997a97b2",
+  "sha": "f83f911bcd58bab355b5d2764aaaa6d098eb7b37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 04:43 UTC",
+  "generated_at": "2026-12-15 05:09 UTC",
   "files_total": 2364,
   "code_files": 2223,
-  "code_lines": 374021
+  "code_lines": 374092
  },
  "version": "1.3.2",
- "facts_hash": "3774f42766165f45",
+ "facts_hash": "2d93ef3f1420f699",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -60748,7 +60748,7 @@
   {
    "module": "scripts",
    "files": 61,
-   "lines": 20722,
+   "lines": 20783,
    "tables": [
     "a",
     "contacts",
@@ -62310,7 +62310,7 @@
   {
    "module": "supabase/functions",
    "files": 86,
-   "lines": 12467,
+   "lines": 12477,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -65397,7 +65397,6 @@
     "streak",
     "tour_completed",
     "updated_at",
-    "user_id",
     "xp"
    ],
    "profiles_public": [
@@ -65814,7 +65813,8 @@
    ],
    "zapp_mensagens": [
     "id",
-    "notificacao_id"
+    "notificacao_id",
+    "status"
    ]
   },
   "env": {
@@ -67406,12 +67406,7 @@
    "ux_flow_events",
    "webhook_delivery_stats_24h"
   ],
-  "columns_unknown": [
-   {
-    "table": "profiles",
-    "column": "user_id"
-   }
-  ]
+  "columns_unknown": []
  },
  "rules": {
   "validation_schemas": [
@@ -94763,6 +94758,12 @@
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
     "value": "sem_destino",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
     "kind": "compara"
    },
    {
@@ -157305,11 +157306,6 @@
     ]
    },
    {
-    "kind": "coluna",
-    "msg": "coluna `user_id` usada no código não existe no schema de `profiles`",
-    "where": []
-   },
-   {
     "kind": "tabela",
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
@@ -158597,8 +158593,11 @@
   },
   "scripts/db-audit/consultas.sql": {
    "path": "scripts/db-audit/consultas.sql",
-   "lines": 383,
+   "lines": 444,
    "temporal": [
+    "AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,",
+    "WHERE created > now() - interval '1 hour'",
+    "WHERE created > now() - interval '1 hour') AS codigos_http_ultima_hora;",
     "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,"
    ]
   },
@@ -205388,7 +205387,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 836,
+   "lines": 851,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -205414,10 +205413,6 @@
      "op": "select"
     },
     {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
      "table": "zapp_grupos_trabalho",
      "op": "select"
     },
@@ -205428,6 +205423,10 @@
     {
      "table": "zapp_mensagens",
      "op": "insert,select"
+    },
+    {
+     "table": "zapp_mensagens",
+     "op": "select,update"
     },
     {
      "table": "zapp_mensagens",
@@ -205463,8 +205462,7 @@
      "display_name",
      "email",
      "id",
-     "phone",
-     "user_id"
+     "phone"
     ],
     "zapp_grupos_trabalho": [
      "ativo",
@@ -205476,7 +205474,8 @@
     ],
     "zapp_mensagens": [
      "id",
-     "notificacao_id"
+     "notificacao_id",
+     "status"
     ],
     "notifications": [
      "id",
@@ -205636,6 +205635,11 @@
     },
     {
      "field": "status",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "sem_destino",
      "kind": "compara"
     },
@@ -205653,7 +205657,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 418,
+   "lines": 413,
    "status_values": [
     {
      "field": "status",
@@ -207805,10 +207809,21 @@
   }
  },
  "git": {
-  "sha": "06ff2778afbe3ae06249e06fb6eebbd4997a97b2",
+  "sha": "f83f911bcd58bab355b5d2764aaaa6d098eb7b37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f83f911",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)",
+    "files": [
+     "scripts/db-audit/consultas.sql",
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
    {
     "sha": "06ff277",
     "date": "2026-12-15",
@@ -208249,34 +208264,12 @@
      "scripts/db-audit/migration-pendentes.json",
      "src/test/powerUpsService.test.ts"
     ]
-   },
-   {
-    "sha": "4c4a156",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(loja): aba de power-ups com ativacao no servidor",
-    "files": [
-     "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-     "scripts/db-audit/migration-pendentes.json",
-     "src/components/shop/PowerUpsPanel.tsx",
-     "src/hooks/usePowerUps.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Shop.tsx",
-     "src/services/powerUpService.ts",
-     "src/test/powerUpsPanel.test.tsx",
-     "src/test/powerUpsService.test.ts",
-     "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
     10
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
-    4
    ],
    [
     "package.json",
@@ -208287,16 +208280,24 @@
     4
    ],
    [
-    "bun.lock",
+    "scripts/db-audit/migration-pendentes.json",
     3
    ],
    [
-    "src/test/powerUpsService.test.ts",
+    "bun.lock",
     3
    ],
    [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "supabase/functions/zapp-mensagens/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/zapp-mensagens/index_test.ts",
+    2
    ],
    [
     "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
@@ -208323,6 +208324,10 @@
     2
    ],
    [
+    "src/test/powerUpsService.test.ts",
+    2
+   ],
+   [
     "src/test/sucessaoPosicaoInexistente36.test.ts",
     2
    ],
@@ -208331,8 +208336,8 @@
     2
    ],
    [
-    "src/pages/Shop.tsx",
-    2
+    "scripts/db-audit/consultas.sql",
+    1
    ],
    [
     ".env.example",
@@ -208340,14 +208345,6 @@
    ],
    [
     "src/components/admin/AdminTabsList.tsx",
-    1
-   ],
-   [
-    "src/components/admin/MensagensColaboradores.tsx",
-    1
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
     1
    ]
   ]

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)",
    "chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)",
    "fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)",
    "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)",
-   "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)",
-   "fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)"
+   "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

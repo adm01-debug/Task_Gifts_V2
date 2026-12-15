@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 05:10 UTC
+
+- **edge functions** alterado (19): `admin-alerts`, `ai-coach`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`, `zapp-mensagens`
+
 ## 2026-12-15 03:35 UTC
 
 - **colunas** adicionado (24): `public.zapp_grupos_trabalho.ativo`, `public.zapp_grupos_trabalho.created_at`, `public.zapp_grupos_trabalho.departamento_id`, `public.zapp_grupos_trabalho.group_key`, `public.zapp_grupos_trabalho.id`, `public.zapp_grupos_trabalho.jid`, `public.zapp_grupos_trabalho.nome`, `public.zapp_grupos_trabalho.observacao`, `public.zapp_grupos_trabalho.updated_at`, `public.zapp_mensagens.canal`, `public.zapp_mensagens.created_at`, `public.zapp_mensagens.departamento_id`, `public.zapp_mensagens.destino`, `public.zapp_mensagens.destino_nome`, `public.zapp_mensagens.erro`, `public.zapp_mensagens.grupo_id`, `public.zapp_mensagens.id`, `public.zapp_mensagens.id_externo`, `public.zapp_mensagens.notificacao_id`, `public.zapp_mensagens.solicitante_id`, `public.zapp_mensagens.status`, `public.zapp_mensagens.texto`, `public.zapp_mensagens.updated_at`, `public.zapp_mensagens.usuario_id`

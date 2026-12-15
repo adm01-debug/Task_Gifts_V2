@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `06ff2778af` · branch `main` · 2026-12-15 04:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f83f911bcd` · branch `main` · 2026-12-15 05:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -359,7 +359,6 @@ _nenhum item encontrado_
 | status | valor `erro` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `playing` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
 | status | valor `result` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
-| coluna | coluna `user_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |

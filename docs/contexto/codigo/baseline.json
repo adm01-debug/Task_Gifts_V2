@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "06ff2778afbe3ae06249e06fb6eebbd4997a97b2",
+  "commit": "f83f911bcd58bab355b5d2764aaaa6d098eb7b37",
   "branch": "main",
-  "data_commit": "2026-12-15T00:57:38-03:00",
+  "data_commit": "2026-12-15T01:53:49-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f83f911",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)"
+   },
    {
     "sha": "06ff277",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "8cf2901",
     "data": "2026-12-14",
     "assunto": "chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)"
-   },
-   {
-    "sha": "b821942",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)"
    }
   ],
   "arquivos_mudados_7d": 726,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2351,
   "arquivos_codigo": 1800,
-  "linhas_codigo": 315118,
+  "linhas_codigo": 315128,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 86,
-   "linhas": 12467
+   "linhas": 12477
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -518,7 +518,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 836
+   "linhas": 851
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
