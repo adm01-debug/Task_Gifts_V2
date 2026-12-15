@@ -559,8 +559,8 @@ Deno.test("grupoDoColaborador: opt-out do colaborador derruba o grupo do departa
 });
 
 Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento", async () => {
-  const linhas: Record<string, unknown[]> = {
-    colaborador_grupo_suprimento: [],
+  const linhas: Record<string, unknown[] | undefined> = {
+    colaborador_grupo_suprimento: undefined,
     team_members: [{ department_id: "dep-1" }],
     zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
   };
@@ -570,6 +570,9 @@ Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento
     order: () => consultas(tabela),
     limit: () => consultas(tabela),
     maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
+    // Sem `limit`, o PostgREST devolve um array; o stub segue a API real.
+    then: (resolver: (valor: unknown) => unknown) =>
+      Promise.resolve({ data: linhas[tabela] ?? [], error: null }).then(resolver),
   });
   const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
   const grupo = await repo.grupoDoColaborador("perfil-2");
