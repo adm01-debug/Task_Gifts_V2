@@ -46,6 +46,10 @@ function stubRepo(opcoes: {
       Promise.resolve(opcoes.grupoDoColaborador ?? grupos.find((g) => g.ativo) ?? null),
     colaboradorSemContaPorId: (id) =>
       Promise.resolve(semConta.find((c) => c.id === id) ?? null),
+    colaboradorSemContaPorEmail: (email) =>
+      Promise.resolve(
+        semConta.find((c) => c.email.toLowerCase() === email.toLowerCase()) ?? null,
+      ),
     grupoDoDepartamento: () => Promise.resolve(opcoes.grupoDoDepartamento ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
@@ -375,6 +379,54 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
   const corpo = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(corpo.text, "*Meta batida*\n\n120% da meta.");
   assertEquals(registro.linhas.some((l) => l.notificacao_id === "n-1"), true);
+});
+
+Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const comTelefone: ColaboradorSemConta = {
+    ...semConta,
+    id: "sem-conta-com-telefone",
+    email: "carla@promo.test",
+    telefone_e164: "+5511990001001",
+  };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone, perfilSoEmail],
+    colaboradoresSemConta: [semConta, comTelefone],
+    registro,
+    notificacoes: [
+      { id: "n-1", user_id: "perfil-2", title: "Meta", message: "Aviso sem telefone." },
+      { id: "n-2", user_id: "perfil-3", title: "Meta", message: "Aviso com telefone." },
+    ],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 2);
+  assertEquals(resumo.semDestino, 0);
+  // Quem tem telefone no DP recebe no telefone do DP, nao no grupo.
+  assertEquals(registro.linhas[1].canal, "contato");
+  assertEquals(registro.linhas[1].destino, "+5511990001001");
+});
+
+Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    colaboradoresSemConta: [semConta],
+    registro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-2", title: "Aviso", message: "Sem cadastro." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 0);
+  assertEquals(resumo.semDestino, 1);
 });
 
 Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async () => {
