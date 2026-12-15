@@ -491,9 +491,20 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
       });
     }
     const corpo = await resposta.json().catch(() => ({})) as {
+      ok?: unknown;
       collaborators?: unknown[];
       groups?: unknown[];
     };
+    // `ok: false` com HTTP 200 existe na porta: "nenhum destinatario resolvido"
+    // volta como lote vazio. Chamar isso de "conectada" mascarou o canal quebrado
+    // durante todo o diagnostico de 2026-12-15.
+    if (corpo?.ok === false) {
+      return json({
+        ok: false,
+        motivo: "O Zapp respondeu, mas sem catalogo para este projeto.",
+        conexao: "inconsistente",
+      });
+    }
     const colaboradores = Array.isArray(corpo?.collaborators)
       ? corpo.collaborators.length
       : 0;
@@ -502,8 +513,14 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
       ok: true,
       conexao: "conectada",
       provedor: "zapp",
+      projeto: deps.envioProjeto ?? ZAPP_PROJETO,
       colaboradores,
       grupos,
+      // Sem grupo de trabalho cadastrado nenhum aviso de departamento sai: o
+      // painel precisa dizer isso em vez de mostrar "conectada" e falhar depois.
+      aviso: grupos === 0
+        ? "Nenhum grupo de trabalho ativo no Zapp para este projeto."
+        : null,
     });
   } catch (erro) {
     return json({
