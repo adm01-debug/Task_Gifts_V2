@@ -624,6 +624,7 @@ interface ResultadoDb {
 
 interface ConsultaDb extends PromiseLike<ResultadoDb> {
   eq: (coluna: string, valor: unknown) => ConsultaDb;
+  gte: (coluna: string, valor: unknown) => ConsultaDb;
   in: (coluna: string, valores: readonly string[]) => ConsultaDb;
   order: (coluna: string, opcoes?: { ascending?: boolean }) => ConsultaDb;
   limit: (quantidade: number) => ConsultaDb;
