@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom";
+import { afterEach } from "vitest";
 
 // Mock das variaveis de ambiente do Supabase para testes unitarios.
 // O @supabase/supabase-js@2.118+ valida o URL na criacao do cliente;
@@ -66,3 +67,14 @@ class ResizeObserverMock {
 // inteira de telemetria (183, 184, 185, 193) pararia de emitir. Os casos que
 // testam o kill-switch fazem vi.stubEnv por cima deste valor.
 (import.meta.env as Record<string, unknown>).VITE_ENABLE_ANALYTICS ??= "true";
+
+// Etapa 199: Radix Dialog/Sheet/Select aplicam `pointer-events: none` no <body>
+// ao abrir e so liberam ao fechar. Quando o teste desmonta a arvore sem fechar o
+// dialogo, o valor residual fica no body e o teste SEGUINTE do mesmo arquivo
+// falha com "Unable to perform pointer interaction as the element has
+// `pointer-events: none`" — nenhum `user.click` funciona mais naquele arquivo.
+// O reset vive aqui para valer em toda a suite, e nao em cada teste.
+afterEach(() => {
+  document.body.style.pointerEvents = "";
+  document.body.removeAttribute("data-scroll-locked");
+});
