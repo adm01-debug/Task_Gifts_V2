@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 20:52 UTC
+
+- **edge functions** alterado (11): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.zapp_colaboradores_do_departamento()`
+- **grants** alterado (1): `public.colaborador_grupo_suprimento:authenticated`
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono_apaga`, `policy_auth_fn_not_wrapped:public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono_insere`
+- **migrations** adicionado (1): `20261296000000_opt_out_do_aviso_no_grupo_gravavel`
+- **policies (RLS)** adicionado (2): `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono_apaga`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono_insere`
+
 ## 2026-12-15 20:18 UTC
 
 - **edge functions** alterado (11): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`

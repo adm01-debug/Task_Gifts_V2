@@ -133,7 +133,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.climate_survey_responses | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.climate_surveys | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.climate_surveys | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.colaborador_grupo_suprimento | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.colaborador_grupo_suprimento | authenticated | DELETE, INSERT, SELECT |
 | public.colaborador_grupo_suprimento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaborador_vinculo | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaborador_vinculo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

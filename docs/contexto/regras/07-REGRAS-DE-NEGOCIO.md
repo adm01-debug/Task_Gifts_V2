@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b6d68f3c6` · branch `main` · 2026-12-15 19:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a286c89b82` · branch `main` · 2026-12-15 20:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +262 linhas — lista completa em `context.json` | | | | | | |
+| … +264 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -4114,7 +4114,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +286 linhas — lista completa em `context.json` | |
+| … +287 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4194,7 +4194,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6097 testes em 611 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6103 testes em 612 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4389,6 +4389,7 @@ _nenhum item encontrado_
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
 | `src/test/luckyWheelComparisonAlerts.simulation.test.ts` | 10 | decideComparisonAlerts · não alerta em séries estáveis (200 sementes) · alerta regressão de custo quando o custo por giro dobra · alerta estouro de orçamento mesmo sem significância … |
 | `src/test/memoryGameService.test.ts` | 10 | memoryGameService · lista baralhos ativos e devolve vazio quando não há nenhum · propaga a falha ao listar baralhos · inicia a partida pela RPC do baralho … |
+| `src/test/mensagensColaboradoresZapp.test.tsx` | 10 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |
 | `src/test/notificationTemplatesLigados.test.ts` | 10 | aplicarVariaveis · troca as variaveis e mantem a desconhecida para o admin ver o que faltou · aceita numero e tolera espacos dentro das chaves · textoDoModelo … |
 | `src/test/playerResume.simulation.test.ts` | 10 | retomada do player — simulação · isola a chave por usuário e módulo (400 combinações) · rejeita payloads hostis ou malformados · descarta sessões expiradas e relógios adiantados (300 cenários) … |
 | `src/test/powerUpsService.test.ts` | 10 | powerUpService.getCatalog · so lista os ativos, em ordem, e converte o multiplicador para numero · erro de leitura vira excecao com log · powerUpService.getActive … |
@@ -4408,7 +4409,6 @@ _nenhum item encontrado_
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
 | `src/test/luckyDropService.test.ts` | 9 | luckyDropService — abertura no servidor · envia uma chave de operacao e mapeia o premio decidido pelo banco · sinaliza limite diario sem premio · rejeita quando o banco nao confirma a abertura … |
-| `src/test/mensagensColaboradoresZapp.test.tsx` | 9 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · envia ao grupo de trabalho escolhido … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
 | `src/test/questBuilderEdicao.test.tsx` | 9 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
@@ -4498,7 +4498,7 @@ _nenhum item encontrado_
 | `src/test/loteUsuarios152.test.tsx` | 6 | Seleção em lote de usuários (etapa 152) · caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro · resumirLote + reenvio só dos falhos (etapa 153) · falha parcial mantém só os ids que falharam selecionados … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
-| … +311 linhas — lista completa em `context.json` | | |
+| … +312 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4587,6 +4587,7 @@ _nenhum item encontrado_
 | 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
 | - passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem | `src/components/admin/MensagensColaboradores.tsx` |
+| sem permissao para ela, a tela cai na lista simples de profiles. | `src/components/admin/MensagensColaboradores.tsx` |
 | Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra. | `src/components/admin/OrganizationSettings.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
 | Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |
@@ -4862,5 +4863,4 @@ _nenhum item encontrado_
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
-| NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
-| … +314 linhas — lista completa em `context.json` | |
+| … +316 linhas — lista completa em `context.json` | |

@@ -2747,6 +2747,13 @@
    "src/components/navigation/ScrollToTopFABDaRota.tsx",
    "src/components/navigation/TopLoadingBar.tsx"
   ],
+  "src/components/notifications/AvisoNoGrupoCard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/services/zappMensagensService.ts"
+  ],
   "src/components/notifications/BulkChannelActions.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/notificationTypePrefs.ts"
@@ -5924,6 +5931,7 @@
    "src/components/PageWrapper.tsx",
    "src/components/SEOHead.tsx",
    "src/components/navigation/index.ts",
+   "src/components/notifications/AvisoNoGrupoCard.tsx",
    "src/components/notifications/ListaDeNotificacoes.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",

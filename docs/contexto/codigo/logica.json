@@ -9224,6 +9224,7 @@
    "exports": [
     "CanalZapp",
     "ColaboradorComTelefone",
+    "ColaboradorDoDepartamento",
     "DiagnosticoZapp",
     "GrupoTrabalho",
     "MensagemZapp",
@@ -9233,13 +9234,16 @@
     "zappMensagensService"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 240,
    "tabelas": [
+    "colaborador_grupo_suprimento",
     "profiles",
     "zapp_grupos_trabalho",
     "zapp_mensagens"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "zapp_colaboradores_do_departamento"
+   ],
    "edges": [
     "zapp-mensagens"
    ],
@@ -9248,9 +9252,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/admin"
+    "components/admin",
+    "components/notifications"
    ],
    "coberto_por_testes": 0,
    "orfao": false

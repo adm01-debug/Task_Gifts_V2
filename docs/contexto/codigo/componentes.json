@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 570,
+ "total": 571,
  "orfaos": 4,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -624,7 +624,7 @@
     "MensagensColaboradores"
    ],
    "export_default": null,
-   "linhas": 612,
+   "linhas": 646,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments"
@@ -4570,6 +4570,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/notifications/AvisoNoGrupoCard.tsx",
+   "exports": [
+    "AvisoNoGrupoCard"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "dominio": "components/notifications",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/notifications/BulkChannelActions.tsx",
    "exports": [
     "BulkChannelActions",
@@ -6766,7 +6780,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 317,
+   "usado_por": 318,
    "orfao": false
   },
   {
@@ -7074,7 +7088,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -7405,7 +7419,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 194,
+   "usado_por": 195,
    "orfao": false
   },
   {
@@ -7533,7 +7547,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -9134,7 +9148,7 @@
     "Notifications"
    ],
    "export_default": "Notifications",
-   "linhas": 106,
+   "linhas": 108,
    "dominio": "pages",
    "hooks_locais": [
     "useClearAllNotifications",

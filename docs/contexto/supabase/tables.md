@@ -65,7 +65,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.climate_survey_questions](tables/public/climate_survey_questions.md) | table | sim | 4 | 11 | não |  |
 | [public.climate_survey_responses](tables/public/climate_survey_responses.md) | table | sim | 1 | 8 | não |  |
 | [public.climate_surveys](tables/public/climate_surveys.md) | table | sim | 4 | 17 | não |  |
-| [public.colaborador_grupo_suprimento](tables/public/colaborador_grupo_suprimento.md) | table | sim | 2 | 4 | não | Colaborador que nao quer receber o aviso no grupo do departamento (Zapp). |
+| [public.colaborador_grupo_suprimento](tables/public/colaborador_grupo_suprimento.md) | table | sim | 4 | 4 | não | Colaborador que nao quer receber o aviso no grupo do departamento (Zapp). |
 | [public.colaborador_vinculo](tables/public/colaborador_vinculo.md) | table | sim | 1 | 5 | não | De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao. |
 | [public.competencies](tables/public/competencies.md) | table | sim | 2 | 8 | não |  |
 | [public.cron_job_watch_baseline](tables/public/cron_job_watch_baseline.md) | table | sim | 0 | 2 | não | Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado. |

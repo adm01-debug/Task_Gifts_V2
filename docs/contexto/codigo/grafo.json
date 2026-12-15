@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1208,
- "arestas": 5583,
+ "nos": 1209,
+ "arestas": 5589,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,7 +10,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 317
+   "importado_por": 318
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -26,7 +26,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 194
+   "importado_por": 195
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 54
+   "importado_por": 55
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",

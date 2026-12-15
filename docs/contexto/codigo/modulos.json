@@ -653,6 +653,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -997,7 +998,8 @@
     "user_wants_in_app_notification",
     "verify_certificate",
     "weekly_challenge_settle",
-    "weekly_challenge_start"
+    "weekly_challenge_start",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -1246,7 +1248,7 @@
    "modulo": "components/admin",
    "arquivos": 56,
    "testes": 0,
-   "linhas": 13988,
+   "linhas": 14022,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1871,6 +1873,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -2208,7 +2211,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -5524,6 +5528,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -5861,7 +5866,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -6599,6 +6605,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -6936,7 +6943,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -7036,13 +7044,13 @@
   },
   {
    "modulo": "components/notifications",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 283,
+   "linhas": 359,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAccessibility",
     "useAccessibilityOpcoes",
@@ -7065,16 +7073,22 @@
    "hooks_definidos": [],
    "edges": [
     "competency-alerts",
-    "detect-new-device"
+    "detect-new-device",
+    "zapp-mensagens"
    ],
    "tabelas": [
+    "colaborador_grupo_suprimento",
     "new_device_alerts",
     "notification_templates",
     "notifications",
-    "user_devices"
+    "profiles",
+    "user_devices",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
-    "registrar_meu_acesso"
+    "registrar_meu_acesso",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -7109,9 +7123,11 @@
     "services"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "framer-motion",
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -9088,6 +9104,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -9425,7 +9442,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -12966,6 +12984,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -13303,7 +13322,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -13543,7 +13563,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28116,
+   "linhas": 28118,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -14290,6 +14310,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -14641,7 +14662,8 @@
     "user_wants_in_app_notification",
     "verify_certificate",
     "weekly_challenge_settle",
-    "weekly_challenge_start"
+    "weekly_challenge_start",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -14864,7 +14886,7 @@
    "modulo": "services",
    "arquivos": 112,
    "testes": 0,
-   "linhas": 24636,
+   "linhas": 24695,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14937,6 +14959,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -15250,7 +15273,8 @@
     "user_wants_in_app_notification",
     "verify_certificate",
     "weekly_challenge_settle",
-    "weekly_challenge_start"
+    "weekly_challenge_start",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -15323,6 +15347,7 @@
      "climate_survey_questions",
      "climate_survey_responses",
      "climate_surveys",
+     "colaborador_grupo_suprimento",
      "colaborador_vinculo",
      "competencies",
      "custom_quests",
@@ -15635,7 +15660,8 @@
      "user_wants_in_app_notification",
      "verify_certificate",
      "weekly_challenge_settle",
-     "weekly_challenge_start"
+     "weekly_challenge_start",
+     "zapp_colaboradores_do_departamento"
     ]
    },
    "importado_por_outros_modulos": [
@@ -16395,6 +16421,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -16732,7 +16759,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "buckets": [
     "org-assets"
@@ -16825,7 +16853,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 599,
+   "testes": 600,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

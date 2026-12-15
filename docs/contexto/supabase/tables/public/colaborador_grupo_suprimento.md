@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -53,6 +53,26 @@
 | USING | `(usuario_id = auth.uid())` |
 | WITH CHECK |  |
 
+### `colaborador_grupo_suprimento_dono_apaga`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `((usuario_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
+| WITH CHECK |  |
+
+### `colaborador_grupo_suprimento_dono_insere`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `((usuario_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
+
 ### `colaborador_grupo_suprimento_leitura_gestor`
 
 | campo | valor |
@@ -73,5 +93,5 @@ _nenhum_
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, SELECT, UPDATE |
+| authenticated | DELETE, INSERT, SELECT |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

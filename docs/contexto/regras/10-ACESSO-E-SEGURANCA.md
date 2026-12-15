@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b6d68f3c6` · branch `main` · 2026-12-15 19:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a286c89b82` · branch `main` · 2026-12-15 20:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -76,7 +76,7 @@
 | `climate_survey_questions` | enabled | public: exists (select 1 from climate_surveys s where s.id = survey_id and (s.status in ('active','completed') or s.created_by = auth.uid() <br>public: exists (select 1 from climate_surveys s where s.id = survey_id and (s.created_by = auth.uid() or has_role(auth.uid(), 'admin'))) | public: (EXISTS ( SELECT 1 FROM climate_surveys s WHERE ((s.id = climate_survey_questions.survey_id) AND ((s.created_by = auth.uid()) OR has<br>public: exists (select 1 from climate_surveys s where s.id = survey_id and (s.created_by = auth.uid() or has_role(auth.uid(), 'admin'))) | public: (EXISTS ( SELECT 1 FROM climate_surveys s WHERE ((s.id = climate_survey_questions.survey_id) AND ((s.created_by = auth.uid()) OR has<br>public: exists (select 1 from climate_surveys s where s.id = survey_id and (s.created_by = auth.uid() or has_role(auth.uid(), 'admin'))) | public: (EXISTS ( SELECT 1 FROM climate_surveys s WHERE ((s.id = climate_survey_questions.survey_id) AND (s.status = 'draft'::text) AND ((s.<br>public: exists (select 1 from climate_surveys s where s.id = survey_id and (s.created_by = auth.uid() or has_role(auth.uid(), 'admin'))) |
 | `climate_survey_responses` | enabled | public: user_id = auth.uid() or has_role(auth.uid(), 'admin') | public: auth.uid() = user_id | public: user_id = auth.uid() | — |
 | `climate_surveys` | enabled | public: status in ('active', 'completed') or created_by = auth.uid() or has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') or has_role(auth.uid(), 'manager') | public: created_by = auth.uid() or has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') |
-| `colaborador_grupo_suprimento` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>authenticated: usuario_id = auth.uid() | — | — | — |
+| `colaborador_grupo_suprimento` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)<br>authenticated: usuario_id = auth.uid() | authenticated: usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role) | — | authenticated: usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role) |
 | `colaborador_vinculo` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') | — | — | — |
 | `competencies` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `cron_job_watch_baseline` | enabled | — | — | — | — |
@@ -809,7 +809,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | delete | `pdi_mentors`, `ai_course_jobs`, `checkins`, `climate_question_answers`, `climate_survey_responses`, `development_plans`, `direct_duels`, `feedback_evaluations`, `feedback_requests`, `lucky_wheel_whatif_snapshots`, `mentorship_mission_progress`, `mentorship_pairs`, `mentorship_requests`, `module_progress`, `new_device_alerts` … +17 |
 | grant | authenticated | execute | `get_executive_metrics`, `get_monthly_trends`, `get_department_metrics`, `generate_engagement_snapshot`, `get_department_metrics`, `get_executive_metrics`, `get_monthly_trends`, `get_nine_box_distribution`, `get_security_stats`, `generate_engagement_snapshot`, `get_quiz_category_stats`, `get_webhook_delivery_hourly_24h`, `get_alert_mttr_by_type_7d`, `get_alert_heatmap_30d`, `get_security_digest_history` … +164 |
 | grant | authenticated | insert | `user_challenges`, `ux_events`, `audit_logs` |
-| grant | authenticated | insert, delete | `organizations`, `session_logs` |
+| grant | authenticated | insert, delete | `organizations`, `session_logs`, `colaborador_grupo_suprimento` |
 | grant | authenticated | insert, update, delete | `boss_battles`, `boss_win_rate_goals`, `memory_decks`, `memory_pairs`, `api_request_logs`, `auction_admin_events`, `auction_bids`, `bingo_cards`, `bingo_marks`, `board_moves`, `board_player_states`, `boss_battle_damage`, `boss_battle_rewards`, `campaign_team_split_batches`, `campaign_team_split_entries` … +36 |
 | grant | authenticated | select | `push_notification_logs`, `engagement_action_playbooks`, `nr1_risk_categories`, `nr1_factor_mappings`, `purchase_approvals`, `campaign_team_split_batches`, `campaign_team_split_entries`, `lucky_wheel_prize_audit`, `lucky_wheel_payout_snapshots`, `lucky_wheel_settings_audit`, `scratch_card_prizes`, `scratch_cards`, `lightning_quiz_sessions`, `lightning_quiz_answers`, `lightning_quiz_sessions` … +52 |
 | grant | authenticated | select, delete | `ux_events` |
@@ -851,7 +851,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | insert, update, delete, truncate | `shop_purchases` |
 | revoke | authenticated | select | `profiles`, `wager_questions` |
 | revoke | authenticated | select, delete, truncate | `profiles` |
-| revoke | authenticated | update | `action_plan_updates`, `activity_reactions`, `ai_coach_messages`, `announcement_reads`, `api_request_logs`, `attendance_records`, `auction_admin_events`, `auction_bids`, `audit_logs`, `bingo_cards`, `bingo_marks`, `bitrix24_webhook_logs`, `board_moves`, `board_player_states`, `boss_battle_damage` … +59 |
+| revoke | authenticated | update | `action_plan_updates`, `activity_reactions`, `ai_coach_messages`, `announcement_reads`, `api_request_logs`, `attendance_records`, `auction_admin_events`, `auction_bids`, `audit_logs`, `bingo_cards`, `bingo_marks`, `bitrix24_webhook_logs`, `board_moves`, `board_player_states`, `boss_battle_damage` … +60 |
 | revoke | authenticated, anon | all | `webhook_delivery_stats_24h`, `leaderboard_cache`, `user_two_factor` |
 | revoke | authenticated, anon | execute | `achievement_condition_met` |
 | revoke | authenticated, anon | insert, update | `password_reset_requests` |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b6d68f3c682dc64e88ac9b0c110f8946494305c",
+  "commit": "a286c89b82ab438bb85d484088c70923fbc79bb0",
   "branch": "main",
-  "data_commit": "2026-12-15T16:42:21-03:00",
+  "data_commit": "2026-12-15T17:43:47-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a286c89",
+    "data": "2026-12-15",
+    "assunto": "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)"
+   },
    {
     "sha": "6b6d68f",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "26198d4",
     "data": "2026-12-14",
     "assunto": "chore(lint): troca teto global de warnings por baseline por arquivo (#900)"
-   },
-   {
-    "sha": "9e2e819",
-    "data": "2026-12-14",
-    "assunto": "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)"
    }
   ],
-  "arquivos_mudados_7d": 713,
+  "arquivos_mudados_7d": 715,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2389,
-  "arquivos_codigo": 1834,
-  "linhas_codigo": 324243,
+  "arquivos_total": 2392,
+  "arquivos_codigo": 1836,
+  "linhas_codigo": 324520,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 570,
+  "componentes": 571,
   "hooks": 184,
   "edge_functions": 25,
   "tabelas": 257,
-  "migrations": 388,
+  "migrations": 389,
   "cron_jobs": 46,
-  "testes": 628,
+  "testes": 629,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 82
@@ -387,8 +387,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 508,
-   "linhas": 90122
+   "arquivos": 509,
+   "linhas": 90232
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28303
+   "linhas": 28305
   },
   "src/services": {
    "arquivos": 115,
-   "linhas": 25206
+   "linhas": 25265
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 599,
-   "linhas": 74836
+   "arquivos": 600,
+   "linhas": 74942
   },
   "src/types": {
    "arquivos": 2,
@@ -549,6 +549,10 @@
    "linhas": 659
   },
   {
+   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+   "linhas": 646
+  },
+  {
    "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 644
   },
@@ -563,10 +567,6 @@
   {
    "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
    "linhas": 621
-  },
-  {
-   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-   "linhas": 612
   }
  ],
  "qualidade": {

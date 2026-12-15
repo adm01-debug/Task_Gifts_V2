@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 388,
+ "migrations": 389,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -9919,6 +9919,18 @@
      "tipo": "permissive"
     },
     {
+     "nome": "colaborador_grupo_suprimento_dono_apaga",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "colaborador_grupo_suprimento_dono_insere",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "colaborador_grupo_suprimento_leitura_gestor",
      "comando": "select",
      "para": "authenticated",
@@ -9931,7 +9943,7 @@
     "usuario_id->profiles"
    ],
    "criada_em": "20261295000000_aviso_por_grupo_do_departamento.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "zapp-mensagens"
    ],
@@ -36370,6 +36382,11 @@
   },
   {
    "nome": "weekly_challenge_start",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "zapp_colaboradores_do_departamento",
    "definida": true,
    "usada_em": 1
   }

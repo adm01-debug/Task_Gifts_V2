@@ -1264,6 +1264,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -1615,7 +1616,8 @@
     "user_wants_in_app_notification",
     "verify_certificate",
     "weekly_challenge_settle",
-    "weekly_challenge_start"
+    "weekly_challenge_start",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -1697,7 +1699,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 949
+   "arquivos_puxados": 950
   },
   {
    "protegida": false,
@@ -2975,6 +2977,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -3312,7 +3315,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -3385,7 +3389,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -4604,6 +4608,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -4941,7 +4946,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -5014,7 +5020,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -6233,6 +6239,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -6570,7 +6577,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -6643,7 +6651,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -8149,6 +8157,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -8486,7 +8495,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -8559,7 +8569,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -10466,6 +10476,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -10803,7 +10814,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -10876,7 +10888,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -12095,6 +12107,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -12432,7 +12445,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -12505,7 +12519,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -13724,6 +13738,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -14061,7 +14076,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -14134,7 +14150,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -15353,6 +15369,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -15690,7 +15707,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -15763,7 +15781,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -17021,6 +17039,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -17358,7 +17377,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -17431,7 +17451,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -18650,6 +18670,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -18987,7 +19008,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -19060,7 +19082,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -20866,6 +20888,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -21203,7 +21226,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -21276,7 +21300,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -22495,6 +22519,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -22832,7 +22857,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -22905,7 +22931,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -24124,6 +24150,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -24461,7 +24488,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -24534,7 +24562,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -25753,6 +25781,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -26090,7 +26119,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -26163,7 +26193,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -27382,6 +27412,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -27719,7 +27750,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -27792,7 +27824,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -29011,6 +29043,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -29348,7 +29381,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -29421,7 +29455,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -30640,6 +30674,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -30977,7 +31012,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -31050,7 +31086,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -32269,6 +32305,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -32606,7 +32643,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -32679,7 +32717,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -33898,6 +33936,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -34235,7 +34274,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -34308,7 +34348,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -35527,6 +35567,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -35864,7 +35905,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -35937,7 +35979,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -37156,6 +37198,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -37493,7 +37536,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -37566,7 +37610,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -38785,6 +38829,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -39122,7 +39167,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -39195,7 +39241,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -40524,6 +40570,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -40861,7 +40908,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -40934,7 +40982,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -42240,6 +42288,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -42577,7 +42626,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -42650,7 +42700,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -43908,6 +43958,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -44245,7 +44296,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -44318,7 +44370,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -45537,6 +45589,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -45874,7 +45927,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -45947,7 +46001,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -47166,6 +47220,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -47503,7 +47558,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -47576,7 +47632,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -48795,6 +48851,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -49132,7 +49189,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -49205,7 +49263,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -50424,6 +50482,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -50761,7 +50820,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -50834,7 +50894,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -52053,6 +52113,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -52390,7 +52451,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -52463,7 +52525,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -53682,6 +53744,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -54019,7 +54082,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -54092,7 +54156,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -55311,6 +55375,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -55648,7 +55713,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -55721,7 +55787,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -56940,6 +57006,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -57277,7 +57344,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -57350,7 +57418,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -58569,6 +58637,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -58906,7 +58975,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -58979,7 +59049,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -60198,6 +60268,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -60535,7 +60606,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -60608,7 +60680,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -61827,6 +61899,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -62164,7 +62237,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -62237,7 +62311,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -63456,6 +63530,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -63793,7 +63868,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -63866,7 +63942,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -65085,6 +65161,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -65422,7 +65499,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -65495,7 +65573,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -66714,6 +66792,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -67051,7 +67130,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -67124,7 +67204,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -68343,6 +68423,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -68680,7 +68761,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -68753,7 +68835,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -69972,6 +70054,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -70309,7 +70392,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -70382,7 +70466,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -71601,6 +71685,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -71938,7 +72023,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -72011,7 +72097,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -73230,6 +73316,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -73567,7 +73654,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -73640,7 +73728,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -74859,6 +74947,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -75196,7 +75285,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -75269,7 +75359,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -76488,6 +76578,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -76825,7 +76916,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -76898,7 +76990,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -78117,6 +78209,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -78454,7 +78547,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -78527,7 +78621,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -79746,6 +79840,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -80083,7 +80178,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -80156,7 +80252,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -81375,6 +81471,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -81712,7 +81809,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -81785,7 +81883,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -83004,6 +83102,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -83341,7 +83440,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -83414,7 +83514,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -84633,6 +84733,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -84970,7 +85071,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -85043,7 +85145,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -86262,6 +86364,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -86599,7 +86702,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -86672,7 +86776,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -87891,6 +87995,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -88228,7 +88333,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -88301,7 +88407,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -89520,6 +89626,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -89857,7 +89964,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -89930,7 +90038,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -91188,6 +91296,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -91525,7 +91634,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -91598,7 +91708,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -92817,6 +92927,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -93154,7 +93265,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -93227,7 +93339,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -94590,6 +94702,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -94927,7 +95040,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -95000,7 +95114,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -96219,6 +96333,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -96556,7 +96671,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -96629,7 +96745,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -97848,6 +97964,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -98185,7 +98302,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -98258,7 +98376,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -99477,6 +99595,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -99814,7 +99933,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -99887,7 +100007,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": true,
@@ -101106,6 +101226,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -101443,7 +101564,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -101516,7 +101638,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -102735,6 +102857,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -103072,7 +103195,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -103145,7 +103269,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -104364,6 +104488,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -104701,7 +104826,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -104774,7 +104900,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 875
+   "arquivos_puxados": 876
   },
   {
    "protegida": false,
@@ -105994,6 +106120,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -106331,7 +106458,8 @@
     "unlock_avatar_item",
     "user_has_passkeys",
     "user_wants_in_app_notification",
-    "verify_certificate"
+    "verify_certificate",
+    "zapp_colaboradores_do_departamento"
    ],
    "edges": [
     "admin-alerts",
@@ -106404,7 +106532,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 881
+   "arquivos_puxados": 882
   },
   {
    "protegida": false,

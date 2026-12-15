@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 628,
+ "total": 629,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 616
+  "unit": 617
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 601
+   "arquivos": 602
   },
   {
    "padrao": "outro",
@@ -623,6 +623,15 @@
     "src/lib/erroDeMutation.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/test/avisoNoGrupoCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/components/notifications/AvisoNoGrupoCard.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/test/avisoOfflineA2.test.tsx",
@@ -2843,11 +2852,11 @@
   {
    "arquivo": "src/test/mensagensColaboradoresZapp.test.tsx",
    "tipo": "unit",
-   "linhas": 217,
+   "linhas": 239,
    "testa": [
     "src/components/admin/MensagensColaboradores.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/test/mensagensPtBr.test.ts",
@@ -5940,6 +5949,7 @@
   "src/components/navigation/ScreenFeedback.tsx": 1,
   "src/components/navigation/SinalDeCarregamento.tsx": 1,
   "src/components/navigation/TopLoadingBar.tsx": 1,
+  "src/components/notifications/AvisoNoGrupoCard.tsx": 1,
   "src/components/notifications/ListaDeNotificacoes.tsx": 1,
   "src/components/notifications/agruparNotificacoes.ts": 1,
   "src/components/onboarding/TourLauncher.tsx": 2,

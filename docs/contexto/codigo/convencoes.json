@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (469)",
+   "src/components (470)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (601)",
+   "co-localizado (*.test) (602)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (570)"
+  ".tsx (571)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)",
    "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)",
    "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)",
    "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)",
-   "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)",
-   "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)"
+   "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

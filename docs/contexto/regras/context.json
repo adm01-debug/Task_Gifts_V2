@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b6d68f3c682dc64e88ac9b0c110f8946494305c",
+  "sha": "a286c89b82ab438bb85d484088c70923fbc79bb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 19:54 UTC",
-  "files_total": 2402,
-  "code_files": 2259,
-  "code_lines": 384638
+  "generated_at": "2026-12-15 20:49 UTC",
+  "files_total": 2405,
+  "code_files": 2262,
+  "code_lines": 384953
  },
  "version": "1.3.2",
- "facts_hash": "45c67ae5bfd3d33d",
+ "facts_hash": "19a1c5e0767119c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,8 +204,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 939,
-   ".tsx": 865,
-   ".sql": 419,
+   ".tsx": 867,
+   ".sql": 420,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -27166,6 +27166,26 @@
     "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    },
    {
+    "name": "colaborador_grupo_suprimento_dono_insere",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
+    "name": "colaborador_grupo_suprimento_dono_apaga",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -40244,6 +40264,7 @@
    "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
    "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
    "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+   "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -52594,6 +52615,22 @@
     "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "colaborador_grupo_suprimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, delete",
+    "object": "colaborador_grupo_suprimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -55821,19 +55858,24 @@
     "file": "src/pages/Notifications.tsx",
     "component": "Notifications",
     "tables_transitive": [
+     "colaborador_grupo_suprimento",
      "new_device_alerts",
      "notification_templates",
      "notifications",
+     "profiles",
      "role_permissions",
      "roles",
      "user_devices",
-     "user_roles"
+     "user_roles",
+     "zapp_grupos_trabalho",
+     "zapp_mensagens"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [
-     "registrar_meu_acesso"
+     "registrar_meu_acesso",
+     "zapp_colaboradores_do_departamento"
     ],
-    "deps_count": 105
+    "deps_count": 111
    },
    {
     "path": "",
@@ -59059,7 +59101,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 514,
+  "components_count": 515,
   "hooks": [
    {
     "name": "useContacts",
@@ -61787,8 +61829,8 @@
   },
   {
    "module": "src/components",
-   "files": 508,
-   "lines": 90122,
+   "files": 509,
+   "lines": 90232,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62402,7 +62444,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28303,
+   "lines": 28305,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -62575,7 +62617,7 @@
   {
    "module": "src/services",
    "files": 115,
-   "lines": 25206,
+   "lines": 25265,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -62621,6 +62663,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_grupo_suprimento",
     "colaborador_vinculo",
     "competencies",
     "custom_quests",
@@ -62977,8 +63020,8 @@
   },
   {
    "module": "src/test",
-   "files": 599,
-   "lines": 74836,
+   "files": 600,
+   "lines": 74942,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63076,6 +63119,7 @@
     "src/test/avatarService.test.ts",
     "src/test/avisoDescartarRascunho.test.tsx",
     "src/test/avisoGlobalMutation86.test.ts",
+    "src/test/avisoNoGrupoCard.test.tsx",
     "src/test/avisoOfflineA2.test.tsx",
     "src/test/avisoUnico.test.tsx",
     "src/test/avisosVencimentoCertificado.test.tsx",
@@ -63106,8 +63150,7 @@
     "src/test/bossHistoryExport.simulation.test.ts",
     "src/test/bossHistoryTrend.simulation.test.ts",
     "src/test/bossLeaderboard.simulation.test.ts",
-    "src/test/bossReport.edgecases.test.ts",
-    "src/test/bossReport.simulation.test.ts"
+    "src/test/bossReport.edgecases.test.ts"
    ]
   },
   {
@@ -63367,8 +63410,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 388,
-   "lines": 54380,
+   "files": 389,
+   "lines": 54418,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63899,7 +63942,14 @@
    },
    "colaborador_grupo_suprimento": {
     "select": [
+     "src/services/zappMensagensService.ts",
      "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "insert": [
+     "src/services/zappMensagensService.ts"
+    ],
+    "delete": [
+     "src/services/zappMensagensService.ts"
     ]
    },
    "colaborador_vinculo": {
@@ -67990,6 +68040,9 @@
    ],
    "weekly_challenge_start": [
     "src/services/weeklyChallengesService.ts"
+   ],
+   "zapp_colaboradores_do_departamento": [
+    "src/services/zappMensagensService.ts"
    ]
   },
   "invokes": {
@@ -73328,6 +73381,10 @@
     "msg": "Sessão expirada. Entre novamente para registrar a apuração."
    },
    {
+    "file": "src/services/zappMensagensService.ts",
+    "msg": "Entre na sua conta para mudar o aviso."
+   },
+   {
     "file": "src/stories/accessibility/Patterns.stories.tsx",
     "msg": ">\n            <AlertCircle className="
    },
@@ -73894,6 +73951,10 @@
    {
     "file": "src/components/admin/MensagensColaboradores.tsx",
     "text": "- passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem"
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "text": "sem permissao para ela, a tela cai na lista simples de profiles."
    },
    {
     "file": "src/components/admin/OrganizationSettings.tsx",
@@ -75430,6 +75491,10 @@
    {
     "file": "src/services/zappMensagensService.ts",
     "text": "* Mensagens aos colaboradores saem pelo Zapp Web V2 (regra do dono, 14/12/2026)."
+   },
+   {
+    "file": "src/services/zappMensagensService.ts",
+    "text": "caso (sem permissao) a tela cai na lista simples de `profiles`."
    },
    {
     "file": "supabase/functions/_shared/blocklist.ts",
@@ -102071,6 +102136,26 @@
     "name": "erro desconhecido cai em mensagem generica, nunca em texto vazio"
    },
    {
+    "file": "src/test/avisoNoGrupoCard.test.tsx",
+    "name": "AvisoNoGrupoCard"
+   },
+   {
+    "file": "src/test/avisoNoGrupoCard.test.tsx",
+    "name": "aparece ligado quando o colaborador nao pediu para sair"
+   },
+   {
+    "file": "src/test/avisoNoGrupoCard.test.tsx",
+    "name": "desligar grava o pedido de saida"
+   },
+   {
+    "file": "src/test/avisoNoGrupoCard.test.tsx",
+    "name": "ligar de volta remove o pedido de saida"
+   },
+   {
+    "file": "src/test/avisoNoGrupoCard.test.tsx",
+    "name": "mostra o erro quando o banco recusa a gravacao"
+   },
+   {
     "file": "src/test/avisoOfflineA2.test.tsx",
     "name": "aviso de offline diz o que espera a conexao (A2)"
    },
@@ -112425,6 +112510,10 @@
    {
     "file": "src/test/mensagensColaboradoresZapp.test.tsx",
     "name": "avisa que o colaborador sem telefone nao recebe"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "diz para qual grupo vai o aviso do colaborador sem telefone"
    },
    {
     "file": "src/test/mensagensColaboradoresZapp.test.tsx",
@@ -130197,6 +130286,26 @@
     "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    },
    {
+    "name": "colaborador_grupo_suprimento_dono_insere",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
+    "name": "colaborador_grupo_suprimento_dono_apaga",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -143010,9 +143119,13 @@
      "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
      "authenticated: usuario_id = auth.uid()"
     ],
-    "INSERT": [],
+    "INSERT": [
+     "authenticated: usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)"
+    ],
     "UPDATE": [],
-    "DELETE": []
+    "DELETE": [
+     "authenticated: usuario_id = auth.uid() OR public.has_role(auth.uid(), 'admin'::public.app_role)"
+    ]
    },
    "colaborador_vinculo": {
     "rls": "enabled",
@@ -158542,6 +158655,22 @@
     "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "colaborador_grupo_suprimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, delete",
+    "object": "colaborador_grupo_suprimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -165200,7 +165329,7 @@
   },
   "src/components/admin/MensagensColaboradores.tsx": {
    "path": "src/components/admin/MensagensColaboradores.tsx",
-   "lines": 612,
+   "lines": 646,
    "exports": [
     "function MensagensColaboradores"
    ],
@@ -165241,7 +165370,8 @@
     }
    ],
    "rule_comments": [
-    "- passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem"
+    "- passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem",
+    "sem permissao para ela, a tela cai na lista simples de profiles."
    ]
   },
   "src/components/admin/MoodAnalytics.tsx": {
@@ -168844,6 +168974,13 @@
   "src/components/navigation/index.ts": {
    "path": "src/components/navigation/index.ts",
    "lines": 9
+  },
+  "src/components/notifications/AvisoNoGrupoCard.tsx": {
+   "path": "src/components/notifications/AvisoNoGrupoCard.tsx",
+   "lines": 76,
+   "exports": [
+    "function AvisoNoGrupoCard"
+   ]
   },
   "src/components/notifications/BulkChannelActions.tsx": {
    "path": "src/components/notifications/BulkChannelActions.tsx",
@@ -183065,7 +183202,7 @@
   },
   "src/pages/Notifications.tsx": {
    "path": "src/pages/Notifications.tsx",
-   "lines": 106,
+   "lines": 108,
    "exports": [
     "default Notifications"
    ]
@@ -192450,7 +192587,7 @@
   },
   "src/services/zappMensagensService.ts": {
    "path": "src/services/zappMensagensService.ts",
-   "lines": 181,
+   "lines": 240,
    "exports": [
     "type CanalZapp",
     "type StatusMensagemZapp",
@@ -192460,6 +192597,7 @@
     "interface DiagnosticoZapp",
     "interface ResultadoGrupoZapp",
     "interface ColaboradorComTelefone",
+    "interface ColaboradorDoDepartamento",
     "const zappMensagensService"
    ],
    "tables": [
@@ -192474,6 +192612,18 @@
     {
      "table": "profiles",
      "op": "select"
+    },
+    {
+     "table": "colaborador_grupo_suprimento",
+     "op": "select"
+    },
+    {
+     "table": "colaborador_grupo_suprimento",
+     "op": "insert"
+    },
+    {
+     "table": "colaborador_grupo_suprimento",
+     "op": "delete"
     }
    ],
    "table_cols": {
@@ -192482,8 +192632,17 @@
      "email",
      "id",
      "phone"
+    ],
+    "colaborador_grupo_suprimento": [
+     "usuario_id"
     ]
    },
+   "rpc": [
+    "zapp_colaboradores_do_departamento"
+   ],
+   "errors": [
+    "Entre na sua conta para mudar o aviso."
+   ],
    "enums": [
     {
      "name": "CanalZapp",
@@ -192495,7 +192654,8 @@
     }
    ],
    "rule_comments": [
-    "* Mensagens aos colaboradores saem pelo Zapp Web V2 (regra do dono, 14/12/2026)."
+    "* Mensagens aos colaboradores saem pelo Zapp Web V2 (regra do dono, 14/12/2026).",
+    "caso (sem permissao) a tela cai na lista simples de `profiles`."
    ]
   },
   "src/services/behavioralBadges/badges.ts": {
@@ -194155,6 +194315,18 @@
     "falha de rede pede para verificar a conexao",
     "mutation com onError proprio nao ganha segundo aviso",
     "erro desconhecido cai em mensagem generica, nunca em texto vazio"
+   ]
+  },
+  "src/test/avisoNoGrupoCard.test.tsx": {
+   "path": "src/test/avisoNoGrupoCard.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "AvisoNoGrupoCard",
+    "aparece ligado quando o colaborador nao pediu para sair",
+    "desligar grava o pedido de saida",
+    "ligar de volta remove o pedido de saida",
+    "mostra o erro quando o banco recusa a gravacao"
    ]
   },
   "src/test/avisoOfflineA2.test.tsx": {
@@ -198789,12 +198961,13 @@
   },
   "src/test/mensagensColaboradoresZapp.test.tsx": {
    "path": "src/test/mensagensColaboradoresZapp.test.tsx",
-   "lines": 217,
+   "lines": 239,
    "is_test": true,
    "tests": [
     "MensagensColaboradores — envio pelo Zapp Web V2",
     "envia ao colaborador escolhido e limpa o texto",
     "avisa que o colaborador sem telefone nao recebe",
+    "diz para qual grupo vai o aviso do colaborador sem telefone",
     "envia ao grupo de trabalho escolhido",
     "cadastra grupo novo sem id",
     "nao cadastra grupo sem a chave do Zapp",
@@ -212413,6 +212586,10 @@
    "lines": 176,
    "uses_service_role": true
   },
+  "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql": {
+   "path": "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql",
+   "lines": 38
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -212530,10 +212707,25 @@
   }
  },
  "git": {
-  "sha": "6b6d68f3c682dc64e88ac9b0c110f8946494305c",
+  "sha": "a286c89b82ab438bb85d484088c70923fbc79bb0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "a286c89",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)",
+    "files": [
+     "src/components/admin/MensagensColaboradores.tsx",
+     "src/components/notifications/AvisoNoGrupoCard.tsx",
+     "src/pages/Notifications.tsx",
+     "src/services/zappMensagensService.ts",
+     "src/test/avisoNoGrupoCard.test.tsx",
+     "src/test/mensagensColaboradoresZapp.test.tsx",
+     "supabase/migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql"
+    ]
+   },
    {
     "sha": "6b6d68f",
     "date": "2026-12-15",
@@ -212914,17 +213106,6 @@
      "src/components/effects/MiniConfetti.tsx",
      "src/test/animacoesDeterministicas261214.test.tsx"
     ]
-   },
-   {
-    "sha": "13868cf",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "src/services/successionService.ts",
-     "src/test/sucessaoPosicaoInexistente36.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -212945,6 +213126,14 @@
     5
    ],
    [
+    "src/components/admin/MensagensColaboradores.tsx",
+    4
+   ],
+   [
+    "src/services/zappMensagensService.ts",
+    4
+   ],
+   [
     "supabase/config.toml",
     4
    ],
@@ -212961,14 +213150,6 @@
     4
    ],
    [
-    "src/components/admin/MensagensColaboradores.tsx",
-    3
-   ],
-   [
-    "src/services/zappMensagensService.ts",
-    3
-   ],
-   [
     "supabase/functions/_shared/contracts/_fixtures/index.ts",
     3
    ],
@@ -212981,8 +213162,8 @@
     3
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
-    3
+    "src/test/mensagensColaboradoresZapp.test.tsx",
+    2
    ],
    [
     "src/components/admin/AdminTabsList.tsx",
