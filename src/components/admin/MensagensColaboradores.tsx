@@ -49,7 +49,7 @@ const ROTULO_STATUS: Record<StatusMensagemZapp, string> = {
   pendente: "Pendente",
   enviado: "Enviado",
   falhou: "Falhou",
-  sem_destino: "Sem telefone",
+  sem_destino: "Sem destino",
   zapp_indisponivel: "Zapp fora do ar",
 };
 
