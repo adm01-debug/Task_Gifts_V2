@@ -27,6 +27,8 @@ function stubRepo(opcoes: {
   perfis?: Perfil[];
   grupos?: Grupo[];
   notificacoes?: NotificacaoPendente[];
+  /** Grupo do departamento do colaborador (sem telefone, e' o destino do aviso). */
+  grupoDoColaborador?: Grupo | null;
   registro?: Registro;
 }): Repositorio {
   const perfis = opcoes.perfis ?? [];
@@ -35,6 +37,7 @@ function stubRepo(opcoes: {
   return {
     perfilPorId: (id) => Promise.resolve(perfis.find((p) => p.id === id) ?? null),
     grupoPorId: (id) => Promise.resolve(grupos.find((g) => g.id === id) ?? null),
+    grupoDoColaborador: () => Promise.resolve(opcoes.grupoDoColaborador ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
       opcoes.registro?.linhas.push(linha);
@@ -478,4 +481,98 @@ Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tud
   Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
   const req = new Request("http://x", { headers: { "x-internal-secret": "qualquer" } });
   assertEquals(verificarSecretInterno(req), false);
+});
+
+Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    grupoDoColaborador: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", usuarioId: "perfil-2" },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, true);
+  assertEquals(resultado.destino, grupoAtivo.jid);
+  assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+  assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
+  assertEquals(corpo.recipients, undefined);
+});
+
+Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilComTelefone],
+    grupoDoColaborador: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.destino, "5511912345678");
+  assertEquals(resultado.viaGrupo, undefined);
+  assertEquals(registro.linhas[0].grupo_id, null);
+});
+
+Deno.test("enviarMensagem: sem telefone e sem grupo o aviso continua sem_destino", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilSemTelefone], grupoDoColaborador: null, registro });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () => {
+      registro.chamadas.push({ url: "nao-deveria", init: {} });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-2" },
+  );
+  assertEquals(resultado.status, "sem_destino");
+  assertEquals(registro.chamadas.length, 0);
+  assertEquals(/grupo de trabalho/.test(String(resultado.erro)), true);
+});
+
+Deno.test("grupoDoColaborador: opt-out do colaborador derruba o grupo do departamento", async () => {
+  const linhas: Record<string, unknown[]> = {
+    colaborador_grupo_suprimento: [{ usuario_id: "perfil-2" }],
+    team_members: [{ department_id: "dep-1" }],
+    zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
+  };
+  const consultas = (tabela: string) => ({
+    select: () => consultas(tabela),
+    eq: () => consultas(tabela),
+    order: () => consultas(tabela),
+    limit: () => consultas(tabela),
+    maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
+  });
+  const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
+  assertEquals(await repo.grupoDoColaborador("perfil-2"), null);
+});
+
+Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento", async () => {
+  const linhas: Record<string, unknown[]> = {
+    colaborador_grupo_suprimento: [],
+    team_members: [{ department_id: "dep-1" }],
+    zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
+  };
+  const consultas = (tabela: string) => ({
+    select: () => consultas(tabela),
+    eq: () => consultas(tabela),
+    order: () => consultas(tabela),
+    limit: () => consultas(tabela),
+    maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
+  });
+  const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
+  const grupo = await repo.grupoDoColaborador("perfil-2");
+  assertEquals(grupo?.id, grupoAtivo.id);
+  assertEquals(grupo?.jid, grupoAtivo.jid);
 });
