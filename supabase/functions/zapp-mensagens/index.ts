@@ -46,8 +46,8 @@ const ZAPP_PROJETO = "promo_gifts";
 const LIMITE_NOTIFICACOES = 25;
 
 export interface Perfil {
+  /** `profiles.id` E' o id do usuario do Supabase Auth (FK para `auth.users`). */
   id: string;
-  user_id: string;
   display_name: string | null;
   phone: string | null;
   email: string | null;
@@ -87,7 +87,6 @@ export interface LinhaLog {
 /** Operacoes de banco que a edge usa (interface curta: o teste injeta stub). */
 export interface Repositorio {
   perfilPorId: (id: string) => Promise<Perfil | null>;
-  perfilPorUsuario: (userId: string) => Promise<Perfil | null>;
   grupoPorId: (id: string) => Promise<Grupo | null>;
   gruposAtivos: () => Promise<Grupo[]>;
   registrarMensagem: (linha: LinhaLog) => Promise<string | null>;
@@ -394,7 +393,7 @@ export async function notificarPendentes(
   let enviadas = 0;
   let semDestino = 0;
   for (const notificacao of pendentes) {
-    const perfil = await deps.repo.perfilPorUsuario(notificacao.user_id);
+    const perfil = await deps.repo.perfilPorId(notificacao.user_id);
     if (!perfil) continue;
     const resultado = await enviarMensagem(deps, {
       canal: "contato",
@@ -601,15 +600,12 @@ export function criarRepositorio(entrada: unknown): Repositorio {
   const client = entrada as DbClient;
   return {
     async perfilPorId(id) {
+      // `public.profiles` nao tem a coluna `user_id`: a chave primaria JA E' o id
+      // do auth.users. Pedir `user_id` aqui fazia o PostgREST responder 400 e o
+      // perfil chegava nulo em toda chamada, sem erro visivel.
       const { data } = await client.from("profiles")
-        .select("id, user_id, display_name, phone, email")
+        .select("id, display_name, phone, email")
         .eq("id", id).maybeSingle();
-      return (data as Perfil | null) ?? null;
-    },
-    async perfilPorUsuario(userId) {
-      const { data } = await client.from("profiles")
-        .select("id, user_id, display_name, phone, email")
-        .eq("user_id", userId).maybeSingle();
       return (data as Perfil | null) ?? null;
     },
     async grupoPorId(id) {
@@ -628,9 +624,23 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const { data, error } = await client.from("zapp_mensagens")
         .insert(linha).select("id").single();
       if (error) {
-        // `notificacao_id` unico: outra execucao ja registrou (ou ja enviou)
-        // esta notificacao. Nao e erro para o chamador.
-        return null;
+        // `notificacao_id` unico (indice parcial): a notificacao ja tem linha -
+        // tentativa anterior que ficou `sem_destino`/`falhou` ou execucao
+        // concorrente do cron. Reaproveita a mesma linha em vez de perder o
+        // resultado do novo envio: o id volta igual, entao o `request_id` do
+        // Zapp tambem e' o mesmo e ele nao entrega duas vezes.
+        if (!linha.notificacao_id) return null;
+        const { data: existente } = await client.from("zapp_mensagens")
+          .update({
+            destino: linha.destino,
+            destino_nome: linha.destino_nome,
+            texto: linha.texto,
+            status: linha.status,
+            erro: linha.erro ?? null,
+          })
+          .eq("notificacao_id", linha.notificacao_id)
+          .select("id").maybeSingle();
+        return existente ? String((existente as { id: string }).id) : null;
       }
       return (data as { id: string }).id;
     },
@@ -645,11 +655,16 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const recentes = (data ?? []) as NotificacaoPendente[];
       if (recentes.length === 0) return [];
       const ids: string[] = recentes.map((n: NotificacaoPendente) => n.id);
+      // So `enviado` encerra o aviso. Linha `sem_destino`/`falhou` continua
+      // pendente de proposito: quando o colaborador ganha telefone (ou o Zapp
+      // volta), a proxima rodada do cron entrega - antes, a primeira tentativa
+      // virava uma linha e o aviso nunca mais era tentado.
       const { data: jaEnviadas } = await client.from("zapp_mensagens")
-        .select("notificacao_id").in("notificacao_id", ids);
-      const linhas = (jaEnviadas ?? []) as { notificacao_id: string | null }[];
+        .select("notificacao_id, status").in("notificacao_id", ids);
+      const linhas = (jaEnviadas ?? []) as { notificacao_id: string | null; status: string }[];
       const enviadas = new Set<string>(
         linhas
+          .filter((linha) => linha.status === "enviado")
           .map((linha): string | null => linha.notificacao_id)
           .filter((valor): valor is string => valor !== null),
       );

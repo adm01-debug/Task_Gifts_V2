@@ -33,8 +33,6 @@ function stubRepo(opcoes: {
   let contador = 0;
   return {
     perfilPorId: (id) => Promise.resolve(perfis.find((p) => p.id === id) ?? null),
-    perfilPorUsuario: (userId) =>
-      Promise.resolve(perfis.find((p) => p.user_id === userId) ?? null),
     grupoPorId: (id) => Promise.resolve(grupos.find((g) => g.id === id) ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
@@ -85,7 +83,6 @@ const grupoAtivo: Grupo = {
 
 const perfilComTelefone: Perfil = {
   id: "perfil-1",
-  user_id: "auth-1",
   display_name: "Ana",
   phone: "(11) 91234-5678",
   email: "ana@promo.test",
@@ -93,7 +90,6 @@ const perfilComTelefone: Perfil = {
 
 const perfilSemTelefone: Perfil = {
   id: "perfil-2",
-  user_id: "auth-2",
   display_name: "Bruno",
   phone: null,
   email: null,
@@ -101,7 +97,6 @@ const perfilSemTelefone: Perfil = {
 
 const perfilSoEmail: Perfil = {
   id: "perfil-3",
-  user_id: "auth-3",
   display_name: "Carla",
   phone: null,
   email: "Carla@Promo.Test",
@@ -276,8 +271,8 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
     perfis: [perfilComTelefone, perfilSemTelefone],
     registro,
     notificacoes: [
-      { id: "n-1", user_id: "auth-1", title: "Meta batida", message: "120% da meta." },
-      { id: "n-2", user_id: "auth-2", title: "Aviso", message: "Reuniao as 9h." },
+      { id: "n-1", user_id: "perfil-1", title: "Meta batida", message: "120% da meta." },
+      { id: "n-2", user_id: "perfil-2", title: "Aviso", message: "Reuniao as 9h." },
     ],
   });
   const resumo = await notificarPendentes(
