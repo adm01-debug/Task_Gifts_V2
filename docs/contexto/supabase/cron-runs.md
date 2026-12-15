@@ -43,9 +43,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.07 | 0 rows |
 | 2026-12-15 02:30:00 | succeeded | 0.09 | 0 rows |
 | 2026-12-15 01:30:00 | succeeded | 0.09 | 0 rows |
-| 2026-12-15 00:30:00 | succeeded | 0.10 | 0 rows |
 
 
 ## 6 · check-overdue-postmortems
@@ -86,45 +86,45 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.25 | REFRESH MATERIALIZED VIEW |
+| 2026-12-15 03:25:00 | succeeded | 0.20 | REFRESH MATERIALIZED VIEW |
 | 2026-12-15 03:20:00 | succeeded | 0.08 | REFRESH MATERIALIZED VIEW |
-| 2026-12-15 03:15:00 | succeeded | 0.23 | REFRESH MATERIALIZED VIEW |
-| 2026-12-15 03:10:00 | succeeded | 0.18 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-15 03:25:00 | succeeded | 0.03 | 1 row |
 | 2026-12-15 03:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 03:15:00 | succeeded | 0.07 | 1 row |
-| 2026-12-15 03:10:00 | succeeded | 0.03 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.07 | 1 row |
+| 2026-12-15 03:25:00 | succeeded | 0.01 | 1 row |
 | 2026-12-15 03:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 03:15:00 | succeeded | 0.06 | 1 row |
-| 2026-12-15 03:10:00 | succeeded | 0.05 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.14 | 1 row |
 | 2026-12-15 03:15:00 | succeeded | 0.11 | 1 row |
 | 2026-12-15 03:00:00 | succeeded | 0.13 | 1 row |
-| 2026-12-15 02:45:00 | succeeded | 0.10 | 1 row |
 
 
 ## 16 · check-prediction-markets-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.05 | 1 row |
 | 2026-12-15 03:15:00 | succeeded | 0.04 | 1 row |
 | 2026-12-15 03:00:00 | succeeded | 0.07 | 1 row |
-| 2026-12-15 02:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 17 · lucky-wheel-payout-snapshot
@@ -231,18 +231,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-15 03:23:00 | succeeded | 0.00 | 1 row |
-| 2026-12-15 03:22:00 | succeeded | 0.01 | 1 row |
-| 2026-12-15 03:21:00 | succeeded | 0.01 | 1 row |
+| 2026-12-15 03:34:00 | succeeded | 0.02 | 1 row |
+| 2026-12-15 03:33:00 | succeeded | 0.03 | 1 row |
+| 2026-12-15 03:32:00 | succeeded | 0.05 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.07 | 1 row |
+| 2026-12-15 03:25:00 | succeeded | 0.01 | 1 row |
 | 2026-12-15 03:20:00 | succeeded | 0.04 | 1 row |
-| 2026-12-15 03:15:00 | succeeded | 0.03 | 1 row |
-| 2026-12-15 03:10:00 | succeeded | 0.05 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
@@ -265,18 +265,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.10 | 1 row |
 | 2026-12-15 03:15:00 | succeeded | 0.02 | 1 row |
 | 2026-12-15 03:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-15 02:45:00 | succeeded | 0.03 | 1 row |
 
 
 ## 35 · expire-climate-surveys
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.08 | 1 row |
 | 2026-12-15 03:15:00 | succeeded | 0.06 | 1 row |
 | 2026-12-15 03:00:00 | succeeded | 0.08 | 1 row |
-| 2026-12-15 02:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 36 · climate-survey-reminders
@@ -315,9 +315,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 03:30:00 | succeeded | 0.07 | 1 row |
 | 2026-12-15 03:15:00 | succeeded | 0.08 | 1 row |
 | 2026-12-15 03:00:00 | succeeded | 0.09 | 1 row |
-| 2026-12-15 02:45:00 | succeeded | 0.09 | 1 row |
 
 
 ## 69 · weekly-challenge-settle
@@ -336,3 +336,8 @@ _nenhum_
 | 2026-12-15 00:00:01 | succeeded | 0.20 | 1 row |
 | 2026-12-14 18:00:00 | succeeded | 0.24 | 1 row |
 | 2026-12-14 12:00:00 | succeeded | 0.12 | 1 row |
+
+
+## 71 · zapp-mensagens-pendentes-5min
+
+_nenhum_

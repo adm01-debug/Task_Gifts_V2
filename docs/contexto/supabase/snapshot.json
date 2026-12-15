@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -329,15 +329,15 @@
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 64
+        "version": 65
       },
       {
         "created_at": 1785958695900,
@@ -377,27 +377,27 @@
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 102
+        "version": 103
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1794660085774,
@@ -413,15 +413,15 @@
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 32
+        "version": 33
       },
       {
         "created_at": 1785958701509,
@@ -437,27 +437,27 @@
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1785958705268,
@@ -473,15 +473,15 @@
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1794660101904,
@@ -533,15 +533,15 @@
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1795365661833,
@@ -557,15 +557,15 @@
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797303833604,
+        "updated_at": 1797305546831,
         "verify_jwt": "[REDACTED]",
-        "version": 1
+        "version": 2
       }
     ],
     "enabled": true,
@@ -36243,6 +36243,318 @@
         "schema": "public",
         "table": "weekly_challenges",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "group_key",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jid",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "departamento_id",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "canal",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino_nome",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "texto",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grupo_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "usuario_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "departamento_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "solicitante_id",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notificacao_id",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
+      },
+      {
+        "comment": "enviado = Zapp aceitou; falhou = Zapp recusou; sem_destino = colaborador sem telefone; zapp_indisponivel = API do Zapp fora do ar ou sem secret.",
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "erro",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id_externo",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "timestamp with time zone"
       }
     ],
     "constraints": [
@@ -52813,6 +53125,309 @@
         "table": "weekly_challenges",
         "type": "CHECK",
         "validated": true
+      },
+      {
+        "columns": [
+          "group_key"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (group_key ~ '^[a-z0-9][a-z0-9_-]{1,79}$'::text)",
+        "name": "zapp_grupos_trabalho_chave_formato",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "departamento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (departamento_id) REFERENCES departments(id) ON DELETE SET NULL",
+        "name": "zapp_grupos_trabalho_departamento_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "departments",
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "group_key"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (group_key)",
+        "name": "zapp_grupos_trabalho_group_key_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "jid"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (jid ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$'::text)",
+        "name": "zapp_grupos_trabalho_jid_formato",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(nome)) >= 2 AND length(btrim(nome)) <= 80)",
+        "name": "zapp_grupos_trabalho_nome_tamanho",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (nome)",
+        "name": "zapp_grupos_trabalho_nome_unico",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "zapp_grupos_trabalho_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "canal"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (canal = ANY (ARRAY['contato'::text, 'grupo'::text]))",
+        "name": "zapp_mensagens_canal_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "departamento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (departamento_id) REFERENCES departments(id) ON DELETE SET NULL",
+        "name": "zapp_mensagens_departamento_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "departments",
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "canal",
+          "destino",
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (canal = 'grupo'::text AND destino ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$'::text OR canal = 'contato'::text AND destino ~ '^[0-9]{8,15}$'::text OR canal = 'contato'::text AND destino ~ '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'::text OR status = 'sem_destino'::text AND destino = '-'::text)",
+        "name": "zapp_mensagens_destino_coerente",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "grupo_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (grupo_id) REFERENCES zapp_grupos_trabalho(id) ON DELETE SET NULL",
+        "name": "zapp_mensagens_grupo_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "zapp_grupos_trabalho",
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "notificacao_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (notificacao_id) REFERENCES notifications(id) ON DELETE SET NULL",
+        "name": "zapp_mensagens_notificacao_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "notifications",
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "zapp_mensagens_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "solicitante_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (solicitante_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "zapp_mensagens_solicitante_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['pendente'::text, 'enviado'::text, 'falhou'::text, 'sem_destino'::text, 'zapp_indisponivel'::text]))",
+        "name": "zapp_mensagens_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "texto"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(btrim(texto)) > 0 AND length(texto) <= 4096)",
+        "name": "zapp_mensagens_texto_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "usuario_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (usuario_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "zapp_mensagens_usuario_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "FOREIGN KEY",
+        "validated": true
       }
     ],
     "cron": {
@@ -53167,6 +53782,15 @@
           "jobid": 70,
           "jobname": "coleta-telemetria-queries",
           "schedule": "0 */6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/zapp-mensagens',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{\"acao\":\"notificar_pendentes\"}'::jsonb\n  );\n",
+          "database": "postgres",
+          "jobid": 71,
+          "jobname": "zapp-mensagens-pendentes-5min",
+          "schedule": "*/5 * * * *",
           "username": "postgres"
         }
       ]
@@ -67282,7 +67906,9 @@
             "public.wager_integrity_reviews.wager_integrity_reviews_updated_at",
             "public.wager_questions.wager_questions_updated_at",
             "public.webhook_subscriptions.update_webhook_subscriptions_updated_at",
-            "public.weekly_challenges.update_weekly_challenges_updated_at"
+            "public.weekly_challenges.update_weekly_challenges_updated_at",
+            "public.zapp_grupos_trabalho.trg_zapp_grupos_trabalho_updated_at",
+            "public.zapp_mensagens.trg_zapp_mensagens_updated_at"
           ],
           "views": []
         },
@@ -71794,6 +72420,30 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "weekly_challenges"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "zapp_grupos_trabalho"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "zapp_grupos_trabalho"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "zapp_mensagens"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "zapp_mensagens"
         },
         {
           "grantee": "service_role",
@@ -83108,6 +83758,104 @@
         "predicate": null,
         "schema": "public",
         "table": "weekly_challenges"
+      },
+      {
+        "columns": [
+          "group_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX zapp_grupos_trabalho_group_key_unico ON public.zapp_grupos_trabalho USING btree (group_key)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_grupos_trabalho_group_key_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho"
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "definition": "CREATE UNIQUE INDEX zapp_grupos_trabalho_nome_unico ON public.zapp_grupos_trabalho USING btree (nome)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_grupos_trabalho_nome_unico",
+        "predicate": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX zapp_grupos_trabalho_pkey ON public.zapp_grupos_trabalho USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_grupos_trabalho_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "zapp_grupos_trabalho"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX zapp_mensagens_created_at_idx ON public.zapp_mensagens USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_mensagens_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "zapp_mensagens"
+      },
+      {
+        "columns": [
+          "notificacao_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX zapp_mensagens_notificacao_unica ON public.zapp_mensagens USING btree (notificacao_id) WHERE (notificacao_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_mensagens_notificacao_unica",
+        "predicate": "(notificacao_id IS NOT NULL)",
+        "schema": "public",
+        "table": "zapp_mensagens"
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "definition": "CREATE INDEX zapp_mensagens_pendentes_idx ON public.zapp_mensagens USING btree (status) WHERE (status <> 'enviado'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_mensagens_pendentes_idx",
+        "predicate": "(status <> 'enviado'::text)",
+        "schema": "public",
+        "table": "zapp_mensagens"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX zapp_mensagens_pkey ON public.zapp_mensagens USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "zapp_mensagens_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "zapp_mensagens"
       }
     ],
     "lints": [
@@ -83559,6 +84307,36 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.wager_questions.wager_questions_created_by_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['departamento_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.zapp_grupos_trabalho.zapp_grupos_trabalho_departamento_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['departamento_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.zapp_mensagens.zapp_mensagens_departamento_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['grupo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.zapp_mensagens.zapp_mensagens_grupo_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['solicitante_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.zapp_mensagens.zapp_mensagens_solicitante_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['usuario_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.zapp_mensagens.zapp_mensagens_usuario_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -86420,6 +87198,42 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.zapp_grupos_trabalho.grupos zapp atualizacao gestao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.zapp_grupos_trabalho.grupos zapp exclusao admin",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.zapp_grupos_trabalho.grupos zapp insercao gestao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.zapp_grupos_trabalho.grupos zapp leitura gestao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.zapp_mensagens.mensagens zapp leitura gestao",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.zapp_mensagens.mensagens zapp leitura propria",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.Authenticated users can upload course files",
         "severity": "BAIXA"
       },
@@ -88530,10 +89344,28 @@
         "version": "20261289000000"
       },
       {
+        "name": "check_de_nome_do_perfil",
+        "statements": 3,
+        "statements_sha": "1ebc081ed7241eae",
+        "version": "20261290000000"
+      },
+      {
         "name": "check_de_nome_do_perfil_sem_quebrar_cadastro",
         "statements": 3,
         "statements_sha": "38e32e8539b89f6c",
         "version": "20261291000000"
+      },
+      {
+        "name": "mensagens_zapp_web_v2",
+        "statements": 30,
+        "statements_sha": "c5247430b334208d",
+        "version": "20261292000000"
+      },
+      {
+        "name": "cron_zapp_mensagens_pendentes",
+        "statements": 7,
+        "statements_sha": "f92e1864b2f8e9a3",
+        "version": "20261293000000"
       }
     ],
     "policies": [
@@ -95006,6 +95838,78 @@
         "with_check": null
       },
       {
+        "cmd": "UPDATE",
+        "name": "grupos zapp atualizacao gestao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "grupos zapp exclusao admin",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "grupos zapp insercao gestao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "using": null,
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "grupos zapp leitura gestao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "zapp_grupos_trabalho",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "mensagens zapp leitura gestao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "mensagens zapp leitura propria",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "using": "(usuario_id = auth.uid())",
+        "with_check": null
+      },
+      {
         "cmd": "INSERT",
         "name": "Authenticated users can upload course files",
         "permissive": "PERMISSIVE",
@@ -99114,6 +100018,36 @@
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"
+      },
+      {
+        "comment": "Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "zapp_grupos_trabalho",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "zapp_mensagens",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
       }
     ],
     "triggers": [
@@ -100820,6 +101754,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "weekly_challenges",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_zapp_grupos_trabalho_updated_at BEFORE UPDATE ON zapp_grupos_trabalho FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_zapp_grupos_trabalho_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "zapp_grupos_trabalho",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_zapp_mensagens_updated_at BEFORE UPDATE ON zapp_mensagens FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_zapp_mensagens_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "zapp_mensagens",
         "timing": "BEFORE"
       },
       {

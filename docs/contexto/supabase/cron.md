@@ -43,3 +43,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 68 | varredura-brute-force | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.varrer_brute_force_e_bloquear(10, 15);` |
 | 69 | weekly-challenge-settle | `10 3 * * *` | sim | postgres | postgres | `SELECT public.weekly_challenges_settle_vencidos();` |
 | 70 | coleta-telemetria-queries | `0 */6 * * *` | sim | postgres | postgres | `SELECT public.coleta_telemetria_de_queries()` |
+| 71 | zapp-mensagens-pendentes-5min | `*/5 * * * *` | sim | postgres | postgres | `   SELECT net.http_post(     url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')            \|\| '/functions/v1/zapp-mensagens',     headers := jsonb_build_object(       'Content-Type', 'application/json',       'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')     ),     body := '{"acao":"notificar_pendentes"}'::jsonb   ); ` |

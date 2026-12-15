@@ -544,6 +544,12 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.weekly_challenges | Admins can insert weekly challenges | INSERT | PERMISSIVE | authenticated |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.weekly_challenges | Admins can update weekly challenges | UPDATE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.weekly_challenges | Authenticated users can view weekly challenges | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.zapp_grupos_trabalho | grupos zapp atualizacao gestao | UPDATE | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
+| public.zapp_grupos_trabalho | grupos zapp exclusao admin | DELETE | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| public.zapp_grupos_trabalho | grupos zapp insercao gestao | INSERT | PERMISSIVE | authenticated |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
+| public.zapp_grupos_trabalho | grupos zapp leitura gestao | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
+| public.zapp_mensagens | mensagens zapp leitura gestao | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
+| public.zapp_mensagens | mensagens zapp leitura propria | SELECT | PERMISSIVE | authenticated | `(usuario_id = auth.uid())` |  |
 | storage.objects | Authenticated users can upload course files | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'course-uploads'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))` |
 | storage.objects | Service role has full access to course-uploads | ALL | PERMISSIVE | service_role | `(bucket_id = 'course-uploads'::text)` |  |
 | storage.objects | Users can view their own course files | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'course-uploads'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))` |  |

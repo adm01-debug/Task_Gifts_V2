@@ -64,6 +64,8 @@
 | public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |
 | public.user_leagues | user_leagues_user_id_fkey | user_id | CASCADE |
 | public.user_power_ups | user_power_ups_user_id_fkey | user_id | CASCADE |
+| public.zapp_mensagens | zapp_mensagens_solicitante_id_fkey | solicitante_id | SET NULL |
+| public.zapp_mensagens | zapp_mensagens_usuario_id_fkey | usuario_id | SET NULL |
 
 
 ## Índices

@@ -35,6 +35,13 @@
 | notifications_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.zapp_mensagens | zapp_mensagens_notificacao_id_fkey | notificacao_id | SET NULL |
+
+
 ## Índices
 
 | nome | método | colunas | único | válido | predicado | definição |

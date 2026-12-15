@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "42daca896adfd8985c314b3ff86f2f4508acf1c2",
+  "commit": "0f6e40815e4c03bffba896717ba2db26b89457aa",
   "branch": "main",
-  "data_commit": "2026-12-14T23:29:37-03:00",
+  "data_commit": "2026-12-15T00:31:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "0f6e408",
+    "data": "2026-12-15",
+    "assunto": "fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)"
+   },
    {
     "sha": "42daca8",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "5503c6f",
     "data": "2026-12-14",
     "assunto": "chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)"
-   },
-   {
-    "sha": "8b974c9",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)"
    }
   ],
   "arquivos_mudados_7d": 726,

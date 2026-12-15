@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42daca896a` · branch `main` · 2026-12-15 03:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f6e40815e` · branch `main` · 2026-12-15 03:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -344,7 +344,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `profiles` | `created_at` | default now() |
 | `profiles` | `updated_at` | default now() |
 | `profiles` | `status` | obrigatório |
-| `profiles` | `(tabela)` | constraint profiles_display_name_tamanho_check check ( char_length(btrim(display_name)) between 2 and 50 and display_name = btrim(display_name) and display_name !~ '[[:cntrl:]]' ) not valid |
 | `user_roles` | `id` | PK; default gen_random_uuid() |
 | `user_roles` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `user_roles` | `role` | default 'employee' |
@@ -617,7 +616,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `current_value` | default 0 |
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
-| … +1947 linhas — lista completa em `context.json` | | |
+| `user_seasonal_progress` | `updated_at` | default now() |
+| … +1946 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

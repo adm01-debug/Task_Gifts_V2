@@ -534,6 +534,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.webhook_subscriptions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.weekly_challenges | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.weekly_challenges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.zapp_grupos_trabalho | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.zapp_grupos_trabalho | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.zapp_mensagens | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.zapp_mensagens | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.bucket_lifecycle_states | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | storage.buckets | anon | DELETE, INSERT, SELECT, UPDATE |
 | storage.buckets | authenticated | DELETE, INSERT, SELECT, UPDATE |

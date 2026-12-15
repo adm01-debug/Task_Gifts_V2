@@ -307,6 +307,12 @@
 | public.webauthn_credentials | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.webhook_delivery_logs | subscription_id | public.webhook_subscriptions | id | CASCADE | NO ACTION |
 | public.webhook_subscriptions | api_key_id | public.external_api_keys | id | CASCADE | NO ACTION |
+| public.zapp_grupos_trabalho | departamento_id | public.departments | id | SET NULL | NO ACTION |
+| public.zapp_mensagens | departamento_id | public.departments | id | SET NULL | NO ACTION |
+| public.zapp_mensagens | grupo_id | public.zapp_grupos_trabalho | id | SET NULL | NO ACTION |
+| public.zapp_mensagens | notificacao_id | public.notifications | id | SET NULL | NO ACTION |
+| public.zapp_mensagens | solicitante_id | public.profiles | id | SET NULL | NO ACTION |
+| public.zapp_mensagens | usuario_id | public.profiles | id | SET NULL | NO ACTION |
 
 
 _Diagrama omitido: mais de 120 tabelas._

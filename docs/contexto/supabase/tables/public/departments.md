@@ -72,6 +72,8 @@
 | public.sales_campaigns | sales_campaigns_department_id_fkey | department_id | SET NULL |
 | public.sequence_procedures | sequence_procedures_department_id_fkey | department_id | SET NULL |
 | public.team_members | team_members_department_id_fkey | department_id | CASCADE |
+| public.zapp_grupos_trabalho | zapp_grupos_trabalho_departamento_id_fkey | departamento_id | SET NULL |
+| public.zapp_mensagens | zapp_mensagens_departamento_id_fkey | departamento_id | SET NULL |
 
 
 ## Índices

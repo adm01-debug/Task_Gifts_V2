@@ -784,3 +784,10 @@ Uso e tamanho em `stats.md`.
 | public.webhook_subscriptions | idx_webhook_subscriptions_api_key_id | btree | api_key_id | não | sim |  |
 | public.webhook_subscriptions | webhook_subscriptions_pkey | btree | id | sim | sim |  |
 | public.weekly_challenges | weekly_challenges_pkey | btree | id | sim | sim |  |
+| public.zapp_grupos_trabalho | zapp_grupos_trabalho_group_key_unico | btree | group_key | sim | sim |  |
+| public.zapp_grupos_trabalho | zapp_grupos_trabalho_nome_unico | btree | nome | sim | sim |  |
+| public.zapp_grupos_trabalho | zapp_grupos_trabalho_pkey | btree | id | sim | sim |  |
+| public.zapp_mensagens | zapp_mensagens_created_at_idx | btree | created_at | não | sim |  |
+| public.zapp_mensagens | zapp_mensagens_notificacao_unica | btree | notificacao_id | sim | sim | `(notificacao_id IS NOT NULL)` |
+| public.zapp_mensagens | zapp_mensagens_pendentes_idx | btree | status | não | sim | `(status <> 'enviado'::text)` |
+| public.zapp_mensagens | zapp_mensagens_pkey | btree | id | sim | sim |  |
