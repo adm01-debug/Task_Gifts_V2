@@ -61,6 +61,13 @@ const LIMITE_NOTIFICACOES = 25;
  * nunca chegava a ser tentado. Uma semana cobre ferias e feriado.
  */
 const JANELA_DAS_NOTIFICACOES_HORAS = 24 * 7;
+/**
+ * Intervalo minimo entre duas tentativas do mesmo aviso. Falha do canal
+ * (`Zapp respondeu 400`, telefone ausente) nao melhora em 5 minutos, entao
+ * repetir a cada rodada so ocupava a fila: o aviso novo ficava de fora e o
+ * erro se repetia sem o administrador conseguir corrigir a causa.
+ */
+const INTERVALO_REPETICAO_MINUTOS = 60;
 
 export interface Perfil {
   /** `profiles.id` E' o id do usuario do Supabase Auth (FK para `auth.users`). */
@@ -427,7 +434,12 @@ export async function enviarMensagem(
 
     const resposta = await chamarEnvio(deps, corpo);
     if (!resposta.ok) {
-      const erro = erroDoZapp(resposta.status);
+      // O corpo explica a recusa ("nenhum destinatario resolvido", chave
+      // errada); sem ele o registro so dizia "400" e ninguem sabia a causa.
+      const detalhe = await resposta.text().catch(() => "");
+      const erro = `${erroDoZapp(resposta.status)}${
+        detalhe ? ` ${detalhe.replace(/\s+/g, " ").trim().slice(0, 200)}` : ""
+      }`.trim();
       if (mensagemId) {
         await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
           .catch(() => null);
@@ -815,25 +827,42 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // volta), a proxima rodada do cron entrega - antes, a primeira tentativa
       // virava uma linha e o aviso nunca mais era tentado.
       const { data: jaEnviadas } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status").in("notificacao_id", ids);
-      const linhas = (jaEnviadas ?? []) as { notificacao_id: string | null; status: string }[];
+        .select("notificacao_id, status, created_at").in("notificacao_id", ids);
+      const linhas = (jaEnviadas ?? []) as {
+        notificacao_id: string | null;
+        status: string;
+        created_at: string | null;
+      }[];
       const enviadas = new Set<string>(
         linhas
           .filter((linha) => linha.status === "enviado")
           .map((linha): string | null => linha.notificacao_id)
           .filter((valor): valor is string => valor !== null),
       );
+      // Uma tentativa so e' repetida depois do intervalo minimo: sem isso os
+      // mesmos 25 avisos em `falhou` voltavam a cada 5 minutos, gastavam
+      // mensagens e nao deixavam o aviso novo passar.
+      const desdeRepeticao = new Date(Date.now() - INTERVALO_REPETICAO_MINUTOS * 60_000)
+        .toISOString();
+      const repetivel = new Set<string>(
+        linhas
+          .filter((linha) =>
+            linha.notificacao_id !== null && linha.status !== "enviado" &&
+            (linha.created_at ?? "") <= desdeRepeticao
+          )
+          .map((linha): string => linha.notificacao_id as string),
+      );
       const jaTentadas = new Set<string>(
         linhas
           .map((linha): string | null => linha.notificacao_id)
           .filter((valor): valor is string => valor !== null),
       );
-      // Aviso que nunca chegou ao Zapp vai na frente: sem isso, 25 avisos
-      // velhos em `falhou` ocupam todas as rodadas e o aviso novo espera a
-      // fila antiga andar.
+      // Aviso que nunca chegou ao Zapp vai na frente: sem isso, avisos velhos
+      // em `falhou` ocupam todas as rodadas e o aviso novo espera a fila
+      // antiga andar.
       const pendentes = recentes.filter((n) => !enviadas.has(n.id));
       const novas = pendentes.filter((n) => !jaTentadas.has(n.id));
-      const repetidas = pendentes.filter((n) => jaTentadas.has(n.id));
+      const repetidas = pendentes.filter((n) => repetivel.has(n.id));
       return [...novas, ...repetidas].slice(0, limite);
     },
     async papeisDoUsuario(userId) {
