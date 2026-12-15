@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a286c89b82` · branch `main` · 2026-12-15 20:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c2cbe2a80` · branch `main` · 2026-12-15 23:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3493,7 +3493,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +69 linhas — lista completa em `context.json` | | |
+| … +70 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4114,7 +4114,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +287 linhas — lista completa em `context.json` | |
+| … +288 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4863,4 +4863,4 @@ _nenhum item encontrado_
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
-| … +316 linhas — lista completa em `context.json` | |
+| … +317 linhas — lista completa em `context.json` | |

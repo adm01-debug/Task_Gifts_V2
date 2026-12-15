@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a286c89b82ab438bb85d484088c70923fbc79bb0` (2026-12-15T17:43:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c2cbe2a801cf2b122edb45a734c08c5b3e8619e` (2026-12-15T20:26:53-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2392 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 324520 |
+| linhas_codigo | 324515 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15622 nós · 40753 arestas · 1105 comunidades · grafo do commit `a286c89b`
-- comunidades maiores: lucide-react (365), Button (325), vitest (263), Mentoria.tsx (231), react (209), cn (183), @testing-library/react (175), react-router-dom (144), App.tsx (140), MobileDrawer.tsx (136), @tanstack/react-query (119), ManagerDashboard.tsx (114)
+- 15623 nós · 40756 arestas · 1124 comunidades · grafo do commit `7c2cbe2a`
+- comunidades maiores: Button (344), card.tsx (267), badge.tsx (251), empty-state.tsx (214), vitest (208), react (206), @testing-library/react (202), cn (176), useAuth (134), mobile/index.ts (131), client.ts (131), @tanstack/react-query (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `7c2cbe2` fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)
 - 2026-12-15 `a286c89` feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)
 - 2026-12-15 `6b6d68f` feat(zapp): aviso sem telefone cai no grupo do departamento (#919)
 - 2026-12-15 `87b3852` fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `960b8a2` chore(banco): consultas do erro e dos jobs do Zapp (#912)
 - 2026-12-15 `5ea1c63` fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)
 - 2026-12-15 `f83f911` fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)
-- 2026-12-15 `06ff277` chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a286c89b82ab438bb85d484088c70923fbc79bb0",
+  "commit": "7c2cbe2a801cf2b122edb45a734c08c5b3e8619e",
   "branch": "main",
-  "data_commit": "2026-12-15T17:43:47-03:00",
+  "data_commit": "2026-12-15T20:26:53-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7c2cbe2",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)"
+   },
    {
     "sha": "a286c89",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "831f204",
     "data": "2026-12-14",
     "assunto": "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)"
-   },
-   {
-    "sha": "26198d4",
-    "data": "2026-12-14",
-    "assunto": "chore(lint): troca teto global de warnings por baseline por arquivo (#900)"
    }
   ],
-  "arquivos_mudados_7d": 715,
+  "arquivos_mudados_7d": 713,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 116
+    "mudancas": 115
    },
    {
     "pasta": "src/components/admin",
@@ -266,6 +266,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/estado/04-dados-e-runtime.md",
     "mudancas": 6
    },
@@ -288,14 +296,6 @@
    {
     "arquivo": "src/pages/AdminPanel.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2392,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 324520,
+  "linhas_codigo": 324515,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21080
+   "linhas": 21075
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -497,12 +497,12 @@
    "linhas": 1079
   },
   {
-   "arquivo": "src/components/lms/ModuleViewer.tsx",
-   "linhas": 1017
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 1053
   },
   {
-   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1014
+   "arquivo": "src/components/lms/ModuleViewer.tsx",
+   "linhas": 1017
   },
   {
    "arquivo": "src/pages/Mentoria.tsx",
