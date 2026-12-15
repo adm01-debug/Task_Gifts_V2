@@ -269,6 +269,36 @@ const RESPONSES: Record<string, ResponseFixtures> = {
   // grupo_salvar e grupo_excluir (200).
   // `falhou` (502), `sem_destino` (422) e `zapp_indisponivel` (503) NAO entram como validos:
   // o schema de resposta descreve corpo 2xx, e estas amostras provariam o contrario.
+  // tarefa-eventos/index.ts: criada (200), concluida (200), reaberta/cancelada (200).
+  "tarefa-eventos": {
+    valid: [
+      { nome: "tarefa registrada", payload: { success: true, event: "tarefa.criada", origem: "servidor", external_task_id: UUID_A } },
+      {
+        nome: "tarefa concluida no prazo com bonus",
+        payload: {
+          success: true,
+          event: "tarefa.concluida",
+          origem: "servidor",
+          status: "on_time",
+          xp_earned: 100,
+          early_bonus: 10,
+          coins_earned: 40,
+          xp_penalty: 0,
+          late_days: 0,
+          already: false,
+        },
+      },
+      {
+        nome: "tarefa reaberta desfazendo a pontuacao",
+        payload: { success: true, event: "tarefa.reaberta", origem: "servidor", desfez_pontuacao: true },
+      },
+    ],
+    invalid: [
+      { nome: "sem sucesso", payload: { event: "tarefa.criada", origem: "servidor" } },
+      { nome: "origem desconhecida", payload: { success: true, event: "tarefa.cancelled", origem: "api" } },
+      { nome: "xp negativo", payload: { success: true, event: "tarefa.concluida", origem: "servidor", xp_earned: -5 } },
+    ],
+  },
   "zapp-mensagens": {
     valid: [
       { nome: "mensagem enviada pelo Zapp", payload: { status: "enviado", mensagemId: UUID_A, destino: "5511999998888", erro: null } },

@@ -3,7 +3,6 @@ import {
   autorizaSegredo,
   criarHandler,
   statusDaConclusao,
-  validarEvento,
   type Deps,
 } from "./index.ts";
 
@@ -94,9 +93,11 @@ Deno.test("evento desconhecido e recusado com 422", async () => {
   assertEquals(d.chamadas.length, 0);
 });
 
-Deno.test("tarefa.criada sem titulo e recusada", () => {
-  assertEquals(validarEvento({ event: "tarefa.criada", system: "s", task_id: "1" }), "title obrigatorio em tarefa.criada");
-  assertEquals(validarEvento({ event: "tarefa.criada", system: "s", task_id: "1", title: "x" }), null);
+Deno.test("tarefa.criada sem titulo e recusada com 422", async () => {
+  const d = deps();
+  const res = await criarHandler(d)(post({ event: "tarefa.criada", system: "s", task_id: "1" }));
+  assertEquals(res.status, 422);
+  assertEquals(d.chamadas.length, 0);
 });
 
 Deno.test("sem segredo e sem sessao de gestor responde 401", async () => {
