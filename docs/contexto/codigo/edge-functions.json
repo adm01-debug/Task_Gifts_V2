@@ -961,14 +961,16 @@
    "nome": "zapp-mensagens",
    "entrada": "supabase/functions/zapp-mensagens/index.ts",
    "arquivos": 2,
-   "linhas": 1458,
+   "linhas": 1624,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "colaborador_grupo_suprimento",
     "notifications",
     "profiles",
+    "team_members",
     "user_roles",
     "zapp_grupos_trabalho",
     "zapp_mensagens"

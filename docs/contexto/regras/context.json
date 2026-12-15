@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "87b38528dacc30d87324b97852f498b51ed63b1d",
+  "sha": "6b6d68f3c682dc64e88ac9b0c110f8946494305c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 18:54 UTC",
-  "files_total": 2401,
-  "code_files": 2258,
-  "code_lines": 384287
+  "generated_at": "2026-12-15 19:54 UTC",
+  "files_total": 2402,
+  "code_files": 2259,
+  "code_lines": 384638
  },
  "version": "1.3.2",
- "facts_hash": "5186f58b5f8efce7",
+ "facts_hash": "45c67ae5bfd3d33d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 939,
    ".tsx": 865,
-   ".sql": 418,
+   ".sql": 419,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -21249,6 +21249,44 @@
     "comment": "Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido).",
     "origin": "migration"
    },
+   "colaborador_grupo_suprimento": {
+    "columns": [
+     {
+      "name": "usuario_id",
+      "type": "uuid PRIMARY KEY REFERENCES public.profiles(id) ON DELETE CASCADE",
+      "fk": "profiles.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+     },
+     {
+      "name": "suprimido_por",
+      "type": "uuid REFERENCES public.profiles(id) ON DELETE SET NULL",
+      "fk": "profiles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT colaborador_grupo_suprimento_motivo_tamanho CHECK (motivo IS NULL OR length(btrim(motivo)) BETWEEN 2 AND 200)"
+    ],
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "comment": "Colaborador que nao quer receber o aviso no grupo do departamento (Zapp).",
+    "origin": "migration"
+   },
    "lucky_wheel_prizes": {
     "columns": [
      {
@@ -27106,6 +27144,26 @@
     "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
     "check": "",
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "name": "colaborador_grupo_suprimento_leitura_gestor",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "name": "colaborador_grupo_suprimento_dono",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "usuario_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -34601,6 +34659,56 @@
      "external_tasks"
     ]
    },
+   "zapp_grupo_do_colaborador": {
+    "args": "_usuario_id uuid",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT g.id FROM public.team_members tm JOIN public.zapp_grupos_trabalho g ON g.departamento_id = tm.department_id WHERE tm.user_id = _usuario_id AND g.ativo AND NOT EXISTS ( SELECT 1 FROM public.colaborador_grupo_suprimento s WHERE s.usuario_id = _usuario_id ) ORDER BY g.nome LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "colaborador_grupo_suprimento",
+     "team_members",
+     "zapp_grupos_trabalho"
+    ]
+   },
+   "zapp_destinos_do_colaborador": {
+    "args": "_usuario_id uuid",
+    "returns": "TABLE (ordem int, canal text, destino text, grupo_id uuid, motivo text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_telefone text; v_grupo uuid; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR _usuario_id = auth.uid()) THEN RAISE EXCEPTION 'somente administracao consulta destinos de outro colaborador' USING ERRCODE = '42501'; END IF; SELECT nullif(btrim(p.phone), '') INTO v_telefone FROM public.profiles p WHERE p.id = _usuario_id; IF v_telefone IS NOT NULL THEN RETURN QUERY SELECT 1, 'contato'::text, v_telefone, NULL::uuid, 'telefone cadastrado no perfil'::text; RETURN; END IF; v_grupo := public.zapp_grupo_do_colaborador(_usuario_id); IF v_grupo IS NOT NULL THEN RETURN QUERY SELECT 2, 'grupo'::text, g.group_key, g.id, 'sem telefone: o aviso vai ao grupo do departamento'::t …",
+    "raises": [
+     "somente administracao consulta destinos de outro colaborador"
+    ],
+    "tables": [
+     "colaborador_grupo_suprimento",
+     "profiles",
+     "team_members",
+     "v_telefone",
+     "zapp_grupos_trabalho"
+    ]
+   },
+   "zapp_colaboradores_do_departamento": {
+    "args": "",
+    "returns": "TABLE (\n  usuario_id uuid,\n  nome       text,\n  email      text,\n  telefone   text,\n  departamento text,\n  grupo      text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.id, p.display_name, p.email, nullif(btrim(p.phone), ''), d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)) FROM public.profiles p LEFT JOIN public.team_members tm ON tm.user_id = p.id LEFT JOIN public.departments d ON d.id = tm.department_id WHERE public.has_role(auth.uid(), 'admin'::public.app_role) ORDER BY d.name NULLS LAST, p.display_name NULLS LAST;",
+    "raises": [],
+    "tables": [
+     "departments",
+     "profiles",
+     "team_members",
+     "zapp_grupos_trabalho"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -39493,6 +39601,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "name": "idx_zapp_mensagens_grupo",
+    "table": "zapp_mensagens",
+    "columns": "grupo_id",
+    "unique": false,
+    "where": "WHERE grupo_id IS NOT NULL",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    }
   ],
   "cron_jobs": [
@@ -40127,6 +40243,7 @@
    "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
    "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
    "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+   "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -40384,7 +40501,8 @@
    "evento_inbox": "enabled",
    "tarefa_evento_estado": "enabled",
    "colaborador_vinculo": "enabled",
-   "tarefa_penalidade_aplicada": "enabled"
+   "tarefa_penalidade_aplicada": "enabled",
+   "colaborador_grupo_suprimento": "enabled"
   },
   "grants": [
    {
@@ -52445,6 +52563,38 @@
    },
    {
     "kind": "grant",
+    "privs": "select",
+    "object": "colaborador_grupo_suprimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_grupo_do_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_destinos_do_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_colaboradores_do_departamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
@@ -53972,6 +54122,11 @@
     "function": "aplicar_evento_tarefa",
     "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "zapp_destinos_do_colaborador",
+    "msg": "somente administracao consulta destinos de outro colaborador",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    }
   ],
   "seed": [],
@@ -54016,7 +54171,9 @@
    "column:tarefa_pontuacao_config.percentual_moedas_em_atraso": "Quanto do coins_padrao a conclusao atrasada ainda paga (por cento). Antes era 50 (metade) cravado no codigo.",
    "table:tarefa_evento_estado": "Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico.",
    "table:colaborador_vinculo": "De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao.",
-   "table:tarefa_penalidade_aplicada": "Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido)."
+   "table:tarefa_penalidade_aplicada": "Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido).",
+   "table:colaborador_grupo_suprimento": "Colaborador que nao quer receber o aviso no grupo do departamento (Zapp).",
+   "column:zapp_mensagens.grupo_id": "Preenchido quando o aviso individual caiu no grupo do departamento."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -57464,8 +57621,10 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "colaborador_grupo_suprimento",
      "notifications",
      "profiles",
+     "team_members",
      "user_roles",
      "zapp_grupos_trabalho",
      "zapp_mensagens"
@@ -61629,7 +61788,7 @@
   {
    "module": "src/components",
    "files": 508,
-   "lines": 90115,
+   "lines": 90122,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62416,7 +62575,7 @@
   {
    "module": "src/services",
    "files": 115,
-   "lines": 25204,
+   "lines": 25206,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63011,12 +63170,13 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 20914,
+   "lines": 21080,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
     "attendance_streaks",
     "audit_logs",
+    "colaborador_grupo_suprimento",
     "contacts",
     "external_channel_routing",
     "external_collaborators",
@@ -63207,8 +63367,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 387,
-   "lines": 54204,
+   "files": 388,
+   "lines": 54380,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63735,6 +63895,11 @@
     ],
     "update": [
      "src/services/climateSurveyService.ts"
+    ]
+   },
+   "colaborador_grupo_suprimento": {
+    "select": [
+     "supabase/functions/zapp-mensagens/index.ts"
     ]
    },
    "colaborador_vinculo": {
@@ -65119,7 +65284,8 @@
      "src/services/moodTrackerService.ts",
      "src/services/nineBoxService.ts",
      "src/services/pulseSurveysService.ts",
-     "supabase/functions/trail-recommendations/index.ts"
+     "supabase/functions/trail-recommendations/index.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
     ],
     "insert": [
      "src/hooks/useAdminUsers.ts",
@@ -65736,6 +65902,9 @@
    ],
    "climate_surveys": [
     "id"
+   ],
+   "colaborador_grupo_suprimento": [
+    "usuario_id"
    ],
    "colaborador_vinculo": [
     "dp_colaborador_id",
@@ -67973,6 +68142,7 @@
     "user_power_ups",
     "colaborador_vinculo",
     "tarefa_penalidade_aplicada",
+    "colaborador_grupo_suprimento",
     "user_roles",
     "team_members",
     "attendance_records",
@@ -68046,7 +68216,8 @@
     "lightning_quiz_answers",
     "user_power_ups",
     "colaborador_vinculo",
-    "tarefa_penalidade_aplicada"
+    "tarefa_penalidade_aplicada",
+    "colaborador_grupo_suprimento"
    ],
    "shop_rewards": [
     "shop_purchases",
@@ -75643,6 +75814,10 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "text": "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "text": "Sem `limit`, o PostgREST devolve um array; o stub segue a API real."
    },
    {
     "file": "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
@@ -87358,6 +87533,26 @@
     "rule": "PRIMARY KEY (tarefa_dono_id, dia)"
    },
    {
+    "table": "colaborador_grupo_suprimento",
+    "column": "usuario_id",
+    "rule": "PK; FK → profiles.id ON DELETE CASCADE"
+   },
+   {
+    "table": "colaborador_grupo_suprimento",
+    "column": "suprimido_por",
+    "rule": "FK → profiles.id ON DELETE SET NULL"
+   },
+   {
+    "table": "colaborador_grupo_suprimento",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "colaborador_grupo_suprimento",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT colaborador_grupo_suprimento_motivo_tamanho CHECK (motivo IS NULL OR length(btrim(motivo)) BETWEEN 2 AND 200)"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -90099,6 +90294,12 @@
     "file": "src/components/admin/MensagensColaboradores.tsx",
     "field": "status",
     "value": "sem_destino",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "field": "status",
+    "value": "enviado",
     "kind": "compara"
    },
    {
@@ -129976,6 +130177,26 @@
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    },
    {
+    "name": "colaborador_grupo_suprimento_leitura_gestor",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin'::public.app_role)",
+    "check": "",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "name": "colaborador_grupo_suprimento_dono",
+    "table": "colaborador_grupo_suprimento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "usuario_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -137469,6 +137690,56 @@
      "external_tasks"
     ]
    },
+   "zapp_grupo_do_colaborador": {
+    "args": "_usuario_id uuid",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT g.id FROM public.team_members tm JOIN public.zapp_grupos_trabalho g ON g.departamento_id = tm.department_id WHERE tm.user_id = _usuario_id AND g.ativo AND NOT EXISTS ( SELECT 1 FROM public.colaborador_grupo_suprimento s WHERE s.usuario_id = _usuario_id ) ORDER BY g.nome LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "colaborador_grupo_suprimento",
+     "team_members",
+     "zapp_grupos_trabalho"
+    ]
+   },
+   "zapp_destinos_do_colaborador": {
+    "args": "_usuario_id uuid",
+    "returns": "TABLE (ordem int, canal text, destino text, grupo_id uuid, motivo text)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_telefone text; v_grupo uuid; BEGIN IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role) OR _usuario_id = auth.uid()) THEN RAISE EXCEPTION 'somente administracao consulta destinos de outro colaborador' USING ERRCODE = '42501'; END IF; SELECT nullif(btrim(p.phone), '') INTO v_telefone FROM public.profiles p WHERE p.id = _usuario_id; IF v_telefone IS NOT NULL THEN RETURN QUERY SELECT 1, 'contato'::text, v_telefone, NULL::uuid, 'telefone cadastrado no perfil'::text; RETURN; END IF; v_grupo := public.zapp_grupo_do_colaborador(_usuario_id); IF v_grupo IS NOT NULL THEN RETURN QUERY SELECT 2, 'grupo'::text, g.group_key, g.id, 'sem telefone: o aviso vai ao grupo do departamento'::t …",
+    "raises": [
+     "somente administracao consulta destinos de outro colaborador"
+    ],
+    "tables": [
+     "colaborador_grupo_suprimento",
+     "profiles",
+     "team_members",
+     "v_telefone",
+     "zapp_grupos_trabalho"
+    ]
+   },
+   "zapp_colaboradores_do_departamento": {
+    "args": "",
+    "returns": "TABLE (\n  usuario_id uuid,\n  nome       text,\n  email      text,\n  telefone   text,\n  departamento text,\n  grupo      text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.id, p.display_name, p.email, nullif(btrim(p.phone), ''), d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)) FROM public.profiles p LEFT JOIN public.team_members tm ON tm.user_id = p.id LEFT JOIN public.departments d ON d.id = tm.department_id WHERE public.has_role(auth.uid(), 'admin'::public.app_role) ORDER BY d.name NULLS LAST, p.display_name NULLS LAST;",
+    "raises": [],
+    "tables": [
+     "departments",
+     "profiles",
+     "team_members",
+     "zapp_grupos_trabalho"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -139305,6 +139576,11 @@
     "function": "aplicar_evento_tarefa",
     "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
     "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "zapp_destinos_do_colaborador",
+    "msg": "somente administracao consulta destinos de outro colaborador",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
    }
   ],
   "db_generated": [
@@ -139564,6 +139840,10 @@
    },
    {
     "file": "supabase/functions/security-weekly-digest/index.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
     "limit": "1"
    },
    {
@@ -142724,6 +143004,16 @@
      "public: has_role(auth.uid(), 'admin')"
     ]
    },
+   "colaborador_grupo_suprimento": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin'::public.app_role)",
+     "authenticated: usuario_id = auth.uid()"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "colaborador_vinculo": {
     "rls": "enabled",
     "SELECT": [
@@ -145807,7 +146097,8 @@
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
    "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
-   "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+   "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -146142,7 +146433,10 @@
    "war_hook_trail_enrollments",
    "weekly_challenge_settle",
    "weekly_challenge_start",
-   "weekly_challenges_settle_vencidos"
+   "weekly_challenges_settle_vencidos",
+   "zapp_colaboradores_do_departamento",
+   "zapp_destinos_do_colaborador",
+   "zapp_grupo_do_colaborador"
   ],
   "public_functions": [
    "passkey-auth",
@@ -158217,6 +158511,38 @@
    },
    {
     "kind": "grant",
+    "privs": "select",
+    "object": "colaborador_grupo_suprimento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_grupo_do_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_destinos_do_colaborador",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_colaboradores_do_departamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
@@ -159403,6 +159729,9 @@
    ],
    "colaborador_vinculo": [],
    "tarefa_penalidade_aplicada": [],
+   "colaborador_grupo_suprimento": [
+    "created_at"
+   ],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -160461,7 +160790,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "243/257 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "243/258 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -164871,7 +165200,7 @@
   },
   "src/components/admin/MensagensColaboradores.tsx": {
    "path": "src/components/admin/MensagensColaboradores.tsx",
-   "lines": 605,
+   "lines": 612,
    "exports": [
     "function MensagensColaboradores"
    ],
@@ -164898,6 +165227,11 @@
     {
      "field": "status",
      "value": "sem_destino",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
      "kind": "compara"
     },
     {
@@ -192116,7 +192450,7 @@
   },
   "src/services/zappMensagensService.ts": {
    "path": "src/services/zappMensagensService.ts",
-   "lines": 179,
+   "lines": 181,
    "exports": [
     "type CanalZapp",
     "type StatusMensagemZapp",
@@ -208409,7 +208743,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 950,
+   "lines": 1014,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -208432,6 +208766,18 @@
    "tables": [
     {
      "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "select"
+    },
+    {
+     "table": "colaborador_grupo_suprimento",
+     "op": "select"
+    },
+    {
+     "table": "team_members",
      "op": "select"
     },
     {
@@ -208493,6 +208839,13 @@
      "id",
      "jid",
      "nome"
+    ],
+    "colaborador_grupo_suprimento": [
+     "usuario_id"
+    ],
+    "team_members": [
+     "department_id",
+     "user_id"
     ],
     "zapp_mensagens": [
      "id",
@@ -208692,11 +209045,14 @@
     "* Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato",
     "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a"
    ],
+   "pagination": [
+    "1"
+   ],
    "uses_service_role": true
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 508,
+   "lines": 610,
    "errors": [
     "email invalido"
    ],
@@ -208726,6 +209082,9 @@
      "value": "falhou",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "Sem `limit`, o PostgREST devolve um array; o stub segue a API real."
    ],
    "uses_service_role": true
   },
@@ -212049,6 +212408,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql": {
+   "path": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
+   "lines": 176,
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -212166,10 +212530,24 @@
   }
  },
  "git": {
-  "sha": "87b38528dacc30d87324b97852f498b51ed63b1d",
+  "sha": "6b6d68f3c682dc64e88ac9b0c110f8946494305c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "6b6d68f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json",
+     "src/components/admin/MensagensColaboradores.tsx",
+     "src/services/zappMensagensService.ts",
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts",
+     "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql"
+    ]
+   },
    {
     "sha": "87b3852",
     "date": "2026-12-15",
@@ -212547,30 +212925,19 @@
      "src/services/successionService.ts",
      "src/test/sucessaoPosicaoInexistente36.test.ts"
     ]
-   },
-   {
-    "sha": "8cedcc1",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "src/components/GlobalSearch.tsx",
-     "src/components/MobileHeader.tsx",
-     "src/hooks/useDepartments.ts",
-     "src/hooks/useShop.ts",
-     "src/test/buscaNoHeaderMobile172.test.tsx",
-     "src/test/sinoMobileNotificacoes.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    5
+    6
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
+    6
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
     5
    ],
    [
@@ -212582,10 +212949,6 @@
     4
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    4
-   ],
-   [
     "bun.lock",
     4
    ],
@@ -212594,12 +212957,16 @@
     4
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
+    "docs/estado/02-componentes.md",
     4
    ],
    [
-    "docs/estado/02-componentes.md",
-    4
+    "src/components/admin/MensagensColaboradores.tsx",
+    3
+   ],
+   [
+    "src/services/zappMensagensService.ts",
+    3
    ],
    [
     "supabase/functions/_shared/contracts/_fixtures/index.ts",
@@ -212614,12 +212981,8 @@
     3
    ],
    [
-    "src/components/admin/MensagensColaboradores.tsx",
-    2
-   ],
-   [
-    "src/services/zappMensagensService.ts",
-    2
+    "docs/estado/09-validacao-e-errata.md",
+    3
    ],
    [
     "src/components/admin/AdminTabsList.tsx",

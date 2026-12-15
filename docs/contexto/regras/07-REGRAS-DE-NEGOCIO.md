@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `87b38528da` · branch `main` · 2026-12-15 18:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b6d68f3c6` · branch `main` · 2026-12-15 19:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +260 linhas — lista completa em `context.json` | | | | | | |
+| … +262 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1971 linhas — lista completa em `context.json` | | |
+| … +1975 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1064,7 +1064,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `economy_credit` | credito invalido: % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `economy_credit` | perfil nao encontrado | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `tarefa_pontuacao_salvar` | somente admin ou manager altera a pontuacao de tarefas | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
-| … +4 linhas — lista completa em `context.json` | | |
+| … +5 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -3806,6 +3806,7 @@ _nenhum item encontrado_
 | 5 | `supabase/functions/passkey-auth/index.ts` |
 | 500 | `supabase/functions/reward-approval-review/index.ts` |
 | 1 | `supabase/functions/security-weekly-digest/index.ts` |
+| 1 | `supabase/functions/zapp-mensagens/index.ts` |
 | 1 | `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts` |
 | 1 | `supabase/functions/zapp-mensagens-canal/index.ts` |
 
@@ -4862,4 +4863,4 @@ _nenhum item encontrado_
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
-| … +313 linhas — lista completa em `context.json` | |
+| … +314 linhas — lista completa em `context.json` | |

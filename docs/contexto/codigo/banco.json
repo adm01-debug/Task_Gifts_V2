@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 387,
+ "migrations": 388,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -539,7 +539,10 @@
   "war_hook_trail_enrollments",
   "weekly_challenge_settle",
   "weekly_challenge_start",
-  "weekly_challenges_settle_vencidos"
+  "weekly_challenges_settle_vencidos",
+  "zapp_colaboradores_do_departamento",
+  "zapp_destinos_do_colaborador",
+  "zapp_grupo_do_colaborador"
  ],
  "triggers": [
   {
@@ -9872,6 +9875,66 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "colaborador_grupo_suprimento": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "suprimido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "usuario_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "profiles"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "colaborador_grupo_suprimento_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "colaborador_grupo_suprimento_leitura_gestor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "suprimido_por->profiles",
+    "usuario_id->profiles"
+   ],
+   "criada_em": "20261295000000_aviso_por_grupo_do_departamento.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "zapp-mensagens"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -30051,7 +30114,8 @@
    },
    "usada_no_front": 8,
    "usada_em_edges": [
-    "trail-recommendations"
+    "trail-recommendations",
+    "zapp-mensagens"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -35164,6 +35228,11 @@
     }
    ],
    "indices": [
+    {
+     "nome": "idx_zapp_mensagens_grupo",
+     "colunas": "grupo_id",
+     "unico": false
+    },
     {
      "nome": "zapp_mensagens_created_at_idx",
      "colunas": "created_at DESC",

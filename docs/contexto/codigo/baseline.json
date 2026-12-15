@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "87b38528dacc30d87324b97852f498b51ed63b1d",
+  "commit": "6b6d68f3c682dc64e88ac9b0c110f8946494305c",
   "branch": "main",
-  "data_commit": "2026-12-15T15:34:29-03:00",
+  "data_commit": "2026-12-15T16:42:21-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "6b6d68f",
+    "data": "2026-12-15",
+    "assunto": "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)"
+   },
    {
     "sha": "87b3852",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "9e2e819",
     "data": "2026-12-14",
     "assunto": "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)"
-   },
-   {
-    "sha": "87fe918",
-    "data": "2026-12-14",
-    "assunto": "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)"
    }
   ],
-  "arquivos_mudados_7d": 712,
+  "arquivos_mudados_7d": 713,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -294,8 +294,8 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-tests/README.md",
-    "mudancas": 5
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2388,
+  "arquivos_total": 2389,
   "arquivos_codigo": 1834,
-  "linhas_codigo": 324068,
+  "linhas_codigo": 324243,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -321,8 +321,8 @@
   "componentes": 570,
   "hooks": 184,
   "edge_functions": 25,
-  "tabelas": 256,
-  "migrations": 387,
+  "tabelas": 257,
+  "migrations": 388,
   "cron_jobs": 46,
   "testes": 628,
   "workflows": 7,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 508,
-   "linhas": 90115
+   "linhas": 90122
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 115,
-   "linhas": 25204
+   "linhas": 25206
   },
   "src/stories": {
    "arquivos": 30,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 20914
+   "linhas": 21080
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -501,16 +501,16 @@
    "linhas": 1017
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 1014
+  },
+  {
    "arquivo": "src/pages/Mentoria.tsx",
    "linhas": 979
   },
   {
    "arquivo": "src/i18n/translations.ts",
    "linhas": 977
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 950
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -565,8 +565,8 @@
    "linhas": 621
   },
   {
-   "arquivo": "src/pages/Shop.tsx",
-   "linhas": 606
+   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+   "linhas": 612
   }
  ],
  "qualidade": {
