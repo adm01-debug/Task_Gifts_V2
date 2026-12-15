@@ -1,131 +1,199 @@
 import { assertEquals } from "https://deno.land/std@0.168.0/testing/asserts.ts";
-import {
-  autorizaSegredo,
-  criarHandler,
-  statusDaConclusao,
-  type Deps,
-} from "./index.ts";
+import { conferirAssinatura, criarHandler, lerSegredos, type Deps } from "./index.ts";
+import { computeHmacSha256 } from "../_shared/webhookSecurity.ts";
 
 const SEGREDO = "segredo-de-teste";
+const UUID_TAREFA = "44444444-4444-4444-4444-444444444444";
+const UUID_EVENTO = "00000000-0000-0000-0000-000000000001";
 
-function deps(over: Partial<Deps> = {}): Deps & { chamadas: Array<{ fn: string; args: Record<string, unknown> }> } {
-  const chamadas: Array<{ fn: string; args: Record<string, unknown> }> = [];
+type Chamada = { fn: string; args: Record<string, unknown> };
+
+function deps(over: Partial<Deps> = {}): Deps & { chamadas: Chamada[] } {
+  const chamadas: Chamada[] = [];
   return {
     chamadas,
-    segredo: SEGREDO,
+    segredos: [SEGREDO],
     rpc: async (fn, args) => {
       chamadas.push({ fn, args });
-      if (fn === "complete_external_task") {
-        return { data: { success: true, xp_earned: 50, coins_earned: 25, has_early_bonus: true }, error: null };
-      }
-      return { data: { ok: true }, error: null };
+      return {
+        data: { aplicado: true, motivo: "aplicado", tarefa_dono_id: UUID_TAREFA, pontuou: true, xp_earned: 55 },
+        error: null,
+      };
     },
-    verificarUsuario: async () => ({ id: "u-admin" }),
-    ehGestor: async () => true,
     ...over,
   };
 }
 
-function post(corpo: unknown, headers: Record<string, string> = { "x-internal-secret": SEGREDO }): Request {
-  return new Request("http://local/tarefa-eventos", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...headers },
-    body: JSON.stringify(corpo),
-  });
+function envelope(tipo = "tarefa.concluida", dados: Record<string, unknown> = {}, ids: Record<string, unknown> = {}) {
+  return {
+    evento_id: UUID_EVENTO,
+    tipo,
+    versao: 1,
+    origem: "promo-tarefas",
+    ocorrido_em: "2026-12-15T12:00:00-03:00",
+    ids: { tarefa_dono_id: UUID_TAREFA, ...ids },
+    dados: {
+      sistema_dono: "promo-tarefas",
+      versao_dono: 3,
+      titulo: "Pagar fornecedor",
+      tipo: "operacao",
+      origem: "regra",
+      ...dados,
+    },
+  };
 }
 
-Deno.test("tarefa.criada abre a tarefa sem pontuar", async () => {
+async function hex(segredo: string, ts: string, corpo: string): Promise<string> {
+  const bytes = await computeHmacSha256(`${ts}.${corpo}`, segredo);
+  return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function post(corpo: unknown, opts: { segredo?: string | null; ts?: number; assinar?: boolean } = {}): Promise<Request> {
+  const cru = typeof corpo === "string" ? corpo : JSON.stringify(corpo);
+  const ts = String(opts.ts ?? Math.floor(Date.now() / 1000));
+  const headers: Record<string, string> = { "Content-Type": "application/json", "x-timestamp": ts };
+  if (opts.assinar !== false) {
+    headers["x-webhook-signature"] = `sha256=${await hex(opts.segredo ?? SEGREDO, ts, cru)}`;
+  }
+  return new Request("http://local/tarefa-eventos", { method: "POST", headers, body: cru });
+}
+
+Deno.test("envelope assinado chega na RPC com os campos do contrato", async () => {
   const d = deps();
-  const res = await criarHandler(d)(post({
-    event: "tarefa.criada", system: "promo_tarefas", task_id: "T-1",
-    title: "Relatorio semanal", assignee_email: "ana@promo.com",
-    deadline_at: "2026-12-20T00:00:00Z", xp_reward: 100, coin_reward: 40,
-  }));
+  const res = await criarHandler(d)(await post(envelope("tarefa.concluida", { atraso_horas_uteis: 0 })));
   assertEquals(res.status, 200);
   assertEquals(d.chamadas.length, 1);
-  assertEquals(d.chamadas[0].fn, "registrar_tarefa_externa");
-  assertEquals(d.chamadas[0].args.p_external_id, "T-1");
-  assertEquals(d.chamadas[0].args.p_xp_reward, 100);
-  assertEquals(d.chamadas[0].args.p_user_email, "ana@promo.com");
-});
-
-Deno.test("tarefa.concluida pontua pela RPC do banco", async () => {
-  const d = deps();
-  const res = await criarHandler(d)(post({
-    event: "tarefa.concluida", system: "promo_tarefas", task_id: "T-1", outcome: "on_time",
-  }));
+  assertEquals(d.chamadas[0].fn, "aplicar_evento_tarefa");
+  const args = d.chamadas[0].args;
+  assertEquals(args.p_evento_id, UUID_EVENTO);
+  assertEquals(args.p_tipo, "tarefa.concluida");
+  assertEquals((args.p_ids as Record<string, unknown>).tarefa_dono_id, UUID_TAREFA);
+  assertEquals((args.p_dados as Record<string, unknown>).versao_dono, 3);
   const corpo = await res.json();
-  assertEquals(res.status, 200);
-  assertEquals(d.chamadas[0].fn, "complete_external_task");
-  assertEquals(d.chamadas[0].args.p_status, "on_time");
-  assertEquals(corpo.xp_earned, 50);
+  assertEquals(corpo.ok, true);
+  assertEquals(corpo.tipo, "tarefa.concluida");
 });
 
-Deno.test("tarefa.concluida sem resultado e com prazo vencido vira late", async () => {
+Deno.test("tarefa.atrasada e entregue para a RPC (nao e mais 202 vazio)", async () => {
   const d = deps();
-  await criarHandler(d)(post({
-    event: "tarefa.concluida", system: "promo_tarefas", task_id: "T-2",
-    deadline_at: new Date(Date.now() - 86_400_000).toISOString(),
-  }));
-  assertEquals(d.chamadas[0].args.p_status, "late");
+  const res = await criarHandler(d)(await post(envelope("tarefa.atrasada", {
+    prazo: "2026-12-10T18:00:00-03:00",
+    dia: "2026-12-12T00:00:00-03:00",
+    dias_uteis_atraso: 2,
+    atraso_horas_uteis: 8,
+  })));
+  assertEquals(res.status, 200);
+  assertEquals(d.chamadas[0].fn, "aplicar_evento_tarefa");
+  assertEquals(d.chamadas[0].args.p_tipo, "tarefa.atrasada");
 });
 
-Deno.test("reaberta e cancelada desfazem a pontuacao", async () => {
-  for (const evento of ["tarefa.reaberta", "tarefa.cancelada"]) {
+Deno.test("assinatura ausente ou errada responde 401 e nao chama o banco", async () => {
+  for (const opts of [{ assinar: false }, { segredo: "outro" }]) {
     const d = deps();
-    const res = await criarHandler(d)(post({ event: evento, system: "promo_tarefas", task_id: "T-3" }));
-    assertEquals(res.status, 200);
-    assertEquals(d.chamadas[0].fn, "reabrir_tarefa_externa");
+    const res = await criarHandler(d)(await post(envelope(), opts));
+    assertEquals(res.status, 401, JSON.stringify(opts));
+    assertEquals(d.chamadas.length, 0);
   }
 });
 
-Deno.test("tarefa.atrasada recebe 202 e nao mexe na economia", async () => {
+Deno.test("timestamp fora da janela de 300s responde 401", async () => {
   const d = deps();
-  const res = await criarHandler(d)(post({ event: "tarefa.atrasada", system: "promo_tarefas", task_id: "T-4" }));
-  assertEquals(res.status, 202);
+  const velho = Math.floor(Date.now() / 1000) - 600;
+  const res = await criarHandler(d)(await post(envelope(), { ts: velho }));
+  assertEquals(res.status, 401);
   assertEquals(d.chamadas.length, 0);
 });
 
-Deno.test("evento desconhecido e recusado com 422", async () => {
+Deno.test("assinatura de outro corpo responde 401", async () => {
   const d = deps();
-  const res = await criarHandler(d)(post({ event: "tarefa.comentada", system: "promo_tarefas", task_id: "T-5" }));
-  assertEquals(res.status, 422);
-  assertEquals(d.chamadas.length, 0);
-});
-
-Deno.test("tarefa.criada sem titulo e recusada com 422", async () => {
-  const d = deps();
-  const res = await criarHandler(d)(post({ event: "tarefa.criada", system: "s", task_id: "1" }));
-  assertEquals(res.status, 422);
-  assertEquals(d.chamadas.length, 0);
-});
-
-Deno.test("sem segredo e sem sessao de gestor responde 401", async () => {
-  const d = deps({ verificarUsuario: async () => { throw new Error("sem sessao"); } });
-  const res = await criarHandler(d)(post({ event: "tarefa.concluida", system: "s", task_id: "1" }, {}));
+  const ts = String(Math.floor(Date.now() / 1000));
+  const assinado = JSON.stringify(envelope());
+  const enviado = JSON.stringify(envelope("tarefa.cancelada"));
+  const req = new Request("http://local/tarefa-eventos", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-timestamp": ts,
+      "x-webhook-signature": `sha256=${await hex(SEGREDO, ts, assinado)}`,
+    },
+    body: enviado,
+  });
+  const res = await criarHandler(d)(req);
   assertEquals(res.status, 401);
 });
 
-Deno.test("sessao sem papel de gestor responde 403", async () => {
-  const d = deps({ ehGestor: async () => false });
-  const res = await criarHandler(d)(post({ event: "tarefa.concluida", system: "s", task_id: "1" }, {}));
-  assertEquals(res.status, 403);
+Deno.test("rotacao de segredo: qualquer um dos segredos configurados vale", async () => {
+  const d = deps({ segredos: ["antigo", SEGREDO] });
+  const res = await criarHandler(d)(await post(envelope()));
+  assertEquals(res.status, 200);
+});
+
+Deno.test("JSON invalido com assinatura valida responde 400", async () => {
+  const d = deps();
+  const res = await criarHandler(d)(await post("{nao e json"));
+  assertEquals(res.status, 400);
   assertEquals(d.chamadas.length, 0);
 });
 
-Deno.test("segredo errado nao autoriza", () => {
-  const casos: Array<[Record<string, string>, string | undefined, boolean]> = [
-    [{ "x-internal-secret": "outro" }, SEGREDO, false],
-    [{}, SEGREDO, false],
-    [{ "x-internal-secret": SEGREDO }, SEGREDO, true],
-    [{ "x-internal-secret": "" }, undefined, false],
+Deno.test("envelope fora do contrato responde 422", async () => {
+  const casos: unknown[] = [
+    { ...envelope(), tipo: "tarefa.comentada" },
+    { ...envelope(), ids: { tarefa_dono_id: "T-1" } },
+    { ...envelope(), dados: { sistema_dono: "", versao_dono: 1, titulo: "x", tipo: "y" } },
   ];
-  for (const [headers, segredo, esperado] of casos) {
-    assertEquals(autorizaSegredo(post({}, headers), segredo), esperado, JSON.stringify({ headers, segredo }));
+  for (const caso of casos) {
+    const d = deps();
+    const res = await criarHandler(d)(await post(caso));
+    assertEquals(res.status, 422, JSON.stringify(caso).slice(0, 120));
+    assertEquals(d.chamadas.length, 0);
   }
 });
-Deno.test("statusDaConclusao respeita o resultado declarado", () => {
-  assertEquals(statusDaConclusao({ outcome: "rework" }), "rework");
-  assertEquals(statusDaConclusao({ outcome: "qualquer" }), "on_time");
-  assertEquals(statusDaConclusao({ deadline_at: "2000-01-01T00:00:00Z" }), "late");
+
+Deno.test("envelope sem tarefa ou versao vira 422 (erro do chamador, nao 500)", async () => {
+  const d = deps({
+    rpc: async () => ({ data: null, error: { message: "envelope sem ids", code: "22023" } }),
+  });
+  const res = await criarHandler(d)(await post(envelope()));
+  assertEquals(res.status, 422);
+});
+
+Deno.test("sem responsavel responde 409 em vez de fingir sucesso", async () => {
+  const d = deps({
+    rpc: async () => ({ data: null, error: { message: "sem_responsavel: tarefa sem dono", code: "P0002" } }),
+  });
+  const res = await criarHandler(d)(await post(envelope()));
+  assertEquals(res.status, 409);
+  const corpo = await res.json();
+  assertEquals(corpo.error, "sem_responsavel");
+});
+
+Deno.test("erro do banco responde 500 e nao 2xx", async () => {
+  const d = deps({
+    rpc: async () => ({ data: null, error: { message: "boom", code: "XX000" } }),
+  });
+  const res = await criarHandler(d)(await post(envelope()));
+  assertEquals(res.status, 500);
+});
+
+Deno.test("metodo diferente de POST responde 405", async () => {
+  const d = deps();
+  const res = await criarHandler(d)(new Request("http://local/tarefa-eventos", { method: "GET" }));
+  assertEquals(res.status, 405);
+});
+
+Deno.test("sem segredo configurado nada e aceito", async () => {
+  const d = deps({ segredos: [] });
+  const res = await criarHandler(d)(await post(envelope()));
+  assertEquals(res.status, 401);
+});
+
+Deno.test("lerSegredos aceita lista com virgula e espacos", () => {
+  assertEquals(lerSegredos(" a , b ,, "), ["a", "b"]);
+  assertEquals(lerSegredos(undefined), []);
+});
+
+Deno.test("conferirAssinatura recusa sem cabecalho de timestamp", async () => {
+  const req = new Request("http://local", { method: "POST", body: "{}", headers: { "x-webhook-signature": "sha256=ab" } });
+  const r = await conferirAssinatura(req, "{}", [SEGREDO]);
+  assertEquals(r, { ok: false, motivo: "missing_timestamp" });
 });

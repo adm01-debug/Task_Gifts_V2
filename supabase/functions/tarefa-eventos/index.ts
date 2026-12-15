@@ -139,7 +139,7 @@ if (import.meta.main) {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
   const handler = criarHandler({
-    rpc: (fn, args) => supabase.rpc(fn, args),
+    rpc: async (fn, args) => await supabase.rpc(fn, args),
     segredos: lerSegredos(
       Deno.env.get("TAREFA_EVENTOS_WEBHOOK_SECRETS") ??
         Deno.env.get("PROMO_EVENTOS_WEBHOOK_SECRETS"),

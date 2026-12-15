@@ -29,4 +29,5 @@ export interface ContractFixtures {
 }
 
 export const UUID_A = "8d6f2b1e-3c4a-4e5f-9a7b-1c2d3e4f5a6b";
+export const UUID_C = "5b1c9ad4-7e2f-4a83-8f60-9d3b2a1e4c08";
 export const UUID_B = "0f1e2d3c-4b5a-4968-8777-66554433aabb";
