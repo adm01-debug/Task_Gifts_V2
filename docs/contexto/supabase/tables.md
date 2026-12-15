@@ -65,6 +65,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.climate_survey_questions](tables/public/climate_survey_questions.md) | table | sim | 4 | 11 | não |  |
 | [public.climate_survey_responses](tables/public/climate_survey_responses.md) | table | sim | 1 | 8 | não |  |
 | [public.climate_surveys](tables/public/climate_surveys.md) | table | sim | 4 | 17 | não |  |
+| [public.colaborador_vinculo](tables/public/colaborador_vinculo.md) | table | sim | 1 | 5 | não | De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao. |
 | [public.competencies](tables/public/competencies.md) | table | sim | 2 | 8 | não |  |
 | [public.cron_job_watch_baseline](tables/public/cron_job_watch_baseline.md) | table | sim | 0 | 2 | não | Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado. |
 | [public.custom_badges](tables/public/custom_badges.md) | table | sim | 2 | 15 | não |  |
@@ -83,7 +84,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.development_plan_actions](tables/public/development_plan_actions.md) | table | sim | 5 | 16 | não |  |
 | [public.development_plans](tables/public/development_plans.md) | table | sim | 5 | 13 | não |  |
 | [public.direct_duels](tables/public/direct_duels.md) | table | sim | 3 | 17 | não |  |
-| [public.economy_grants](tables/public/economy_grants.md) | table | sim | 1 | 7 | não |  |
+| [public.economy_grants](tables/public/economy_grants.md) | table | sim | 1 | 9 | não |  |
 | [public.engagement_action_playbooks](tables/public/engagement_action_playbooks.md) | table | sim | 2 | 11 | não |  |
 | [public.engagement_answers](tables/public/engagement_answers.md) | table | sim | 4 | 11 | não |  |
 | [public.engagement_cycles](tables/public/engagement_cycles.md) | table | sim | 2 | 10 | não |  |
@@ -94,9 +95,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.enps_responses](tables/public/enps_responses.md) | table | sim | 3 | 7 | não |  |
 | [public.enps_surveys](tables/public/enps_surveys.md) | table | sim | 2 | 12 | não |  |
 | [public.entity_versions](tables/public/entity_versions.md) | table | sim | 2 | 8 | não |  |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 9 | não |  |
 | [public.executive_monthly_reports](tables/public/executive_monthly_reports.md) | table | sim | 2 | 22 | não |  |
 | [public.external_api_keys](tables/public/external_api_keys.md) | table | sim | 1 | 16 | não |  |
-| [public.external_tasks](tables/public/external_tasks.md) | table | sim | 2 | 21 | não |  |
+| [public.external_tasks](tables/public/external_tasks.md) | table | sim | 2 | 28 | não |  |
 | [public.feedback_cycles](tables/public/feedback_cycles.md) | table | sim | 2 | 19 | não |  |
 | [public.feedback_evaluations](tables/public/feedback_evaluations.md) | table | sim | 3 | 11 | não |  |
 | [public.feedback_questions](tables/public/feedback_questions.md) | table | sim | 1 | 15 | não |  |
@@ -209,6 +211,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.shop_purchases](tables/public/shop_purchases.md) | table | sim | 3 | 22 | não | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. |
 | [public.shop_rewards](tables/public/shop_rewards.md) | table | sim | 2 | 11 | não |  |
 | [public.sla_targets](tables/public/sla_targets.md) | table | sim | 1 | 7 | não |  |
+| [public.tarefa_evento_estado](tables/public/tarefa_evento_estado.md) | table | sim | 0 | 5 | não | Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico. |
+| [public.tarefa_penalidade_aplicada](tables/public/tarefa_penalidade_aplicada.md) | table | sim | 0 | 7 | não | Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido). |
+| [public.tarefa_pontuacao_config](tables/public/tarefa_pontuacao_config.md) | table | sim | 1 | 9 | não |  |
 | [public.task_penalties](tables/public/task_penalties.md) | table | sim | 3 | 9 | não |  |
 | [public.task_scores](tables/public/task_scores.md) | table | sim | 5 | 21 | não | Pontuacoes de tasks completadas pelos usuarios — core da mecanica de gamificacao com XP e deadlines. |
 | [public.team_members](tables/public/team_members.md) | table | sim | 3 | 5 | não |  |

@@ -196,6 +196,8 @@ Uso e tamanho em `stats.md`.
 | public.climate_surveys | idx_climate_surveys_dates | btree | starts_at, ends_at | não | sim |  |
 | public.climate_surveys | idx_climate_surveys_department_id | btree | department_id | não | sim |  |
 | public.climate_surveys | idx_climate_surveys_status | btree | status | não | sim |  |
+| public.colaborador_vinculo | colaborador_vinculo_pkey | btree | dp_colaborador_id | sim | sim |  |
+| public.colaborador_vinculo | colaborador_vinculo_user_idx | btree | user_id | não | sim |  |
 | public.competencies | competencies_pkey | btree | id | sim | sim |  |
 | public.competencies | idx_competencies_dept | btree | department_id | não | sim |  |
 | public.cron_job_watch_baseline | cron_job_watch_baseline_pkey | btree | jobname | sim | sim |  |
@@ -293,11 +295,14 @@ Uso e tamanho em `stats.md`.
 | public.entity_versions | idx_versions_date | btree | changed_at | não | sim |  |
 | public.entity_versions | idx_versions_entity | btree | entity_type, entity_id | não | sim |  |
 | public.entity_versions | unique_entity_version | btree | entity_type, entity_id, version_number | sim | sim |  |
+| public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
 | public.executive_monthly_reports | executive_monthly_reports_period_year_period_month_key | btree | period_year, period_month | sim | sim |  |
 | public.executive_monthly_reports | executive_monthly_reports_pkey | btree | id | sim | sim |  |
 | public.executive_monthly_reports | idx_exec_reports_period | btree | period_year, period_month | não | sim |  |
 | public.external_api_keys | external_api_keys_api_key_key | btree | api_key | sim | sim |  |
 | public.external_api_keys | external_api_keys_pkey | btree | id | sim | sim |  |
+| public.external_tasks | external_tasks_dono_idx | btree | tarefa_dono_id | sim | sim | `(tarefa_dono_id IS NOT NULL)` |
 | public.external_tasks | external_tasks_external_system_external_id_key | btree | external_system, external_id | sim | sim |  |
 | public.external_tasks | external_tasks_pkey | btree | id | sim | sim |  |
 | public.external_tasks | idx_external_tasks_api_key_id | btree | api_key_id | não | sim |  |
@@ -652,6 +657,9 @@ Uso e tamanho em `stats.md`.
 | public.shop_rewards | shop_rewards_pkey | btree | id | sim | sim |  |
 | public.sla_targets | sla_targets_alert_type_key | btree | alert_type | sim | sim |  |
 | public.sla_targets | sla_targets_pkey | btree | id | sim | sim |  |
+| public.tarefa_evento_estado | tarefa_evento_estado_pkey | btree | tarefa_dono_id | sim | sim |  |
+| public.tarefa_penalidade_aplicada | tarefa_penalidade_aplicada_pkey | btree | tarefa_dono_id, dia | sim | sim |  |
+| public.tarefa_pontuacao_config | tarefa_pontuacao_config_pkey | btree | id | sim | sim |  |
 | public.task_penalties | idx_task_penalties_task_score_id | btree | task_score_id | não | sim |  |
 | public.task_penalties | task_penalties_pkey | btree | id | sim | sim |  |
 | public.task_scores | idx_task_scores_status_date | btree | status, assigned_at | não | sim |  |

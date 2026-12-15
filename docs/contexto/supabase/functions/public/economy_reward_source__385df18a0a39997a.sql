@@ -5,7 +5,29 @@ CREATE OR REPLACE FUNCTION public.economy_reward_source(p_kind text, p_source_id
  SET search_path TO 'public'
 AS $function$
 begin
-  if p_kind = 'achiev' then
+  if p_kind = 'external_task' then
+    -- `p_source_id` e o id da linha em external_tasks. O dono do credito e o
+    -- assignee_user_id (ou o user_id legado) e o valor pago fica na PROPRIA
+    -- linha (xp_reward/coin_reward), gravado pelo receptor antes de creditar.
+    -- So conta como fato consumado com `completed_at` preenchido.
+    return query
+      select 'external_task'::text,
+             coalesce(et.assignee_user_id, et.user_id),
+             greatest(coalesce(et.xp_reward, 0), 0),
+             greatest(coalesce(et.coin_reward, 0), 0)
+        from public.external_tasks et
+       where et.id::text = p_source_id
+         and et.completed_at is not null
+         and et.status in ('done', 'on_time', 'late')
+         -- Origem `propria` nao pontua (regra do dono) e a linha tem de vir do
+         -- receptor, com o vinculo do evento: sem isso o valor foi digitado
+         -- por fora e nao e fato do kit.
+         and coalesce(et.origem_tarefa, 'propria') <> 'propria'
+         and et.tarefa_dono_id is not null
+         -- Teto do valor: escrita direta na tabela nao fabrica economia.
+         and coalesce(et.xp_reward, 0) between 0 and 10000
+         and coalesce(et.coin_reward, 0) between 0 and 10000;
+  elsif p_kind = 'achiev' then
     return query
       select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward
         from public.user_achievements ua
@@ -159,6 +181,6 @@ begin
              END;
   else
     raise exception 'evento de economia desconhecido: %', p_kind
-      using hint = 'use achiev, seasonal, quest, mission, celebration, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
+      using hint = 'use external_task, achiev, seasonal, quest, mission, celebration, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
   end if;
 end $function$

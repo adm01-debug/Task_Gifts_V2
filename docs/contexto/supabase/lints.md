@@ -11,6 +11,9 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | ALTA | view_security_definer | public.query_performance_summary | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | ALTA | view_security_definer | public.webhook_delivery_stats_24h | View em public sem security_invoker: executa como owner e ignora RLS das tabelas base. |
 | MÉDIA | rls_no_policies | public.cron_job_watch_baseline | RLS ligado sem policies: inacessível via API (só service_role). |
+| MÉDIA | rls_no_policies | public.evento_inbox | RLS ligado sem policies: inacessível via API (só service_role). |
+| MÉDIA | rls_no_policies | public.tarefa_evento_estado | RLS ligado sem policies: inacessível via API (só service_role). |
+| MÉDIA | rls_no_policies | public.tarefa_penalidade_aplicada | RLS ligado sem policies: inacessível via API (só service_role). |
 | MÉDIA | rls_no_policies | public.two_factor_sessions | RLS ligado sem policies: inacessível via API (só service_role). |
 | BAIXA | extension_in_public | pg_net | Extensão instalada no schema public (recomendado: schema extensions). |
 | BAIXA | fk_without_index | public.auction_admin_events.auction_admin_events_actor_id_fkey | FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -43,6 +46,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.engagement_cycles.engagement_cycles_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.engagement_question_assignments.engagement_question_assignments_question_id_fkey | FK sem índice nas colunas ['question_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.entity_versions.entity_versions_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.external_tasks.external_tasks_assignee_user_id_fkey | FK sem índice nas colunas ['assignee_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.goal_templates.goal_templates_created_by_fkey | FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lightning_quiz_answers.lightning_quiz_answers_question_id_fkey | FK sem índice nas colunas ['question_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.lucky_wheel_prize_audit.lucky_wheel_prize_audit_changed_by_fkey | FK sem índice nas colunas ['changed_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -66,6 +70,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | fk_without_index | public.sequence_procedures.sequence_procedures_department_id_fkey | FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.shop_purchases.shop_purchases_approved_by_fkey | FK sem índice nas colunas ['approved_by']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.shop_purchases.shop_purchases_first_approver_id_fkey | FK sem índice nas colunas ['first_approver_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.tarefa_penalidade_aplicada.tarefa_penalidade_aplicada_user_id_fkey | FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.tournament_matches.tournament_matches_away_participant_id_fkey | FK sem índice nas colunas ['away_participant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.tournament_matches.tournament_matches_home_participant_id_fkey | FK sem índice nas colunas ['home_participant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | fk_without_index | public.tournament_matches.tournament_matches_winner_participant_id_fkey | FK sem índice nas colunas ['winner_participant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
@@ -196,6 +201,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | BAIXA | policy_auth_fn_not_wrapped | public.climate_surveys.Creators can update surveys | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.climate_surveys.Everyone can view active surveys | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.climate_surveys.Managers can create climate surveys | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
+| BAIXA | policy_auth_fn_not_wrapped | public.colaborador_vinculo.colaborador_vinculo_gestor | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.competencies.Admins can manage competencies | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.custom_badges.Admins can manage badges | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.custom_badges.Everyone can view active badges | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

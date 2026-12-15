@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 627,
+ "total": 628,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 615
+  "unit": 616
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 600
+   "arquivos": 601
   },
   {
    "padrao": "outro",
@@ -4749,6 +4749,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/test/tarefaPontuacaoManager.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/components/admin/TarefaPontuacaoManager.tsx",
+    "src/services/tarefaPontuacaoService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/test/tarefasDoCargoTela.test.tsx",
    "tipo": "unit",
    "linhas": 193,
@@ -5877,6 +5887,7 @@
   "src/components/admin/PermissionsManager.tsx": 1,
   "src/components/admin/PositionsManager.tsx": 2,
   "src/components/admin/RolePermissionsManager.tsx": 1,
+  "src/components/admin/TarefaPontuacaoManager.tsx": 1,
   "src/components/admin/UsersManager.tsx": 1,
   "src/components/admin/economia/SaudeDaEconomia.tsx": 1,
   "src/components/admin/enps/ENPSSubComponents.tsx": 1,
@@ -6295,6 +6306,7 @@
   "src/services/slaTargetsService.ts": 1,
   "src/services/socialFeedService.ts": 1,
   "src/services/successionService.ts": 2,
+  "src/services/tarefaPontuacaoService.ts": 1,
   "src/services/teamChallengesService.ts": 1,
   "src/services/tournamentService.ts": 1,
   "src/services/tradingCardsService.ts": 1,
@@ -6533,6 +6545,7 @@
    "reward-approval-review",
    "security-weekly-digest",
    "send-campaign-push",
+   "tarefa-eventos",
    "verify-ip",
    "webhook-dispatcher",
    "webhook-health-monitor",

@@ -335,9 +335,9 @@
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1785958695900,
@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 108
+        "version": 109
       },
       {
         "created_at": 1795376894026,
@@ -395,9 +395,9 @@
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 68
+        "version": 69
       },
       {
         "created_at": 1794660085774,
@@ -443,9 +443,9 @@
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 77
+        "version": 78
       },
       {
         "created_at": 1785958699480,
@@ -455,9 +455,9 @@
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 73
+        "version": 74
       },
       {
         "created_at": 1785958705268,
@@ -479,9 +479,9 @@
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 68
+        "version": 69
       },
       {
         "created_at": 1794660101904,
@@ -494,6 +494,18 @@
         "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
         "version": 21
+      },
+      {
+        "created_at": 1797348444443,
+        "entrypoint_path": "file:///app/supabase/functions/tarefa-eventos/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "tarefa-eventos",
+        "slug": "tarefa-eventos",
+        "status": "ACTIVE",
+        "updated_at": 1797348445335,
+        "verify_jwt": "[REDACTED]",
+        "version": 1
       },
       {
         "created_at": 1794660104303,
@@ -539,9 +551,9 @@
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1795365661833,
@@ -563,9 +575,9 @@
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797348445335,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       }
     ],
     "enabled": true,
@@ -9310,6 +9322,71 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dp_colaborador_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vinculado_por",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vinculado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -12494,6 +12571,32 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Quando preenchida, a pontuacao deste evento foi desfeita (tarefa reaberta/cancelada) e o credito pode ser pago de novo.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revoked_at",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "economy_grants",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revoke_reason",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "economy_grants",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -13860,6 +13963,123 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrido_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ids",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recebido_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "processado_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "efeito",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -14624,6 +14844,97 @@
         "schema": "public",
         "table": "external_tasks",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "ids.tarefa_dono_id do envelope do kit: a tarefa no sistema dono (DD-88).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_dono_id",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "uuid"
+      },
+      {
+        "comment": "tarefas.versao do dono no momento do evento. A entrega nao garante ordem: vale o maior.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao_dono",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "integer"
+      },
+      {
+        "comment": "regra | propria | atribuida. So `propria` nao pontua (nem ganha nem perde).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem_tarefa",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "text"
+      },
+      {
+        "comment": "Quem executa a tarefa no sistema dono; e o dono da pontuacao.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "assignee_user_id",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "uuid"
+      },
+      {
+        "comment": "Ultima vez que o dono reabriu a tarefa; marca que a pontuacao foi desfeita.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reopened_at",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Ultimo evento do kit aplicado nesta linha (tarefa.criada, tarefa.concluida...).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_event",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "text"
+      },
+      {
+        "comment": "evento_id do ultimo evento aplicado: a reentrega do mesmo evento nao refaz nada.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_evento_id",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -30617,6 +30928,279 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_dono_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_evento_estado",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao_aplicada",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_evento_estado",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_evento_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_evento_estado",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_tipo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_evento_estado",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_evento_estado",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tarefa_dono_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dia",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "xp_deducted",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atraso_horas_uteis",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aplicada_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "50",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "xp_padrao",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "25",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coins_padrao",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "integer"
+      },
+      {
+        "comment": "XP perdido por HORA UTIL de atraso, medido pelo sistema dono (`atraso_horas_uteis` do evento).",
+        "default": "10",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "xp_por_hora_util_atraso",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "integer"
+      },
+      {
+        "comment": "Bonus de XP (por cento do xp_reward) quando a entrega vem antes do prazo.",
+        "default": "10",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bonus_antecipacao_percent",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "integer"
+      },
+      {
+        "comment": "Quanto do xp_padrao a conclusao atrasada ainda paga (por cento). Antes era 100 cravado no codigo.",
+        "default": "100",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "percentual_xp_em_atraso",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "integer"
+      },
+      {
+        "comment": "Quanto do coins_padrao a conclusao atrasada ainda paga (por cento). Antes era 50 (metade) cravado no codigo.",
+        "default": "50",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "percentual_moedas_em_atraso",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_por",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -41161,6 +41745,42 @@
       },
       {
         "columns": [
+          "dp_colaborador_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (dp_colaborador_id)",
+        "name": "colaborador_vinculo_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "colaborador_vinculo_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "department_id"
         ],
         "deferrable": false,
@@ -43092,6 +43712,23 @@
       },
       {
         "columns": [
+          "evento_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (evento_id)",
+        "name": "evento_inbox_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "period_month"
         ],
         "deferrable": false,
@@ -43197,6 +43834,25 @@
       },
       {
         "columns": [
+          "assignee_user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (assignee_user_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "external_tasks_assignee_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "external_system",
           "external_id"
         ],
@@ -43229,6 +43885,24 @@
         "table": "external_tasks",
         "type": "PRIMARY KEY",
         "validated": true
+      },
+      {
+        "columns": [
+          "xp_reward",
+          "coin_reward"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (COALESCE(xp_reward, 0) >= 0 AND COALESCE(xp_reward, 0) <= 10000 AND COALESCE(coin_reward, 0) >= 0 AND COALESCE(coin_reward, 0) <= 10000) NOT VALID",
+        "name": "external_tasks_reward_teto",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "external_tasks",
+        "type": "CHECK",
+        "validated": false
       },
       {
         "columns": [
@@ -50046,6 +50720,213 @@
       },
       {
         "columns": [
+          "tarefa_dono_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (tarefa_dono_id)",
+        "name": "tarefa_evento_estado_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_evento_estado",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tarefa_dono_id",
+          "dia"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (tarefa_dono_id, dia)",
+        "name": "tarefa_penalidade_aplicada_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "tarefa_penalidade_aplicada_user_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "xp_deducted"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (xp_deducted > 0)",
+        "name": "tarefa_penalidade_aplicada_xp_deducted_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "bonus_antecipacao_percent"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (bonus_antecipacao_percent >= 0 AND bonus_antecipacao_percent <= 100)",
+        "name": "tarefa_pontuacao_config_bonus_antecipacao_percent_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "coins_padrao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (coins_padrao >= 0 AND coins_padrao <= 10000)",
+        "name": "tarefa_pontuacao_config_coins_padrao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (id)",
+        "name": "tarefa_pontuacao_config_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "percentual_moedas_em_atraso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (percentual_moedas_em_atraso >= 0 AND percentual_moedas_em_atraso <= 100)",
+        "name": "tarefa_pontuacao_config_percentual_moedas_em_atraso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "percentual_xp_em_atraso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (percentual_xp_em_atraso >= 0 AND percentual_xp_em_atraso <= 100)",
+        "name": "tarefa_pontuacao_config_percentual_xp_em_atraso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "tarefa_pontuacao_config_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "xp_padrao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (xp_padrao >= 0 AND xp_padrao <= 10000)",
+        "name": "tarefa_pontuacao_config_xp_padrao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "xp_por_hora_util_atraso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (xp_por_hora_util_atraso >= 0 AND xp_por_hora_util_atraso <= 10000)",
+        "name": "tarefa_pontuacao_config_xp_por_hora_util_atraso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -55187,6 +56068,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/tarefa-eventos/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "821bb8649c6c9da3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "aplicar_evento_tarefa",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_user_id uuid, _source text, _dedupe_key text, _source_id uuid",
         "callers": {
           "code": [
@@ -57464,6 +58380,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_dp_colaborador_id uuid, p_email text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/tarefaPontuacaoService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "9cfe41aeb42c39ad",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "colaborador_vinculo_salvar",
+        "owner": "postgres",
+        "returns": "colaborador_vinculo",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limite integer",
         "callers": {
           "code": [
@@ -58040,13 +58991,18 @@
             {
               "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.add_coins",
             "public.add_xp",
+            "public.aplicar_evento_tarefa",
             "public.claim_celebration_reward",
             "public.claim_seasonal_reward",
             "public.complete_quest_assignment",
@@ -58058,13 +59014,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Credita uma vez por evento (economy_grants). O XP leva o bonus do combo vigente do dia, decidido no servidor e limitado a 2x o valor autorizado.",
+        "comment": "Credita uma vez por evento (economy_grants). O XP leva o bonus do combo vigente do dia, decidido no servidor e limitado a 2x o valor autorizado. Reserva revogada (revoked_at) volta a valer.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4b5b9a076a3e482f",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "f24c144f558f4e34",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -58113,11 +59069,16 @@
             {
               "file": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
+            "public.aplicar_evento_tarefa",
             "public.attendance_check_in",
             "public.claim_celebration_reward",
             "public.claim_onboarding_step_reward",
@@ -58131,7 +59092,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "47b972846eb2cb25",
+        "definition_sha": "7ad8d8643d40200e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62057,7 +63018,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 163,
+          "code_total_files": 164,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -62079,6 +63040,7 @@
             "public.climate_recalculate_pillar_scores",
             "public.climate_survey_enps",
             "public.close_auction",
+            "public.colaborador_vinculo_salvar",
             "public.complete_task_score",
             "public.create_auction_draft",
             "public.create_prediction_market",
@@ -62137,6 +63099,7 @@
             "public.settle_prediction_market",
             "public.start_tournament",
             "public.sync_department_war_headcount",
+            "public.tarefa_pontuacao_salvar",
             "public.transition_prediction_market",
             "public.unblock_board_players",
             "public.weekly_challenge_settle"
@@ -63512,6 +64475,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bbdd96b97b5407eb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "minhas_tarefas_externas",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, external_system text, tarefa_dono_id uuid, title text, status text, deadline_at timestamp with time zone, completed_at timestamp with time zone, xp_reward integer, coin_reward integer, atraso_horas_uteis numeric, is_late boolean)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_cadence text",
         "callers": {
           "code": [
@@ -63680,9 +64673,13 @@
             {
               "file": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",
@@ -66841,6 +67838,41 @@
         "name": "sync_trail_progress",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_xp_padrao integer, p_coins_padrao integer, p_xp_por_hora_util_atraso integer, p_bonus_antecipacao_percent integer, p_percentual_xp_em_atraso integer, p_percentual_moedas_em_atraso integer",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/tarefaPontuacaoService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "27185ffae08ef189",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefa_pontuacao_salvar",
+        "owner": "postgres",
+        "returns": "tarefa_pontuacao_config",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -70016,6 +71048,18 @@
           "table": "climate_surveys"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "colaborador_vinculo"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "colaborador_vinculo"
+        },
+        {
           "grantee": "anon",
           "privileges": "SELECT",
           "schema": "public",
@@ -70392,6 +71436,12 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "entity_versions"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_inbox"
         },
         {
           "grantee": "authenticated",
@@ -71886,6 +72936,30 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "sla_targets"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tarefa_evento_estado"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tarefa_penalidade_aplicada"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "tarefa_pontuacao_config"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tarefa_pontuacao_config"
         },
         {
           "grantee": "authenticated",
@@ -75358,6 +76432,34 @@
       },
       {
         "columns": [
+          "dp_colaborador_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX colaborador_vinculo_pkey ON public.colaborador_vinculo USING btree (dp_colaborador_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaborador_vinculo_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaborador_vinculo"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE INDEX colaborador_vinculo_user_idx ON public.colaborador_vinculo USING btree (user_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaborador_vinculo_user_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaborador_vinculo"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX competencies_pkey ON public.competencies USING btree (id)",
@@ -76753,6 +77855,35 @@
       },
       {
         "columns": [
+          "evento_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX evento_inbox_pkey ON public.evento_inbox USING btree (evento_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_inbox"
+      },
+      {
+        "columns": [
+          "tipo",
+          "recebido_em"
+        ],
+        "definition": "CREATE INDEX evento_inbox_tipo_idx ON public.evento_inbox USING btree (tipo, recebido_em)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_tipo_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "evento_inbox"
+      },
+      {
+        "columns": [
           "period_year",
           "period_month"
         ],
@@ -76822,6 +77953,20 @@
         "predicate": null,
         "schema": "public",
         "table": "external_api_keys"
+      },
+      {
+        "columns": [
+          "tarefa_dono_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX external_tasks_dono_idx ON public.external_tasks USING btree (tarefa_dono_id) WHERE (tarefa_dono_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "external_tasks_dono_idx",
+        "predicate": "(tarefa_dono_id IS NOT NULL)",
+        "schema": "public",
+        "table": "external_tasks"
       },
       {
         "columns": [
@@ -81864,6 +83009,49 @@
       },
       {
         "columns": [
+          "tarefa_dono_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_evento_estado_pkey ON public.tarefa_evento_estado USING btree (tarefa_dono_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_evento_estado_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_evento_estado"
+      },
+      {
+        "columns": [
+          "tarefa_dono_id",
+          "dia"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_penalidade_aplicada_pkey ON public.tarefa_penalidade_aplicada USING btree (tarefa_dono_id, dia)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_penalidade_aplicada_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_penalidade_aplicada"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_pontuacao_config_pkey ON public.tarefa_pontuacao_config USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_pontuacao_config_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_pontuacao_config"
+      },
+      {
+        "columns": [
           "task_score_id"
         ],
         "definition": "CREATE INDEX idx_task_penalties_task_score_id ON public.task_penalties USING btree (task_score_id)",
@@ -83904,6 +85092,24 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.evento_inbox",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.tarefa_evento_estado",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.tarefa_penalidade_aplicada",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.two_factor_sessions",
         "severity": "MÉDIA"
       },
@@ -84095,6 +85301,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['assignee_user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.external_tasks.external_tasks_assignee_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['created_by']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.goal_templates.goal_templates_created_by_fkey",
         "severity": "BAIXA"
@@ -84229,6 +85441,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['first_approver_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.shop_purchases.shop_purchases_first_approver_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.tarefa_penalidade_aplicada.tarefa_penalidade_aplicada_user_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -85009,6 +86227,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.climate_surveys.Managers can create climate surveys",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.colaborador_vinculo.colaborador_vinculo_gestor",
         "severity": "BAIXA"
       },
       {
@@ -89366,6 +90590,12 @@
         "statements": 7,
         "statements_sha": "f92e1864b2f8e9a3",
         "version": "20261293000000"
+      },
+      {
+        "name": "receptor_tarefas_do_kit",
+        "statements": 70,
+        "statements_sha": "0d0bdcd6b35afea9",
+        "version": "20261294000000"
       }
     ],
     "policies": [
@@ -90904,6 +92134,18 @@
         "table": "climate_surveys",
         "using": null,
         "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "colaborador_vinculo_gestor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "colaborador_vinculo",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -94662,6 +95904,18 @@
         "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
+        "cmd": "SELECT",
+        "name": "tarefa_pontuacao_config_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "tarefa_pontuacao_config",
+        "using": "true",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Admins can manage penalties",
         "permissive": "PERMISSIVE",
@@ -97229,6 +98483,21 @@
         "schema": "public"
       },
       {
+        "comment": "De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "colaborador_vinculo",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -97654,6 +98923,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "entity_versions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "evento_inbox",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -99379,6 +100663,51 @@
         "is_partition": false,
         "kind": "table",
         "name": "sla_targets",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "tarefa_evento_estado",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "tarefa_penalidade_aplicada",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "tarefa_pontuacao_config",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

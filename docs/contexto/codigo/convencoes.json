@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (468)",
+   "src/components (469)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
@@ -18,11 +18,11 @@
   ],
   "servicos_logica": [
    "src/lib (151)",
-   "src/services (114)",
+   "src/services (115)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (600)",
+   "co-localizado (*.test) (601)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -46,9 +46,9 @@
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 17,
+ "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (569)"
+  ".tsx (570)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)",
    "chore(deps): bump 37 dependencias em minor/patch (#918)",
    "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)",
    "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)",
-   "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)",
-   "fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)"
+   "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

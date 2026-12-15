@@ -23,6 +23,8 @@
 | 5 | `credit` | `text` | não |  |  |  |
 | 6 | `amount` | `integer` | não |  |  |  |
 | 7 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `revoked_at` | `timestamp with time zone` | sim |  |  | Quando preenchida, a pontuacao deste evento foi desfeita (tarefa reaberta/cancelada) e o credito pode ser pago de novo. |
+| 9 | `revoke_reason` | `text` | sim |  |  |  |
 
 
 ## Constraints

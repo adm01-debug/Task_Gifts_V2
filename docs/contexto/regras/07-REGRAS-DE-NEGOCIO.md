@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a897a8e51` · branch `main` · 2026-12-15 10:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5abd705580` · branch `main` · 2026-12-15 15:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +258 linhas — lista completa em `context.json` | | | | | | |
+| … +260 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1946 linhas — lista completa em `context.json` | | |
+| … +1971 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1041,7 +1041,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `weekly_challenge_settle` | desafio inexistente | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 | `weekly_challenge_settle` | sem permissao | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
 | `weekly_challenge_settle` | semana ainda em andamento | `supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql` |
-| `economy_reward_source` | evento de economia desconhecido: % | `supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql` |
 | `claim_celebration_reward` | sessao ausente | `supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql` |
 | `get_error_budget_30d` | insufficient_privilege | `supabase/migrations/20261274000000_error_budget_mede_automacao.sql` |
 | `two_factor_exigir_sessao_verificada` | verificação em duas etapas necessária para esta sessão | `supabase/migrations/20261275000000_two_factor_exige_sessao_verificada.sql` |
@@ -1057,13 +1056,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `activate_power_up` | power-up indisponivel | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
 | `activate_power_up` | ja existe power-up ativo | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
 | `activate_power_up` | moedas insuficientes | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
-| `economy_credit` | credito invalido: % | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
-| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261284000000_power_ups_no_servidor.sql` |
 | `complete_task_score` | Acesso negado: apenas gestores podem concluir tarefas de outros usuarios | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `complete_task_score` | Acesso negado: apenas gestores podem rejeitar ou devolver tarefas | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `complete_task_score` | Tarefa ja finalizada | `supabase/migrations/20261286000000_motor_de_penalidades.sql` |
 | `apply_task_penalty` | Acesso negado: apenas gestores podem aplicar penalidades | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `apply_task_penalty` | A tarefa informada pertence a outro colaborador | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
+| `economy_credit` | credito invalido: % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
+| `economy_credit` | perfil nao encontrado | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
+| `tarefa_pontuacao_salvar` | somente admin ou manager altera a pontuacao de tarefas | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
+| … +4 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1395,6 +1396,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `layout-shift` | compara | `src/lib/webVitals.ts` |
 | `tipo` | `multi_select` | compara | `src/services/demographicsService.ts` |
 | `tipo` | `navigation` | compara | `src/lib/webVitals.ts` |
+| `tipo` | `operacao` | escreve | `supabase/functions/_shared/contracts/_fixtures/index.ts`<br>`supabase/functions/tarefa-eventos/index_test.ts` |
 | `tipo` | `resultados` | escreve | `src/components/GlobalSearch.tsx` |
 | `tipo` | `single_select` | compara | `src/services/demographicsService.ts` |
 | `tipo` | `vazio` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
@@ -1954,6 +1956,30 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   [ z.object({ sent: z.number().int().nonnegative(), invalidated: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), }), z.object({ sent: z.literal(0), skipped: z.number().int().nonnegative(), reason: z.literal("prefs"), }), ]
   ```
+- **TarefaEventoTipoSchema** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.enum):
+  ```ts
+  [ "tarefa.criada", "tarefa.concluida", "tarefa.cancelada", "tarefa.reaberta", "tarefa.atrasada", ]
+  ```
+- **TarefaEventoIdsSchema** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.object):
+  ```ts
+  { tarefa_dono_id: uuid, dp_colaborador_id: uuid.optional(), }
+  ```
+- **origemTarefa** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.enum, encadeia optional):
+  ```ts
+  ["regra", "propria", "atribuida"]
+  ```
+- **TarefaEventoDadosSchema** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.object):
+  ```ts
+  { sistema_dono: texto(60), versao_dono: z.number().int().min(1), titulo: texto(200), tipo: texto(60), origem: origemTarefa, prazo: z.string().datetime({ offset: true }).optional(), responsavel_colaborador_id: uuid.optional(), atraso_horas_uteis: z.number().min(0).optional(), concluida_em: z.string().datetime({ offset: true }).optional(), regra_id: uuid.optional(), motivo_cancelamento: texto(500).optional(), status_anterior: z.enum(["done", "cancelled"]).optional(), reaberta_em: z.string().datetime({ offset: true }).optional(), dia: z.string().datetime({ offset: true }).optional(), dias_uteis_atraso: z.number().int().min(1).optional(), }
+  ```
+- **TarefaEventoRequestSchema** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.object):
+  ```ts
+  { evento_id: uuid, tipo: TarefaEventoTipoSchema, versao: z.number().int().min(1).optional(), origem: texto(60).nullable().optional(), ocorrido_em: z.string().datetime({ offset: true }).nullable().optional(), correlacao_id: texto(120).optional(), ids: TarefaEventoIdsSchema, dados: TarefaEventoDadosSchema, }
+  ```
+- **TarefaEventoResponseSchema** (`supabase/functions/_shared/contracts/tarefa-eventos.ts`, z.object):
+  ```ts
+  { ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum(["aplicado", "repetido", "fora_de_ordem", "ignorado"]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z.boolean().optional(), desfez_pontuacao: z.boolean().optional(), evento …
+  ```
 - **TrailRecommendationsRequestSchema** (`supabase/functions/_shared/contracts/trail-recommendations.ts`, z.object):
   ```ts
   { userId: uuid.optional(), }
@@ -2062,6 +2088,7 @@ _nenhum item encontrado_
 | `positions-manager-11` | type=number | `src/components/admin/PositionsManager.tsx` |
 | `starts_at` | type=date | `src/components/admin/SurveyCreator.tsx` |
 | `ends_at` | type=date | `src/components/admin/SurveyCreator.tsx` |
+| `vinculo-email` | type=email | `src/components/admin/TarefaPontuacaoManager.tsx` |
 | `e-n-p-s-sub-components-4` | type=date | `src/components/admin/enps/ENPSSubComponents.tsx` |
 | `create-plan-form-4` | type=date | `src/components/admin/pdi/CreatePlanForm.tsx` |
 | `tarefa-prazo` | type=datetime-local | `src/components/admin/positions/TaskExecutionTab.tsx` |
@@ -3091,6 +3118,7 @@ _nenhum item encontrado_
 | `const readinessScore = Math.round((hipo.overallScore * 0.6 + matchScore * 0.4));` | `src/services/successionService.ts` |
 | `const readinessScore = Math.round(hipo.overallScore * 0.6 + matchScore * 0.4);` | `src/services/successionService.ts` |
 | `score += hipo.overallScore * 0.5;` | `src/services/successionService.ts` |
+| `* Antes os valores eram cravados no codigo do receptor (100% do XP e 50% das` | `src/services/tarefaPontuacaoService.ts` |
 | `↑ 12% este mês` | `src/stories/components/Card.stories.tsx` |
 | `<span>67% concluído</span>` | `src/stories/components/Progress.stories.tsx` |
 | `<span>45%</span>` | `src/stories/feedback/LoadingStates.stories.tsx` |
@@ -3409,7 +3437,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +36 linhas — lista completa em `context.json` | | |
+| … +40 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3826,6 +3854,7 @@ _nenhum item encontrado_
 | Erro ao carregar resultados | `src/components/admin/SurveyCreator.tsx` |
 | Erro ao criar pesquisa | `src/components/admin/SurveyCreator.tsx` |
 | Título é obrigatório | `src/components/admin/SurveyCreator.tsx` |
+|  className= | `src/components/admin/TarefaPontuacaoManager.tsx` |
 |  className= | `src/components/admin/UsersManager.tsx` |
 | Erro ao adicionar ao departamento | `src/components/admin/UsersManager.tsx` |
 | Erro ao remover do departamento | `src/components/admin/UsersManager.tsx` |
@@ -4023,8 +4052,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
-| Erro ao criar avaliação: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +271 linhas — lista completa em `context.json` | |
+| … +272 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4104,7 +4132,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6092 testes em 610 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6097 testes em 611 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4408,7 +4436,7 @@ _nenhum item encontrado_
 | `src/test/loteUsuarios152.test.tsx` | 6 | Seleção em lote de usuários (etapa 152) · caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro · resumirLote + reenvio só dos falhos (etapa 153) · falha parcial mantém só os ids que falharam selecionados … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
-| … +310 linhas — lista completa em `context.json` | | |
+| … +311 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4769,4 +4797,4 @@ _nenhum item encontrado_
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
-| … +205 linhas — lista completa em `context.json` | |
+| … +210 linhas — lista completa em `context.json` | |

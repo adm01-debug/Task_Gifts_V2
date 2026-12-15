@@ -133,6 +133,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.climate_survey_responses | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.climate_surveys | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.climate_surveys | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.colaborador_vinculo | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.colaborador_vinculo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencies | anon | SELECT |
 | public.competencies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.competencies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -196,6 +198,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.enps_surveys | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.entity_versions | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.entity_versions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.evento_inbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.executive_monthly_reports | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.executive_monthly_reports | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.external_api_keys | authenticated | DELETE, INSERT, SELECT, UPDATE |
@@ -445,6 +448,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.shop_rewards | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.sla_targets | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.sla_targets | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_evento_estado | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_penalidade_aplicada | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.tarefa_pontuacao_config | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.tarefa_pontuacao_config | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.task_penalties | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.task_penalties | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.task_scores | authenticated | DELETE, INSERT, SELECT, UPDATE |

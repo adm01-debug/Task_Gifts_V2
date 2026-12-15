@@ -60,8 +60,11 @@
 |---|---|---|---|
 | public.announcements | announcements_author_id_fkey | author_id | CASCADE |
 | public.celebrations | celebrations_user_id_fkey | user_id | CASCADE |
+| public.colaborador_vinculo | colaborador_vinculo_user_id_fkey | user_id | CASCADE |
+| public.external_tasks | external_tasks_assignee_user_id_fkey | assignee_user_id | SET NULL |
 | public.league_history | league_history_user_id_fkey | user_id | CASCADE |
 | public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |
+| public.tarefa_penalidade_aplicada | tarefa_penalidade_aplicada_user_id_fkey | user_id | CASCADE |
 | public.user_leagues | user_leagues_user_id_fkey | user_id | CASCADE |
 | public.user_power_ups | user_power_ups_user_id_fkey | user_id | CASCADE |
 | public.zapp_mensagens | zapp_mensagens_solicitante_id_fkey | solicitante_id | SET NULL |

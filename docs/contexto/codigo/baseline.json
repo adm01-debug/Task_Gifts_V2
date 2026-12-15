@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a897a8e51465709bbd744f3bd0dc8d8e130c81f",
+  "commit": "5abd70558059753843f780da2e3f9c086ccd2333",
   "branch": "main",
-  "data_commit": "2026-12-15T07:45:42-03:00",
+  "data_commit": "2026-12-15T12:26:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5abd705",
+    "data": "2026-12-15",
+    "assunto": "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)"
+   },
    {
     "sha": "1a897a8",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "4ac6027",
     "data": "2026-12-14",
     "assunto": "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)"
-   },
-   {
-    "sha": "13868cf",
-    "data": "2026-12-14",
-    "assunto": "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)"
    }
   ],
-  "arquivos_mudados_7d": 727,
+  "arquivos_mudados_7d": 686,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,14 +141,14 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 95
-   },
-   {
-    "pasta": "docs/estado/02-componentes.md",
-    "mudancas": 66
+    "mudancas": 97
    },
    {
     "pasta": "supabase/functions/_shared",
+    "mudancas": 71
+   },
+   {
+    "pasta": "docs/estado/02-componentes.md",
     "mudancas": 66
    },
    {
@@ -184,15 +184,15 @@
     "mudancas": 24
    },
    {
+    "pasta": "src/integrations/supabase",
+    "mudancas": 21
+   },
+   {
     "pasta": "src/components/campaigns",
     "mudancas": 20
    },
    {
     "pasta": "src/components/navigation",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/components/prediction",
     "mudancas": 20
    }
   ],
@@ -215,11 +215,15 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 14
+   },
+   {
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 11
    },
    {
@@ -286,16 +286,16 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/AdminPanel.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/Goals.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/db-tests/README.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2352,
-  "arquivos_codigo": 1800,
-  "linhas_codigo": 315267,
+  "arquivos_total": 2359,
+  "arquivos_codigo": 1806,
+  "linhas_codigo": 316475,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 569,
+  "componentes": 570,
   "hooks": 184,
-  "edge_functions": 23,
-  "tabelas": 251,
-  "migrations": 386,
+  "edge_functions": 24,
+  "tabelas": 256,
+  "migrations": 387,
   "cron_jobs": 46,
-  "testes": 627,
+  "testes": 628,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 81
@@ -387,8 +387,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 507,
-   "linhas": 89852
+   "arquivos": 508,
+   "linhas": 90110
   },
   "src/constants": {
    "arquivos": 1,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13715
+   "linhas": 13798
   },
   "src/lib": {
    "arquivos": 151,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28298
+   "linhas": 28303
   },
   "src/services": {
-   "arquivos": 114,
-   "linhas": 25128
+   "arquivos": 115,
+   "linhas": 25202
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 598,
-   "linhas": 74760
+   "arquivos": 599,
+   "linhas": 74836
   },
   "src/types": {
    "arquivos": 2,
@@ -443,8 +443,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 86,
-   "linhas": 12616
+   "arquivos": 89,
+   "linhas": 13328
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13659
+   "linhas": 13742
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 37
+  "arquivos_acima_500_linhas": 38
  },
  "todos": [
   {
@@ -626,8 +626,10 @@
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
    "achievements",
+   "economy_grants",
    "engagement_factors",
    "external_api_keys",
+   "external_tasks",
    "lucky_wheel_prizes",
    "lucky_wheel_spins",
    "notification_templates",

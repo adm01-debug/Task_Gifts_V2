@@ -6,12 +6,12 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 386,
+ "migrations": 387,
  "seeds": [
   "supabase/seed.sql"
  ],
  "avisos": [
-  "23 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "24 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -209,6 +209,7 @@
   "advance_mission",
   "advance_seasonal_challenge",
   "answer_lightning_question",
+  "aplicar_evento_tarefa",
   "apply_boss_damage_internal",
   "apply_campaign_import",
   "apply_task_penalty",
@@ -265,6 +266,7 @@
   "close_auction",
   "close_expired_auctions",
   "close_expired_sales_campaigns",
+  "colaborador_vinculo_salvar",
   "coleta_telemetria_de_queries",
   "complete_external_task",
   "complete_onboarding_step",
@@ -407,6 +409,7 @@
   "lucky_drop_limite_diario",
   "lucky_drop_rewards",
   "mark_mentorship_mission_part",
+  "minhas_tarefas_externas",
   "mission_period",
   "my_active_power_up",
   "nome_de_perfil_a_partir_do_email",
@@ -494,6 +497,7 @@
   "sync_board_blocked_at",
   "sync_department_war_headcount",
   "sync_trail_progress",
+  "tarefa_pontuacao_salvar",
   "tg_desafio_feedback",
   "tg_desafio_semanal",
   "toggle_opinion_support",
@@ -9867,6 +9871,70 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "colaborador_vinculo": {
+   "colunas": {
+    "dp_colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "vinculado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "vinculado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "colaborador_vinculo_gestor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "colaborador_vinculo_user_idx",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->profiles"
+   ],
+   "criada_em": "20261294000000_receptor_tarefas_do_kit.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "competencies": {
    "colunas": {
     "category": {
@@ -12466,6 +12534,20 @@
      "default": null,
      "ref": null
     },
+    "revoke_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revoked_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "source_id": {
      "tipo": "text",
      "nn": true,
@@ -12509,7 +12591,10 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "revoked_at",
+     "revoke_reason"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -13866,6 +13951,89 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "evento_inbox": {
+   "colunas": {
+    "dados": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "efeito": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "evento_inbox_tipo_idx",
+     "colunas": "tipo, recebido_em",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261294000000_receptor_tarefas_do_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "executive_monthly_reports": {
    "colunas": {
     "action_items_done": {
@@ -14250,6 +14418,13 @@
      "default": null,
      "ref": "external_api_keys"
     },
+    "assignee_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
     "category": {
      "tipo": "text",
      "nn": false,
@@ -14313,6 +14488,20 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "last_event": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "metadata": {
      "tipo": "jsonb",
      "nn": false,
@@ -14320,11 +14509,25 @@
      "default": "'{}'::jsonb",
      "ref": null
     },
+    "origem_tarefa": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "priority": {
      "tipo": "text",
      "nn": false,
      "pk": false,
      "default": "'medium'",
+     "ref": null
+    },
+    "reopened_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "started_at": {
@@ -14339,6 +14542,13 @@
      "nn": true,
      "pk": false,
      "default": "'pending'",
+     "ref": null
+    },
+    "tarefa_dono_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "title": {
@@ -14364,6 +14574,13 @@
     },
     "user_id": {
      "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao_dono": {
+     "tipo": "integer",
      "nn": false,
      "pk": false,
      "default": null,
@@ -14408,6 +14625,11 @@
    ],
    "indices": [
     {
+     "nome": "external_tasks_dono_idx",
+     "colunas": "tarefa_dono_id",
+     "unico": true
+    },
+    {
      "nome": "idx_external_tasks_api_key_id",
      "colunas": "api_key_id",
      "unico": false
@@ -14419,7 +14641,8 @@
     }
    ],
    "fks": [
-    "api_key_id->external_api_keys"
+    "api_key_id->external_api_keys",
+    "assignee_user_id->profiles"
    ],
    "criada_em": "20251223004907_a86e0107-2f15-44d6-a578-ac74fe6e8679.sql",
    "colunas_types": {
@@ -14446,7 +14669,15 @@
     "xp_reward": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "tarefa_dono_id",
+     "versao_dono",
+     "origem_tarefa",
+     "assignee_user_id",
+     "reopened_at",
+     "last_event",
+     "last_evento_id"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -29168,6 +29399,204 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "tarefa_evento_estado": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tarefa_dono_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ultimo_tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao_aplicada": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261294000000_receptor_tarefas_do_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_penalidade_aplicada": {
+   "colunas": {
+    "aplicada_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "atraso_horas_uteis": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dia": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tarefa_dono_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "xp_deducted": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [
+    "user_id->profiles"
+   ],
+   "criada_em": "20261294000000_receptor_tarefas_do_kit.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_pontuacao_config": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "atualizado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "bonus_antecipacao_percent": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "10",
+     "ref": null
+    },
+    "coins_padrao": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "25",
+     "ref": null
+    },
+    "id": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": true,
+     "default": "true",
+     "ref": null
+    },
+    "percentual_moedas_em_atraso": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "50",
+     "ref": null
+    },
+    "percentual_xp_em_atraso": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "100",
+     "ref": null
+    },
+    "xp_padrao": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "50",
+     "ref": null
+    },
+    "xp_por_hora_util_atraso": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "10",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "tarefa_pontuacao_config_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261294000000_receptor_tarefas_do_kit.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "task_penalties": {
    "colunas": {
     "applied_by": {
@@ -34827,6 +35256,11 @@
    "usada_em": 1
   },
   {
+   "nome": "aplicar_evento_tarefa",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "apply_campaign_import",
    "definida": true,
    "usada_em": 1
@@ -34938,6 +35372,11 @@
   },
   {
    "nome": "close_auction",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "colaborador_vinculo_salvar",
    "definida": true,
    "usada_em": 1
   },
@@ -35743,6 +36182,11 @@
   },
   {
    "nome": "sync_trail_progress",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "tarefa_pontuacao_salvar",
    "definida": true,
    "usada_em": 1
   },

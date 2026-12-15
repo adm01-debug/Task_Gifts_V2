@@ -390,3 +390,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261291000000 | [check_de_nome_do_perfil_sem_quebrar_cadastro](migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql) | 3 |
 | 20261292000000 | [mensagens_zapp_web_v2](migrations/20261292000000_mensagens_zapp_web_v2.sql) | 30 |
 | 20261293000000 | [cron_zapp_mensagens_pendentes](migrations/20261293000000_cron_zapp_mensagens_pendentes.sql) | 7 |
+| 20261294000000 | [receptor_tarefas_do_kit](migrations/20261294000000_receptor_tarefas_do_kit.sql) | 70 |

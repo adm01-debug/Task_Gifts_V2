@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 569,
+ "total": 570,
  "orfaos": 4,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -271,7 +271,7 @@
     "AdminTabsList"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 50,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -982,6 +982,20 @@
     "useFormTelemetry",
     "usePulseSurveys"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/TarefaPontuacaoManager.tsx",
+   "exports": [
+    "TarefaPontuacaoManager"
+   ],
+   "export_default": null,
+   "linhas": 257,
+   "dominio": "components/admin",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -6717,7 +6731,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 329,
+   "usado_por": 330,
    "orfao": false
   },
   {
@@ -6752,7 +6766,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 316,
+   "usado_por": 317,
    "orfao": false
   },
   {
@@ -6963,7 +6977,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -7046,7 +7060,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 108,
+   "usado_por": 109,
    "orfao": false
   },
   {
@@ -7060,7 +7074,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "orfao": false
   },
   {
@@ -7391,7 +7405,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 193,
+   "usado_por": 194,
    "orfao": false
   },
   {
@@ -8059,7 +8073,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 291,
+   "linhas": 296,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",

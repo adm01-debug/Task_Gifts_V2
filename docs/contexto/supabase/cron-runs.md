@@ -86,27 +86,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 15:25:00 | succeeded | 0.25 | REFRESH MATERIALIZED VIEW |
+| 2026-12-15 15:20:00 | succeeded | 0.16 | REFRESH MATERIALIZED VIEW |
 | 2026-12-15 15:15:01 | succeeded | 0.27 | REFRESH MATERIALIZED VIEW |
-| 2026-12-15 15:10:00 | succeeded | 0.09 | REFRESH MATERIALIZED VIEW |
-| 2026-12-15 15:05:00 | succeeded | 0.28 | REFRESH MATERIALIZED VIEW |
 
 
 ## 13 · auto-lock-prediction-markets
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 15:25:00 | succeeded | 0.05 | 1 row |
+| 2026-12-15 15:20:00 | succeeded | 0.02 | 1 row |
 | 2026-12-15 15:15:01 | succeeded | 0.06 | 1 row |
-| 2026-12-15 15:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 15:05:00 | succeeded | 0.05 | 1 row |
 
 
 ## 14 · close-expired-auctions
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 15:25:00 | succeeded | 0.04 | 1 row |
+| 2026-12-15 15:20:00 | succeeded | 0.03 | 1 row |
 | 2026-12-15 15:15:01 | succeeded | 0.05 | 1 row |
-| 2026-12-15 15:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 15:05:00 | succeeded | 0.06 | 1 row |
 
 
 ## 15 · push-outbox-health-snapshot
@@ -231,18 +231,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-15 15:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 15:16:00 | succeeded | 0.01 | 1 row |
-| 2026-12-15 15:15:01 | succeeded | 0.07 | 1 row |
+| 2026-12-15 15:29:00 | succeeded | 0.02 | 1 row |
+| 2026-12-15 15:28:00 | succeeded | 0.02 | 1 row |
+| 2026-12-15 15:27:00 | succeeded | 0.02 | 1 row |
 
 
 ## 31 · burn-rate-monitor-5min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 15:25:00 | succeeded | 0.02 | 1 row |
+| 2026-12-15 15:20:00 | succeeded | 0.03 | 1 row |
 | 2026-12-15 15:15:01 | succeeded | 0.07 | 1 row |
-| 2026-12-15 15:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-15 15:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 32 · error-budget-monitor-daily
@@ -342,6 +342,6 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-15 15:25:00 | succeeded | 0.03 | 1 row |
+| 2026-12-15 15:20:00 | succeeded | 0.04 | 1 row |
 | 2026-12-15 15:15:01 | succeeded | 0.07 | 1 row |
-| 2026-12-15 15:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-15 15:05:00 | succeeded | 0.03 | 1 row |

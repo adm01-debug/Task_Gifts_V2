@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a897a8e51` · branch `main` · 2026-12-15 10:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5abd705580` · branch `main` · 2026-12-15 15:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -67,6 +67,7 @@
 | `climate_survey_questions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `climate_survey_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `climate_surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
+| `colaborador_vinculo` | De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao. | 5 colunas | migration |
 | `competencies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `cron_job_watch_baseline` | Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado. | 2 colunas | migration |
 | `custom_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -86,7 +87,7 @@
 | `development_plan_actions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `development_plans` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `direct_duels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
-| `economy_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `economy_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `engagement_action_playbooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `engagement_answers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `engagement_cycles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -97,9 +98,10 @@
 | `enps_responses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `enps_surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `executive_monthly_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `external_api_keys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `external_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
+| `external_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
 | `feedback_cycles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `feedback_evaluations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `feedback_questions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -213,6 +215,9 @@
 | `shop_purchases` | Compras da loja. Só a função purchase_shop_reward (SECURITY DEFINER) escreve; o cliente não insere/edita/apaga. | 19 colunas | migration |
 | `shop_rewards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `sla_targets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `tarefa_evento_estado` | Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico. | 5 colunas | migration |
+| `tarefa_penalidade_aplicada` | Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido). | 7 colunas | migration |
+| `tarefa_pontuacao_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `task_penalties` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `task_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `team_members` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -302,12 +307,7 @@
 | `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
 | `BidRejection` (TS) | invalid_amount \| below_minimum \| insufficient_coins |  | `src/lib/auctionEngine.ts` |
 | `ChallengeDifficulty` (TS) | sem-dados \| muito-facil \| equilibrado \| dificil \| critico |  | `src/lib/boardStats.ts` |
-| `ChallengeFlag` (TS) | amostra-insuficiente \| revisar-enunciado \| recompensa-baixa-demais \| jogadores-travados |  | `src/lib/boardStats.ts` |
-| `BoardMedal` (TS) | ouro \| prata \| bronze |  | `src/lib/boardStats.ts` |
-| `BOARD_CHALLENGE_CSV_HEADERS` (TS) | "casa", "pergunta", "tentativas", "acertos", "acerto_pct", "jogadores", "travados", "dificuldade", "alertas", |  | `src/lib/boardStatsExport.ts` |
-| `BoardTileType` (TS) | start \| bonus \| penalty \| challenge \| neutral \| checkpoint \| finish |  | `src/lib/boardTrail.ts` |
-| `ALERT_PHASES` (TS) | "wounded", "enraged", "critical", "defeated" |  | `src/lib/bossAlerts.ts` |
-| … +151 linhas — lista completa em `context.json` | | | |
+| … +156 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -435,7 +435,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 241/252 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 243/257 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

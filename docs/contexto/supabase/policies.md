@@ -133,6 +133,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.climate_surveys | Creators can update surveys | UPDATE | PERMISSIVE | public | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.climate_surveys | Everyone can view active surveys | SELECT | PERMISSIVE | public | `((status = ANY (ARRAY['active'::text, 'completed'::text])) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.climate_surveys | Managers can create climate surveys | INSERT | PERMISSIVE | public |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
+| public.colaborador_vinculo | colaborador_vinculo_gestor | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.competencies | Admins can manage competencies | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.competencies | Everyone can view competencies | SELECT | PERMISSIVE | public | `true` |  |
 | public.custom_badges | Admins can manage badges | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -446,6 +447,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.shop_rewards | Admins can manage rewards | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.shop_rewards | Everyone can view active rewards | SELECT | PERMISSIVE | public | `((is_active = true) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.sla_targets | Admins manage SLA targets | ALL | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.tarefa_pontuacao_config | tarefa_pontuacao_config_leitura | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.task_penalties | Admins can manage penalties | ALL | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.task_penalties | Managers can view all penalties | SELECT | PERMISSIVE | public | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.task_penalties | Users can view own penalties | SELECT | PERMISSIVE | public | `(auth.uid() = user_id)` |  |

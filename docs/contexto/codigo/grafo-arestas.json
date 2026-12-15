@@ -1227,6 +1227,15 @@
    "src/lib/sus.ts",
    "src/services/pulseSurveysService.ts"
   ],
+  "src/components/admin/TarefaPontuacaoManager.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/services/tarefaPontuacaoService.ts"
+  ],
   "src/components/admin/UsersManager.tsx": [
    "src/components/admin/users/BulkActionsBar.tsx",
    "src/components/admin/users/UserRow.tsx",
@@ -5029,6 +5038,7 @@
    "src/components/admin/PenaltyRulesManager.tsx",
    "src/components/admin/PositionsManager.tsx",
    "src/components/admin/SurveyCreator.tsx",
+   "src/components/admin/TarefaPontuacaoManager.tsx",
    "src/components/admin/UsersManager.tsx",
    "src/components/admin/economia/SaudeDaEconomia.tsx",
    "src/components/navigation/index.ts",
@@ -7006,6 +7016,9 @@
    "src/integrations/supabase/client.ts",
    "src/services/highPotentialService.ts"
   ],
+  "src/services/tarefaPontuacaoService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/services/teamChallengesService.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/authSessao.ts",
@@ -7323,6 +7336,7 @@
    "supabase/functions/_shared/contracts/reward-approval-review.ts",
    "supabase/functions/_shared/contracts/security-weekly-digest.ts",
    "supabase/functions/_shared/contracts/send-campaign-push.ts",
+   "supabase/functions/_shared/contracts/tarefa-eventos.ts",
    "supabase/functions/_shared/contracts/trail-recommendations.ts",
    "supabase/functions/_shared/contracts/verify-ip.ts",
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
@@ -7350,6 +7364,9 @@
    "supabase/functions/_shared/contracts/common.ts"
   ],
   "supabase/functions/_shared/contracts/send-campaign-push.ts": [
+   "supabase/functions/_shared/contracts/common.ts"
+  ],
+  "supabase/functions/_shared/contracts/tarefa-eventos.ts": [
    "supabase/functions/_shared/contracts/common.ts"
   ],
   "supabase/functions/_shared/contracts/trail-recommendations.ts": [
@@ -7483,6 +7500,16 @@
    "supabase/functions/_shared/contracts/send-campaign-push.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/tarefa-eventos/index.ts": [
+   "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/_shared/webhookSecurity.ts"
+  ],
+  "supabase/functions/tarefa-eventos/index_test.ts": [
+   "supabase/functions/_shared/webhookSecurity.ts",
+   "supabase/functions/tarefa-eventos/index.ts"
   ],
   "supabase/functions/trail-recommendations/index.ts": [
    "supabase/functions/_shared/contracts/trail-recommendations.ts",

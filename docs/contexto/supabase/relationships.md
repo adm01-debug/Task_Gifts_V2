@@ -88,6 +88,7 @@
 | public.climate_survey_questions | survey_id | public.climate_surveys | id | CASCADE | NO ACTION |
 | public.climate_survey_responses | survey_id | public.climate_surveys | id | CASCADE | NO ACTION |
 | public.climate_surveys | department_id | public.departments | id | SET NULL | NO ACTION |
+| public.colaborador_vinculo | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.competencies | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.custom_badges | theme_id | public.gamification_themes | id | CASCADE | NO ACTION |
 | public.custom_quests | department_id | public.departments | id | SET NULL | NO ACTION |
@@ -127,6 +128,7 @@
 | public.enps_surveys | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.entity_versions | changed_by | auth.users | id | NO ACTION | NO ACTION |
 | public.external_tasks | api_key_id | public.external_api_keys | id | SET NULL | NO ACTION |
+| public.external_tasks | assignee_user_id | public.profiles | id | SET NULL | NO ACTION |
 | public.feedback_cycles | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.feedback_evaluations | cycle_id | public.feedback_cycles | id | CASCADE | NO ACTION |
 | public.feedback_questions | competency_id | public.competencies | id | RESTRICT | NO ACTION |
@@ -250,6 +252,7 @@
 | public.shop_purchases | first_approver_id | auth.users | id | SET NULL | NO ACTION |
 | public.shop_purchases | reward_id | public.shop_rewards | id | CASCADE | NO ACTION |
 | public.shop_purchases | user_id | public.profiles | id | CASCADE | NO ACTION |
+| public.tarefa_penalidade_aplicada | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.task_penalties | task_score_id | public.task_scores | id | CASCADE | NO ACTION |
 | public.task_scores | task_template_id | public.position_task_templates | id | SET NULL | NO ACTION |
 | public.team_members | department_id | public.departments | id | CASCADE | NO ACTION |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a897a8e51465709bbd744f3bd0dc8d8e130c81f",
+  "sha": "5abd70558059753843f780da2e3f9c086ccd2333",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 10:51 UTC",
-  "files_total": 2365,
-  "code_files": 2223,
-  "code_lines": 374285
+  "generated_at": "2026-12-15 15:29 UTC",
+  "files_total": 2372,
+  "code_files": 2230,
+  "code_lines": 376694
  },
  "version": "1.3.2",
- "facts_hash": "53bd2c7fad35fadf",
+ "facts_hash": "776ba0e8830ccabd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 907,
-   ".tsx": 863,
-   ".sql": 417,
+   ".ts": 911,
+   ".tsx": 865,
+   ".sql": 418,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -221,7 +221,8 @@
     "error-budget-monitor",
     "webhook-health-monitor",
     "dispatch-critical-alert",
-    "zapp-mensagens"
+    "zapp-mensagens",
+    "tarefa-eventos"
    ],
    "auth": {}
   },
@@ -7585,6 +7586,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251223004907_a86e0107-2f15-44d6-a578-ac74fe6e8679.sql"
+     },
+     {
+      "name": "tarefa_dono_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
      }
     ],
     "constraints": [
@@ -20161,6 +20169,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261230000000_economia_valor_no_servidor.sql"
+     },
+     {
+      "name": "revoked_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
      }
     ],
     "constraints": [
@@ -20944,6 +20959,293 @@
     ],
     "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
     "comment": "Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox).",
+    "origin": "migration"
+   },
+   "tarefa_pontuacao_config": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "boolean PRIMARY KEY DEFAULT true CHECK (id)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "xp_padrao",
+      "type": "integer NOT NULL DEFAULT 50 CHECK (xp_padrao BETWEEN 0 AND 10000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "coins_padrao",
+      "type": "integer NOT NULL DEFAULT 25 CHECK (coins_padrao BETWEEN 0 AND 10000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "xp_por_hora_util_atraso",
+      "type": "integer NOT NULL DEFAULT 10 CHECK (xp_por_hora_util_atraso BETWEEN 0 AND 10000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "bonus_antecipacao_percent",
+      "type": "integer NOT NULL DEFAULT 10 CHECK (bonus_antecipacao_percent BETWEEN 0 AND 100)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "percentual_xp_em_atraso",
+      "type": "integer NOT NULL DEFAULT 100 CHECK (percentual_xp_em_atraso BETWEEN 0 AND 100)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "percentual_moedas_em_atraso",
+      "type": "integer NOT NULL DEFAULT 50 CHECK (percentual_moedas_em_atraso BETWEEN 0 AND 100)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "atualizado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "evento_inbox": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "ids",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "recebido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "processado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "efeito",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "tarefa_evento_estado": {
+    "columns": [
+     {
+      "name": "tarefa_dono_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "versao_aplicada",
+      "type": "integer NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "ultimo_evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "ultimo_tipo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "atualizado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "comment": "Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico.",
+    "origin": "migration"
+   },
+   "colaborador_vinculo": {
+    "columns": [
+     {
+      "name": "dp_colaborador_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE",
+      "fk": "profiles.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "email",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "vinculado_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "vinculado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "comment": "De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao.",
+    "origin": "migration"
+   },
+   "tarefa_penalidade_aplicada": {
+    "columns": [
+     {
+      "name": "tarefa_dono_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "dia",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE",
+      "fk": "profiles.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "xp_deducted",
+      "type": "integer NOT NULL CHECK (xp_deducted > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "atraso_horas_uteis",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     },
+     {
+      "name": "aplicada_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+     }
+    ],
+    "constraints": [
+     "PRIMARY KEY (tarefa_dono_id, dia)"
+    ],
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "comment": "Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido).",
     "origin": "migration"
    },
    "lucky_wheel_prizes": {
@@ -26783,6 +27085,26 @@
     "using": "usuario_id = auth.uid()",
     "check": "",
     "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "tarefa_pontuacao_config_leitura",
+    "table": "tarefa_pontuacao_config",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "name": "colaborador_vinculo_gestor",
+    "table": "colaborador_vinculo",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    },
    {
     "name": "Managers can create climate surveys",
@@ -32672,10 +32994,10 @@
     "args": "p_kind text, p_source_id text",
     "returns": "TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
+    "body": "begin if p_kind = 'external_task' then return query select 'external_task'::text, coalesce(et.assignee_user_id, et.user_id), greatest(coalesce(et.xp_reward, 0), 0), greatest(coalesce(et.coin_reward, 0), 0) from public.external_tasks et where et.id::text = p_source_id and et.completed_at is not null and et.status in ('done', 'on_time', 'late') and coalesce(et.origem_tarefa, 'propria') <> 'propria' and et.tarefa_dono_id is not null and coalesce(et.xp_reward, 0) between 0 and 10000 and coalesce(et.coin_reward, 0) between 0 and 10000; elsif p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a …",
     "raises": [
      "evento de economia desconhecido: %"
     ],
@@ -32688,6 +33010,7 @@
      "custom_quests",
      "department_missions",
      "direct_duels",
+     "external_tasks",
      "kudos",
      "kudos_badges",
      "learning_trails",
@@ -32714,15 +33037,16 @@
     "args": "p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer DEFAULT 0",
     "returns": "TABLE(id uuid, xp integer, level integer, coins integer, amount integer, already boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_multiplicador_power NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0) ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING; IF NOT FOUND THEN RETURN QUERY SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE FROM public.profiles pr WHERE pr.id = p_user_id; RETURN; END IF; …",
+    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_multiplicador_power NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount, revoked_at) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0, NULL) ON CONFLICT (user_id, kind, source_id, credit) DO UPDATE SET revoked_at = NULL, revoke_reason = NULL WHERE public.economy_grants.revoked_at IS NOT NULL; IF NOT FOUND THEN RETURN QUERY S …",
     "raises": [
      "credito invalido: %",
      "perfil nao encontrado"
     ],
     "tables": [
+     "SET",
      "economy_grants",
      "economy_reward_source",
      "id",
@@ -34193,6 +34517,87 @@
     "raises": [],
     "tables": [
      "bruto"
+    ]
+   },
+   "tarefa_pontuacao_salvar": {
+    "args": "p_xp_padrao integer, p_coins_padrao integer, p_xp_por_hora_util_atraso integer, p_bonus_antecipacao_percent integer, p_percentual_xp_em_atraso integer, p_percentual_moedas_em_atraso integer",
+    "returns": "public.tarefa_pontuacao_config",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_linha public.tarefa_pontuacao_config; BEGIN IF auth.uid() IS NULL OR NOT ( public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') ) THEN RAISE EXCEPTION 'somente admin ou manager altera a pontuacao de tarefas' USING ERRCODE = '42501'; END IF; INSERT INTO public.tarefa_pontuacao_config AS c ( id, xp_padrao, coins_padrao, xp_por_hora_util_atraso, bonus_antecipacao_percent, percentual_xp_em_atraso, percentual_moedas_em_atraso, atualizado_em, atualizado_por ) VALUES ( true, p_xp_padrao, p_coins_padrao, p_xp_por_hora_util_atraso, p_bonus_antecipacao_percent, p_percentual_xp_em_atraso, p_percentual_moedas_em_atraso, now(), auth.uid() ) ON CONFLICT (id) DO UPDATE S …",
+    "raises": [
+     "somente admin ou manager altera a pontuacao de tarefas"
+    ],
+    "tables": [
+     "SET",
+     "tarefa_pontuacao_config",
+     "v_linha"
+    ]
+   },
+   "colaborador_vinculo_salvar": {
+    "args": "p_dp_colaborador_id uuid, p_email text",
+    "returns": "public.colaborador_vinculo",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid; v_linha public.colaborador_vinculo; BEGIN IF auth.uid() IS NULL OR NOT ( public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') ) THEN RAISE EXCEPTION 'somente admin ou manager vincula colaborador' USING ERRCODE = '42501'; END IF; SELECT pr.id INTO v_user FROM public.profiles pr WHERE lower(pr.email) = lower(trim(p_email)) LIMIT 1; IF v_user IS NULL THEN RAISE EXCEPTION 'nenhum perfil com o e-mail %', trim(p_email) USING ERRCODE = 'P0002'; END IF; INSERT INTO public.colaborador_vinculo AS cv (dp_colaborador_id, user_id, email, vinculado_por) VALUES (p_dp_colaborador_id, v_user, lower(trim(p_email)), auth.uid()) ON CONFLICT (dp_colaborador_id) DO U …",
+    "raises": [
+     "somente admin ou manager vincula colaborador",
+     "nenhum perfil com o e-mail %"
+    ],
+    "tables": [
+     "SET",
+     "colaborador_vinculo",
+     "profiles",
+     "v_linha",
+     "v_user"
+    ]
+   },
+   "aplicar_evento_tarefa": {
+    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dono uuid; v_versao integer; v_versao_aplicada integer; v_task public.external_tasks%ROWTYPE; v_cfg public.tarefa_pontuacao_config%ROWTYPE; v_origem_tarefa text; v_origem_efetiva text; v_sistema text; v_titulo text; v_prazo timestamptz; v_colab uuid; v_user uuid; v_horas numeric; v_dias integer; v_dia date; v_xp integer; v_coins integer; v_bonus integer; v_grant jsonb; v_ja bigint; v_efeito jsonb; v_estado text; BEGIN v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid; v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer; INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em, COALESCE( …",
+    "raises": [
+     "envelope sem ids.tarefa_dono_id ou dados.versao_dono"
+    ],
+    "tables": [
+     "SET",
+     "colaborador_vinculo",
+     "economy_credit",
+     "economy_grants",
+     "evento_inbox",
+     "external_tasks",
+     "profiles",
+     "tarefa_evento_estado",
+     "tarefa_penalidade_aplicada",
+     "tarefa_pontuacao_config",
+     "task_penalties",
+     "v_cfg",
+     "v_grant",
+     "v_task",
+     "v_user",
+     "v_versao_aplicada",
+     "v_xp_pago"
+    ]
+   },
+   "minhas_tarefas_externas": {
+    "args": "",
+    "returns": "TABLE (\n  id uuid,\n  external_system text,\n  tarefa_dono_id uuid,\n  title text,\n  status text,\n  deadline_at timestamptz,\n  completed_at timestamptz,\n  xp_reward integer,\n  coin_reward integer,\n  atraso_horas_uteis numeric,\n  is_late boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT et.et_id, et.external_system, et.tarefa_dono_id, COALESCE(et.title, 'Tarefa'), et.status, et.deadline_at, et.completed_at, et.xp_reward, et.coin_reward, NULLIF(et.metadata #>> '{ultima_conclusao,atraso_horas_uteis}', '')::numeric, COALESCE(NULLIF(et.metadata #>> '{ultima_conclusao,atraso_horas_uteis}', '')::numeric > 0, false) FROM ( SELECT et2.id AS et_id, et2.external_system, et2.tarefa_dono_id, et2.title, et2.status, et2.deadline_at, et2.completed_at, et2.xp_reward, et2.coin_reward, et2.metadata FROM public.external_tasks et2 WHERE auth.uid() IS NOT NULL AND COALESCE(et2.assignee_user_id, et2.user_id) = auth.uid() ) et ORDER BY COALESCE(et.deadline_at, et.completed_at) DESC NULLS L …",
+    "raises": [],
+    "tables": [
+     "external_tasks"
     ]
    },
    "Args": {
@@ -39063,6 +39468,30 @@
     "unique": false,
     "where": "WHERE status <> 'enviado'",
     "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "external_tasks_dono_idx",
+    "table": "external_tasks",
+    "columns": "tarefa_dono_id",
+    "unique": true,
+    "where": "WHERE tarefa_dono_id IS NOT NULL",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "name": "evento_inbox_tipo_idx",
+    "table": "evento_inbox",
+    "columns": "tipo, recebido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "name": "colaborador_vinculo_user_idx",
+    "table": "colaborador_vinculo",
+    "columns": "user_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    }
   ],
   "cron_jobs": [
@@ -39696,6 +40125,7 @@
    "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
    "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
    "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
+   "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -39948,7 +40378,12 @@
    "power_ups": "enabled",
    "user_power_ups": "enabled",
    "zapp_grupos_trabalho": "enabled",
-   "zapp_mensagens": "enabled"
+   "zapp_mensagens": "enabled",
+   "tarefa_pontuacao_config": "enabled",
+   "evento_inbox": "enabled",
+   "tarefa_evento_estado": "enabled",
+   "colaborador_vinculo": "enabled",
+   "tarefa_penalidade_aplicada": "enabled"
   },
   "grants": [
    {
@@ -51840,6 +52275,174 @@
     "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "economy_credit",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "economy_credit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_pontuacao_config",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_pontuacao_config",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_pontuacao_salvar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefa_pontuacao_salvar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_evento_estado",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_evento_estado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "colaborador_vinculo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "colaborador_vinculo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "colaborador_vinculo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "colaborador_vinculo_salvar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "colaborador_vinculo_salvar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_penalidade_aplicada",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_penalidade_aplicada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "minhas_tarefas_externas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minhas_tarefas_externas",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -53235,11 +53838,6 @@
     "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    },
    {
-    "function": "economy_reward_source",
-    "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
-   },
-   {
     "function": "claim_celebration_reward",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
@@ -53315,16 +53913,6 @@
     "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
-    "function": "economy_credit",
-    "msg": "credito invalido: %",
-    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
-   },
-   {
-    "function": "economy_credit",
-    "msg": "perfil nao encontrado",
-    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
-   },
-   {
     "function": "complete_task_score",
     "msg": "Acesso negado: apenas gestores podem concluir tarefas de outros usuarios",
     "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
@@ -53348,6 +53936,41 @@
     "function": "apply_task_penalty",
     "msg": "A tarefa informada pertence a outro colaborador",
     "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "credito invalido: %",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "perfil nao encontrado",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "tarefa_pontuacao_salvar",
+    "msg": "somente admin ou manager altera a pontuacao de tarefas",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "colaborador_vinculo_salvar",
+    "msg": "somente admin ou manager vincula colaborador",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "colaborador_vinculo_salvar",
+    "msg": "nenhum perfil com o e-mail %",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "economy_reward_source",
+    "msg": "evento de economia desconhecido: %",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "aplicar_evento_tarefa",
+    "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    }
   ],
   "seed": [],
@@ -53377,7 +54000,22 @@
    "table:notification_templates": "Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render.",
    "table:zapp_grupos_trabalho": "Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2.",
    "table:zapp_mensagens": "Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox).",
-   "column:zapp_mensagens.status": "enviado = Zapp aceitou; falhou = Zapp recusou; sem_destino = colaborador sem telefone; zapp_indisponivel = API do Zapp fora do ar ou sem secret."
+   "column:zapp_mensagens.status": "enviado = Zapp aceitou; falhou = Zapp recusou; sem_destino = colaborador sem telefone; zapp_indisponivel = API do Zapp fora do ar ou sem secret.",
+   "column:economy_grants.revoked_at": "Quando preenchida, a pontuacao deste evento foi desfeita (tarefa reaberta/cancelada) e o credito pode ser pago de novo.",
+   "column:external_tasks.tarefa_dono_id": "ids.tarefa_dono_id do envelope do kit: a tarefa no sistema dono (DD-88).",
+   "column:external_tasks.versao_dono": "tarefas.versao do dono no momento do evento. A entrega nao garante ordem: vale o maior.",
+   "column:external_tasks.origem_tarefa": "regra | propria | atribuida. So `propria` nao pontua (nem ganha nem perde).",
+   "column:external_tasks.assignee_user_id": "Quem executa a tarefa no sistema dono; e o dono da pontuacao.",
+   "column:external_tasks.reopened_at": "Ultima vez que o dono reabriu a tarefa; marca que a pontuacao foi desfeita.",
+   "column:external_tasks.last_event": "Ultimo evento do kit aplicado nesta linha (tarefa.criada, tarefa.concluida...).",
+   "column:external_tasks.last_evento_id": "evento_id do ultimo evento aplicado: a reentrega do mesmo evento nao refaz nada.",
+   "column:tarefa_pontuacao_config.xp_por_hora_util_atraso": "XP perdido por HORA UTIL de atraso, medido pelo sistema dono (`atraso_horas_uteis` do evento).",
+   "column:tarefa_pontuacao_config.bonus_antecipacao_percent": "Bonus de XP (por cento do xp_reward) quando a entrega vem antes do prazo.",
+   "column:tarefa_pontuacao_config.percentual_xp_em_atraso": "Quanto do xp_padrao a conclusao atrasada ainda paga (por cento). Antes era 100 cravado no codigo.",
+   "column:tarefa_pontuacao_config.percentual_moedas_em_atraso": "Quanto do coins_padrao a conclusao atrasada ainda paga (por cento). Antes era 50 (metade) cravado no codigo.",
+   "table:tarefa_evento_estado": "Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico.",
+   "table:colaborador_vinculo": "De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao.",
+   "table:tarefa_penalidade_aplicada": "Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -56642,6 +57280,30 @@
     "idempotency": true
    },
    {
+    "name": "tarefa-eventos",
+    "file": "supabase/functions/tarefa-eventos/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "webhook_idempotency"
+    ],
+    "env": [
+     "PROMO_EVENTOS_WEBHOOK_SECRETS",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "TAREFA_EVENTOS_WEBHOOK_SECRETS"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "trail-recommendations",
     "file": "supabase/functions/trail-recommendations/index.ts",
     "methods": [
@@ -58203,7 +58865,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 513,
+  "components_count": 514,
   "hooks": [
    {
     "name": "useContacts",
@@ -60931,8 +61593,8 @@
   },
   {
    "module": "src/components",
-   "files": 507,
-   "lines": 89852,
+   "files": 508,
+   "lines": 90110,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -61361,7 +62023,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13715,
+   "lines": 13798,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -61546,7 +62208,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28298,
+   "lines": 28303,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -61718,8 +62380,8 @@
   },
   {
    "module": "src/services",
-   "files": 114,
-   "lines": 25128,
+   "files": 115,
+   "lines": 25202,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61765,6 +62427,7 @@
     "climate_survey_questions",
     "climate_survey_responses",
     "climate_surveys",
+    "colaborador_vinculo",
     "competencies",
     "custom_quests",
     "demographic_attributes",
@@ -61865,6 +62528,7 @@
     "shop_purchases",
     "shop_rewards",
     "sla_targets",
+    "tarefa_pontuacao_config",
     "task_penalties",
     "task_scores",
     "team_members",
@@ -62119,8 +62783,8 @@
   },
   {
    "module": "src/test",
-   "files": 598,
-   "lines": 74760,
+   "files": 599,
+   "lines": 74836,
    "tables": [
     "enps_responses",
     "kudos",
@@ -62311,8 +62975,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 86,
-   "lines": 12616,
+   "files": 89,
+   "lines": 13328,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -62387,12 +63051,12 @@
     "reward-approval-review.ts: RewardApprovalReviewRequestSchema, RewardApprovalReviewResponseSchema, rewardApprovalReviewContract",
     "security-weekly-digest.ts: SecurityWeeklyDigestResponseSchema, securityWeeklyDigestContract",
     "send-campaign-push.ts: SendCampaignPushRequestSchema, SendCampaignPushResponseSchema, sendCampaignPushContract",
+    "tarefa-eventos.ts: TarefaEventoTipoSchema, TarefaEventoIdsSchema, TarefaEventoDadosSchema, TarefaEventoRequestSchema, TarefaEventoResponseSchema, tarefaEventosContract",
     "trail-recommendations.ts: TrailRecommendationsRequestSchema, TrailRecommendationSchema, TrailRecommendationsResponseSchema, trailRecommendationsContract",
     "verify-ip.ts: VerifyIpResponseSchema, verifyIpContract",
     "webhook-dispatcher.ts: WEBHOOK_CONTRACT_VERSIONS, WebhookContractVersion, WEBHOOK_CURRENT_VERSION, WEBHOOK_V1_SUNSET, WEBHOOK_V1_DEPRECATED_SINCE, WEBHOOK_DEPRECATION_DOC_URL",
     "webhook-health-monitor.ts: WebhookHealthMonitorResponseSchema, webhookHealthMonitorContract",
-    "webhook-ping.ts: webhookPingContract",
-    "zapp-mensagens.ts: ZappMensagensRequestSchema, ZappMensagensEnvioSchema, ZappMensagensDiagnosticoSchema, ZappMensagensPendentesSchema, ZappMensagensGrupoSchema, ZappMensagensResponseSchema"
+    "webhook-ping.ts: webhookPingContract"
    ],
    "docs": [
     "apiMetrics_test.ts: Testes do produtor de `api_request_logs`. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
@@ -62460,6 +63124,7 @@
     "supabase/functions/_shared/contracts/reward-approval-review.ts",
     "supabase/functions/_shared/contracts/security-weekly-digest.ts",
     "supabase/functions/_shared/contracts/send-campaign-push.ts",
+    "supabase/functions/_shared/contracts/tarefa-eventos.ts",
     "supabase/functions/_shared/contracts/trail-recommendations.ts",
     "supabase/functions/_shared/contracts/validation.contract.spec.ts",
     "supabase/functions/_shared/contracts/verify-ip.ts",
@@ -62490,15 +63155,14 @@
     "supabase/functions/reward-approval-review/risk.ts",
     "supabase/functions/security-weekly-digest/index.ts",
     "supabase/functions/send-campaign-push/index.ts",
-    "supabase/functions/trail-recommendations/index.ts",
-    "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
-    "supabase/functions/trail-recommendations/recomendacoes.ts"
+    "supabase/functions/tarefa-eventos/index.ts",
+    "supabase/functions/tarefa-eventos/index_test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 386,
-   "lines": 53003,
+   "files": 387,
+   "lines": 54204,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63025,6 +63689,11 @@
     ],
     "update": [
      "src/services/climateSurveyService.ts"
+    ]
+   },
+   "colaborador_vinculo": {
+    "select": [
+     "src/services/tarefaPontuacaoService.ts"
     ]
    },
    "competencies": {
@@ -64305,6 +64974,11 @@
      "scripts/ai-context/cenarios.mjs"
     ]
    },
+   "tarefa_pontuacao_config": {
+    "select": [
+     "src/services/tarefaPontuacaoService.ts"
+    ]
+   },
    "task_penalties": {
     "select": [
      "src/services/positionsService.ts"
@@ -64935,6 +65609,13 @@
    ],
    "climate_surveys": [
     "id"
+   ],
+   "colaborador_vinculo": [
+    "dp_colaborador_id",
+    "email",
+    "user_id",
+    "vinculado_em",
+    "vinculado_por"
    ],
    "competencies": [
     "id",
@@ -65616,6 +66297,9 @@
     "mttr_target_seconds",
     "notes"
    ],
+   "tarefa_pontuacao_config": [
+    "id"
+   ],
    "task_scores": [
     "bitrix_task_id",
     "coins_earned",
@@ -65951,6 +66635,9 @@
    "PGDUMP_SCHEMAS": [
     "scripts/supabase_snapshot/snapshot.py"
    ],
+   "PROMO_EVENTOS_WEBHOOK_SECRETS": [
+    "supabase/functions/tarefa-eventos/index.ts"
+   ],
    "PY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -66045,6 +66732,7 @@
     "supabase/functions/reward-approval-review/index.ts",
     "supabase/functions/security-weekly-digest/index.ts",
     "supabase/functions/send-campaign-push/index.ts",
+    "supabase/functions/tarefa-eventos/index.ts",
     "supabase/functions/trail-recommendations/index.ts",
     "supabase/functions/verify-ip/index.ts",
     "supabase/functions/webhook-dispatcher/index.ts",
@@ -66075,12 +66763,16 @@
     "supabase/functions/reward-approval-review/index.ts",
     "supabase/functions/security-weekly-digest/index.ts",
     "supabase/functions/send-campaign-push/index.ts",
+    "supabase/functions/tarefa-eventos/index.ts",
     "supabase/functions/trail-recommendations/index.ts",
     "supabase/functions/verify-ip/index.ts",
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/webhook-health-monitor/index.ts",
     "supabase/functions/webhook-ping/index.ts",
     "supabase/functions/zapp-mensagens/index.ts"
+   ],
+   "TAREFA_EVENTOS_WEBHOOK_SECRETS": [
+    "supabase/functions/tarefa-eventos/index.ts"
    ],
    "UPSTASH_REDIS_REST_TOKEN": [
     "supabase/functions/_shared/cache.ts",
@@ -66234,6 +66926,9 @@
    "answer_lightning_question": [
     "src/services/lightningQuizService.ts"
    ],
+   "aplicar_evento_tarefa": [
+    "supabase/functions/tarefa-eventos/index.ts"
+   ],
    "apply_campaign_import": [
     "src/services/campaignImportService.ts"
    ],
@@ -66302,6 +66997,9 @@
    ],
    "close_auction": [
     "src/services/auctionService.ts"
+   ],
+   "colaborador_vinculo_salvar": [
+    "src/services/tarefaPontuacaoService.ts"
    ],
    "complete_onboarding_step": [
     "src/services/onboardingService.ts"
@@ -66828,6 +67526,9 @@
    "sync_trail_progress": [
     "src/services/trailsService.ts"
    ],
+   "tarefa_pontuacao_salvar": [
+    "src/services/tarefaPontuacaoService.ts"
+   ],
    "toggle_opinion_support": [
     "src/services/opinionsService.ts"
    ],
@@ -67021,6 +67722,8 @@
     "lightning_quiz_sessions",
     "lightning_quiz_answers",
     "user_power_ups",
+    "colaborador_vinculo",
+    "tarefa_penalidade_aplicada",
     "user_roles",
     "team_members",
     "attendance_records",
@@ -67092,7 +67795,9 @@
     "announcement_reads",
     "lightning_quiz_sessions",
     "lightning_quiz_answers",
-    "user_power_ups"
+    "user_power_ups",
+    "colaborador_vinculo",
+    "tarefa_penalidade_aplicada"
    ],
    "shop_rewards": [
     "shop_purchases",
@@ -67379,6 +68084,7 @@
    "engagement_question_assignments",
    "engagement_question_pool",
    "entity_versions",
+   "evento_inbox",
    "external_api_keys",
    "external_tasks",
    "feedback_evaluations",
@@ -67399,6 +68105,8 @@
    "rate_limit_logs",
    "scratch_card_prizes",
    "sequence_steps",
+   "tarefa_evento_estado",
+   "tarefa_penalidade_aplicada",
    "tournament_matches",
    "tournament_participants",
    "tournaments",
@@ -68047,6 +68755,56 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+    "name": "TarefaEventoTipoSchema",
+    "kind": "enum",
+    "body": "[ \"tarefa.criada\", \"tarefa.concluida\", \"tarefa.cancelada\", \"tarefa.reaberta\", \"tarefa.atrasada\", ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+    "name": "TarefaEventoIdsSchema",
+    "kind": "object",
+    "body": "{ tarefa_dono_id: uuid, dp_colaborador_id: uuid.optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+    "name": "origemTarefa",
+    "kind": "enum",
+    "body": "[\"regra\", \"propria\", \"atribuida\"]",
+    "refines": [],
+    "chain": [
+     "optional"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+    "name": "TarefaEventoDadosSchema",
+    "kind": "object",
+    "body": "{ sistema_dono: texto(60), versao_dono: z.number().int().min(1), titulo: texto(200), tipo: texto(60), origem: origemTarefa, prazo: z.string().datetime({ offset: true }).optional(), responsavel_colaborador_id: uuid.optional(), atraso_horas_uteis: z.number().min(0).optional(), concluida_em: z.string().datetime({ offset: true }).optional(), regra_id: uuid.optional(), motivo_cancelamento: texto(500).optional(), status_anterior: z.enum([\"done\", \"cancelled\"]).optional(), reaberta_em: z.string().datetime({ offset: true }).optional(), dia: z.string().datetime({ offset: true }).optional(), dias_uteis_atraso: z.number().int().min(1).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+    "name": "TarefaEventoRequestSchema",
+    "kind": "object",
+    "body": "{ evento_id: uuid, tipo: TarefaEventoTipoSchema, versao: z.number().int().min(1).optional(), origem: texto(60).nullable().optional(), ocorrido_em: z.string().datetime({ offset: true }).nullable().optional(), correlacao_id: texto(120).optional(), ids: TarefaEventoIdsSchema, dados: TarefaEventoDadosSchema, }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+    "name": "TarefaEventoResponseSchema",
+    "kind": "object",
+    "body": "{ ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([\"aplicado\", \"repetido\", \"fora_de_ordem\", \"ignorado\"]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z.boolean().optional(), desfez_pontuacao: z.boolean().optional(), evento …",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/_shared/contracts/trail-recommendations.ts",
     "name": "TrailRecommendationsRequestSchema",
     "kind": "object",
@@ -68351,6 +69109,11 @@
     "file": "src/components/admin/SurveyCreator.tsx",
     "field": "ends_at",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/admin/TarefaPontuacaoManager.tsx",
+    "field": "vinculo-email",
+    "rules": "type=email"
    },
    {
     "file": "src/components/admin/enps/ENPSSubComponents.tsx",
@@ -70298,6 +71061,10 @@
    {
     "file": "src/components/admin/SurveyCreator.tsx",
     "msg": "Título é obrigatório"
+   },
+   {
+    "file": "src/components/admin/TarefaPontuacaoManager.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/UsersManager.tsx",
@@ -74420,6 +75187,18 @@
     "text": "Máximo de 3 tentativas totais. Backoff base: 500ms, cap 8s."
    },
    {
+    "file": "supabase/functions/tarefa-eventos/index.ts",
+    "text": "tarefa.concluida -> credita (bonus se no prazo)"
+   },
+   {
+    "file": "supabase/functions/tarefa-eventos/index.ts",
+    "text": "`ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por"
+   },
+   {
+    "file": "supabase/functions/tarefa-eventos/index_test.ts",
+    "text": "Erro de configuracao nao pode virar \"nenhum segredo, aceita qualquer coisa\"."
+   },
+   {
     "file": "supabase/functions/trail-recommendations/index.ts",
     "text": "Limite de taxa pela regra cadastrada em rate_limit_rules; o bloqueio"
    },
@@ -74490,6 +75269,14 @@
    {
     "file": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
     "text": "um usuario tem no maximo UM power-up ativo por vez (checado sob advisory"
+   },
+   {
+    "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "text": "do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.';"
+   },
+   {
+    "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "text": "O estorno e por lancamento (`economy_grants.revoked_at`), nunca DELETE."
    }
   ],
   "db_constraints": [
@@ -85644,6 +86431,131 @@
     "rule": "CONSTRAINT zapp_mensagens_destino_coerente CHECK ( (canal = 'grupo' AND destino ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$') OR (canal = 'contato' AND destino ~ '^[0-9]{8,15}$') OR (canal = 'contato' AND destino ~ '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') OR (status = 'sem_destino' AND destino = '-') )"
    },
    {
+    "table": "tarefa_pontuacao_config",
+    "column": "id",
+    "rule": "PK; default true; CHECK id"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "xp_padrao",
+    "rule": "default 50; CHECK xp_padrao BETWEEN 0 AND 10000"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "coins_padrao",
+    "rule": "default 25; CHECK coins_padrao BETWEEN 0 AND 10000"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "xp_por_hora_util_atraso",
+    "rule": "default 10; CHECK xp_por_hora_util_atraso BETWEEN 0 AND 10000"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "bonus_antecipacao_percent",
+    "rule": "default 10; CHECK bonus_antecipacao_percent BETWEEN 0 AND 100"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "percentual_xp_em_atraso",
+    "rule": "default 100; CHECK percentual_xp_em_atraso BETWEEN 0 AND 100"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "percentual_moedas_em_atraso",
+    "rule": "default 50; CHECK percentual_moedas_em_atraso BETWEEN 0 AND 100"
+   },
+   {
+    "table": "tarefa_pontuacao_config",
+    "column": "atualizado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "evento_id",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "ids",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "dados",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "recebido_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "tarefa_evento_estado",
+    "column": "tarefa_dono_id",
+    "rule": "PK"
+   },
+   {
+    "table": "tarefa_evento_estado",
+    "column": "versao_aplicada",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_evento_estado",
+    "column": "atualizado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "colaborador_vinculo",
+    "column": "dp_colaborador_id",
+    "rule": "PK"
+   },
+   {
+    "table": "colaborador_vinculo",
+    "column": "user_id",
+    "rule": "obrigatório; FK → profiles.id ON DELETE CASCADE"
+   },
+   {
+    "table": "colaborador_vinculo",
+    "column": "vinculado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "tarefa_penalidade_aplicada",
+    "column": "tarefa_dono_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_penalidade_aplicada",
+    "column": "dia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tarefa_penalidade_aplicada",
+    "column": "user_id",
+    "rule": "obrigatório; FK → profiles.id ON DELETE CASCADE"
+   },
+   {
+    "table": "tarefa_penalidade_aplicada",
+    "column": "xp_deducted",
+    "rule": "obrigatório; CHECK xp_deducted > 0"
+   },
+   {
+    "table": "tarefa_penalidade_aplicada",
+    "column": "aplicada_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "tarefa_penalidade_aplicada",
+    "column": "(tabela)",
+    "rule": "PRIMARY KEY (tarefa_dono_id, dia)"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -87307,6 +88219,11 @@
    },
    {
     "file": "supabase/functions/_shared/contracts/_fixtures/types.ts",
+    "name": "UUID_C",
+    "value": "\"5b1c9ad4-7e2f-4a83-8f60-9d3b2a1e4c08\""
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/types.ts",
     "name": "UUID_B",
     "value": "\"0f1e2d3c-4b5a-4968-8777-66554433aabb\""
    },
@@ -87389,6 +88306,21 @@
     "file": "supabase/functions/send-campaign-push/index.ts",
     "name": "MAX_BACKOFF_MS",
     "value": "8000"
+   },
+   {
+    "file": "supabase/functions/tarefa-eventos/index_test.ts",
+    "name": "SEGREDO",
+    "value": "\"segredo-de-teste\""
+   },
+   {
+    "file": "supabase/functions/tarefa-eventos/index_test.ts",
+    "name": "UUID_TAREFA",
+    "value": "\"44444444-4444-4444-4444-444444444444\""
+   },
+   {
+    "file": "supabase/functions/tarefa-eventos/index_test.ts",
+    "name": "UUID_EVENTO",
+    "value": "\"00000000-0000-0000-0000-000000000001\""
    },
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
@@ -93827,6 +94759,36 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "field": "tipo",
+    "value": "operacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "field": "tipo",
+    "value": "operacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "field": "tipo",
+    "value": "operacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "field": "tipo",
+    "value": "operacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    "field": "tipo",
+    "value": "operacao",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
     "field": "type",
     "value": "inactive_users",
@@ -94593,6 +95555,12 @@
     "field": "status",
     "value": "invalidated",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/tarefa-eventos/index_test.ts",
+    "field": "tipo",
+    "value": "operacao",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/trail-recommendations/index.ts",
@@ -97713,6 +98681,10 @@
    {
     "file": "src/services/successionService.ts",
     "line": "score += hipo.overallScore * 0.5;"
+   },
+   {
+    "file": "src/services/tarefaPontuacaoService.ts",
+    "line": "* Antes os valores eram cravados no codigo do receptor (100% do XP e 50% das"
    },
    {
     "file": "src/stories/components/Card.stories.tsx",
@@ -117761,6 +118733,26 @@
     "name": "o selo de SLA e o mesmo nos dois layouts"
    },
    {
+    "file": "src/test/tarefaPontuacaoManager.test.tsx",
+    "name": "TarefaPontuacaoManager"
+   },
+   {
+    "file": "src/test/tarefaPontuacaoManager.test.tsx",
+    "name": "mostra os valores vigentes da config"
+   },
+   {
+    "file": "src/test/tarefaPontuacaoManager.test.tsx",
+    "name": "salva o que o gestor digitou"
+   },
+   {
+    "file": "src/test/tarefaPontuacaoManager.test.tsx",
+    "name": "nao vincula sem id do DP e e-mail valido"
+   },
+   {
+    "file": "src/test/tarefaPontuacaoManager.test.tsx",
+    "name": "avisa quando nao ha vinculo algum"
+   },
+   {
     "file": "src/test/tarefasDoCargoTela.test.tsx",
     "name": "execução das tarefas do cargo"
    },
@@ -127755,6 +128747,26 @@
     "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
    },
    {
+    "name": "tarefa_pontuacao_config_leitura",
+    "table": "tarefa_pontuacao_config",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "name": "colaborador_vinculo_gestor",
+    "table": "colaborador_vinculo",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -133642,10 +134654,10 @@
     "args": "p_kind text, p_source_id text",
     "returns": "TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a on a.id = ua.achievement_id where a.key = p_source_id; elsif p_kind = 'seasonal' then return query select 'seasonal'::text, usp.user_id, sc.xp_reward, sc.coin_reward from public.user_seasonal_progress usp join public.seasonal_challenges sc on sc.id = usp.challenge_id where sc.id::text = p_source_id and usp.claimed and usp.completed_at is not null; elsif p_kind = 'quest' then return query select 'quest'::text, qa.user_id, q.xp_reward, q.coin_reward from public.quest_assignments qa join public.custom_quests q on q.id = qa.quest_i …",
+    "body": "begin if p_kind = 'external_task' then return query select 'external_task'::text, coalesce(et.assignee_user_id, et.user_id), greatest(coalesce(et.xp_reward, 0), 0), greatest(coalesce(et.coin_reward, 0), 0) from public.external_tasks et where et.id::text = p_source_id and et.completed_at is not null and et.status in ('done', 'on_time', 'late') and coalesce(et.origem_tarefa, 'propria') <> 'propria' and et.tarefa_dono_id is not null and coalesce(et.xp_reward, 0) between 0 and 10000 and coalesce(et.coin_reward, 0) between 0 and 10000; elsif p_kind = 'achiev' then return query select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward from public.user_achievements ua join public.achievements a …",
     "raises": [
      "evento de economia desconhecido: %"
     ],
@@ -133658,6 +134670,7 @@
      "custom_quests",
      "department_missions",
      "direct_duels",
+     "external_tasks",
      "kudos",
      "kudos_badges",
      "learning_trails",
@@ -133684,15 +134697,16 @@
     "args": "p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer DEFAULT 0",
     "returns": "TABLE(id uuid, xp integer, level integer, coins integer, amount integer, already boolean)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_multiplicador_power NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0) ON CONFLICT (user_id, kind, source_id, credit) DO NOTHING; IF NOT FOUND THEN RETURN QUERY SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE FROM public.profiles pr WHERE pr.id = p_user_id; RETURN; END IF; …",
+    "body": "DECLARE v_xp INTEGER; v_level INTEGER; v_coins INTEGER; v_amount INTEGER; v_base INTEGER; v_owner UUID; v_multiplicador NUMERIC := 1.0; v_multiplicador_power NUMERIC := 1.0; v_bonus_combo INTEGER := 0; v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0); BEGIN IF p_credit NOT IN ('xp', 'coins') THEN RAISE EXCEPTION 'credito invalido: %', p_credit; END IF; INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount, revoked_at) VALUES (p_user_id, p_kind, p_source_id, p_credit, 0, NULL) ON CONFLICT (user_id, kind, source_id, credit) DO UPDATE SET revoked_at = NULL, revoke_reason = NULL WHERE public.economy_grants.revoked_at IS NOT NULL; IF NOT FOUND THEN RETURN QUERY S …",
     "raises": [
      "credito invalido: %",
      "perfil nao encontrado"
     ],
     "tables": [
+     "SET",
      "economy_grants",
      "economy_reward_source",
      "id",
@@ -135163,6 +136177,87 @@
     "raises": [],
     "tables": [
      "bruto"
+    ]
+   },
+   "tarefa_pontuacao_salvar": {
+    "args": "p_xp_padrao integer, p_coins_padrao integer, p_xp_por_hora_util_atraso integer, p_bonus_antecipacao_percent integer, p_percentual_xp_em_atraso integer, p_percentual_moedas_em_atraso integer",
+    "returns": "public.tarefa_pontuacao_config",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_linha public.tarefa_pontuacao_config; BEGIN IF auth.uid() IS NULL OR NOT ( public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') ) THEN RAISE EXCEPTION 'somente admin ou manager altera a pontuacao de tarefas' USING ERRCODE = '42501'; END IF; INSERT INTO public.tarefa_pontuacao_config AS c ( id, xp_padrao, coins_padrao, xp_por_hora_util_atraso, bonus_antecipacao_percent, percentual_xp_em_atraso, percentual_moedas_em_atraso, atualizado_em, atualizado_por ) VALUES ( true, p_xp_padrao, p_coins_padrao, p_xp_por_hora_util_atraso, p_bonus_antecipacao_percent, p_percentual_xp_em_atraso, p_percentual_moedas_em_atraso, now(), auth.uid() ) ON CONFLICT (id) DO UPDATE S …",
+    "raises": [
+     "somente admin ou manager altera a pontuacao de tarefas"
+    ],
+    "tables": [
+     "SET",
+     "tarefa_pontuacao_config",
+     "v_linha"
+    ]
+   },
+   "colaborador_vinculo_salvar": {
+    "args": "p_dp_colaborador_id uuid, p_email text",
+    "returns": "public.colaborador_vinculo",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_user uuid; v_linha public.colaborador_vinculo; BEGIN IF auth.uid() IS NULL OR NOT ( public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager') ) THEN RAISE EXCEPTION 'somente admin ou manager vincula colaborador' USING ERRCODE = '42501'; END IF; SELECT pr.id INTO v_user FROM public.profiles pr WHERE lower(pr.email) = lower(trim(p_email)) LIMIT 1; IF v_user IS NULL THEN RAISE EXCEPTION 'nenhum perfil com o e-mail %', trim(p_email) USING ERRCODE = 'P0002'; END IF; INSERT INTO public.colaborador_vinculo AS cv (dp_colaborador_id, user_id, email, vinculado_por) VALUES (p_dp_colaborador_id, v_user, lower(trim(p_email)), auth.uid()) ON CONFLICT (dp_colaborador_id) DO U …",
+    "raises": [
+     "somente admin ou manager vincula colaborador",
+     "nenhum perfil com o e-mail %"
+    ],
+    "tables": [
+     "SET",
+     "colaborador_vinculo",
+     "profiles",
+     "v_linha",
+     "v_user"
+    ]
+   },
+   "aplicar_evento_tarefa": {
+    "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_dono uuid; v_versao integer; v_versao_aplicada integer; v_task public.external_tasks%ROWTYPE; v_cfg public.tarefa_pontuacao_config%ROWTYPE; v_origem_tarefa text; v_origem_efetiva text; v_sistema text; v_titulo text; v_prazo timestamptz; v_colab uuid; v_user uuid; v_horas numeric; v_dias integer; v_dia date; v_xp integer; v_coins integer; v_bonus integer; v_grant jsonb; v_ja bigint; v_efeito jsonb; v_estado text; BEGIN v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid; v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer; INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em, COALESCE( …",
+    "raises": [
+     "envelope sem ids.tarefa_dono_id ou dados.versao_dono"
+    ],
+    "tables": [
+     "SET",
+     "colaborador_vinculo",
+     "economy_credit",
+     "economy_grants",
+     "evento_inbox",
+     "external_tasks",
+     "profiles",
+     "tarefa_evento_estado",
+     "tarefa_penalidade_aplicada",
+     "tarefa_pontuacao_config",
+     "task_penalties",
+     "v_cfg",
+     "v_grant",
+     "v_task",
+     "v_user",
+     "v_versao_aplicada",
+     "v_xp_pago"
+    ]
+   },
+   "minhas_tarefas_externas": {
+    "args": "",
+    "returns": "TABLE (\n  id uuid,\n  external_system text,\n  tarefa_dono_id uuid,\n  title text,\n  status text,\n  deadline_at timestamptz,\n  completed_at timestamptz,\n  xp_reward integer,\n  coin_reward integer,\n  atraso_horas_uteis numeric,\n  is_late boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT et.et_id, et.external_system, et.tarefa_dono_id, COALESCE(et.title, 'Tarefa'), et.status, et.deadline_at, et.completed_at, et.xp_reward, et.coin_reward, NULLIF(et.metadata #>> '{ultima_conclusao,atraso_horas_uteis}', '')::numeric, COALESCE(NULLIF(et.metadata #>> '{ultima_conclusao,atraso_horas_uteis}', '')::numeric > 0, false) FROM ( SELECT et2.id AS et_id, et2.external_system, et2.tarefa_dono_id, et2.title, et2.status, et2.deadline_at, et2.completed_at, et2.xp_reward, et2.coin_reward, et2.metadata FROM public.external_tasks et2 WHERE auth.uid() IS NOT NULL AND COALESCE(et2.assignee_user_id, et2.user_id) = auth.uid() ) et ORDER BY COALESCE(et.deadline_at, et.completed_at) DESC NULLS L …",
+    "raises": [],
+    "tables": [
+     "external_tasks"
     ]
    },
    "Args": {
@@ -136868,11 +137963,6 @@
     "src": "supabase/migrations/20261270000000_duelo_semanal_no_servidor.sql"
    },
    {
-    "function": "economy_reward_source",
-    "msg": "evento de economia desconhecido: %",
-    "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
-   },
-   {
     "function": "claim_celebration_reward",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261272000000_celebracao_upsert_e_premio_no_servidor.sql"
@@ -136948,16 +138038,6 @@
     "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
-    "function": "economy_credit",
-    "msg": "credito invalido: %",
-    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
-   },
-   {
-    "function": "economy_credit",
-    "msg": "perfil nao encontrado",
-    "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
-   },
-   {
     "function": "complete_task_score",
     "msg": "Acesso negado: apenas gestores podem concluir tarefas de outros usuarios",
     "src": "supabase/migrations/20261286000000_motor_de_penalidades.sql"
@@ -136981,6 +138061,41 @@
     "function": "apply_task_penalty",
     "msg": "A tarefa informada pertence a outro colaborador",
     "src": "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "credito invalido: %",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "economy_credit",
+    "msg": "perfil nao encontrado",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "tarefa_pontuacao_salvar",
+    "msg": "somente admin ou manager altera a pontuacao de tarefas",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "colaborador_vinculo_salvar",
+    "msg": "somente admin ou manager vincula colaborador",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "colaborador_vinculo_salvar",
+    "msg": "nenhum perfil com o e-mail %",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "economy_reward_source",
+    "msg": "evento de economia desconhecido: %",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "function": "aplicar_evento_tarefa",
+    "msg": "envelope sem ids.tarefa_dono_id ou dados.versao_dono",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
    }
   ],
   "db_generated": [
@@ -139246,6 +140361,10 @@
      ],
      "collaborative": [
       "escreve:src/services/teamChallengesService.ts"
+     ],
+     "operacao": [
+      "escreve:supabase/functions/_shared/contracts/_fixtures/index.ts",
+      "escreve:supabase/functions/tarefa-eventos/index_test.ts"
      ]
     },
     "etapa": {
@@ -140360,6 +141479,15 @@
      "public: has_role(auth.uid(), 'admin')"
     ]
    },
+   "colaborador_vinculo": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "competencies": {
     "rls": "enabled",
     "SELECT": [
@@ -140800,6 +141928,13 @@
     "INSERT": [
      "public: ((auth.uid() = changed_by) OR (changed_by IS NULL))"
     ],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "evento_inbox": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -142453,6 +143588,29 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ]
    },
+   "tarefa_evento_estado": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "tarefa_penalidade_aplicada": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "tarefa_pontuacao_config": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "task_penalties": {
     "rls": "enabled",
     "SELECT": [
@@ -143231,6 +144389,7 @@
    "supabase/functions/reward-approval-review/index.ts",
    "supabase/functions/security-weekly-digest/index.ts",
    "supabase/functions/send-campaign-push/index.ts",
+   "supabase/functions/tarefa-eventos/index.ts",
    "supabase/functions/trail-recommendations/index.ts",
    "supabase/functions/verify-ip/index.ts",
    "supabase/functions/webhook-dispatcher/index.ts",
@@ -143396,7 +144555,8 @@
    "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
-   "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
+   "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -143423,6 +144583,7 @@
    "advance_mission",
    "advance_seasonal_challenge",
    "answer_lightning_question",
+   "aplicar_evento_tarefa",
    "apply_boss_damage_internal",
    "apply_campaign_import",
    "apply_task_penalty",
@@ -143478,6 +144639,7 @@
    "close_auction",
    "close_expired_auctions",
    "close_expired_sales_campaigns",
+   "colaborador_vinculo_salvar",
    "coleta_telemetria_de_queries",
    "complete_external_task",
    "complete_onboarding_step",
@@ -143612,6 +144774,7 @@
    "log_runbook_step",
    "log_wager_integrity_review_event",
    "mark_mentorship_mission_part",
+   "minhas_tarefas_externas",
    "my_active_power_up",
    "notify_admins_of_monthly_report",
    "open_card_pack",
@@ -143692,6 +144855,7 @@
    "sync_bingo_card",
    "sync_department_war_headcount",
    "sync_trail_progress",
+   "tarefa_pontuacao_salvar",
    "tg_desafio_feedback",
    "tg_desafio_semanal",
    "toggle_opinion_support",
@@ -143738,7 +144902,8 @@
    "error-budget-monitor",
    "webhook-health-monitor",
    "dispatch-critical-alert",
-   "zapp-mensagens"
+   "zapp-mensagens",
+   "tarefa-eventos"
   ],
   "auth_config": {},
   "grants": [
@@ -155631,6 +156796,174 @@
     "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "economy_credit",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "economy_credit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_pontuacao_config",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_pontuacao_config",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_pontuacao_salvar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefa_pontuacao_salvar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "evento_inbox",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_evento_estado",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_evento_estado",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "colaborador_vinculo",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "colaborador_vinculo",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "colaborador_vinculo",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "colaborador_vinculo_salvar",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "colaborador_vinculo_salvar",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_penalidade_aplicada",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_penalidade_aplicada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_evento_tarefa",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "minhas_tarefas_externas",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minhas_tarefas_externas",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -156809,6 +158142,15 @@
     "created_at",
     "updated_at"
    ],
+   "tarefa_pontuacao_config": [
+    "atualizado_em"
+   ],
+   "evento_inbox": [],
+   "tarefa_evento_estado": [
+    "atualizado_em"
+   ],
+   "colaborador_vinculo": [],
+   "tarefa_penalidade_aplicada": [],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -156887,6 +158229,10 @@
    [
     "new_device_alerts",
     "ip_address"
+   ],
+   [
+    "colaborador_vinculo",
+    "email"
    ]
   ],
   "money_float": [],
@@ -157729,7 +159075,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "241/252 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "243/257 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -161791,7 +163137,7 @@
   },
   "src/components/admin/AdminTabsList.tsx": {
    "path": "src/components/admin/AdminTabsList.tsx",
-   "lines": 49,
+   "lines": 50,
    "exports": [
     "function AdminTabsList"
    ]
@@ -162422,6 +163768,22 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/components/admin/TarefaPontuacaoManager.tsx": {
+   "path": "src/components/admin/TarefaPontuacaoManager.tsx",
+   "lines": 257,
+   "exports": [
+    "function TarefaPontuacaoManager"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "vinculo-email",
+     "rules": "type=email"
+    }
    ]
   },
   "src/components/admin/UsersManager.tsx": {
@@ -172579,7 +173941,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13659,
+   "lines": 13742,
    "exports": [
     "type Json",
     "type Database",
@@ -178586,7 +179948,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 291,
+   "lines": 296,
    "exports": [
     "function AdminPanel"
    ],
@@ -188496,6 +189858,44 @@
     "const readinessScore = Math.round((hipo.overallScore * 0.6 + matchScore * 0.4));",
     "const readinessScore = Math.round(hipo.overallScore * 0.6 + matchScore * 0.4);",
     "score += hipo.overallScore * 0.5;"
+   ]
+  },
+  "src/services/tarefaPontuacaoService.ts": {
+   "path": "src/services/tarefaPontuacaoService.ts",
+   "lines": 74,
+   "exports": [
+    "interface TarefaPontuacaoConfig",
+    "interface ColaboradorVinculo",
+    "const tarefaPontuacaoService"
+   ],
+   "tables": [
+    {
+     "table": "tarefa_pontuacao_config",
+     "op": "select"
+    },
+    {
+     "table": "colaborador_vinculo",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "tarefa_pontuacao_config": [
+     "id"
+    ],
+    "colaborador_vinculo": [
+     "dp_colaborador_id",
+     "email",
+     "user_id",
+     "vinculado_em",
+     "vinculado_por"
+    ]
+   },
+   "rpc": [
+    "colaborador_vinculo_salvar",
+    "tarefa_pontuacao_salvar"
+   ],
+   "percents": [
+    "* Antes os valores eram cravados no codigo do receptor (100% do XP e 50% das"
    ]
   },
   "src/services/teamChallengesService.ts": {
@@ -199619,6 +201019,18 @@
     "o selo de SLA e o mesmo nos dois layouts"
    ]
   },
+  "src/test/tarefaPontuacaoManager.test.tsx": {
+   "path": "src/test/tarefaPontuacaoManager.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "TarefaPontuacaoManager",
+    "mostra os valores vigentes da config",
+    "salva o que o gestor digitou",
+    "nao vincula sem id do DP e e-mail valido",
+    "avisa quando nao ha vinculo algum"
+   ]
+  },
   "src/test/tarefasDoCargoTela.test.tsx": {
    "path": "src/test/tarefasDoCargoTela.test.tsx",
    "lines": 193,
@@ -202704,7 +204116,7 @@
   },
   "supabase/functions/_shared/contracts/index.ts": {
    "path": "supabase/functions/_shared/contracts/index.ts",
-   "lines": 86,
+   "lines": 89,
    "exports": [
     "const CONTRACTS",
     "type EdgeFunctionName",
@@ -202909,6 +204321,64 @@
      "name": "SendCampaignPushResponseSchema",
      "kind": "union",
      "body": "[ z.object({ sent: z.number().int().nonnegative(), invalidated: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), }), z.object({ sent: z.literal(0), skipped: z.number().int().nonnegative(), reason: z.literal(\"prefs\"), }), ]",
+     "refines": [],
+     "chain": []
+    }
+   ]
+  },
+  "supabase/functions/_shared/contracts/tarefa-eventos.ts": {
+   "path": "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+   "lines": 88,
+   "exports": [
+    "const TarefaEventoTipoSchema",
+    "const TarefaEventoIdsSchema",
+    "const TarefaEventoDadosSchema",
+    "const TarefaEventoRequestSchema",
+    "const TarefaEventoResponseSchema",
+    "const tarefaEventosContract"
+   ],
+   "zod": [
+    {
+     "name": "TarefaEventoTipoSchema",
+     "kind": "enum",
+     "body": "[ \"tarefa.criada\", \"tarefa.concluida\", \"tarefa.cancelada\", \"tarefa.reaberta\", \"tarefa.atrasada\", ]",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "TarefaEventoIdsSchema",
+     "kind": "object",
+     "body": "{ tarefa_dono_id: uuid, dp_colaborador_id: uuid.optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "origemTarefa",
+     "kind": "enum",
+     "body": "[\"regra\", \"propria\", \"atribuida\"]",
+     "refines": [],
+     "chain": [
+      "optional"
+     ]
+    },
+    {
+     "name": "TarefaEventoDadosSchema",
+     "kind": "object",
+     "body": "{ sistema_dono: texto(60), versao_dono: z.number().int().min(1), titulo: texto(200), tipo: texto(60), origem: origemTarefa, prazo: z.string().datetime({ offset: true }).optional(), responsavel_colaborador_id: uuid.optional(), atraso_horas_uteis: z.number().min(0).optional(), concluida_em: z.string().datetime({ offset: true }).optional(), regra_id: uuid.optional(), motivo_cancelamento: texto(500).optional(), status_anterior: z.enum([\"done\", \"cancelled\"]).optional(), reaberta_em: z.string().datetime({ offset: true }).optional(), dia: z.string().datetime({ offset: true }).optional(), dias_uteis_atraso: z.number().int().min(1).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "TarefaEventoRequestSchema",
+     "kind": "object",
+     "body": "{ evento_id: uuid, tipo: TarefaEventoTipoSchema, versao: z.number().int().min(1).optional(), origem: texto(60).nullable().optional(), ocorrido_em: z.string().datetime({ offset: true }).nullable().optional(), correlacao_id: texto(120).optional(), ids: TarefaEventoIdsSchema, dados: TarefaEventoDadosSchema, }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "TarefaEventoResponseSchema",
+     "kind": "object",
+     "body": "{ ok: z.literal(true), aplicado: z.boolean(), motivo: z.enum([\"aplicado\", \"repetido\", \"fora_de_ordem\", \"ignorado\"]), tipo: TarefaEventoTipoSchema, tarefa_dono_id: uuid.optional(), versao_dono: z.number().int().min(1).optional(), versao_aplicada: z.number().int().min(1).optional(), external_task_id: uuid.optional(), user_id: uuid.nullable().optional(), pontuou: z.boolean().optional(), xp_earned: z.number().int().nonnegative().optional(), early_bonus: z.number().int().nonnegative().optional(), coins_earned: z.number().int().nonnegative().optional(), xp_penalty: z.number().int().nonnegative().optional(), late_hours: z.number().nonnegative().optional(), is_late: z.boolean().optional(), dia: z.string().optional(), already: z.boolean().optional(), desfez_pontuacao: z.boolean().optional(), evento …",
      "refines": [],
      "chain": []
     }
@@ -203205,7 +204675,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/index.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/index.ts",
-   "lines": 397,
+   "lines": 556,
    "exports": [
     "function emptyBodyFixtures",
     "function fixturesFor",
@@ -203264,12 +204734,37 @@
      "field": "type",
      "value": "campaign_completed",
      "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "operacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "operacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "operacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "operacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "operacao",
+     "kind": "escreve"
     }
    ]
   },
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-   "lines": 290,
+   "lines": 336,
    "exports": [
     "interface ResponseFixtures",
     "function responsesFor"
@@ -203322,18 +204817,23 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/types.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/types.ts",
-   "lines": 33,
+   "lines": 34,
    "exports": [
     "interface InvalidCase",
     "interface ValidCase",
     "interface ContractFixtures",
     "const UUID_A",
+    "const UUID_C",
     "const UUID_B"
    ],
    "params": [
     {
      "name": "UUID_A",
      "value": "\"8d6f2b1e-3c4a-4e5f-9a7b-1c2d3e4f5a6b\""
+    },
+    {
+     "name": "UUID_C",
+     "value": "\"5b1c9ad4-7e2f-4a83-8f60-9d3b2a1e4c08\""
     },
     {
      "name": "UUID_B",
@@ -205132,6 +206632,58 @@
     "sendNotification"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/tarefa-eventos/index.ts": {
+   "path": "supabase/functions/tarefa-eventos/index.ts",
+   "lines": 200,
+   "exports": [
+    "interface Deps",
+    "function lerSegredos",
+    "function conferirAssinatura",
+    "function criarHandler"
+   ],
+   "rpc": [
+    "aplicar_evento_tarefa"
+   ],
+   "env": [
+    "PROMO_EVENTOS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "TAREFA_EVENTOS_WEBHOOK_SECRETS"
+   ],
+   "rule_comments": [
+    "tarefa.concluida -> credita (bonus se no prazo)",
+    "`ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/tarefa-eventos/index_test.ts": {
+   "path": "supabase/functions/tarefa-eventos/index_test.ts",
+   "lines": 215,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste\""
+    },
+    {
+     "name": "UUID_TAREFA",
+     "value": "\"44444444-4444-4444-4444-444444444444\""
+    },
+    {
+     "name": "UUID_EVENTO",
+     "value": "\"00000000-0000-0000-0000-000000000001\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "operacao",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Erro de configuracao nao pode virar \"nenhum segredo, aceita qualquer coisa\"."
+   ]
   },
   "supabase/functions/trail-recommendations/index.ts": {
    "path": "supabase/functions/trail-recommendations/index.ts",
@@ -207762,6 +209314,15 @@
    "path": "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
    "lines": 61
   },
+  "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql": {
+   "path": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
+   "lines": 1201,
+   "rule_comments": [
+    "do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.';",
+    "O estorno e por lancamento (`economy_grants.revoked_at`), nunca DELETE."
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -207879,10 +209440,36 @@
   }
  },
  "git": {
-  "sha": "1a897a8e51465709bbd744f3bd0dc8d8e130c81f",
+  "sha": "5abd70558059753843f780da2e3f9c086ccd2333",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5abd705",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json",
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/TarefaPontuacaoManager.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/AdminPanel.tsx",
+     "src/services/tarefaPontuacaoService.ts",
+     "src/test/adminLazyPorAba129.test.ts",
+     "src/test/barraAbasRolagemA23.test.tsx",
+     "src/test/tarefaPontuacaoManager.test.tsx",
+     "supabase/config.toml",
+     "supabase/functions/_shared/contracts/_fixtures/index.ts",
+     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+     "supabase/functions/_shared/contracts/_fixtures/types.ts",
+     "supabase/functions/_shared/contracts/index.ts",
+     "supabase/functions/_shared/contracts/tarefa-eventos.ts",
+     "supabase/functions/tarefa-eventos/index.ts",
+     "supabase/functions/tarefa-eventos/index_test.ts",
+     "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql"
+    ]
+   },
    {
     "sha": "1a897a8",
     "date": "2026-12-15",
@@ -208319,21 +209906,12 @@
      "src/test/anuncioDeRotaEFoco.test.tsx",
      "src/test/landmarkMainUnico.test.ts"
     ]
-   },
-   {
-    "sha": "c2a1c19",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): verifica as etapas 51-70 do PLANO-200 (Bloco 4) no código atual (#887)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
-    7
+    6
    ],
    [
     "package.json",
@@ -208360,11 +209938,39 @@
     4
    ],
    [
+    "scripts/db-audit/migration-pendentes.json",
+    3
+   ],
+   [
     "supabase/config.toml",
+    3
+   ],
+   [
+    "src/components/admin/AdminTabsList.tsx",
     2
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
+    "src/pages/AdminPanel.tsx",
+    2
+   ],
+   [
+    "src/test/adminLazyPorAba129.test.ts",
+    2
+   ],
+   [
+    "src/test/barraAbasRolagemA23.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/contracts/index.ts",
     2
    ],
    [
@@ -208382,34 +209988,6 @@
    [
     "src/pages/Runbook.tsx",
     2
-   ],
-   [
-    "src/test/mobileHeaderEsconde261214.test.tsx",
-    2
-   ],
-   [
-    "src/test/sucessaoPosicaoInexistente36.test.ts",
-    2
-   ],
-   [
-    "docs/zapp-aviso-colaboradores.md",
-    1
-   ],
-   [
-    ".env.example",
-    1
-   ],
-   [
-    "src/components/admin/AdminTabsList.tsx",
-    1
-   ],
-   [
-    "src/components/admin/MensagensColaboradores.tsx",
-    1
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
-    1
    ]
   ]
  }
