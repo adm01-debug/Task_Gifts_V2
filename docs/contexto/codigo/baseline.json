@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f6e40815e4c03bffba896717ba2db26b89457aa",
+  "commit": "06ff2778afbe3ae06249e06fb6eebbd4997a97b2",
   "branch": "main",
-  "data_commit": "2026-12-15T00:31:41-03:00",
+  "data_commit": "2026-12-15T00:57:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "06ff277",
+    "data": "2026-12-15",
+    "assunto": "chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)"
+   },
    {
     "sha": "0f6e408",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "b821942",
     "data": "2026-12-14",
     "assunto": "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)"
-   },
-   {
-    "sha": "5503c6f",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)"
    }
   ],
   "arquivos_mudados_7d": 726,
@@ -226,6 +226,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/estado/05-edge-functions.md",
     "mudancas": 10
    },
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 10
    },
    {
@@ -294,8 +294,8 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/services/leaguesService.ts",
-    "mudancas": 6
+    "arquivo": "scripts/db-tests/README.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
