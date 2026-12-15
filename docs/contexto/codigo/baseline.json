@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b5e4dd542224c3379b9c098ee9b52af3eed98747",
+  "commit": "334b6ba85d00452f2e2b250eec12df90cb5bc32d",
   "branch": "main",
-  "data_commit": "2026-12-14T20:59:05-03:00",
+  "data_commit": "2026-12-14T21:31:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "334b6ba",
+    "data": "2026-12-14",
+    "assunto": "fix(rate-limit): montar trilha com IA passa a obedecer a regra do banco (#906)"
+   },
+   {
+    "sha": "d078a8b",
+    "data": "2026-12-14",
+    "assunto": "fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)"
+   },
    {
     "sha": "b5e4dd5",
     "data": "2026-12-14",
@@ -121,16 +131,6 @@
     "sha": "4c4a156",
     "data": "2026-12-14",
     "assunto": "feat(loja): aba de power-ups com ativacao no servidor"
-   },
-   {
-    "sha": "ffbff16",
-    "data": "2026-12-14",
-    "assunto": "feat(tarefas): tela do colaborador e motor de penalidades"
-   },
-   {
-    "sha": "4047ba5",
-    "data": "2026-12-14",
-    "assunto": "feat(desafios): avanca desafio semanal no servidor por trigger"
    }
   ],
   "arquivos_mudados_7d": 711,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 111
+    "mudancas": 103
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -160,23 +160,23 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 29
-   },
-   {
-    "pasta": "src/components/security",
-    "mudancas": 28
-   },
-   {
     "pasta": "src/test/unit-legado",
     "mudancas": 28
    },
    {
-    "pasta": "src/components/mobile",
+    "pasta": "src/components/manager",
+    "mudancas": 27
+   },
+   {
+    "pasta": "src/components/security",
     "mudancas": 27
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 26
+   },
+   {
+    "pasta": "src/components/mobile",
     "mudancas": 26
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/BIDashboard.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/Goals.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/Shop.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/services/leaguesService.ts",
     "mudancas": 6
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2340,
   "arquivos_codigo": 1792,
-  "linhas_codigo": 312547,
+  "linhas_codigo": 312566,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 597,
-   "linhas": 74518
+   "linhas": 74530
   },
   "src/types": {
    "arquivos": 2,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 81,
-   "linhas": 10922
+   "linhas": 10929
   },
   "tailwind.config.ts": {
    "arquivos": 1,

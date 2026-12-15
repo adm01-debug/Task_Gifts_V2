@@ -7388,6 +7388,7 @@
   "supabase/functions/ai-course-builder/index.ts": [
    "supabase/functions/_shared/apiMetrics.ts",
    "supabase/functions/_shared/contracts/ai-course-builder.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/burn-rate-monitor/index.ts": [

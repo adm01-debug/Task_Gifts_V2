@@ -150,7 +150,7 @@
    "nome": "ai-course-builder",
    "entrada": "supabase/functions/ai-course-builder/index.ts",
    "arquivos": 1,
-   "linhas": 317,
+   "linhas": 323,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -178,6 +178,7 @@
    "usa_shared": [
     "ai-course-builder.ts",
     "apiMetrics.ts",
+    "rate-limiter.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [

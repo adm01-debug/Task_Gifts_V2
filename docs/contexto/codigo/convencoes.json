@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(rate-limit): montar trilha com IA passa a obedecer a regra do banco (#906)",
+   "fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)",
    "chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)",
    "chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)",
-   "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)",
-   "chore(lint): troca teto global de warnings por baseline por arquivo (#900)",
-   "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)"
+   "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
