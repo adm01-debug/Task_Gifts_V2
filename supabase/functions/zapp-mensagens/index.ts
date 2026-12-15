@@ -131,6 +131,9 @@ export interface ZappDeps {
    *  credenciais; o token cobre o caso em que o segredo de cron do Zapp nao esta
    *  disponivel para este projeto. */
   envioToken: string | null;
+  /** Slug do projeto no Zapp (`external_projects` / `external_groups.project`).
+   *  A porta resolve grupo e colaboradores por este nome; errado = sem destino. */
+  envioProjeto?: string | null;
 }
 
 /** Ha credencial para falar com a porta do Zapp? Sem nenhuma, nunca se finge envio. */
@@ -174,8 +177,13 @@ function erroDoZapp(status: number): string {
 }
 
 /**
- * Chama `external-send-message` com o corpo da acao. A porta fala JSON e exige
- * `x-cron-secret`; nao aceita autorizacao por sessao de usuario.
+ * Chama `external-send-message` com o corpo da acao. A porta fala JSON e, na
+ * versao publicada no Zapp, so aceita `Authorization: Bearer <service_role do
+ * Zapp>`: a chave por sistema (`external_project_keys`) nasceu na #4148, que
+ * ainda nao esta na main em publicada, e o segredo compartilhado
+ * `EXTERNAL_SEND_SECRET` foi recusado (401 medido em 2026-12-16).
+ *
+ * `x-cron-secret` continua enviado quando existir, para quando a #4148 subir.
  */
 function chamarEnvio(
   deps: ZappDeps,
@@ -187,7 +195,7 @@ function chamarEnvio(
   return deps.fetcher(deps.envioUrl, {
     method: "POST",
     headers,
-    body: JSON.stringify({ project: ZAPP_PROJETO, ...corpo }),
+    body: JSON.stringify({ project: deps.envioProjeto ?? ZAPP_PROJETO, ...corpo }),
   });
 }
 
@@ -783,6 +791,10 @@ function depsDoAmbiente(): ZappDeps {
     // A porta do Zapp aceita `Authorization: Bearer` alem do `x-cron-secret`; e' o
     // caminho quando o segredo de cron do Zapp nao esta disponivel para este projeto.
     envioToken: Deno.env.get("ZAPP_ENVIO_TOKEN") ?? null,
+    // Projeto do Task Gifts no Zapp: os grupos e colaboradores ficam sob este
+    // slug. Antes o envio mandava "promo" fixo e o Zapp nao conhece esse projeto,
+    // entao nenhum destino era resolvido (400 medido em 2026-12-15).
+    envioProjeto: Deno.env.get("ZAPP_PROJETO") ?? ZAPP_PROJETO,
   };
 }
 

@@ -374,6 +374,7 @@ Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", as
   const enviado = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(enviado.action, "list");
   assertEquals(enviado.project, "promo_gifts");
+  assertEquals(enviado.action, "send");
 });
 
 Deno.test("salvarGrupoNoZapp: grava no Zapp antes de espelhar aqui", async () => {
