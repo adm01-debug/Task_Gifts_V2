@@ -253,9 +253,14 @@ export function MensagensColaboradores() {
             )}
             <span>
               {diagnostico.data.ok
-                ? `Conexão do WhatsApp no Zapp: ${diagnostico.data.conexao}.`
+                ? `Conexão do WhatsApp no Zapp: ${diagnostico.data.conexao}. ${
+                  diagnostico.data.colaboradores ?? 0
+                } colaborador(es) e ${diagnostico.data.grupos ?? 0} grupo(s) de trabalho.`
                 : diagnostico.data.motivo ?? "O Zapp não respondeu."}
             </span>
+            {diagnostico.data.aviso && (
+              <span className="text-muted-foreground">— {diagnostico.data.aviso}</span>
+            )}
           </CardContent>
         </Card>
       )}
