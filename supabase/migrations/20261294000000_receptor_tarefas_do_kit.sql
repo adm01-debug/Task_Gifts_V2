@@ -18,7 +18,11 @@
 --      medida pelo DONO, penalidade diaria de `tarefa.atrasada` e estorno em
 --      `tarefa.reaberta` / `tarefa.cancelada`.
 --   4) `tarefa_pontuacao_config` (+ tela) e onde o dono decide os valores.
---   5) A fila de saida do kit, para este sistema tambem publicar.
+--
+-- A fila de saida do kit (`evento_destinos`, `outbox`, `outbox_entregas`,
+-- `evento_publicacao_falha`) NAO e copiada aqui: este sistema nao publica
+-- evento nenhum para a malha, e a copia ficaria sem publicador (veredito do
+-- coordenador na #917, item 8).
 --
 -- O Task Gifts NAO cria tarefa: quem cria e o sistema dono (kit). Aqui a linha
 -- nasce em `pending` em `tarefa.criada` e so pontua na conclusao.
@@ -56,6 +60,7 @@ DECLARE
   v_base INTEGER;
   v_owner UUID;
   v_multiplicador NUMERIC := 1.0;
+  v_multiplicador_power NUMERIC := 1.0;
   v_bonus_combo INTEGER := 0;
   v_bonus_cliente INTEGER := GREATEST(COALESCE(p_bonus, 0), 0);
 BEGIN
@@ -87,10 +92,13 @@ BEGIN
     FROM public.economy_reward_source(p_kind, p_source_id) s;
 
   IF v_owner IS NULL OR v_owner <> p_user_id THEN
-    -- Sem fato previo para este usuario: nao credita e desfaz a trava.
-    DELETE FROM public.economy_grants
-     WHERE user_id = p_user_id AND kind = p_kind
-       AND source_id = p_source_id AND credit = p_credit;
+    -- Sem fato previo para este usuario: nao credita. A reserva NAO e
+    -- apagada: fica revogada, com a trilha da tentativa, e volta a valer
+    -- quando o fato existir.
+    UPDATE public.economy_grants g
+       SET revoked_at = now(), revoke_reason = 'sem_fato_previo'
+     WHERE g.user_id = p_user_id AND g.kind = p_kind
+       AND g.source_id = p_source_id AND g.credit = p_credit;
     RETURN QUERY
       SELECT pr.id, pr.xp, pr.level, pr.coins, 0, TRUE
         FROM public.profiles pr WHERE pr.id = p_user_id;
@@ -118,7 +126,17 @@ BEGIN
        AND uc.combo_date = CURRENT_DATE
     RETURNING LEAST(GREATEST(uc.max_multiplier_reached, 1.0), 2.0) INTO v_multiplicador;
 
-    v_multiplicador := COALESCE(v_multiplicador, 1.0);
+    -- Power-up vigente do destinatario, tambem decidido aqui. Combo e
+    -- power-up NAO empilham: dividem o mesmo teto de 2x (regra da main).
+    SELECT LEAST(GREATEST(up.multiplier, 1.0), 2.0) INTO v_multiplicador_power
+      FROM public.user_power_ups up
+     WHERE up.user_id = p_user_id
+       AND up.expires_at > now()
+     ORDER BY up.expires_at DESC
+     LIMIT 1;
+
+    v_multiplicador := GREATEST(COALESCE(v_multiplicador, 1.0),
+                                COALESCE(v_multiplicador_power, 1.0));
     v_bonus_combo := ROUND(v_base * (v_multiplicador - 1));
 
     -- Bonus de combo limitado a 2x o valor autorizado; o bonus vindo do
@@ -160,19 +178,16 @@ BEGIN
 END;
 $$;
 
-COMMENT ON FUNCTION public.economy_credit(uuid, text, text, text, integer) IS
-  'Credita uma vez por evento (economy_grants). O XP leva o bonus do combo vigente do dia, decidido no servidor e limitado a 2x o valor autorizado.';
-
-REVOKE ALL ON FUNCTION public.economy_credit(uuid, text, text, text, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.economy_credit(uuid, text, text, text, integer) TO authenticated, service_role;
+-- So o servidor credita. Nenhum consumidor em `src/` chama `economy_credit`
+-- (grep vazio) e deixar EXECUTE para `authenticated` permitiria o cliente
+-- escolher `source_id`/`credit` e virar fabrica de XP. Quem paga e
+-- `aplicar_evento_tarefa`.
+REVOKE ALL ON FUNCTION public.economy_credit(uuid, text, text, text, integer) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.economy_credit(uuid, text, text, text, integer) TO service_role;
 
 COMMENT ON FUNCTION public.economy_credit(uuid, text, text, text, integer) IS
   'Credita uma vez por evento (economy_grants). O XP leva o bonus do combo vigente do dia, decidido no servidor e limitado a 2x o valor autorizado. Reserva revogada (revoked_at) volta a valer.';
 
--- ---------------------------------------------------------------------------
--- 1) Colunas de vinculo do evento
--- ---------------------------------------------------------------------------
--- `tarefa_dono_id` e o `ids.tarefa_dono_id` do envelope: o id da tarefa no
 -- ---------------------------------------------------------------------------
 -- 1) Colunas de vinculo do evento
 -- ---------------------------------------------------------------------------
@@ -206,6 +221,25 @@ COMMENT ON COLUMN public.external_tasks.last_event IS
 COMMENT ON COLUMN public.external_tasks.last_evento_id IS
   'evento_id do ultimo evento aplicado: a reentrega do mesmo evento nao refaz nada.';
 
+-- Teto do valor pago por tarefa externa: a linha e escrita pelo receptor, mas
+-- escrita direta na tabela (admin/SQL) nao pode fabricar economia. `NOT VALID`
+-- barra toda escrita nova sem quebrar linhas legadas.
+DO $teto$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+     WHERE conrelid = 'public.external_tasks'::regclass
+       AND conname = 'external_tasks_reward_teto'
+  ) THEN
+    ALTER TABLE public.external_tasks
+      ADD CONSTRAINT external_tasks_reward_teto CHECK (
+        COALESCE(xp_reward, 0) BETWEEN 0 AND 10000
+        AND COALESCE(coin_reward, 0) BETWEEN 0 AND 10000
+      ) NOT VALID;
+  END IF;
+END
+$teto$;
+
 -- ---------------------------------------------------------------------------
 -- 1.1) Parametros da regra de pontuacao â€” em tela, decididos pelo dono
 -- ---------------------------------------------------------------------------
@@ -219,9 +253,16 @@ CREATE TABLE IF NOT EXISTS public.tarefa_pontuacao_config (
   coins_padrao integer NOT NULL DEFAULT 25 CHECK (coins_padrao BETWEEN 0 AND 10000),
   xp_por_hora_util_atraso integer NOT NULL DEFAULT 10 CHECK (xp_por_hora_util_atraso BETWEEN 0 AND 10000),
   bonus_antecipacao_percent integer NOT NULL DEFAULT 10 CHECK (bonus_antecipacao_percent BETWEEN 0 AND 100),
+  percentual_xp_em_atraso integer NOT NULL DEFAULT 100 CHECK (percentual_xp_em_atraso BETWEEN 0 AND 100),
+  percentual_moedas_em_atraso integer NOT NULL DEFAULT 50 CHECK (percentual_moedas_em_atraso BETWEEN 0 AND 100),
   atualizado_em timestamptz NOT NULL DEFAULT now(),
   atualizado_por uuid
 );
+
+-- Quem ja aplicou a versao anterior ganha as duas colunas novas.
+ALTER TABLE public.tarefa_pontuacao_config
+  ADD COLUMN IF NOT EXISTS percentual_xp_em_atraso integer NOT NULL DEFAULT 100,
+  ADD COLUMN IF NOT EXISTS percentual_moedas_em_atraso integer NOT NULL DEFAULT 50;
 
 INSERT INTO public.tarefa_pontuacao_config (id) VALUES (true) ON CONFLICT (id) DO NOTHING;
 
@@ -239,13 +280,23 @@ COMMENT ON COLUMN public.tarefa_pontuacao_config.xp_por_hora_util_atraso IS
   'XP perdido por HORA UTIL de atraso, medido pelo sistema dono (`atraso_horas_uteis` do evento).';
 COMMENT ON COLUMN public.tarefa_pontuacao_config.bonus_antecipacao_percent IS
   'Bonus de XP (por cento do xp_reward) quando a entrega vem antes do prazo.';
+COMMENT ON COLUMN public.tarefa_pontuacao_config.percentual_xp_em_atraso IS
+  'Quanto do xp_padrao a conclusao atrasada ainda paga (por cento). Antes era 100 cravado no codigo.';
+COMMENT ON COLUMN public.tarefa_pontuacao_config.percentual_moedas_em_atraso IS
+  'Quanto do coins_padrao a conclusao atrasada ainda paga (por cento). Antes era 50 (metade) cravado no codigo.';
 
 -- A tela grava por aqui: um registro so (id = true), so admin/manager.
+-- A versao de 4 parametros sai: quem grava agora tambem decide os percentuais
+-- de atraso (antes cravados em 100% do XP e 50% das moedas).
+DROP FUNCTION IF EXISTS public.tarefa_pontuacao_salvar(integer, integer, integer, integer);
+
 CREATE OR REPLACE FUNCTION public.tarefa_pontuacao_salvar(
   p_xp_padrao integer,
   p_coins_padrao integer,
   p_xp_por_hora_util_atraso integer,
-  p_bonus_antecipacao_percent integer
+  p_bonus_antecipacao_percent integer,
+  p_percentual_xp_em_atraso integer,
+  p_percentual_moedas_em_atraso integer
 )
 RETURNS public.tarefa_pontuacao_config
 LANGUAGE plpgsql
@@ -263,9 +314,11 @@ BEGIN
   END IF;
   INSERT INTO public.tarefa_pontuacao_config AS c (
     id, xp_padrao, coins_padrao, xp_por_hora_util_atraso, bonus_antecipacao_percent,
+    percentual_xp_em_atraso, percentual_moedas_em_atraso,
     atualizado_em, atualizado_por
   ) VALUES (
     true, p_xp_padrao, p_coins_padrao, p_xp_por_hora_util_atraso, p_bonus_antecipacao_percent,
+    p_percentual_xp_em_atraso, p_percentual_moedas_em_atraso,
     now(), auth.uid()
   )
   ON CONFLICT (id) DO UPDATE
@@ -273,6 +326,8 @@ BEGIN
         coins_padrao = EXCLUDED.coins_padrao,
         xp_por_hora_util_atraso = EXCLUDED.xp_por_hora_util_atraso,
         bonus_antecipacao_percent = EXCLUDED.bonus_antecipacao_percent,
+        percentual_xp_em_atraso = EXCLUDED.percentual_xp_em_atraso,
+        percentual_moedas_em_atraso = EXCLUDED.percentual_moedas_em_atraso,
         atualizado_em = now(),
         atualizado_por = auth.uid()
   RETURNING * INTO v_linha;
@@ -280,8 +335,8 @@ BEGIN
 END;
 $fn$;
 
-REVOKE ALL ON FUNCTION public.tarefa_pontuacao_salvar(integer, integer, integer, integer) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.tarefa_pontuacao_salvar(integer, integer, integer, integer) TO authenticated;
+REVOKE ALL ON FUNCTION public.tarefa_pontuacao_salvar(integer, integer, integer, integer, integer, integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.tarefa_pontuacao_salvar(integer, integer, integer, integer, integer, integer) TO authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 1.2) Inbox dos eventos: trava de duplicata por evento_id (kit, RB-004)
@@ -425,7 +480,15 @@ begin
         from public.external_tasks et
        where et.id::text = p_source_id
          and et.completed_at is not null
-         and et.status in ('done', 'on_time', 'late');
+         and et.status in ('done', 'on_time', 'late')
+         -- Origem `propria` nao pontua (regra do dono) e a linha tem de vir do
+         -- receptor, com o vinculo do evento: sem isso o valor foi digitado
+         -- por fora e nao e fato do kit.
+         and coalesce(et.origem_tarefa, 'propria') <> 'propria'
+         and et.tarefa_dono_id is not null
+         -- Teto do valor: escrita direta na tabela nao fabrica economia.
+         and coalesce(et.xp_reward, 0) between 0 and 10000
+         and coalesce(et.coin_reward, 0) between 0 and 10000;
   elsif p_kind = 'achiev' then
     return query
       select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward
@@ -686,15 +749,24 @@ BEGIN
       USING ERRCODE = '22023';
   END IF;
 
-  -- Trava 3: ordem por versao_dono.
-  SELECT e.versao_aplicada INTO v_versao_aplicada
-    FROM public.tarefa_evento_estado e
-   WHERE e.tarefa_dono_id = v_dono;
+  -- Trava 3: ordem por versao_dono. Descarta so versao MENOR que a aplicada
+  -- (`<`, nao `<=`): reemitir a mesma versao com o MESMO evento cai na trava 1
+  -- por `evento_id`; reemitir a mesma versao com evento NOVO e fato novo e vale.
+  --
+  -- `tarefa.atrasada` fica FORA desta trava: a penalidade e diaria e o dono nao
+  -- incrementa `versao_dono` para marcar atraso, entao comparar versao
+  -- descartaria o atraso de amanha. O dedupe dela e pela chave do dia
+  -- (`tarefa_penalidade_aplicada` PK (tarefa_dono_id, dia)).
+  IF p_tipo <> 'tarefa.atrasada' THEN
+    SELECT e.versao_aplicada INTO v_versao_aplicada
+      FROM public.tarefa_evento_estado e
+     WHERE e.tarefa_dono_id = v_dono;
 
-  IF v_versao_aplicada IS NOT NULL AND v_versao <= v_versao_aplicada THEN
-    RETURN jsonb_build_object(
-      'aplicado', false, 'motivo', 'fora_de_ordem', 'tipo', p_tipo,
-      'versao_dono', v_versao, 'versao_aplicada', v_versao_aplicada);
+    IF v_versao_aplicada IS NOT NULL AND v_versao < v_versao_aplicada THEN
+      RETURN jsonb_build_object(
+        'aplicado', false, 'motivo', 'fora_de_ordem', 'tipo', p_tipo,
+        'versao_dono', v_versao, 'versao_aplicada', v_versao_aplicada);
+    END IF;
   END IF;
 
   SELECT * INTO v_cfg FROM public.tarefa_pontuacao_config WHERE id;
@@ -704,6 +776,8 @@ BEGIN
     v_cfg.coins_padrao := 25;
     v_cfg.xp_por_hora_util_atraso := 10;
     v_cfg.bonus_antecipacao_percent := 10;
+    v_cfg.percentual_xp_em_atraso := 100;
+    v_cfg.percentual_moedas_em_atraso := 50;
   END IF;
 
   v_origem_tarefa := NULLIF(p_dados ->> 'origem', '');
@@ -818,9 +892,13 @@ BEGIN
       END IF;
     END IF;
 
+    -- Sem responsavel nao ha de quem descontar. O evento continua registrado
+    -- (metadata + inbox) mas o efeito diz a verdade: nao aplicou. A edge
+    -- devolve 409 para o alerta aparecer em vez do falso `aplicado: true`.
     v_efeito := v_efeito || jsonb_build_object(
       'xp_penalty', v_xp, 'late_hours', COALESCE(v_horas, 0),
-      'is_late', true, 'dia', v_dia, 'already', v_xp > 0 AND v_ja = 0);
+      'is_late', true, 'dia', v_dia, 'already', v_xp > 0 AND v_ja = 0,
+      'sem_responsavel', (v_origem_efetiva <> 'propria' AND v_user IS NULL));
 
   ELSIF p_tipo = 'tarefa.concluida' THEN
     IF v_origem_efetiva = 'propria' THEN
@@ -833,8 +911,28 @@ BEGIN
       v_efeito := v_efeito || jsonb_build_object('pontuou', false, 'motivo', 'origem_propria');
 
     ELSIF v_user IS NULL THEN
-      -- Sem responsavel nao ha de quem creditar; falha visivel (nao silenciosa).
-      RAISE EXCEPTION 'sem_responsavel: %', v_dono USING ERRCODE = 'P0002';
+      -- Sem responsavel nao ha de quem creditar. NAO derruba a transacao: o
+      -- rollback apagaria a trilha (inbox e estado) e a reentrega repetiria o
+      -- mesmo erro para sempre. A linha fica marcada, o inbox guarda o motivo
+      -- e a edge devolve 409 para o alerta abrir.
+      UPDATE public.external_tasks et
+         SET status = 'pending',
+             tarefa_dono_id = v_dono,
+             versao_dono = v_versao,
+             origem_tarefa = COALESCE(v_origem_tarefa, et.origem_tarefa),
+             deadline_at = COALESCE(v_prazo, et.deadline_at),
+             metadata = et.metadata || jsonb_build_object(
+               'ultima_conclusao', jsonb_build_object(
+                 'sem_responsavel', true, 'evento_id', p_evento_id,
+                 'versao_dono', v_versao)),
+             last_event = p_tipo,
+             last_evento_id = p_evento_id,
+             updated_at = now()
+       WHERE et.id = v_task.id;
+
+      v_efeito := v_efeito || jsonb_build_object(
+        'pontuou', false, 'sem_responsavel', true,
+        'aviso', 'conclusao sem responsavel: vincule o colaborador do DP (colaborador_vinculo)');
 
     ELSE
       IF v_horas IS NULL OR v_horas = 0 THEN
@@ -843,9 +941,14 @@ BEGIN
         v_xp := v_cfg.xp_padrao + v_bonus;
         v_coins := v_cfg.coins_padrao;
       ELSE
+        -- Atraso: quanto ainda paga e decidido em tela
+        -- (`percentual_xp_em_atraso` / `percentual_moedas_em_atraso`), nao
+        -- cravado no codigo. Sem bonus de antecipacao.
         v_bonus := 0;
-        v_xp := v_cfg.xp_padrao;
-        v_coins := GREATEST(v_cfg.coins_padrao / 2, 0);
+        v_xp := ROUND(v_cfg.xp_padrao
+                      * COALESCE(v_cfg.percentual_xp_em_atraso, 100) / 100.0)::integer;
+        v_coins := ROUND(v_cfg.coins_padrao
+                         * COALESCE(v_cfg.percentual_moedas_em_atraso, 50) / 100.0)::integer;
       END IF;
 
       -- O valor pago fica na linha: `economy_reward_source('external_task')`
@@ -957,6 +1060,10 @@ BEGIN
   UPDATE public.evento_inbox
      SET processado_em = now(), efeito = v_efeito
    WHERE evento_id = p_evento_id;
+
+  IF COALESCE((v_efeito ->> 'sem_responsavel')::boolean, false) THEN
+    RETURN jsonb_build_object('aplicado', false, 'motivo', 'sem_responsavel') || v_efeito;
+  END IF;
 
   RETURN jsonb_build_object('aplicado', true, 'motivo', 'aplicado') || v_efeito;
 END;
