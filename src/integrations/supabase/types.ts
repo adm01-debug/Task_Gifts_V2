@@ -11591,6 +11591,74 @@ export type Database = {
           },
         ]
       }
+      colaborador_vinculo: {
+        Row: {
+          dp_colaborador_id: string
+          email: string
+          user_id: string
+          vinculado_em: string
+          vinculado_por: string | null
+        }
+        Insert: {
+          dp_colaborador_id: string
+          email: string
+          user_id: string
+          vinculado_em?: string
+          vinculado_por?: string | null
+        }
+        Update: {
+          dp_colaborador_id?: string
+          email?: string
+          user_id?: string
+          vinculado_em?: string
+          vinculado_por?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "colaborador_vinculo_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_pontuacao_config: {
+        Row: {
+          atualizado_em: string
+          atualizado_por: string | null
+          bonus_antecipacao_percent: number
+          coins_padrao: number
+          id: boolean
+          percentual_moedas_em_atraso: number
+          percentual_xp_em_atraso: number
+          xp_padrao: number
+          xp_por_hora_util_atraso: number
+        }
+        Insert: {
+          atualizado_em?: string
+          atualizado_por?: string | null
+          bonus_antecipacao_percent?: number
+          coins_padrao?: number
+          id?: boolean
+          percentual_moedas_em_atraso?: number
+          percentual_xp_em_atraso?: number
+          xp_padrao?: number
+          xp_por_hora_util_atraso?: number
+        }
+        Update: {
+          atualizado_em?: string
+          atualizado_por?: string | null
+          bonus_antecipacao_percent?: number
+          coins_padrao?: number
+          id?: boolean
+          percentual_moedas_em_atraso?: number
+          percentual_xp_em_atraso?: number
+          xp_padrao?: number
+          xp_por_hora_util_atraso?: number
+        }
+        Relationships: []
+      }
     }
     Functions: {
       accept_campaign_goal: {
@@ -11990,6 +12058,21 @@ export type Database = {
       cleanup_expired_idempotency_keys: { Args: never; Returns: undefined }
       cleanup_old_security_logs: {
         Args: { p_days_to_keep?: number }
+        Returns: Json
+      }
+      colaborador_vinculo_salvar: {
+        Args: { p_dp_colaborador_id: string; p_email: string }
+        Returns: Json
+      }
+      tarefa_pontuacao_salvar: {
+        Args: {
+          p_xp_padrao: number
+          p_coins_padrao: number
+          p_xp_por_hora_util_atraso: number
+          p_bonus_antecipacao_percent: number
+          p_percentual_xp_em_atraso: number
+          p_percentual_moedas_em_atraso: number
+        }
         Returns: Json
       }
       climate_recalculate_pillar_scores: {
