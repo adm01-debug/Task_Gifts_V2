@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "334b6ba85d00452f2e2b250eec12df90cb5bc32d",
+  "sha": "ef80b11b552775afcedff7779164437539519ce4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 00:50 UTC",
+  "generated_at": "2026-12-15 01:58 UTC",
   "files_total": 2353,
   "code_files": 2212,
-  "code_lines": 371220
+  "code_lines": 371233
  },
  "version": "1.3.2",
- "facts_hash": "0235f8744e1b3955",
+ "facts_hash": "e7925f341b0d5c4f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -61751,7 +61751,7 @@
   {
    "module": "src/test",
    "files": 597,
-   "lines": 74530,
+   "lines": 74543,
    "tables": [
     "enps_responses",
     "kudos",
@@ -197948,7 +197948,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 81,
+   "lines": 94,
    "is_test": true,
    "env": [
     "VITE_SUPABASE_ANON_KEY",
@@ -206158,10 +206158,19 @@
   }
  },
  "git": {
-  "sha": "334b6ba85d00452f2e2b250eec12df90cb5bc32d",
+  "sha": "ef80b11b552775afcedff7779164437539519ce4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "ef80b11",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)",
+    "files": [
+     "src/test/setup.ts"
+    ]
+   },
    {
     "sha": "334b6ba",
     "date": "2026-12-14",
@@ -206608,21 +206617,6 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "1bbf68f",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/admin/positions/AssignmentsTab.tsx",
-     "src/services/ipWhitelistService.ts",
-     "src/test/acaoDestrutivaConfirma.test.tsx",
-     "src/test/atribuicaoCargoSoAtivos.test.tsx",
-     "src/test/cargoDialogoTela.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -206632,7 +206626,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    7
+    6
    ],
    [
     "package.json",
@@ -206655,8 +206649,8 @@
     3
    ],
    [
-    "src/components/admin/PositionsManager.tsx",
-    3
+    "src/test/setup.ts",
+    2
    ],
    [
     "src/pages/AdminTelemetria.tsx",
@@ -206679,6 +206673,10 @@
     2
    ],
    [
+    "src/components/admin/PositionsManager.tsx",
+    2
+   ],
+   [
     "src/components/admin/positions/TaskExecutionTab.tsx",
     2
    ],
@@ -206695,15 +206693,11 @@
     2
    ],
    [
-    "src/test/acaoDestrutivaConfirma.test.tsx",
-    2
-   ],
-   [
-    "src/test/cargoDialogoTela.test.tsx",
-    2
-   ],
-   [
     "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/ai-course-builder/index.ts",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "334b6ba85d00452f2e2b250eec12df90cb5bc32d",
+  "commit": "ef80b11b552775afcedff7779164437539519ce4",
   "branch": "main",
-  "data_commit": "2026-12-14T21:31:38-03:00",
+  "data_commit": "2026-12-14T22:44:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "ef80b11",
+    "data": "2026-12-14",
+    "assunto": "fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)"
+   },
    {
     "sha": "334b6ba",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "f79900a",
     "data": "2026-12-14",
     "assunto": "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo"
-   },
-   {
-    "sha": "4c4a156",
-    "data": "2026-12-14",
-    "assunto": "feat(loja): aba de power-ups com ativacao no servidor"
    }
   ],
   "arquivos_mudados_7d": 711,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 103
+    "mudancas": 101
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2340,
   "arquivos_codigo": 1792,
-  "linhas_codigo": 312566,
+  "linhas_codigo": 312579,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 597,
-   "linhas": 74530
+   "linhas": 74543
   },
   "src/types": {
    "arquivos": 2,

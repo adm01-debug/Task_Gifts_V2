@@ -4507,7 +4507,7 @@
   {
    "arquivo": "src/test/setup.ts",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 94,
    "testa": [],
    "casos": 0
   },

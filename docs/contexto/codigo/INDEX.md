@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `334b6ba85d00452f2e2b250eec12df90cb5bc32d` (2026-12-14T21:31:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef80b11b552775afcedff7779164437539519ce4` (2026-12-14T22:44:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2340 |
 | arquivos_codigo | 1792 |
-| linhas_codigo | 312566 |
+| linhas_codigo | 312579 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -308,8 +308,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14981 nós · 39548 arestas · 1097 comunidades · grafo do commit `334b6ba8`
-- comunidades maiores: lucide-react (376), react (281), select.tsx (256), cn (252), vitest (186), react-router-dom (144), mobile/index.ts (126), Mentoria.tsx (123), button.tsx (122), supabase (116), routeChunks.ts (112), App.tsx (109)
+- 14982 nós · 39549 arestas · 1080 comunidades · grafo do commit `ef80b11b`
+- comunidades maiores: card.tsx (380), react (291), button.tsx (285), vitest (258), lucide-react (181), Mentoria.tsx (180), @tanstack/react-query (173), UsersManager.tsx (157), ref_node_fs (147), App.tsx (132), GlobalSearch.tsx (122), profilesService.ts (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -401,6 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `ef80b11` fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)
 - 2026-12-14 `334b6ba` fix(rate-limit): montar trilha com IA passa a obedecer a regra do banco (#906)
 - 2026-12-14 `d078a8b` fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)
 - 2026-12-14 `b5e4dd5` chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)
@@ -415,7 +416,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `13868cf` fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)
 - 2026-12-14 `8cedcc1` feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)
 - 2026-12-14 `2c1e1ea` feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)
-- 2026-12-14 `ccf0396` feat(ui): contraste e copy PT-BR do Bloco 6 do PLANO-200 (etapas 91-110) (#889)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
