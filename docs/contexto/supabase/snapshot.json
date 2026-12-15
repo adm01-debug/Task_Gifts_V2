@@ -656,7 +656,7 @@
         }
       },
       "fileSizeLimit": 52428800,
-      "migrationVersion": "s3-multipart-uploads-parts-index"
+      "migrationVersion": "inline-path-helper-functions"
     },
     "url": "https://eidsaqymojyuhprobfpn.supabase.co"
   },

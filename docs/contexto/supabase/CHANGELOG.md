@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 13:17 UTC
+
+- **config: storage_config** alterado (1): `storage_config`
+
 ## 2026-12-15 10:51 UTC
 
 - **edge functions** alterado (9): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `webhook-health-monitor`, `zapp-mensagens`
