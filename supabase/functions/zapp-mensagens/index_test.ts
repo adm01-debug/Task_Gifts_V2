@@ -480,8 +480,8 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
     { id: "n-novo", user_id: "perfil-1", title: "c", message: null, created_at: "2026-12-13" },
   ];
   const jaTentadas = [
-    { notificacao_id: "n-velho-1", status: "falhou" },
-    { notificacao_id: "n-velho-2", status: "falhou" },
+    { notificacao_id: "n-velho-1", status: "falhou", created_at: "2026-12-15T00:00:00Z" },
+    { notificacao_id: "n-velho-2", status: "falhou", created_at: "2026-12-14T00:00:00Z" },
   ];
   const consultas = (nome: string) => ({
     select: () => consultas(nome),
@@ -496,6 +496,41 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
   const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
   const pendentes = await repo.notificacoesSemEnvio(2);
   assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-novo", "n-velho-1"]);
+});
+
+Deno.test("notificacoesSemEnvio: falha recente nao volta na rodada seguinte", async () => {
+  // Producao (15/12/2026): o mesmo aviso falhava a cada 5 minutos e enchia a
+  // fila; falha de canal nao melhora em minutos, entao so repete depois de 1h.
+  const agora = Date.now();
+  const notificacoes = [
+    { id: "n-recente", user_id: "perfil-1", title: "a", message: null, created_at: "2026-12-15" },
+    { id: "n-antiga", user_id: "perfil-1", title: "b", message: null, created_at: "2026-12-14" },
+  ];
+  const jaTentadas = [
+    {
+      notificacao_id: "n-recente",
+      status: "falhou",
+      created_at: new Date(agora - 5 * 60_000).toISOString(),
+    },
+    {
+      notificacao_id: "n-antiga",
+      status: "falhou",
+      created_at: new Date(agora - 90 * 60_000).toISOString(),
+    },
+  ];
+  const consultas = (nome: string) => ({
+    select: () => consultas(nome),
+    gte: () => consultas(nome),
+    in: () => Promise.resolve({ data: jaTentadas, error: null }),
+    order: () => consultas(nome),
+    limit: () => Promise.resolve({
+      data: nome === "notifications" ? notificacoes : jaTentadas,
+      error: null,
+    }),
+  });
+  const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
+  const pendentes = await repo.notificacoesSemEnvio(5);
+  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-antiga"]);
 });
 
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
