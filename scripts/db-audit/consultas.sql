@@ -455,3 +455,29 @@ FROM net._http_response
 WHERE created > now() - interval '1 hour'
 GROUP BY status_code
 ORDER BY status_code;
+
+-- nome: mensagens_do_zapp_por_erro
+-- `status='zapp_indisponivel'` tem duas causas possiveis e o painel so mostra o texto do erro:
+-- (a) a edge nao esta com `EXTERNAL_SEND_SECRET`/`ZAPP_ENVIO_URL` (erro comeca por "EXTERNAL_SEND_SECRET");
+-- (b) a edge tem a credencial e o Zapp recusou (erro comeca por "HTTP <codigo>"). Agrupar por texto do
+-- erro separa as duas, e a faixa de horario prova se o problema e' de agora ou anterior ao deploy.
+SELECT status,
+  count(*) AS total,
+  min(created_at) AS primeira,
+  max(updated_at) AS ultima,
+  left(coalesce(erro, '(sem erro)'), 160) AS erro,
+  count(DISTINCT destino) AS destinos
+FROM public.zapp_mensagens
+GROUP BY status, left(coalesce(erro, '(sem erro)'), 160)
+ORDER BY total DESC
+
+-- nome: jobs_do_zapp
+-- `execucoes_ultima_hora` no dobro do esperado (12 com passo de 5 min) sugere dois jobs apontando para a
+-- mesma edge: um duplicado faria o colaborador receber o mesmo aviso duas vezes se a idempotencia falhasse.
+SELECT j.jobid, j.jobname, j.schedule, j.active,
+  left(regexp_replace(j.command, '\s+', ' ', 'g'), 120) AS comando,
+  (SELECT count(*) FROM cron.job_run_details d
+     WHERE d.jobid = j.jobid AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora
+FROM cron.job j
+WHERE j.jobname ILIKE '%zapp%' OR j.command ILIKE '%zapp-mensagens%'
+ORDER BY j.jobid
