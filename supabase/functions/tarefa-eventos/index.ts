@@ -12,76 +12,32 @@
  *   tarefa.reaberta  -> reabrir_tarefa_externa     (desfaz e libera o evento)
  *
  * `tarefa.atrasada` nao pontua nada: o atraso e medido no instante da entrega,
- * que e quando o fato econômico acontece. Recebe 202 e so registra.
+ * que e quando o fato economico acontece. Recebe 202 e so registra.
  *
  * Autenticacao: `x-internal-secret` (quem chama e servidor) ou sessao de
  * admin/manager (reprocesso manual pelo painel). O segredo nunca vai ao front.
  *
- * Idempotencia: a trava e do banco (`external_tasks` UNIQUE por
- * sistema+id e `economy_grants` por evento). Reentrega do mesmo evento nao paga
- * duas vezes.
+ * Idempotencia: a trava e do banco (`external_tasks` UNIQUE por sistema+id e
+ * `economy_grants` por evento). Reentrega do mesmo evento nao paga duas vezes.
  */
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders, errorResponse, verifyUser } from "../_shared/security.ts";
+import { parseJsonBody } from "../_shared/validation.ts";
+import { TarefaEventoRequestSchema } from "../_shared/contracts/tarefa-eventos.ts";
 
-const EVENTOS_SUPORTADOS = [
-  "tarefa.criada",
-  "tarefa.concluida",
-  "tarefa.cancelada",
-  "tarefa.reaberta",
-  "tarefa.atrasada",
-] as const;
-
-type EventoKit = (typeof EVENTOS_SUPORTADOS)[number];
-
-export interface EventoTarefa {
-  event: EventoKit;
-  /** Sistema dono da tarefa (`promo_tarefas`, `zapp`, ...). */
-  system: string;
-  /** Id da tarefa no sistema dono. */
-  task_id: string;
-  title?: string;
-  description?: string | null;
-  /** E-mail do colaborador; o banco resolve para `profiles`. */
-  assignee_email?: string | null;
-  /** Id do colaborador no Departamento Pessoal; resolvido por e-mail quando vier junto. */
-  assignee_user_id?: string | null;
-  deadline_at?: string | null;
-  xp_reward?: number | null;
-  coin_reward?: number | null;
-  /** `on_time` | `late` | `rework` | `rejected` (opcional em tarefa.concluida). */
-  outcome?: string | null;
-  metadata?: Record<string, unknown> | null;
+export interface Deps {
+  rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
+  verificarUsuario: (req: Request) => Promise<{ id: string }>;
+  ehGestor: (userId: string) => Promise<boolean>;
+  segredo: string | undefined;
 }
 
-export function validarEvento(corpo: Partial<EventoTarefa>): string | null {
-  if (!corpo || typeof corpo !== "object") return "corpo ausente";
-  if (!EVENTOS_SUPORTADOS.includes(corpo.event as EventoKit)) {
-    return `evento desconhecido: ${String(corpo.event)}`;
-  }
-  if (!corpo.system || typeof corpo.system !== "string") return "system obrigatorio";
-  if (!corpo.task_id || typeof corpo.task_id !== "string") return "task_id obrigatorio";
-  if (corpo.event === "tarefa.criada" && !corpo.title) return "title obrigatorio em tarefa.criada";
-  return null;
-}
-
-/** Status economico a partir do evento + resultado declarado pelo dono. */
-export function statusDaConclusao(corpo: Partial<EventoTarefa>): string {
-  const declarado = (corpo.outcome ?? "").toLowerCase();
-  if (["on_time", "late", "rework", "rejected"].includes(declarado)) return declarado;
-  if (corpo.deadline_at) {
-    const prazo = Date.parse(corpo.deadline_at);
-    if (!Number.isNaN(prazo) && Date.now() > prazo) return "late";
-  }
-  return "on_time";
-}
-
+/** Comparacao de tamanho constante para nao vazar o segredo por tempo. */
 export function autorizaSegredo(req: Request, segredo: string | undefined): boolean {
   if (!segredo) return false;
   const enviado = req.headers.get("x-internal-secret") ?? "";
-  // Comparacao de tamanho constante para nao vazar o segredo por tempo.
   if (enviado.length !== segredo.length) return false;
   let diferente = 0;
   for (let i = 0; i < segredo.length; i++) {
@@ -90,11 +46,15 @@ export function autorizaSegredo(req: Request, segredo: string | undefined): bool
   return diferente === 0;
 }
 
-export interface Deps {
-  rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
-  verificarUsuario: (req: Request) => Promise<{ id: string }>;
-  ehGestor: (userId: string) => Promise<boolean>;
-  segredo: string | undefined;
+/** Status economico a partir do evento + resultado declarado pelo dono. */
+export function statusDaConclusao(corpo: { outcome?: string | null; deadline_at?: string | null }): string {
+  const declarado = (corpo.outcome ?? "").toLowerCase();
+  if (["on_time", "late", "rework", "rejected"].includes(declarado)) return declarado;
+  if (corpo.deadline_at) {
+    const prazo = Date.parse(corpo.deadline_at);
+    if (!Number.isNaN(prazo) && Date.now() > prazo) return "late";
+  }
+  return "on_time";
 }
 
 export function criarHandler(deps: Deps) {
@@ -111,44 +71,52 @@ export function criarHandler(deps: Deps) {
     if (autorizaSegredo(req, deps.segredo)) {
       origem = "servidor";
     } else {
+      let usuario: { id: string };
       try {
-        const usuario = await deps.verificarUsuario(req);
-        if (!(await deps.ehGestor(usuario.id))) {
-          return new Response(JSON.stringify({ error: "sem permissao" }), {
-            status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
-          });
-        }
-        origem = "painel";
+        usuario = await deps.verificarUsuario(req);
       } catch {
         return new Response(JSON.stringify({ error: "nao autenticado" }), {
           status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
+      if (!(await deps.ehGestor(usuario.id))) {
+        return new Response(JSON.stringify({ error: "sem permissao" }), {
+          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      origem = "painel";
     }
 
-    let corpo: Partial<EventoTarefa>;
+    const parsed = await parseJsonBody(req, TarefaEventoRequestSchema, { headers: corsHeaders });
+    if (!parsed.ok) return parsed.response;
+    const corpo = parsed.data as {
+      event: string;
+      system: string;
+      task_id: string;
+      title?: string;
+      description?: string | null;
+      assignee_email?: string | null;
+      assignee_user_id?: string | null;
+      deadline_at?: string | null;
+      xp_reward?: number | null;
+      coin_reward?: number | null;
+      outcome?: string | null;
+      metadata?: Record<string, unknown> | null;
+    };
+
     try {
-      corpo = await req.json();
-    } catch {
-      return new Response(JSON.stringify({ error: "json invalido" }), {
-        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const problema = validarEvento(corpo);
-    if (problema) {
-      return new Response(JSON.stringify({ error: problema }), {
-        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    try {
-      const sistema = corpo.system as string;
-      const tarefa = corpo.task_id as string;
+      const sistema = corpo.system;
+      const tarefa = corpo.task_id;
       const metadata = corpo.metadata ?? {};
 
       switch (corpo.event) {
         case "tarefa.criada": {
+          if (!corpo.title) {
+            return new Response(
+              JSON.stringify({ error: "title obrigatorio em tarefa.criada", code: "VALIDATION_ERROR" }),
+              { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+            );
+          }
           const { data, error } = await deps.rpc("registrar_tarefa_externa", {
             p_external_system: sistema,
             p_external_id: tarefa,
@@ -175,8 +143,6 @@ export function criarHandler(deps: Deps) {
           });
           if (error) return falha(error.message);
           const resultado = (data ?? {}) as Record<string, unknown>;
-          // Evento pontuado mas tarefa fora do sistema (nunca chegou tarefa.criada)
-          // nao pode sumir em silencio: registra sem credito.
           return ok({ event: corpo.event, origem, status, ...resultado });
         }
 
@@ -187,7 +153,7 @@ export function criarHandler(deps: Deps) {
             p_external_id: tarefa,
           });
           if (error) return falha(error.message);
-          return ok({ event: corpo.event, origem, ...(data as Record<string, unknown> ?? {}) });
+          return ok({ event: corpo.event, origem, ...((data ?? {}) as Record<string, unknown>) });
         }
 
         case "tarefa.atrasada": {
@@ -200,7 +166,7 @@ export function criarHandler(deps: Deps) {
         }
 
         default:
-          return new Response(JSON.stringify({ error: "evento nao tratado" }), {
+          return new Response(JSON.stringify({ error: "evento nao tratado", code: "VALIDATION_ERROR" }), {
             status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
           });
       }
