@@ -62950,8 +62950,13 @@
       {
         "args": "p_email text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.handle_new_user"
@@ -88511,6 +88516,12 @@
         "statements": 13,
         "statements_sha": "243867d976b7f702",
         "version": "20261289000000"
+      },
+      {
+        "name": "check_de_nome_do_perfil_sem_quebrar_cadastro",
+        "statements": 3,
+        "statements_sha": "38e32e8539b89f6c",
+        "version": "20261291000000"
       }
     ],
     "policies": [

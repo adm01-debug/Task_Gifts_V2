@@ -386,3 +386,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261286000000 | [motor_de_penalidades](migrations/20261286000000_motor_de_penalidades.sql) | 5 |
 | 20261287000000 | [penalidade_manual_pelo_gestor](migrations/20261287000000_penalidade_manual_pelo_gestor.sql) | 5 |
 | 20261289000000 | [desafios_semanais_avancam_no_servidor](migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql) | 13 |
+| 20261291000000 | [check_de_nome_do_perfil_sem_quebrar_cadastro](migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql) | 3 |

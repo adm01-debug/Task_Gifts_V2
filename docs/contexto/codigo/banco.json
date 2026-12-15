@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 382,
+ "migrations": 383,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -409,6 +409,7 @@
   "mark_mentorship_mission_part",
   "mission_period",
   "my_active_power_up",
+  "nome_de_perfil_a_partir_do_email",
   "notify_admins_of_monthly_report",
   "onboarding_step_rewards",
   "open_card_pack",

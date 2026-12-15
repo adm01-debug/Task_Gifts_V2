@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)",
    "chore(lint): troca teto global de warnings por baseline por arquivo (#900)",
    "chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)",
    "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)",
-   "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)",
-   "feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)"
+   "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

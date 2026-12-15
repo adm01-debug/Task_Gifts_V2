@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "26198d43035433d53204eba66013474ce13d6b87",
+  "sha": "831f20412e118b07f901e9b4a5bffef5709f6bbc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-14 21:24 UTC",
-  "files_total": 2352,
-  "code_files": 2211,
-  "code_lines": 371107
+  "generated_at": "2026-12-15 00:02 UTC",
+  "files_total": 2353,
+  "code_files": 2212,
+  "code_lines": 371201
  },
  "version": "1.3.2",
- "facts_hash": "0d85f4052880d81c",
+ "facts_hash": "78d21b0d33a1fa49",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 901,
    ".tsx": 861,
-   ".sql": 413,
+   ".sql": 414,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -27907,12 +27907,12 @@
    },
    "handle_new_user": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228180000_restaura_trigger_novo_usuario.sql",
+    "src": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.profiles (id, email, display_name) VALUES ( NEW.id, NEW.email, COALESCE(NEW.raw_user_meta_data ->> 'display_name', SPLIT_PART(NEW.email, '@', 1)) ) ON CONFLICT (id) DO NOTHING; RETURN NEW; END;",
+    "body": "DECLARE v_nome text; BEGIN v_nome := btrim(regexp_replace(coalesce(NEW.raw_user_meta_data ->> 'display_name', ''), '[[:cntrl:]]', '', 'g')); IF char_length(v_nome) < 2 THEN v_nome := public.nome_de_perfil_a_partir_do_email(NEW.email); ELSE v_nome := btrim(left(v_nome, 50)); END IF; INSERT INTO public.profiles (id, email, display_name) VALUES (NEW.id, NEW.email, v_nome) ON CONFLICT (id) DO NOTHING; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "profiles"
@@ -33911,6 +33911,19 @@
      "v_user"
     ]
    },
+   "nome_de_perfil_a_partir_do_email": {
+    "args": "p_email text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "with bruto as ( select btrim( regexp_replace( left(coalesce(nullif(split_part(coalesce(p_email, ''), '@', 1), ''), 'usuario'), 50), '[[:cntrl:]]', '', 'g' ) ) as valor ) select case when char_length(valor) >= 2 then valor else 'usuario' end from bruto;",
+    "raises": [],
+    "tables": [
+     "bruto"
+    ]
+   },
    "Args": {
     "args": "",
     "returns": "?",
@@ -39384,6 +39397,7 @@
    "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+   "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -62111,8 +62125,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 382,
-   "lines": 52660,
+   "files": 383,
+   "lines": 52754,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -128080,12 +128094,12 @@
    },
    "handle_new_user": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261228180000_restaura_trigger_novo_usuario.sql",
+    "src": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN INSERT INTO public.profiles (id, email, display_name) VALUES ( NEW.id, NEW.email, COALESCE(NEW.raw_user_meta_data ->> 'display_name', SPLIT_PART(NEW.email, '@', 1)) ) ON CONFLICT (id) DO NOTHING; RETURN NEW; END;",
+    "body": "DECLARE v_nome text; BEGIN v_nome := btrim(regexp_replace(coalesce(NEW.raw_user_meta_data ->> 'display_name', ''), '[[:cntrl:]]', '', 'g')); IF char_length(v_nome) < 2 THEN v_nome := public.nome_de_perfil_a_partir_do_email(NEW.email); ELSE v_nome := btrim(left(v_nome, 50)); END IF; INSERT INTO public.profiles (id, email, display_name) VALUES (NEW.id, NEW.email, v_nome) ON CONFLICT (id) DO NOTHING; RETURN NEW; END;",
     "raises": [],
     "tables": [
      "profiles"
@@ -134082,6 +134096,19 @@
     "tables": [
      "feedback_requests",
      "v_user"
+    ]
+   },
+   "nome_de_perfil_a_partir_do_email": {
+    "args": "p_email text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "with bruto as ( select btrim( regexp_replace( left(coalesce(nullif(split_part(coalesce(p_email, ''), '@', 1), ''), 'usuario'), 50), '[[:cntrl:]]', '', 'g' ) ) as valor ) select case when char_length(valor) >= 2 then valor else 'usuario' end from bruto;",
+    "raises": [],
+    "tables": [
+     "bruto"
     ]
    },
    "Args": {
@@ -206005,6 +206032,10 @@
    "lines": 245,
    "uses_service_role": true
   },
+  "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql": {
+   "path": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
+   "lines": 94
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -206122,10 +206153,19 @@
   }
  },
  "git": {
-  "sha": "26198d43035433d53204eba66013474ce13d6b87",
+  "sha": "831f20412e118b07f901e9b4a5bffef5709f6bbc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "831f204",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)",
+    "files": [
+     "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql"
+    ]
+   },
    {
     "sha": "26198d4",
     "date": "2026-12-14",
@@ -206599,15 +206639,6 @@
      "src/services/teamChallengesService.ts",
      "src/test/teamChallengesService.test.ts"
     ]
-   },
-   {
-    "sha": "d899f45",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(db-audit): remove pendencia de two_factor_sessions ja aplicada no banco (#865)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json"
-    ]
    }
   ],
   "hot_files": [
@@ -206633,10 +206664,6 @@
    ],
    [
     "src/components/admin/PositionsManager.tsx",
-    3
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
     3
    ],
    [
@@ -206689,6 +206716,10 @@
    ],
    [
     "src/components/ui/team-challenges.tsx",
+    2
+   ],
+   [
+    "src/pages/MinhasTarefas.tsx",
     2
    ]
   ]

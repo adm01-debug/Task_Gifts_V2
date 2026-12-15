@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26198d43035433d53204eba66013474ce13d6b87",
+  "commit": "831f20412e118b07f901e9b4a5bffef5709f6bbc",
   "branch": "main",
-  "data_commit": "2026-12-14T18:16:19-03:00",
+  "data_commit": "2026-12-14T20:58:39-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "831f204",
+    "data": "2026-12-14",
+    "assunto": "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)"
+   },
    {
     "sha": "26198d4",
     "data": "2026-12-14",
@@ -126,22 +131,17 @@
     "sha": "b5610ba",
     "data": "2026-12-13",
     "assunto": "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)"
-   },
-   {
-    "sha": "1bbf68f",
-    "data": "2026-12-13",
-    "assunto": "chore(cargos): vinculo so com cargo ativo e liga useActivePositions (#869)"
    }
   ],
-  "arquivos_mudados_7d": 787,
+  "arquivos_mudados_7d": 711,
   "pastas_mais_mudadas_30d": [
-   {
-    "pasta": "src/components/admin",
-    "mudancas": 123
-   },
    {
     "pasta": "src/components/ui",
     "mudancas": 116
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 111
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -160,12 +160,12 @@
     "mudancas": 32
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 31
-   },
-   {
     "pasta": "src/components/manager",
     "mudancas": 29
+   },
+   {
+    "pasta": "src/components/security",
+    "mudancas": 28
    },
    {
     "pasta": "src/test/unit-legado",
@@ -185,14 +185,14 @@
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 22
-   },
-   {
-    "pasta": "src/components/prediction",
-    "mudancas": 22
+    "mudancas": 20
    },
    {
     "pasta": "src/components/navigation",
+    "mudancas": 20
+   },
+   {
+    "pasta": "src/components/prediction",
     "mudancas": 20
    }
   ],
@@ -255,10 +255,6 @@
    },
    {
     "arquivo": "src/components/admin/PositionsManager.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Goals.tsx",
     "mudancas": 7
    },
    {
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/BIDashboard.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/Goals.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2339,
+  "arquivos_total": 2340,
   "arquivos_codigo": 1792,
   "linhas_codigo": 312547,
   "rotas": 95,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 22,
   "tabelas": 249,
-  "migrations": 382,
+  "migrations": 383,
   "cron_jobs": 45,
   "testes": 626,
   "workflows": 7,
