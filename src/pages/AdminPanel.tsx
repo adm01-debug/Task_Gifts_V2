@@ -80,6 +80,9 @@ const MensagensColaboradores = lazy(() => import("@/components/admin/MensagensCo
 const RBACDashboard = lazy(() => import("@/components/rbac").then((m) => ({ default: m.RBACDashboard })));
 // Aba carregada sob demanda: o JS de cada gerenciador só entra no
 // bundle quando o gestor abre a aba correspondente (etapa 129).
+// Aba carregada sob demanda: o JS de cada gerenciador s? entra no
+// bundle quando o gestor abre a aba correspondente (etapa 129).
+const TarefaPontuacaoManager = lazy(() => import("@/components/admin/TarefaPontuacaoManager").then((m) => ({ default: m.TarefaPontuacaoManager })));
 const PasswordResetApprovalPanel = lazy(() => import("@/components/admin/PasswordResetApprovalPanel").then((m) => ({ default: m.PasswordResetApprovalPanel })));
 import { useContadoresAdmin } from "@/hooks/useContadoresAdmin";
 import { useFuseSearch, SEARCH_PRESETS } from "@/hooks/useFuseSearch";
@@ -149,6 +152,7 @@ const ABAS_ADMIN = [
   "ip-whitelist",
   "notificacoes",
   "mensagens",
+  "tarefas",
   "rbac",
   "password-reset",
 ] as const;
@@ -275,6 +279,7 @@ function AdminPanelContent() {
             <TabsContent value="ip-whitelist"><Suspense fallback={<AbaCarregando />}><IpWhitelistManager /></Suspense></TabsContent>
             <TabsContent value="notificacoes"><Suspense fallback={<AbaCarregando />}><NotificationTemplatesAdmin /></Suspense></TabsContent>
             <TabsContent value="mensagens"><Suspense fallback={<AbaCarregando />}><MensagensColaboradores /></Suspense></TabsContent>
+            <TabsContent value="tarefas"><Suspense fallback={<AbaCarregando />}><TarefaPontuacaoManager /></Suspense></TabsContent>
             <TabsContent value="rbac"><Suspense fallback={<AbaCarregando />}><RBACDashboard /></Suspense></TabsContent>
             <TabsContent value="password-reset"><Suspense fallback={<AbaCarregando />}><PasswordResetApprovalPanel /></Suspense></TabsContent>
              </Tabs>

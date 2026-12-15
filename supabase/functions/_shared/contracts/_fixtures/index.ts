@@ -1,5 +1,5 @@
 import type { ContractFixtures } from "./types.ts";
-import { UUID_A, UUID_B } from "./types.ts";
+import { UUID_A, UUID_B, UUID_C } from "./types.ts";
 
 /**
  * Para funções SEM corpo (EmptyBodySchema): aceitam ausência/null/{}/objeto qualquer,
@@ -386,6 +386,165 @@ const FIXTURES: Record<string, ContractFixtures> = {
     notObject: [{ nome: "string", payload: "enviar", field: "(body)", code: "invalid_type" }],
   },
 
+  "tarefa-eventos": {
+    valid: [
+      {
+        nome: "tarefa criada pelo kit (abre a linha, nao pontua)",
+        payload: {
+          evento_id: UUID_A,
+          tipo: "tarefa.criada",
+          versao: 1,
+          origem: "promo-tarefas",
+          ocorrido_em: "2026-12-10T12:00:00-03:00",
+          ids: { tarefa_dono_id: UUID_B, dp_colaborador_id: UUID_C },
+          dados: {
+            sistema_dono: "promo-tarefas",
+            versao_dono: 1,
+            titulo: "Relatorio semanal",
+            tipo: "operacao",
+            origem: "regra",
+            prazo: "2026-12-20T18:00:00-03:00",
+          },
+        },
+      },
+      {
+        nome: "tarefa concluida no prazo",
+        payload: {
+          evento_id: UUID_B,
+          tipo: "tarefa.concluida",
+          ids: { tarefa_dono_id: UUID_A, dp_colaborador_id: UUID_C },
+          dados: {
+            sistema_dono: "promo-tarefas",
+            versao_dono: 5,
+            titulo: "Relatorio semanal",
+            tipo: "operacao",
+            origem: "atribuida",
+            concluida_em: "2026-12-19T16:00:00-03:00",
+            atraso_horas_uteis: 0,
+          },
+        },
+      },
+      {
+        nome: "aviso diario de atraso",
+        payload: {
+          evento_id: UUID_C,
+          tipo: "tarefa.atrasada",
+          ids: { tarefa_dono_id: UUID_A, dp_colaborador_id: UUID_C },
+          dados: {
+            sistema_dono: "promo-tarefas",
+            versao_dono: 6,
+            titulo: "Relatorio semanal",
+            tipo: "operacao",
+            origem: "regra",
+            prazo: "2026-12-18T18:00:00-03:00",
+            dia: "2026-12-21T00:00:00-03:00",
+            dias_uteis_atraso: 2,
+            atraso_horas_uteis: 8,
+          },
+        },
+      },
+      {
+        nome: "tarefa reaberta",
+        payload: {
+          evento_id: UUID_A,
+          tipo: "tarefa.reaberta",
+          ids: { tarefa_dono_id: UUID_B },
+          dados: {
+            sistema_dono: "promo-tarefas",
+            versao_dono: 7,
+            titulo: "Relatorio semanal",
+            tipo: "operacao",
+            origem: "atribuida",
+            status_anterior: "done",
+            reaberta_em: "2026-12-22T09:00:00-03:00",
+          },
+        },
+      },
+      {
+        nome: "tarefa cancelada",
+        payload: {
+          evento_id: UUID_A,
+          tipo: "tarefa.cancelada",
+          ids: { tarefa_dono_id: UUID_B },
+          dados: {
+            sistema_dono: "promo-tarefas",
+            versao_dono: 8,
+            titulo: "Relatorio semanal",
+            tipo: "operacao",
+            origem: "regra",
+            motivo_cancelamento: "pedido mudou",
+          },
+        },
+      },
+    ],
+    missing: [
+      {
+        nome: "sem tipo",
+        payload: { evento_id: UUID_A, ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "t", tipo: "x" } },
+        field: "tipo",
+        code: "invalid_type",
+      },
+      {
+        nome: "sem evento_id",
+        payload: { tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "t", tipo: "x" } },
+        field: "evento_id",
+        code: "invalid_type",
+      },
+      {
+        nome: "sem versao_dono nos dados",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", titulo: "t", tipo: "x" } },
+        field: "dados.versao_dono",
+        code: "invalid_type",
+      },
+    ],
+    wrongType: [
+      {
+        nome: "tipo fora do contrato",
+        payload: { evento_id: UUID_A, tipo: "tarefa.comentada", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "t", tipo: "x" } },
+        field: "tipo",
+        code: "invalid_enum_value",
+      },
+      {
+        nome: "ids.tarefa_dono_id nao e uuid",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: "T-1" }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "t", tipo: "x" } },
+        field: "ids.tarefa_dono_id",
+        code: "invalid_string",
+      },
+      {
+        nome: "versao_dono abaixo de 1",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 0, titulo: "t", tipo: "x" } },
+        field: "dados.versao_dono",
+        code: "too_small",
+      },
+      {
+        nome: "atraso negativo",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "t", tipo: "x", atraso_horas_uteis: -1 } },
+        field: "dados.atraso_horas_uteis",
+        code: "too_small",
+      },
+      {
+        nome: "campo desconhecido no envelope",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "t", tipo: "x" }, bitrix_id: 9 },
+        field: "(body)",
+        code: "unrecognized_keys",
+      },
+    ],
+    empty: [
+      {
+        nome: "sistema_dono vazio",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "   ", versao_dono: 1, titulo: "t", tipo: "x" } },
+        field: "dados.sistema_dono",
+        code: "too_small",
+      },
+      {
+        nome: "titulo vazio",
+        payload: { evento_id: UUID_A, tipo: "tarefa.concluida", ids: { tarefa_dono_id: UUID_B }, dados: { sistema_dono: "s", versao_dono: 1, titulo: "", tipo: "x" } },
+        field: "dados.titulo",
+        code: "too_small",
+      },
+    ],
+    notObject: [{ nome: "string", payload: "tarefa.concluida", field: "(body)", code: "invalid_type" }],
+  },
   "webhook-dispatcher": webhookDispatchFixtures,  "webhook-ping": webhookDispatchFixtures,
 };
 
