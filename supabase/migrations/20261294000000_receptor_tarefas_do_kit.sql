@@ -1012,17 +1012,23 @@ BEGIN
            AND g.revoked_at IS NULL;
 
         IF v_xp_pago > 0 OR v_coins_pago > 0 THEN
+          -- `quests_completed` foi incrementado 1x na conclusao; desfazer o
+          -- credito tem de desfazer o contador tambem, senao ele mente.
           UPDATE public.profiles pr
              SET xp = GREATEST(0, pr.xp - v_xp_pago),
                  coins = GREATEST(0, pr.coins - v_coins_pago),
+                 quests_completed = CASE WHEN v_xp_pago > 0
+                                         THEN GREATEST(0, pr.quests_completed - 1)
+                                         ELSE pr.quests_completed END,
                  updated_at = now()
            WHERE pr.id = v_user;
         END IF;
 
+        -- `amount` NAO vai a zero: a trilha tem de mostrar quanto foi pago e
+        -- depois desfeito; `revoked_at` e quem diz que nao vale mais.
         UPDATE public.economy_grants g
            SET revoked_at = now(),
-               revoke_reason = p_tipo || ' v' || v_versao,
-               amount = 0
+               revoke_reason = p_tipo || ' v' || v_versao
          WHERE g.user_id = v_user
            AND g.kind = 'external_task'
            AND g.source_id = v_task.id::text
@@ -1122,76 +1128,7 @@ $fn$;
 
 REVOKE ALL ON FUNCTION public.minhas_tarefas_externas() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.minhas_tarefas_externas() TO authenticated;-- ---------------------------------------------------------------------------
--- 5) Fila de saida do kit (RB-004) — o Task Gifts tambem publica
--- ---------------------------------------------------------------------------
--- Copia da secao 1-2 do modelo `sql/promo_eventos_modelo.sql` do kit
--- promo-tarefas 0.19.12 (o consumidor recebe o kit por `vendor-sync`; este
--- repositorio nao tem a arvore inteira porque nao usa a edge despachante —
--- quem entrega e a edge `eventos-despachante` do kit, instalada na PR de deploy).
-create table if not exists public.evento_destinos (
-  nome          text primary key,
-  url           text not null check (url ~ '^https?://'),
-  tipos         text[] not null default '{}',
-  segredo_env   text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'),
-  nome_chave    text not null default 'ativa' check (nome_chave ~ '^[a-z][a-z0-9_]*$'),
-  ativo         boolean not null default true,
-  max_tentativas int not null default 7 check (max_tentativas between 1 and 20),
-  criado_em     timestamptz not null default now()
-);
-alter table public.evento_destinos add column if not exists nome_chave text not null default 'ativa';
-alter table public.evento_destinos alter column max_tentativas set default 7;
-
-create table if not exists public.outbox (
-  evento_id    uuid primary key default gen_random_uuid(),
-  tipo         text not null check (tipo ~ '^[a-z0-9_]+(\.[a-z0-9_]+)+$'),
-  versao       int not null default 1,
-  origem       text not null,
-  ocorrido_em  timestamptz not null default now(),
-  ids          jsonb not null default '{}'::jsonb check (jsonb_typeof(ids) = 'object'),
-  dados        jsonb not null default '{}'::jsonb check (jsonb_typeof(dados) = 'object'),
-  chave_unica  text not null
-);
-create index if not exists outbox_tipo_idx on public.outbox (tipo, ocorrido_em);
-create unique index if not exists outbox_tipo_chave_idx on public.outbox (tipo, chave_unica);
-
-create table if not exists public.outbox_entregas (
-  evento_id            uuid not null references public.outbox(evento_id),
-  destino              text not null references public.evento_destinos(nome),
-  status               text not null default 'pendente'
-                       check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto')),
-  tentativas           int not null default 0,
-  proxima_tentativa_em timestamptz not null default now(),
-  reservado_em         timestamptz,
-  ultimo_erro          text,
-  entregue_em          timestamptz,
-  primary key (evento_id, destino)
-);
-create index if not exists outbox_entregas_vez_idx on public.outbox_entregas (proxima_tentativa_em)
-  where status in ('pendente', 'enviando', 'erro');
-
-create table if not exists public.evento_publicacao_falha (
-  id             bigserial primary key,
-  evento_id      uuid,
-  tipo           text not null,
-  chave_negocio  text,
-  origem         text,
-  motivo         text not null,
-  criado_em      timestamptz not null default now(),
-  republicado_em timestamptz
-);
-
-alter table public.evento_destinos enable row level security;
-alter table public.outbox enable row level security;
-alter table public.outbox_entregas enable row level security;
-alter table public.evento_publicacao_falha enable row level security;
-revoke all on public.evento_destinos, public.outbox, public.outbox_entregas,
-  public.evento_publicacao_falha from anon, authenticated;
-grant all on public.evento_destinos, public.outbox, public.outbox_entregas,
-  public.evento_publicacao_falha to service_role;
-grant usage on sequence public.evento_publicacao_falha_id_seq to service_role;
-
--- ---------------------------------------------------------------------------
--- 6) Concessoes das funcoes deste arquivo
+-- 5) Concessoes das funcoes deste arquivo
 -- ---------------------------------------------------------------------------
 DO $grants$
 BEGIN
@@ -1214,7 +1151,7 @@ END
 $grants$;
 
 -- ---------------------------------------------------------------------------
--- 7) O que MUDOU nesta revisao (para quem ja aplicou a versao anterior)
+-- 6) O que MUDOU nesta revisao (para quem ja aplicou a versao anterior)
 -- ---------------------------------------------------------------------------
 -- A primeira versao deste arquivo pontuava pela RPC `complete_external_task`
 -- com corpo plano e `x-internal-secret`. O veredito do coordenador (2026-12-15)
