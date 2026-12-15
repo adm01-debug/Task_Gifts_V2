@@ -13,6 +13,7 @@ const espiao = vi.hoisted(() => ({
   enviarParaColaborador: vi.fn(),
   enviarParaGrupo: vi.fn(),
   diagnosticar: vi.fn(),
+  listarColaboradoresDoDepartamento: vi.fn(),
 }));
 
 vi.mock("@/services/zappMensagensService", () => ({
@@ -97,6 +98,7 @@ function prepararAmbiente() {
 describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    espiao.listarColaboradoresDoDepartamento.mockResolvedValue(null);
     prepararAmbiente();
   });
 
@@ -120,7 +122,27 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
 
     await escolherNoSelect(await screen.findByRole("combobox", { name: "Colaborador" }), /Bruno/);
 
-    expect(await screen.findByText(/não tem telefone cadastrado/)).toBeTruthy();
+    expect(
+      await screen.findByText(/não tem telefone e o departamento dele não tem grupo de trabalho ativo/),
+    ).toBeTruthy();
+  });
+
+  it("diz para qual grupo vai o aviso do colaborador sem telefone", async () => {
+    espiao.listarColaboradoresDoDepartamento.mockResolvedValue([
+      {
+        usuario_id: "u2",
+        nome: "Bruno",
+        email: "bruno@promo.com",
+        telefone: null,
+        departamento: "Comercial",
+        grupo: "Comercial Brasil",
+      },
+    ]);
+    render(provedor(<MensagensColaboradores />));
+
+    await escolherNoSelect(await screen.findByRole("combobox", { name: "Colaborador" }), /Bruno/);
+
+    expect(await screen.findByText(/vai para o grupo "Comercial Brasil"/)).toBeTruthy();
   });
 
   it("envia ao grupo de trabalho escolhido", async () => {
