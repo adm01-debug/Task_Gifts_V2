@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 24
       },
       {
         "created_at": 1785958692086,
@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797355961421,
         "verify_jwt": "[REDACTED]",
-        "version": 28
+        "version": 32
       },
       {
         "created_at": 1785958694074,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 29
+        "version": 32
       },
       {
         "created_at": 1795376887800,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 75
+        "version": 78
       },
       {
         "created_at": 1785958695900,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 25
+        "version": 28
       },
       {
         "created_at": 1785958697631,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 25
+        "version": 28
       },
       {
         "created_at": 1794660083462,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 26
+        "version": 29
       },
       {
         "created_at": 1795376892642,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 113
+        "version": 116
       },
       {
         "created_at": 1795376894026,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 73
+        "version": 76
       },
       {
         "created_at": 1794660085774,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 26
+        "version": 29
       },
       {
         "created_at": 1795514302582,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 42
+        "version": 45
       },
       {
         "created_at": 1785958701509,
@@ -433,7 +433,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 24
       },
       {
         "created_at": 1785958703551,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 82
+        "version": 85
       },
       {
         "created_at": 1785958699480,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 78
+        "version": 81
       },
       {
         "created_at": 1785958705268,
@@ -469,7 +469,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 26
+        "version": 29
       },
       {
         "created_at": 1795373459835,
@@ -481,7 +481,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 73
+        "version": 76
       },
       {
         "created_at": 1794660101904,
@@ -493,7 +493,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 25
+        "version": 28
       },
       {
         "created_at": 1797348444443,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 5
+        "version": 8
       },
       {
         "created_at": 1794660104303,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 29
+        "version": 32
       },
       {
         "created_at": 1794660106179,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 24
+        "version": 27
       },
       {
         "created_at": 1794660109565,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 25
+        "version": 28
       },
       {
         "created_at": 1795376906295,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 74
+        "version": 77
       },
       {
         "created_at": 1795365661833,
@@ -565,31 +565,31 @@
         "status": "ACTIVE",
         "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 18
+        "version": 21
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Task_Gifts_V2/porta-zapp/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797349190235,
+        "updated_at": 1797358022283,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 23
       },
       {
         "created_at": 1797355501702,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/_worktrees/Task_Gifts_V2/porta-zapp/supabase/functions/zapp-mensagens-canal/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens-canal/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens-canal",
         "slug": "zapp-mensagens-canal",
         "status": "ACTIVE",
-        "updated_at": 1797355501702,
+        "updated_at": 1797355961421,
         "verify_jwt": "[REDACTED]",
-        "version": 2
+        "version": 6
       }
     ],
     "enabled": true,

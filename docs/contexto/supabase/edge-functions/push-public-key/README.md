@@ -4,7 +4,7 @@
 |---|---|
 | nome | push-public-key |
 | status | ACTIVE |
-| versão | 78 |
+| versão | 81 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts |
 | import_map |  |

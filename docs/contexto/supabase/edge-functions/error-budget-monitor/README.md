@@ -4,7 +4,7 @@
 |---|---|
 | nome | error-budget-monitor |
 | status | ACTIVE |
-| versão | 73 |
+| versão | 76 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts |
 | import_map |  |

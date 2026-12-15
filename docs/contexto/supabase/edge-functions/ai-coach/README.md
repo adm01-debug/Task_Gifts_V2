@@ -4,7 +4,7 @@
 |---|---|
 | nome | ai-coach |
 | status | ACTIVE |
-| versão | 28 |
+| versão | 32 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts |
 | import_map |  |

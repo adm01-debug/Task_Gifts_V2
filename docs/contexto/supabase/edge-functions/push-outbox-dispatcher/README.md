@@ -4,7 +4,7 @@
 |---|---|
 | nome | push-outbox-dispatcher |
 | status | ACTIVE |
-| versão | 82 |
+| versão | 85 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts |
 | import_map |  |
