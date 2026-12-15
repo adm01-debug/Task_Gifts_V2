@@ -169,6 +169,8 @@ export interface PedidoEnvio {
   canal: CanalZapp;
   texto: string;
   usuarioId?: string | null;
+  /** Id em `colaboradores_sem_conta` (quem ainda nao tem conta aqui). */
+  semContaId?: string | null;
   grupoId?: string | null;
   destinoBruto?: string | null;
   solicitanteId?: string | null;
@@ -277,8 +279,60 @@ export async function enviarMensagem(
   let chaveGrupo: string | null = null;
   /** Aviso individual entregue pelo grupo do departamento (sem telefone). */
   let viaGrupo = false;
+  /** Preenchido quando o destino e' alguem sem conta no Task Gifts. */
+  let colaboradorSemContaId: string | null = null;
 
-  if (pedido.canal === "grupo") {
+  if (pedido.semContaId) {
+    // Quem ainda nao tem conta aqui nao aparece em `profiles`: vem da tabela de
+    // colaboradores do Departamento Pessoal. O proprio id identifica a pessoa,
+    // nao existe ambiguidade com perfil.
+    const semConta = await deps.repo.colaboradorSemContaPorId(pedido.semContaId);
+    if (!semConta || !semConta.ativo) {
+      return {
+        status: "falhou",
+        mensagemId: null,
+        destino: null,
+        erro: "Colaborador sem conta inexistente.",
+      };
+    }
+    colaboradorSemContaId = semConta.id;
+    destinoNome = semConta.nome;
+    const telefone = resolverDestino("contato", semConta.telefone_e164);
+    if (telefone) {
+      destinoFinal = telefone.destino;
+    } else if (!semConta.opt_out_grupo) {
+      const grupoDoDepto = await deps.repo.grupoDoDepartamento(semConta.departamento_id);
+      const chave = grupoDoDepto
+        ? resolverDestino("grupo", grupoDoDepto.jid)
+        : null;
+      if (grupoDoDepto && chave && grupoDoDepto.group_key) {
+        grupo = grupoDoDepto;
+        chaveGrupo = grupoDoDepto.group_key;
+        destinoFinal = chave.destino;
+        viaGrupo = true;
+      }
+    }
+
+    if (!destinoFinal) {
+      const motivo = semConta.opt_out_grupo
+        ? "Colaborador sem telefone e pediu para nao receber no grupo do departamento."
+        : "Colaborador sem telefone e departamento sem grupo de trabalho ativo no Zapp.";
+      await deps.repo.registrarMensagem({
+        canal: "contato",
+        destino: "-",
+        destino_nome: destinoNome,
+        texto,
+        grupo_id: null,
+        usuario_id: null,
+        colaborador_sem_conta_id: colaboradorSemContaId,
+        solicitante_id: pedido.solicitanteId ?? null,
+        notificacao_id: pedido.notificacaoId ?? null,
+        status: "sem_destino",
+        erro: motivo,
+      }).catch(() => null);
+      return { status: "sem_destino", mensagemId: null, destino: null, erro: motivo };
+    }
+  } else if (pedido.canal === "grupo") {
     grupo = pedido.grupoId ? await deps.repo.grupoPorId(pedido.grupoId) : null;
     if (!grupo || !grupo.ativo) {
       return {
@@ -381,6 +435,7 @@ export async function enviarMensagem(
     texto,
     grupo_id: grupo?.id ?? null,
     usuario_id: perfil?.id ?? null,
+    colaborador_sem_conta_id: colaboradorSemContaId,
     solicitante_id: pedido.solicitanteId ?? null,
     notificacao_id: pedido.notificacaoId ?? null,
     status: "pendente",
@@ -776,6 +831,22 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       }
       return null;
     },
+    async colaboradorSemContaPorId(id) {
+      const { data } = await client.from("colaboradores_sem_conta")
+        .select("id, nome, email, telefone_e164, departamento_id, opt_out_grupo, ativo")
+        .eq("id", id).maybeSingle();
+      return (data as ColaboradorSemConta | null) ?? null;
+    },
+    async grupoDoDepartamento(departamentoId) {
+      const { data } = await client.from("zapp_grupos_trabalho")
+        .select("id, nome, group_key, jid, ativo, departamento_id")
+        .eq("departamento_id", departamentoId)
+        .eq("ativo", true)
+        .order("nome")
+        .limit(1)
+        .maybeSingle();
+      return (data as Grupo | null) ?? null;
+    },
     async gruposAtivos() {
       const { data } = await client.from("zapp_grupos_trabalho")
         .select("id, nome, group_key, jid, ativo, departamento_id")
@@ -1004,6 +1075,9 @@ if (import.meta.main) {
           texto: String(corpo.texto ?? ""),
           usuarioId: typeof corpo.usuario_id === "string"
             ? corpo.usuario_id
+            : null,
+          semContaId: typeof corpo.sem_conta_id === "string"
+            ? corpo.sem_conta_id
             : null,
           grupoId: typeof corpo.grupo_id === "string" ? corpo.grupo_id : null,
           destinoBruto: typeof corpo.destino === "string"

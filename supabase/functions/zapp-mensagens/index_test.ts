@@ -8,6 +8,7 @@ import {
   verificarSecretInterno,
 } from "./index.ts";
 import type {
+  ColaboradorSemConta,
   Grupo,
   LinhaLog,
   NotificacaoPendente,
@@ -29,15 +30,22 @@ function stubRepo(opcoes: {
   notificacoes?: NotificacaoPendente[];
   /** Grupo do departamento do colaborador (sem telefone, e' o destino do aviso). */
   grupoDoColaborador?: Grupo | null;
+  /** Colaborador do DP que ainda nao tem conta no Task Gifts. */
+  colaboradoresSemConta?: ColaboradorSemConta[];
+  grupoDoDepartamento?: Grupo | null;
   registro?: Registro;
 }): Repositorio {
   const perfis = opcoes.perfis ?? [];
   const grupos = opcoes.grupos ?? [];
+  const semConta = opcoes.colaboradoresSemConta ?? [];
   let contador = 0;
   return {
     perfilPorId: (id) => Promise.resolve(perfis.find((p) => p.id === id) ?? null),
     grupoPorId: (id) => Promise.resolve(grupos.find((g) => g.id === id) ?? null),
     grupoDoColaborador: () => Promise.resolve(opcoes.grupoDoColaborador ?? null),
+    colaboradorSemContaPorId: (id) =>
+      Promise.resolve(semConta.find((c) => c.id === id) ?? null),
+    grupoDoDepartamento: () => Promise.resolve(opcoes.grupoDoDepartamento ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
       opcoes.registro?.linhas.push(linha);
@@ -534,6 +542,70 @@ Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", a
   assertEquals(corpo.audience, "group");
   assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
   assertEquals(corpo.recipients, undefined);
+});
+
+Deno.test("enviarMensagem: colaborador sem conta recebe no telefone do DP", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: "5511990001003" }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", semContaId: semConta.id },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.destino, "5511990001003");
+  assertEquals(resultado.viaGrupo, undefined);
+  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
+  assertEquals(registro.linhas[0].usuario_id, null);
+  assertEquals(registro.linhas[0].canal, "contato");
+});
+
+Deno.test("enviarMensagem: colaborador sem conta e sem telefone vai ao grupo do departamento", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", semContaId: semConta.id },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, true);
+  assertEquals(resultado.destino, grupoAtivo.jid);
+  assertEquals(registro.linhas[0].canal, "grupo");
+  assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
+});
+
+Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo nao recebe nada", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null, opt_out_grupo: true }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () => {
+      registro.chamadas.push({ url: "", init: {} });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", semContaId: semConta.id },
+  );
+  assertEquals(resultado.status, "sem_destino");
+  assertEquals(registro.chamadas.length, 0);
+  assertEquals(registro.linhas[0].status, "sem_destino");
+  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
 });
 
 Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento", async () => {
