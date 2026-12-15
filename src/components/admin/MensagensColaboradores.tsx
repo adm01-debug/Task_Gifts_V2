@@ -49,7 +49,7 @@ const ROTULO_STATUS: Record<StatusMensagemZapp, string> = {
   pendente: "Pendente",
   enviado: "Enviado",
   falhou: "Falhou",
-  sem_destino: "Sem telefone",
+  sem_destino: "Sem destino",
   zapp_indisponivel: "Zapp fora do ar",
 };
 
@@ -302,8 +302,9 @@ export function MensagensColaboradores() {
               {colaboradorSelecionado && !colaboradorSelecionado.phone && (
                 <p className="flex items-center gap-2 text-sm text-warning-strong">
                   <AlertTriangle className="h-4 w-4" />
-                  Este colaborador não tem telefone cadastrado — a mensagem fica
-                  registrada como "sem telefone" e não é entregue.
+                  Este colaborador não tem telefone cadastrado — o aviso vai para o
+                  grupo de trabalho do departamento dele. Sem grupo ativo, a mensagem
+                  fica registrada como "sem telefone" e não é entregue.
                 </p>
               )}
             </TabsContent>
@@ -362,6 +363,12 @@ export function MensagensColaboradores() {
             Enviar pelo Zapp
           </Button>
 
+          {ultimoResultado?.status === "enviado" && ultimoResultado.viaGrupo && (
+            <p className="text-sm text-muted-foreground">
+              O colaborador não tem telefone: o aviso saiu pelo grupo de trabalho do
+              departamento.
+            </p>
+          )}
           {ultimoResultado && ultimoResultado.status !== "enviado" && (
             <p className="text-sm text-destructive">
               {ultimoResultado.erro ?? ROTULO_STATUS[ultimoResultado.status]}
