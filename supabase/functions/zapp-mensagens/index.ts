@@ -434,7 +434,12 @@ export async function enviarMensagem(
 
     const resposta = await chamarEnvio(deps, corpo);
     if (!resposta.ok) {
-      const erro = erroDoZapp(resposta.status);
+      // O corpo explica a recusa ("nenhum destinatario resolvido", chave
+      // errada); sem ele o registro so dizia "400" e ninguem sabia a causa.
+      const detalhe = await resposta.text().catch(() => "");
+      const erro = `${erroDoZapp(resposta.status)}${
+        detalhe ? ` ${detalhe.replace(/\s+/g, " ").trim().slice(0, 200)}` : ""
+      }`.trim();
       if (mensagemId) {
         await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
           .catch(() => null);
@@ -845,7 +850,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
             linha.notificacao_id !== null && linha.status !== "enviado" &&
             (linha.created_at ?? "") <= desdeRepeticao
           )
-          .map((linha): string | null => linha.notificacao_id),
+          .map((linha): string => linha.notificacao_id as string),
       );
       const jaTentadas = new Set<string>(
         linhas

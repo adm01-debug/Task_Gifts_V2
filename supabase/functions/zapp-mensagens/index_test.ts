@@ -259,6 +259,28 @@ Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async ()
   assertEquals(registro.atualizacoes[0].patch.status, "falhou");
 });
 
+Deno.test("enviarMensagem: 400 do Zapp guarda o motivo da recusa", async () => {
+  // Producao (15/12/2026): 24 avisos ficaram so com "Zapp respondeu 400." e
+  // ninguem sabia qual era a recusa, o que travava a correcao.
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  const resultado = await enviarMensagem(
+    depsCom(
+      repo,
+      () => Promise.resolve(
+        new Response(JSON.stringify({ error: "nenhum destinatario resolvido" }), { status: 400 }),
+      ),
+    ),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.status, "falhou");
+  assertEquals(resultado.erro?.includes("nenhum destinatario resolvido"), true);
+  assertEquals(
+    String(registro.atualizacoes[0].patch.erro).includes("nenhum destinatario resolvido"),
+    true,
+  );
+});
+
 Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error_code", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
