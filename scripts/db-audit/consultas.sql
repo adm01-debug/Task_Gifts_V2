@@ -380,3 +380,24 @@ SELECT (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronames
    WHERE n.nspname = 'public' AND p.prokind = 'f'
      AND has_function_privilege('authenticated', p.oid, 'EXECUTE')) AS nomes_authenticated;
 
+-- nome: saude_do_zapp
+-- O aviso ao colaborador so existe de ponta a ponta se as tres pecas estiverem de pe: o job do pg_cron
+-- com execucao recente, a edge respondendo 2xx (net._http_response) e a linha em zapp_mensagens.
+-- `sem_destino` > 0 com telefone vazio em profiles e' a causa mais comum de o colaborador nao receber.
+SELECT
+  (SELECT max(d.start_time) FROM cron.job_run_details d
+    WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')) AS ultima_execucao_do_job,
+  (SELECT count(*) FROM cron.job_run_details d
+    WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')
+      AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,
+  (SELECT count(*) FROM public.zapp_mensagens) AS mensagens,
+  (SELECT string_agg(status || '=' || total, ' ' ORDER BY status) FROM
+    (SELECT status, count(*) AS total FROM public.zapp_mensagens GROUP BY status) s) AS por_status,
+  (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(phone, '')), '') IS NULL) AS perfis_sem_telefone,
+  (SELECT count(*) FROM public.notifications n
+    WHERE NOT EXISTS (SELECT 1 FROM public.zapp_mensagens m WHERE m.notificacao_id = n.id)) AS avisos_sem_mensagem,
+  (SELECT count(*) FROM net._http_response
+    WHERE created > now() - interval '1 hour'
+      AND content::text ILIKE '%zapp_mensagens%') AS respostas_da_api_sem_prova,
+  (SELECT string_agg(DISTINCT status_code::text, ' ') FROM net._http_response
+    WHERE created > now() - interval '1 hour') AS codigos_http_ultima_hora;
