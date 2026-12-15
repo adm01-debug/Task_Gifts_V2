@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 01:35 UTC
+
+- **edge functions** alterado (9): `ai-course-builder`, `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `webhook-health-monitor`
+
 ## 2026-12-15 00:04 UTC
 
 - **functions** alterado (1): `public.nome_de_perfil_a_partir_do_email(p_email text)`
