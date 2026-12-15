@@ -135,6 +135,12 @@ export interface Repositorio {
    * O aviso vai ao telefone dele; sem telefone, ao grupo do departamento.
    */
   colaboradorSemContaPorId: (id: string) => Promise<ColaboradorSemConta | null>;
+  /**
+   * De-para pelo e-mail: o aviso nasce ligado a conta (`notifications.user_id`),
+   * mas a pessoa pode nao ter telefone no perfil e o cadastro do Departamento
+   * Pessoal e' que tem o celular e o departamento.
+   */
+  colaboradorSemContaPorEmail: (email: string) => Promise<ColaboradorSemConta | null>;
   /** Grupo ativo do departamento, ja fora do opt-out do colaborador sem conta. */
   grupoDoDepartamento: (departamentoId: string) => Promise<Grupo | null>;
   gruposAtivos: () => Promise<Grupo[]>;
@@ -589,10 +595,20 @@ export async function notificarPendentes(
   for (const notificacao of pendentes) {
     const perfil = await deps.repo.perfilPorId(notificacao.user_id);
     if (!perfil) continue;
+    // A conta e' de teste; quem tem telefone e departamento e' o cadastro do
+    // Departamento Pessoal. Sem esse de-para o aviso so caia no grupo quando
+    // alguem lembrava de vincular `team_members` a mao.
+    const email = perfil.email?.trim().toLowerCase() ?? "";
+    const doDepartamento = email
+      ? await deps.repo.colaboradorSemContaPorEmail(email)
+      : null;
     const resultado = await enviarMensagem(deps, {
       canal: "contato",
       texto: textoDaNotificacao(notificacao.title, notificacao.message),
       usuarioId: perfil.id,
+      semContaId: doDepartamento && doDepartamento.ativo
+        ? doDepartamento.id
+        : undefined,
       notificacaoId: notificacao.id,
     });
     if (resultado.status === "enviado") enviadas++;
@@ -784,6 +800,7 @@ interface ConsultaDb extends PromiseLike<ResultadoDb> {
   eq: (coluna: string, valor: unknown) => ConsultaDb;
   gte: (coluna: string, valor: unknown) => ConsultaDb;
   in: (coluna: string, valores: readonly string[]) => ConsultaDb;
+  ilike: (coluna: string, padrao: string) => ConsultaDb;
   order: (coluna: string, opcoes?: { ascending?: boolean }) => ConsultaDb;
   limit: (quantidade: number) => ConsultaDb;
   select: (colunas: string) => ConsultaDb;
@@ -857,6 +874,14 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const { data } = await client.from("colaboradores_sem_conta")
         .select("id, nome, email, telefone_e164, departamento_id, opt_out_grupo, ativo")
         .eq("id", id).maybeSingle();
+      return (data as ColaboradorSemConta | null) ?? null;
+    },
+    async colaboradorSemContaPorEmail(email) {
+      const alvo = email.trim().toLowerCase();
+      if (!alvo) return null;
+      const { data } = await client.from("colaboradores_sem_conta")
+        .select("id, nome, email, telefone_e164, departamento_id, opt_out_grupo, ativo")
+        .ilike("email", alvo).maybeSingle();
       return (data as ColaboradorSemConta | null) ?? null;
     },
     async grupoDoDepartamento(departamentoId) {

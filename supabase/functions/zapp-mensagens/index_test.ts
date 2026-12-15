@@ -46,6 +46,12 @@ function stubRepo(opcoes: {
       Promise.resolve(opcoes.grupoDoColaborador ?? grupos.find((g) => g.ativo) ?? null),
     colaboradorSemContaPorId: (id) =>
       Promise.resolve(semConta.find((c) => c.id === id) ?? null),
+    colaboradorSemContaPorEmail: (email) => {
+      const alvo = email.trim().toLowerCase();
+      return Promise.resolve(
+        semConta.find((c) => c.email.toLowerCase() === alvo) ?? null,
+      );
+    },
     grupoDoDepartamento: () => Promise.resolve(opcoes.grupoDoDepartamento ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
@@ -375,6 +381,81 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
   const corpo = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(corpo.text, "*Meta batida*\n\n120% da meta.");
   assertEquals(registro.linhas.some((l) => l.notificacao_id === "n-1"), true);
+});
+
+Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP", async () => {
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const perfilDaMaria: Perfil = {
+    id: "perfil-3",
+    display_name: "Maria (conta)",
+    phone: null,
+    email: semConta.email,
+  };
+  const repo = stubRepo({
+    perfis: [perfilDaMaria],
+    colaboradoresSemConta: [{ ...semConta, nome: "Maria do DP", telefone_e164: "+5511990001001" }],
+    registro: semRegistro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-3", title: "Meta", message: "Aviso." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      semRegistro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  // A conta nao tem telefone; quem tem celular e' o cadastro do DP, achado pelo e-mail.
+  assertEquals(resumo.enviadas, 1);
+  assertEquals(semRegistro.linhas[0].canal, "contato");
+  assertEquals(semRegistro.linhas[0].destino, "5511990001001");
+  assertEquals(semRegistro.linhas[0].destino_nome, "Maria do DP");
+  const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
+  assertEquals(corpo.recipients, [{ phone: "5511990001001" }]);
+});
+
+Deno.test("notificarPendentes: conta sem telefone no DP cai no grupo do departamento", async () => {
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const perfilDaMaria: Perfil = {
+    id: "perfil-3",
+    display_name: "Maria (conta)",
+    phone: null,
+    email: semConta.email,
+  };
+  const repo = stubRepo({
+    perfis: [perfilDaMaria],
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
+    grupoDoDepartamento: grupoAtivo,
+    registro: semRegistro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-3", title: "Meta", message: "Aviso." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      semRegistro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 1);
+  assertEquals(semRegistro.linhas[0].canal, "grupo");
+  assertEquals(semRegistro.linhas[0].grupo_id, grupoAtivo.id);
+  const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+});
+
+Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    colaboradoresSemConta: [semConta],
+    registro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-2", title: "Aviso", message: "Sem cadastro." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 0);
+  assertEquals(resumo.semDestino, 1);
 });
 
 Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async () => {
