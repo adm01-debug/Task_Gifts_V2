@@ -3,6 +3,5 @@
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
-    "public.colaborador_grupo_suprimento": "Opt-out do aviso no grupo do departamento (Zapp). Criada em supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql; sai desta lista na mesma PR que aplica a migration (regra 8, PR #919)."
   }
 }
