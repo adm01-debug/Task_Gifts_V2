@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "158b3520a7b8bb74a99db8793a14a62a7d231e58",
+  "commit": "2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09",
   "branch": "main",
-  "data_commit": "2026-12-15T04:31:25-03:00",
+  "data_commit": "2026-12-15T04:39:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "2d3dc71",
+    "data": "2026-12-15",
+    "assunto": "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)"
+   },
    {
     "sha": "158b352",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "8cedcc1",
     "data": "2026-12-14",
     "assunto": "feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)"
-   },
-   {
-    "sha": "2c1e1ea",
-    "data": "2026-12-14",
-    "assunto": "feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)"
    }
   ],
-  "arquivos_mudados_7d": 726,
+  "arquivos_mudados_7d": 727,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -278,10 +278,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/GlobalSearch.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/routeChunks.ts",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/Shop.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/db-tests/README.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2351,
+  "arquivos_total": 2352,
   "arquivos_codigo": 1800,
   "linhas_codigo": 315267,
   "rotas": 95,
@@ -327,7 +327,7 @@
   "testes": 627,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 80
+  "docs_md": 81
  },
  "por_pasta": {
   "eslint.config.js": {

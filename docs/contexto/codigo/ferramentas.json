@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1768)",
    "SQL (417)",
-   "Markdown (80)",
+   "Markdown (81)",
    "JavaScript (28)",
    "JSON (17)",
    "YAML (9)",
@@ -467,6 +467,11 @@
    "arquivo": "docs/prod-readiness.md",
    "titulo": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
    "linhas": 199
+  },
+  {
+   "arquivo": "docs/zapp-aviso-colaboradores.md",
+   "titulo": "Aviso aos colaboradores pelo Zapp Web V2",
+   "linhas": 74
   }
  ],
  "docs_em_subpastas": [

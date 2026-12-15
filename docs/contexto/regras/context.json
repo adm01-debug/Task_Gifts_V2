@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "158b3520a7b8bb74a99db8793a14a62a7d231e58",
+  "sha": "2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 07:36 UTC",
-  "files_total": 2364,
+  "generated_at": "2026-12-15 08:33 UTC",
+  "files_total": 2365,
   "code_files": 2223,
   "code_lines": 374285
  },
@@ -207879,10 +207879,19 @@
   }
  },
  "git": {
-  "sha": "158b3520a7b8bb74a99db8793a14a62a7d231e58",
+  "sha": "2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "2d3dc71",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)",
+    "files": [
+     "docs/zapp-aviso-colaboradores.md"
+    ]
+   },
    {
     "sha": "158b352",
     "date": "2026-12-15",
@@ -208320,21 +208329,12 @@
      "src/pages/Goals.tsx",
      "src/test/ctaPrimarioComTokens.test.ts"
     ]
-   },
-   {
-    "sha": "8cf2901",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
-    8
+    7
    ],
    [
     "supabase/functions/zapp-mensagens/index.ts",
@@ -208397,6 +208397,10 @@
     2
    ],
    [
+    "docs/zapp-aviso-colaboradores.md",
+    1
+   ],
+   [
     ".env.example",
     1
    ],
@@ -208406,10 +208410,6 @@
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
-    1
-   ],
-   [
-    "src/pages/AdminPanel.tsx",
     1
    ]
   ]
