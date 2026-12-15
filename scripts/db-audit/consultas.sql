@@ -418,3 +418,20 @@ LEFT JOIN net._http_response r
 WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')
 ORDER BY d.start_time DESC
 LIMIT 10;
+
+-- nome: origem_dos_avisos
+-- `notificarPendentes` so chega a gravar em `zapp_mensagens` quando acha o perfil do destinatario:
+-- aviso cujo `notifications.user_id` nao existe em `profiles.user_id` e' pulado com `continue`, sem
+-- log e sem linha no historico. Esta consulta separa "ausencia de perfil" de "sem telefone/e-mail".
+SELECT
+  (SELECT count(*) FROM public.notifications) AS avisos_total,
+  (SELECT count(*) FROM public.notifications n JOIN public.profiles p ON p.user_id = n.user_id)
+    AS avisos_com_perfil,
+  (SELECT count(*) FROM public.profiles) AS perfis,
+  (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(email, '')), '') IS NULL)
+    AS perfis_sem_email,
+  (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(phone, '')), '') IS NOT NULL)
+    AS perfis_com_telefone,
+  (SELECT string_agg(CASE WHEN p.id IS NULL THEN 'sem_perfil' ELSE 'com_perfil' END, ' ' ORDER BY n.created_at DESC)
+     FROM (SELECT id, user_id, created_at FROM public.notifications ORDER BY created_at DESC LIMIT 20) n
+     LEFT JOIN public.profiles p ON p.user_id = n.user_id) AS ultimos_vinte;
