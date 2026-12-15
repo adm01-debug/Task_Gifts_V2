@@ -24,6 +24,8 @@ import { webhookHealthMonitorContract } from "./webhook-health-monitor.ts";
 import { webhookPingContract } from "./webhook-ping.ts";
 import { securityWeeklyDigestContract } from "./security-weekly-digest.ts";
 import { zappMensagensContract } from "./zapp-mensagens.ts";
+import { zappMensagensCanalContract } from "./zapp-mensagens-canal.ts";
+import { tarefaEventosContract } from "./tarefa-eventos.ts";
 
 export * from "./common.ts";
 export * from "./admin-alerts.ts";
@@ -49,6 +51,8 @@ export * from "./webhook-health-monitor.ts";
 export * from "./webhook-ping.ts";
 export * from "./security-weekly-digest.ts";
 export * from "./zapp-mensagens.ts";
+export * from "./zapp-mensagens-canal.ts";
+export * from "./tarefa-eventos.ts";
 
 export const CONTRACTS = {
   "admin-alerts": adminAlertsContract,
@@ -74,6 +78,8 @@ export const CONTRACTS = {
   "webhook-ping": webhookPingContract,
   "security-weekly-digest": securityWeeklyDigestContract,
   "zapp-mensagens": zappMensagensContract,
+  "zapp-mensagens-canal": zappMensagensCanalContract,
+  "tarefa-eventos": tarefaEventosContract,
 } as const satisfies Record<string, EdgeContract>;
 
 export type EdgeFunctionName = keyof typeof CONTRACTS;

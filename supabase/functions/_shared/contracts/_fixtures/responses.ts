@@ -5,7 +5,7 @@
 // O schema de resposta descreve o corpo, não o status: o `webhook-dispatcher` usa o MESMO corpo em
 // 200 e em 502 (`success: false` quando a entrega falhou), então as duas amostras são válidas aqui.
 // Nenhum destes testes executa o handler nem verifica status HTTP.
-import { UUID_A, UUID_B } from "./types.ts";
+import { UUID_A, UUID_B, UUID_C } from "./types.ts";
 
 export interface ResponseFixtures {
   /** Corpos que o handler realmente devolve em resposta de sucesso da função (devem passar). */
@@ -269,6 +269,52 @@ const RESPONSES: Record<string, ResponseFixtures> = {
   // grupo_salvar e grupo_excluir (200).
   // `falhou` (502), `sem_destino` (422) e `zapp_indisponivel` (503) NAO entram como validos:
   // o schema de resposta descreve corpo 2xx, e estas amostras provariam o contrario.
+  // tarefa-eventos/index.ts: criada (200), concluida (200), reaberta/cancelada (200).
+  "tarefa-eventos": {
+    valid: [
+      { nome: "tarefa criada abre a linha sem pontuar", payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.criada", tarefa_dono_id: UUID_B, versao_dono: 1, external_task_id: UUID_A, user_id: UUID_C, pontuou: false } },
+      {
+        nome: "tarefa concluida no prazo com bonus",
+        payload: {
+          ok: true,
+          aplicado: true,
+          motivo: "aplicado",
+          tipo: "tarefa.concluida",
+          tarefa_dono_id: UUID_A,
+          versao_dono: 5,
+          external_task_id: UUID_B,
+          user_id: UUID_C,
+          pontuou: true,
+          xp_earned: 55,
+          early_bonus: 5,
+          coins_earned: 25,
+          already: false,
+        },
+      },
+      {
+        nome: "reentrega do mesmo evento",
+        payload: { ok: true, aplicado: false, motivo: "repetido", tipo: "tarefa.concluida" },
+      },
+      {
+        nome: "entrega fora de ordem",
+        payload: { ok: true, aplicado: false, motivo: "fora_de_ordem", tipo: "tarefa.concluida", versao_dono: 4, versao_aplicada: 5 },
+      },
+      {
+        nome: "aviso de atraso descontou",
+        payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.atrasada", tarefa_dono_id: UUID_A, versao_dono: 6, xp_penalty: 40, late_hours: 4, is_late: true, dia: "2026-12-21", already: false },
+      },
+      {
+        nome: "tarefa reaberta desfazendo a pontuacao",
+        payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.reaberta", tarefa_dono_id: UUID_B, versao_dono: 7, desfez_pontuacao: true },
+      },
+    ],
+    invalid: [
+      { nome: "sem ok", payload: { aplicado: true, motivo: "aplicado", tipo: "tarefa.criada" } },
+      { nome: "motivo desconhecido", payload: { ok: true, aplicado: true, motivo: "duplicado", tipo: "tarefa.criada" } },
+      { nome: "xp negativo", payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.concluida", xp_earned: -5 } },
+      { nome: "ok falso em corpo 2xx", payload: { ok: false, aplicado: false, motivo: "repetido", tipo: "tarefa.criada" } },
+    ],
+  },
   "zapp-mensagens": {
     valid: [
       { nome: "mensagem enviada pelo Zapp", payload: { status: "enviado", mensagemId: UUID_A, destino: "5511999998888", erro: null } },
@@ -280,6 +326,45 @@ const RESPONSES: Record<string, ResponseFixtures> = {
       { nome: "status fora do enum", payload: { status: "queued", mensagemId: UUID_A, destino: "5511999998888", erro: null } },
       { nome: "sem status nem resumo do cron", payload: { mensagemId: UUID_A } },
       { nome: "contador negativo", payload: { tentadas: -1, enviadas: 0, semDestino: 0 } },
+    ],
+  },
+  // zapp-mensagens-canal/index.ts: `return jsonResponse({ ok, project, audience, delivered, failed,
+  // duplicate, instance_id, results }, 200)` depois do lote.
+  "zapp-mensagens-canal": {
+    valid: [
+      {
+        nome: "lote enviado a um colaborador",
+        payload: {
+          ok: true,
+          request_id: UUID_B,
+          project: "promo_gifts",
+          audience: "collaborator",
+          instance_id: "PRINCIPAL",
+          delivered: 1,
+          failed: 0,
+          duplicate: 0,
+          results: [{ ref: UUID_A, status: "sent", message_id: "3EB0ABC" }],
+        },
+      },
+      {
+        nome: "lote todo duplicado (ok false em 200)",
+        payload: {
+          ok: false,
+          request_id: UUID_B,
+          project: "promo_gifts",
+          audience: "group",
+          instance_id: null,
+          delivered: 0,
+          failed: 0,
+          duplicate: 1,
+          results: [{ ref: "comercial", status: "duplicate" }],
+        },
+      },
+    ],
+    invalid: [
+      { nome: "status fora do enum", payload: { ok: true, project: "p", audience: "group", delivered: 1, failed: 0, duplicate: 0, results: [{ ref: "x", status: "queued" }] } },
+      { nome: "contador negativo", payload: { ok: true, project: "p", audience: "group", delivered: -1, failed: 0, duplicate: 0, results: [] } },
+      { nome: "sem contadores", payload: { ok: true, project: "p", audience: "group", results: [] } },
     ],
   },
 };
