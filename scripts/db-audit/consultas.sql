@@ -480,4 +480,18 @@ SELECT j.jobid, j.jobname, j.schedule, j.active,
      WHERE d.jobid = j.jobid AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora
 FROM cron.job j
 WHERE j.jobname ILIKE '%zapp%' OR j.command ILIKE '%zapp-mensagens%'
-ORDER BY j.jobid
+ORDER BY j.jobid;
+
+-- nome: alcance_dos_colaboradores
+-- Diz, por perfil, se o aviso sai pelo WhatsApp ou morre no Zapp: telefone preenchido,
+-- e-mail que a porta `external-send-message` consegue entregar (exige `phone_e164`/`wa_jid`
+-- em `external_collaborators` do Zapp) e quantas mensagens ficaram presas no status.
+-- `canal=bloqueado` com `telefone=` nulo e' a causa medida do `HTTP 400` da porta.
+SELECT coalesce(p.full_name, p.nome, p.id::text) AS colaborador,
+  nullif(btrim(coalesce(p.phone, '')), '') AS telefone,
+  u.email,
+  (SELECT count(*) FROM public.zapp_mensagens m WHERE m.destino = u.email OR m.destino = nullif(btrim(coalesce(p.phone, '')), '')) AS mensagens_no_destino,
+  (SELECT string_agg(DISTINCT m.status, ',') FROM public.zapp_mensagens m WHERE m.destino = u.email) AS status_do_email
+FROM public.profiles p
+LEFT JOIN auth.users u ON u.id = p.id
+ORDER BY 1;
