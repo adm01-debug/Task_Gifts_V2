@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1785958692086,
@@ -323,21 +323,21 @@
         "name": "ai-course-builder",
         "slug": "ai-course-builder",
         "status": "ACTIVE",
-        "updated_at": 1797296237665,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1785958695900,
@@ -347,9 +347,9 @@
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785958697631,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1794660083462,
@@ -371,33 +371,33 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 109
+        "version": 110
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1794660085774,
@@ -407,21 +407,21 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1797331589470,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785958701509,
@@ -431,33 +431,33 @@
         "name": "push-device-revoked",
         "slug": "push-device-revoked",
         "status": "ACTIVE",
-        "updated_at": 1796739929264,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 17
+        "version": 18
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 78
+        "version": 79
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 74
+        "version": 75
       },
       {
         "created_at": 1785958705268,
@@ -467,21 +467,21 @@
         "name": "reward-approval-review",
         "slug": "reward-approval-review",
         "status": "ACTIVE",
-        "updated_at": 1797161650015,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1794660101904,
@@ -491,21 +491,21 @@
         "name": "send-campaign-push",
         "slug": "send-campaign-push",
         "status": "ACTIVE",
-        "updated_at": 1797155538235,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1797348444443,
-        "entrypoint_path": "file:///app/supabase/functions/tarefa-eventos/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 1
+        "version": 2
       },
       {
         "created_at": 1794660104303,
@@ -515,9 +515,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1794660106179,
@@ -527,9 +527,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1794660109565,
@@ -539,21 +539,21 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1795365661833,
@@ -563,21 +563,21 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1797311185691,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797348445335,
+        "updated_at": 1797349190235,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       }
     ],
     "enabled": true,
