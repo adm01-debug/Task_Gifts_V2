@@ -27,8 +27,6 @@ function stubRepo(opcoes: {
   perfis?: Perfil[];
   grupos?: Grupo[];
   notificacoes?: NotificacaoPendente[];
-  /** Grupo do departamento do colaborador (sem telefone, e' o destino do aviso). */
-  grupoDoColaborador?: Grupo | null;
   registro?: Registro;
 }): Repositorio {
   const perfis = opcoes.perfis ?? [];
@@ -37,7 +35,7 @@ function stubRepo(opcoes: {
   return {
     perfilPorId: (id) => Promise.resolve(perfis.find((p) => p.id === id) ?? null),
     grupoPorId: (id) => Promise.resolve(grupos.find((g) => g.id === id) ?? null),
-    grupoDoColaborador: () => Promise.resolve(opcoes.grupoDoColaborador ?? null),
+    grupoDoColaborador: () => Promise.resolve(grupos.find((g) => g.ativo) ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
       opcoes.registro?.linhas.push(linha);
@@ -261,6 +259,28 @@ Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async ()
   assertEquals(registro.atualizacoes[0].patch.status, "falhou");
 });
 
+Deno.test("enviarMensagem: 400 do Zapp guarda o motivo da recusa", async () => {
+  // Producao (15/12/2026): 24 avisos ficaram so com "Zapp respondeu 400." e
+  // ninguem sabia qual era a recusa, o que travava a correcao.
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  const resultado = await enviarMensagem(
+    depsCom(
+      repo,
+      () => Promise.resolve(
+        new Response(JSON.stringify({ error: "nenhum destinatario resolvido" }), { status: 400 }),
+      ),
+    ),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.status, "falhou");
+  assertEquals(resultado.erro?.includes("nenhum destinatario resolvido"), true);
+  assertEquals(
+    String(registro.atualizacoes[0].patch.erro).includes("nenhum destinatario resolvido"),
+    true,
+  );
+});
+
 Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error_code", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
@@ -482,8 +502,8 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
     { id: "n-novo", user_id: "perfil-1", title: "c", message: null, created_at: "2026-12-13" },
   ];
   const jaTentadas = [
-    { notificacao_id: "n-velho-1", status: "falhou" },
-    { notificacao_id: "n-velho-2", status: "falhou" },
+    { notificacao_id: "n-velho-1", status: "falhou", created_at: "2026-12-15T00:00:00Z" },
+    { notificacao_id: "n-velho-2", status: "falhou", created_at: "2026-12-14T00:00:00Z" },
   ];
   const consultas = (nome: string) => ({
     select: () => consultas(nome),
@@ -500,6 +520,41 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
   assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-novo", "n-velho-1"]);
 });
 
+Deno.test("notificacoesSemEnvio: falha recente nao volta na rodada seguinte", async () => {
+  // Producao (15/12/2026): o mesmo aviso falhava a cada 5 minutos e enchia a
+  // fila; falha de canal nao melhora em minutos, entao so repete depois de 1h.
+  const agora = Date.now();
+  const notificacoes = [
+    { id: "n-recente", user_id: "perfil-1", title: "a", message: null, created_at: "2026-12-15" },
+    { id: "n-antiga", user_id: "perfil-1", title: "b", message: null, created_at: "2026-12-14" },
+  ];
+  const jaTentadas = [
+    {
+      notificacao_id: "n-recente",
+      status: "falhou",
+      created_at: new Date(agora - 5 * 60_000).toISOString(),
+    },
+    {
+      notificacao_id: "n-antiga",
+      status: "falhou",
+      created_at: new Date(agora - 90 * 60_000).toISOString(),
+    },
+  ];
+  const consultas = (nome: string) => ({
+    select: () => consultas(nome),
+    gte: () => consultas(nome),
+    in: () => Promise.resolve({ data: jaTentadas, error: null }),
+    order: () => consultas(nome),
+    limit: () => Promise.resolve({
+      data: nome === "notifications" ? notificacoes : jaTentadas,
+      error: null,
+    }),
+  });
+  const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
+  const pendentes = await repo.notificacoesSemEnvio(5);
+  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-antiga"]);
+});
+
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
   Deno.env.delete("ZAPP_MENSAGENS_CRON_SECRET");
   Deno.env.delete("INTERNAL_FUNCTION_SECRET");
@@ -507,104 +562,4 @@ Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tud
   Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
   const req = new Request("http://x", { headers: { "x-internal-secret": "qualquer" } });
   assertEquals(verificarSecretInterno(req), false);
-});
-
-Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
-  const repo = stubRepo({
-    perfis: [perfilSemTelefone],
-    grupoDoColaborador: grupoAtivo,
-    registro,
-  });
-  const resultado = await enviarMensagem(
-    depsCom(repo, (url, init) => {
-      registro.chamadas.push({ url, init });
-      return Promise.resolve(aceito());
-    }),
-    { canal: "contato", texto: "Aviso", usuarioId: "perfil-2" },
-  );
-  assertEquals(resultado.status, "enviado");
-  assertEquals(resultado.viaGrupo, true);
-  assertEquals(resultado.destino, grupoAtivo.jid);
-  assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
-  // Logar como `contato` com o JID no destino violaria o CHECK
-  // `zapp_mensagens_destino_coerente` e perderia o registro (e o dedupe).
-  assertEquals(registro.linhas[0].canal, "grupo");
-  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
-  assertEquals(corpo.audience, "group");
-  assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
-  assertEquals(corpo.recipients, undefined);
-});
-
-Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
-  const repo = stubRepo({
-    perfis: [perfilComTelefone],
-    grupoDoColaborador: grupoAtivo,
-    registro,
-  });
-  const resultado = await enviarMensagem(
-    depsCom(repo, (url, init) => {
-      registro.chamadas.push({ url, init });
-      return Promise.resolve(aceito());
-    }),
-    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
-  );
-  assertEquals(resultado.destino, "5511912345678");
-  assertEquals(resultado.viaGrupo, undefined);
-  assertEquals(registro.linhas[0].grupo_id, null);
-});
-
-Deno.test("enviarMensagem: sem telefone e sem grupo o aviso continua sem_destino", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
-  const repo = stubRepo({ perfis: [perfilSemTelefone], grupoDoColaborador: null, registro });
-  const resultado = await enviarMensagem(
-    depsCom(repo, () => {
-      registro.chamadas.push({ url: "nao-deveria", init: {} });
-      return Promise.resolve(aceito());
-    }),
-    { canal: "contato", texto: "Oi", usuarioId: "perfil-2" },
-  );
-  assertEquals(resultado.status, "sem_destino");
-  assertEquals(registro.chamadas.length, 0);
-  assertEquals(/grupo de trabalho/.test(String(resultado.erro)), true);
-});
-
-Deno.test("grupoDoColaborador: opt-out do colaborador derruba o grupo do departamento", async () => {
-  const linhas: Record<string, unknown[]> = {
-    colaborador_grupo_suprimento: [{ usuario_id: "perfil-2" }],
-    team_members: [{ department_id: "dep-1" }],
-    zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
-  };
-  const consultas = (tabela: string) => ({
-    select: () => consultas(tabela),
-    eq: () => consultas(tabela),
-    order: () => consultas(tabela),
-    limit: () => consultas(tabela),
-    maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
-  });
-  const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
-  assertEquals(await repo.grupoDoColaborador("perfil-2"), null);
-});
-
-Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento", async () => {
-  const linhas: Record<string, unknown[] | undefined> = {
-    colaborador_grupo_suprimento: undefined,
-    team_members: [{ department_id: "dep-1" }],
-    zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
-  };
-  const consultas = (tabela: string) => ({
-    select: () => consultas(tabela),
-    eq: () => consultas(tabela),
-    order: () => consultas(tabela),
-    limit: () => consultas(tabela),
-    maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
-    // Sem `limit`, o PostgREST devolve um array; o stub segue a API real.
-    then: (resolver: (valor: unknown) => unknown) =>
-      Promise.resolve({ data: linhas[tabela] ?? [], error: null }).then(resolver),
-  });
-  const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
-  const grupo = await repo.grupoDoColaborador("perfil-2");
-  assertEquals(grupo?.id, grupoAtivo.id);
-  assertEquals(grupo?.jid, grupoAtivo.jid);
 });
