@@ -22,7 +22,8 @@
  *                         roda por cron com o secret interno
  *
  * Sem `EXTERNAL_SEND_SECRET`/`ZAPP_ENVIO_URL` a edge responde 503 e registra
- * `zapp_indisponivel` - nunca finge sucesso.
+ * `zapp_indisponivel` - nunca finge sucesso. Sem o segredo de cron do Zapp, o
+ * `ZAPP_ENVIO_TOKEN` cobre a mesma porta pelo `Authorization: Bearer`.
  */
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -119,6 +120,15 @@ export interface ZappDeps {
   envioUrl: string;
   /** `EXTERNAL_SEND_SECRET` do Zapp (header `x-cron-secret`). */
   envioSecret: string | null;
+  /** Token da porta do Zapp (header `Authorization: Bearer`). A porta aceita as duas
+   *  credenciais; o token cobre o caso em que o segredo de cron do Zapp nao esta
+   *  disponivel para este projeto. */
+  envioToken: string | null;
+}
+
+/** Ha credencial para falar com a porta do Zapp? Sem nenhuma, nunca se finge envio. */
+function temCredencialDeEnvio(deps: ZappDeps): boolean {
+  return Boolean(deps.envioSecret || deps.envioToken);
 }
 
 export interface PedidoEnvio {
@@ -160,18 +170,36 @@ function erroDoZapp(status: number): string {
  * Chama `external-send-message` com o corpo da acao. A porta fala JSON e exige
  * `x-cron-secret`; nao aceita autorizacao por sessao de usuario.
  */
-async function chamarEnvio(
+function chamarEnvio(
   deps: ZappDeps,
   corpo: Record<string, unknown>,
 ): Promise<Response> {
-  return await deps.fetcher(deps.envioUrl, {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (deps.envioSecret) headers["x-cron-secret"] = deps.envioSecret;
+  if (deps.envioToken) headers["Authorization"] = `Bearer ${deps.envioToken}`;
+  return deps.fetcher(deps.envioUrl, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-cron-secret": deps.envioSecret ?? "",
-    },
+    headers,
     body: JSON.stringify({ project: ZAPP_PROJETO, ...corpo }),
   });
+}
+
+/**
+ * O Zapp so entrega para e-mail que existe em `external_collaborators` do projeto:
+ * e-mail desconhecido volta "nenhum destinatario resolvido" (HTTP 400) e o aviso
+ * nunca chega. Cadastrar antes do envio e' idempotente (chave `project,email`), entao
+ * repetir a varredura do cron nao duplica colaborador nem mensagem.
+ */
+async function garantirColaboradorNoZapp(
+  deps: ZappDeps,
+  colaborador: { email: string; nome: string | null },
+): Promise<{ ok: boolean; status: number }> {
+  const resposta = await chamarEnvio(deps, {
+    action: "upsert_collaborator",
+    email: colaborador.email,
+    full_name: colaborador.nome,
+  });
+  return { ok: resposta.ok, status: resposta.status };
 }
 
 /** Status por destinatario devolvido por `external-send-message`. */
@@ -288,11 +316,11 @@ export async function enviarMensagem(
     status: "pendente",
   });
 
-  if (!deps.envioSecret) {
+  if (!temCredencialDeEnvio(deps)) {
     if (mensagemId) {
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "zapp_indisponivel",
-        erro: "EXTERNAL_SEND_SECRET ausente nesta edge.",
+        erro: "Integracao com o Zapp sem credencial nesta edge.",
       }).catch(() => null);
     }
     return {
@@ -316,6 +344,24 @@ export async function enviarMensagem(
       corpo.group_keys = [chaveGrupo];
     } else {
       corpo.recipients = [destino.includes("@") ? { email: destino } : { phone: destino }];
+      // O Zapp precisa conhecer o e-mail antes de entregar; sem isso a resposta e'
+      // 400 "nenhum destinatario resolvido" e o colaborador nunca recebe.
+      if (destino.includes("@")) {
+        const cadastro = await garantirColaboradorNoZapp(deps, {
+          email: destino,
+          nome: destinoNome,
+        });
+        if (!cadastro.ok) {
+          const erro = cadastro.status === 401 || cadastro.status === 403
+            ? erroDoZapp(cadastro.status)
+            : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status}).`;
+          if (mensagemId) {
+            await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
+              .catch(() => null);
+          }
+          return { status: "falhou", mensagemId, destino: destinoFinal, erro };
+        }
+      }
     }
 
     const resposta = await chamarEnvio(deps, corpo);
@@ -408,11 +454,11 @@ export async function notificarPendentes(
 }
 
 export async function diagnosticar(deps: ZappDeps): Promise<Response> {
-  if (!deps.envioSecret) {
+  if (!temCredencialDeEnvio(deps)) {
     return json(
       {
         ok: false,
-        motivo: "EXTERNAL_SEND_SECRET ausente nesta edge.",
+        motivo: "Integracao com o Zapp sem credencial nesta edge.",
         conexao: "desconhecida",
       },
       200,
@@ -490,7 +536,7 @@ export async function salvarGrupoNoZapp(
   if (!/^[0-9]{10,25}(-[0-9]{1,25})?@g\.us$/.test(grupo.jid.trim())) {
     return { ok: false, id: null, erro: "O JID do grupo deve terminar em @g.us." };
   }
-  if (!deps.envioSecret) {
+  if (!temCredencialDeEnvio(deps)) {
     return { ok: false, id: null, erro: "Integracao com o Zapp sem credencial." };
   }
   try {
@@ -531,7 +577,7 @@ export async function excluirGrupoNoZapp(
   if (!grupo) {
     return { ok: false, id: null, erro: "Grupo inexistente." };
   }
-  if (!deps.envioSecret) {
+  if (!temCredencialDeEnvio(deps)) {
     return { ok: false, id: null, erro: "Integracao com o Zapp sem credencial." };
   }
   try {
@@ -713,6 +759,9 @@ function depsDoAmbiente(): ZappDeps {
     fetcher: (url, init) => fetch(url, init),
     envioUrl: Deno.env.get("ZAPP_ENVIO_URL") ?? ZAPP_ENVIO_PADRAO,
     envioSecret: Deno.env.get("EXTERNAL_SEND_SECRET") ?? null,
+    // A porta do Zapp aceita `Authorization: Bearer` alem do `x-cron-secret`; e' o
+    // caminho quando o segredo de cron do Zapp nao esta disponivel para este projeto.
+    envioToken: Deno.env.get("ZAPP_ENVIO_TOKEN") ?? null,
   };
 }
 
