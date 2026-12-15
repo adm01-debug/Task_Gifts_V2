@@ -96030,6 +96030,20 @@
         "bypass_rls": false,
         "config": null,
         "conn_limit": -1,
+        "create_db": false,
+        "create_role": false,
+        "inherit": false,
+        "login": true,
+        "member_of": [
+          "postgres"
+        ],
+        "name": "cli_login_postgres",
+        "superuser": false
+      },
+      {
+        "bypass_rls": false,
+        "config": null,
+        "conn_limit": -1,
         "create_db": true,
         "create_role": true,
         "inherit": true,

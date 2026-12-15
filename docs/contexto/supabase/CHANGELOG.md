@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 15:17 UTC
+
+- **roles** adicionado (1): `cli_login_postgres`
+
 ## 2026-12-15 13:17 UTC
 
 - **config: storage_config** alterado (1): `storage_config`
