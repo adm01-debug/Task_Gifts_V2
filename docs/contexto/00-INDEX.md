@@ -1,6 +1,6 @@
 # CONTEXTO PARA AGENTES DE IA — ÍNDICE ÚNICO
 
-> Gerado automaticamente por indice.py · 2026-12-15 03:04 UTC · HEAD `42daca896a` · Não edite à mão.
+> Gerado automaticamente por indice.py · 2026-12-15 03:32 UTC · HEAD `42daca896a` · Não edite à mão.
 
 Um sistema, três fontes de verdade, três produtores independentes. **Leia este arquivo e vá direto à fonte certa.** Cada fato tem um dono: se duas fontes discordarem, vale o dono.
 
@@ -8,9 +8,9 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 
 | Preciso de… | Fonte (dona do fato) | Onde ler | Estado |
 |---|---|---|---|
-| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 4 min atrás |
-| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 3 min atrás |
-| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 2 min atrás |
+| Regras que não podem ser quebradas: RLS por operação, estados e transições, validações, fórmulas, prazos, erros de negócio, testes como especificação, inconsistências código×schema (NÃO VERIFICADO) e regras humanas (`manual/`) | **regras de negócio** | `docs/contexto/regras/07-REGRAS-DE-NEGOCIO.md` | ok · 32 min atrás |
+| Tabelas, colunas, RLS/políticas, funções, triggers, cron, storage, lints — **como está em produção agora** | **banco real** | `docs/contexto/supabase/README.md` | ok · 8 min atrás |
+| Rotas, telas, módulos, hooks, edge functions, grafo de dependências, testes, scripts, convenções | **código** | `docs/contexto/codigo/INDEX.md` | ok · 29 min atrás |
 
 ## Ordem de leitura antes de qualquer tarefa ou planejamento
 
@@ -56,6 +56,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/edge-functions/webhook-dispatcher/README.md`
 - `docs/contexto/supabase/edge-functions/webhook-health-monitor/README.md`
 - `docs/contexto/supabase/edge-functions/webhook-ping/README.md`
+- `docs/contexto/supabase/edge-functions/zapp-mensagens/README.md`
 - `docs/contexto/supabase/errors.md`
 - `docs/contexto/supabase/extensions.md`
 - `docs/contexto/supabase/foreign-servers.md`
@@ -107,8 +108,7 @@ Um sistema, três fontes de verdade, três produtores independentes. **Leia este
 - `docs/contexto/supabase/tables/public/bingo_marks.md`
 - `docs/contexto/supabase/tables/public/bitrix24_sync_mappings.md`
 - `docs/contexto/supabase/tables/public/bitrix24_tokens.md`
-- `docs/contexto/supabase/tables/public/bitrix24_webhook_logs.md`
-- … +224
+- … +225
 
 </details>
 

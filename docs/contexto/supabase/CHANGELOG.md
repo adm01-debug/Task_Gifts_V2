@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 03:23 UTC
+
+- **edge functions** adicionado (1): `zapp-mensagens`
+- **edge functions** alterado (18): `admin-alerts`, `ai-coach`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`
+
 ## 2026-12-15 03:01 UTC
 
 - **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.update_updated_at_column()`

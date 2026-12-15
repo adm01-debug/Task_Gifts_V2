@@ -4,9 +4,9 @@
 |---|---|
 | nome | passkey-auth |
 | status | ACTIVE |
-| versão | 31 |
+| versão | 32 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/passkey-auth/index.ts |
+| entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts |
 | import_map |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/passkey-auth |
 | fonte no repo | `supabase/functions/passkey-auth/` |

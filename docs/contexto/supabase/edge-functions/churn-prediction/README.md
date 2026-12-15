@@ -4,7 +4,7 @@
 |---|---|
 | nome | churn-prediction |
 | status | ACTIVE |
-| versão | 18 |
+| versão | 19 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
 | import_map |  |
