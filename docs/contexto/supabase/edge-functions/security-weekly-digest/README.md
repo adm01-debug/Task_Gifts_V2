@@ -4,7 +4,7 @@
 |---|---|
 | nome | security-weekly-digest |
 | status | ACTIVE |
-| versão | 70 |
+| versão | 73 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts |
 | import_map |  |

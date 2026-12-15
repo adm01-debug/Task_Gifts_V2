@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65c3041320` · branch `main` · 2026-12-15 17:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1a6ab608e` · branch `main` · 2026-12-15 17:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -276,7 +276,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 202 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 208 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -318,6 +318,12 @@
 - `supabase/functions/webhook-dispatcher/index.ts`
 - `supabase/functions/webhook-health-monitor/index.ts`
 - `supabase/functions/webhook-ping/index.ts`
+- `supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts`
+- `supabase/functions/zapp-mensagens-canal/evolution-types.ts`
+- `supabase/functions/zapp-mensagens-canal/index.ts`
+- `supabase/functions/zapp-mensagens-canal/rate-limit-log.ts`
+- `supabase/functions/zapp-mensagens-canal/request-policy.ts`
+- `supabase/functions/zapp-mensagens-canal/validation.ts`
 - `supabase/functions/zapp-mensagens/index.ts`
 - `supabase/functions/zapp-mensagens/index_test.ts`
 - `supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql`
@@ -422,13 +428,7 @@
 - `supabase/migrations/20260728183016_7700507e-bccb-4244-9fa4-6c9e79440974.sql`
 - `supabase/migrations/20260728183324_769cbcc5-0748-41f8-9c78-dc908102506d.sql`
 - `supabase/migrations/20260728184740_564ebe94-d47a-4232-be62-27ad31f48a94.sql`
-- `supabase/migrations/20260728185015_9aac76f7-fb94-4e9b-848e-5d496293c112.sql`
-- `supabase/migrations/20260728185119_d97a70b6-1771-41be-8175-29a5be5acd17.sql`
-- `supabase/migrations/20260728185632_10515b61-e01f-4ca0-a3e6-a13b8158d7de.sql`
-- `supabase/migrations/20260728204549_157d9c62-d7e3-462a-b546-bd93b8a2e0a0.sql`
-- `supabase/migrations/20260728205541_a9eda956-7c86-4797-a55a-f6b543975fc2.sql`
-- `supabase/migrations/20260728205741_a19b425a-9dbf-41f9-8a3c-efb2d4b41560.sql`
-- … +52 (lista completa em `context.json`)
+- … +58 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -777,6 +777,7 @@
 - `webhook-health-monitor`
 - `dispatch-critical-alert`
 - `zapp-mensagens`
+- `zapp-mensagens-canal`
 - `tarefa-eventos`
 
 ## Rotas protegidas no front

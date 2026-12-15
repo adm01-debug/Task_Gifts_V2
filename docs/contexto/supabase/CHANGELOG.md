@@ -2,11 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
-## 2026-12-15 17:22 UTC
+## 2026-12-15 17:28 UTC
 
 - **colunas** adicionado (4): `public.colaborador_grupo_suprimento.created_at`, `public.colaborador_grupo_suprimento.motivo`, `public.colaborador_grupo_suprimento.suprimido_por`, `public.colaborador_grupo_suprimento.usuario_id`
 - **colunas** alterado (1): `public.zapp_mensagens.grupo_id`
 - **constraints** adicionado (4): `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_motivo_tamanho`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_pkey`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_suprimido_por_fkey`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_usuario_id_fkey`
+- **edge functions** adicionado (1): `zapp-mensagens-canal`
+- **edge functions** alterado (24): `admin-alerts`, `ai-coach`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-device-revoked`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `send-campaign-push`, `tarefa-eventos`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`, `zapp-mensagens`
 - **functions** adicionado (3): `public.zapp_colaboradores_do_departamento()`, `public.zapp_destinos_do_colaborador(_usuario_id uuid)`, `public.zapp_grupo_do_colaborador(_usuario_id uuid)`
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
 - **grants** adicionado (2): `public.colaborador_grupo_suprimento:authenticated`, `public.colaborador_grupo_suprimento:service_role`

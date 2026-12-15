@@ -6550,7 +6550,8 @@
    "webhook-dispatcher",
    "webhook-health-monitor",
    "webhook-ping",
-   "zapp-mensagens"
+   "zapp-mensagens",
+   "zapp-mensagens-canal"
   ],
   "servicos": [
    "src/services/adminContadoresService.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65c30413208961f63823fee78834b6b498d7592a",
+  "commit": "f1a6ab608edb8362dde9dd7d9cbbf052c95ae347",
   "branch": "main",
-  "data_commit": "2026-12-15T14:02:03-03:00",
+  "data_commit": "2026-12-15T14:21:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "f1a6ab6",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)"
+   },
    {
     "sha": "65c3041",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "e34be31",
     "data": "2026-12-14",
     "assunto": "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)"
-   },
-   {
-    "sha": "46dfecc",
-    "data": "2026-12-14",
-    "assunto": "feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)"
    }
   ],
-  "arquivos_mudados_7d": 683,
+  "arquivos_mudados_7d": 712,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 71
+    "mudancas": 75
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -172,6 +172,10 @@
     "mudancas": 27
    },
    {
+    "pasta": "supabase/functions/zapp-mensagens-canal",
+    "mudancas": 27
+   },
+   {
     "pasta": "docs/estado/09-validacao-e-errata.md",
     "mudancas": 26
    },
@@ -189,10 +193,6 @@
    },
    {
     "pasta": "src/components/campaigns",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/components/navigation",
     "mudancas": 20
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2359,
-  "arquivos_codigo": 1806,
-  "linhas_codigo": 316475,
+  "arquivos_total": 2388,
+  "arquivos_codigo": 1834,
+  "linhas_codigo": 324006,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -320,14 +320,14 @@
   "modulos": 75,
   "componentes": 570,
   "hooks": 184,
-  "edge_functions": 24,
+  "edge_functions": 25,
   "tabelas": 256,
   "migrations": 387,
   "cron_jobs": 46,
   "testes": 628,
   "workflows": 7,
   "scripts": 51,
-  "docs_md": 81
+  "docs_md": 82
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -443,8 +443,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 89,
-   "linhas": 13328
+   "arquivos": 117,
+   "linhas": 20859
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -483,6 +483,10 @@
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1280
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
+   "linhas": 1269
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -537,6 +541,14 @@
    "linhas": 705
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+   "linhas": 691
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+   "linhas": 659
+  },
+  {
    "arquivo": "src/pages/TrailDetail.tsx",
    "linhas": 644
   },
@@ -555,27 +567,15 @@
   {
    "arquivo": "src/pages/Shop.tsx",
    "linhas": 606
-  },
-  {
-   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-   "linhas": 600
-  },
-  {
-   "arquivo": "src/services/highPotentialService.ts",
-   "linhas": 590
-  },
-  {
-   "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
-   "linhas": 579
   }
  ],
  "qualidade": {
   "any": 1476,
-  "console_log": 82,
+  "console_log": 88,
   "ts_ignore": 0,
   "eslint_disable": 0,
-  "todos": 2,
-  "arquivos_acima_500_linhas": 38
+  "todos": 5,
+  "arquivos_acima_500_linhas": 42
  },
  "todos": [
   {
@@ -583,6 +583,24 @@
    "linha": 30,
    "tipo": "TODO",
    "texto": "duelo da organização e revalidava as"
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+   "linha": 282,
+   "tipo": "TODO",
+   "texto": "not working\" no fonte — retornava vazio."
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
+   "linha": 370,
+   "tipo": "TODO",
+   "texto": "chamador em producao porque o cadastro nunca"
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+   "linha": 186,
+   "tipo": "TODO",
+   "texto": "binário conhecido ter sido descartado. Assinatura desconhecida devolve"
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -618,12 +636,26 @@
   ],
   "edges_orfas": [],
   "edges_chamadas_sem_pasta": [
+   "evolution-webhook",
    "external-send-message"
   ],
   "tabelas_sem_rls": [
    "lucky_wheel_prizes"
   ],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "avatars",
+   "contacts",
+   "external_channel_routing",
+   "external_collaborators",
+   "external_groups",
+   "external_message_log",
+   "external_project_keys",
+   "external_projects",
+   "message_reactions",
+   "messages",
+   "whatsapp_connections",
+   "whatsapp_groups"
+  ],
   "tabelas_com_drift_migration_vs_types": [
    "achievements",
    "economy_grants",
@@ -643,7 +675,11 @@
    "trail_modules",
    "user_two_factor"
   ],
-  "rpcs_sem_definicao": [],
+  "rpcs_sem_definicao": [
+   "consume_rate_limit",
+   "get_instance_token",
+   "resolve_network_policy"
+  ],
   "componentes_orfaos": [
    "src/components/ui/daily-challenges.tsx",
    "src/components/ui/micro-quest-card.tsx",
@@ -672,7 +708,7 @@
    "NODE_ENV",
    "RLS_TESTS_REQUIRED"
   ],
-  "ciclos_de_import": 4,
+  "ciclos_de_import": 5,
   "possiveis_segredos_no_codigo": []
  },
  "erros_do_gerador": []

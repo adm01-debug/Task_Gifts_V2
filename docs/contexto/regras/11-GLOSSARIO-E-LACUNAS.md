@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65c3041320` · branch `main` · 2026-12-15 17:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1a6ab608e` · branch `main` · 2026-12-15 17:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
 | `BidRejection` (TS) | invalid_amount \| below_minimum \| insufficient_coins |  | `src/lib/auctionEngine.ts` |
 | `ChallengeDifficulty` (TS) | sem-dados \| muito-facil \| equilibrado \| dificil \| critico |  | `src/lib/boardStats.ts` |
-| … +156 linhas — lista completa em `context.json` | | | |
+| … +166 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -341,6 +341,8 @@ _nenhum item encontrado_
 | status | valor `Offline` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `queued` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | status | valor `network_error` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
+| status | valor `unblock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts` |
+| status | valor `sending` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/zapp-mensagens-canal/index.ts`<br>`escreve:supabase/functions/zapp-mensagens-canal/index.ts` |
 | status | valor `Contabilizando` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `parsing` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `saving` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
@@ -359,13 +361,23 @@ _nenhum item encontrado_
 | status | valor `erro` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `playing` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
 | status | valor `result` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
+| coluna | coluna `is_active` usada no código não existe no schema de `profiles` |  |
+| coluna | coluna `user_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
-| tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs`<br>`supabase/functions/zapp-mensagens-canal/evolution-helpers.ts`<br>`supabase/functions/zapp-mensagens-canal/index.ts` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `emails` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `external_channel_routing` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| tabela | tabela `external_collaborators` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| tabela | tabela `external_groups` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| tabela | tabela `external_message_log` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| tabela | tabela `external_project_keys` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| tabela | tabela `external_projects` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
 | tabela | tabela `fantasma` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `fixture_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `ghost_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
+| tabela | tabela `message_reactions` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts` |
+| tabela | tabela `messages` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts`<br>`supabase/functions/zapp-mensagens-canal/index.ts` |
 | tabela | tabela `payments` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `runtime_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `so_teste` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
@@ -373,6 +385,8 @@ _nenhum item encontrado_
 | tabela | tabela `t1` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
+| tabela | tabela `whatsapp_connections` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts`<br>`supabase/functions/zapp-mensagens-canal/index.ts` |
+| tabela | tabela `whatsapp_groups` usada no código não existe nas migrations/types do repo | `supabase/functions/zapp-mensagens-canal/index.ts` |
 | rls | `attendance_records`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/attendanceService.ts` |
 | rls | `attendance_records`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/services/attendanceService.ts` |
 | rls | `attendance_streaks`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/attendanceService.ts` |
@@ -397,17 +411,22 @@ _nenhum item encontrado_
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `consume_rate_limit` chamada mas não definida nas migrations/types | `supabase/functions/zapp-mensagens-canal/validation.ts` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
+| rpc | RPC `get_instance_token` chamada mas não definida nas migrations/types | `supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts` |
 | rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `is_admin` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
+| rpc | RPC `resolve_network_policy` chamada mas não definida nas migrations/types | `supabase/functions/zapp-mensagens-canal/request-policy.ts` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/zapp-mensagens-canal/evolution-types.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/zapp-mensagens-canal/rate-limit-log.ts` |
 | segurança | função `increment_announcement_views` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260513182957_06fe3260-2448-4d8d-af2c-95782b57ef58.sql` |
 | segurança | função `cleanup_expired_idempotency_keys` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260520163657_25dfdf55-387e-4b6a-87a8-b1fb2491ce04.sql` |
 

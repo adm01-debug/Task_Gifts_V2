@@ -35,7 +35,7 @@
   ],
   "docs": [
    "(raiz) (15)",
-   "docs (5)",
+   "docs (6)",
    ".github (1)"
   ]
  },
@@ -46,7 +46,7 @@
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 18,
+ "barrels_index": 20,
  "extensao_componentes": [
   ".tsx (570)"
  ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)",
    "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)",
    "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)",
    "chore(deps): bump 37 dependencias em minor/patch (#918)",
-   "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)",
-   "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)"
+   "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

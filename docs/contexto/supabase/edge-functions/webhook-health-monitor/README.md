@@ -4,7 +4,7 @@
 |---|---|
 | nome | webhook-health-monitor |
 | status | ACTIVE |
-| versão | 71 |
+| versão | 74 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts |
 | import_map |  |

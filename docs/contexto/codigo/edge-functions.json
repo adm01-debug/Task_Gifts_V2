@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 24,
+ "total": 25,
  "verify_jwt_false": [
   "burn-rate-monitor",
   "dispatch-critical-alert",
@@ -13,7 +13,8 @@
   "security-weekly-digest",
   "tarefa-eventos",
   "webhook-health-monitor",
-  "zapp-mensagens"
+  "zapp-mensagens",
+  "zapp-mensagens-canal"
  ],
  "shared": [
   "supabase/functions/_shared/apiMetrics.ts",
@@ -58,6 +59,7 @@
   "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
   "supabase/functions/_shared/contracts/webhook-ping.ts",
   "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+  "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
   "supabase/functions/_shared/contracts/zapp-mensagens.ts",
   "supabase/functions/_shared/geoBlock.ts",
   "supabase/functions/_shared/geoBlock_test.ts",
@@ -1000,9 +1002,73 @@
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "zapp-mensagens-canal",
+   "entrada": "supabase/functions/zapp-mensagens-canal/index.ts",
+   "arquivos": 27,
+   "linhas": 7391,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "avatars",
+    "contacts",
+    "external_channel_routing",
+    "external_collaborators",
+    "external_groups",
+    "external_message_log",
+    "external_project_keys",
+    "external_projects",
+    "message_reactions",
+    "messages",
+    "profiles",
+    "whatsapp_connections",
+    "whatsapp_groups"
+   ],
+   "rpcs": [
+    "consume_rate_limit",
+    "get_instance_token",
+    "resolve_network_policy"
+   ],
+   "env": [
+    "EVOLUTION_API_FLAVOR",
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL",
+    "EVOLUTION_INSTANCE_NAME",
+    "EVOLUTION_INSTANCE_TOKEN",
+    "EXTERNAL_SEND_SECRET",
+    "MESSAGING_MEDIA_MAX_BYTES",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [
+    "avatars"
+   ],
+   "chama_edges": [
+    "evolution-webhook"
+   ],
+   "hosts_externos": [
+    "accounts.google.com",
+    "www.googleapis.com",
+    "www.zappweb.app.br",
+    "zapp-web-v2.vercel.app",
+    "zappweb.app.br"
+   ],
+   "usa_shared": [],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
   }
  ],
  "chamadas_sem_pasta": [
+  "evolution-webhook",
   "external-send-message"
  ]
 }

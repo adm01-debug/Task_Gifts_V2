@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65c30413208961f63823fee78834b6b498d7592a` (2026-12-15T14:02:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f1a6ab608edb8362dde9dd7d9cbbf052c95ae347` (2026-12-15T14:21:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1774), SQL (418), Markdown (81), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1802), SQL (418), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2359 |
-| arquivos_codigo | 1806 |
-| linhas_codigo | 316475 |
+| arquivos_total | 2388 |
+| arquivos_codigo | 1834 |
+| linhas_codigo | 324006 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -44,14 +44,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 75 |
 | componentes | 570 |
 | hooks | 184 |
-| edge_functions | 24 |
+| edge_functions | 25 |
 | tabelas | 256 |
 | migrations | 387 |
 | cron_jobs | 46 |
 | testes | 628 |
 | workflows | 7 |
 | scripts | 51 |
-| docs_md | 81 |
+| docs_md | 82 |
 
 ## Onde ficam as coisas
 - telas: src/pages (84), src/components (2)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db-tests (28), scripts/ci (7), scripts/db-audit (4)
-- docs: (raiz) (15), docs (5), .github (1)
+- docs: (raiz) (15), docs (6), .github (1)
 - nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (100%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -232,6 +232,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `webhook-health-monitor` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `webhook-ping` — tabelas: webhook_subscriptions; chamada por 2 arquivo(s) do front
 - `zapp-mensagens` (verify_jwt=false) — tabelas: notifications, profiles, user_roles, zapp_grupos_trabalho, zapp_mensagens; chamada por 1 arquivo(s) do front, por SQL/cron
+- `zapp-mensagens-canal` (verify_jwt=false) — tabelas: avatars, contacts, external_channel_routing, external_collaborators, external_groups, external_message_log, external_project_keys, external_projects, message_reactions, messages, profiles, whatsapp_connections, whatsapp_groups; chamada por 0 arquivo(s) do front
 
 ## Cron jobs (pg_cron / vercel)
 - `api-key-rotation-overdue-weekly` 0 9 * * 1 (20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql)
@@ -284,8 +285,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, api.resend.com, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, projeto.exemplo.com, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com
-- webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, tarefa-eventos, webhook-health-monitor, zapp-mensagens
-- env de integração (só nomes): CRON_SECRET, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, TAREFA_EVENTOS_WEBHOOK_SECRETS, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, ZAPP_ENVIO_TOKEN, ZAPP_MENSAGENS_CRON_SECRET
+- webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, tarefa-eventos, webhook-health-monitor, zapp-mensagens, zapp-mensagens-canal
+- env de integração (só nomes): CRON_SECRET, EVOLUTION_API_FLAVOR, EVOLUTION_API_KEY, EVOLUTION_API_URL, EVOLUTION_INSTANCE_NAME, EVOLUTION_INSTANCE_TOKEN, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_WEBHOOK_SECRETS, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, TAREFA_EVENTOS_WEBHOOK_SECRETS, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, ZAPP_ENVIO_TOKEN, ZAPP_MENSAGENS_CRON_SECRET
 
 ## Permissões / papéis
 - papéis no código: alert (27), status (23), admin (21), dialog (13), manager (12), user (11), button (8), alertdialog (6), progressbar (6), system (6), assistant (5), radiogroup (4), employee (3), listbox (3), mentor (3), menu (3), radio (3), tablist (3), tooltip (3), combobox (2), grid (2), group (2), slider (2), tab (2), Cargos (1), banner (1), checkbox (1), contentinfo (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menubar (1), menuitem (1), navigation (1), option (1), papel_fantasma (1), presentation (1), region (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), super_admin (1), textbox (1)
@@ -298,21 +299,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_ambiguos: 0
 - menu_sem_destino: 17 — ex.: Ações rápidas -> quick-actions, Acompanhe o progresso -> goal-progress, Bem-vindo ao Dashboard! 🎉 -> welcome
 - edges_orfas: 0
-- edges_chamadas_sem_pasta: 1 — ex.: external-send-message
+- edges_chamadas_sem_pasta: 2 — ex.: evolution-webhook, external-send-message
 - tabelas_sem_rls: 1 — ex.: lucky_wheel_prizes
-- tabelas_usadas_sem_definicao: 0
+- tabelas_usadas_sem_definicao: 12 — ex.: avatars, contacts, external_channel_routing
 - tabelas_com_drift_migration_vs_types: 17 — ex.: achievements, economy_grants, engagement_factors
-- rpcs_sem_definicao: 0
+- rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 4 — ex.: src/components/ui/daily-challenges.tsx, src/components/ui/micro-quest-card.tsx, src/components/ui/toast.tsx
 - componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonList, StatCard
 - scripts_orfaos: 8 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
-- ciclos_de_import: 4
+- ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15146 nós · 39891 arestas · 1115 comunidades · grafo do commit `65c30413`
-- comunidades maiores: button.tsx (406), lucide-react (403), cn (258), react (205), vitest (192), ref_node_fs (160), empty-state.tsx (143), client.ts (135), Mentoria.tsx (115), trackEventos.ts (114), @tanstack/react-query (111), contracts/index.ts (111)
+- 15603 nós · 40708 arestas · 1106 comunidades · grafo do commit `f1a6ab60`
+- comunidades maiores: card.tsx (351), button.tsx (292), vitest (254), react (247), cn (205), lucide-react (170), ref_node_fs (147), ManagerDashboard.tsx (144), client.ts (143), App.tsx (140), QuizAdmin.tsx (123), trackEventos.ts (121)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -399,12 +400,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Task_Gifts_V2 (81 linhas)
 - `docs/auditoria-rpc-2811.md` — Auditoria das RPCs do front contra o banco vivo (82 linhas)
 - `docs/incidente-migrate-helper.md` — Incidente: `migrate-helper` vaza credenciais administrativas (99 linhas)
+- `docs/porta-canal.md` — Porta `zapp-mensagens-canal` (15 linhas)
 - `docs/prod-readiness.md` — Prod Readiness — TaskGifts (Task_Gifts_V2) (199 linhas)
 - `docs/zapp-aviso-colaboradores.md` — Aviso aos colaboradores pelo Zapp Web V2 (74 linhas)
 - subpastas de docs/: docs/pendencias (22), docs/estado (12), docs/agentes (8), docs/ux (3), docs/contexto (2), docs/planos (2)
 
 
 ## Últimos commits
+- 2026-12-15 `f1a6ab6` fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)
 - 2026-12-15 `65c3041` chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)
 - 2026-12-15 `5abd705` feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)
 - 2026-12-15 `1a897a8` chore(deps): bump 37 dependencias em minor/patch (#918)
@@ -419,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `0f6e408` fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)
 - 2026-12-14 `42daca8` feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)
 - 2026-12-14 `7fbab59` feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)
-- 2026-12-14 `ef80b11` fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

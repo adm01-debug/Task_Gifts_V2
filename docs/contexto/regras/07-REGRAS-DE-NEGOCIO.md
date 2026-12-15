@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65c3041320` · branch `main` · 2026-12-15 17:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1a6ab608e` · branch `main` · 2026-12-15 17:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1189,6 +1189,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `competency_gap` | escreve, filtra | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
 | `type` | `decline` | compara, escreve | `src/components/duels/DuelCard.tsx`<br>`src/pages/Duels.tsx` |
 | `type` | `development_tip` | escreve | `src/services/notificationsService.ts`<br>`supabase/functions/competency-alerts/index.ts` |
+| `type` | `document` | compara | `supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts` |
 | `type` | `epic` | escreve | `src/components/CelebrationEffect.tsx`<br>`src/pages/Shop.tsx` |
 | `type` | `error` | compara | `src/components/GlobalMessageProvider.tsx`<br>`src/components/mobile/HapticWrapper.tsx`<br>`src/hooks/useFeedback.ts` |
 | `type` | `executive_report` | compara | `src/lib/notificationUrl.ts` |
@@ -1200,6 +1201,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `generic` | escreve | `src/components/security/SecurityAlertsPanel.tsx` |
 | `type` | `goal` | escreve | `src/services/autoChallengesService.ts` |
 | `type` | `http` | escreve | `src/lib/requestId.ts` |
+| `type` | `image` | escreve | `supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts` |
 | `type` | `inactive_users` | escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/admin-alerts/index.ts` |
 | `type` | `info` | compara, escreve | `src/components/GlobalMessageProvider.tsx`<br>`src/services/certificationsService.ts` |
 | `type` | `integer` | escreve | `supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/reward-approval-review/index.ts` |
@@ -1234,6 +1236,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `prediction_lock_overdue` | escreve | `src/lib/predictionWatchdog.ts` |
 | `type` | `prediction_settlement_overdue` | escreve | `src/lib/predictionWatchdog.ts` |
 | `type` | `proportional` | escreve | `src/components/campaigns/CreateCampaignDialog.tsx`<br>`src/services/salesCampaignsService.ts` |
+| `type` | `ptt` | escreve | `supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts` |
+| `type` | `ptv` | escreve | `supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts` |
 | `type` | `public-key` | escreve | `src/services/webauthnService.ts`<br>`supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/passkey-auth/index.ts` |
 | `type` | `quest` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx`<br>`src/services/notificationsService.ts` |
 | `type` | `quest_complete` | escreve | `src/services/questsService.ts` |
@@ -1264,7 +1268,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `tablet` | compara | `src/components/security/DevicesPanel.tsx` |
 | `type` | `task_score` | compara, escreve | `src/lib/warAutoHooks.ts` |
 | `type` | `team_split` | escreve | `src/components/campaigns/CreateCampaignDialog.tsx` |
-| `type` | `text` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/services/checkinsService.ts` |
+| `type` | `text` | compara, escreve | `src/components/PulseSurveyWidget.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/services/checkinsService.ts`<br>`supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts`<br>`supabase/functions/zapp-mensagens-canal/redact-pii.ts` |
 | `type` | `toggle` | compara, escreve | `src/components/accessibility/AccessibilitySettings.tsx` |
 | `type` | `trail` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx`<br>`src/components/search/searchUtils.ts` |
 | `type` | `trail_enrollment` | compara, escreve | `src/lib/warAutoHooks.ts` |
@@ -1323,12 +1327,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `delivered` | compara | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
 | `status` | `dismissed` | compara | `src/contexts/OnboardingTourContext.tsx`<br>`src/lib/progressoDoTour.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/admin/FeedbackCycleManager.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/components/admin/enps/ENPSSubComponents.tsx`<br>`src/components/auction/AuctionAdminForm.tsx`<br>`src/components/boss/BossBattleAdminDialog.tsx`<br>… +31 |
-| `status` | `duplicate` | compara, escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
+| `status` | `duplicate` | compara, escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/zapp-mensagens-canal/index.ts`<br>`supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
 | `status` | `enviado` | compara, escreve | `src/components/admin/MensagensColaboradores.tsx`<br>`supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `error` | escreve | `supabase/functions/_shared/sentry.ts` |
 | `status` | `expired` | compara, escreve, filtra | `src/lib/bossHistory.ts`<br>`src/services/bossBattleService.ts`<br>`src/services/certificationsService.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
 | `status` | `expiring_soon` | compara | `src/services/certificationsService.ts` |
-| `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +3 |
+| `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +4 |
 | `status` | `falhou` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
 | `status` | `finished` | compara, filtra | `src/pages/TournamentsPage.tsx`<br>`src/services/lightningQuizService.ts`<br>`src/services/memoryGameService.ts` |
 | `status` | `fulfilled` | compara | `src/hooks/useAdminUsers.utils.ts` |
@@ -1374,12 +1378,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `sealed` | compara, escreve | `src/components/cards/PackList.tsx`<br>`src/pages/CardAlbumPage.tsx`<br>`src/services/tradingCardsService.ts` |
 | `status` | `sem_destino` | compara, escreve | `src/components/admin/MensagensColaboradores.tsx`<br>`supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `sem_premio` | compara | `src/hooks/useCelebrations.ts` |
-| `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts`<br>`supabase/functions/zapp-mensagens/index.ts`<br>… +1 |
+| `status` | `sending` | compara, escreve | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts`<br>… +3 |
 | `status` | `settled` | compara | `src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/bossHistory.ts`<br>`src/lib/goalBetExposure.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetHistory.ts`<br>… +3 |
 | `status` | `skipped` | compara, escreve | `src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>`src/lib/pushOutbox.ts` |
 | `status` | `submitted` | escreve, filtra | `src/services/feedbackService.ts`<br>`src/services/highPotentialService.ts` |
 | `status` | `succeeded` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `today-pending` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
+| `status` | `unblock` | compara | `supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/lib/luckyWheelPayout.ts` |
 | `status` | `valid` | compara, escreve | `src/components/campaigns/CampaignImportDialog.tsx`<br>`src/lib/campaignImport.ts`<br>`src/services/campaignImportService.ts` |
 | `status` | `voided` | compara | `src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetExposure.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetHistory.ts`<br>`src/lib/goalBetPosition.ts`<br>… +2 |
@@ -1647,6 +1653,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | HTTP_METHODS | "GET", "POST" | `supabase/functions/_shared/contracts/common.ts` |
 | WEBHOOK_CONTRACT_VERSIONS | "v1", "v2" | `supabase/functions/_shared/contracts/webhook-dispatcher.ts` |
 | RiskLevel | low \| medium \| high \| critical | `supabase/functions/reward-approval-review/risk.ts` |
+| WebhookAuthFailureReason | missing_secret \| missing_audience \| missing_signature \| malformed_signature \| invalid_signature \| malformed_token \| jwks_unavailable \| unknown_kid \| bad_issuer \| bad_audience \| token_expired \| bad_email | `supabase/functions/zapp-mensagens-canal/hmac-validation.ts` |
+| OutboundKind | text \| image \| video \| audio \| document | `supabase/functions/zapp-mensagens-canal/index.ts` |
+| MULTIPLIX_ELIGIBILITY_VALUES | 'eligible', 'no_destination', 'suppressed', 'out_of_scope', 'media_pending', 'connection_unavailable', 'requires_template', | `supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts` |
+| SINGU_ELIGIBILITY_VALUES | 'apto', 'destino_invalido', 'fora_do_escopo' | `supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts` |
+| EligibilityReason | eligible \| missing_destination \| invalid_destination \| talkx_blacklist \| out_of_scope \| connection_unavailable \| media_pending \| requires_template | `supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts` |
+| ProviderErrorClass | transient \| permanent \| unknown | `supabase/functions/zapp-mensagens-canal/messaging/errors.ts` |
+| MessageKind | text \| image \| document \| audio \| ptt \| video | `supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts` |
+| Presence | composing \| recording | `supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts` |
+| MediaKind | image \| document \| audio \| video | `supabase/functions/zapp-mensagens-canal/messaging/media.ts` |
+| PrepareMediaFailureReason | invalid_url \| unreachable \| not_found \| access_denied \| too_large \| empty \| unsupported_type \| missing_file_name \| invalid_file_name \| signed_url_expired \| signed_url_failed | `supabase/functions/zapp-mensagens-canal/messaging/media.ts` |
 
 ## F. Validações de entrada
 
@@ -2019,6 +2035,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **WebhookHealthMonitorResponseSchema** (`supabase/functions/_shared/contracts/webhook-health-monitor.ts`, z.object):
   ```ts
   { checked: z.number().int().nonnegative(), degraded: z.number().int().nonnegative(), threshold_pct: z.number(), min_sample: z.number(), degraded_subscriptions: z.array( z.object({ id: z.string(), name: z.string(), success_rate_pct: z.number().nullable(), total: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), }) ), requestId: z.string(), }
+  ```
+- **ZappMensagensCanalRequestSchema** (`supabase/functions/_shared/contracts/zapp-mensagens-canal.ts`, z.object):
+  ```ts
+  { project: z.string().max(40).optional(), action: z.enum([ "send", "sync_collaborators", "upsert_group", "list", "upsert_project_key", ]), audience: z.enum(["collaborator", "group", "broadcast"]).optional(), message: z.string().max(4096).optional(), media: z.object({ url: z.string().max(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), collaborators: z.array(z.unknown()).optional(), groups: z.array(z.unknown()).optional(), group_keys: z.array(z.string().max(80)).optional(), request_id: z.string().max(80).optional(), }
+  ```
+- **ZappMensagensCanalResponseSchema** (`supabase/functions/_shared/contracts/zapp-mensagens-canal.ts`, z.object):
+  ```ts
+  { ok: z.boolean(), project: z.string(), audience: z.enum(["collaborator", "group", "broadcast"]), delivered: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), duplicate: z.number().int().nonnegative(), results: z.array(z.object({ ref: z.string().nullable(), status: z.enum(["sent", "failed", "duplicate", "skipped"]), }).passthrough()), }
   ```
 - **ZappMensagensRequestSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
   ```ts
@@ -2895,6 +2919,38 @@ _nenhum item encontrado_
   ```
   const hmac = createHmac('sha256', secret); hmac.update(payload); return 'sha256=' + hmac.digest('hex');
   ```
+- **shouldUpdateStatus(currentStatus: string | null, newStatus: string)** — `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts`
+  ```
+  if (!currentStatus) return true; if (newStatus === 'deleted' || newStatus === 'failed') return true; const currentPriority = STATUS_PRIORITY[currentStatus] ?? 0; const newPriority = STATUS_PRIORITY[newStatus] ?? 0; return newPriority > currentPriority;
+  ```
+- **invalidateConnectionCache(instance?: string)** — `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts`
+  ```
+  if (instance) { connectionCache.delete(instance); } else { connectionCache.clear(); }
+  ```
+- **generatePhoneVariants(phone: string)** — `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts`
+  ```
+  const clean = phone.replace(/\D/g, '').replace(/^\+/, ''); const variants = new Set<string>([clean, `+${clean}`, phone]); // Brazilian number handling (country code 55) if (clean.startsWith('55') && clean.length >= 12) { const ddd = clean.substring(2, 4); const rest = clean.substring(4); // If has 9th digit (9 digits after DDD = total 13 with country code) if (clean.length === 13 && rest.startsWith('9')) { // Add variant WITHOUT 9th digit const without9 = `55${ddd}${rest.substring(1)}`; variants …
+  ```
+- **validateRequest(req: Request)** — `supabase/functions/zapp-mensagens-canal/hmac-validation.ts`
+  ```
+  valid: boolean; payload: string | null; error?: string; signatureFound: boolean; signatureValid: boolean;
+  ```
+- **isSinguEligibility(token: string)** — `supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts`
+  ```
+  return Object.prototype.hasOwnProperty.call(SINGU_TO_ZAPP, token);
+  ```
+- **invalidBusinessHours(reason: string)** — `supabase/functions/zapp-mensagens-canal/talkx-window.ts`
+  ```
+  return { invalid: true, invalidReason: reason };
+  ```
+- **invalidDnd(reason: string)** — `supabase/functions/zapp-mensagens-canal/talkx-window.ts`
+  ```
+  return { start: "", end: "", sundays: false, holidays: [], invalid: true, invalidReason: reason };
+  ```
+- **eligibility(recipient: EligibilityRecipient | null | undefined, ctx?: EligibilityContext | null,)** — `supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts`
+  ```
+  const context = ctx ?? {}; const destination = typeof recipient?.destination === "string" ? recipient.destination.trim() : ""; // 1) Sem destino (ou marcado inválido): nada mais é avaliável. if (destination === "") { return { class: "no_destination", reason: "missing_destination" }; } if (context.destinationValid === false) { return { class: "no_destination", reason: "invalid_destination" }; } // 2) Opt-out (talkx_blacklist) — bloqueio duro, domina o transitório. if (isBlacklisted(destination, c …
+  ```
 
 ### G.4 Percentuais e multiplicadores no código
 
@@ -3437,7 +3493,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +40 linhas — lista completa em `context.json` | | |
+| … +69 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3613,6 +3669,9 @@ _nenhum item encontrado_
 | `const CHALLENGE_TTL_MS = 5 * 60 * 1000;` | `supabase/functions/passkey-auth/index.ts` |
 | `timeout: 60_000,` | `supabase/functions/passkey-auth/index.ts` |
 | `const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/security-weekly-digest/index.ts` |
+| `const TOKEN_CACHE_TTL_MS = 5 * 60 * 1000;` | `supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts` |
+| `const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;` | `supabase/functions/zapp-mensagens-canal/hmac-validation.ts` |
+| `const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;` | `supabase/functions/zapp-mensagens-canal/index.ts` |
 | `WHERE created_at < now() - interval '90 days';` | `supabase/migrations/20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql` |
 | `WHERE processed = true AND created_at < now() - interval '30 days';` | `supabase/migrations/20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql` |
 | `expires_at TIMESTAMP WITH TIME ZONE DEFAULT (now() + interval '7 days')` | `supabase/migrations/20260520163657_25dfdf55-387e-4b6a-87a8-b1fb2491ce04.sql` |
@@ -3747,6 +3806,8 @@ _nenhum item encontrado_
 | 5 | `supabase/functions/passkey-auth/index.ts` |
 | 500 | `supabase/functions/reward-approval-review/index.ts` |
 | 1 | `supabase/functions/security-weekly-digest/index.ts` |
+| 1 | `supabase/functions/zapp-mensagens-canal/evolution-helpers.ts` |
+| 1 | `supabase/functions/zapp-mensagens-canal/index.ts` |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -4052,7 +4113,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +272 linhas — lista completa em `context.json` | |
+| … +286 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4488,6 +4549,10 @@ _nenhum item encontrado_
 | `sendNotification` | `supabase/functions/push-device-revoked/index.ts` |
 | `sendNotification` | `supabase/functions/push-outbox-dispatcher/index.ts` |
 | `sendNotification` | `supabase/functions/send-campaign-push/index.ts` |
+| `sendWhatsAppAudio` | `supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts` |
+| `sendWhatsAppAudio` | `supabase/functions/zapp-mensagens-canal/evolution-send.ts` |
+| `sendWhatsAppAudio` | `supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts` |
+| `.add("link"` | `supabase/functions/zapp-mensagens-canal/messaging/personalize.ts` |
 | `notify_admins_of_monthly_report` | `supabase/migrations/20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql` |
 | `notify_admins_of_monthly_report` | `supabase/migrations/20260712222801_f2380764-d126-47be-b005-692d6449061f.sql` |
 | `notify_admins_of_monthly_report` | `supabase/migrations/20261228190000_revoga_execute_publico_anon_funcoes.sql` |
@@ -4797,4 +4862,4 @@ _nenhum item encontrado_
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
-| … +210 linhas — lista completa em `context.json` | |
+| … +313 linhas — lista completa em `context.json` | |

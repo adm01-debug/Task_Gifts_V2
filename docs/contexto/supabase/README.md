@@ -32,7 +32,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | filas pgmq | 0 |
 | migrations | 388 |
 | buckets | 2 |
-| edge functions | 24 |
+| edge functions | 25 |
 | webhooks | 0 |
 | lints ALTA | 6 |
 | lints total | 597 |

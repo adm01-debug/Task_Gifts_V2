@@ -7342,6 +7342,7 @@
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
    "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
    "supabase/functions/_shared/contracts/webhook-ping.ts",
+   "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
    "supabase/functions/_shared/contracts/zapp-mensagens.ts"
   ],
   "supabase/functions/_shared/contracts/passkey-auth.ts": [
@@ -7385,6 +7386,9 @@
   "supabase/functions/_shared/contracts/webhook-ping.ts": [
    "supabase/functions/_shared/contracts/common.ts",
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts"
+  ],
+  "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts": [
+   "supabase/functions/_shared/contracts/common.ts"
   ],
   "supabase/functions/_shared/contracts/zapp-mensagens.ts": [
    "supabase/functions/_shared/contracts/common.ts"
@@ -7541,6 +7545,76 @@
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts": [
+   "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+   "supabase/functions/zapp-mensagens-canal/media-egress.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/evolution-send.ts": [
+   "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/index.ts": [
+   "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/index.ts",
+   "supabase/functions/zapp-mensagens-canal/validation.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/media-egress.ts": [
+   "supabase/functions/zapp-mensagens-canal/ssrf.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts": [
+   "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/errors.ts": [
+   "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts": [
+   "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-send.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/index.ts": [
+   "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/phone.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/timing.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/types.ts",
+   "supabase/functions/zapp-mensagens-canal/secure-random.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/media.ts": [
+   "supabase/functions/zapp-mensagens-canal/ssrf.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts": [
+   "supabase/functions/zapp-mensagens-canal/talkx-window.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/phone.ts": [
+   "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/timing.ts": [
+   "supabase/functions/zapp-mensagens-canal/secure-random.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/messaging/types.ts": [
+   "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+   "supabase/functions/zapp-mensagens-canal/messaging/phone.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/request-policy.ts": [
+   "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+   "supabase/functions/zapp-mensagens-canal/validation.ts"
+  ],
+  "supabase/functions/zapp-mensagens-canal/validation.ts": [
+   "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+   "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+   "supabase/functions/zapp-mensagens-canal/redact-pii.ts",
+   "supabase/functions/zapp-mensagens-canal/request-policy.ts"
   ],
   "supabase/functions/zapp-mensagens/index.ts": [
    "supabase/functions/_shared/security.ts",

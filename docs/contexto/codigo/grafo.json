@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1180,
- "arestas": 5541,
+ "nos": 1208,
+ "arestas": 5583,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -141,11 +141,11 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 26
+   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "importado_por": 27
   },
   {
-   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 26
   },
   {
@@ -166,7 +166,7 @@
   }
  ],
  "ciclos": {
-  "total": 4,
+  "total": 5,
   "maiores": [
    {
     "tamanho": 79,
@@ -207,6 +207,13 @@
      "src/components/quiz/MillionaireHelpers.tsx",
      "src/components/quiz/MillionaireQuiz.tsx"
     ]
+   },
+   {
+    "tamanho": 2,
+    "arquivos": [
+     "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+     "supabase/functions/zapp-mensagens-canal/validation.ts"
+    ]
    }
   ]
  },
@@ -230,6 +237,7 @@
   "src/lib/warAutoHooks.ts",
   "src/utils/validators.ts",
   "supabase/functions/tarefa-eventos/index_test.ts",
+  "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
   "supabase/functions/zapp-mensagens/index_test.ts"
  ],
  "modulos_mais_acoplados": [

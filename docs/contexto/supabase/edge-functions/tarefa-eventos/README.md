@@ -4,7 +4,7 @@
 |---|---|
 | nome | tarefa-eventos |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 5 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts |
 | import_map |  |

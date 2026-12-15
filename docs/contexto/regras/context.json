@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65c30413208961f63823fee78834b6b498d7592a",
+  "sha": "f1a6ab608edb8362dde9dd7d9cbbf052c95ae347",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 17:23 UTC",
-  "files_total": 2372,
-  "code_files": 2230,
-  "code_lines": 376694
+  "generated_at": "2026-12-15 17:25 UTC",
+  "files_total": 2401,
+  "code_files": 2258,
+  "code_lines": 384225
  },
  "version": "1.3.2",
- "facts_hash": "776ba0e8830ccabd",
+ "facts_hash": "590a985c4d78d3fd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,7 +203,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 911,
+   ".ts": 939,
    ".tsx": 865,
    ".sql": 418,
    ".mjs": 28,
@@ -222,6 +222,7 @@
     "webhook-health-monitor",
     "dispatch-critical-alert",
     "zapp-mensagens",
+    "zapp-mensagens-canal",
     "tarefa-eventos"
    ],
    "auth": {}
@@ -57423,6 +57424,39 @@
     "idempotency": false
    },
    {
+    "name": "zapp-mensagens-canal",
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "contacts",
+     "external_channel_routing",
+     "external_collaborators",
+     "external_groups",
+     "external_message_log",
+     "external_project_keys",
+     "external_projects",
+     "message_reactions",
+     "messages",
+     "profiles",
+     "whatsapp_connections",
+     "whatsapp_groups"
+    ],
+    "env": [
+     "EVOLUTION_INSTANCE_NAME",
+     "EXTERNAL_SEND_SECRET"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "zapp-mensagens",
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "methods": [
@@ -62975,17 +63009,26 @@
   },
   {
    "module": "supabase/functions",
-   "files": 89,
-   "lines": 13328,
+   "files": 117,
+   "lines": 20859,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
     "attendance_streaks",
     "audit_logs",
+    "contacts",
+    "external_channel_routing",
+    "external_collaborators",
+    "external_groups",
+    "external_message_log",
+    "external_project_keys",
+    "external_projects",
     "ip_access_logs",
     "ip_whitelist",
     "kudos",
     "learning_trails",
+    "message_reactions",
+    "messages",
     "module_progress",
     "notifications",
     "profiles",
@@ -63013,6 +63056,8 @@
     "webhook_delivery_logs",
     "webhook_idempotency",
     "webhook_subscriptions",
+    "whatsapp_connections",
+    "whatsapp_groups",
     "zapp_grupos_trabalho",
     "zapp_mensagens"
    ],
@@ -63132,6 +63177,7 @@
     "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
     "supabase/functions/_shared/contracts/webhook-ping.ts",
     "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
     "supabase/functions/_shared/contracts/zapp-mensagens.ts",
     "supabase/functions/_shared/contracts/_fixtures/index.ts",
     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
@@ -63155,8 +63201,7 @@
     "supabase/functions/reward-approval-review/risk.ts",
     "supabase/functions/security-weekly-digest/index.ts",
     "supabase/functions/send-campaign-push/index.ts",
-    "supabase/functions/tarefa-eventos/index.ts",
-    "supabase/functions/tarefa-eventos/index_test.ts"
+    "supabase/functions/tarefa-eventos/index.ts"
    ]
   },
   {
@@ -63712,7 +63757,12 @@
    },
    "contacts": {
     "select": [
-     "scripts/ai-context/gerar.unit.mjs"
+     "scripts/ai-context/gerar.unit.mjs",
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ],
+    "update": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
     ]
    },
    "custom_quests": {
@@ -63916,6 +63966,51 @@
     ],
     "update": [
      "src/pages/ExecutiveMonthlyReport.tsx"
+    ]
+   },
+   "external_channel_routing": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   "external_collaborators": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   "external_groups": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   "external_message_log": {
+    "insert": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ],
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ],
+    "update": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   "external_project_keys": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ],
+    "upsert": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   "external_projects": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
     ]
    },
    "fantasma": {
@@ -64276,6 +64371,25 @@
      "src/services/mentorshipService.ts"
     ]
    },
+   "message_reactions": {
+    "delete": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+    ],
+    "upsert": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+    ]
+   },
+   "messages": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+    ],
+    "update": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+    ],
+    "insert": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
    "module_progress": {
     "select": [
      "src/services/competencyService.ts",
@@ -64587,6 +64701,7 @@
      "supabase/functions/passkey-auth/index.ts",
      "supabase/functions/reward-approval-review/index.ts",
      "supabase/functions/trail-recommendations/index.ts",
+     "supabase/functions/zapp-mensagens-canal/validation.ts",
      "supabase/functions/zapp-mensagens/index.ts"
     ],
     "update": [
@@ -65322,6 +65437,17 @@
      "src/services/weeklyChallengesService.ts"
     ]
    },
+   "whatsapp_connections": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   "whatsapp_groups": {
+    "select": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
    "zapp_grupos_trabalho": {
     "select": [
      "src/services/zappMensagensService.ts",
@@ -65621,6 +65747,14 @@
     "id",
     "is_active"
    ],
+   "contacts": [
+    "assigned_to",
+    "avatar_url",
+    "id",
+    "name",
+    "phone",
+    "whatsapp_connection_id"
+   ],
    "custom_quests": [
     "created_by",
     "difficulty",
@@ -65701,6 +65835,44 @@
    ],
    "executive_monthly_reports": [
     "id"
+   ],
+   "external_channel_routing": [
+    "audience",
+    "enabled",
+    "instance_id",
+    "project"
+   ],
+   "external_collaborators": [
+    "active",
+    "dp_colaborador_id",
+    "email",
+    "full_name",
+    "phone_e164",
+    "synced_at"
+   ],
+   "external_groups": [
+    "active",
+    "display_name",
+    "group_key",
+    "instance_id",
+    "project",
+    "wa_jid"
+   ],
+   "external_message_log": [
+    "created_at",
+    "id",
+    "project",
+    "recipient_ref",
+    "request_id",
+    "status"
+   ],
+   "external_project_keys": [
+    "api_key_hash",
+    "project"
+   ],
+   "external_projects": [
+    "ativo",
+    "slug"
    ],
    "feedback_cycles": [
     "id",
@@ -65911,6 +66083,16 @@
     "status",
     "target_id"
    ],
+   "message_reactions": [
+    "contact_id",
+    "message_id"
+   ],
+   "messages": [
+    "contact_id",
+    "external_id",
+    "id",
+    "whatsapp_connection_id"
+   ],
    "module_progress": [
     "completed_at",
     "id",
@@ -66072,6 +66254,7 @@
     "email",
     "hire_date",
     "id",
+    "is_active",
     "last_access_at",
     "level",
     "phone",
@@ -66080,6 +66263,7 @@
     "streak",
     "tour_completed",
     "updated_at",
+    "user_id",
     "xp"
    ],
    "profiles_public": [
@@ -66489,6 +66673,15 @@
    "weekly_challenges": [
     "status"
    ],
+   "whatsapp_connections": [
+    "id",
+    "instance_id",
+    "is_default"
+   ],
+   "whatsapp_groups": [
+    "group_id",
+    "id"
+   ],
    "zapp_grupos_trabalho": [
     "ativo",
     "departamento_id",
@@ -66566,7 +66759,26 @@
    "E2E_SUPABASE_URL": [
     "tests/e2e/_apoio/sessao.ts"
    ],
+   "EVOLUTION_API_FLAVOR": [
+    "supabase/functions/zapp-mensagens-canal/evolution-send.ts"
+   ],
+   "EVOLUTION_API_KEY": [
+    "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+   ],
+   "EVOLUTION_API_URL": [
+    "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+   ],
+   "EVOLUTION_INSTANCE_NAME": [
+    "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+    "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+    "supabase/functions/zapp-mensagens-canal/index.ts"
+   ],
+   "EVOLUTION_INSTANCE_TOKEN": [
+    "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+    "supabase/functions/zapp-mensagens-canal/evolution-send.ts"
+   ],
    "EXTERNAL_SEND_SECRET": [
+    "supabase/functions/zapp-mensagens-canal/index.ts",
     "supabase/functions/zapp-mensagens/index.ts"
    ],
    "FIXTURE_GRAPH_EXIT": [
@@ -66594,6 +66806,9 @@
    ],
    "MAINTENANCE_TEST_SECRET": [
     "scripts/maintenance/maintenance.unit.mjs"
+   ],
+   "MESSAGING_MEDIA_MAX_BYTES": [
+    "supabase/functions/zapp-mensagens-canal/messaging/media.ts"
    ],
    "MIGRATIONS_DIR": [
     "scripts/db-audit/apply-migrations.mjs",
@@ -66702,7 +66917,8 @@
    "SUPABASE_ANON_KEY": [
     "supabase/functions/_shared/security.ts",
     "supabase/functions/ai-course-builder/index.ts",
-    "supabase/functions/reward-approval-review/index.ts"
+    "supabase/functions/reward-approval-review/index.ts",
+    "supabase/functions/zapp-mensagens-canal/validation.ts"
    ],
    "SUPABASE_DB_URL": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -66712,6 +66928,9 @@
    ],
    "SUPABASE_PROJECT_REF": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "SUPABASE_PUBLISHABLE_KEY": [
+    "supabase/functions/zapp-mensagens-canal/validation.ts"
    ],
    "SUPABASE_SERVICE_ROLE_KEY": [
     "supabase/functions/_shared/apiMetrics.ts",
@@ -66738,6 +66957,7 @@
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/webhook-health-monitor/index.ts",
     "supabase/functions/webhook-ping/index.ts",
+    "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
     "supabase/functions/zapp-mensagens/index.ts"
    ],
    "SUPABASE_SNAPSHOT_PUBLICACAO": [
@@ -66769,6 +66989,8 @@
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/webhook-health-monitor/index.ts",
     "supabase/functions/webhook-ping/index.ts",
+    "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
     "supabase/functions/zapp-mensagens/index.ts"
    ],
    "TAREFA_EVENTOS_WEBHOOK_SECRETS": [
@@ -66872,6 +67094,9 @@
    ],
    "WEBHOOK_HEALTH_THRESHOLD": [
     "supabase/functions/webhook-health-monitor/index.ts"
+   ],
+   "WEBHOOK_SECRET": [
+    "supabase/functions/zapp-mensagens-canal/hmac-validation.ts"
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
@@ -67012,6 +67237,9 @@
    ],
    "complete_trail_module": [
     "src/services/trailsService.ts"
+   ],
+   "consume_rate_limit": [
+    "supabase/functions/zapp-mensagens-canal/validation.ts"
    ],
    "create_auction_draft": [
     "src/services/auctionService.ts"
@@ -67154,6 +67382,9 @@
    ],
    "get_incident_metrics": [
     "src/pages/IncidentMetrics.tsx"
+   ],
+   "get_instance_token": [
+    "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts"
    ],
    "get_leaderboard_api": [
     "src/test/rpcAccess.test.ts"
@@ -67426,6 +67657,9 @@
    "resolve_board_challenge": [
     "src/services/boardTrailService.ts"
    ],
+   "resolve_network_policy": [
+    "supabase/functions/zapp-mensagens-canal/request-policy.ts"
+   ],
    "respond_card_trade": [
     "src/services/tradingCardsService.ts"
    ],
@@ -67621,6 +67855,9 @@
    ]
   },
   "storage": {
+   "avatars": [
+    "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+   ],
    "course-uploads": [
     "supabase/functions/ai-course-builder/index.ts"
    ],
@@ -67705,6 +67942,14 @@
    {
     "file": "scripts/regras_negocio/generate.py",
     "count": 2
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+    "count": 1
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "count": 1
    }
   ],
   "cascade_chains": {
@@ -68044,16 +68289,26 @@
    "contacts",
    "dashboard_table",
    "emails",
+   "external_channel_routing",
+   "external_collaborators",
+   "external_groups",
+   "external_message_log",
+   "external_project_keys",
+   "external_projects",
    "fantasma",
    "fixture_table",
    "ghost_table",
+   "message_reactions",
+   "messages",
    "payments",
    "runtime_table",
    "so_teste",
    "t",
    "t1",
    "tools_runtime",
-   "tx"
+   "tx",
+   "whatsapp_connections",
+   "whatsapp_groups"
   ],
   "tables_only_in_schema": [
    "api_request_logs",
@@ -68119,7 +68374,16 @@
    "ux_flow_events",
    "webhook_delivery_stats_24h"
   ],
-  "columns_unknown": []
+  "columns_unknown": [
+   {
+    "table": "profiles",
+    "column": "is_active"
+   },
+   {
+    "table": "profiles",
+    "column": "user_id"
+   }
+  ]
  },
  "rules": {
   "validation_schemas": [
@@ -68881,6 +69145,22 @@
     "name": "WebhookHealthMonitorResponseSchema",
     "kind": "object",
     "body": "{ checked: z.number().int().nonnegative(), degraded: z.number().int().nonnegative(), threshold_pct: z.number(), min_sample: z.number(), degraded_subscriptions: z.array( z.object({ id: z.string(), name: z.string(), success_rate_pct: z.number().nullable(), total: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), }) ), requestId: z.string(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+    "name": "ZappMensagensCanalRequestSchema",
+    "kind": "object",
+    "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), message: z.string().max(4096).optional(), media: z.object({ url: z.string().max(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), collaborators: z.array(z.unknown()).optional(), groups: z.array(z.unknown()).optional(), group_keys: z.array(z.string().max(80)).optional(), request_id: z.string().max(80).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+    "name": "ZappMensagensCanalResponseSchema",
+    "kind": "object",
+    "body": "{ ok: z.boolean(), project: z.string(), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]), delivered: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), duplicate: z.number().int().nonnegative(), results: z.array(z.object({ ref: z.string().nullable(), status: z.enum([\"sent\", \"failed\", \"duplicate\", \"skipped\"]), }).passthrough()), }",
     "refines": [],
     "chain": []
    },
@@ -70651,6 +70931,56 @@
     "file": "supabase/functions/reward-approval-review/risk.ts",
     "name": "RiskLevel",
     "values": "low | medium | high | critical"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "name": "WebhookAuthFailureReason",
+    "values": "missing_secret | missing_audience | missing_signature | malformed_signature | invalid_signature | malformed_token | jwks_unavailable | unknown_kid | bad_issuer | bad_audience | token_expired | bad_email"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "OutboundKind",
+    "values": "text | image | video | audio | document"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "name": "MULTIPLIX_ELIGIBILITY_VALUES",
+    "values": "'eligible', 'no_destination', 'suppressed', 'out_of_scope', 'media_pending', 'connection_unavailable', 'requires_template',"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "name": "SINGU_ELIGIBILITY_VALUES",
+    "values": "'apto', 'destino_invalido', 'fora_do_escopo'"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+    "name": "EligibilityReason",
+    "values": "eligible | missing_destination | invalid_destination | talkx_blacklist | out_of_scope | connection_unavailable | media_pending | requires_template"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+    "name": "ProviderErrorClass",
+    "values": "transient | permanent | unknown"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "name": "MessageKind",
+    "values": "text | image | document | audio | ptt | video"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "name": "Presence",
+    "values": "composing | recording"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "name": "MediaKind",
+    "values": "image | document | audio | video"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "name": "PrepareMediaFailureReason",
+    "values": "invalid_url | unreachable | not_found | access_denied | too_large | empty | unsupported_type | missing_file_name | invalid_file_name | signed_url_expired | signed_url_failed"
    }
   ],
   "error_messages": [
@@ -72923,6 +73253,62 @@
     "msg": "email invalido"
    },
    {
+    "file": "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+    "msg": "Forbidden"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+    "msg": "Unauthorized"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "msg": "Falha ao resolver conexão da instância ${instance}: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "msg": "Unauthorized"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "msg": "rate_limit_log: SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausentes"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "msg": "${name} is not configured"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "invalid_payload"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "max_chars_exceeded"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "missing_file_name"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "missing_instance_token"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "missing_media_url"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "missing_text"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "msg": "unmapped_route"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+    "msg": "unknown_placeholder: ${unknownPlaceholder[0]}"
+   },
+   {
     "file": "supabase/migrations/20260712203400_c0990109-c9a3-4d2f-90e9-0a48ff66a5ed.sql",
     "msg": ",\n    headers := jsonb_build_object(\n      "
    },
@@ -75051,6 +75437,10 @@
     "text": "`zod` não expressa \"obrigatório apenas quando action=verify\" sem união"
    },
    {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+    "text": "A validação fina (destinatario, texto, midia) continua no handler da porta,"
+   },
+   {
     "file": "supabase/functions/_shared/contracts/_fixtures/types.ts",
     "text": "* Caso inválido: payload + campo que deve aparecer em `fields` (com código opcional). */"
    },
@@ -75249,6 +75639,414 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "text": "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+    "text": "* Sem imports e sem APIs de runtime (Deno/Node): é importável por `validation.ts`,"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+    "text": "por `schemas.ts` (que não pode importar `validation.ts` para continuar carregável"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+    "text": "Z020: origens localhost são aceitáveis apenas fora de produção."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+    "text": "* Regra agora: `x-cron-secret` (segredo DEDICADO do job no Vault, lido por RPC"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+    "text": "avatar da inbox), então não pode ser cron-only."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "text": "opcionais (footer/title de botões e listas): espaço passa na validação e não"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "text": "O GO exige name e address (400 \"name is required\"); no v2 eram opcionais e"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "text": "O GO rejeita footer vazio (\"footer is required\") — v2 tratava como opcional."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "text": "Idem para title (\"title is required\"): lista sem cabeçalho é válida no"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "text": "400 \"messageId is required\" em toda edição."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "text": "template/business/proxy/evoai/n8n — GO responde 404, falha explícita)."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "text": "tamanho + prefixo, nao validacao real de E.164/DDI — numeros internacionais"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "text": "order+limit(1): mesmo escopo do indice unico ux_messages_dedup"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "text": "o limit evita o maybeSingle estourar com duplicata concorrente."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+    "text": "* Mínimo que o resolvedor precisa do client (service_role). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+    "text": "Miss tem TTL curto: um token recém-gravado por create-connection não pode"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+    "text": "WhatsApp fora do ar (TRA-003). Regra:"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+    "text": "Tipo MINIMO do client admin usado pelos handlers da Evolution."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+    "text": "no encadeamento `eq/in/is/not/gte/like/match/filter/order/limit/single/"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "* HMAC Webhook Signature Validation"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "* Provides secure validation of webhook payloads using HMAC-SHA256."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "* WebhookSecurityService - Comprehensive webhook security validation."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "const validation = await security.validateRequest(req);"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "if (!validation.valid) {"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "const payload = validation.payload;"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "* @param secret - HMAC secret for signature validation"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "const validation = await validateWebhook(req);"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "if (!validation.valid) {"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "return new Response(validation.error, { status: 401 });"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "const payload = JSON.parse(validation.payload!);"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "* CONTRACT: none of these helpers ever throw, and their return value must"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "text": "inspect it (e.g. tests), but the boolean MUST NOT gate the response."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "text": "* Teto por chamada: acima disso o chamador deve paginar. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "text": "regra de token de conexao que a porta dos sistemas usa na edge"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "text": "completas, mesma regra do item 2) e `MEDIA_EGRESS_ALLOWED_HOSTS`"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "text": "permitido não pode empurrar o download para um destino bloqueado. O corpo é"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "text": "(whatsapp.net.evil.com) são rejeitados na validação de destino."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "text": "módulo. Aplicar a mesma regra que o repo já usa no vocabulário de IA: o"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "text": "Singu não pode virar `eligible` sem revisão: `eligible` é o ÚNICO valor que o"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "text": "* A normalização é `trim` + minúsculas (mesma regra do vocabulário de IA): a"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "text": "* Registro de negações de rate limit / política de rede em `public.rate_limit_logs`"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "text": "`enforceRateLimit` em `_shared/validation.ts`) — negavam sem deixar rastro, e"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "text": "* Tamanho máximo do `user_agent` gravado (coluna é TEXT; corta o excesso). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/redact-pii.ts",
+    "text": "IA-059 — credencial em log é vazamento com prazo de validade: quem lê o log"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/redact-pii.ts",
+    "text": "JSON (`\"token\":\"x\"`) e query (`token=x`) caem na mesma regra."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "- Cidade: mesma regra do país (header de infra confiável, `cf-ipcity`); ausente"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "* Cabeçalhos confiáveis que podem carregar a CIDADE do chamador (mesma regra do"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "* Tamanho máximo aceito para o nome de cidade (igual ao CHECK de city_whitelist). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "* País do chamador vindo apenas de header confiável, normalizado ISO alpha-2. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "o limite vira `null` (cidade ausente) — nunca um valor inventado."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "* Cidade do chamador vindo apenas de header confiável. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "nunca derivado de body controlado pelo cliente. Aceita apenas strings de"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "* `rpc` deve ser um client service_role (única role com EXECUTE na função);"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "text": "vaza regra/lista."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/secure-random.ts",
+    "text": "functions sao outros. Mantido minimo de proposito: so o que as functions"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/ssrf.ts",
+    "text": "* Fail-closed URL validation for Edge Functions that make outbound requests."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/ssrf.ts",
+    "text": "multicast and documentation addresses must never be fetched by the Edge."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "text": "days: number[] de 0 a 6, 0 = domingo }`. String JSON é aceita apenas como"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "text": "janela (não pode cair silenciosamente no default, que é o que acontecia antes"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "text": "\"outside_weekdays\"). Regra combinada com o cartão-irmão N-118"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Shared validation, security, and logging utilities for Edge Functions."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "Re-export HMAC validation utilities"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "chamada e não pode ser sobrescrito por ele. Com `...ctx` por último,"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Build CORS + security headers with origin validation */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "catalogo nao pode cair porque o contador de rate limit esta indisponivel). Mas"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Handle CORS preflight with origin validation */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Registra (fire-and-forget, best-effort) uma negação de rate limit (429) em"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "O limite atingido é determinístico (config), não uma contagem adivinhada."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Get required env var or throw */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Fallback de rate limit quando a RPC não tem regra p/ o endpoint (máximos atuais). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/validation.ts",
+    "text": "* Writer de negações de rate limit injetável p/ teste (padrão: `recordRateLimitDenial`). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+    "text": "(\"conexão caiu\" não pode esconder um opt-out permanente); e"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+    "text": "nunca bloquear envio antes de a regra ser ligada."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+    "text": "// Regras de negócio que o unit test trava:"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+    "text": "Entrada ilegível não inventa degrau: cai no primeiro (retry mínimo)."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "* Limite de caracteres por mensagem de texto do WhatsApp. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "* Limite de texto do WhatsApp. O GO aceita o texto e entrega; o teto é do"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "* Prazo CURTO da presença humanizada (ms). A presença é um indicador"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "\"digitando\", não um envio: não pode consumir o orçamento inteiro do"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "* Erro de validação do item (payload inválido, não falha de provedor). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "* Prazo curto da presença humanizada (ms). É um indicador \"digitando\", não um"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "envio: se o provedor não responde, a presença não pode segurar a mensagem —"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "este teto é só o limite SUPERIOR da etapa best-effort."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "* Sinal da presença: o do chamador (orçamento total) combinado com o prazo"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "prazo curto assim que a presença termina, sem deixar timer pendente."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "e nunca segura o envio além do prazo do chamador — o `AbortSignal` dele vai"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "O prazo do chamador pode ter vencido durante a presença (best-effort): ele"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "text": "com o sinal já abortado — e a mensagem não pode sair depois do cancelamento."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "2. TAMANHO — cabe no limite configurável? (default sensato de 16 MiB)."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "token JWT carrega um `exp`. Se ele expira ANTES do fim da janela de envio"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "chegam aqui vêm da storage do projeto ou do CDN da Evolution, e a validação"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "* Limite default de tamanho (16 MiB) — o teto prático de mídia enviada 1:1. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "* Tamanho máximo em bytes. Default: `MESSAGING_MEDIA_MAX_BYTES` ou 16 MiB. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "* Assinador do Storage, usado quando o arquivo é nosso e a URL expira. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "* URL que o envio deve usar (signed, com TTL amarrado ao envio). */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "Permissão de env ausente não pode derrubar a função: cai no default."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "* Decide a URL que o envio deve usar."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "text": "Sem assinador: signed URL vencida não pode seguir para o envio."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+    "text": "* Contato no dialeto Multiplix: apenas o nome da empresa. */"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+    "text": "mesmo motivo (um campo \"telefone\" não pode sequestrar {{telefone}})."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+    "text": "(achado do review: {{cargo}} com valor literal \"{{empresa}}\" não pode virar"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/timing.ts",
+    "text": "intervalo e a pausa \"digitando\") não pode divergir em silêncio entre os dois"
    },
    {
     "file": "supabase/migrations/20251231131217_c2ec197f-c709-4fd4-8202-2738c37dddf7.sql",
@@ -88336,6 +89134,151 @@
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "name": "JANELA_DAS_NOTIFICACOES_HORAS",
     "value": "24"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+    "name": "FALLBACK_ORIGIN",
+    "value": "'https://zapp-web-v2.vercel.app'"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "name": "CONNECTION_CACHE_TTL_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "name": "OIDC_LEEWAY_SECONDS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "name": "JWKS_CACHE_TTL_MS",
+    "value": "15"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "CATALOG_TTL_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "MAX_RECIPIENTS",
+    "value": "50"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "RETRY_SENDING_AFTER_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "RATE_LIMIT_POR_MINUTO",
+    "value": "600"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "MAX_MIRROR_ROWS",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "CHAVE_SISTEMA_BYTES",
+    "value": "32"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "name": "DP_SYSTEM",
+    "value": "\"departamento_pessoal\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "name": "DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES",
+    "value": "64"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "name": "SMALL_MEDIA_DOWNLOAD_MAX_BYTES",
+    "value": "8"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "name": "MEDIA_EGRESS_MAX_REDIRECTS",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+    "name": "DEFAULT_TIMEOUT_MS",
+    "value": "15000"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "name": "MULTIPLIX_ELIGIBILITY_FALLBACK",
+    "value": "'out_of_scope'"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "name": "USER_AGENT_MAX_LENGTH",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+    "name": "RATE_LIMIT_LOGS_TABLE",
+    "value": "\"rate_limit_logs\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+    "name": "MAX_CITY_LENGTH",
+    "value": "128"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "name": "DEFAULT_SCHEDULE_TIMEZONE",
+    "value": "\"America/Sao_Paulo\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "name": "DEFAULT_BUSINESS_HOURS_START",
+    "value": "\"08:00\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "name": "DEFAULT_BUSINESS_HOURS_END",
+    "value": "\"18:00\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+    "name": "MAX_ATTEMPTS",
+    "value": "4"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "name": "MAX_TEXT_CHARS",
+    "value": "65"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "name": "PRESENCE_TIMEOUT_MS",
+    "value": "2"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "name": "MEDIA_PENDING_ELIGIBILITY",
+    "value": "\"media_pending\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "name": "DEFAULT_MAX_MEDIA_BYTES",
+    "value": "16"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "name": "DEFAULT_MEDIA_TTL_SECONDS",
+    "value": "300"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+    "name": "DEFAULT_PROBE_BYTES",
+    "value": "512"
    }
   ],
   "transition_maps": [
@@ -94831,6 +95774,24 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    "field": "status",
+    "value": "queued",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/admin-alerts/index.ts",
     "field": "type",
     "value": "inactive_users",
@@ -95807,6 +96768,174 @@
     "field": "status",
     "value": "falhou",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "field": "type",
+    "value": "ptt",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "field": "type",
+    "value": "ptv",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "field": "status",
+    "value": "unblock",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "field": "status",
+    "value": "sending",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/redact-pii.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "field": "type",
+    "value": "image",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "field": "type",
+    "value": "document",
+    "kind": "compara"
    },
    {
     "file": "supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql",
@@ -96829,6 +97958,54 @@
     "name": "generateSignature",
     "params": "payload: string, secret: string",
     "body": "const hmac = createHmac('sha256', secret); hmac.update(payload); return 'sha256=' + hmac.digest('hex');"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "name": "shouldUpdateStatus",
+    "params": "currentStatus: string | null, newStatus: string",
+    "body": "if (!currentStatus) return true; if (newStatus === 'deleted' || newStatus === 'failed') return true; const currentPriority = STATUS_PRIORITY[currentStatus] ?? 0; const newPriority = STATUS_PRIORITY[newStatus] ?? 0; return newPriority > currentPriority;"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "name": "invalidateConnectionCache",
+    "params": "instance?: string",
+    "body": "if (instance) { connectionCache.delete(instance); } else { connectionCache.clear(); }"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "name": "generatePhoneVariants",
+    "params": "phone: string",
+    "body": "const clean = phone.replace(/\\D/g, '').replace(/^\\+/, ''); const variants = new Set<string>([clean, `+${clean}`, phone]); // Brazilian number handling (country code 55) if (clean.startsWith('55') && clean.length >= 12) { const ddd = clean.substring(2, 4); const rest = clean.substring(4); // If has 9th digit (9 digits after DDD = total 13 with country code) if (clean.length === 13 && rest.startsWith('9')) { // Add variant WITHOUT 9th digit const without9 = `55${ddd}${rest.substring(1)}`; variants …"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "name": "validateRequest",
+    "params": "req: Request",
+    "body": "valid: boolean; payload: string | null; error?: string; signatureFound: boolean; signatureValid: boolean;"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+    "name": "isSinguEligibility",
+    "params": "token: string",
+    "body": "return Object.prototype.hasOwnProperty.call(SINGU_TO_ZAPP, token);"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "name": "invalidBusinessHours",
+    "params": "reason: string",
+    "body": "return { invalid: true, invalidReason: reason };"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+    "name": "invalidDnd",
+    "params": "reason: string",
+    "body": "return { start: \"\", end: \"\", sundays: false, holidays: [], invalid: true, invalidReason: reason };"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+    "name": "eligibility",
+    "params": "recipient: EligibilityRecipient | null | undefined, ctx?: EligibilityContext | null,",
+    "body": "const context = ctx ?? {}; const destination = typeof recipient?.destination === \"string\" ? recipient.destination.trim() : \"\"; // 1) Sem destino (ou marcado inválido): nada mais é avaliável. if (destination === \"\") { return { class: \"no_destination\", reason: \"missing_destination\" }; } if (context.destinationValid === false) { return { class: \"no_destination\", reason: \"invalid_destination\" }; } // 2) Opt-out (talkx_blacklist) — bloqueio duro, domina o transitório. if (isBlacklisted(destination, c …"
    }
   ],
   "temporal": [
@@ -97511,6 +98688,18 @@
    {
     "file": "supabase/functions/security-weekly-digest/index.ts",
     "line": "const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+    "line": "const TOKEN_CACHE_TTL_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+    "line": "const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "line": "const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;"
    },
    {
     "file": "supabase/migrations/20260520162624_05dce903-e1a2-49e8-93a1-64ec4f6421b4.sql",
@@ -123289,6 +124478,22 @@
     "call": "sendNotification"
    },
    {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+    "call": "sendWhatsAppAudio"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+    "call": "sendWhatsAppAudio"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+    "call": "sendWhatsAppAudio"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+    "call": ".add(\"link\""
+   },
+   {
     "file": "supabase/migrations/20260712222653_8d3916b2-c16d-4d4e-9a18-7fde8939b0fe.sql",
     "call": "notify_admins_of_monthly_report"
    },
@@ -138356,6 +139561,14 @@
    {
     "file": "supabase/functions/security-weekly-digest/index.ts",
     "limit": "1"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens-canal/index.ts",
+    "limit": "1"
    }
   ],
   "state_machines": {
@@ -139278,8 +140491,10 @@
      ],
      "text": [
       "compara:src/components/PulseSurveyWidget.tsx",
+      "compara:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
       "escreve:src/components/admin/SurveyCreator.tsx",
-      "escreve:src/services/checkinsService.ts"
+      "escreve:src/services/checkinsService.ts",
+      "escreve:supabase/functions/zapp-mensagens-canal/redact-pii.ts"
      ],
      "toggle": [
       "compara:src/components/accessibility/AccessibilitySettings.tsx",
@@ -139672,6 +140887,18 @@
      "security_weekly_digest": [
       "escreve:supabase/functions/security-weekly-digest/index.ts",
       "filtra:supabase/functions/security-weekly-digest/index.ts"
+     ],
+     "ptt": [
+      "escreve:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts"
+     ],
+     "ptv": [
+      "escreve:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts"
+     ],
+     "image": [
+      "escreve:supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts"
+     ],
+     "document": [
+      "compara:supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts"
      ]
     },
     "role": {
@@ -140106,12 +141333,14 @@
      "failed": [
       "compara:src/components/trails/AICourseBuilderDialog.tsx",
       "compara:src/lib/pushOutbox.ts",
+      "compara:supabase/functions/zapp-mensagens-canal/index.ts",
       "escreve:src/lib/pushOutbox.ts",
       "escreve:src/services/campaignImportService.ts",
       "escreve:supabase/functions/ai-course-builder/index.ts",
       "escreve:supabase/functions/push-device-revoked/index.ts",
       "escreve:supabase/functions/push-outbox-dispatcher/index.ts",
       "escreve:supabase/functions/send-campaign-push/index.ts",
+      "escreve:supabase/functions/zapp-mensagens-canal/index.ts",
       "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ],
      "processing": [
@@ -140207,11 +141436,14 @@
       "compara:src/lib/pushOutbox.ts",
       "compara:supabase/functions/push-outbox-dispatcher/index.ts",
       "compara:supabase/functions/send-campaign-push/index.ts",
+      "compara:supabase/functions/zapp-mensagens-canal/index.ts",
       "compara:supabase/functions/zapp-mensagens/index.ts",
       "escreve:src/lib/pushOutbox.ts",
+      "escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts",
       "escreve:supabase/functions/push-device-revoked/index.ts",
       "escreve:supabase/functions/push-outbox-dispatcher/index.ts",
       "escreve:supabase/functions/send-campaign-push/index.ts",
+      "escreve:supabase/functions/zapp-mensagens-canal/index.ts",
       "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ],
      "CHANNEL_ERROR": [
@@ -140295,6 +141527,12 @@
      "queued": [
       "escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts"
      ],
+     "duplicate": [
+      "compara:supabase/functions/zapp-mensagens-canal/index.ts",
+      "compara:supabase/functions/zapp-mensagens/index.ts",
+      "escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts",
+      "escreve:supabase/functions/zapp-mensagens/index_test.ts"
+     ],
      "healthy": [
       "escreve:supabase/functions/error-budget-monitor/index.ts"
      ],
@@ -140319,9 +141557,12 @@
       "compara:supabase/functions/zapp-mensagens/index.ts",
       "escreve:supabase/functions/zapp-mensagens/index.ts"
      ],
-     "duplicate": [
-      "compara:supabase/functions/zapp-mensagens/index.ts",
-      "escreve:supabase/functions/zapp-mensagens/index_test.ts"
+     "unblock": [
+      "compara:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts"
+     ],
+     "sending": [
+      "compara:supabase/functions/zapp-mensagens-canal/index.ts",
+      "escreve:supabase/functions/zapp-mensagens-canal/index.ts"
      ]
     },
     "tipo": {
@@ -144395,6 +145636,12 @@
    "supabase/functions/webhook-dispatcher/index.ts",
    "supabase/functions/webhook-health-monitor/index.ts",
    "supabase/functions/webhook-ping/index.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+   "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+   "supabase/functions/zapp-mensagens-canal/index.ts",
+   "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+   "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+   "supabase/functions/zapp-mensagens-canal/validation.ts",
    "supabase/functions/zapp-mensagens/index.ts",
    "supabase/functions/zapp-mensagens/index_test.ts",
    "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
@@ -144903,6 +146150,7 @@
    "webhook-health-monitor",
    "dispatch-critical-alert",
    "zapp-mensagens",
+   "zapp-mensagens-canal",
    "tarefa-eventos"
   ],
   "auth_config": {},
@@ -158567,6 +159815,21 @@
    },
    {
     "kind": "status",
+    "msg": "valor `unblock` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `sending` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/zapp-mensagens-canal/index.ts",
+     "escreve:supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `Contabilizando` para `etapa` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/components/campaigns/CampaignImportDialog.tsx"
@@ -158692,6 +159955,16 @@
     ]
    },
    {
+    "kind": "coluna",
+    "msg": "coluna `is_active` usada no código não existe no schema de `profiles`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `user_id` usada no código não existe no schema de `profiles`",
+    "where": []
+   },
+   {
     "kind": "tabela",
     "msg": "tabela `a` usada no código não existe nas migrations/types do repo",
     "where": [
@@ -158702,7 +159975,9 @@
     "kind": "tabela",
     "msg": "tabela `contacts` usada no código não existe nas migrations/types do repo",
     "where": [
-     "scripts/ai-context/gerar.unit.mjs"
+     "scripts/ai-context/gerar.unit.mjs",
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts"
     ]
    },
    {
@@ -158717,6 +159992,48 @@
     "msg": "tabela `emails` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `external_channel_routing` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `external_collaborators` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `external_groups` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `external_message_log` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `external_project_keys` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `external_projects` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
     ]
    },
    {
@@ -158738,6 +160055,21 @@
     "msg": "tabela `ghost_table` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `message_reactions` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `messages` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts"
     ]
    },
    {
@@ -158787,6 +160119,21 @@
     "msg": "tabela `tx` usada no código não existe nas migrations/types do repo",
     "where": [
      "scripts/ai-context/cenarios.mjs"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `whatsapp_connections` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts"
+    ]
+   },
+   {
+    "kind": "tabela",
+    "msg": "tabela `whatsapp_groups` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/index.ts"
     ]
    },
    {
@@ -158962,6 +160309,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `consume_rate_limit` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/validation.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `dashboard_rpc` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -158986,6 +160340,13 @@
     "msg": "RPC `fn` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/supabase_snapshot/snapshot.py"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_instance_token` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts"
     ]
    },
    {
@@ -159018,6 +160379,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `resolve_network_policy` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/request-policy.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `runtime_rpc` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -159035,6 +160403,20 @@
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "scripts/regras_negocio/generate.py"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/evolution-types.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts"
     ]
    },
    {
@@ -204116,7 +205498,7 @@
   },
   "supabase/functions/_shared/contracts/index.ts": {
    "path": "supabase/functions/_shared/contracts/index.ts",
-   "lines": 89,
+   "lines": 92,
    "exports": [
     "const CONTRACTS",
     "type EdgeFunctionName",
@@ -204616,6 +205998,34 @@
     "envelope para v2 é aditivo: id/occurred_at/metadata só quando informados"
    ]
   },
+  "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts": {
+   "path": "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+   "lines": 57,
+   "exports": [
+    "const ZappMensagensCanalRequestSchema",
+    "const ZappMensagensCanalResponseSchema",
+    "const zappMensagensCanalContract"
+   ],
+   "zod": [
+    {
+     "name": "ZappMensagensCanalRequestSchema",
+     "kind": "object",
+     "body": "{ project: z.string().max(40).optional(), action: z.enum([ \"send\", \"sync_collaborators\", \"upsert_group\", \"list\", \"upsert_project_key\", ]), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]).optional(), message: z.string().max(4096).optional(), media: z.object({ url: z.string().max(2048), mimetype: z.string().max(120).optional(), fileName: z.string().max(255).optional(), }).optional(), collaborators: z.array(z.unknown()).optional(), groups: z.array(z.unknown()).optional(), group_keys: z.array(z.string().max(80)).optional(), request_id: z.string().max(80).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ZappMensagensCanalResponseSchema",
+     "kind": "object",
+     "body": "{ ok: z.boolean(), project: z.string(), audience: z.enum([\"collaborator\", \"group\", \"broadcast\"]), delivered: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), duplicate: z.number().int().nonnegative(), results: z.array(z.object({ ref: z.string().nullable(), status: z.enum([\"sent\", \"failed\", \"duplicate\", \"skipped\"]), }).passthrough()), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "A validação fina (destinatario, texto, midia) continua no handler da porta,"
+   ]
+  },
   "supabase/functions/_shared/contracts/zapp-mensagens.ts": {
    "path": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
    "lines": 77,
@@ -204675,7 +206085,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/index.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/index.ts",
-   "lines": 556,
+   "lines": 597,
    "exports": [
     "function emptyBodyFixtures",
     "function fixturesFor",
@@ -204764,7 +206174,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-   "lines": 336,
+   "lines": 375,
    "exports": [
     "interface ResponseFixtures",
     "function responsesFor"
@@ -204801,6 +206211,21 @@
     {
      "field": "status",
      "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "queued",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
      "kind": "escreve"
     },
     {
@@ -207299,6 +208724,1302 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/zapp-mensagens-canal/cors-origins.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+   "lines": 43,
+   "exports": [
+    "const EXACT_ALLOWED_ORIGINS",
+    "const FALLBACK_ORIGIN",
+    "const ORIGIN_PATTERNS",
+    "const LOCALHOST_PATTERNS",
+    "function isAllowedOrigin",
+    "function allowedOriginFor"
+   ],
+   "params": [
+    {
+     "name": "FALLBACK_ORIGIN",
+     "value": "'https://zapp-web-v2.vercel.app'"
+    }
+   ],
+   "rule_comments": [
+    "* Sem imports e sem APIs de runtime (Deno/Node): é importável por `validation.ts`,",
+    "por `schemas.ts` (que não pode importar `validation.ts` para continuar carregável",
+    "Z020: origens localhost são aceitáveis apenas fora de produção."
+   ],
+   "doc": "Política de origem do CORS das edge functions — fonte única. Sem imports e sem APIs de runtime (Deno/Node): é importável por `validation.ts`, por `schemas.ts` (que não pode importar `validation.ts` para continuar carregável em Node nos testes de contrato) e pelos próprios testes."
+  },
+  "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+   "lines": 138,
+   "exports": [
+    "interface UserLookupClient",
+    "function timingSafeStringEqual",
+    "interface CronOrUserAuthOptions",
+    "interface PrivilegedCronOrUserAuthOptions",
+    "interface CronOrUserAuthz",
+    "function authorizeCronOrUser",
+    "function isAuthorizedCronOrUser",
+    "function unauthorizedResponse",
+    "function forbiddenResponse"
+   ],
+   "errors": [
+    "Forbidden",
+    "Unauthorized"
+   ],
+   "rule_comments": [
+    "* Regra agora: `x-cron-secret` (segredo DEDICADO do job no Vault, lido por RPC",
+    "avatar da inbox), então não pode ser cron-only."
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+   "lines": 368,
+   "exports": [
+    "interface GoRoute",
+    "function translateV2ToGo"
+   ],
+   "env": [
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "ptt",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "ptv",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "unblock",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "opcionais (footer/title de botões e listas): espaço passa na validação e não",
+    "O GO exige name e address (400 \"name is required\"); no v2 eram opcionais e",
+    "O GO rejeita footer vazio (\"footer is required\") — v2 tratava como opcional.",
+    "Idem para title (\"title is required\"): lista sem cabeçalho é válida no",
+    "400 \"messageId is required\" em toda edição.",
+    "template/business/proxy/evoai/n8n — GO responde 404, falha explícita)."
+   ],
+   "doc": "evolution-go-routes.ts — traduz chamadas outbound Evolution API v2 → Evolution GO. Ativo quando EVOLUTION_API_FLAVOR != 'v2' (default: go). Rotas não mapeadas passam intactas (paths nativos do GO continuam funcionando; endpoints v2 sem equivalente no GO retornam 404 do próprio GO — falha explícita). …",
+   "side_effects": [
+    "sendWhatsAppAudio"
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+   "lines": 480,
+   "exports": [
+    "interface WebhookPayload",
+    "function isRecord",
+    "function normalizeEventName",
+    "function toEventRecords",
+    "function maskJidForLog",
+    "function normalizePhone",
+    "const isGroupJid",
+    "function resolveBestJid",
+    "function resolveEventJid",
+    "const STATUS_PRIORITY",
+    "function shouldUpdateStatus",
+    "function invalidateConnectionCache",
+    "function getConnectionByInstance",
+    "function getContactByPhone",
+    "function generatePhoneVariants",
+    "function fetchProfilePicFromApi",
+    "function avatarObjectPath",
+    "function persistProfilePicture",
+    "function handleReactionEvent"
+   ],
+   "tables": [
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "contacts",
+     "op": "update"
+    },
+    {
+     "table": "messages",
+     "op": "select"
+    },
+    {
+     "table": "message_reactions",
+     "op": "delete"
+    },
+    {
+     "table": "messages",
+     "op": "update"
+    },
+    {
+     "table": "message_reactions",
+     "op": "upsert"
+    },
+    {
+     "table": "messages",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "whatsapp_connections": [
+     "id",
+     "instance_id"
+    ],
+    "contacts": [
+     "assigned_to",
+     "avatar_url",
+     "id",
+     "name",
+     "phone",
+     "whatsapp_connection_id"
+    ],
+    "messages": [
+     "contact_id",
+     "external_id",
+     "id",
+     "whatsapp_connection_id"
+    ],
+    "message_reactions": [
+     "contact_id",
+     "message_id"
+    ]
+   },
+   "storage": [
+    "avatars"
+   ],
+   "env": [
+    "EVOLUTION_API_KEY",
+    "EVOLUTION_API_URL"
+   ],
+   "errors": [
+    "Falha ao resolver conexão da instância ${instance}: ${error.message}"
+   ],
+   "params": [
+    {
+     "name": "CONNECTION_CACHE_TTL_MS",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "tamanho + prefixo, nao validacao real de E.164/DDI — numeros internacionais",
+    "order+limit(1): mesmo escopo do indice unico ux_messages_dedup",
+    "o limit evita o maybeSingle estourar com duplicata concorrente."
+   ],
+   "doc": "Shared helpers for Evolution API webhook and sync functions",
+   "calc_fns": [
+    {
+     "name": "shouldUpdateStatus",
+     "params": "currentStatus: string | null, newStatus: string",
+     "body": "if (!currentStatus) return true; if (newStatus === 'deleted' || newStatus === 'failed') return true; const currentPriority = STATUS_PRIORITY[currentStatus] ?? 0; const newPriority = STATUS_PRIORITY[newStatus] ?? 0; return newPriority > currentPriority;"
+    },
+    {
+     "name": "invalidateConnectionCache",
+     "params": "instance?: string",
+     "body": "if (instance) { connectionCache.delete(instance); } else { connectionCache.clear(); }"
+    },
+    {
+     "name": "generatePhoneVariants",
+     "params": "phone: string",
+     "body": "const clean = phone.replace(/\\D/g, '').replace(/^\\+/, ''); const variants = new Set<string>([clean, `+${clean}`, phone]); // Brazilian number handling (country code 55) if (clean.startsWith('55') && clean.length >= 12) { const ddd = clean.substring(2, 4); const rest = clean.substring(4); // If has 9th digit (9 digits after DDD = total 13 with country code) if (clean.length === 13 && rest.startsWith('9')) { // Add variant WITHOUT 9th digit const without9 = `55${ddd}${rest.substring(1)}`; variants …"
+    }
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+   "lines": 88,
+   "exports": [
+    "interface InstanceTokenClient",
+    "function resetInstanceTokenCache",
+    "function instanceNameFromV2Path",
+    "function resolveInstanceToken"
+   ],
+   "rpc": [
+    "get_instance_token"
+   ],
+   "env": [
+    "EVOLUTION_INSTANCE_NAME",
+    "EVOLUTION_INSTANCE_TOKEN"
+   ],
+   "rule_comments": [
+    "* Mínimo que o resolvedor precisa do client (service_role). */",
+    "Miss tem TTL curto: um token recém-gravado por create-connection não pode"
+   ],
+   "doc": "evolution-instance-token.ts — resolvedor único do token de instância (TRA-002 / item #18). A Evolution GO seleciona a instância pela CREDENCIAL (apikey), não pelo path: a rota v2 `/message/sendText/{instancia}` vira `/send/text` e quem atende é a instância dona do token. Usar a credencial da instânc …",
+   "temporal": [
+    "const TOKEN_CACHE_TTL_MS = 5 * 60 * 1000;"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/evolution-send.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+   "lines": 238,
+   "exports": [
+    "function evoFetch",
+    "function extractMessageId",
+    "function extractBase64Media",
+    "function extractAvatarUrl",
+    "function extractConnectionState"
+   ],
+   "env": [
+    "EVOLUTION_API_FLAVOR",
+    "EVOLUTION_INSTANCE_NAME",
+    "EVOLUTION_INSTANCE_TOKEN"
+   ],
+   "rule_comments": [
+    "WhatsApp fora do ar (TRA-003). Regra:"
+   ],
+   "doc": "evolution-send.ts — fetch outbound à Evolution com tradução v2→GO aplicada. Para functions que chamam a API direto, sem passar pelo evolution-api-proxy.",
+   "side_effects": [
+    "sendWhatsAppAudio"
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/evolution-types.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+   "lines": 104,
+   "exports": [
+    "type EvolutionRow",
+    "interface EvolutionDbError",
+    "interface EvolutionQueryResult",
+    "interface EvolutionFilterBuilder",
+    "interface EvolutionTableBuilder",
+    "interface EvolutionStorageBucket",
+    "interface EvolutionRealtimeChannel",
+    "interface EvolutionDbClient"
+   ],
+   "dyn_from": 1,
+   "rule_comments": [
+    "Tipo MINIMO do client admin usado pelos handlers da Evolution.",
+    "no encadeamento `eq/in/is/not/gte/like/match/filter/order/limit/single/"
+   ],
+   "doc": "Tipo MINIMO do client admin usado pelos handlers da Evolution. Contexto: esses handlers recebiam `supabase: any` em 34 assinaturas de 6 arquivos, o que apagava toda a checagem de tipo sobre o banco (o `any` era o unico motivo de `data.id`, `data.status`, `err.code` compilarem sem prova). O que entra …",
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/hmac-validation.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+   "lines": 659,
+   "exports": [
+    "function verifyHmacSignature",
+    "function timingSafeEqual",
+    "function extractSignatureFromHeaders",
+    "class WebhookSecurityService",
+    "function createWebhookValidator",
+    "interface WebhookAuthShadowResult",
+    "function logWebhookAuthShadow",
+    "function logElevenLabsAuthShadow",
+    "function logGmailOidcAuthShadow",
+    "type WebhookAuthFailureReason",
+    "type WebhookAuthVerdict",
+    "function verifyMetaWebhookSignature",
+    "interface GoogleOidcVerifyOptions",
+    "function verifyGoogleOidcToken",
+    "function verifyGmailOidcRequest"
+   ],
+   "env": [
+    "WEBHOOK_SECRET"
+   ],
+   "errors": [
+    "Unauthorized"
+   ],
+   "enums": [
+    {
+     "name": "WebhookAuthFailureReason",
+     "values": "missing_secret | missing_audience | missing_signature | malformed_signature | invalid_signature | malformed_token | jwks_unavailable | unknown_kid | bad_issuer | bad_audience | token_expired | bad_email"
+    }
+   ],
+   "params": [
+    {
+     "name": "OIDC_LEEWAY_SECONDS",
+     "value": "60"
+    },
+    {
+     "name": "JWKS_CACHE_TTL_MS",
+     "value": "15"
+    }
+   ],
+   "rule_comments": [
+    "* HMAC Webhook Signature Validation",
+    "* Provides secure validation of webhook payloads using HMAC-SHA256.",
+    "* WebhookSecurityService - Comprehensive webhook security validation.",
+    "const validation = await security.validateRequest(req);",
+    "if (!validation.valid) {",
+    "const payload = validation.payload;",
+    "* @param secret - HMAC secret for signature validation",
+    "const validation = await validateWebhook(req);",
+    "if (!validation.valid) {",
+    "return new Response(validation.error, { status: 401 });",
+    "const payload = JSON.parse(validation.payload!);",
+    "* CONTRACT: none of these helpers ever throw, and their return value must",
+    "inspect it (e.g. tests), but the boolean MUST NOT gate the response."
+   ],
+   "doc": "HMAC Webhook Signature Validation Provides secure validation of webhook payloads using HMAC-SHA256. Uses Web Crypto API for cryptographic operations and implements constant-time comparison to prevent timing attacks.",
+   "calc_fns": [
+    {
+     "name": "validateRequest",
+     "params": "req: Request",
+     "body": "valid: boolean; payload: string | null; error?: string; signatureFound: boolean; signatureValid: boolean;"
+    }
+   ],
+   "temporal": [
+    "const JWKS_CACHE_TTL_MS = 15 * 60 * 1000;"
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/index.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/index.ts",
+   "lines": 1269,
+   "exports": [
+    "type Project",
+    "function loadProjectCatalog",
+    "const MAX_RECIPIENTS",
+    "function isDeliverableNumber",
+    "interface RecipientInput",
+    "interface SendPayload",
+    "type AuthzResult",
+    "function authorize",
+    "function sha256Hex",
+    "interface SystemIdentity",
+    "interface ProjectKeyRow",
+    "function identifySystem",
+    "function loadProjectKeys",
+    "function parseProject",
+    "function projetoDaChave",
+    "function recipientFromMirror",
+    "function parseAudience",
+    "function destinationFor",
+    "type OutboundKind",
+    "function resolveInstance",
+    "function instanceByConnectionFor",
+    "interface TransportResult",
+    "function sendThroughTransport",
+    "interface ErroDeBanco",
+    "interface ClaimTable",
+    "type ClaimAttemptResult",
+    "function claimAttempt",
+    "interface MirrorInput",
+    "interface MirrorRow",
+    "function mirrorRowFrom",
+    "function newSystemKey",
+    "function adminGate"
+   ],
+   "tables": [
+    {
+     "table": "external_projects",
+     "op": "select"
+    },
+    {
+     "table": "external_project_keys",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_groups",
+     "op": "select"
+    },
+    {
+     "table": "messages",
+     "op": "insert"
+    },
+    {
+     "table": "contacts",
+     "op": "select"
+    },
+    {
+     "table": "external_channel_routing",
+     "op": "select"
+    },
+    {
+     "table": "external_collaborators",
+     "op": "select"
+    },
+    {
+     "table": "external_groups",
+     "op": "select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "insert,select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "update"
+    },
+    {
+     "table": "external_message_log",
+     "op": "select"
+    },
+    {
+     "table": "whatsapp_connections",
+     "op": "select"
+    },
+    {
+     "table": "external_message_log",
+     "op": "update"
+    },
+    {
+     "table": "external_message_log",
+     "op": "insert"
+    },
+    {
+     "table": "external_project_keys",
+     "op": "upsert"
+    },
+    {
+     "table": "external_collaborators",
+     "op": "select,upsert"
+    },
+    {
+     "table": "external_groups",
+     "op": "select,upsert"
+    },
+    {
+     "table": "external_collaborators",
+     "op": "select"
+    },
+    {
+     "table": "external_groups",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "external_projects": [
+     "ativo",
+     "slug"
+    ],
+    "external_project_keys": [
+     "api_key_hash",
+     "project"
+    ],
+    "whatsapp_connections": [
+     "id",
+     "instance_id",
+     "is_default"
+    ],
+    "whatsapp_groups": [
+     "group_id",
+     "id"
+    ],
+    "contacts": [
+     "id"
+    ],
+    "external_channel_routing": [
+     "audience",
+     "enabled",
+     "instance_id",
+     "project"
+    ],
+    "external_collaborators": [
+     "active",
+     "dp_colaborador_id",
+     "email",
+     "full_name",
+     "phone_e164",
+     "synced_at"
+    ],
+    "external_groups": [
+     "active",
+     "display_name",
+     "group_key",
+     "instance_id",
+     "project",
+     "wa_jid"
+    ],
+    "external_message_log": [
+     "created_at",
+     "id",
+     "project",
+     "recipient_ref",
+     "request_id",
+     "status"
+    ]
+   },
+   "env": [
+    "EVOLUTION_INSTANCE_NAME",
+    "EXTERNAL_SEND_SECRET"
+   ],
+   "enums": [
+    {
+     "name": "OutboundKind",
+     "values": "text | image | video | audio | document"
+    }
+   ],
+   "params": [
+    {
+     "name": "CATALOG_TTL_MS",
+     "value": "60"
+    },
+    {
+     "name": "MAX_RECIPIENTS",
+     "value": "50"
+    },
+    {
+     "name": "RETRY_SENDING_AFTER_MS",
+     "value": "5"
+    },
+    {
+     "name": "RATE_LIMIT_POR_MINUTO",
+     "value": "600"
+    },
+    {
+     "name": "MAX_MIRROR_ROWS",
+     "value": "200"
+    },
+    {
+     "name": "CHAVE_SISTEMA_BYTES",
+     "value": "32"
+    },
+    {
+     "name": "DP_SYSTEM",
+     "value": "\"departamento_pessoal\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sending",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Teto por chamada: acima disso o chamador deve paginar. */",
+    "regra de token de conexao que a porta dos sistemas usa na edge"
+   ],
+   "temporal": [
+    "const RETRY_SENDING_AFTER_MS = 5 * 60 * 1000;"
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/media-egress.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+   "lines": 258,
+   "exports": [
+    "type MediaEgressFetcher",
+    "interface MediaEgressPolicy",
+    "interface MediaEgressDownload",
+    "interface MediaEgressDownloadOptions",
+    "const DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES",
+    "const SMALL_MEDIA_DOWNLOAD_MAX_BYTES",
+    "const MEDIA_EGRESS_MAX_REDIRECTS",
+    "function mediaEgressPolicyFromEnv",
+    "function resolveMediaEgressUrl",
+    "function downloadMediaWithEgressPolicy"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_MEDIA_DOWNLOAD_MAX_BYTES",
+     "value": "64"
+    },
+    {
+     "name": "SMALL_MEDIA_DOWNLOAD_MAX_BYTES",
+     "value": "8"
+    },
+    {
+     "name": "MEDIA_EGRESS_MAX_REDIRECTS",
+     "value": "3"
+    },
+    {
+     "name": "DEFAULT_TIMEOUT_MS",
+     "value": "15000"
+    }
+   ],
+   "rule_comments": [
+    "completas, mesma regra do item 2) e `MEDIA_EGRESS_ALLOWED_HOSTS`",
+    "permitido não pode empurrar o download para um destino bloqueado. O corpo é",
+    "(whatsapp.net.evil.com) são rejeitados na validação de destino."
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+   "lines": 128,
+   "exports": [
+    "const MULTIPLIX_ELIGIBILITY_VALUES",
+    "type MultiplixEligibility",
+    "const ELIGIBILITY_LABELS_PT",
+    "const SINGU_ELIGIBILITY_VALUES",
+    "type SinguEligibility",
+    "const MULTIPLIX_ELIGIBILITY_FALLBACK",
+    "function fromSinguEligibility"
+   ],
+   "enums": [
+    {
+     "name": "MULTIPLIX_ELIGIBILITY_VALUES",
+     "values": "'eligible', 'no_destination', 'suppressed', 'out_of_scope', 'media_pending', 'connection_unavailable', 'requires_template',"
+    },
+    {
+     "name": "SINGU_ELIGIBILITY_VALUES",
+     "values": "'apto', 'destino_invalido', 'fora_do_escopo'"
+    }
+   ],
+   "params": [
+    {
+     "name": "MULTIPLIX_ELIGIBILITY_FALLBACK",
+     "value": "'out_of_scope'"
+    }
+   ],
+   "rule_comments": [
+    "módulo. Aplicar a mesma regra que o repo já usa no vocabulário de IA: o",
+    "Singu não pode virar `eligible` sem revisão: `eligible` é o ÚNICO valor que o",
+    "* A normalização é `trim` + minúsculas (mesma regra do vocabulário de IA): a"
+   ],
+   "calc_fns": [
+    {
+     "name": "isSinguEligibility",
+     "params": "token: string",
+     "body": "return Object.prototype.hasOwnProperty.call(SINGU_TO_ZAPP, token);"
+    }
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+   "lines": 209,
+   "exports": [
+    "const USER_AGENT_MAX_LENGTH",
+    "const RATE_LIMIT_LOGS_TABLE",
+    "interface RateLimitLogEntry",
+    "interface RateLimitLogRow",
+    "function truncateUserAgent",
+    "function buildRateLimitLogRow",
+    "function maskIpForLog",
+    "interface RateLimitLogInsertResult",
+    "interface RateLimitLogClient",
+    "type RateLimitLogClientFactory",
+    "type RateLimitLogWriter",
+    "function insertRateLimitLog",
+    "function resetRateLimitLogClient",
+    "function recordRateLimitDenial",
+    "function scheduleRateLimitDenial"
+   ],
+   "dyn_from": 1,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "rate_limit_log: SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY ausentes"
+   ],
+   "params": [
+    {
+     "name": "USER_AGENT_MAX_LENGTH",
+     "value": "200"
+    },
+    {
+     "name": "RATE_LIMIT_LOGS_TABLE",
+     "value": "\"rate_limit_logs\""
+    }
+   ],
+   "rule_comments": [
+    "* Registro de negações de rate limit / política de rede em `public.rate_limit_logs`",
+    "`enforceRateLimit` em `_shared/validation.ts`) — negavam sem deixar rastro, e",
+    "* Tamanho máximo do `user_agent` gravado (coluna é TEXT; corta o excesso). */"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/redact-pii.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/redact-pii.ts",
+   "lines": 99,
+   "exports": [
+    "function redactSegredos",
+    "function redactDocumentos",
+    "function redactDocumentosValue",
+    "function redactAiMessages"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "IA-059 — credencial em log é vazamento com prazo de validade: quem lê o log",
+    "JSON (`\"token\":\"x\"`) e query (`token=x`) caem na mesma regra."
+   ],
+   "doc": "IA-059 — documento e cartão não podem sair das edges em log. L-40 — e também não podem sair para o provedor de IA. Mesmas regras de `mascararParaIA` (src/hooks/copilot/useDataMasking.ts), para o servidor e o navegador mascararem igual."
+  },
+  "supabase/functions/zapp-mensagens-canal/request-policy.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+   "lines": 269,
+   "exports": [
+    "const TRUSTED_COUNTRY_HEADER_NAMES",
+    "const TRUSTED_CITY_HEADER_NAMES",
+    "function normalizeCountryCode",
+    "function extractCountryCode",
+    "function normalizeCity",
+    "function extractCity",
+    "function isValidEndpoint",
+    "interface NetworkPolicyRpcClient",
+    "interface NetworkPolicyOptions",
+    "type NetworkPolicyDecision",
+    "function resolveNetworkPolicy",
+    "function networkPolicyDenialResponse"
+   ],
+   "rpc": [
+    "resolve_network_policy"
+   ],
+   "params": [
+    {
+     "name": "MAX_CITY_LENGTH",
+     "value": "128"
+    }
+   ],
+   "rule_comments": [
+    "- Cidade: mesma regra do país (header de infra confiável, `cf-ipcity`); ausente",
+    "* Cabeçalhos confiáveis que podem carregar a CIDADE do chamador (mesma regra do",
+    "* Tamanho máximo aceito para o nome de cidade (igual ao CHECK de city_whitelist). */",
+    "* País do chamador vindo apenas de header confiável, normalizado ISO alpha-2. */",
+    "o limite vira `null` (cidade ausente) — nunca um valor inventado.",
+    "* Cidade do chamador vindo apenas de header confiável. */",
+    "nunca derivado de body controlado pelo cliente. Aceita apenas strings de",
+    "* `rpc` deve ser um client service_role (única role com EXECUTE na função);",
+    "vaza regra/lista."
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/secure-random.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/secure-random.ts",
+   "lines": 15,
+   "exports": [
+    "function secureRandomFloat"
+   ],
+   "rule_comments": [
+    "functions sao outros. Mantido minimo de proposito: so o que as functions"
+   ],
+   "doc": "Substituto de `Math.random()` para as edge functions (Deno). Espelha `src/lib/secureRandom.ts`, mas fica aqui porque o runtime e o bundler das functions sao outros. Mantido minimo de proposito: so o que as functions usavam (float em [0,1) para jitter de retry / desempate) — `Math.random()` e previsi …"
+  },
+  "supabase/functions/zapp-mensagens-canal/ssrf.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/ssrf.ts",
+   "lines": 112,
+   "exports": [
+    "interface ApprovedStorageObject",
+    "function isBlockedIpAddress",
+    "function parseApprovedStorageUrl"
+   ],
+   "rule_comments": [
+    "* Fail-closed URL validation for Edge Functions that make outbound requests.",
+    "multicast and documentation addresses must never be fetched by the Edge."
+   ],
+   "doc": "Fail-closed URL validation for Edge Functions that make outbound requests. This module is intentionally limited to parsing Storage URLs owned by this project. Arbitrary public URLs are handled only by secure-egress.ts, whose gateway pins the network socket to its validated DNS result."
+  },
+  "supabase/functions/zapp-mensagens-canal/talkx-window.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+   "lines": 402,
+   "exports": [
+    "const DEFAULT_SCHEDULE_TIMEZONE",
+    "type ScheduleGuardCampaign",
+    "type LocalClock",
+    "type BusinessHours",
+    "const DEFAULT_BUSINESS_HOURS_START",
+    "const DEFAULT_BUSINESS_HOURS_END",
+    "const DEFAULT_BUSINESS_HOURS_DAYS",
+    "function parseBusinessHours",
+    "function localClockInTimezone",
+    "type DndSetting",
+    "function parseDndHours",
+    "function normalizeDndHours",
+    "function deliveryWindowStatus"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_SCHEDULE_TIMEZONE",
+     "value": "\"America/Sao_Paulo\""
+    },
+    {
+     "name": "DEFAULT_BUSINESS_HOURS_START",
+     "value": "\"08:00\""
+    },
+    {
+     "name": "DEFAULT_BUSINESS_HOURS_END",
+     "value": "\"18:00\""
+    }
+   ],
+   "rule_comments": [
+    "days: number[] de 0 a 6, 0 = domingo }`. String JSON é aceita apenas como",
+    "janela (não pode cair silenciosamente no default, que é o que acontecia antes",
+    "\"outside_weekdays\"). Regra combinada com o cartão-irmão N-118"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidBusinessHours",
+     "params": "reason: string",
+     "body": "return { invalid: true, invalidReason: reason };"
+    },
+    {
+     "name": "invalidDnd",
+     "params": "reason: string",
+     "body": "return { start: \"\", end: \"\", sundays: false, holidays: [], invalid: true, invalidReason: reason };"
+    }
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/validation.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/validation.ts",
+   "lines": 598,
+   "exports": [
+    "class Logger",
+    "function getCorsHeaders",
+    "const corsHeaders",
+    "function errorResponse",
+    "function internalErrorResponse",
+    "function markDegraded",
+    "function degradedCounters",
+    "function resetDegraded",
+    "function jsonResponse",
+    "function handleCors",
+    "function sanitizeString",
+    "function isValidUUID",
+    "function checkRateLimit",
+    "function resetRateLimitServiceClient",
+    "interface EnforceRateLimitContext",
+    "function enforceRateLimit",
+    "function getClientIP",
+    "function requireEnv",
+    "type AuthUserResult",
+    "type ProfileActiveResult",
+    "type ProfileActiveLookup",
+    "function profileActiveFrom",
+    "interface RequireAuthOptions",
+    "function canonicalEndpointFromUrl",
+    "function requireAuth",
+    "function createAuthedClient"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "is_active",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "consume_rate_limit"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_PUBLISHABLE_KEY"
+   ],
+   "errors": [
+    "${name} is not configured"
+   ],
+   "rule_comments": [
+    "* Shared validation, security, and logging utilities for Edge Functions.",
+    "Re-export HMAC validation utilities",
+    "chamada e não pode ser sobrescrito por ele. Com `...ctx` por último,",
+    "* Build CORS + security headers with origin validation */",
+    "catalogo nao pode cair porque o contador de rate limit esta indisponivel). Mas",
+    "* Handle CORS preflight with origin validation */",
+    "* Registra (fire-and-forget, best-effort) uma negação de rate limit (429) em",
+    "O limite atingido é determinístico (config), não uma contagem adivinhada.",
+    "* Get required env var or throw */",
+    "* Fallback de rate limit quando a RPC não tem regra p/ o endpoint (máximos atuais). */",
+    "* Writer de negações de rate limit injetável p/ teste (padrão: `recordRateLimitDenial`). */"
+   ],
+   "doc": "Shared validation, security, and logging utilities for Edge Functions. Provides input sanitization, rate limiting, structured logging, and standard error responses.",
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+   "lines": 178,
+   "exports": [
+    "type EligibilityClass",
+    "type EligibilityReason",
+    "interface EligibilityRecipient",
+    "interface EligibilityContext",
+    "interface EligibilityDecision",
+    "function eligibility"
+   ],
+   "enums": [
+    {
+     "name": "EligibilityReason",
+     "values": "eligible | missing_destination | invalid_destination | talkx_blacklist | out_of_scope | connection_unavailable | media_pending | requires_template"
+    }
+   ],
+   "rule_comments": [
+    "(\"conexão caiu\" não pode esconder um opt-out permanente); e",
+    "nunca bloquear envio antes de a regra ser ligada."
+   ],
+   "doc": "───────────────────────────────────────────────────────────────────────────── messaging/eligibility.ts — kernel de ELEGIBILIDADE do Multiplix (Bloco D / F39). Função PURA `eligibility(recipient, ctx) -> { class, reason }`. Não faz I/O, não importa cliente nenhum (só o TIPO canônico do enum, apagado …",
+   "calc_fns": [
+    {
+     "name": "eligibility",
+     "params": "recipient: EligibilityRecipient | null | undefined, ctx?: EligibilityContext | null,",
+     "body": "const context = ctx ?? {}; const destination = typeof recipient?.destination === \"string\" ? recipient.destination.trim() : \"\"; // 1) Sem destino (ou marcado inválido): nada mais é avaliável. if (destination === \"\") { return { class: \"no_destination\", reason: \"missing_destination\" }; } if (context.destinationValid === false) { return { class: \"no_destination\", reason: \"invalid_destination\" }; } // 2) Opt-out (talkx_blacklist) — bloqueio duro, domina o transitório. if (isBlacklisted(destination, c …"
+    }
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/errors.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+   "lines": 297,
+   "exports": [
+    "type ProviderErrorClass",
+    "interface ProviderErrorInfo",
+    "const OPERATOR_ERROR_MESSAGES",
+    "function operatorMessageFor",
+    "function providerErrorInfo",
+    "function classifyProviderError",
+    "function operatorMessageForError",
+    "const BACKOFF_CEILING_MS",
+    "const MAX_ATTEMPTS",
+    "function backoffDelayForAttempts",
+    "interface BackoffDecision",
+    "function nextBackoff",
+    "function planRetry"
+   ],
+   "enums": [
+    {
+     "name": "ProviderErrorClass",
+     "values": "transient | permanent | unknown"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_ATTEMPTS",
+     "value": "4"
+    }
+   ],
+   "rule_comments": [
+    "// Regras de negócio que o unit test trava:",
+    "Entrada ilegível não inventa degrau: cai no primeiro (retry mínimo)."
+   ],
+   "doc": "errors.ts — classificação de erro do provedor + backoff com teto + texto para operador (F42 / E095). Regras de negócio que o unit test trava: * opt-out e número inexistente são PERMANENTES — nunca reententam, mesmo que o status HTTP pareça transitório (ex.: 5xx). É o \"red-before\" do plano. * 429 / 5 …"
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+   "lines": 354,
+   "exports": [
+    "type MessageKind",
+    "interface Capabilities",
+    "const MAX_TEXT_CHARS",
+    "function capabilities",
+    "type Presence",
+    "function presenceForKind",
+    "function getMediaEndpoint",
+    "type Fetcher",
+    "interface SendItem",
+    "interface SendDeps",
+    "interface SendResult",
+    "class MessagingError",
+    "const PRESENCE_TIMEOUT_MS",
+    "function send"
+   ],
+   "errors": [
+    "invalid_payload",
+    "max_chars_exceeded",
+    "missing_file_name",
+    "missing_instance_token",
+    "missing_media_url",
+    "missing_text",
+    "unmapped_route"
+   ],
+   "enums": [
+    {
+     "name": "MessageKind",
+     "values": "text | image | document | audio | ptt | video"
+    },
+    {
+     "name": "Presence",
+     "values": "composing | recording"
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_TEXT_CHARS",
+     "value": "65"
+    },
+    {
+     "name": "PRESENCE_TIMEOUT_MS",
+     "value": "2"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "image",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "document",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Limite de caracteres por mensagem de texto do WhatsApp. */",
+    "* Limite de texto do WhatsApp. O GO aceita o texto e entrega; o teto é do",
+    "* Prazo CURTO da presença humanizada (ms). A presença é um indicador",
+    "\"digitando\", não um envio: não pode consumir o orçamento inteiro do",
+    "* Erro de validação do item (payload inválido, não falha de provedor). */",
+    "* Prazo curto da presença humanizada (ms). É um indicador \"digitando\", não um",
+    "envio: se o provedor não responde, a presença não pode segurar a mensagem —",
+    "este teto é só o limite SUPERIOR da etapa best-effort.",
+    "* Sinal da presença: o do chamador (orçamento total) combinado com o prazo",
+    "prazo curto assim que a presença termina, sem deixar timer pendente.",
+    "e nunca segura o envio além do prazo do chamador — o `AbortSignal` dele vai",
+    "O prazo do chamador pode ter vencido durante a presença (best-effort): ele",
+    "com o sinal já abortado — e a mensagem não pode sair depois do cancelamento."
+   ],
+   "doc": "evolution-go.ts — adaptador único de envio pelo Evolution GO (F41). Ponto único de envio outbound para as edges `talkx-send` e `multiplix-send` (F43 troca as chamadas). Responsabilidades: 1. declarar as capacidades do canal (`capabilities()`); 2. aplicar a presença humanizada antes do POST (`composi …",
+   "side_effects": [
+    "sendWhatsAppAudio"
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/index.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/index.ts",
+   "lines": 50,
+   "exports": [
+    "function newCorrelationId"
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/media.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+   "lines": 691,
+   "exports": [
+    "type MediaKind",
+    "type PrepareMediaFailureReason",
+    "const MEDIA_PENDING_ELIGIBILITY",
+    "const DEFAULT_MAX_MEDIA_BYTES",
+    "const DEFAULT_MEDIA_TTL_SECONDS",
+    "const DEFAULT_PROBE_BYTES",
+    "type MediaFetcher",
+    "interface SignedUrlRequest",
+    "type SignedUrlResolver",
+    "interface PrepareMediaOptions",
+    "interface PrepareMediaSuccess",
+    "interface PrepareMediaFailure",
+    "type PrepareMediaResult",
+    "function detectMediaKind",
+    "function isSafeMediaFileName",
+    "function decodeSignedUrlExpiryMs",
+    "function prepareMedia"
+   ],
+   "env": [
+    "MESSAGING_MEDIA_MAX_BYTES"
+   ],
+   "enums": [
+    {
+     "name": "MediaKind",
+     "values": "image | document | audio | video"
+    },
+    {
+     "name": "PrepareMediaFailureReason",
+     "values": "invalid_url | unreachable | not_found | access_denied | too_large | empty | unsupported_type | missing_file_name | invalid_file_name | signed_url_expired | signed_url_failed"
+    }
+   ],
+   "params": [
+    {
+     "name": "MEDIA_PENDING_ELIGIBILITY",
+     "value": "\"media_pending\""
+    },
+    {
+     "name": "DEFAULT_MAX_MEDIA_BYTES",
+     "value": "16"
+    },
+    {
+     "name": "DEFAULT_MEDIA_TTL_SECONDS",
+     "value": "300"
+    },
+    {
+     "name": "DEFAULT_PROBE_BYTES",
+     "value": "512"
+    }
+   ],
+   "rule_comments": [
+    "2. TAMANHO — cabe no limite configurável? (default sensato de 16 MiB).",
+    "token JWT carrega um `exp`. Se ele expira ANTES do fim da janela de envio",
+    "chegam aqui vêm da storage do projeto ou do CDN da Evolution, e a validação",
+    "* Limite default de tamanho (16 MiB) — o teto prático de mídia enviada 1:1. */",
+    "* Tamanho máximo em bytes. Default: `MESSAGING_MEDIA_MAX_BYTES` ou 16 MiB. */",
+    "* Assinador do Storage, usado quando o arquivo é nosso e a URL expira. */",
+    "* URL que o envio deve usar (signed, com TTL amarrado ao envio). */",
+    "Permissão de env ausente não pode derrubar a função: cai no default.",
+    "* Decide a URL que o envio deve usar.",
+    "Sem assinador: signed URL vencida não pode seguir para o envio."
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+   "lines": 214,
+   "exports": [
+    "type PersonalizeContact",
+    "type PersonalizeCustomValues",
+    "type PersonalizeResult",
+    "type MultiplixCompanyContact",
+    "function getGreeting",
+    "function formatDateInTimezone",
+    "function personalize",
+    "function personalizeMultiplix"
+   ],
+   "errors": [
+    "unknown_placeholder: ${unknownPlaceholder[0]}"
+   ],
+   "rule_comments": [
+    "* Contato no dialeto Multiplix: apenas o nome da empresa. */",
+    "mesmo motivo (um campo \"telefone\" não pode sequestrar {{telefone}}).",
+    "(achado do review: {{cargo}} com valor literal \"{{empresa}}\" não pode virar"
+   ],
+   "side_effects": [
+    ".add(\"link\""
+   ]
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/phone.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/phone.ts",
+   "lines": 40,
+   "exports": [
+    "type NormalizedPhone",
+    "type E164Phone"
+   ],
+   "doc": "───────────────────────────────────────────────────────────────────────────── messaging/phone.ts — fachada única do E.164 brasileiro (Bloco D / F38). A fonte de verdade da heurística anti-LID e da geração das variantes do 9º dígito já existe e está testada em ../evolution-helpers.ts: • normalizePhon …"
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/timing.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/timing.ts",
+   "lines": 25,
+   "exports": [
+    "function randomBetween",
+    "function sleep"
+   ],
+   "rule_comments": [
+    "intervalo e a pausa \"digitando\") não pode divergir em silêncio entre os dois"
+   ],
+   "doc": "timing.ts — ritmo de envio do kernel de mensageria (F43). `randomBetween` e `sleep` nasceram DUPLICADOS em `talkx-send/index.ts` e `multiplix-send/index.ts` (mesmo corpo nos dois arquivos). Foram movidos VERBATIM para cá para existir UMA definição só: a humanização (sorteio do intervalo e a pausa \"d …"
+  },
+  "supabase/functions/zapp-mensagens-canal/messaging/types.ts": {
+   "path": "supabase/functions/zapp-mensagens-canal/messaging/types.ts",
+   "lines": 65,
+   "exports": [
+    "type CorrelationId"
+   ]
+  },
   "supabase/migrations/20241231000000_saved_filters.sql": {
    "path": "supabase/migrations/20241231000000_saved_filters.sql",
    "lines": 108
@@ -209440,10 +212161,51 @@
   }
  },
  "git": {
-  "sha": "65c30413208961f63823fee78834b6b498d7592a",
+  "sha": "f1a6ab608edb8362dde9dd7d9cbbf052c95ae347",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "f1a6ab6",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)",
+    "files": [
+     "docs/porta-canal.md",
+     "supabase/config.toml",
+     "supabase/functions/_shared/contracts/_fixtures/index.ts",
+     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+     "supabase/functions/_shared/contracts/index.ts",
+     "supabase/functions/_shared/contracts/zapp-mensagens-canal.ts",
+     "supabase/functions/zapp-mensagens-canal/cors-origins.ts",
+     "supabase/functions/zapp-mensagens-canal/cron-secret-auth.ts",
+     "supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts",
+     "supabase/functions/zapp-mensagens-canal/evolution-helpers.ts",
+     "supabase/functions/zapp-mensagens-canal/evolution-instance-token.ts",
+     "supabase/functions/zapp-mensagens-canal/evolution-send.ts",
+     "supabase/functions/zapp-mensagens-canal/evolution-types.ts",
+     "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
+     "supabase/functions/zapp-mensagens-canal/index.ts",
+     "supabase/functions/zapp-mensagens-canal/media-egress.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/eligibility.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/errors.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/evolution-go.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/index.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/media.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/personalize.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/phone.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/timing.ts",
+     "supabase/functions/zapp-mensagens-canal/messaging/types.ts",
+     "supabase/functions/zapp-mensagens-canal/multiplix-eligibility.ts",
+     "supabase/functions/zapp-mensagens-canal/rate-limit-log.ts",
+     "supabase/functions/zapp-mensagens-canal/redact-pii.ts",
+     "supabase/functions/zapp-mensagens-canal/request-policy.ts",
+     "supabase/functions/zapp-mensagens-canal/secure-random.ts",
+     "supabase/functions/zapp-mensagens-canal/ssrf.ts",
+     "supabase/functions/zapp-mensagens-canal/talkx-window.ts",
+     "supabase/functions/zapp-mensagens-canal/validation.ts"
+    ]
+   },
    {
     "sha": "65c3041",
     "date": "2026-12-15",
@@ -209797,122 +212559,20 @@
      "src/hooks/useCampaignTeams.ts",
      "src/test/desfazerItensReversiveis116.test.tsx"
     ]
-   },
-   {
-    "sha": "ccf0396",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(ui): contraste e copy PT-BR do Bloco 6 do PLANO-200 (etapas 91-110) (#889)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "src/components/AttendanceModule.tsx",
-     "src/components/CertificationsPanel.tsx",
-     "src/components/ComboHistory.tsx",
-     "src/components/DailyQuests.tsx",
-     "src/components/DepartmentMissions.tsx",
-     "src/components/DepartmentRankings.tsx",
-     "src/components/FlashSalesBanner.tsx",
-     "src/components/LiveLeaderboard.tsx",
-     "src/components/NotificationCenter.tsx",
-     "src/components/PasswordStrengthIndicator.tsx",
-     "src/components/SeasonalEventBanner.tsx",
-     "src/components/ThemeToggle.tsx",
-     "src/components/WeeklyChallengeCard.tsx",
-     "src/components/WeeklyPerformanceComparison.tsx",
-     "src/components/admin/AdminChangeHistory.tsx",
-     "src/components/admin/AnnouncementPublisher.tsx",
-     "src/components/admin/DemographicAttributesManager.tsx",
-     "src/components/admin/GoalsManager.tsx",
-     "src/components/admin/PDIAlertsPanel.tsx",
-     "src/components/admin/PenaltyRulesManager.tsx",
-     "src/components/admin/PositionsManager.tsx",
-     "src/components/admin/enps/ENPSSubComponents.tsx",
-     "src/components/admin/positions/TaskExecutionTab.tsx",
-     "src/components/admin/telemetry/TelemetryStatsCards.tsx",
-     "src/components/admin/telemetry/TelemetryTable.tsx",
-     "src/components/auth/AuthFormContent.tsx",
-     "src/components/auth/TwoFactorSetup.tsx",
-     "src/components/board/BoardLeaderboard.tsx",
-     "src/components/boss/BossExecutiveSummaryCard.tsx",
-     "src/components/campaigns/CampaignCard.tsx",
-     "src/components/campaigns/CampaignTeamHealthAlert.tsx",
-     "src/components/campaigns/MyCampaignBadgeCard.tsx",
-     "src/components/checkins/OneOnOnePreparationPanel.tsx",
-     "src/components/climate/ClimateSurveyResults.tsx",
-     "src/components/engagement/EngagementCharts.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutPanel.tsx",
-     "src/components/luckywheel/LuckyWheelPayoutTrend.tsx",
-     "src/components/manager/HighPotentialsPanel.tsx",
-     "src/components/manager/QuestCard.tsx",
-     "src/components/manager/QuestStatsModal.tsx",
-     "src/components/manager/SuccessionPanel.tsx",
-     "src/components/memory/MemoryLeaderboard.tsx",
-     "src/components/prediction/GoalBetCountdownBadge.tsx",
-     "src/components/prediction/GoalBetExposureAlert.tsx",
-     "src/components/prediction/OracleLeaderboard.tsx",
-     "src/components/quest-builder/QuestPreview.tsx",
-     "src/components/quiz/HardestQuestionsRanking.tsx",
-     "src/components/quiz/QuizDailyRanking.tsx",
-     "src/components/search/SearchFilters.tsx",
-     "src/components/search/SearchResultsList.tsx",
-     "src/components/security/AlertHeatmap.tsx",
-     "src/components/security/BlockedIPsPanel.tsx",
-     "src/components/security/SecurityNotificationsToggle.tsx",
-     "src/components/security/SecurityOverviewTab.tsx",
-     "src/components/security/SlaTargetEditor.tsx",
-     "src/components/sequence/SequenceProcedureStatsCard.tsx",
-     "src/components/shop-admin/PurchasesManager.tsx",
-     "src/components/shop/RewardCard.tsx",
-     "src/components/sidebar/SidebarUserStats.tsx",
-     "src/components/sidebar/menus.tsx",
-     "src/components/social/FeedFilters.tsx",
-     "src/components/succession/SuccessionPlanDetails.tsx",
-     "src/components/ui/daily-challenges.tsx",
-     "src/components/ui/daily-login-bonus.tsx",
-     "src/components/ui/gamified-toast.tsx",
-     "src/components/ui/lucky-drop.tsx",
-     "src/components/ui/micro-quest-card.tsx",
-     "src/components/ui/power-ups.tsx",
-     "src/components/ui/streak-tracker.tsx",
-     "src/components/ui/team-challenges.tsx",
-     "src/components/ui/weekly-goals-tracker.tsx",
-     "src/components/wager/WagerIntegrityCard.tsx",
-     "src/components/webhooks/BulkRotateDialog.tsx",
-     "src/lib/purchaseRisk.ts",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Attendance.tsx",
-     "src/pages/BIDashboard.tsx",
-     "src/pages/BossBattlePage.tsx",
-     "src/pages/BurnRate.tsx",
-     "src/pages/Checkins.tsx",
-     "src/pages/ErrorBudget.tsx",
-     "src/pages/Leagues.tsx",
-     "src/pages/MinhasTarefas.tsx",
-     "src/pages/PermissionsAdmin.tsx",
-     "src/pages/Postmortems.tsx",
-     "src/pages/QuestBuilder.tsx",
-     "src/pages/ReliabilitySLO.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/SecurityRunbook.tsx",
-     "src/pages/Shop.tsx",
-     "src/pages/WebhookSubscriptionDetail.tsx",
-     "src/pages/WebhooksAdmin.tsx",
-     "src/services/comboService.ts",
-     "src/services/socialFeedService.ts",
-     "src/stories/gamification/Leaderboard.stories.tsx",
-     "src/stories/user/AvatarAndProfile.stories.tsx",
-     "src/test/sequenciaDasMissoesDiarias.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/estado/09-validacao-e-errata.md",
-    6
-   ],
-   [
     "package.json",
     5
+   ],
+   [
+    "docs/estado/09-validacao-e-errata.md",
+    5
+   ],
+   [
+    "supabase/config.toml",
+    4
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -209939,7 +212599,15 @@
     4
    ],
    [
-    "supabase/config.toml",
+    "supabase/functions/_shared/contracts/_fixtures/index.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    3
+   ],
+   [
+    "supabase/functions/_shared/contracts/index.ts",
     3
    ],
    [
@@ -209959,18 +212627,6 @@
     2
    ],
    [
-    "supabase/functions/_shared/contracts/_fixtures/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/contracts/index.ts",
-    2
-   ],
-   [
     "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
     2
    ],
@@ -209979,11 +212635,11 @@
     2
    ],
    [
-    "src/pages/AdminTelemetria.tsx",
+    "src/test/mobileHeaderEsconde261214.test.tsx",
     2
    ],
    [
-    "src/pages/Runbook.tsx",
+    "src/test/sucessaoPosicaoInexistente36.test.ts",
     2
    ]
   ]

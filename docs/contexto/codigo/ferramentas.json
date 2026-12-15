@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1774)",
+   "TypeScript (1802)",
    "SQL (418)",
-   "Markdown (81)",
+   "Markdown (82)",
    "JavaScript (28)",
    "JSON (17)",
    "YAML (9)",
@@ -464,6 +464,11 @@
    "linhas": 99
   },
   {
+   "arquivo": "docs/porta-canal.md",
+   "titulo": "Porta `zapp-mensagens-canal`",
+   "linhas": 15
+  },
+  {
    "arquivo": "docs/prod-readiness.md",
    "titulo": "Prod Readiness — TaskGifts (Task_Gifts_V2)",
    "linhas": 199
@@ -529,8 +534,14 @@
   "usadas_nas_edges": [
    "ALLOWED_ORIGINS",
    "CRON_SECRET",
+   "EVOLUTION_API_FLAVOR",
+   "EVOLUTION_API_KEY",
+   "EVOLUTION_API_URL",
+   "EVOLUTION_INSTANCE_NAME",
+   "EVOLUTION_INSTANCE_TOKEN",
    "EXTERNAL_SEND_SECRET",
    "INTERNAL_FUNCTION_SECRET",
+   "MESSAGING_MEDIA_MAX_BYTES",
    "OPENROUTER_API_KEY",
    "PROMO_EVENTOS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
@@ -539,6 +550,7 @@
    "SLACK_ALERT_WEBHOOK_URL",
    "SLO_TARGET",
    "SUPABASE_ANON_KEY",
+   "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
    "TAREFA_EVENTOS_WEBHOOK_SECRETS",
@@ -692,6 +704,10 @@
     "arquivos": 1
    },
    {
+    "host": "accounts.google.com",
+    "arquivos": 1
+   },
+   {
     "host": "api.example.test",
     "arquivos": 1
    },
@@ -792,7 +808,15 @@
     "arquivos": 1
    },
    {
+    "host": "www.googleapis.com",
+    "arquivos": 1
+   },
+   {
     "host": "www.youtube-nocookie.com",
+    "arquivos": 1
+   },
+   {
+    "host": "www.zappweb.app.br",
     "arquivos": 1
    },
    {
@@ -808,12 +832,25 @@
     "arquivos": 1
    },
    {
+    "host": "zapp-web-v2.vercel.app",
+    "arquivos": 1
+   },
+   {
     "host": "zapp.test",
+    "arquivos": 1
+   },
+   {
+    "host": "zappweb.app.br",
     "arquivos": 1
    }
   ],
   "env_de_integracao": [
    "CRON_SECRET",
+   "EVOLUTION_API_FLAVOR",
+   "EVOLUTION_API_KEY",
+   "EVOLUTION_API_URL",
+   "EVOLUTION_INSTANCE_NAME",
+   "EVOLUTION_INSTANCE_TOKEN",
    "EXTERNAL_SEND_SECRET",
    "INTERNAL_FUNCTION_SECRET",
    "OPENROUTER_API_KEY",
@@ -841,7 +878,8 @@
    "security-weekly-digest",
    "tarefa-eventos",
    "webhook-health-monitor",
-   "zapp-mensagens"
+   "zapp-mensagens",
+   "zapp-mensagens-canal"
   ],
   "realtime": [
    "activity-comments-${activityId}",

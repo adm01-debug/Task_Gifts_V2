@@ -1809,6 +1809,11 @@
  ],
  "buckets": [
   {
+   "nome": "avatars",
+   "criado_em_sql": false,
+   "usado_em": 1
+  },
+  {
    "nome": "org-assets",
    "criado_em_sql": false,
    "usado_em": 1
@@ -24496,7 +24501,8 @@
     "passkey-auth",
     "reward-approval-review",
     "trail-recommendations",
-    "zapp-mensagens"
+    "zapp-mensagens",
+    "zapp-mensagens-canal"
    ],
    "triggers": [
     "update_profiles_updated_at"
@@ -35193,7 +35199,20 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [],
+ "tabelas_usadas_no_codigo_sem_definicao": [
+  "avatars",
+  "contacts",
+  "external_channel_routing",
+  "external_collaborators",
+  "external_groups",
+  "external_message_log",
+  "external_project_keys",
+  "external_projects",
+  "message_reactions",
+  "messages",
+  "whatsapp_connections",
+  "whatsapp_groups"
+ ],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "accept_campaign_goal",
@@ -35398,6 +35417,11 @@
   {
    "nome": "complete_trail_module",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "consume_rate_limit",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -35608,6 +35632,11 @@
   {
    "nome": "get_incident_metrics",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_instance_token",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -36023,6 +36052,11 @@
   {
    "nome": "resolve_board_challenge",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "resolve_network_policy",
+   "definida": false,
    "usada_em": 1
   },
   {
