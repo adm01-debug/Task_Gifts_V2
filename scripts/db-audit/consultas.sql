@@ -401,3 +401,20 @@ SELECT
       AND content::text ILIKE '%zapp_mensagens%') AS respostas_da_api_sem_prova,
   (SELECT string_agg(DISTINCT status_code::text, ' ') FROM net._http_response
     WHERE created > now() - interval '1 hour') AS codigos_http_ultima_hora;
+
+-- nome: corridas_do_cron_zapp
+-- `cron.job_run_details.return_message` guarda o id da requisicao criada por `net.http_post`;
+-- casando esse id com `net._http_response.id` sabe-se, por execucao, qual foi o codigo HTTP que a
+-- edge devolveu ao cron. E' o que separa "o job nao rodou" de "o job rodou e tomou 401".
+SELECT d.start_time,
+  d.status AS status_do_job,
+  left(btrim(coalesce(d.return_message, '')), 40) AS retorno_do_job,
+  r.status_code,
+  r.timed_out,
+  left(coalesce(r.error_msg, ''), 120) AS erro_da_requisicao
+FROM cron.job_run_details d
+LEFT JOIN net._http_response r
+  ON r.id = CASE WHEN d.return_message ~ '^[0-9]+$' THEN d.return_message::bigint END
+WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')
+ORDER BY d.start_time DESC
+LIMIT 10;
