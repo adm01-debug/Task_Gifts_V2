@@ -92,6 +92,8 @@ export interface ColaboradorDoDepartamento {
   telefone: string | null;
   departamento: string | null;
   grupo: string | null;
+  /** `true` quando o colaborador vem do Departamento Pessoal e ainda nao tem conta. */
+  sem_conta: boolean;
 }
 
 // As tabelas do Zapp nascem nesta PR: o types.ts gerado ainda nao as conhece,
@@ -217,6 +219,22 @@ export const zappMensagensService = {
   ): Promise<ResultadoEnvioZapp> {
     const { data, error } = await invokeEdge<ResultadoEnvioZapp>("zapp-mensagens", {
       body: { acao: "enviar", canal: "contato", usuario_id: usuarioId, texto },
+    });
+    if (error) throw error;
+    return data as ResultadoEnvioZapp;
+  },
+
+  /**
+   * Colaborador cadastrado sem conta no Task Gifts (vem do Departamento
+   * Pessoal). O aviso vai ao telefone dele; sem telefone, ao grupo do
+   * departamento.
+   */
+  async enviarParaSemConta(
+    colaboradorId: string,
+    texto: string,
+  ): Promise<ResultadoEnvioZapp> {
+    const { data, error } = await invokeEdge<ResultadoEnvioZapp>("zapp-mensagens", {
+      body: { acao: "enviar", canal: "contato", sem_conta_id: colaboradorId, texto },
     });
     if (error) throw error;
     return data as ResultadoEnvioZapp;
