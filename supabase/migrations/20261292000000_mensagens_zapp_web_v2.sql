@@ -13,23 +13,28 @@
 --                              o administrador nao prova entrega nem diagnostica
 --                              falha (o "enviou e nao chegou" fica invisivel).
 --
--- Quem entrega e a edge `zapp-mensagens`, que chama a API de integracao do Zapp
--- (`integration-messages`, POST /messages/send-text). O front nunca fala com o
--- Zapp: a chave de servico do Zapp fica em secret da edge e a edge e o unico
--- papel com permissao de escrita nessas tabelas.
+-- Quem entrega e a edge `zapp-mensagens`, que chama a porta unica de envio do
+-- Zapp (`external-send-message`, autenticada por `x-cron-secret`). O front nunca
+-- fala com o Zapp: o segredo fica em secret da edge e a edge e o unico papel com
+-- permissao de escrita nessas tabelas.
 
 -- 1) Grupos de trabalho --------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.zapp_grupos_trabalho (
   id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   nome            text NOT NULL,
+  -- Chave do grupo no Zapp (`external_groups.group_key`): e por ela que o envio
+  -- resolve o JID. Sem ela o grupo existiria so na tela.
+  group_key       text NOT NULL,
   jid             text NOT NULL,
   departamento_id uuid REFERENCES public.departments(id) ON DELETE SET NULL,
   ativo           boolean NOT NULL DEFAULT true,
   observacao      text,
   created_at      timestamptz NOT NULL DEFAULT now(),
   updated_at      timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT zapp_grupos_trabalho_nome_unico  UNIQUE (nome),
+  CONSTRAINT zapp_grupos_trabalho_nome_unico      UNIQUE (nome),
+  CONSTRAINT zapp_grupos_trabalho_group_key_unico UNIQUE (group_key),
   CONSTRAINT zapp_grupos_trabalho_nome_tamanho CHECK (length(btrim(nome)) BETWEEN 2 AND 80),
+  CONSTRAINT zapp_grupos_trabalho_chave_formato CHECK (group_key ~ '^[a-z0-9][a-z0-9_-]{1,79}$'),
   CONSTRAINT zapp_grupos_trabalho_jid_formato  CHECK (jid ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\.us$')
 );
 
@@ -51,10 +56,13 @@ CREATE TABLE IF NOT EXISTS public.zapp_mensagens (
   id_externo      text,
   created_at      timestamptz NOT NULL DEFAULT now(),
   updated_at      timestamptz NOT NULL DEFAULT now(),
-  -- Formato tem que casar com o canal: grupo carrega `@g.us`, contato so digitos.
+  -- Formato tem que casar com o canal: grupo carrega `@g.us`, contato e telefone
+  -- (so digitos) ou o e-mail de `external_collaborators` quando o colaborador
+  -- nao tem telefone.
   CONSTRAINT zapp_mensagens_destino_coerente CHECK (
     (canal = 'grupo'   AND destino ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\.us$')
     OR (canal = 'contato' AND destino ~ '^[0-9]{8,15}$')
+    OR (canal = 'contato' AND destino ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$')
     -- Colaborador sem telefone: a linha fica registrada com destino '-' para o
     -- painel mostrar quem nao recebeu, sem inventar numero.
     OR (status = 'sem_destino' AND destino = '-')

@@ -44,6 +44,7 @@ const COLABORADOR_SEM_TELEFONE = {
 const GRUPO = {
   id: "g1",
   nome: "Comercial",
+  group_key: "comercial",
   jid: "5511999999999-1600000000@g.us",
   departamento_id: null,
   ativo: true,
@@ -76,7 +77,7 @@ function prepararAmbiente() {
     COLABORADOR_SEM_TELEFONE,
     COLABORADOR_COM_TELEFONE,
   ]);
-  espiao.salvarGrupo.mockResolvedValue(undefined);
+  espiao.salvarGrupo.mockResolvedValue({ ok: true, id: "g2", erro: null });
   espiao.excluirGrupo.mockResolvedValue(undefined);
   espiao.enviarParaColaborador.mockResolvedValue({
     status: "enviado",
@@ -139,6 +140,7 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
     render(provedor(<MensagensColaboradores />));
 
     fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Logistica" } });
+    fireEvent.change(screen.getByLabelText("Chave no Zapp"), { target: { value: "Logistica" } });
     fireEvent.change(screen.getByLabelText("JID"), {
       target: { value: "5511888887777-1700000000@g.us" },
     });
@@ -149,9 +151,44 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
         expect.objectContaining({
           id: undefined,
           nome: "Logistica",
+          // A chave e o endereco do grupo no Zapp: vai sempre em minusculas.
+          group_key: "logistica",
           jid: "5511888887777-1700000000@g.us",
         }),
       ),
+    );
+  });
+
+  it("nao cadastra grupo sem a chave do Zapp", async () => {
+    render(provedor(<MensagensColaboradores />));
+
+    fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Logistica" } });
+    fireEvent.change(screen.getByLabelText("JID"), {
+      target: { value: "5511888887777-1700000000@g.us" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Cadastrar/ }));
+
+    await waitFor(() => expect(espiao.salvarGrupo).not.toHaveBeenCalled());
+  });
+
+  it("mostra o motivo quando o Zapp recusa o grupo", async () => {
+    espiao.salvarGrupo.mockResolvedValue({
+      ok: false,
+      id: null,
+      erro: "Credencial da integracao do Zapp recusada.",
+    });
+    render(provedor(<MensagensColaboradores />));
+
+    fireEvent.change(screen.getByLabelText("Nome"), { target: { value: "Logistica" } });
+    fireEvent.change(screen.getByLabelText("Chave no Zapp"), { target: { value: "logistica" } });
+    fireEvent.change(screen.getByLabelText("JID"), {
+      target: { value: "5511888887777-1700000000@g.us" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Cadastrar/ }));
+
+    const { toast } = await import("sonner");
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith("Credencial da integracao do Zapp recusada."),
     );
   });
 
@@ -165,7 +202,7 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
 
     await waitFor(() =>
       expect(espiao.salvarGrupo).toHaveBeenCalledWith(
-        expect.objectContaining({ id: "g1", nome: "Comercial" }),
+        expect.objectContaining({ id: "g1", nome: "Comercial", group_key: "comercial" }),
       ),
     );
   });

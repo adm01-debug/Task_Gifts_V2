@@ -99,6 +99,7 @@ export function MensagensColaboradores() {
   const [editandoId, setEditandoId] = useState<string | null>(null);
   const [novoGrupo, setNovoGrupo] = useState({
     nome: "",
+    group_key: "",
     jid: "",
     departamento_id: "",
     ativo: true,
@@ -146,7 +147,7 @@ export function MensagensColaboradores() {
         toast.success("Mensagem aceita pelo Zapp.");
         setTexto("");
       } else if (resultado.status === "sem_destino") {
-        toast.warning("O colaborador nao tem telefone cadastrado.");
+        toast.warning("O colaborador nao tem telefone nem e-mail cadastrado.");
       } else {
         toast.error(resultado.erro ?? "O Zapp recusou a mensagem.");
       }
@@ -158,22 +159,26 @@ export function MensagensColaboradores() {
 
   const salvarGrupo = useMutation({
     mutationFn: async () => {
-      if (!novoGrupo.nome.trim() || !novoGrupo.jid.trim()) {
-        throw new Error("Nome e JID do grupo sao obrigatorios.");
+      if (!novoGrupo.nome.trim() || !novoGrupo.jid.trim() || !novoGrupo.group_key.trim()) {
+        throw new Error("Nome, chave do Zapp e JID do grupo sao obrigatorios.");
       }
-      await zappMensagensService.salvarGrupo({
+      const resultado = await zappMensagensService.salvarGrupo({
         id: editandoId ?? undefined,
         nome: novoGrupo.nome.trim(),
+        group_key: novoGrupo.group_key.trim(),
         jid: novoGrupo.jid.trim(),
         departamento_id: novoGrupo.departamento_id || null,
         ativo: novoGrupo.ativo,
         observacao: null,
       });
+      if (!resultado.ok) {
+        throw new Error(resultado.erro ?? "O Zapp recusou o grupo.");
+      }
     },
     onSuccess: () => {
       toast.success(editandoId ? "Grupo atualizado." : "Grupo cadastrado.");
       setEditandoId(null);
-      setNovoGrupo({ nome: "", jid: "", departamento_id: "", ativo: true });
+      setNovoGrupo({ nome: "", group_key: "", jid: "", departamento_id: "", ativo: true });
       queryClient.invalidateQueries({ queryKey: ["zapp-grupos"] });
     },
     onError: (erro) =>
@@ -186,7 +191,8 @@ export function MensagensColaboradores() {
       toast.success("Grupo removido.");
       queryClient.invalidateQueries({ queryKey: ["zapp-grupos"] });
     },
-    onError: () => toast.error("Falha ao remover o grupo."),
+    onError: (erro: unknown) =>
+      toast.error(erro instanceof Error ? erro.message : "Falha ao remover o grupo."),
   });
 
   const colaboradoresOrdenados = useMemo(() => {
@@ -370,8 +376,9 @@ export function MensagensColaboradores() {
             <Users className="h-4 w-4" /> Grupos de trabalho
           </CardTitle>
           <CardDescription>
-            O JID é o endereço do grupo no WhatsApp (formato
-            <code className="mx-1 rounded bg-muted px-1">5511999999999-1600000000@g.us</code>).
+            A chave é o nome do grupo no Zapp e o JID é o endereço no WhatsApp
+            (<code className="mx-1 rounded bg-muted px-1">5511999999999-1600000000@g.us</code>).
+            Os dois são gravados no Zapp antes de aparecerem aqui.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -385,6 +392,20 @@ export function MensagensColaboradores() {
                   setNovoGrupo((atual) => ({ ...atual, nome: evento.target.value }))
                 }
                 placeholder="Comercial"
+              />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="grupo-group-key">Chave no Zapp</Label>
+              <Input
+                id="grupo-group-key"
+                value={novoGrupo.group_key}
+                onChange={(evento) =>
+                  setNovoGrupo((atual) => ({
+                    ...atual,
+                    group_key: evento.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""),
+                  }))
+                }
+                placeholder="comercial"
               />
             </div>
             <div className="space-y-1">
@@ -472,7 +493,9 @@ export function MensagensColaboradores() {
                 <li key={grupo.id} className="flex items-center justify-between gap-2 py-2">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{grupo.nome}</p>
-                    <p className="truncate text-xs text-muted-foreground">{grupo.jid}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {grupo.group_key} · {grupo.jid}
+                    </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant={grupo.ativo ? "default" : "secondary"}>
@@ -486,6 +509,7 @@ export function MensagensColaboradores() {
                         setEditandoId(grupo.id);
                         setNovoGrupo({
                           nome: grupo.nome,
+                          group_key: grupo.group_key,
                           jid: grupo.jid,
                           departamento_id: grupo.departamento_id ?? "",
                           ativo: grupo.ativo,

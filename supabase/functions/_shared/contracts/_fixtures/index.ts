@@ -355,6 +355,19 @@ const FIXTURES: Record<string, ContractFixtures> = {
       },
       { nome: "diagnosticar conexao", payload: { acao: "diagnosticar" } },
       { nome: "cron de pendentes", payload: { acao: "notificar_pendentes" } },
+      {
+        nome: "cadastrar grupo de trabalho no Zapp (MensagensColaboradores)",
+        payload: {
+          acao: "grupo_salvar",
+          nome: "Comercial",
+          group_key: "comercial",
+          jid: "5511999999999-1600000000@g.us",
+          departamento_id: UUID_A,
+          ativo: true,
+          observacao: null,
+        },
+      },
+      { nome: "excluir grupo de trabalho", payload: { acao: "grupo_excluir", grupo_id: UUID_B } },
     ],
     missing: [
       { nome: "sem acao", payload: { texto: "oi" }, field: "acao", code: "invalid_type" },

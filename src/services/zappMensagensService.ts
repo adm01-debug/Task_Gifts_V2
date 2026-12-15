@@ -16,10 +16,11 @@ export type StatusMensagemZapp =
   | "sem_destino"
   | "zapp_indisponivel";
 
-/** Grupo de WhatsApp de trabalho: o JID `...@g.us` e o endereco do grupo. */
+/** Grupo de WhatsApp de trabalho: `group_key` e a chave do grupo no Zapp. */
 export interface GrupoTrabalho {
   id: string;
   nome: string;
+  group_key: string;
   jid: string;
   departamento_id: string | null;
   ativo: boolean;
@@ -58,6 +59,14 @@ export interface DiagnosticoZapp {
   conexao: string;
   motivo?: string;
   provedor?: string;
+  colaboradores?: number;
+  grupos?: number;
+}
+
+export interface ResultadoGrupoZapp {
+  ok: boolean;
+  id: string | null;
+  erro: string | null;
 }
 
 export interface ColaboradorComTelefone {
@@ -95,22 +104,38 @@ export const zappMensagensService = {
     return (data ?? []) as GrupoTrabalho[];
   },
 
+  /**
+   * Grupo vive no Zapp (`external_groups`): a edge grava la primeiro e so entao
+   * espelha aqui, para a tela nunca mostrar um grupo que o envio desconhece.
+   */
   async salvarGrupo(
-    grupo: Pick<GrupoTrabalho, "nome" | "jid" | "departamento_id" | "ativo"> & {
+    grupo: Pick<GrupoTrabalho, "nome" | "group_key" | "jid" | "departamento_id" | "ativo"> & {
       id?: string;
       observacao?: string | null;
     },
-  ): Promise<void> {
-    const { id, ...campos } = grupo;
-    const { error } = id
-      ? await banco.from("zapp_grupos_trabalho").update(campos).eq("id", id)
-      : await banco.from("zapp_grupos_trabalho").insert(campos);
+  ): Promise<ResultadoGrupoZapp> {
+    const { data, error } = await invokeEdge<ResultadoGrupoZapp>("zapp-mensagens", {
+      body: {
+        acao: "grupo_salvar",
+        grupo_id: grupo.id ?? null,
+        nome: grupo.nome,
+        group_key: grupo.group_key,
+        jid: grupo.jid,
+        departamento_id: grupo.departamento_id,
+        ativo: grupo.ativo,
+        observacao: grupo.observacao ?? null,
+      },
+    });
     if (error) throw error;
+    return data as ResultadoGrupoZapp;
   },
 
   async excluirGrupo(id: string): Promise<void> {
-    const { error } = await banco.from("zapp_grupos_trabalho").delete().eq("id", id);
+    const { data, error } = await invokeEdge<ResultadoGrupoZapp>("zapp-mensagens", {
+      body: { acao: "grupo_excluir", grupo_id: id },
+    });
     if (error) throw error;
+    if (!data?.ok) throw new Error(data?.erro ?? "Nao foi possivel excluir o grupo.");
   },
 
   /** Colaboradores com telefone: sao os unicos que conseguem receber hoje. */

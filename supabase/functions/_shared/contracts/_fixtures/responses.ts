@@ -265,13 +265,15 @@ const RESPONSES: Record<string, ResponseFixtures> = {
       ],
     },
 
-  // zapp-mensagens/index.ts: enviar (200) / diagnosticar (200) / notificar_pendentes (200).
+  // zapp-mensagens/index.ts: enviar (200) / diagnosticar (200) / notificar_pendentes (200) /
+  // grupo_salvar e grupo_excluir (200).
   // `falhou` (502), `sem_destino` (422) e `zapp_indisponivel` (503) NAO entram como validos:
   // o schema de resposta descreve corpo 2xx, e estas amostras provariam o contrario.
   "zapp-mensagens": {
     valid: [
       { nome: "mensagem enviada pelo Zapp", payload: { status: "enviado", mensagemId: UUID_A, destino: "5511999998888", erro: null } },
-      { nome: "diagnostico com conexao aberta", payload: { ok: true, conexao: "open", provedor: "evolution" } },
+      { nome: "diagnostico com conexao aberta", payload: { ok: true, conexao: "conectada", provedor: "zapp", colaboradores: 8, grupos: 2 } },
+      { nome: "grupo gravado no Zapp", payload: { ok: true, id: UUID_B, erro: null } },
       { nome: "cron sem nada pendente", payload: { tentadas: 0, enviadas: 0, semDestino: 0 } },
     ],
     invalid: [
