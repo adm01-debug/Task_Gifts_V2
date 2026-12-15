@@ -425,7 +425,7 @@ LIMIT 10;
 -- log e sem linha no historico. Esta consulta separa "ausencia de perfil" de "sem telefone/e-mail".
 SELECT
   (SELECT count(*) FROM public.notifications) AS avisos_total,
-  (SELECT count(*) FROM public.notifications n JOIN public.profiles p ON p.user_id = n.user_id)
+  (SELECT count(*) FROM public.notifications n JOIN public.profiles p ON p.id = n.user_id)
     AS avisos_com_perfil,
   (SELECT count(*) FROM public.profiles) AS perfis,
   (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(email, '')), '') IS NULL)
@@ -434,4 +434,10 @@ SELECT
     AS perfis_com_telefone,
   (SELECT string_agg(CASE WHEN p.id IS NULL THEN 'sem_perfil' ELSE 'com_perfil' END, ' ' ORDER BY n.created_at DESC)
      FROM (SELECT id, user_id, created_at FROM public.notifications ORDER BY created_at DESC LIMIT 20) n
-     LEFT JOIN public.profiles p ON p.user_id = n.user_id) AS ultimos_vinte;
+     LEFT JOIN public.profiles p ON p.id = n.user_id) AS ultimos_vinte,
+  -- `profiles.id` E' o id do auth.users; coluna `user_id` nao existe nesta tabela. Qualquer
+  -- `select ... user_id` em `profiles` volta 400 do PostgREST, o que vira "colaborador
+  -- inexistente" em silencio. A lista abaixo e' a fonte da verdade das colunas.
+  (SELECT string_agg(column_name, ' ' ORDER BY ordinal_position)
+     FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'profiles') AS colunas_de_profiles;
