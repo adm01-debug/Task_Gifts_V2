@@ -4,7 +4,7 @@
 |---|---|
 | nome | zapp-mensagens |
 | status | ACTIVE |
-| versão | 11 |
+| versão | 12 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/zapp-mensagens/index.ts |
 | import_map |  |

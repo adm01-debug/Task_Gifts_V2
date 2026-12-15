@@ -922,7 +922,7 @@
    "nome": "zapp-mensagens",
    "entrada": "supabase/functions/zapp-mensagens/index.ts",
    "arquivos": 2,
-   "linhas": 1354,
+   "linhas": 1403,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

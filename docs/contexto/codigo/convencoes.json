@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)",
+   "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)",
    "fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)",
    "chore(banco): consultas do erro e dos jobs do Zapp (#912)",
-   "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)",
-   "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)",
-   "chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)"
+   "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

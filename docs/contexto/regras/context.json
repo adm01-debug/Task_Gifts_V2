@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "99a3646f260bade237bb2aa29f955a82c0545f50",
+  "sha": "158b3520a7b8bb74a99db8793a14a62a7d231e58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 06:59 UTC",
+  "generated_at": "2026-12-15 07:36 UTC",
   "files_total": 2364,
   "code_files": 2223,
-  "code_lines": 374221
+  "code_lines": 374285
  },
  "version": "1.3.2",
- "facts_hash": "f779f6c1e373bdd3",
+ "facts_hash": "b3a3c0cafe0d71b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -60750,7 +60750,7 @@
   {
    "module": "scripts",
    "files": 61,
-   "lines": 20822,
+   "lines": 20837,
    "tables": [
     "a",
     "contacts",
@@ -62312,7 +62312,7 @@
   {
    "module": "supabase/functions",
    "files": 86,
-   "lines": 12567,
+   "lines": 12616,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -87399,6 +87399,11 @@
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "name": "LIMITE_NOTIFICACOES",
     "value": "25"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "name": "JANELA_DAS_NOTIFICACOES_HORAS",
+    "value": "24"
    }
   ],
   "transition_maps": [
@@ -94821,6 +94826,18 @@
     "file": "supabase/functions/zapp-mensagens/index_test.ts",
     "field": "status",
     "value": "duplicate",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "falhou",
     "kind": "escreve"
    },
    {
@@ -139180,7 +139197,8 @@
       "escreve:supabase/functions/zapp-mensagens/index.ts"
      ],
      "falhou": [
-      "escreve:supabase/functions/zapp-mensagens/index.ts"
+      "escreve:supabase/functions/zapp-mensagens/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ],
      "zapp_indisponivel": [
       "compara:supabase/functions/zapp-mensagens/index.ts",
@@ -158615,7 +158633,7 @@
   },
   "scripts/db-audit/consultas.sql": {
    "path": "scripts/db-audit/consultas.sql",
-   "lines": 483,
+   "lines": 498,
    "temporal": [
     "AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,",
     "WHERE created > now() - interval '1 hour'",
@@ -205410,7 +205428,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 900,
+   "lines": 921,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -205501,6 +205519,7 @@
      "status"
     ],
     "notifications": [
+     "created_at",
      "id",
      "message",
      "title",
@@ -205529,6 +205548,10 @@
     {
      "name": "LIMITE_NOTIFICACOES",
      "value": "25"
+    },
+    {
+     "name": "JANELA_DAS_NOTIFICACOES_HORAS",
+     "value": "24"
     }
    ],
    "status_values": [
@@ -205691,7 +205714,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 454,
+   "lines": 482,
    "errors": [
     "email invalido"
    ],
@@ -205709,6 +205732,16 @@
     {
      "field": "status",
      "value": "duplicate",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
      "kind": "escreve"
     }
    ],
@@ -207846,10 +207879,29 @@
   }
  },
  "git": {
-  "sha": "99a3646f260bade237bb2aa29f955a82c0545f50",
+  "sha": "158b3520a7b8bb74a99db8793a14a62a7d231e58",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "158b352",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)",
+    "files": [
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
+   {
+    "sha": "73cdd5a",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)",
+    "files": [
+     "scripts/db-audit/consultas.sql"
+    ]
+   },
    {
     "sha": "99a3646",
     "date": "2026-12-15",
@@ -208277,31 +208329,24 @@
     "files": [
      "docs/estado/09-validacao-e-errata.md"
     ]
-   },
-   {
-    "sha": "b821942",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): verifica as etapas 10-28 do PLANO-200 (Bloco 2) no codigo atual (#884)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md"
-    ]
-   },
-   {
-    "sha": "5503c6f",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): auditoria byte a byte das 16 branches claude e limpeza com tags de arquivo (#883)",
-    "files": [
-     "docs/pendencias/11-auditoria-branches-remotas.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
-    9
+    8
+   ],
+   [
+    "supabase/functions/zapp-mensagens/index.ts",
+    4
+   ],
+   [
+    "supabase/functions/zapp-mensagens/index_test.ts",
+    4
+   ],
+   [
+    "scripts/db-audit/consultas.sql",
+    4
    ],
    [
     "package.json",
@@ -208310,18 +208355,6 @@
    [
     "docs/estado/02-componentes.md",
     4
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index.ts",
-    3
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index_test.ts",
-    3
-   ],
-   [
-    "scripts/db-audit/consultas.sql",
-    3
    ],
    [
     "bun.lock",
