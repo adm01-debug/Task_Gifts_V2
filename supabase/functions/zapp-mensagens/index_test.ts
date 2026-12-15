@@ -46,10 +46,12 @@ function stubRepo(opcoes: {
       Promise.resolve(opcoes.grupoDoColaborador ?? grupos.find((g) => g.ativo) ?? null),
     colaboradorSemContaPorId: (id) =>
       Promise.resolve(semConta.find((c) => c.id === id) ?? null),
-    colaboradorSemContaPorEmail: (email) =>
-      Promise.resolve(
-        semConta.find((c) => c.email.toLowerCase() === email.toLowerCase()) ?? null,
-      ),
+    colaboradorSemContaPorEmail: (email) => {
+      const alvo = email.trim().toLowerCase();
+      return Promise.resolve(
+        semConta.find((c) => c.email.toLowerCase() === alvo) ?? null,
+      );
+    },
     grupoDoDepartamento: () => Promise.resolve(opcoes.grupoDoDepartamento ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
@@ -385,17 +387,23 @@ Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP"
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const comTelefone: ColaboradorSemConta = {
     ...semConta,
-    id: "sem-conta-com-telefone",
-    email: "carla@promo.test",
+    nome: "Maria do DP",
     telefone_e164: "+5511990001001",
   };
+  const perfilDaMaria: Perfil = {
+    id: "perfil-3",
+    display_name: "Maria (conta)",
+    phone: null,
+    email: semConta.email,
+  };
   const repo = stubRepo({
-    perfis: [perfilSemTelefone, perfilSoEmail],
-    colaboradoresSemConta: [semConta, comTelefone],
+    perfis: [perfilSemTelefone, perfilDaMaria],
+    colaboradoresSemConta: [comTelefone],
+    grupoDoDepartamento: grupoAtivo,
     registro,
     notificacoes: [
-      { id: "n-1", user_id: "perfil-2", title: "Meta", message: "Aviso sem telefone." },
-      { id: "n-2", user_id: "perfil-3", title: "Meta", message: "Aviso com telefone." },
+      { id: "n-1", user_id: "perfil-3", title: "Meta", message: "Aviso." },
+      { id: "n-2", user_id: "perfil-2", title: "Meta", message: "Aviso." },
     ],
   });
   const resumo = await notificarPendentes(
@@ -404,11 +412,17 @@ Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP"
       return Promise.resolve(aceito());
     }),
   );
+  // n-1: e-mail da conta esta no cadastro do DP com celular -> vai ao celular do DP.
+  // n-2: conta sem telefone e sem cadastro com celular -> cai no grupo do departamento.
+  assertEquals(JSON.stringify(registro.linhas.map((l)=>[l.notificacao_id,l.canal,l.destino,l.status,l.destino_nome])), "xxx");
   assertEquals(resumo.enviadas, 2);
   assertEquals(resumo.semDestino, 0);
-  // Quem tem telefone no DP recebe no telefone do DP, nao no grupo.
-  assertEquals(registro.linhas[1].canal, "contato");
-  assertEquals(registro.linhas[1].destino, "+5511990001001");
+  const celularDoDp = registro.linhas.find((l) => l.notificacao_id === "n-1");
+  assertEquals(celularDoDp?.canal, "contato");
+  assertEquals(celularDoDp?.destino, "5511990001001");
+  assertEquals(celularDoDp?.destino_nome, "Maria do DP");
+  const peloGrupo = registro.linhas.find((l) => l.notificacao_id === "n-2");
+  assertEquals(peloGrupo?.canal, "grupo");
 });
 
 Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino", async () => {
