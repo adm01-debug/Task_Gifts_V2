@@ -728,6 +728,7 @@ DECLARE
   v_grant jsonb;
   v_ja bigint;
   v_efeito jsonb;
+  v_estado text;
 BEGIN
   v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid;
   v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer;
@@ -761,7 +762,7 @@ BEGIN
   -- descartaria o atraso de amanha. O dedupe dela e pela chave do dia
   -- (`tarefa_penalidade_aplicada` PK (tarefa_dono_id, dia)).
   IF p_tipo <> 'tarefa.atrasada' THEN
-    SELECT e.versao_aplicada INTO v_versao_aplicada
+    SELECT e.versao_aplicada, e.ultimo_tipo INTO v_versao_aplicada, v_estado
       FROM public.tarefa_evento_estado e
      WHERE e.tarefa_dono_id = v_dono;
 
@@ -906,8 +907,11 @@ BEGIN
   ELSIF p_tipo = 'tarefa.concluida' THEN
     -- Final repetido: o kit reemite a mesma `versao_dono` e o efeito ja esta
     -- aplicado. Repetir creditaria de novo por um `evento_id` novo. Fato novo
-    -- (reaberta no meio) sobe a versao em `tarefa_evento_estado` e passa.
-    IF v_versao_aplicada IS NOT NULL AND v_versao <= v_versao_aplicada THEN
+    -- (reaberta/cancelamento no meio) muda o estado aplicado e passa mesmo
+    -- com a versao igual.
+    IF v_versao_aplicada IS NOT NULL
+       AND v_versao <= v_versao_aplicada
+       AND COALESCE(v_estado, '') IN ('tarefa.concluida', 'tarefa.cancelada') THEN
       v_efeito := v_efeito || jsonb_build_object(
         'aplicado', false, 'motivo', 'fora_de_ordem',
         'versao_aplicada', v_versao_aplicada,
