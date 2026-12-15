@@ -238,6 +238,12 @@ BEGIN
       ADD CONSTRAINT external_tasks_reward_teto CHECK (
         COALESCE(xp_reward, 0) BETWEEN 0 AND 10000
         AND COALESCE(coin_reward, 0) BETWEEN 0 AND 10000
+        -- origem `propria` pontua zero: a tabela nao guarda valor que o
+        -- receptor pagaria. Vale para escrita direta e para o receptor.
+        -- Origem `propria` pontua zero (regra do dono). Vale para escrita
+        -- direta na tabela e para o receptor.
+        AND (origem_tarefa IS DISTINCT FROM 'propria' OR COALESCE(xp_reward, 0) = 0)
+        AND (origem_tarefa IS DISTINCT FROM 'propria' OR COALESCE(coin_reward, 0) = 0)
       ) NOT VALID;
   END IF;
 END
