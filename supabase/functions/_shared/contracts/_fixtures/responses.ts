@@ -369,6 +369,6 @@ const RESPONSES: Record<string, ResponseFixtures> = {
   },
 };
 
-export function responsesFor(name: string): ResponseFixture | undefined {
+export function responsesFor(name: string): ResponseFixtures | undefined {
   return RESPONSES[name];
 }

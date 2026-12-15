@@ -15,7 +15,7 @@ export const ZappMensagensCanalRequestSchema = z.object({
     "upsert_group",
     "list",
     "upsert_project_key",
-  ]).optional(),
+  ]),
   audience: z.enum(["collaborator", "group", "broadcast"]).optional(),
   message: z.string().max(4096).optional(),
   media: z.object({
