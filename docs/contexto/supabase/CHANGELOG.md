@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 17:22 UTC
+
+- **colunas** adicionado (4): `public.colaborador_grupo_suprimento.created_at`, `public.colaborador_grupo_suprimento.motivo`, `public.colaborador_grupo_suprimento.suprimido_por`, `public.colaborador_grupo_suprimento.usuario_id`
+- **colunas** alterado (1): `public.zapp_mensagens.grupo_id`
+- **constraints** adicionado (4): `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_motivo_tamanho`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_pkey`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_suprimido_por_fkey`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_usuario_id_fkey`
+- **functions** adicionado (3): `public.zapp_colaboradores_do_departamento()`, `public.zapp_destinos_do_colaborador(_usuario_id uuid)`, `public.zapp_grupo_do_colaborador(_usuario_id uuid)`
+- **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`
+- **grants** adicionado (2): `public.colaborador_grupo_suprimento:authenticated`, `public.colaborador_grupo_suprimento:service_role`
+- **indexes** adicionado (2): `public.colaborador_grupo_suprimento_pkey`, `public.idx_zapp_mensagens_grupo`
+- **lints** adicionado (6): `fk_without_index:public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_suprimido_por_fkey`, `policy_auth_fn_not_wrapped:public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono`, `policy_auth_fn_not_wrapped:public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_leitura_gestor`, `rpc_anon_executable:public.zapp_colaboradores_do_departamento()`, `rpc_anon_executable:public.zapp_destinos_do_colaborador(_usuario_id uuid)`, `rpc_anon_executable:public.zapp_grupo_do_colaborador(_usuario_id uuid)`
+- **lints** removido (1): `fk_without_index:public.zapp_mensagens.zapp_mensagens_grupo_id_fkey`
+- **migrations** adicionado (1): `20261295000000_aviso_por_grupo_do_departamento`
+- **policies (RLS)** adicionado (2): `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono`, `public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_leitura_gestor`
+- **tabelas** adicionado (1): `public.colaborador_grupo_suprimento`
+
 ## 2026-12-15 16:28 UTC
 
 - **edge functions** alterado (23): `admin-alerts`, `ai-course-builder`, `burn-rate-monitor`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `error-budget-monitor`, `generate-quiz-questions`, `passkey-auth`, `push-device-revoked`, `push-outbox-dispatcher`, `push-public-key`, `reward-approval-review`, `security-weekly-digest`, `send-campaign-push`, `tarefa-eventos`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-health-monitor`, `webhook-ping`, `zapp-mensagens`

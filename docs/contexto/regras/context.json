@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5abd70558059753843f780da2e3f9c086ccd2333",
+  "sha": "65c30413208961f63823fee78834b6b498d7592a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 15:29 UTC",
+  "generated_at": "2026-12-15 17:23 UTC",
   "files_total": 2372,
   "code_files": 2230,
   "code_lines": 376694
@@ -209440,10 +209440,19 @@
   }
  },
  "git": {
-  "sha": "5abd70558059753843f780da2e3f9c086ccd2333",
+  "sha": "65c30413208961f63823fee78834b6b498d7592a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "65c3041",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)",
+    "files": [
+     "scripts/db-audit/migration-pendentes.json"
+    ]
+   },
    {
     "sha": "5abd705",
     "date": "2026-12-15",
@@ -209894,18 +209903,6 @@
      "src/stories/user/AvatarAndProfile.stories.tsx",
      "src/test/sequenciaDasMissoesDiarias.test.tsx"
     ]
-   },
-   {
-    "sha": "1720a17",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): esqueleto de carga vira alvo do skip link e foco espera o conteúdo real (#886)",
-    "files": [
-     "src/components/navigation/AppShellSkeleton.tsx",
-     "src/components/navigation/PageTransition.tsx",
-     "src/test/anuncioDeRotaEFoco.test.tsx",
-     "src/test/landmarkMainUnico.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -209916,6 +209913,10 @@
    [
     "package.json",
     5
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    4
    ],
    [
     "bun.lock",
@@ -209936,10 +209937,6 @@
    [
     "docs/estado/02-componentes.md",
     4
-   ],
-   [
-    "scripts/db-audit/migration-pendentes.json",
-    3
    ],
    [
     "supabase/config.toml",

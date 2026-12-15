@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5abd70558059753843f780da2e3f9c086ccd2333",
+  "commit": "65c30413208961f63823fee78834b6b498d7592a",
   "branch": "main",
-  "data_commit": "2026-12-15T12:26:42-03:00",
+  "data_commit": "2026-12-15T14:02:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "65c3041",
+    "data": "2026-12-15",
+    "assunto": "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)"
+   },
    {
     "sha": "5abd705",
     "data": "2026-12-15",
@@ -126,14 +131,9 @@
     "sha": "46dfecc",
     "data": "2026-12-14",
     "assunto": "feat(mobile): cabecalho do fluxo mobile esconde ao rolar (liga o MobileHidingHeader orfao) (#894)"
-   },
-   {
-    "sha": "4ac6027",
-    "data": "2026-12-14",
-    "assunto": "fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)"
    }
   ],
-  "arquivos_mudados_7d": 686,
+  "arquivos_mudados_7d": 683,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "pasta": "src/components/engagement",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",

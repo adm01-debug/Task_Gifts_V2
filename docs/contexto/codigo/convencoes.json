@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)",
    "feat(tarefas): receptor dos eventos tarefa.* do kit promo-tarefas (#917)",
    "chore(deps): bump 37 dependencias em minor/patch (#918)",
    "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)",
-   "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)",
-   "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)"
+   "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

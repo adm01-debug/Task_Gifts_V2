@@ -391,3 +391,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261292000000 | [mensagens_zapp_web_v2](migrations/20261292000000_mensagens_zapp_web_v2.sql) | 30 |
 | 20261293000000 | [cron_zapp_mensagens_pendentes](migrations/20261293000000_cron_zapp_mensagens_pendentes.sql) | 7 |
 | 20261294000000 | [receptor_tarefas_do_kit](migrations/20261294000000_receptor_tarefas_do_kit.sql) | 70 |
+| 20261295000000 | [aviso_por_grupo_do_departamento](migrations/20261295000000_aviso_por_grupo_do_departamento.sql) | 0 |

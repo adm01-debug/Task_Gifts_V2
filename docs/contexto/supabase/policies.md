@@ -133,6 +133,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.climate_surveys | Creators can update surveys | UPDATE | PERMISSIVE | public | `((created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.climate_surveys | Everyone can view active surveys | SELECT | PERMISSIVE | public | `((status = ANY (ARRAY['active'::text, 'completed'::text])) OR (created_by = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |  |
 | public.climate_surveys | Managers can create climate surveys | INSERT | PERMISSIVE | public |  | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |
+| public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_dono | SELECT | PERMISSIVE | authenticated | `(usuario_id = auth.uid())` |  |
+| public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_leitura_gestor | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.colaborador_vinculo | colaborador_vinculo_gestor | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.competencies | Admins can manage competencies | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.competencies | Everyone can view competencies | SELECT | PERMISSIVE | public | `true` |  |

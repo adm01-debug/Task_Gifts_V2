@@ -23,7 +23,7 @@
 | 3 | `destino` | `text` | não |  |  |  |
 | 4 | `destino_nome` | `text` | sim |  |  |  |
 | 5 | `texto` | `text` | não |  |  |  |
-| 6 | `grupo_id` | `uuid` | sim |  |  |  |
+| 6 | `grupo_id` | `uuid` | sim |  |  | Preenchido quando o aviso individual caiu no grupo do departamento. |
 | 7 | `usuario_id` | `uuid` | sim |  |  |  |
 | 8 | `departamento_id` | `uuid` | sim |  |  |  |
 | 9 | `solicitante_id` | `uuid` | sim |  |  |  |
@@ -55,6 +55,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_zapp_mensagens_grupo | btree | grupo_id | não | sim | `(grupo_id IS NOT NULL)` | `CREATE INDEX idx_zapp_mensagens_grupo ON public.zapp_mensagens USING btree (grupo_id) WHERE (grupo_id IS NOT NULL)` |
 | zapp_mensagens_created_at_idx | btree | created_at | não | sim |  | `CREATE INDEX zapp_mensagens_created_at_idx ON public.zapp_mensagens USING btree (created_at DESC)` |
 | zapp_mensagens_notificacao_unica | btree | notificacao_id | sim | sim | `(notificacao_id IS NOT NULL)` | `CREATE UNIQUE INDEX zapp_mensagens_notificacao_unica ON public.zapp_mensagens USING btree (notificacao_id) WHERE (notificacao_id IS NOT NULL)` |
 | zapp_mensagens_pendentes_idx | btree | status | não | sim | `(status <> 'enviado'::text)` | `CREATE INDEX zapp_mensagens_pendentes_idx ON public.zapp_mensagens USING btree (status) WHERE (status <> 'enviado'::text)` |

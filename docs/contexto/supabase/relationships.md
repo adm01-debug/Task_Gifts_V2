@@ -88,6 +88,8 @@
 | public.climate_survey_questions | survey_id | public.climate_surveys | id | CASCADE | NO ACTION |
 | public.climate_survey_responses | survey_id | public.climate_surveys | id | CASCADE | NO ACTION |
 | public.climate_surveys | department_id | public.departments | id | SET NULL | NO ACTION |
+| public.colaborador_grupo_suprimento | suprimido_por | public.profiles | id | SET NULL | NO ACTION |
+| public.colaborador_grupo_suprimento | usuario_id | public.profiles | id | CASCADE | NO ACTION |
 | public.colaborador_vinculo | user_id | public.profiles | id | CASCADE | NO ACTION |
 | public.competencies | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.custom_badges | theme_id | public.gamification_themes | id | CASCADE | NO ACTION |

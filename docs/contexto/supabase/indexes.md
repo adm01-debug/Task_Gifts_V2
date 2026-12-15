@@ -196,6 +196,7 @@ Uso e tamanho em `stats.md`.
 | public.climate_surveys | idx_climate_surveys_dates | btree | starts_at, ends_at | não | sim |  |
 | public.climate_surveys | idx_climate_surveys_department_id | btree | department_id | não | sim |  |
 | public.climate_surveys | idx_climate_surveys_status | btree | status | não | sim |  |
+| public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_pkey | btree | usuario_id | sim | sim |  |
 | public.colaborador_vinculo | colaborador_vinculo_pkey | btree | dp_colaborador_id | sim | sim |  |
 | public.colaborador_vinculo | colaborador_vinculo_user_idx | btree | user_id | não | sim |  |
 | public.competencies | competencies_pkey | btree | id | sim | sim |  |
@@ -795,6 +796,7 @@ Uso e tamanho em `stats.md`.
 | public.zapp_grupos_trabalho | zapp_grupos_trabalho_group_key_unico | btree | group_key | sim | sim |  |
 | public.zapp_grupos_trabalho | zapp_grupos_trabalho_nome_unico | btree | nome | sim | sim |  |
 | public.zapp_grupos_trabalho | zapp_grupos_trabalho_pkey | btree | id | sim | sim |  |
+| public.zapp_mensagens | idx_zapp_mensagens_grupo | btree | grupo_id | não | sim | `(grupo_id IS NOT NULL)` |
 | public.zapp_mensagens | zapp_mensagens_created_at_idx | btree | created_at | não | sim |  |
 | public.zapp_mensagens | zapp_mensagens_notificacao_unica | btree | notificacao_id | sim | sim | `(notificacao_id IS NOT NULL)` |
 | public.zapp_mensagens | zapp_mensagens_pendentes_idx | btree | status | não | sim | `(status <> 'enviado'::text)` |

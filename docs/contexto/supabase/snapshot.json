@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -9318,6 +9318,58 @@
         "position": 17,
         "schema": "public",
         "table": "climate_surveys",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "usuario_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "suprimido_por",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
         "type": "timestamp with time zone"
       },
       {
@@ -37011,7 +37063,7 @@
         "type": "text"
       },
       {
-        "comment": null,
+        "comment": "Preenchido quando o aviso individual caiu no grupo do departamento.",
         "default": null,
         "generated": null,
         "identity": null,
@@ -41741,6 +41793,78 @@
         "schema": "public",
         "table": "climate_surveys",
         "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (motivo IS NULL OR length(btrim(motivo)) >= 2 AND length(btrim(motivo)) <= 200)",
+        "name": "colaborador_grupo_suprimento_motivo_tamanho",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "usuario_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (usuario_id)",
+        "name": "colaborador_grupo_suprimento_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "suprimido_por"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (suprimido_por) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "colaborador_grupo_suprimento_suprimido_por_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "usuario_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (usuario_id) REFERENCES profiles(id) ON DELETE CASCADE",
+        "name": "colaborador_grupo_suprimento_usuario_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "type": "FOREIGN KEY",
         "validated": true
       },
       {
@@ -63102,7 +63226,9 @@
             "public.tarefa_pontuacao_salvar",
             "public.transition_prediction_market",
             "public.unblock_board_players",
-            "public.weekly_challenge_settle"
+            "public.weekly_challenge_settle",
+            "public.zapp_colaboradores_do_departamento",
+            "public.zapp_destinos_do_colaborador"
           ],
           "triggers": [],
           "views": [
@@ -69731,6 +69857,99 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Colaborador com o departamento e o grupo de trabalho que recebe o aviso dele.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b9069656eaf5b826",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "zapp_colaboradores_do_departamento",
+        "owner": "postgres",
+        "returns": "TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, grupo text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_usuario_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Ordem do dono: contato com telefone; sem telefone, grupo do departamento; senao motivo.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2aa8f33ff4e0f0b5",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "zapp_destinos_do_colaborador",
+        "owner": "postgres",
+        "returns": "TABLE(ordem integer, canal text, destino text, grupo_id uuid, motivo text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_usuario_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [
+            "public.zapp_colaboradores_do_departamento",
+            "public.zapp_destinos_do_colaborador"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grupo de trabalho ativo do departamento do colaborador, respeitando o opt-out.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "b17ab0795f96eb6b",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "zapp_grupo_do_colaborador",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       }
     ],
     "grants": {
@@ -71046,6 +71265,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "climate_surveys"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "colaborador_grupo_suprimento"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "colaborador_grupo_suprimento"
         },
         {
           "grantee": "authenticated",
@@ -76429,6 +76660,20 @@
         "predicate": null,
         "schema": "public",
         "table": "climate_surveys"
+      },
+      {
+        "columns": [
+          "usuario_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX colaborador_grupo_suprimento_pkey ON public.colaborador_grupo_suprimento USING btree (usuario_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaborador_grupo_suprimento_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento"
       },
       {
         "columns": [
@@ -84991,6 +85236,20 @@
       },
       {
         "columns": [
+          "grupo_id"
+        ],
+        "definition": "CREATE INDEX idx_zapp_mensagens_grupo ON public.zapp_mensagens USING btree (grupo_id) WHERE (grupo_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_zapp_mensagens_grupo",
+        "predicate": "(grupo_id IS NOT NULL)",
+        "schema": "public",
+        "table": "zapp_mensagens"
+      },
+      {
+        "columns": [
           "created_at"
         ],
         "definition": "CREATE INDEX zapp_mensagens_created_at_idx ON public.zapp_mensagens USING btree (created_at DESC)",
@@ -85243,6 +85502,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['requested_card_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.card_trades.card_trades_requested_card_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['suprimido_por']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_suprimido_por_fkey",
         "severity": "BAIXA"
       },
       {
@@ -85537,12 +85802,6 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['departamento_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.zapp_mensagens.zapp_mensagens_departamento_id_fkey",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "fk_without_index",
-        "detail": "FK sem índice nas colunas ['grupo_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
-        "object": "public.zapp_mensagens.zapp_mensagens_grupo_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -86227,6 +86486,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.climate_surveys.Managers can create climate surveys",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_dono",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.colaborador_grupo_suprimento.colaborador_grupo_suprimento_leitura_gestor",
         "severity": "BAIXA"
       },
       {
@@ -88598,6 +88869,24 @@
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.verify_certificate(_code text)",
         "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_colaboradores_do_departamento()",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_destinos_do_colaborador(_usuario_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_grupo_do_colaborador(_usuario_id uuid)",
+        "severity": "INFO"
       }
     ],
     "migrations": [
@@ -90596,6 +90885,11 @@
         "statements": 70,
         "statements_sha": "0d0bdcd6b35afea9",
         "version": "20261294000000"
+      },
+      {
+        "name": "aviso_por_grupo_do_departamento",
+        "statements": [],
+        "version": "20261295000000"
       }
     ],
     "policies": [
@@ -92134,6 +92428,30 @@
         "table": "climate_surveys",
         "using": null,
         "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "colaborador_grupo_suprimento_dono",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "using": "(usuario_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "colaborador_grupo_suprimento_leitura_gestor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "colaborador_grupo_suprimento",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
       },
       {
         "cmd": "SELECT",
@@ -98473,6 +98791,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "climate_surveys",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Colaborador que nao quer receber o aviso no grupo do departamento (Zapp).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "colaborador_grupo_suprimento",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
