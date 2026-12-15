@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ea1c6382cc1551445de8314e1a88bda9cef5b99` (2026-12-15T02:30:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `99a3646f260bade237bb2aa29f955a82c0545f50` (2026-12-15T03:37:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2351 |
 | arquivos_codigo | 1800 |
-| linhas_codigo | 315128 |
+| linhas_codigo | 315218 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -284,7 +284,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, api.resend.com, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, projeto.exemplo.com, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com
 - webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor, zapp-mensagens
-- env de integração (só nomes): CRON_SECRET, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, ZAPP_MENSAGENS_CRON_SECRET
+- env de integração (só nomes): CRON_SECRET, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, ZAPP_ENVIO_TOKEN, ZAPP_MENSAGENS_CRON_SECRET
 
 ## Permissões / papéis
 - papéis no código: alert (26), status (23), admin (21), dialog (13), manager (12), user (11), button (8), alertdialog (6), progressbar (6), system (6), assistant (5), radiogroup (4), employee (3), listbox (3), mentor (3), menu (3), radio (3), tablist (3), tooltip (3), combobox (2), grid (2), group (2), slider (2), tab (2), Cargos (1), banner (1), checkbox (1), contentinfo (1), gridcell (1), img (1), link (1), list (1), listitem (1), long (1), menubar (1), menuitem (1), navigation (1), option (1), papel_fantasma (1), presentation (1), region (1), robot (1), role_assigned (1), searchbox (1), separator (1), short (1), super_admin (1), textbox (1)
@@ -310,8 +310,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15084 nós · 39757 arestas · 1126 comunidades · grafo do commit `5ea1c638`
-- comunidades maiores: Button (345), card.tsx (340), react (229), vitest (177), NotificationCenter.tsx (145), CardDescription (138), cn (133), client.ts (112), App.tsx (106), lucide-react (105), @tanstack/react-query (88), contracts/index.ts (87)
+- 15086 nós · 39765 arestas · 1100 comunidades · grafo do commit `99a3646f`
+- comunidades maiores: lucide-react (435), button.tsx (356), react (239), cn (220), vitest (187), date-fns (162), DevelopmentPlanManager.tsx (143), AdminPanel.tsx (141), App.tsx (106), NotificationCenter.tsx (103), trackEventos.ts (103), profilesService.ts (97)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -403,6 +403,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `99a3646` fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)
+- 2026-12-15 `960b8a2` chore(banco): consultas do erro e dos jobs do Zapp (#912)
 - 2026-12-15 `5ea1c63` fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)
 - 2026-12-15 `f83f911` fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)
 - 2026-12-15 `06ff277` chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)
@@ -416,8 +418,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `5d058fc` chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)
 - 2026-12-14 `831f204` fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)
 - 2026-12-14 `26198d4` chore(lint): troca teto global de warnings por baseline por arquivo (#900)
-- 2026-12-14 `9e2e819` chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)
-- 2026-12-14 `87fe918` docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

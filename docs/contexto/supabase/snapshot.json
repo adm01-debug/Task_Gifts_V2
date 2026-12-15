@@ -557,15 +557,15 @@
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797313355474,
+        "updated_at": 1797316712311,
         "verify_jwt": "[REDACTED]",
-        "version": 7
+        "version": 9
       }
     ],
     "enabled": true,

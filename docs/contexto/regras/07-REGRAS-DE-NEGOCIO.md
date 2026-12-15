@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ea1c6382c` · branch `main` · 2026-12-15 05:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `99a3646f26` · branch `main` · 2026-12-15 06:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4024,7 +4024,7 @@ _nenhum item encontrado_
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
 | Erro ao criar avaliação: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +270 linhas — lista completa em `context.json` | |
+| … +271 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

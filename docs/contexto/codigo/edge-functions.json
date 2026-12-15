@@ -922,7 +922,7 @@
    "nome": "zapp-mensagens",
    "entrada": "supabase/functions/zapp-mensagens/index.ts",
    "arquivos": 2,
-   "linhas": 1264,
+   "linhas": 1354,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -941,6 +941,7 @@
     "INTERNAL_FUNCTION_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
+    "ZAPP_ENVIO_TOKEN",
     "ZAPP_ENVIO_URL",
     "ZAPP_MENSAGENS_CRON_SECRET"
    ],

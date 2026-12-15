@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5ea1c6382cc1551445de8314e1a88bda9cef5b99",
+  "sha": "99a3646f260bade237bb2aa29f955a82c0545f50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 05:37 UTC",
+  "generated_at": "2026-12-15 06:59 UTC",
   "files_total": 2364,
   "code_files": 2223,
-  "code_lines": 374106
+  "code_lines": 374221
  },
  "version": "1.3.2",
- "facts_hash": "dc3b5626f18728e9",
+ "facts_hash": "f779f6c1e373bdd3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56780,6 +56780,7 @@
      "INTERNAL_FUNCTION_SECRET",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL",
+     "ZAPP_ENVIO_TOKEN",
      "ZAPP_ENVIO_URL",
      "ZAPP_MENSAGENS_CRON_SECRET"
     ],
@@ -60749,7 +60750,7 @@
   {
    "module": "scripts",
    "files": 61,
-   "lines": 20797,
+   "lines": 20822,
    "tables": [
     "a",
     "contacts",
@@ -62311,7 +62312,7 @@
   {
    "module": "supabase/functions",
    "files": 86,
-   "lines": 12477,
+   "lines": 12567,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -66182,6 +66183,9 @@
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
+   ],
+   "ZAPP_ENVIO_TOKEN": [
+    "supabase/functions/zapp-mensagens/index.ts"
    ],
    "ZAPP_ENVIO_URL": [
     "supabase/functions/zapp-mensagens/index.ts"
@@ -72146,6 +72150,10 @@
    {
     "file": "supabase/functions/error-budget-monitor/index.ts",
     "msg": ";\n    const serviceRole = Deno.env.get("
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "msg": "email invalido"
    },
    {
     "file": "supabase/migrations/20260712203400_c0990109-c9a3-4d2f-90e9-0a48ff66a5ed.sql",
@@ -94687,6 +94695,18 @@
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
     "value": "zapp_indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
     "kind": "escreve"
    },
    {
@@ -158595,12 +158615,13 @@
   },
   "scripts/db-audit/consultas.sql": {
    "path": "scripts/db-audit/consultas.sql",
-   "lines": 458,
+   "lines": 483,
    "temporal": [
     "AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,",
     "WHERE created > now() - interval '1 hour'",
     "WHERE created > now() - interval '1 hour') AS codigos_http_ultima_hora;",
-    "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,"
+    "WHERE created_at >= now() - interval '14 days') AS avisos_14_dias,",
+    "WHERE d.jobid = j.jobid AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora"
    ]
   },
   "scripts/db-tests/auditoria-ator.sql": {
@@ -205389,7 +205410,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 851,
+   "lines": 900,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -205496,6 +205517,7 @@
     "INTERNAL_FUNCTION_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
+    "ZAPP_ENVIO_TOKEN",
     "ZAPP_ENVIO_URL",
     "ZAPP_MENSAGENS_CRON_SECRET"
    ],
@@ -205592,6 +205614,16 @@
     },
     {
      "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "enviado",
      "kind": "escreve"
     },
@@ -205659,7 +205691,10 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 413,
+   "lines": 454,
+   "errors": [
+    "email invalido"
+   ],
    "status_values": [
     {
      "field": "status",
@@ -207811,10 +207846,29 @@
   }
  },
  "git": {
-  "sha": "5ea1c6382cc1551445de8314e1a88bda9cef5b99",
+  "sha": "99a3646f260bade237bb2aa29f955a82c0545f50",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "99a3646",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)",
+    "files": [
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
+   {
+    "sha": "960b8a2",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(banco): consultas do erro e dos jobs do Zapp (#912)",
+    "files": [
+     "scripts/db-audit/consultas.sql"
+    ]
+   },
    {
     "sha": "5ea1c63",
     "date": "2026-12-15",
@@ -208242,36 +208296,12 @@
      "docs/pendencias/11-auditoria-branches-remotas.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "8b974c9",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)",
-    "files": [
-     "docs/agentes/mapa-repo.md",
-     "docs/estado/03-hooks-services-lib.md",
-     "docs/estado/09-validacao-e-errata.md",
-     "docs/pendencias/10-2fa-sem-enforcement-no-servidor.md",
-     "docs/pendencias/16-ligas-e-rankings-legiveis-por-visitante.md",
-     "docs/pendencias/_ordem.md",
-     "docs/pendencias/backlog-herdado-02-12.md"
-    ]
-   },
-   {
-    "sha": "0a9bbe8",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
-    10
+    9
    ],
    [
     "package.json",
@@ -208282,27 +208312,23 @@
     4
    ],
    [
-    "bun.lock",
+    "supabase/functions/zapp-mensagens/index.ts",
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
+    "supabase/functions/zapp-mensagens/index_test.ts",
     3
    ],
    [
     "scripts/db-audit/consultas.sql",
-    2
+    3
+   ],
+   [
+    "bun.lock",
+    3
    ],
    [
     "supabase/config.toml",
-    2
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/zapp-mensagens/index_test.ts",
     2
    ],
    [
@@ -208338,15 +208364,19 @@
     2
    ],
    [
-    "docs/estado/03-hooks-services-lib.md",
-    2
-   ],
-   [
     ".env.example",
     1
    ],
    [
     "src/components/admin/AdminTabsList.tsx",
+    1
+   ],
+   [
+    "src/components/admin/MensagensColaboradores.tsx",
+    1
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
     1
    ]
   ]

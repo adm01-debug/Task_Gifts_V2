@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ea1c6382cc1551445de8314e1a88bda9cef5b99",
+  "commit": "99a3646f260bade237bb2aa29f955a82c0545f50",
   "branch": "main",
-  "data_commit": "2026-12-15T02:30:54-03:00",
+  "data_commit": "2026-12-15T03:37:57-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "99a3646",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)"
+   },
+   {
+    "sha": "960b8a2",
+    "data": "2026-12-15",
+    "assunto": "chore(banco): consultas do erro e dos jobs do Zapp (#912)"
+   },
    {
     "sha": "5ea1c63",
     "data": "2026-12-15",
@@ -121,16 +131,6 @@
     "sha": "1720a17",
     "data": "2026-12-14",
     "assunto": "fix(a11y): esqueleto de carga vira alvo do skip link e foco espera o conteúdo real (#886)"
-   },
-   {
-    "sha": "c2a1c19",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): verifica as etapas 51-70 do PLANO-200 (Bloco 4) no código atual (#887)"
-   },
-   {
-    "sha": "ec1ceb8",
-    "data": "2026-12-14",
-    "assunto": "fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)"
    }
   ],
   "arquivos_mudados_7d": 726,
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/db-tests/README.md",
+    "arquivo": "scripts/db-audit/consultas.sql",
     "mudancas": 5
    }
   ],
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2351,
   "arquivos_codigo": 1800,
-  "linhas_codigo": 315128,
+  "linhas_codigo": 315218,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 86,
-   "linhas": 12477
+   "linhas": 12567
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -509,16 +509,16 @@
    "linhas": 937
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 900
+  },
+  {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 899
   },
   {
    "arquivo": "src/lib/campaignImport.ts",
    "linhas": 855
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 851
   },
   {
    "arquivo": "src/pages/Pdi.tsx",
