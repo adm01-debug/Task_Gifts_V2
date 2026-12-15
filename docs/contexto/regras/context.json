@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09",
+  "sha": "1a897a8e51465709bbd744f3bd0dc8d8e130c81f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 08:33 UTC",
+  "generated_at": "2026-12-15 10:51 UTC",
   "files_total": 2365,
   "code_files": 2223,
   "code_lines": 374285
  },
  "version": "1.3.2",
- "facts_hash": "b3a3c0cafe0d71b9",
+ "facts_hash": "53bd2c7fad35fadf",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -17,7 +17,7 @@
   ],
   "deps": {
    "@radix-ui/react-dialog": {
-    "version": "^1.3.2",
+    "version": "^1.3.4",
     "role": "Radix UI / shadcn",
     "in": "package.json"
    },
@@ -27,7 +27,7 @@
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.5",
+    "version": "^5.108.7",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -42,7 +42,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.88.0",
+    "version": "^1.91.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -52,7 +52,7 @@
     "in": "package.json"
    },
    "react-hook-form": {
-    "version": "^7.92.0",
+    "version": "^7.93.0",
     "role": "Forms (react-hook-form)",
     "in": "package.json"
    },
@@ -72,7 +72,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.65.2",
+    "version": "^1.66.0",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.4.1",
+    "version": "^8.4.2",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -207879,10 +207879,20 @@
   }
  },
  "git": {
-  "sha": "2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09",
+  "sha": "1a897a8e51465709bbd744f3bd0dc8d8e130c81f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "1a897a8",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump 37 dependencias em minor/patch (#918)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "2d3dc71",
     "date": "2026-12-15",
@@ -208318,23 +208328,20 @@
     "files": [
      "docs/estado/09-validacao-e-errata.md"
     ]
-   },
-   {
-    "sha": "ec1ceb8",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/pages/Goals.tsx",
-     "src/test/ctaPrimarioComTokens.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/estado/09-validacao-e-errata.md",
     7
+   ],
+   [
+    "package.json",
+    5
+   ],
+   [
+    "bun.lock",
+    4
    ],
    [
     "supabase/functions/zapp-mensagens/index.ts",
@@ -208349,16 +208356,8 @@
     4
    ],
    [
-    "package.json",
-    4
-   ],
-   [
     "docs/estado/02-componentes.md",
     4
-   ],
-   [
-    "bun.lock",
-    3
    ],
    [
     "supabase/config.toml",
@@ -208378,10 +208377,6 @@
    ],
    [
     "src/pages/AdminTelemetria.tsx",
-    2
-   ],
-   [
-    "src/pages/Goals.tsx",
     2
    ],
    [
@@ -208410,6 +208405,10 @@
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
+    1
+   ],
+   [
+    "src/pages/AdminPanel.tsx",
     1
    ]
   ]

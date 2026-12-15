@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09` (2026-12-15T04:39:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a897a8e51465709bbd744f3bd0dc8d8e130c81f` (2026-12-15T07:45:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -310,7 +310,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15094 nós · 39774 arestas · 1131 comunidades · grafo do commit `2d3dc715`
+- 15094 nós · 39774 arestas · 1131 comunidades · grafo do commit `1a897a8e`
 - comunidades maiores: lucide-react (337), button.tsx (269), badge.tsx (259), react (207), useAuth (171), @testing-library/react (157), profilesService.ts (154), useRBAC (135), App.tsx (127), Auth.tsx (122), Anexo B — propostas descartadas na checagem (114), loggingService.ts (107)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -323,12 +323,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (19)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
 - docs/estado/06-integracoes.md (11)
+- package.json (11)
 - scripts/db-audit/migration-pendentes.json (11)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
-- package.json (10)
+- bun.lock (9)
 - docs/estado/01-paginas-e-rotas.md (9)
-- bun.lock (8)
 - docs/estado/07-infra-ci-testes.md (8)
 - src/App.tsx (8)
 
@@ -404,6 +404,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `1a897a8` chore(deps): bump 37 dependencias em minor/patch (#918)
 - 2026-12-15 `2d3dc71` docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)
 - 2026-12-15 `158b352` fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)
 - 2026-12-15 `73cdd5a` chore(banco): consulta do alcance de cada colaborador no Zapp (#914)
@@ -418,7 +419,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `ef80b11` fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)
 - 2026-12-14 `334b6ba` fix(rate-limit): montar trilha com IA passa a obedecer a regra do banco (#906)
 - 2026-12-14 `d078a8b` fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)
-- 2026-12-14 `b5e4dd5` chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d3dc715e43b46f5ac74bf0944ea9e9bf886ff09",
+  "commit": "1a897a8e51465709bbd744f3bd0dc8d8e130c81f",
   "branch": "main",
-  "data_commit": "2026-12-15T04:39:05-03:00",
+  "data_commit": "2026-12-15T07:45:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "1a897a8",
+    "data": "2026-12-15",
+    "assunto": "chore(deps): bump 37 dependencias em minor/patch (#918)"
+   },
    {
     "sha": "2d3dc71",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "13868cf",
     "data": "2026-12-14",
     "assunto": "fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)"
-   },
-   {
-    "sha": "8cedcc1",
-    "data": "2026-12-14",
-    "assunto": "feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)"
    }
   ],
   "arquivos_mudados_7d": 727,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 103
+    "mudancas": 95
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/engagement",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "pasta": "src/components/campaigns",
@@ -226,6 +226,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 11
    },
@@ -238,16 +242,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
+    "arquivo": "bun.lock",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 9
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
