@@ -5,7 +5,7 @@
 // O schema de resposta descreve o corpo, não o status: o `webhook-dispatcher` usa o MESMO corpo em
 // 200 e em 502 (`success: false` quando a entrega falhou), então as duas amostras são válidas aqui.
 // Nenhum destes testes executa o handler nem verifica status HTTP.
-import { UUID_A, UUID_B } from "./types.ts";
+import { UUID_A, UUID_B, UUID_C } from "./types.ts";
 
 export interface ResponseFixtures {
   /** Corpos que o handler realmente devolve em resposta de sucesso da função (devem passar). */
@@ -272,31 +272,47 @@ const RESPONSES: Record<string, ResponseFixtures> = {
   // tarefa-eventos/index.ts: criada (200), concluida (200), reaberta/cancelada (200).
   "tarefa-eventos": {
     valid: [
-      { nome: "tarefa registrada", payload: { success: true, event: "tarefa.criada", origem: "servidor", external_task_id: UUID_A } },
+      { nome: "tarefa criada abre a linha sem pontuar", payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.criada", tarefa_dono_id: UUID_B, versao_dono: 1, external_task_id: UUID_A, user_id: UUID_C, pontuou: false } },
       {
         nome: "tarefa concluida no prazo com bonus",
         payload: {
-          success: true,
-          event: "tarefa.concluida",
-          origem: "servidor",
-          status: "on_time",
-          xp_earned: 100,
-          early_bonus: 10,
-          coins_earned: 40,
-          xp_penalty: 0,
-          late_days: 0,
+          ok: true,
+          aplicado: true,
+          motivo: "aplicado",
+          tipo: "tarefa.concluida",
+          tarefa_dono_id: UUID_A,
+          versao_dono: 5,
+          external_task_id: UUID_B,
+          user_id: UUID_C,
+          pontuou: true,
+          xp_earned: 55,
+          early_bonus: 5,
+          coins_earned: 25,
           already: false,
         },
       },
       {
+        nome: "reentrega do mesmo evento",
+        payload: { ok: true, aplicado: false, motivo: "repetido", tipo: "tarefa.concluida" },
+      },
+      {
+        nome: "entrega fora de ordem",
+        payload: { ok: true, aplicado: false, motivo: "fora_de_ordem", tipo: "tarefa.concluida", versao_dono: 4, versao_aplicada: 5 },
+      },
+      {
+        nome: "aviso de atraso descontou",
+        payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.atrasada", tarefa_dono_id: UUID_A, versao_dono: 6, xp_penalty: 40, late_hours: 4, is_late: true, dia: "2026-12-21", already: false },
+      },
+      {
         nome: "tarefa reaberta desfazendo a pontuacao",
-        payload: { success: true, event: "tarefa.reaberta", origem: "servidor", desfez_pontuacao: true },
+        payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.reaberta", tarefa_dono_id: UUID_B, versao_dono: 7, desfez_pontuacao: true },
       },
     ],
     invalid: [
-      { nome: "sem sucesso", payload: { event: "tarefa.criada", origem: "servidor" } },
-      { nome: "origem desconhecida", payload: { success: true, event: "tarefa.cancelled", origem: "api" } },
-      { nome: "xp negativo", payload: { success: true, event: "tarefa.concluida", origem: "servidor", xp_earned: -5 } },
+      { nome: "sem ok", payload: { aplicado: true, motivo: "aplicado", tipo: "tarefa.criada" } },
+      { nome: "motivo desconhecido", payload: { ok: true, aplicado: true, motivo: "duplicado", tipo: "tarefa.criada" } },
+      { nome: "xp negativo", payload: { ok: true, aplicado: true, motivo: "aplicado", tipo: "tarefa.concluida", xp_earned: -5 } },
+      { nome: "ok falso em corpo 2xx", payload: { ok: false, aplicado: false, motivo: "repetido", tipo: "tarefa.criada" } },
     ],
   },
   "zapp-mensagens": {

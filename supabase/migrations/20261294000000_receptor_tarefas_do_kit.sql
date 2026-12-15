@@ -7,22 +7,29 @@
 -- `external_tasks` + `complete_external_task`. Esta migration fecha a lacuna
 -- sem recriar nada:
 --
---   1) `external_tasks` ganha as colunas de vinculo do evento (quem executa e
---      as regras de pontuacao), sem alterar o que ja existia.
+--   0) `economy_grants` ganha `revoked_at`: desfazer credito e lancamento, nunca
+--      DELETE; `economy_credit` reativa a reserva revogada.
+--   1) `external_tasks` ganha o vinculo do evento (`tarefa_dono_id`,
+--      `versao_dono`, `origem_tarefa`, responsavel) sem alterar o que existia.
 --   2) `economy_reward_source` ganha o tipo `external_task`: o valor vem da
 --      propria linha, nunca do cliente.
---   3) `complete_external_task` passa a creditar pela economia do servidor
---      (`economy_credit`), o que da idempotencia de graca (reentrega do mesmo
---      evento nao paga duas vezes) e substitui o UPDATE cru em `profiles`.
---   4) Perda de pontos POR DIA de atraso (planilha do dono: "Tarefas atrasadas
---      consomem pontos diariamente") e bonus por entrega antecipada.
---   5) `reabrir_tarefa_externa` desfaz o credito quando chega `tarefa.reaberta`.
+--   3) `aplicar_evento_tarefa` e a transacao de UM evento do kit: inbox por
+--      `evento_id`, ordem por `versao_dono`, pontuacao por hora util de atraso
+--      medida pelo DONO, penalidade diaria de `tarefa.atrasada` e estorno em
+--      `tarefa.reaberta` / `tarefa.cancelada`.
+--   4) `tarefa_pontuacao_config` (+ tela) e onde o dono decide os valores.
+--   5) A fila de saida do kit, para este sistema tambem publicar.
 --
--- O Task Gifts NAO cria tarefa: quem cria e o sistema dono (kit/Zapp). A linha
--- nasce em `pending` por `registrar_tarefa_externa` e so pontua na conclusao.
+-- O Task Gifts NAO cria tarefa: quem cria e o sistema dono (kit). Aqui a linha
+-- nasce em `pending` em `tarefa.criada` e so pontua na conclusao.
+--
+-- Envelope recebido (o do kit, RB-004):
+--   { "evento_id": uuid, "tipo": "tarefa.concluida", "versao": 2,
+--     "origem": "promo-tarefas", "ocorrido_em": iso,
+--     "ids":   { "tarefa_dono_id": uuid, "dp_colaborador_id": uuid },
+--     "dados": { "sistema_dono", "versao_dono", "titulo", "tipo", "origem",
+--                "concluida_em", "prazo", "atraso_horas_uteis", ... } }
 -- ============================================================================
-
--- ---------------------------------------------------------------------------
 -- 0) Reserva de idempotencia revogavel
 -- ---------------------------------------------------------------------------
 -- `economy_grants` registra o valor realmente pago por evento. Faltava o
@@ -165,26 +172,238 @@ COMMENT ON FUNCTION public.economy_credit(uuid, text, text, text, integer) IS
 -- ---------------------------------------------------------------------------
 -- 1) Colunas de vinculo do evento
 -- ---------------------------------------------------------------------------
+-- `tarefa_dono_id` e o `ids.tarefa_dono_id` do envelope: o id da tarefa no
+-- ---------------------------------------------------------------------------
+-- 1) Colunas de vinculo do evento
+-- ---------------------------------------------------------------------------
+-- `tarefa_dono_id` e o `ids.tarefa_dono_id` do envelope: o id da tarefa no
+-- sistema dono. E por ele (e nao pelo titulo) que a pontuacao e guardada, porque
+-- um evento FINAL substitui o final anterior da MESMA tarefa.
 ALTER TABLE public.external_tasks
+  ADD COLUMN IF NOT EXISTS tarefa_dono_id uuid,
+  ADD COLUMN IF NOT EXISTS versao_dono integer,
+  ADD COLUMN IF NOT EXISTS origem_tarefa text,
   ADD COLUMN IF NOT EXISTS assignee_user_id uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
-  ADD COLUMN IF NOT EXISTS points_per_late_day integer NOT NULL DEFAULT 10,
-  ADD COLUMN IF NOT EXISTS early_bonus_percent integer NOT NULL DEFAULT 10,
   ADD COLUMN IF NOT EXISTS reopened_at timestamptz,
-  ADD COLUMN IF NOT EXISTS last_event text;
+  ADD COLUMN IF NOT EXISTS last_event text,
+  ADD COLUMN IF NOT EXISTS last_evento_id uuid;
 
+CREATE UNIQUE INDEX IF NOT EXISTS external_tasks_dono_idx
+  ON public.external_tasks (tarefa_dono_id) WHERE tarefa_dono_id IS NOT NULL;
+
+COMMENT ON COLUMN public.external_tasks.tarefa_dono_id IS
+  'ids.tarefa_dono_id do envelope do kit: a tarefa no sistema dono (DD-88).';
+COMMENT ON COLUMN public.external_tasks.versao_dono IS
+  'tarefas.versao do dono no momento do evento. A entrega nao garante ordem: vale o maior.';
+COMMENT ON COLUMN public.external_tasks.origem_tarefa IS
+  'regra | propria | atribuida. So `propria` nao pontua (nem ganha nem perde).';
 COMMENT ON COLUMN public.external_tasks.assignee_user_id IS
   'Quem executa a tarefa no sistema dono; e o dono da pontuacao.';
-COMMENT ON COLUMN public.external_tasks.points_per_late_day IS
-  'XP perdido por dia corrido de atraso na entrega.';
-COMMENT ON COLUMN public.external_tasks.early_bonus_percent IS
-  'Bonus de XP (por cento do xp_reward) quando a entrega vem antes do prazo.';
 COMMENT ON COLUMN public.external_tasks.reopened_at IS
   'Ultima vez que o dono reabriu a tarefa; marca que a pontuacao foi desfeita.';
 COMMENT ON COLUMN public.external_tasks.last_event IS
   'Ultimo evento do kit aplicado nesta linha (tarefa.criada, tarefa.concluida...).';
+COMMENT ON COLUMN public.external_tasks.last_evento_id IS
+  'evento_id do ultimo evento aplicado: a reentrega do mesmo evento nao refaz nada.';
 
 -- ---------------------------------------------------------------------------
+-- 1.1) Parametros da regra de pontuacao â€” em tela, decididos pelo dono
+-- ---------------------------------------------------------------------------
+ALTER TABLE public.economy_grants
+  ADD COLUMN IF NOT EXISTS revoked_at timestamptz,
+  ADD COLUMN IF NOT EXISTS revoke_reason text;
+
+CREATE TABLE IF NOT EXISTS public.tarefa_pontuacao_config (
+  id boolean PRIMARY KEY DEFAULT true CHECK (id),
+  xp_padrao integer NOT NULL DEFAULT 50 CHECK (xp_padrao BETWEEN 0 AND 10000),
+  coins_padrao integer NOT NULL DEFAULT 25 CHECK (coins_padrao BETWEEN 0 AND 10000),
+  xp_por_hora_util_atraso integer NOT NULL DEFAULT 10 CHECK (xp_por_hora_util_atraso BETWEEN 0 AND 10000),
+  bonus_antecipacao_percent integer NOT NULL DEFAULT 10 CHECK (bonus_antecipacao_percent BETWEEN 0 AND 100),
+  atualizado_em timestamptz NOT NULL DEFAULT now(),
+  atualizado_por uuid
+);
+
+INSERT INTO public.tarefa_pontuacao_config (id) VALUES (true) ON CONFLICT (id) DO NOTHING;
+
+ALTER TABLE public.tarefa_pontuacao_config ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.tarefa_pontuacao_config FROM PUBLIC, anon;
+GRANT SELECT ON public.tarefa_pontuacao_config TO authenticated;
+
+DROP POLICY IF EXISTS "tarefa_pontuacao_config_leitura" ON public.tarefa_pontuacao_config;
+CREATE POLICY "tarefa_pontuacao_config_leitura"
+  ON public.tarefa_pontuacao_config FOR SELECT TO authenticated
+  USING (true);
+
+COMMENT ON COLUMN public.tarefa_pontuacao_config.xp_por_hora_util_atraso IS
+  'XP perdido por HORA UTIL de atraso, medido pelo sistema dono (`atraso_horas_uteis` do evento).';
+COMMENT ON COLUMN public.tarefa_pontuacao_config.bonus_antecipacao_percent IS
+  'Bonus de XP (por cento do xp_reward) quando a entrega vem antes do prazo.';
+
+-- A tela grava por aqui: um registro so (id = true), so admin/manager.
+CREATE OR REPLACE FUNCTION public.tarefa_pontuacao_salvar(
+  p_xp_padrao integer,
+  p_coins_padrao integer,
+  p_xp_por_hora_util_atraso integer,
+  p_bonus_antecipacao_percent integer
+)
+RETURNS public.tarefa_pontuacao_config
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $fn$
+DECLARE
+  v_linha public.tarefa_pontuacao_config;
+BEGIN
+  IF auth.uid() IS NULL OR NOT (
+    public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
+  ) THEN
+    RAISE EXCEPTION 'somente admin ou manager altera a pontuacao de tarefas'
+      USING ERRCODE = '42501';
+  END IF;
+  INSERT INTO public.tarefa_pontuacao_config AS c (
+    id, xp_padrao, coins_padrao, xp_por_hora_util_atraso, bonus_antecipacao_percent,
+    atualizado_em, atualizado_por
+  ) VALUES (
+    true, p_xp_padrao, p_coins_padrao, p_xp_por_hora_util_atraso, p_bonus_antecipacao_percent,
+    now(), auth.uid()
+  )
+  ON CONFLICT (id) DO UPDATE
+    SET xp_padrao = EXCLUDED.xp_padrao,
+        coins_padrao = EXCLUDED.coins_padrao,
+        xp_por_hora_util_atraso = EXCLUDED.xp_por_hora_util_atraso,
+        bonus_antecipacao_percent = EXCLUDED.bonus_antecipacao_percent,
+        atualizado_em = now(),
+        atualizado_por = auth.uid()
+  RETURNING * INTO v_linha;
+  RETURN v_linha;
+END;
+$fn$;
+
+REVOKE ALL ON FUNCTION public.tarefa_pontuacao_salvar(integer, integer, integer, integer) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.tarefa_pontuacao_salvar(integer, integer, integer, integer) TO authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 1.2) Inbox dos eventos: trava de duplicata por evento_id (kit, RB-004)
+-- ---------------------------------------------------------------------------
+-- Igual ao `evento_inbox` do kit, com o que so este sistema precisa: o efeito
+-- economico ja aplicado (para estornar exatamente o que foi pago) e o maior
+-- `versao_dono` ja aplicado por tarefa (a entrega nao garante ordem).
+CREATE TABLE IF NOT EXISTS public.evento_inbox (
+  evento_id     uuid PRIMARY KEY,
+  tipo          text NOT NULL,
+  origem        text,
+  ocorrido_em   timestamptz,
+  ids           jsonb NOT NULL DEFAULT '{}'::jsonb,
+  dados         jsonb NOT NULL DEFAULT '{}'::jsonb,
+  recebido_em   timestamptz NOT NULL DEFAULT now(),
+  processado_em timestamptz,
+  efeito        jsonb
+);
+
+CREATE INDEX IF NOT EXISTS evento_inbox_tipo_idx
+  ON public.evento_inbox (tipo, recebido_em);
+
+ALTER TABLE public.evento_inbox ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.evento_inbox FROM anon, authenticated;
+GRANT ALL ON public.evento_inbox TO service_role;
+
+CREATE TABLE IF NOT EXISTS public.tarefa_evento_estado (
+  tarefa_dono_id     uuid PRIMARY KEY,
+  versao_aplicada    integer NOT NULL,
+  ultimo_evento_id   uuid,
+  ultimo_tipo        text,
+  atualizado_em      timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.tarefa_evento_estado ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tarefa_evento_estado FROM anon, authenticated;
+GRANT ALL ON public.tarefa_evento_estado TO service_role;
+
+COMMENT ON TABLE public.tarefa_evento_estado IS
+  'Maior versao_dono aplicada por tarefa do dono: evento de versao menor/igual nao repete efeito economico.';
+
+-- ---------------------------------------------------------------------------
+-- 1.3) Vinculo colaborador do DP <-> perfil daqui
+-- ---------------------------------------------------------------------------
+-- `ids.dp_colaborador_id` vem do Departamento Pessoal e o id de la NAO e o id
+-- do perfil daqui (sao bancos diferentes). Sem esta tabela o evento chega com
+-- responsavel e nao existe de quem descontar/creditar. O vinculo e declarado
+-- uma vez (tela de administracao) e vale para todos os eventos seguintes.
+CREATE TABLE IF NOT EXISTS public.colaborador_vinculo (
+  dp_colaborador_id uuid PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  email text,
+  vinculado_por uuid,
+  vinculado_em timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS colaborador_vinculo_user_idx
+  ON public.colaborador_vinculo (user_id);
+
+ALTER TABLE public.colaborador_vinculo ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "colaborador_vinculo_gestor" ON public.colaborador_vinculo;
+CREATE POLICY "colaborador_vinculo_gestor"
+  ON public.colaborador_vinculo FOR SELECT TO authenticated
+  USING (public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager'));
+
+REVOKE ALL ON public.colaborador_vinculo FROM PUBLIC, anon;
+GRANT SELECT ON public.colaborador_vinculo TO authenticated;
+GRANT ALL ON public.colaborador_vinculo TO service_role;
+
+COMMENT ON TABLE public.colaborador_vinculo IS
+  'De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao.';
+
+-- A tela chama esta funcao: amarra o colaborador do DP ao perfil pelo e-mail.
+CREATE OR REPLACE FUNCTION public.colaborador_vinculo_salvar(
+  p_dp_colaborador_id uuid,
+  p_email text
+)
+RETURNS public.colaborador_vinculo
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $fn$
+DECLARE
+  v_user uuid;
+  v_linha public.colaborador_vinculo;
+BEGIN
+  IF auth.uid() IS NULL OR NOT (
+    public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')
+  ) THEN
+    RAISE EXCEPTION 'somente admin ou manager vincula colaborador'
+      USING ERRCODE = '42501';
+  END IF;
+
+  SELECT pr.id INTO v_user
+    FROM public.profiles pr
+   WHERE lower(pr.email) = lower(trim(p_email))
+   LIMIT 1;
+
+  IF v_user IS NULL THEN
+    RAISE EXCEPTION 'nenhum perfil com o e-mail %', trim(p_email)
+      USING ERRCODE = 'P0002';
+  END IF;
+
+  INSERT INTO public.colaborador_vinculo AS cv (dp_colaborador_id, user_id, email, vinculado_por)
+  VALUES (p_dp_colaborador_id, v_user, lower(trim(p_email)), auth.uid())
+  ON CONFLICT (dp_colaborador_id) DO UPDATE
+    SET user_id = EXCLUDED.user_id,
+        email = EXCLUDED.email,
+        vinculado_por = EXCLUDED.vinculado_por,
+        vinculado_em = now()
+  RETURNING * INTO v_linha;
+
+  RETURN v_linha;
+END;
+$fn$;
+
+REVOKE ALL ON FUNCTION public.colaborador_vinculo_salvar(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.colaborador_vinculo_salvar(uuid, text) TO authenticated;-- ---------------------------------------------------------------------------
 -- 2) economy_reward_source com o tipo external_task
+--    (a linha da tarefa manda no valor: `xp_reward`/`coin_reward` gravados
+--     pelo receptor antes de creditar; o cliente nunca decide quanto entra)
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.economy_reward_source(p_kind text, p_source_id text)
  RETURNS TABLE(event_kind text, owner_id uuid, xp_amount integer, coin_amount integer)
@@ -195,8 +414,9 @@ AS $function$
 begin
   if p_kind = 'external_task' then
     -- `p_source_id` e o id da linha em external_tasks. O dono do credito e o
-    -- assignee_user_id (ou o user_id legado) e so conta como fato consumado
-    -- com `completed_at` preenchido. O valor sai da propria linha.
+    -- assignee_user_id (ou o user_id legado) e o valor pago fica na PROPRIA
+    -- linha (xp_reward/coin_reward), gravado pelo receptor antes de creditar.
+    -- So conta como fato consumado com `completed_at` preenchido.
     return query
       select 'external_task'::text,
              coalesce(et.assignee_user_id, et.user_id),
@@ -205,7 +425,7 @@ begin
         from public.external_tasks et
        where et.id::text = p_source_id
          and et.completed_at is not null
-         and et.status in ('on_time', 'late');
+         and et.status in ('done', 'on_time', 'late');
   elsif p_kind = 'achiev' then
     return query
       select 'achiev'::text, ua.user_id, a.xp_reward, a.coin_reward
@@ -365,87 +585,55 @@ begin
 end $function$;
 
 -- ---------------------------------------------------------------------------
--- 3) registrar_tarefa_externa — o evento `tarefa.criada` do kit vira linha
+-- 3) aplicar_evento_tarefa Ã¢â‚¬â€ a transacao inteira de UM evento do kit
 -- ---------------------------------------------------------------------------
--- Chamada pela edge `tarefa-eventos` (service_role). Idempotente por
--- (external_system, external_id): reentrega atualiza titulo/prazo, nunca duplica.
--- Nao pontua nada: so abre a tarefa.
-CREATE OR REPLACE FUNCTION public.registrar_tarefa_externa(
-  p_external_system text,
-  p_external_id text,
-  p_title text,
-  p_user_id uuid DEFAULT NULL,
-  p_user_email text DEFAULT NULL,
-  p_deadline_at timestamptz DEFAULT NULL,
-  p_description text DEFAULT NULL,
-  p_xp_reward integer DEFAULT 50,
-  p_coin_reward integer DEFAULT 25,
-  p_metadata jsonb DEFAULT '{}'::jsonb
-)
-RETURNS uuid
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO 'public'
-AS $fn$
-DECLARE
-  v_user uuid := p_user_id;
-  v_id uuid;
-BEGIN
-  IF coalesce(p_external_system, '') = '' OR coalesce(p_external_id, '') = '' THEN
-    RAISE EXCEPTION 'sistema e id externo sao obrigatorios' USING ERRCODE = '22023';
-  END IF;
+-- Esta e a unica porta de escrita dos eventos `tarefa.*`. Ela junta, na mesma
+-- transacao, as quatro coisas que o veredito cobrou:
+--
+--   * idempotencia por `evento_id` (inbox: reentrega responde e nao repete);
+--   * ordem por `versao_dono` (a entrega nao garante ordem; vale a maior);
+--   * atraso lido do EVENTO (`dados.atraso_horas_uteis`), nunca recalculado;
+--   * desfazer por lancamento (`economy_grants.revoked_at`), nunca DELETE.
+--
+-- Regras de negocio (contrato do kit + decisao do dono):
+--   tarefa.criada    abre a linha em `pending`, nao pontua.
+--   tarefa.atrasada  penalidade DIARIA: perde horas x valor da hora, uma vez
+--                    por dia util por tarefa (trava em tarefa_penalidade_aplicada).
+--   tarefa.concluida paga. Sem atraso = moedas cheias + bonus de antecipacao;
+--                    com atraso = metade das moedas e nenhum bonus.
+--   tarefa.reaberta  / tarefa.cancelada estornam o que foi pago e liberam o
+--                    evento para ser pago de novo se voltar.
+--   origem = 'propria' nao ganha nem perde ponto (ausente = propria).
+--
+-- `tarefa.concluida` de tarefa desconhecida ABRE a linha em vez de falhar: o
+-- contrato do kit nao entrega `tarefa.criada` a este sistema, entao a primeira
+-- noticia de uma tarefa pode ser a conclusao. Nada e silencioso: a linha nasce
+-- com o que o evento trouxe e o efeito volta no JSON.
+CREATE TABLE IF NOT EXISTS public.tarefa_penalidade_aplicada (
+  tarefa_dono_id uuid NOT NULL,
+  dia date NOT NULL,
+  user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+  xp_deducted integer NOT NULL CHECK (xp_deducted > 0),
+  atraso_horas_uteis numeric,
+  evento_id uuid,
+  aplicada_em timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (tarefa_dono_id, dia)
+);
 
-  IF v_user IS NULL AND coalesce(p_user_email, '') <> '' THEN
-    SELECT pr.id INTO v_user FROM public.profiles pr
-     WHERE lower(pr.email) = lower(p_user_email)
-     LIMIT 1;
-  END IF;
+COMMENT ON TABLE public.tarefa_penalidade_aplicada IS
+  'Uma linha por tarefa e dia util: garante que a penalidade de atraso nao seja cobrada duas vezes no mesmo dia (reentrega ou evento repetido).';
 
-  INSERT INTO public.external_tasks AS et (
-    external_system, external_id, title, description, user_id, user_email,
-    assignee_user_id, deadline_at, xp_reward, coin_reward, metadata, status, last_event
-  ) VALUES (
-    p_external_system, p_external_id, COALESCE(NULLIF(p_title, ''), 'Tarefa'),
-    p_description, v_user, COALESCE(NULLIF(p_user_email, ''), ''),
-    v_user, p_deadline_at,
-    GREATEST(COALESCE(p_xp_reward, 50), 0), GREATEST(COALESCE(p_coin_reward, 25), 0),
-    COALESCE(p_metadata, '{}'::jsonb), 'pending', 'tarefa.criada'
-  )
-  ON CONFLICT (external_system, external_id) DO UPDATE
-    SET title = COALESCE(NULLIF(EXCLUDED.title, ''), et.title),
-        description = COALESCE(EXCLUDED.description, et.description),
-        assignee_user_id = COALESCE(EXCLUDED.assignee_user_id, et.assignee_user_id),
-        user_id = COALESCE(et.user_id, EXCLUDED.assignee_user_id),
-        deadline_at = COALESCE(EXCLUDED.deadline_at, et.deadline_at),
-        metadata = et.metadata || EXCLUDED.metadata,
-        last_event = 'tarefa.criada',
-        updated_at = now()
-  RETURNING et.id INTO v_id;
+ALTER TABLE public.tarefa_penalidade_aplicada ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.tarefa_penalidade_aplicada FROM anon, authenticated;
+GRANT ALL ON public.tarefa_penalidade_aplicada TO service_role;
 
-  RETURN v_id;
-END;
-$fn$;
-
-REVOKE ALL ON FUNCTION public.registrar_tarefa_externa(text, text, text, uuid, text, timestamptz, text, integer, integer, jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.registrar_tarefa_externa(text, text, text, uuid, text, timestamptz, text, integer, integer, jsonb) TO service_role;
-
--- ---------------------------------------------------------------------------
--- 4) complete_external_task — pontua pela economia do servidor
--- ---------------------------------------------------------------------------
--- Regras (planilha do dono):
---   * entregue no prazo   -> xp_reward cheio + coins; bonus por antecipacao;
---   * entregue com atraso -> xp_reward - (points_per_late_day x dias), metade
---                            das moedas e a perda vai para task_penalties;
---   * rework              -> perde xp_penalty_rework;
---   * rejected            -> perde todo o xp_reward;
---   * status desconhecido -> recusado (antes caia no ELSE e pagava cheio).
--- A idempotencia e do `economy_credit`: reentrega do mesmo evento devolve
--- `already = true` e nao paga de novo.
-CREATE OR REPLACE FUNCTION public.complete_external_task(
-  p_external_system text,
-  p_external_id text,
-  p_status text DEFAULT 'on_time',
-  p_metadata jsonb DEFAULT '{}'::jsonb
+CREATE OR REPLACE FUNCTION public.aplicar_evento_tarefa(
+  p_evento_id uuid,
+  p_tipo text,
+  p_origem text,
+  p_ocorrido_em timestamptz,
+  p_ids jsonb,
+  p_dados jsonb
 )
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -453,258 +641,484 @@ SECURITY DEFINER
 SET search_path TO 'public'
 AS $fn$
 DECLARE
+  v_dono uuid;
+  v_versao integer;
+  v_versao_aplicada integer;
   v_task public.external_tasks%ROWTYPE;
+  v_cfg public.tarefa_pontuacao_config%ROWTYPE;
+  v_origem_tarefa text;
+  v_origem_efetiva text;
+  v_sistema text;
+  v_titulo text;
+  v_prazo timestamptz;
+  v_colab uuid;
   v_user uuid;
-  v_xp_earned integer := 0;
-  v_coins_earned integer := 0;
-  v_xp_penalty integer := 0;
-  v_is_late boolean := false;
-  v_dias integer := 0;
-  v_early integer := 0;
-  v_already boolean := false;
-  v_res jsonb;
+  v_horas numeric;
+  v_dias integer;
+  v_dia date;
+  v_xp integer;
+  v_coins integer;
+  v_bonus integer;
+  v_grant jsonb;
+  v_ja bigint;
+  v_efeito jsonb;
 BEGIN
+  v_dono := NULLIF(p_ids ->> 'tarefa_dono_id', '')::uuid;
+  v_versao := NULLIF(p_dados ->> 'versao_dono', '')::integer;
+
+  -- Trava 1: reentrega do mesmo evento nao aplica nada.
+  INSERT INTO public.evento_inbox AS ei (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  VALUES (p_evento_id, p_tipo, p_origem, p_ocorrido_em,
+          COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb))
+  ON CONFLICT (evento_id) DO NOTHING;
+  GET DIAGNOSTICS v_ja = ROW_COUNT;
+  IF v_ja = 0 THEN
+    RETURN jsonb_build_object('aplicado', false, 'motivo', 'repetido', 'tipo', p_tipo);
+  END IF;
+
+  IF p_tipo NOT IN ('tarefa.criada', 'tarefa.concluida', 'tarefa.cancelada',
+                    'tarefa.reaberta', 'tarefa.atrasada') THEN
+    RETURN jsonb_build_object('aplicado', false, 'motivo', 'ignorado', 'tipo', p_tipo);
+  END IF;
+
+  IF v_dono IS NULL OR v_versao IS NULL THEN
+    RAISE EXCEPTION 'envelope sem ids.tarefa_dono_id ou dados.versao_dono'
+      USING ERRCODE = '22023';
+  END IF;
+
+  -- Trava 3: ordem por versao_dono.
+  SELECT e.versao_aplicada INTO v_versao_aplicada
+    FROM public.tarefa_evento_estado e
+   WHERE e.tarefa_dono_id = v_dono;
+
+  IF v_versao_aplicada IS NOT NULL AND v_versao <= v_versao_aplicada THEN
+    RETURN jsonb_build_object(
+      'aplicado', false, 'motivo', 'fora_de_ordem', 'tipo', p_tipo,
+      'versao_dono', v_versao, 'versao_aplicada', v_versao_aplicada);
+  END IF;
+
+  SELECT * INTO v_cfg FROM public.tarefa_pontuacao_config WHERE id;
+  IF v_cfg.id IS NULL THEN
+    v_cfg.id := true;
+    v_cfg.xp_padrao := 50;
+    v_cfg.coins_padrao := 25;
+    v_cfg.xp_por_hora_util_atraso := 10;
+    v_cfg.bonus_antecipacao_percent := 10;
+  END IF;
+
+  v_origem_tarefa := NULLIF(p_dados ->> 'origem', '');
+  v_sistema := COALESCE(NULLIF(p_dados ->> 'sistema_dono', ''), NULLIF(p_origem, ''), 'promo-tarefas');
+  v_titulo := COALESCE(NULLIF(p_dados ->> 'titulo', ''), 'Tarefa');
+  v_prazo := NULLIF(p_dados ->> 'prazo', '')::timestamptz;
+  v_colab := NULLIF(COALESCE(p_ids ->> 'dp_colaborador_id',
+                             p_dados ->> 'responsavel_colaborador_id'), '')::uuid;
+  v_horas := NULLIF(p_dados ->> 'atraso_horas_uteis', '')::numeric;
+  v_dias := NULLIF(p_dados ->> 'dias_uteis_atraso', '')::integer;
+
+  -- A linha existente manda no responsavel: se ja foi vinculada, nao troca.
   SELECT * INTO v_task
-    FROM public.external_tasks
-   WHERE external_system = p_external_system
-     AND external_id = p_external_id
+    FROM public.external_tasks et
+   WHERE et.tarefa_dono_id = v_dono
    FOR UPDATE;
 
-  IF v_task.id IS NULL THEN
-    RETURN jsonb_build_object('success', false, 'error', 'Task not found');
-  END IF;
-
   v_user := COALESCE(v_task.assignee_user_id, v_task.user_id);
-  IF v_user IS NULL THEN
-    UPDATE public.external_tasks
-       SET metadata = v_task.metadata || COALESCE(p_metadata, '{}'::jsonb),
-           last_event = 'tarefa.' || p_status,
+
+  -- O `dp_colaborador_id` vem do Departamento Pessoal e o id de la nao e o id do
+  -- perfil daqui: o de-para vive em `colaborador_vinculo`. Tentar o id direto
+  -- antes e barato e cobre o caso de os dois bancos usarem o mesmo uuid.
+  IF v_user IS NULL AND v_colab IS NOT NULL THEN
+    SELECT pr.id INTO v_user FROM public.profiles pr WHERE pr.id = v_colab LIMIT 1;
+    IF v_user IS NULL THEN
+      SELECT cv.user_id INTO v_user
+        FROM public.colaborador_vinculo cv
+       WHERE cv.dp_colaborador_id = v_colab
+       LIMIT 1;
+    END IF;
+  END IF;
+
+  -- Garante a linha: `tarefa.criada` nao chega a este sistema pelo contrato,
+  -- entao a primeira noticia de uma tarefa pode ser a conclusao ou o atraso.
+  IF v_task.id IS NULL THEN
+    -- `user_email` e NOT NULL na tabela da main: vem do perfil vinculado.
+    INSERT INTO public.external_tasks (
+      external_system, external_id, title, description, category, priority,
+      status, xp_reward, coin_reward, deadline_at, user_email,
+      user_id, assignee_user_id, tarefa_dono_id, versao_dono, origem_tarefa,
+      metadata, last_event, last_evento_id
+    ) VALUES (
+      v_sistema, v_dono::text, v_titulo, NULL, 'tarefa_externa', 'medium',
+      'pending', v_cfg.xp_padrao, v_cfg.coins_padrao, v_prazo,
+      COALESCE((SELECT pr.email FROM public.profiles pr WHERE pr.id = v_user), ''),
+      v_user, v_user, v_dono, v_versao, v_origem_tarefa,
+      jsonb_build_object('aberta_pelo_receptor', p_tipo), p_tipo, p_evento_id
+    )
+    ON CONFLICT (external_system, external_id) DO UPDATE
+      SET tarefa_dono_id = COALESCE(public.external_tasks.tarefa_dono_id, EXCLUDED.tarefa_dono_id)
+    RETURNING * INTO v_task;
+  END IF;
+
+  v_origem_efetiva := COALESCE(v_origem_tarefa, v_task.origem_tarefa, 'propria');
+  v_efeito := jsonb_build_object(
+    'tipo', p_tipo, 'versao_dono', v_versao,
+    'tarefa_dono_id', v_dono, 'external_task_id', v_task.id, 'user_id', v_user);
+
+  IF p_tipo = 'tarefa.criada' THEN
+    UPDATE public.external_tasks et
+       SET title = COALESCE(NULLIF(v_titulo, ''), et.title),
+           deadline_at = COALESCE(v_prazo, et.deadline_at),
+           assignee_user_id = COALESCE(et.assignee_user_id, v_user),
+           user_id = COALESCE(et.user_id, v_user),
+           tarefa_dono_id = v_dono,
+           versao_dono = v_versao,
+           origem_tarefa = COALESCE(v_origem_tarefa, et.origem_tarefa),
+           last_event = p_tipo,
+           last_evento_id = p_evento_id,
            updated_at = now()
-     WHERE id = v_task.id;
-    RETURN jsonb_build_object('success', false, 'error', 'Task not linked to user');
-  END IF;
+     WHERE et.id = v_task.id;
+    v_efeito := v_efeito || jsonb_build_object('pontuou', false);
 
-  IF p_status NOT IN ('on_time', 'late', 'rework', 'rejected') THEN
-    RETURN jsonb_build_object('success', false, 'error', 'Status invalido: ' || p_status);
-  END IF;
+  ELSIF p_tipo = 'tarefa.atrasada' THEN
+    v_dia := COALESCE((NULLIF(p_dados ->> 'dia', '')::timestamptz AT TIME ZONE 'America/Sao_Paulo')::date,
+                      (COALESCE(p_ocorrido_em, now()) AT TIME ZONE 'America/Sao_Paulo')::date);
+    v_xp := 0;
 
-  IF v_task.deadline_at IS NOT NULL AND now() > v_task.deadline_at THEN
-    v_is_late := true;
-    v_dias := CEIL(EXTRACT(EPOCH FROM (now() - v_task.deadline_at)) / 86400.0)::integer;
-    v_dias := GREATEST(v_dias, 1);
-  END IF;
+    IF v_origem_efetiva <> 'propria' AND v_user IS NOT NULL THEN
+      v_xp := LEAST(v_cfg.xp_padrao,
+                    GREATEST(ROUND(COALESCE(v_horas, 0) * v_cfg.xp_por_hora_util_atraso)::integer, 1));
+    END IF;
 
-  CASE p_status
-    WHEN 'on_time' THEN
-      v_xp_earned := GREATEST(COALESCE(v_task.xp_reward, 0), 0);
-      v_coins_earned := GREATEST(COALESCE(v_task.coin_reward, 0), 0);
-    WHEN 'late' THEN
-      v_xp_penalty := LEAST(
-        GREATEST(COALESCE(v_task.xp_reward, 0), 0),
-        GREATEST(COALESCE(v_task.points_per_late_day, 0), 0) * v_dias +
-        GREATEST(COALESCE(v_task.xp_penalty_late, 0), 0)
-      );
-      v_xp_earned := GREATEST(COALESCE(v_task.xp_reward, 0) - v_xp_penalty, 0);
-      v_coins_earned := GREATEST(COALESCE(v_task.coin_reward, 0), 0) / 2;
-    WHEN 'rework' THEN
-      v_xp_penalty := LEAST(
-        GREATEST(COALESCE(v_task.xp_reward, 0), 0),
-        GREATEST(COALESCE(v_task.xp_penalty_rework, 0), 0)
-      );
-    WHEN 'rejected' THEN
-      v_xp_penalty := GREATEST(COALESCE(v_task.xp_reward, 0), 0);
+    UPDATE public.external_tasks et
+       SET metadata = et.metadata || jsonb_build_object(
+             'ultimo_atraso', jsonb_build_object(
+               'dia', v_dia, 'atraso_horas_uteis', v_horas,
+               'dias_uteis_atraso', v_dias, 'evento_id', p_evento_id)),
+           deadline_at = COALESCE(v_prazo, et.deadline_at),
+           tarefa_dono_id = v_dono,
+           versao_dono = v_versao,
+           last_event = p_tipo,
+           last_evento_id = p_evento_id,
+           updated_at = now()
+     WHERE et.id = v_task.id;
+
+    IF v_xp > 0 THEN
+      INSERT INTO public.tarefa_penalidade_aplicada AS pa
+        (tarefa_dono_id, dia, user_id, xp_deducted, atraso_horas_uteis, evento_id)
+      VALUES (v_dono, v_dia, v_user, v_xp, v_horas, p_evento_id)
+      ON CONFLICT (tarefa_dono_id, dia) DO NOTHING;
+      GET DIAGNOSTICS v_ja = ROW_COUNT;
+
+      IF v_ja > 0 THEN
+        UPDATE public.profiles pr
+           SET xp = GREATEST(0, pr.xp - v_xp), updated_at = now()
+         WHERE pr.id = v_user;
+        INSERT INTO public.task_penalties (user_id, task_score_id, penalty_type, xp_deducted, reason)
+        VALUES (v_user, NULL, 'late', v_xp,
+                'Tarefa externa (' || v_sistema || '): ' || v_titulo
+                || ' - ' || COALESCE(v_horas, 0) || ' hora(s) util(eis) de atraso em ' || v_dia::text);
+      END IF;
+    END IF;
+
+    v_efeito := v_efeito || jsonb_build_object(
+      'xp_penalty', v_xp, 'late_hours', COALESCE(v_horas, 0),
+      'is_late', true, 'dia', v_dia, 'already', v_xp > 0 AND v_ja = 0);
+
+  ELSIF p_tipo = 'tarefa.concluida' THEN
+    IF v_origem_efetiva = 'propria' THEN
+      UPDATE public.external_tasks et
+         SET status = 'done',
+             completed_at = COALESCE((NULLIF(p_dados ->> 'concluida_em', '')::timestamptz), now()),
+             tarefa_dono_id = v_dono, versao_dono = v_versao,
+             last_event = p_tipo, last_evento_id = p_evento_id, updated_at = now()
+       WHERE et.id = v_task.id;
+      v_efeito := v_efeito || jsonb_build_object('pontuou', false, 'motivo', 'origem_propria');
+
+    ELSIF v_user IS NULL THEN
+      -- Sem responsavel nao ha de quem creditar; falha visivel (nao silenciosa).
+      RAISE EXCEPTION 'sem_responsavel: %', v_dono USING ERRCODE = 'P0002';
+
     ELSE
-      NULL;
-  END CASE;
+      IF v_horas IS NULL OR v_horas = 0 THEN
+        v_bonus := LEAST(ROUND(v_cfg.xp_padrao * v_cfg.bonus_antecipacao_percent / 100.0)::integer,
+                         v_cfg.xp_padrao);
+        v_xp := v_cfg.xp_padrao + v_bonus;
+        v_coins := v_cfg.coins_padrao;
+      ELSE
+        v_bonus := 0;
+        v_xp := v_cfg.xp_padrao;
+        v_coins := GREATEST(v_cfg.coins_padrao / 2, 0);
+      END IF;
 
-  -- Bonus por entrega antecipada (so na entrega no prazo e com prazo definido).
-  IF p_status = 'on_time' AND v_task.deadline_at IS NOT NULL THEN
-    v_early := LEAST(
-      ROUND(v_xp_earned * GREATEST(COALESCE(v_task.early_bonus_percent, 0), 0) / 100.0)::integer,
-      v_xp_earned
-    );
-  END IF;
+      -- O valor pago fica na linha: `economy_reward_source('external_task')`
+      -- le daqui, entao o cliente nunca decide quanto entra.
+      UPDATE public.external_tasks et
+         SET status = 'done',
+             completed_at = COALESCE(NULLIF(p_dados ->> 'concluida_em', '')::timestamptz, now()),
+             xp_reward = v_xp,
+             coin_reward = v_coins,
+             user_id = v_user,
+             assignee_user_id = COALESCE(et.assignee_user_id, v_user),
+             tarefa_dono_id = v_dono,
+             versao_dono = v_versao,
+             origem_tarefa = COALESCE(v_origem_tarefa, et.origem_tarefa),
+             deadline_at = COALESCE(v_prazo, et.deadline_at),
+             metadata = et.metadata || jsonb_build_object(
+               'ultima_conclusao', jsonb_build_object(
+                 'atraso_horas_uteis', COALESCE(v_horas, 0),
+                 'versao_dono', v_versao, 'evento_id', p_evento_id)),
+             last_event = p_tipo,
+             last_evento_id = p_evento_id,
+             updated_at = now()
+       WHERE et.id = v_task.id;
 
-  -- A marca do fato: a partir daqui o evento e pontuavel (economy_reward_source).
-  UPDATE public.external_tasks
-     SET status = p_status,
-         completed_at = COALESCE(v_task.completed_at, now()),
-         user_id = v_user,
-         metadata = v_task.metadata || COALESCE(p_metadata, '{}'::jsonb),
-         last_event = 'tarefa.' || p_status,
-         updated_at = now()
-   WHERE id = v_task.id;
+      SELECT to_jsonb(c) INTO v_grant
+        FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'xp', 0) c;
+      IF v_coins > 0 THEN
+        PERFORM public.economy_credit(v_user, 'external_task', v_task.id::text, 'coins', 0);
+      END IF;
 
-  IF v_xp_earned + v_early > 0 THEN
-    SELECT to_jsonb(c) INTO v_res
-      FROM public.economy_credit(v_user, 'external_task', v_task.id::text, 'xp', v_early) c;
-    v_already := COALESCE((v_res ->> 'already')::boolean, false);
-  END IF;
+      IF NOT COALESCE((v_grant ->> 'already')::boolean, false) THEN
+        UPDATE public.profiles pr
+           SET quests_completed = pr.quests_completed + 1, updated_at = now()
+         WHERE pr.id = v_user;
+      END IF;
 
-  IF v_coins_earned > 0 THEN
-    PERFORM public.economy_credit(v_user, 'external_task', v_task.id::text, 'coins', 0);
-  END IF;
+      v_efeito := v_efeito || jsonb_build_object(
+        'pontuou', true,
+        'xp_earned', COALESCE((v_grant ->> 'amount')::integer, 0),
+        'early_bonus', v_bonus,
+        'coins_earned', v_coins,
+        'late_hours', COALESCE(v_horas, 0),
+        'is_late', COALESCE(v_horas, 0) > 0,
+        'already', COALESCE((v_grant ->> 'already')::boolean, false));
+    END IF;
 
-  IF p_status IN ('late', 'rework', 'rejected') THEN
-    UPDATE public.profiles
-       SET quests_completed = quests_completed + CASE WHEN p_status = 'late' THEN 1 ELSE 0 END,
+  ELSIF p_tipo IN ('tarefa.reaberta', 'tarefa.cancelada') THEN
+    -- Desfazer por lancamento: a reserva continua no historico, revogada.
+    IF v_user IS NOT NULL THEN
+      DECLARE
+        v_xp_pago integer;
+        v_coins_pago integer;
+      BEGIN
+        SELECT COALESCE(SUM(CASE WHEN g.credit = 'xp' THEN g.amount ELSE 0 END), 0),
+               COALESCE(SUM(CASE WHEN g.credit = 'coins' THEN g.amount ELSE 0 END), 0)
+          INTO v_xp_pago, v_coins_pago
+          FROM public.economy_grants g
+         WHERE g.user_id = v_user
+           AND g.kind = 'external_task'
+           AND g.source_id = v_task.id::text
+           AND g.revoked_at IS NULL;
+
+        IF v_xp_pago > 0 OR v_coins_pago > 0 THEN
+          UPDATE public.profiles pr
+             SET xp = GREATEST(0, pr.xp - v_xp_pago),
+                 coins = GREATEST(0, pr.coins - v_coins_pago),
+                 updated_at = now()
+           WHERE pr.id = v_user;
+        END IF;
+
+        UPDATE public.economy_grants g
+           SET revoked_at = now(),
+               revoke_reason = p_tipo || ' v' || v_versao,
+               amount = 0
+         WHERE g.user_id = v_user
+           AND g.kind = 'external_task'
+           AND g.source_id = v_task.id::text
+           AND g.revoked_at IS NULL;
+
+        v_efeito := v_efeito || jsonb_build_object(
+          'desfez_pontuacao', (v_xp_pago + v_coins_pago) > 0,
+          'xp_estornado', v_xp_pago, 'coins_estornados', v_coins_pago);
+      END;
+    ELSE
+      v_efeito := v_efeito || jsonb_build_object('desfez_pontuacao', false);
+    END IF;
+
+    UPDATE public.external_tasks et
+       SET status = CASE WHEN p_tipo = 'tarefa.cancelada' THEN 'cancelled' ELSE 'pending' END,
+           completed_at = NULL,
+           reopened_at = CASE WHEN p_tipo = 'tarefa.reaberta' THEN now() ELSE et.reopened_at END,
+           tarefa_dono_id = v_dono,
+           versao_dono = v_versao,
+           last_event = p_tipo,
+           last_evento_id = p_evento_id,
            updated_at = now()
-     WHERE id = v_user;
+     WHERE et.id = v_task.id;
   END IF;
 
-  IF v_xp_penalty > 0 AND NOT v_already THEN
-    INSERT INTO public.task_penalties (user_id, task_score_id, penalty_type, xp_deducted, reason)
-    VALUES (
-      v_user,
-      NULL,
-      p_status,
-      v_xp_penalty,
-      'Tarefa externa (' || p_external_system || '): ' || v_task.title || ' - ' ||
-      CASE p_status
-        WHEN 'late' THEN 'Entregue com atraso de ' || v_dias || ' dia(s)'
-        WHEN 'rework' THEN 'Devolvida para retrabalho'
-        WHEN 'rejected' THEN 'Rejeitada'
-        ELSE 'Penalidade aplicada'
-      END
-    );
-  END IF;
+  INSERT INTO public.tarefa_evento_estado AS e (
+    tarefa_dono_id, versao_aplicada, ultimo_evento_id, ultimo_tipo, atualizado_em
+  ) VALUES (v_dono, v_versao, p_evento_id, p_tipo, now())
+  ON CONFLICT (tarefa_dono_id) DO UPDATE
+    SET versao_aplicada = GREATEST(e.versao_aplicada, EXCLUDED.versao_aplicada),
+        ultimo_evento_id = EXCLUDED.ultimo_evento_id,
+        ultimo_tipo = EXCLUDED.ultimo_tipo,
+        atualizado_em = now();
 
-  RETURN jsonb_build_object(
-    'success', true,
-    'user_id', v_user,
-    'external_task_id', v_task.id,
-    'xp_earned', v_xp_earned,
-    'early_bonus', v_early,
-    'coins_earned', v_coins_earned,
-    'xp_penalty', v_xp_penalty,
-    'late_days', v_dias,
-    'is_late', v_is_late,
-    'already', v_already
-  );
+  UPDATE public.evento_inbox
+     SET processado_em = now(), efeito = v_efeito
+   WHERE evento_id = p_evento_id;
+
+  RETURN jsonb_build_object('aplicado', true, 'motivo', 'aplicado') || v_efeito;
 END;
 $fn$;
 
-REVOKE ALL ON FUNCTION public.complete_external_task(text, text, text, jsonb) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.complete_external_task(text, text, text, jsonb) TO service_role;
+COMMENT ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb) IS
+  'Aplica um evento tarefa.* do kit promo-tarefas: inbox por evento_id, ordem por versao_dono, penalidade diaria de atraso e estorno por lancamento. Unica porta de escrita dos eventos do kit.';
 
--- ---------------------------------------------------------------------------
--- 5) reabrir_tarefa_externa — `tarefa.reaberta` desfaz a pontuacao
--- ---------------------------------------------------------------------------
--- O credito e idempotente por (user_id, kind, source_id, credit): apagar a
--- linha de economy_grants libera o evento para valer de novo quando a tarefa
--- for entregue outra vez. O XP ja creditado sai do perfil; o que foi pago
--- antes de a tarefa ser reaberta nao fica como bonus.
-CREATE OR REPLACE FUNCTION public.reabrir_tarefa_externa(
-  p_external_system text,
-  p_external_id text
-)
-RETURNS jsonb
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO 'public'
-AS $fn$
-DECLARE
-  v_task public.external_tasks%ROWTYPE;
-  v_user uuid;
-  v_xp integer := 0;
-  v_coins integer := 0;
-  v_was_completed boolean;
-BEGIN
-  SELECT * INTO v_task
-    FROM public.external_tasks
-   WHERE external_system = p_external_system
-     AND external_id = p_external_id
-   FOR UPDATE;
-
-  IF v_task.id IS NULL THEN
-    RETURN jsonb_build_object('success', false, 'error', 'Task not found');
-  END IF;
-
-  v_user := COALESCE(v_task.assignee_user_id, v_task.user_id);
-  v_was_completed := v_task.completed_at IS NOT NULL;
-
-  IF v_was_completed AND v_user IS NOT NULL THEN
-    SELECT COALESCE(SUM(g.amount), 0) INTO v_xp
-      FROM public.economy_grants g
-     WHERE g.user_id = v_user
-       AND g.kind = 'external_task'
-       AND g.source_id = v_task.id::text
-       AND g.credit = 'xp'
-       AND g.revoked_at IS NULL;
-
-    SELECT COALESCE(SUM(g.amount), 0) INTO v_coins
-      FROM public.economy_grants g
-     WHERE g.user_id = v_user
-       AND g.kind = 'external_task'
-       AND g.source_id = v_task.id::text
-       AND g.credit = 'coins'
-       AND g.revoked_at IS NULL;
-
-    UPDATE public.profiles
-       SET xp = GREATEST(0, xp - v_xp),
-           coins = GREATEST(0, coins - v_coins),
-           updated_at = now()
-     WHERE id = v_user;
-
-    UPDATE public.economy_grants
-       SET revoked_at = now(), amount = 0
-     WHERE user_id = v_user
-       AND kind = 'external_task'
-       AND source_id = v_task.id::text
-       AND revoked_at IS NULL;
-  END IF;
-
-  UPDATE public.external_tasks
-     SET status = 'pending',
-         completed_at = NULL,
-         reopened_at = now(),
-         last_event = 'tarefa.reaberta',
-         updated_at = now()
-   WHERE id = v_task.id;
-
-  RETURN jsonb_build_object(
-    'success', true,
-    'external_task_id', v_task.id,
-    'desfez_pontuacao', v_was_completed,
-    'xp_devolvido', v_xp,
-    'coins_devolvidas', v_coins
-  );
-END;
-$fn$;
-
-REVOKE ALL ON FUNCTION public.reabrir_tarefa_externa(text, text) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.reabrir_tarefa_externa(text, text) TO service_role;
-
--- ---------------------------------------------------------------------------
--- 6) Leitura: o colaborador ve as proprias tarefas externas no sistema
+REVOKE ALL ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.aplicar_evento_tarefa(uuid, text, text, timestamptz, jsonb, jsonb)
+  TO service_role;-- ---------------------------------------------------------------------------
+-- 4) Leitura: o colaborador ve as proprias tarefas externas no sistema
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.minhas_tarefas_externas()
 RETURNS TABLE (
   id uuid,
   external_system text,
-  external_id text,
+  tarefa_dono_id uuid,
   title text,
   status text,
   deadline_at timestamptz,
   completed_at timestamptz,
   xp_reward integer,
   coin_reward integer,
+  atraso_horas_uteis numeric,
   is_late boolean
 )
 LANGUAGE sql
 STABLE SECURITY DEFINER
 SET search_path TO 'public'
 AS $fn$
-  SELECT et.id, et.external_system, et.external_id, et.title, et.status,
-         et.deadline_at, et.completed_at, et.xp_reward, et.coin_reward,
-         (et.completed_at IS NOT NULL AND et.deadline_at IS NOT NULL
-          AND et.completed_at > et.deadline_at)
-    FROM public.external_tasks et
-   WHERE auth.uid() IS NOT NULL
-     AND COALESCE(et.assignee_user_id, et.user_id) = auth.uid()
-   ORDER BY COALESCE(et.deadline_at, et.created_at) DESC
+  SELECT et.et_id, et.external_system, et.tarefa_dono_id,
+         COALESCE(et.title, 'Tarefa'), et.status, et.deadline_at, et.completed_at,
+         et.xp_reward, et.coin_reward,
+         NULLIF(et.metadata #>> '{ultima_conclusao,atraso_horas_uteis}', '')::numeric,
+         COALESCE(NULLIF(et.metadata #>> '{ultima_conclusao,atraso_horas_uteis}', '')::numeric > 0, false)
+    FROM (
+      SELECT et2.id                AS et_id,
+             et2.external_system,
+             et2.tarefa_dono_id,
+             et2.title,
+             et2.status,
+             et2.deadline_at,
+             et2.completed_at,
+             et2.xp_reward,
+             et2.coin_reward,
+             et2.metadata
+        FROM public.external_tasks et2
+       WHERE auth.uid() IS NOT NULL
+         AND COALESCE(et2.assignee_user_id, et2.user_id) = auth.uid()
+    ) et
+   ORDER BY COALESCE(et.deadline_at, et.completed_at) DESC NULLS LAST
    LIMIT 100;
 $fn$;
 
 REVOKE ALL ON FUNCTION public.minhas_tarefas_externas() FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.minhas_tarefas_externas() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.minhas_tarefas_externas() TO authenticated;-- ---------------------------------------------------------------------------
+-- 5) Fila de saida do kit (RB-004) — o Task Gifts tambem publica
+-- ---------------------------------------------------------------------------
+-- Copia da secao 1-2 do modelo `sql/promo_eventos_modelo.sql` do kit
+-- promo-tarefas 0.19.12 (o consumidor recebe o kit por `vendor-sync`; este
+-- repositorio nao tem a arvore inteira porque nao usa a edge despachante —
+-- quem entrega e a edge `eventos-despachante` do kit, instalada na PR de deploy).
+create table if not exists public.evento_destinos (
+  nome          text primary key,
+  url           text not null check (url ~ '^https?://'),
+  tipos         text[] not null default '{}',
+  segredo_env   text not null check (segredo_env ~ '^PROMO_EVENTOS_[A-Z0-9_]+$'),
+  nome_chave    text not null default 'ativa' check (nome_chave ~ '^[a-z][a-z0-9_]*$'),
+  ativo         boolean not null default true,
+  max_tentativas int not null default 7 check (max_tentativas between 1 and 20),
+  criado_em     timestamptz not null default now()
+);
+alter table public.evento_destinos add column if not exists nome_chave text not null default 'ativa';
+alter table public.evento_destinos alter column max_tentativas set default 7;
+
+create table if not exists public.outbox (
+  evento_id    uuid primary key default gen_random_uuid(),
+  tipo         text not null check (tipo ~ '^[a-z0-9_]+(\.[a-z0-9_]+)+$'),
+  versao       int not null default 1,
+  origem       text not null,
+  ocorrido_em  timestamptz not null default now(),
+  ids          jsonb not null default '{}'::jsonb check (jsonb_typeof(ids) = 'object'),
+  dados        jsonb not null default '{}'::jsonb check (jsonb_typeof(dados) = 'object'),
+  chave_unica  text not null
+);
+create index if not exists outbox_tipo_idx on public.outbox (tipo, ocorrido_em);
+create unique index if not exists outbox_tipo_chave_idx on public.outbox (tipo, chave_unica);
+
+create table if not exists public.outbox_entregas (
+  evento_id            uuid not null references public.outbox(evento_id),
+  destino              text not null references public.evento_destinos(nome),
+  status               text not null default 'pendente'
+                       check (status in ('pendente', 'enviando', 'erro', 'entregue', 'morto')),
+  tentativas           int not null default 0,
+  proxima_tentativa_em timestamptz not null default now(),
+  reservado_em         timestamptz,
+  ultimo_erro          text,
+  entregue_em          timestamptz,
+  primary key (evento_id, destino)
+);
+create index if not exists outbox_entregas_vez_idx on public.outbox_entregas (proxima_tentativa_em)
+  where status in ('pendente', 'enviando', 'erro');
+
+create table if not exists public.evento_publicacao_falha (
+  id             bigserial primary key,
+  evento_id      uuid,
+  tipo           text not null,
+  chave_negocio  text,
+  origem         text,
+  motivo         text not null,
+  criado_em      timestamptz not null default now(),
+  republicado_em timestamptz
+);
+
+alter table public.evento_destinos enable row level security;
+alter table public.outbox enable row level security;
+alter table public.outbox_entregas enable row level security;
+alter table public.evento_publicacao_falha enable row level security;
+revoke all on public.evento_destinos, public.outbox, public.outbox_entregas,
+  public.evento_publicacao_falha from anon, authenticated;
+grant all on public.evento_destinos, public.outbox, public.outbox_entregas,
+  public.evento_publicacao_falha to service_role;
+grant usage on sequence public.evento_publicacao_falha_id_seq to service_role;
+
+-- ---------------------------------------------------------------------------
+-- 6) Concessoes das funcoes deste arquivo
+-- ---------------------------------------------------------------------------
+DO $grants$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+              WHERE n.nspname = 'public' AND p.proname = 'registrar_tarefa_externa') THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.registrar_tarefa_externa(text, text, text, uuid, text, timestamptz, text, integer, integer, jsonb) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.registrar_tarefa_externa(text, text, text, uuid, text, timestamptz, text, integer, integer, jsonb) TO service_role';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+              WHERE n.nspname = 'public' AND p.proname = 'complete_external_task') THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.complete_external_task(text, text, text, jsonb) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.complete_external_task(text, text, text, jsonb) TO service_role';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+              WHERE n.nspname = 'public' AND p.proname = 'reabrir_tarefa_externa') THEN
+    EXECUTE 'REVOKE ALL ON FUNCTION public.reabrir_tarefa_externa(text, text) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.reabrir_tarefa_externa(text, text) TO service_role';
+  END IF;
+END
+$grants$;
+
+-- ---------------------------------------------------------------------------
+-- 7) O que MUDOU nesta revisao (para quem ja aplicou a versao anterior)
+-- ---------------------------------------------------------------------------
+-- A primeira versao deste arquivo pontuava pela RPC `complete_external_task`
+-- com corpo plano e `x-internal-secret`. O veredito do coordenador (2026-12-15)
+-- e o contrato do kit mostram o caminho certo: envelope assinado com HMAC e
+-- `x-timestamp`, inbox com trava por `evento_id`, ordem por `versao_dono` e
+-- atraso lido do evento (`atraso_horas_uteis`), nunca recalculado.
+--
+--   * `complete_external_task` e `reabrir_tarefa_externa` continuam existindo
+--     (o painel e chamadas antigas nao quebram), mas quem chega pelo kit usa
+--     `aplicar_evento_tarefa`, que e a unica porta com as tres travas.
+--   * `points_per_late_day` / `early_bonus_percent` da primeira versao sairam:
+--     a perda agora e por HORA UTIL de atraso e o valor vem de
+--     `tarefa_pontuacao_config` (tela para admin/manager).
+--   * O estorno e por lancamento (`economy_grants.revoked_at`), nunca DELETE.

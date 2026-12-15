@@ -2,209 +2,148 @@
  * tarefa-eventos - porta de entrada dos eventos `tarefa.*` do kit promo-tarefas.
  *
  * Contrato (DD-88, anexo TAREFAS-KANBAN-CALENDARIO.md): o Task Gifts NAO cria
- * tarefa; ele pontua a conclusao. O sistema dono da tarefa (kit/Zapp) publica
- * `tarefa.criada`, `tarefa.concluida`, `tarefa.cancelada` e `tarefa.reaberta`;
- * esta edge traduz cada um para a regra de negocio no banco:
+ * tarefa; ele pontua a conclusao. O sistema dono da tarefa publica um
+ * envelope `{evento_id, tipo, versao, origem, ocorrido_em, correlacao_id,
+ * ids, dados}` assinado com HMAC-SHA256 no cabecalho
+ * `x-webhook-signature: sha256=<hex>`, calculado sobre
+ * `${x-timestamp}.${corpo cru}` (o mesmo esquema do kit). Esta edge confere
+ * a assinatura e entrega o envelope para `aplicar_evento_tarefa`, que faz
+ * tudo numa transacao:
  *
- *   tarefa.criada    -> registrar_tarefa_externa   (abre a linha, nao pontua)
- *   tarefa.concluida -> complete_external_task     (pontua; atraso perde por dia)
- *   tarefa.cancelada -> reabrir_tarefa_externa     (desfaz e libera o evento)
- *   tarefa.reaberta  -> reabrir_tarefa_externa     (desfaz e libera o evento)
+ *   tarefa.criada    -> abre/atualiza a linha, nao pontua
+ *   tarefa.atrasada  -> desconta por dia util, uma vez por dia
+ *   tarefa.concluida -> credita (bonus se no prazo)
+ *   tarefa.cancelada -> estorna por lancamento (nao apaga)
+ *   tarefa.reaberta  -> estorna por lancamento (nao apaga)
  *
- * `tarefa.atrasada` nao pontua nada: o atraso e medido no instante da entrega,
- * que e quando o fato economico acontece. Recebe 202 e so registra.
+ * Idempotencia: `evento_inbox.evento_id` (PK) barra reentrega. Ordem:
+ * `tarefa_evento_estado.versao_aplicada` barra versao velha. Atraso vem
+ * medido pelo DONO (`dados.atraso_horas_uteis`) - nunca recalculado aqui.
  *
- * Autenticacao: `x-internal-secret` (quem chama e servidor) ou sessao de
- * admin/manager (reprocesso manual pelo painel). O segredo nunca vai ao front.
- *
- * Idempotencia: a trava e do banco (`external_tasks` UNIQUE por sistema+id e
- * `economy_grants` por evento). Reentrega do mesmo evento nao paga duas vezes.
+ * Recusa visivel: assinatura -> 401, JSON -> 400, envelope -> 422,
+ * `sem_responsavel` -> 409, qualquer outro erro do banco -> 500. Nenhum
+ * caminho devolve 2xx sem ter gravado.
  */
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { corsHeaders, errorResponse, verifyUser } from "../_shared/security.ts";
-import { parseJsonBody } from "../_shared/validation.ts";
+import { corsHeaders, errorResponse } from "../_shared/security.ts";
+import { validateBody } from "../_shared/validation.ts";
+import { verifySignedWebhook } from "../_shared/webhookSecurity.ts";
 import { TarefaEventoRequestSchema } from "../_shared/contracts/tarefa-eventos.ts";
 
 export interface Deps {
-  rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
-  verificarUsuario: (req: Request) => Promise<{ id: string }>;
-  ehGestor: (userId: string) => Promise<boolean>;
-  segredo: string | undefined;
+  rpc: (
+    fn: string,
+    args: Record<string, unknown>,
+  ) => Promise<{ data: unknown; error: { message: string; code?: string } | null }>;
+  segredos: string[];
 }
 
-/** Comparacao de tamanho constante para nao vazar o segredo por tempo. */
-export function autorizaSegredo(req: Request, segredo: string | undefined): boolean {
-  if (!segredo) return false;
-  const enviado = req.headers.get("x-internal-secret") ?? "";
-  if (enviado.length !== segredo.length) return false;
-  let diferente = 0;
-  for (let i = 0; i < segredo.length; i++) {
-    diferente |= enviado.charCodeAt(i) ^ segredo.charCodeAt(i);
-  }
-  return diferente === 0;
+const JSON_HEADERS = { ...corsHeaders, "Content-Type": "application/json" };
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-/** Status economico a partir do evento + resultado declarado pelo dono. */
-export function statusDaConclusao(corpo: { outcome?: string | null; deadline_at?: string | null }): string {
-  const declarado = (corpo.outcome ?? "").toLowerCase();
-  if (["on_time", "late", "rework", "rejected"].includes(declarado)) return declarado;
-  if (corpo.deadline_at) {
-    const prazo = Date.parse(corpo.deadline_at);
-    if (!Number.isNaN(prazo) && Date.now() > prazo) return "late";
+/** Segredos aceitos, separados por virgula (rotacao sem derrubar a origem). */
+export function lerSegredos(valor: string | null | undefined): string[] {
+  return (valor ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+}
+
+/**
+ * Confere a assinatura do envelope com todos os segredos configurados.
+ * Devolve o motivo estavel da recusa (nunca o detalhe para o chamador).
+ */
+export async function conferirAssinatura(
+  req: Request,
+  corpoCru: string,
+  segredos: string[],
+): Promise<{ ok: true } | { ok: false; motivo: string }> {
+  const assinatura = req.headers.get("x-webhook-signature");
+  const timestamp = req.headers.get("x-timestamp");
+
+  if (segredos.length === 0) return { ok: false, motivo: "missing_secret" };
+  if (!assinatura) return { ok: false, motivo: "missing_signature" };
+  if (!timestamp) return { ok: false, motivo: "missing_timestamp" };
+
+  const payload = `${timestamp}.${corpoCru}`;
+  let ultimo = "bad_signature";
+  for (const segredo of segredos) {
+    const check = await verifySignedWebhook({
+      signedPayload: payload,
+      signature: assinatura,
+      secret: segredo,
+      timestamp,
+    });
+    if (check.ok) return { ok: true };
+    ultimo = check.reason ?? ultimo;
+    // Janela vencida/futura nao melhora com outro segredo.
+    if (check.reason === "expired" || check.reason === "future") break;
   }
-  return "on_time";
+  return { ok: false, motivo: ultimo };
 }
 
 export function criarHandler(deps: Deps) {
   return async (req: Request): Promise<Response> => {
     if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-    if (req.method !== "POST") {
-      return new Response(JSON.stringify({ error: "use POST" }), {
-        status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    if (req.method !== "POST") return json({ error: "use POST" }, 405);
 
-    // 1. Quem chama: servidor (segredo) ou gestor autenticado.
-    let origem: "servidor" | "painel";
-    if (autorizaSegredo(req, deps.segredo)) {
-      origem = "servidor";
-    } else {
-      let usuario: { id: string };
-      try {
-        usuario = await deps.verificarUsuario(req);
-      } catch {
-        return new Response(JSON.stringify({ error: "nao autenticado" }), {
-          status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      if (!(await deps.ehGestor(usuario.id))) {
-        return new Response(JSON.stringify({ error: "sem permissao" }), {
-          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
-      origem = "painel";
-    }
+    // O corpo cru e o que foi assinado: ler ANTES de qualquer parse.
+    const corpoCru = await req.text();
 
-    const parsed = await parseJsonBody(req, TarefaEventoRequestSchema, { headers: corsHeaders });
-    if (!parsed.ok) return parsed.response;
-    const corpo = parsed.data as {
-      event: string;
-      system: string;
-      task_id: string;
-      title?: string;
-      description?: string | null;
-      assignee_email?: string | null;
-      assignee_user_id?: string | null;
-      deadline_at?: string | null;
-      xp_reward?: number | null;
-      coin_reward?: number | null;
-      outcome?: string | null;
-      metadata?: Record<string, unknown> | null;
-    };
+    const assinatura = await conferirAssinatura(req, corpoCru, deps.segredos);
+    if (!assinatura.ok) return json({ error: "assinatura invalida", motivo: assinatura.motivo }, 401);
 
+    let bruto: unknown;
     try {
-      const sistema = corpo.system;
-      const tarefa = corpo.task_id;
-      const metadata = corpo.metadata ?? {};
-
-      switch (corpo.event) {
-        case "tarefa.criada": {
-          if (!corpo.title) {
-            return new Response(
-              JSON.stringify({ error: "title obrigatorio em tarefa.criada", code: "VALIDATION_ERROR" }),
-              { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-            );
-          }
-          const { data, error } = await deps.rpc("registrar_tarefa_externa", {
-            p_external_system: sistema,
-            p_external_id: tarefa,
-            p_title: corpo.title,
-            p_user_id: corpo.assignee_user_id ?? null,
-            p_user_email: corpo.assignee_email ?? null,
-            p_deadline_at: corpo.deadline_at ?? null,
-            p_description: corpo.description ?? null,
-            p_xp_reward: corpo.xp_reward ?? 50,
-            p_coin_reward: corpo.coin_reward ?? 25,
-            p_metadata: metadata,
-          });
-          if (error) return falha(error.message);
-          return ok({ event: corpo.event, origem, external_task_id: data });
-        }
-
-        case "tarefa.concluida": {
-          const status = statusDaConclusao(corpo);
-          const { data, error } = await deps.rpc("complete_external_task", {
-            p_external_system: sistema,
-            p_external_id: tarefa,
-            p_status: status,
-            p_metadata: metadata,
-          });
-          if (error) return falha(error.message);
-          const resultado = (data ?? {}) as Record<string, unknown>;
-          return ok({ event: corpo.event, origem, status, ...resultado });
-        }
-
-        case "tarefa.reaberta":
-        case "tarefa.cancelada": {
-          const { data, error } = await deps.rpc("reabrir_tarefa_externa", {
-            p_external_system: sistema,
-            p_external_id: tarefa,
-          });
-          if (error) return falha(error.message);
-          return ok({ event: corpo.event, origem, ...((data ?? {}) as Record<string, unknown>) });
-        }
-
-        case "tarefa.atrasada": {
-          // Nao ha o que pontuar no aviso de atraso: a perda e aplicada na
-          // entrega, por dia de atraso. 202 para o dono nao repetir.
-          return new Response(
-            JSON.stringify({ event: corpo.event, origem, ignored: true, motivo: "medido na entrega" }),
-            { status: 202, headers: { ...corsHeaders, "Content-Type": "application/json" } },
-          );
-        }
-
-        default:
-          return new Response(JSON.stringify({ error: "evento nao tratado", code: "VALIDATION_ERROR" }), {
-            status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
-          });
-      }
-    } catch (erro) {
-      return errorResponse(erro);
+      bruto = JSON.parse(corpoCru);
+    } catch {
+      return json({ error: "JSON invalido" }, 400);
     }
+
+    const validado = validateBody(TarefaEventoRequestSchema, bruto, {
+      headers: JSON_HEADERS as Record<string, string>,
+    });
+    if (!validado.ok) return validado.response;
+
+    const envelope = validado.data;
+    const { data, error } = await deps.rpc("aplicar_evento_tarefa", {
+      p_evento_id: envelope.evento_id,
+      p_tipo: envelope.tipo,
+      p_origem: envelope.origem ?? null,
+      p_ocorrido_em: envelope.ocorrido_em ?? null,
+      p_ids: envelope.ids,
+      p_dados: envelope.dados,
+    });
+
+    if (error) {
+      // Envelope sem tarefa/responsavel e erro do chamador, nao do servidor.
+      if (error.code === "22023") return json({ error: "envelope sem ids.tarefa_dono_id ou dados.versao_dono" }, 422);
+      if (error.code === "P0002" || error.message.includes("sem_responsavel")) {
+        return json({ error: "sem_responsavel", detalhe: error.message }, 409);
+      }
+      return errorResponse(new Error(error.message), undefined, req);
+    }
+
+    return json({ ok: true, ...(data as Record<string, unknown>), tipo: envelope.tipo });
   };
 }
 
-function ok(corpo: Record<string, unknown>): Response {
-  return new Response(JSON.stringify({ success: true, ...corpo }), {
-    status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-}
-
-function falha(mensagem: string): Response {
-  return new Response(JSON.stringify({ success: false, error: mensagem }), {
-    status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-}
-
 if (import.meta.main) {
-  const url = Deno.env.get("SUPABASE_URL")!;
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-  const supabase = createClient(url, serviceKey);
-
-  serve(criarHandler({
-    segredo: Deno.env.get("TAREFA_EVENTOS_SECRET"),
-    rpc: async (fn, args) => supabase.rpc(fn, args),
-    verificarUsuario: async (req) => await verifyUser(req),
-    ehGestor: async (userId) => {
-      const { data } = await supabase
-        .from("user_roles")
-        .select("role")
-        .eq("user_id", userId)
-        .in("role", ["admin", "manager"])
-        .limit(1);
-      return (data ?? []).length > 0;
-    },
-  }));
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+  const handler = criarHandler({
+    rpc: async (fn, args) => await supabase.rpc(fn, args),
+    segredos: lerSegredos(
+      Deno.env.get("TAREFA_EVENTOS_WEBHOOK_SECRETS") ??
+        Deno.env.get("PROMO_EVENTOS_WEBHOOK_SECRETS"),
+    ),
+  });
+  serve(handler);
 }
