@@ -68,6 +68,16 @@ export function lerSegredos(valor: string | null | undefined): string[] {
       return [];
     }
     if (!cru || typeof cru !== "object" || Array.isArray(cru)) return [];
+    // Mapa do kit ({"ativa","proxima"}): so essas chaves contam. `proxima` sem
+    // `ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por
+    // destino (`{"tarefa.concluida":{...}}`) segue lido por aninhamento.
+    const mapa = cru as Record<string, unknown>;
+    if ("ativa" in mapa || "proxima" in mapa) {
+      return ["ativa", "proxima"]
+        .map((k) => mapa[k])
+        .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+        .map((v) => v.trim());
+    }
     const chaves: string[] = [];
     for (const v of Object.values(cru as Record<string, unknown>)) {
       if (typeof v === "string" && v.trim()) chaves.push(v.trim());

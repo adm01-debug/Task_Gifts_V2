@@ -192,6 +192,22 @@ Deno.test("lerSegredos aceita lista com virgula e espacos", () => {
   assertEquals(lerSegredos(undefined), []);
 });
 
+Deno.test("lerSegredos entende o JSON de mapa do kit (ativa + proxima)", () => {
+  // O kit publica {"ativa":"...","proxima":"..."} para rotacao sem queda.
+  assertEquals(lerSegredos(JSON.stringify({ ativa: "a", proxima: "b" })), ["a", "b"]);
+  assertEquals(lerSegredos(JSON.stringify({ ativa: "a" })), ["a"]);
+  // Um nivel de aninhamento (por destino) tambem vale.
+  assertEquals(lerSegredos(JSON.stringify({ "tarefa.concluida": { chave: "x" } })), ["x"]);
+});
+
+Deno.test("lerSegredos JSON vazio ou quebrado nao inventa segredo", () => {
+  // Erro de configuracao nao pode virar "nenhum segredo, aceita qualquer coisa".
+  assertEquals(lerSegredos("{}"), []);
+  assertEquals(lerSegredos(JSON.stringify({ ativa: "  " })), []);
+  // Rotacao em andamento: so `proxima` configurada continua valendo.
+  assertEquals(lerSegredos(JSON.stringify({ proxima: "b" })), ["b"]);
+});
+
 Deno.test("conferirAssinatura recusa sem cabecalho de timestamp", async () => {
   const req = new Request("http://local", { method: "POST", body: "{}", headers: { "x-webhook-signature": "sha256=ab" } });
   const r = await conferirAssinatura(req, "{}", [SEGREDO]);
