@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ef80b11b552775afcedff7779164437539519ce4",
+  "sha": "7fbab598a1ccd9c3b254572ef93c8ab36ef50830",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 01:58 UTC",
-  "files_total": 2353,
-  "code_files": 2212,
-  "code_lines": 371233
+  "generated_at": "2026-12-15 02:05 UTC",
+  "files_total": 2354,
+  "code_files": 2213,
+  "code_lines": 371263
  },
  "version": "1.3.2",
- "facts_hash": "e7925f341b0d5c4f",
+ "facts_hash": "ab4918ebf3cb2bc4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 901,
    ".tsx": 861,
-   ".sql": 414,
+   ".sql": 415,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -518,7 +518,9 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint profiles_display_name_tamanho_check check ( char_length(btrim(display_name)) between 2 and 50 and display_name = btrim(display_name) and display_name !~ '[[:cntrl:]]' ) not valid"
+    ],
     "src": "supabase/migrations/20251212191618_c4be8585-0081-43e5-b20c-b46286802027.sql",
     "comment": "",
     "origin": "migration"
@@ -39397,6 +39399,7 @@
    "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+   "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
    "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
@@ -62125,8 +62128,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 383,
-   "lines": 52754,
+   "files": 384,
+   "lines": 52784,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -74081,6 +74084,11 @@
     "table": "profiles",
     "column": "status",
     "rule": "obrigatório"
+   },
+   {
+    "table": "profiles",
+    "column": "(tabela)",
+    "rule": "constraint profiles_display_name_tamanho_check check ( char_length(btrim(display_name)) between 2 and 50 and display_name = btrim(display_name) and display_name !~ '[[:cntrl:]]' ) not valid"
    },
    {
     "table": "user_roles",
@@ -206037,6 +206045,10 @@
    "lines": 245,
    "uses_service_role": true
   },
+  "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql": {
+   "path": "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
+   "lines": 30
+  },
   "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql": {
    "path": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
    "lines": 94
@@ -206158,10 +206170,19 @@
   }
  },
  "git": {
-  "sha": "ef80b11b552775afcedff7779164437539519ce4",
+  "sha": "7fbab598a1ccd9c3b254572ef93c8ab36ef50830",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "7fbab59",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)",
+    "files": [
+     "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql"
+    ]
+   },
    {
     "sha": "ef80b11",
     "date": "2026-12-14",
@@ -206608,15 +206629,6 @@
      "src/components/campaigns/CampaignImportErrorsDialog.tsx",
      "src/lib/exportReports.ts"
     ]
-   },
-   {
-    "sha": "b5610ba",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): registro da auditoria das 21 branches locais e verificacao ao vivo (#870)",
-    "files": [
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
@@ -206626,7 +206638,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    6
+    5
    ],
    [
     "package.json",
@@ -206693,11 +206705,11 @@
     2
    ],
    [
-    "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
     1
    ],
    [
-    "supabase/functions/ai-course-builder/index.ts",
+    "supabase/functions/_shared/rateLimitCobertura_test.ts",
     1
    ]
   ]

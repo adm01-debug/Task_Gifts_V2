@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef80b11b552775afcedff7779164437539519ce4",
+  "commit": "7fbab598a1ccd9c3b254572ef93c8ab36ef50830",
   "branch": "main",
-  "data_commit": "2026-12-14T22:44:43-03:00",
+  "data_commit": "2026-12-14T22:56:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "7fbab59",
+    "data": "2026-12-14",
+    "assunto": "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)"
+   },
    {
     "sha": "ef80b11",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "0a9bbe8",
     "data": "2026-12-14",
     "assunto": "chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)"
-   },
-   {
-    "sha": "f79900a",
-    "data": "2026-12-14",
-    "assunto": "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo"
    }
   ],
-  "arquivos_mudados_7d": 711,
+  "arquivos_mudados_7d": 712,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -242,15 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/estado/07-infra-ci-testes.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 9
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 8
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2340,
+  "arquivos_total": 2341,
   "arquivos_codigo": 1792,
   "linhas_codigo": 312579,
   "rotas": 95,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 22,
   "tabelas": 249,
-  "migrations": 383,
+  "migrations": 384,
   "cron_jobs": 45,
   "testes": 626,
   "workflows": 7,

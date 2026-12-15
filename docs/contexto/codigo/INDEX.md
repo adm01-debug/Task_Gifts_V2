@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef80b11b552775afcedff7779164437539519ce4` (2026-12-14T22:44:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7fbab598a1ccd9c3b254572ef93c8ab36ef50830` (2026-12-14T22:56:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1760), SQL (414), Markdown (80), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1760), SQL (415), Markdown (80), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2340 |
+| arquivos_total | 2341 |
 | arquivos_codigo | 1792 |
 | linhas_codigo | 312579 |
 | rotas | 95 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 184 |
 | edge_functions | 22 |
 | tabelas | 249 |
-| migrations | 383 |
+| migrations | 384 |
 | cron_jobs | 45 |
 | testes | 626 |
 | workflows | 7 |
@@ -308,7 +308,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14982 nós · 39549 arestas · 1080 comunidades · grafo do commit `ef80b11b`
+- 14984 nós · 39549 arestas · 1082 comunidades · grafo do commit `7fbab598`
 - comunidades maiores: card.tsx (380), react (291), button.tsx (285), vitest (258), lucide-react (181), Mentoria.tsx (180), @tanstack/react-query (173), UsersManager.tsx (157), ref_node_fs (147), App.tsx (132), GlobalSearch.tsx (122), profilesService.ts (122)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useDepartments() (src/hooks/useDepartments.ts), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -325,9 +325,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/estado/08-migrations.md (10)
 - package.json (10)
 - docs/estado/01-paginas-e-rotas.md (9)
-- docs/estado/07-infra-ci-testes.md (9)
 - scripts/db-audit/migration-pendentes.json (9)
 - bun.lock (8)
+- docs/estado/07-infra-ci-testes.md (8)
 - src/App.tsx (8)
 
 ## Workflows
@@ -401,6 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `7fbab59` feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)
 - 2026-12-14 `ef80b11` fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)
 - 2026-12-14 `334b6ba` fix(rate-limit): montar trilha com IA passa a obedecer a regra do banco (#906)
 - 2026-12-14 `d078a8b` fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)
@@ -415,7 +416,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `4ac6027` fix(animacoes): posicoes e estilos deixam de ser sorteados durante o render (#893)
 - 2026-12-14 `13868cf` fix(sucessao): posicao inexistente deixa de pedir linha obrigatoria ao PostgREST (etapa 36) (#892)
 - 2026-12-14 `8cedcc1` feat(ux): busca na barra superior do celular + fecha verificacao dos blocos 8-11 do PLANO-200 (#891)
-- 2026-12-14 `2c1e1ea` feat(ux): desfazer em arquivar quest, remover membro e apagar comentario (etapa 116) (#890)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
