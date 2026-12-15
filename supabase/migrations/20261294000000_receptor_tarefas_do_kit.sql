@@ -73,10 +73,13 @@ BEGIN
   -- como revogada em vez de apagar a linha: o historico do que ja foi pago
   -- continua auditavel. Reserva viva continua bloqueando o credito repetido;
   -- reserva revogada volta a valer (o evento novo pagou de novo).
+  -- `amount` NAO e zerado nem na criacao nem na reativacao: o valor pago
+  -- ontem e a prova do que ja saiu do caixa, e o estorno (revogacao) leva
+  -- esse valor. Quem escreve o amount e o UPDATE com `v_amount` no fim.
   INSERT INTO public.economy_grants (user_id, kind, source_id, credit, amount, revoked_at)
   VALUES (p_user_id, p_kind, p_source_id, p_credit, 0, NULL)
   ON CONFLICT (user_id, kind, source_id, credit)
-  DO UPDATE SET revoked_at = NULL, amount = 0
+  DO UPDATE SET revoked_at = NULL, revoke_reason = NULL
     WHERE public.economy_grants.revoked_at IS NOT NULL;
 
   IF NOT FOUND THEN
@@ -901,6 +904,17 @@ BEGIN
       'sem_responsavel', (v_origem_efetiva <> 'propria' AND v_user IS NULL));
 
   ELSIF p_tipo = 'tarefa.concluida' THEN
+    -- Final repetido: o kit reemite a mesma `versao_dono` e o efeito ja esta
+    -- aplicado. Repetir creditaria de novo por um `evento_id` novo. Fato novo
+    -- (reaberta no meio) sobe a versao em `tarefa_evento_estado` e passa.
+    IF v_versao_aplicada IS NOT NULL AND v_versao <= v_versao_aplicada THEN
+      v_efeito := v_efeito || jsonb_build_object(
+        'aplicado', false, 'motivo', 'fora_de_ordem',
+        'versao_aplicada', v_versao_aplicada,
+        'aviso', 'conclusao/cancelamento repetido: efeito ja estava aplicado');
+      RETURN v_efeito;
+    END IF;
+
     IF v_origem_efetiva = 'propria' THEN
       UPDATE public.external_tasks et
          SET status = 'done',
