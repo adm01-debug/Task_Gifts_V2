@@ -386,6 +386,47 @@ const FIXTURES: Record<string, ContractFixtures> = {
     notObject: [{ nome: "string", payload: "enviar", field: "(body)", code: "invalid_type" }],
   },
 
+  "zapp-mensagens-canal": {
+    valid: [
+      {
+        nome: "enviar texto a colaborador (promo_gifts)",
+        payload: {
+          project: "promo_gifts",
+          action: "send",
+          audience: "collaborator",
+          collaborators: [{ ref: UUID_A, phone: "5511999998888" }],
+          message: "Bom dia, equipe!",
+          request_id: UUID_B,
+        },
+      },
+      {
+        nome: "enviar a grupo de trabalho",
+        payload: {
+          action: "send",
+          audience: "group",
+          groups: [{ ref: "comercial", jid: "5511999999999-1600000000@g.us" }],
+          message: "Aviso do RH",
+        },
+      },
+      { nome: "sincronizar colaboradores", payload: { action: "sync_collaborators", project: "promo_gifts" } },
+      { nome: "listar grupos do projeto", payload: { action: "list" } },
+    ],
+    missing: [
+      { nome: "sem action", payload: { message: "oi" }, field: "action", code: "invalid_type" },
+    ],
+    wrongType: [
+      { nome: "action fora do enum", payload: { action: "spammar_todos" }, field: "action", code: "invalid_enum_value" },
+      { nome: "audience fora do enum", payload: { action: "send", audience: "sms" }, field: "audience", code: "invalid_enum_value" },
+      { nome: "message nao-string", payload: { action: "send", message: 42 }, field: "message", code: "invalid_type" },
+      { nome: "media sem url", payload: { action: "send", media: { mimetype: "image/png" } }, field: "media.url", code: "invalid_type" },
+    ],
+    empty: [
+      { nome: "action vazia", payload: { action: "" }, field: "action", code: "invalid_enum_value" },
+      { nome: "collaborators como objeto", payload: { action: "send", collaborators: {} }, field: "collaborators", code: "invalid_type" },
+    ],
+    notObject: [{ nome: "string", payload: "enviar", field: "(body)", code: "invalid_type" }],
+  },
+
   "tarefa-eventos": {
     valid: [
       {

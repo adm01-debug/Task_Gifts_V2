@@ -328,8 +328,47 @@ const RESPONSES: Record<string, ResponseFixtures> = {
       { nome: "contador negativo", payload: { tentadas: -1, enviadas: 0, semDestino: 0 } },
     ],
   },
+  // zapp-mensagens-canal/index.ts: `return jsonResponse({ ok, project, audience, delivered, failed,
+  // duplicate, instance_id, results }, 200)` depois do lote.
+  "zapp-mensagens-canal": {
+    valid: [
+      {
+        nome: "lote enviado a um colaborador",
+        payload: {
+          ok: true,
+          request_id: UUID_B,
+          project: "promo_gifts",
+          audience: "collaborator",
+          instance_id: "PRINCIPAL",
+          delivered: 1,
+          failed: 0,
+          duplicate: 0,
+          results: [{ ref: UUID_A, status: "sent", message_id: "3EB0ABC" }],
+        },
+      },
+      {
+        nome: "lote todo duplicado (ok false em 200)",
+        payload: {
+          ok: false,
+          request_id: UUID_B,
+          project: "promo_gifts",
+          audience: "group",
+          instance_id: null,
+          delivered: 0,
+          failed: 0,
+          duplicate: 1,
+          results: [{ ref: "comercial", status: "duplicate" }],
+        },
+      },
+    ],
+    invalid: [
+      { nome: "status fora do enum", payload: { ok: true, project: "p", audience: "group", delivered: 1, failed: 0, duplicate: 0, results: [{ ref: "x", status: "queued" }] } },
+      { nome: "contador negativo", payload: { ok: true, project: "p", audience: "group", delivered: -1, failed: 0, duplicate: 0, results: [] } },
+      { nome: "sem contadores", payload: { ok: true, project: "p", audience: "group", results: [] } },
+    ],
+  },
 };
 
-export function responsesFor(name: string): ResponseFixtures | undefined {
+export function responsesFor(name: string): ResponseFixture | undefined {
   return RESPONSES[name];
 }
