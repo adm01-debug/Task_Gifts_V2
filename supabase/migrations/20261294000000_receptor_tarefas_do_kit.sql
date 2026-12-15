@@ -109,7 +109,7 @@ BEGIN
   END IF;
 
   IF COALESCE(v_base, 0) <= 0 THEN
-    UPDATE public.economy_grants g SET amount = 0
+    UPDATE public.economy_grants g SET revoked_at = now(), revoke_reason = 'sem_fato_previo'
      WHERE g.user_id = p_user_id AND g.kind = p_kind
        AND g.source_id = p_source_id AND g.credit = p_credit;
     RETURN QUERY
@@ -1046,7 +1046,8 @@ BEGIN
          WHERE g.user_id = v_user
            AND g.kind = 'external_task'
            AND g.source_id = v_task.id::text
-           AND g.revoked_at IS NULL;
+           AND g.revoked_at IS NULL
+           AND g.amount > 0;
 
         v_efeito := v_efeito || jsonb_build_object(
           'desfez_pontuacao', (v_xp_pago + v_coins_pago) > 0,
@@ -1081,7 +1082,18 @@ BEGIN
      SET processado_em = now(), efeito = v_efeito
    WHERE evento_id = p_evento_id;
 
+  -- Efeito sem responsavel: a trilha fica no inbox, mas o evento e marcado
+  -- como RECUSADO (volta a valer se o colaborador for vinculado e o dono
+  -- reemitir) e a linha nao avanca de versao, para a conclusao nao virar
+  -- `fora_de_ordem` depois do vinculo.
   IF COALESCE((v_efeito ->> 'sem_responsavel')::boolean, false) THEN
+    DELETE FROM public.tarefa_evento_estado e
+     WHERE e.tarefa_dono_id = v_dono
+       AND e.ultimo_evento_id = p_evento_id
+       AND e.versao_aplicada = v_versao;
+    UPDATE public.evento_inbox
+       SET processado_em = NULL, efeito = v_efeito
+     WHERE evento_id = p_evento_id;
     RETURN jsonb_build_object('aplicado', false, 'motivo', 'sem_responsavel') || v_efeito;
   END IF;
 
