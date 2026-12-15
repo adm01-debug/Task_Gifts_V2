@@ -4,11 +4,7 @@
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
     "public.colaborador_vinculo": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
-    "public.evento_destinos": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
     "public.evento_inbox": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
-    "public.evento_publicacao_falha": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
-    "public.outbox": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
-    "public.outbox_entregas": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
     "public.tarefa_evento_estado": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
     "public.tarefa_penalidade_aplicada": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono",
     "public.tarefa_pontuacao_config": "receptor dos eventos tarefa.* do kit promo-tarefas (#917) - aguarda aplicacao autorizada pelo dono"

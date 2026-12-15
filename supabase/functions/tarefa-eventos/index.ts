@@ -46,9 +46,50 @@ function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-/** Segredos aceitos, separados por virgula (rotacao sem derrubar a origem). */
+/**
+ * Segredos aceitos. O kit publica em dois formatos:
+ *
+ *   * texto: um segredo, ou varios separados por virgula (rotacao);
+ *   * mapa de chaves (o formato da malha): `{"ativa":"..."}`,
+ *     `{"ativa":"...","proxima":"..."}` ou `{"promo-tarefas":{"ativa":"..."}}`.
+ *
+ * Sem entender o mapa, o JSON inteiro viraria um unico "segredo" e toda
+ * entrega seria recusada. Mapa invalido/vazio devolve lista vazia: a edge
+ * falha fechada (recusa tudo) em vez de aceitar qualquer coisa.
+ */
 export function lerSegredos(valor: string | null | undefined): string[] {
-  return (valor ?? "")
+  const texto = (valor ?? "").trim();
+  if (!texto) return [];
+  if (texto.startsWith("{") || texto.startsWith("[")) {
+    let cru: unknown;
+    try {
+      cru = JSON.parse(texto);
+    } catch {
+      return [];
+    }
+    if (!cru || typeof cru !== "object" || Array.isArray(cru)) return [];
+    // Mapa do kit ({"ativa","proxima"}): so essas chaves contam. `proxima` sem
+    // `ativa` e erro de configuracao e nao pode virar segredo valido. Mapa por
+    // destino (`{"tarefa.concluida":{...}}`) segue lido por aninhamento.
+    const mapa = cru as Record<string, unknown>;
+    if ("ativa" in mapa || "proxima" in mapa) {
+      return ["ativa", "proxima"]
+        .map((k) => mapa[k])
+        .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+        .map((v) => v.trim());
+    }
+    const chaves: string[] = [];
+    for (const v of Object.values(cru as Record<string, unknown>)) {
+      if (typeof v === "string" && v.trim()) chaves.push(v.trim());
+      else if (v && typeof v === "object" && !Array.isArray(v)) {
+        for (const sub of Object.values(v as Record<string, unknown>)) {
+          if (typeof sub === "string" && sub.trim()) chaves.push(sub.trim());
+        }
+      }
+    }
+    return chaves;
+  }
+  return texto
     .split(",")
     .map((s) => s.trim())
     .filter((s) => s.length > 0);
@@ -127,6 +168,16 @@ export function criarHandler(deps: Deps) {
         return json({ error: "sem_responsavel", detalhe: error.message }, 409);
       }
       return errorResponse(new Error(error.message), undefined, req);
+    }
+
+    // `sem_responsavel` chega como retorno (linha gravada, sem credito): nao e
+    // sucesso, e 409 para o alerta aparecer e o vinculo ser feito.
+    const resultado = data as Record<string, unknown> | null;
+    if (resultado && resultado.motivo === "sem_responsavel") {
+      return json(
+        { ok: false, ...resultado, tipo: envelope.tipo },
+        409,
+      );
     }
 
     return json({ ok: true, ...(data as Record<string, unknown>), tipo: envelope.tipo });
