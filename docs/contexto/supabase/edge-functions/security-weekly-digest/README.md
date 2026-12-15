@@ -4,7 +4,7 @@
 |---|---|
 | nome | security-weekly-digest |
 | status | ACTIVE |
-| versão | 65 |
+| versão | 66 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/security-weekly-digest/index.ts |
 | import_map |  |

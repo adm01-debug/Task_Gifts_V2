@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1785958692086,
@@ -313,7 +313,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785958694074,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1797296237665,
         "verify_jwt": "[REDACTED]",
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1795376887800,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1785958695900,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785958697631,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1794660083462,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1795376892642,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 105
+        "version": 106
       },
       {
         "created_at": 1795376894026,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 65
+        "version": 66
       },
       {
         "created_at": 1794660085774,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1795514302582,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785958701509,
@@ -433,7 +433,7 @@
         "status": "ACTIVE",
         "updated_at": 1796739929264,
         "verify_jwt": "[REDACTED]",
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1785958703551,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 74
+        "version": 75
       },
       {
         "created_at": 1785958699480,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1785958705268,
@@ -469,7 +469,7 @@
         "status": "ACTIVE",
         "updated_at": 1797161650015,
         "verify_jwt": "[REDACTED]",
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1795373459835,
@@ -481,7 +481,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 65
+        "version": 66
       },
       {
         "created_at": 1794660101904,
@@ -493,7 +493,7 @@
         "status": "ACTIVE",
         "updated_at": 1797155538235,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1794660104303,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1794660106179,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 19
+        "version": 20
       },
       {
         "created_at": 1794660109565,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1795376906295,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1797312699787,
         "verify_jwt": "[REDACTED]",
-        "version": 66
+        "version": 67
       },
       {
         "created_at": 1795365661833,
@@ -553,19 +553,19 @@
         "status": "ACTIVE",
         "updated_at": 1797311185691,
         "verify_jwt": "[REDACTED]",
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797312699787,
+        "updated_at": 1797313355474,
         "verify_jwt": "[REDACTED]",
-        "version": 5
+        "version": 7
       }
     ],
     "enabled": true,
