@@ -38,6 +38,14 @@ verify_jwt = false
 # `notificarPendentes`. Todas as funcoes chamadas por cron usam `false` pelo mesmo motivo.
 verify_jwt = false
 
+[functions.zapp-mensagens-canal]
+# Linha de base do canal de envio do Zapp (`external-send-message`) dentro deste
+# projeto, para o aviso ao colaborador nao depender da linha de base do repo do
+# Zapp. Auth propria dentro da funcao (`x-cron-secret` = EXTERNAL_SEND_SECRET da
+# instancia, ou cadastro por sistema em `external_project_keys`). `false` porque
+# quem chama e o cron/servidor, sem sessao de usuario no gateway.
+verify_jwt = false
+
 [functions.tarefa-eventos]
 # Porta dos eventos `tarefa.*` do kit promo-tarefas (DD-88). Auth propria dentro da
 # funcao: `x-internal-secret` (TAREFA_EVENTOS_SECRET) para o sistema dono da tarefa,
