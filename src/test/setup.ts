@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
 
 // Mock das variaveis de ambiente do Supabase para testes unitarios.
 // O @supabase/supabase-js@2.118+ valida o URL na criacao do cliente;
@@ -74,7 +74,20 @@ class ResizeObserverMock {
 // falha com "Unable to perform pointer interaction as the element has
 // `pointer-events: none`" — nenhum `user.click` funciona mais naquele arquivo.
 // O reset vive aqui para valer em toda a suite, e nao em cada teste.
-afterEach(() => {
+//
+// A limpeza roda tambem no `beforeEach` porque a ordem de desmontagem importa:
+// quando o Radix restaura, no unmount, o valor capturado no mount, ele devolve
+// `pointer-events: none` DEPOIS do `afterEach` — o residuo sobrevive ao arquivo
+// e derruba o primeiro `user.click` do teste seguinte. Limpar no inicio de todo
+// teste e o unico ponto independente dessa ordem (flake que reprovou o CI do
+// #899 em `atribuicaoCargoSoAtivos` e `tarefasDoCargoTela`).
+function liberarPointerEvents() {
   document.body.style.pointerEvents = "";
   document.body.removeAttribute("data-scroll-locked");
-});
+  // Algumas versoes do Radix/RemoveScroll marcam o <html>; como o valor e
+  // herdado, o filho continua bloqueado mesmo com o body limpo.
+  document.documentElement.style.pointerEvents = "";
+}
+
+beforeEach(liberarPointerEvents);
+afterEach(liberarPointerEvents);
