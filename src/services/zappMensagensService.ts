@@ -61,8 +61,10 @@ export interface DiagnosticoZapp {
   conexao: string;
   motivo?: string;
   provedor?: string;
+  projeto?: string;
   colaboradores?: number;
   grupos?: number;
+  aviso?: string | null;
 }
 
 export interface ResultadoGrupoZapp {

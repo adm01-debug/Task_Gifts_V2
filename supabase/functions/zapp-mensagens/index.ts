@@ -136,6 +136,9 @@ export interface ZappDeps {
    *  credenciais; o token cobre o caso em que o segredo de cron do Zapp nao esta
    *  disponivel para este projeto. */
   envioToken: string | null;
+  /** Slug do projeto no Zapp (`external_projects` / `external_groups.project`).
+   *  A porta resolve grupo e colaboradores por este nome; errado = sem destino. */
+  envioProjeto?: string | null;
 }
 
 /** Ha credencial para falar com a porta do Zapp? Sem nenhuma, nunca se finge envio. */
@@ -154,7 +157,7 @@ export interface PedidoEnvio {
 }
 
 export interface ResultadoEnvio {
-  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel" | "sem_credencial";
+  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
   mensagemId: string | null;
   destino: string | null;
   erro: string | null;
@@ -181,8 +184,13 @@ function erroDoZapp(status: number): string {
 }
 
 /**
- * Chama `external-send-message` com o corpo da acao. A porta fala JSON e exige
- * `x-cron-secret`; nao aceita autorizacao por sessao de usuario.
+ * Chama `external-send-message` com o corpo da acao. A porta fala JSON e, na
+ * versao publicada no Zapp, so aceita `Authorization: Bearer <service_role do
+ * Zapp>`: a chave por sistema (`external_project_keys`) nasceu na #4148, que
+ * ainda nao esta na main em publicada, e o segredo compartilhado
+ * `EXTERNAL_SEND_SECRET` foi recusado (401 medido em 2026-12-16).
+ *
+ * `x-cron-secret` continua enviado quando existir, para quando a #4148 subir.
  */
 function chamarEnvio(
   deps: ZappDeps,
@@ -194,7 +202,7 @@ function chamarEnvio(
   return deps.fetcher(deps.envioUrl, {
     method: "POST",
     headers,
-    body: JSON.stringify({ project: ZAPP_PROJETO, ...corpo }),
+    body: JSON.stringify({ project: deps.envioProjeto ?? ZAPP_PROJETO, ...corpo }),
   });
 }
 
@@ -520,9 +528,20 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
       });
     }
     const corpo = await resposta.json().catch(() => ({})) as {
+      ok?: unknown;
       collaborators?: unknown[];
       groups?: unknown[];
     };
+    // `ok: false` com HTTP 200 existe na porta: "nenhum destinatario resolvido"
+    // volta como lote vazio. Chamar isso de "conectada" mascarou o canal quebrado
+    // durante todo o diagnostico de 2026-12-15.
+    if (corpo?.ok === false) {
+      return json({
+        ok: false,
+        motivo: "O Zapp respondeu, mas sem catalogo para este projeto.",
+        conexao: "inconsistente",
+      });
+    }
     const colaboradores = Array.isArray(corpo?.collaborators)
       ? corpo.collaborators.length
       : 0;
@@ -531,8 +550,14 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
       ok: true,
       conexao: "conectada",
       provedor: "zapp",
+      projeto: deps.envioProjeto ?? ZAPP_PROJETO,
       colaboradores,
       grupos,
+      // Sem grupo de trabalho cadastrado nenhum aviso de departamento sai: o
+      // painel precisa dizer isso em vez de mostrar "conectada" e falhar depois.
+      aviso: grupos === 0
+        ? "Nenhum grupo de trabalho ativo no Zapp para este projeto."
+        : null,
     });
   } catch (erro) {
     return json({
@@ -847,6 +872,10 @@ function depsDoAmbiente(): ZappDeps {
     // A porta do Zapp aceita `Authorization: Bearer` alem do `x-cron-secret`; e' o
     // caminho quando o segredo de cron do Zapp nao esta disponivel para este projeto.
     envioToken: Deno.env.get("ZAPP_ENVIO_TOKEN") ?? null,
+    // Projeto do Task Gifts no Zapp: os grupos e colaboradores ficam sob este
+    // slug. Antes o envio mandava "promo" fixo e o Zapp nao conhece esse projeto,
+    // entao nenhum destino era resolvido (400 medido em 2026-12-15).
+    envioProjeto: Deno.env.get("ZAPP_PROJETO") ?? ZAPP_PROJETO,
   };
 }
 

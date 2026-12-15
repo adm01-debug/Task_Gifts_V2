@@ -379,6 +379,32 @@ Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", as
   assertEquals(enviado.project, "promo_gifts");
 });
 
+Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas credenciais", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  await enviarMensagem(
+    {
+      ...depsCom(repo, (url, init) => {
+        registro.chamadas.push({ url, init });
+        return Promise.resolve(aceito());
+      }, "segredo-externo-de-teste-1234", "service-role-do-zapp"),
+      envioProjeto: "promo_champions",
+    },
+    {
+      canal: "contato",
+      texto: "aviso",
+      usuarioId: perfilComTelefone.id,
+      solicitanteId: null,
+    },
+  );
+  const chamada = registro.chamadas[0];
+  const corpo = JSON.parse(String(chamada.init.body));
+  const headers = chamada.init.headers as Record<string, string>;
+  assertEquals(corpo.project, "promo_champions");
+  assertEquals(headers["Authorization"], "Bearer service-role-do-zapp");
+  assertEquals(headers["x-cron-secret"], "segredo-externo-de-teste-1234");
+});
+
 Deno.test("salvarGrupoNoZapp: grava no Zapp antes de espelhar aqui", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ registro });
@@ -501,6 +527,9 @@ Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", a
   assertEquals(resultado.viaGrupo, true);
   assertEquals(resultado.destino, grupoAtivo.jid);
   assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  // Logar como `contato` com o JID no destino violaria o CHECK
+  // `zapp_mensagens_destino_coerente` e perderia o registro (e o dedupe).
+  assertEquals(registro.linhas[0].canal, "grupo");
   const corpo = JSON.parse(String(registro.chamadas[0].init.body));
   assertEquals(corpo.audience, "group");
   assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
