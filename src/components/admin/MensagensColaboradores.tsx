@@ -470,7 +470,7 @@ export function MensagensColaboradores() {
                   variant="ghost"
                   onClick={() => {
                     setEditandoId(null);
-                    setNovoGrupo({ nome: "", jid: "", departamento_id: "", ativo: true });
+                    setNovoGrupo({ nome: "", group_key: "", jid: "", departamento_id: "", ativo: true });
                   }}
                 >
                   Cancelar
