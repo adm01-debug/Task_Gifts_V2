@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)",
    "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)",
    "chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)",
    "fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)",
-   "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)",
-   "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)"
+   "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

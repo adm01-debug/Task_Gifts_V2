@@ -828,7 +828,8 @@
    "push-outbox-dispatcher",
    "push-public-key",
    "security-weekly-digest",
-   "webhook-health-monitor"
+   "webhook-health-monitor",
+   "zapp-mensagens"
   ],
   "realtime": [
    "activity-comments-${activityId}",

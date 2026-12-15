@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f83f911bcd58bab355b5d2764aaaa6d098eb7b37",
+  "commit": "5ea1c6382cc1551445de8314e1a88bda9cef5b99",
   "branch": "main",
-  "data_commit": "2026-12-15T01:53:49-03:00",
+  "data_commit": "2026-12-15T02:30:54-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "5ea1c63",
+    "data": "2026-12-15",
+    "assunto": "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)"
+   },
    {
     "sha": "f83f911",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "ec1ceb8",
     "data": "2026-12-14",
     "assunto": "fix(goals): botao primario usa tokens de tema em vez de branco fixo (#888)"
-   },
-   {
-    "sha": "8cf2901",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): verifica as etapas 29-50 do PLANO-200 (Bloco 3) no codigo atual (#885)"
    }
   ],
   "arquivos_mudados_7d": 726,

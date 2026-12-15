@@ -11,7 +11,8 @@
   "push-outbox-dispatcher",
   "push-public-key",
   "security-weekly-digest",
-  "webhook-health-monitor"
+  "webhook-health-monitor",
+  "zapp-mensagens"
  ],
  "shared": [
   "supabase/functions/_shared/apiMetrics.ts",
@@ -922,7 +923,7 @@
    "entrada": "supabase/functions/zapp-mensagens/index.ts",
    "arquivos": 2,
    "linhas": 1264,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f83f911bcd58bab355b5d2764aaaa6d098eb7b37` (2026-12-15T01:53:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5ea1c6382cc1551445de8314e1a88bda9cef5b99` (2026-12-15T02:30:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -230,7 +230,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `webhook-dispatcher` — tabelas: webhook_delivery_logs, webhook_subscriptions; chamada por 0 arquivo(s) do front
 - `webhook-health-monitor` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `webhook-ping` — tabelas: webhook_subscriptions; chamada por 2 arquivo(s) do front
-- `zapp-mensagens` — tabelas: notifications, profiles, user_roles, zapp_grupos_trabalho, zapp_mensagens; chamada por 1 arquivo(s) do front, por SQL/cron
+- `zapp-mensagens` (verify_jwt=false) — tabelas: notifications, profiles, user_roles, zapp_grupos_trabalho, zapp_mensagens; chamada por 1 arquivo(s) do front, por SQL/cron
 
 ## Cron jobs (pg_cron / vercel)
 - `api-key-rotation-overdue-weekly` 0 9 * * 1 (20260728210216_01d79f58-57ea-48d9-a859-ef3ddf891190.sql)
@@ -283,7 +283,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: openrouter.ai, a.png, edge.local, task-gifts-v2.vercel.app, api.resend.com, app.exemplo.com, evil.com, exemplo.com, fcm.googleapis.com, i.pravatar.cc, projeto.exemplo.com, upstash.exemplo.com, www.youtube.com, a.b.exemplo.com, a.com
-- webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor
+- webhooks recebidos: burn-rate-monitor, dispatch-critical-alert, error-budget-monitor, passkey-auth, push-outbox-dispatcher, push-public-key, security-weekly-digest, webhook-health-monitor, zapp-mensagens
 - env de integração (só nomes): CRON_SECRET, EXTERNAL_SEND_SECRET, INTERNAL_FUNCTION_SECRET, OPENROUTER_API_KEY, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENV, SLACK_ALERT_WEBHOOK_URL, UPSTASH_REDIS_REST_TOKEN, UPSTASH_REDIS_REST_URL, VITE_SENTRY_DSN, WEBHOOK_HEALTH_MIN_SAMPLE, WEBHOOK_HEALTH_THRESHOLD, ZAPP_MENSAGENS_CRON_SECRET
 
 ## Permissões / papéis
@@ -310,7 +310,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15084 nós · 39757 arestas · 1126 comunidades · grafo do commit `f83f911b`
+- 15084 nós · 39757 arestas · 1126 comunidades · grafo do commit `5ea1c638`
 - comunidades maiores: Button (345), card.tsx (340), react (229), vitest (177), NotificationCenter.tsx (145), CardDescription (138), cn (133), client.ts (112), App.tsx (106), lucide-react (105), @tanstack/react-query (88), contracts/index.ts (87)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -403,6 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `5ea1c63` fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)
 - 2026-12-15 `f83f911` fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)
 - 2026-12-15 `06ff277` chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)
 - 2026-12-15 `0f6e408` fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)
@@ -417,7 +418,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `26198d4` chore(lint): troca teto global de warnings por baseline por arquivo (#900)
 - 2026-12-14 `9e2e819` chore(ui): remove os 7 orfaos shadcn e as 6 dependencias dedicadas (#897)
 - 2026-12-14 `87fe918` docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)
-- 2026-12-14 `e34be31` fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

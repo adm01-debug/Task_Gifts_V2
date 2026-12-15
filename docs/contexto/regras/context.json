@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f83f911bcd58bab355b5d2764aaaa6d098eb7b37",
+  "sha": "5ea1c6382cc1551445de8314e1a88bda9cef5b99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 05:09 UTC",
+  "generated_at": "2026-12-15 05:37 UTC",
   "files_total": 2364,
   "code_files": 2223,
-  "code_lines": 374092
+  "code_lines": 374106
  },
  "version": "1.3.2",
- "facts_hash": "2d93ef3f1420f699",
+ "facts_hash": "dc3b5626f18728e9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,8 @@
     "burn-rate-monitor",
     "error-budget-monitor",
     "webhook-health-monitor",
-    "dispatch-critical-alert"
+    "dispatch-critical-alert",
+    "zapp-mensagens"
    ],
    "auth": {}
   },
@@ -56765,7 +56766,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "notifications",
      "profiles",
@@ -60748,7 +60749,7 @@
   {
    "module": "scripts",
    "files": 61,
-   "lines": 20783,
+   "lines": 20797,
    "tables": [
     "a",
     "contacts",
@@ -143698,7 +143699,8 @@
    "burn-rate-monitor",
    "error-budget-monitor",
    "webhook-health-monitor",
-   "dispatch-critical-alert"
+   "dispatch-critical-alert",
+   "zapp-mensagens"
   ],
   "auth_config": {},
   "grants": [
@@ -158593,7 +158595,7 @@
   },
   "scripts/db-audit/consultas.sql": {
    "path": "scripts/db-audit/consultas.sql",
-   "lines": 444,
+   "lines": 458,
    "temporal": [
     "AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,",
     "WHERE created > now() - interval '1 hour'",
@@ -207809,10 +207811,20 @@
   }
  },
  "git": {
-  "sha": "f83f911bcd58bab355b5d2764aaaa6d098eb7b37",
+  "sha": "5ea1c6382cc1551445de8314e1a88bda9cef5b99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "5ea1c63",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)",
+    "files": [
+     "scripts/db-audit/consultas.sql",
+     "supabase/config.toml"
+    ]
+   },
    {
     "sha": "f83f911",
     "date": "2026-12-15",
@@ -208254,16 +208266,6 @@
     "files": [
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "f79900a",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(ci): dublê de power-ups fora do teto de warnings e pendentes limpo",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json",
-     "src/test/powerUpsService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -208280,10 +208282,6 @@
     4
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    3
-   ],
-   [
     "bun.lock",
     3
    ],
@@ -208292,11 +208290,23 @@
     3
    ],
    [
+    "scripts/db-audit/consultas.sql",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
+   ],
+   [
     "supabase/functions/zapp-mensagens/index.ts",
     2
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
+    2
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
     2
    ],
    [
@@ -208324,20 +208334,12 @@
     2
    ],
    [
-    "src/test/powerUpsService.test.ts",
-    2
-   ],
-   [
     "src/test/sucessaoPosicaoInexistente36.test.ts",
     2
    ],
    [
     "docs/estado/03-hooks-services-lib.md",
     2
-   ],
-   [
-    "scripts/db-audit/consultas.sql",
-    1
    ],
    [
     ".env.example",

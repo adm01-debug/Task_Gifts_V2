@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f83f911bcd` · branch `main` · 2026-12-15 05:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5ea1c6382c` · branch `main` · 2026-12-15 05:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -767,6 +767,7 @@
 - `error-budget-monitor`
 - `webhook-health-monitor`
 - `dispatch-critical-alert`
+- `zapp-mensagens`
 
 ## Rotas protegidas no front
 
