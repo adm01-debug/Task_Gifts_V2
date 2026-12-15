@@ -32,4 +32,8 @@ verify_jwt = false
 
 [functions.zapp-mensagens]
 # Auth própria dentro da função (sessão + papel admin/manager ou segredo interno do cron).
-verify_jwt = true
+# `false` de proposito: o gateway exige `Authorization` antes de a função rodar e o job
+# `zapp-mensagens-pendentes-5min` manda so `x-internal-secret` — com `true` o cron levava
+# 401 do gateway (`UNAUTHORIZED_NO_AUTH_HEADER`) a cada 5 minutos, sem nunca chegar em
+# `notificarPendentes`. Todas as funcoes chamadas por cron usam `false` pelo mesmo motivo.
+verify_jwt = false
