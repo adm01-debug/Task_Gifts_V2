@@ -11,6 +11,7 @@ import { assertStringIncludes } from "https://deno.land/std@0.168.0/testing/asse
 const FUNCOES_COM_LIMITE = [
   "admin-alerts",
   "ai-coach",
+  "ai-course-builder",
   "churn-prediction",
   "competency-alerts",
   "generate-quiz-questions",
