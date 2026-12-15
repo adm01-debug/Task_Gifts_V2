@@ -96,6 +96,11 @@ export interface LinhaLog {
 export interface Repositorio {
   perfilPorId: (id: string) => Promise<Perfil | null>;
   grupoPorId: (id: string) => Promise<Grupo | null>;
+  /**
+   * Grupo de trabalho do departamento do colaborador (sempre ativo e fora do
+   * opt-out). Sem telefone no perfil e' o unico canal que entrega o aviso.
+   */
+  grupoDoColaborador: (usuarioId: string) => Promise<Grupo | null>;
   gruposAtivos: () => Promise<Grupo[]>;
   registrarMensagem: (linha: LinhaLog) => Promise<string | null>;
   atualizarMensagem: (
@@ -149,10 +154,12 @@ export interface PedidoEnvio {
 }
 
 export interface ResultadoEnvio {
-  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
+  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel" | "sem_credencial";
   mensagemId: string | null;
   destino: string | null;
   erro: string | null;
+  /** `true` quando o aviso individual saiu pelo grupo do departamento. */
+  viaGrupo?: boolean;
 }
 
 function json(body: unknown, status = 200): Response {
