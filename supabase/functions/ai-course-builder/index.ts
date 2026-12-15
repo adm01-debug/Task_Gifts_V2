@@ -3,6 +3,7 @@ import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { parseJsonBody } from "../_shared/validation.ts";
 import { AiCourseBuilderRequestSchema } from "../_shared/contracts/ai-course-builder.ts";
 import { fetchComMetrica } from "../_shared/apiMetrics.ts";
+import { aplicarLimiteDeTaxa, RATE_LIMITS } from "../_shared/rate-limiter.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -156,6 +157,11 @@ ${sourceText}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  // Limite de taxa do endpoint `/functions/ai-course-builder` pela regra do banco;
+  // o bloqueio grava em `rate_limit_logs` (painel do admin).
+  const respostaLimite = await aplicarLimiteDeTaxa(req, "ai-course-builder", corsHeaders, RATE_LIMITS.ai);
+  if (respostaLimite) return respostaLimite;
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
   let jobId: string | null = null;
