@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Link2, Save, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -59,9 +59,25 @@ const CAMPOS: Array<{ chave: keyof Formulario; rotulo: string; ajuda: string; ma
   },
 ];
 
+/** `null` = usa o que veio do banco; ao digitar, o rascunho manda. */
+type Rascunho = { valores: Formulario } | null;
+
+function formDoRascunho(config: TarefaPontuacaoConfig | null | undefined, rascunho: Rascunho): Formulario {
+  if (rascunho) return rascunho.valores;
+  if (!config) return VALORES_PADRAO;
+  return {
+    xp_padrao: config.xp_padrao,
+    coins_padrao: config.coins_padrao,
+    xp_por_hora_util_atraso: config.xp_por_hora_util_atraso,
+    bonus_antecipacao_percent: config.bonus_antecipacao_percent,
+    percentual_xp_em_atraso: config.percentual_xp_em_atraso,
+    percentual_moedas_em_atraso: config.percentual_moedas_em_atraso,
+  };
+}
+
 export function TarefaPontuacaoManager() {
   const qc = useQueryClient();
-  const [form, setForm] = useState<Formulario>(VALORES_PADRAO);
+  const [rascunho, setRascunho] = useState<Rascunho>(null);
   const [dpId, setDpId] = useState("");
   const [email, setEmail] = useState("");
 
@@ -75,22 +91,15 @@ export function TarefaPontuacaoManager() {
     queryFn: () => tarefaPontuacaoService.listarVinculos(),
   });
 
-  useEffect(() => {
-    if (!config.data) return;
-    setForm({
-      xp_padrao: config.data.xp_padrao,
-      coins_padrao: config.data.coins_padrao,
-      xp_por_hora_util_atraso: config.data.xp_por_hora_util_atraso,
-      bonus_antecipacao_percent: config.data.bonus_antecipacao_percent,
-      percentual_xp_em_atraso: config.data.percentual_xp_em_atraso,
-      percentual_moedas_em_atraso: config.data.percentual_moedas_em_atraso,
-    });
-  }, [config.data]);
+  const form = formDoRascunho(config.data, rascunho);
+  const alterar = (chave: keyof Formulario, valor: number) =>
+    setRascunho((r) => ({ valores: { ...formDoRascunho(config.data, r), [chave]: valor } }));
 
   const salvar = useMutation({
     mutationFn: () => tarefaPontuacaoService.salvar(form),
     onSuccess: () => {
       toast.success("Pontuacao de tarefas salva");
+      setRascunho(null);
       void qc.invalidateQueries({ queryKey: ["tarefa-pontuacao-config"] });
     },
     onError: (erro: Error) => toast.error(erro.message || "Nao foi possivel salvar a pontuacao"),
@@ -148,7 +157,7 @@ export function TarefaPontuacaoManager() {
                       value={form[c.chave]}
                       onChange={(e) => {
                         const n = Number(e.target.value);
-                        setForm((f) => ({ ...f, [c.chave]: Number.isFinite(n) ? Math.min(Math.max(n, 0), c.max) : 0 }));
+                        alterar(c.chave, Number.isFinite(n) ? Math.min(Math.max(n, 0), c.max) : 0);
                       }}
                     />
                     <p className="text-xs text-muted-foreground">{c.ajuda}</p>
