@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 22,
+ "total": 23,
  "verify_jwt_false": [
   "burn-rate-monitor",
   "dispatch-critical-alert",
@@ -55,6 +55,7 @@
   "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
   "supabase/functions/_shared/contracts/webhook-ping.ts",
   "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+  "supabase/functions/_shared/contracts/zapp-mensagens.ts",
   "supabase/functions/_shared/geoBlock.ts",
   "supabase/functions/_shared/geoBlock_test.ts",
   "supabase/functions/_shared/rate-limit.ts",
@@ -69,7 +70,9 @@
   "supabase/functions/_shared/validation_test.ts",
   "supabase/functions/_shared/webauthn.ts",
   "supabase/functions/_shared/webauthn_test.ts",
-  "supabase/functions/_shared/webhookSecurity.ts"
+  "supabase/functions/_shared/webhookSecurity.ts",
+  "supabase/functions/_shared/zapp-mensagens.ts",
+  "supabase/functions/_shared/zapp-mensagens_test.ts"
  ],
  "edges": [
   {
@@ -913,7 +916,54 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "zapp-mensagens",
+   "entrada": "supabase/functions/zapp-mensagens/index.ts",
+   "arquivos": 2,
+   "linhas": 1254,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "notifications",
+    "profiles",
+    "user_roles",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
+   ],
+   "rpcs": [],
+   "env": [
+    "CRON_SECRET",
+    "EXTERNAL_SEND_SECRET",
+    "INTERNAL_FUNCTION_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_ENVIO_URL",
+    "ZAPP_MENSAGENS_CRON_SECRET"
+   ],
+   "buckets": [],
+   "chama_edges": [
+    "external-send-message"
+   ],
+   "hosts_externos": [
+    "zapp.test"
+   ],
+   "usa_shared": [
+    "security.ts",
+    "zapp-mensagens.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/zappMensagensService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 0
   }
  ],
- "chamadas_sem_pasta": []
+ "chamadas_sem_pasta": [
+  "external-send-message"
+ ]
 }

@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1760)",
-   "SQL (415)",
+   "TypeScript (1768)",
+   "SQL (417)",
    "Markdown (80)",
    "JavaScript (28)",
    "JSON (17)",
@@ -524,6 +524,7 @@
   "usadas_nas_edges": [
    "ALLOWED_ORIGINS",
    "CRON_SECRET",
+   "EXTERNAL_SEND_SECRET",
    "INTERNAL_FUNCTION_SECRET",
    "OPENROUTER_API_KEY",
    "RESEND_API_KEY",
@@ -542,7 +543,9 @@
    "WEBAUTHN_ALLOWED_ORIGINS",
    "WEBAUTHN_RP_ID",
    "WEBHOOK_HEALTH_MIN_SAMPLE",
-   "WEBHOOK_HEALTH_THRESHOLD"
+   "WEBHOOK_HEALTH_THRESHOLD",
+   "ZAPP_ENVIO_URL",
+   "ZAPP_MENSAGENS_CRON_SECRET"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -773,6 +776,10 @@
     "arquivos": 1
    },
    {
+    "host": "tnnnlkbymytvtqngbbqh.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "twitter.com",
     "arquivos": 1
    },
@@ -791,10 +798,15 @@
    {
     "host": "youtube.com.atacante.net",
     "arquivos": 1
+   },
+   {
+    "host": "zapp.test",
+    "arquivos": 1
    }
   ],
   "env_de_integracao": [
    "CRON_SECRET",
+   "EXTERNAL_SEND_SECRET",
    "INTERNAL_FUNCTION_SECRET",
    "OPENROUTER_API_KEY",
    "RESEND_API_KEY",
@@ -805,7 +817,8 @@
    "UPSTASH_REDIS_REST_URL",
    "VITE_SENTRY_DSN",
    "WEBHOOK_HEALTH_MIN_SAMPLE",
-   "WEBHOOK_HEALTH_THRESHOLD"
+   "WEBHOOK_HEALTH_THRESHOLD",
+   "ZAPP_MENSAGENS_CRON_SECRET"
   ],
   "webhooks_recebidos": [
    "burn-rate-monitor",

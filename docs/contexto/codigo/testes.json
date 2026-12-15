@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 626,
+ "total": 627,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 614
+  "unit": 615
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 599
+   "arquivos": 600
   },
   {
    "padrao": "outro",
@@ -2839,6 +2839,15 @@
     "src/services/memoryGameService.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/test/mensagensColaboradoresZapp.test.tsx",
+   "tipo": "unit",
+   "linhas": 217,
+   "testa": [
+    "src/components/admin/MensagensColaboradores.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/test/mensagensPtBr.test.ts",
@@ -5861,6 +5870,7 @@
   "src/components/admin/DemographicValuesPanel.tsx": 1,
   "src/components/admin/GeoBlockingManager.tsx": 1,
   "src/components/admin/GoalsManager.tsx": 1,
+  "src/components/admin/MensagensColaboradores.tsx": 1,
   "src/components/admin/MoodAnalytics.tsx": 1,
   "src/components/admin/NineBoxMatrix.tsx": 1,
   "src/components/admin/OrganizationSettings.tsx": 1,
@@ -6526,12 +6536,14 @@
    "verify-ip",
    "webhook-dispatcher",
    "webhook-health-monitor",
-   "webhook-ping"
+   "webhook-ping",
+   "zapp-mensagens"
   ],
   "servicos": [
    "src/services/adminContadoresService.ts",
    "src/services/behavioralBadgesService.ts",
-   "src/services/geoBlockingService.ts"
+   "src/services/geoBlockingService.ts",
+   "src/services/zappMensagensService.ts"
   ]
  }
 }

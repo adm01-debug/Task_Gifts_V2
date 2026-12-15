@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7fbab598a1ccd9c3b254572ef93c8ab36ef50830",
+  "commit": "42daca896adfd8985c314b3ff86f2f4508acf1c2",
   "branch": "main",
-  "data_commit": "2026-12-14T22:56:38-03:00",
+  "data_commit": "2026-12-14T23:29:37-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "42daca8",
+    "data": "2026-12-14",
+    "assunto": "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)"
+   },
    {
     "sha": "7fbab59",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "8b974c9",
     "data": "2026-12-14",
     "assunto": "chore(docs): registra aplicacao e aceite da guarda 2FA em producao (#882)"
-   },
-   {
-    "sha": "0a9bbe8",
-    "data": "2026-12-14",
-    "assunto": "chore(docs): registro dos merges, migrations aplicadas e prova dos desafios em producao (#881)"
    }
   ],
-  "arquivos_mudados_7d": 712,
+  "arquivos_mudados_7d": 726,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 101
+    "mudancas": 103
    },
    {
     "pasta": "docs/estado/02-componentes.md",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 60
+    "mudancas": 66
    },
    {
     "pasta": "docs/estado/03-hooks-services-lib.md",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/estado/01-paginas-e-rotas.md",
-    "mudancas": 9
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 9
    },
    {
@@ -310,21 +310,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2341,
-  "arquivos_codigo": 1792,
-  "linhas_codigo": 312579,
+  "arquivos_total": 2351,
+  "arquivos_codigo": 1800,
+  "linhas_codigo": 315118,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
   "modulos": 75,
-  "componentes": 568,
+  "componentes": 569,
   "hooks": 184,
-  "edge_functions": 22,
-  "tabelas": 249,
-  "migrations": 384,
-  "cron_jobs": 45,
-  "testes": 626,
+  "edge_functions": 23,
+  "tabelas": 251,
+  "migrations": 386,
+  "cron_jobs": 46,
+  "testes": 627,
   "workflows": 7,
   "scripts": 51,
   "docs_md": 80
@@ -387,8 +387,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 506,
-   "linhas": 89250
+   "arquivos": 507,
+   "linhas": 89852
   },
   "src/constants": {
    "arquivos": 1,
@@ -420,19 +420,19 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28293
+   "linhas": 28298
   },
   "src/services": {
-   "arquivos": 113,
-   "linhas": 24951
+   "arquivos": 114,
+   "linhas": 25128
   },
   "src/stories": {
    "arquivos": 30,
    "linhas": 7254
   },
   "src/test": {
-   "arquivos": 597,
-   "linhas": 74543
+   "arquivos": 598,
+   "linhas": 74760
   },
   "src/types": {
    "arquivos": 2,
@@ -443,8 +443,8 @@
    "linhas": 172
   },
   "supabase/functions": {
-   "arquivos": 81,
-   "linhas": 10929
+   "arquivos": 86,
+   "linhas": 12467
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -517,6 +517,10 @@
    "linhas": 855
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 836
+  },
+  {
    "arquivo": "src/pages/Pdi.tsx",
    "linhas": 789
   },
@@ -553,20 +557,16 @@
    "linhas": 606
   },
   {
+   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+   "linhas": 600
+  },
+  {
    "arquivo": "src/services/highPotentialService.ts",
    "linhas": 590
   },
   {
    "arquivo": "src/components/admin/DemographicAttributesManager.tsx",
    "linhas": 579
-  },
-  {
-   "arquivo": "src/services/mentorshipService.ts",
-   "linhas": 571
-  },
-  {
-   "arquivo": "src/pages/IncidentMetrics.tsx",
-   "linhas": 569
   }
  ],
  "qualidade": {
@@ -575,7 +575,7 @@
   "ts_ignore": 0,
   "eslint_disable": 0,
   "todos": 2,
-  "arquivos_acima_500_linhas": 35
+  "arquivos_acima_500_linhas": 37
  },
  "todos": [
   {
@@ -617,7 +617,9 @@
    "Tudo Pronto! 🚀 -> complete"
   ],
   "edges_orfas": [],
-  "edges_chamadas_sem_pasta": [],
+  "edges_chamadas_sem_pasta": [
+   "external-send-message"
+  ],
   "tabelas_sem_rls": [
    "lucky_wheel_prizes"
   ],

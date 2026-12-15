@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7fbab598a1ccd9c3b254572ef93c8ab36ef50830",
+  "sha": "42daca896adfd8985c314b3ff86f2f4508acf1c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-15 02:05 UTC",
-  "files_total": 2354,
-  "code_files": 2213,
-  "code_lines": 371263
+  "generated_at": "2026-12-15 03:00 UTC",
+  "files_total": 2364,
+  "code_files": 2223,
+  "code_lines": 374006
  },
  "version": "1.3.2",
- "facts_hash": "ab4918ebf3cb2bc4",
+ "facts_hash": "dc729839cdf98cce",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 901,
-   ".tsx": 861,
-   ".sql": 415,
+   ".ts": 907,
+   ".tsx": 863,
+   ".sql": 417,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -20097,18 +20097,18 @@
       "type": "TEXT PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261224120000_dispatch_critical_alert_config.sql"
+      "src": "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql"
      },
      {
       "name": "value",
       "type": "TEXT",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261224120000_dispatch_critical_alert_config.sql"
+      "src": "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20261224120000_dispatch_critical_alert_config.sql",
+    "src": "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -20753,6 +20753,198 @@
     "constraints": [],
     "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
     "comment": "",
+    "origin": "migration"
+   },
+   "zapp_grupos_trabalho": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "group_key",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "jid",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "departamento_id",
+      "type": "uuid REFERENCES public.departments(id) ON DELETE SET NULL",
+      "fk": "departments.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "observacao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT zapp_grupos_trabalho_nome_unico UNIQUE (nome)",
+     "CONSTRAINT zapp_grupos_trabalho_group_key_unico UNIQUE (group_key)",
+     "CONSTRAINT zapp_grupos_trabalho_nome_tamanho CHECK (length(btrim(nome)) BETWEEN 2 AND 80)",
+     "CONSTRAINT zapp_grupos_trabalho_chave_formato CHECK (group_key ~ '^[a-z0-9][a-z0-9_-]{1,79}$')",
+     "CONSTRAINT zapp_grupos_trabalho_jid_formato CHECK (jid ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$')"
+    ],
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
+    "comment": "Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2.",
+    "origin": "migration"
+   },
+   "zapp_mensagens": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "canal",
+      "type": "text NOT NULL CHECK (canal IN ('contato', 'grupo'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "destino",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "destino_nome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "texto",
+      "type": "text NOT NULL CHECK (length(btrim(texto)) > 0 AND length(texto) <= 4096)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "grupo_id",
+      "type": "uuid REFERENCES public.zapp_grupos_trabalho(id) ON DELETE SET NULL",
+      "fk": "zapp_grupos_trabalho.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "usuario_id",
+      "type": "uuid REFERENCES public.profiles(id) ON DELETE SET NULL",
+      "fk": "profiles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "departamento_id",
+      "type": "uuid REFERENCES public.departments(id) ON DELETE SET NULL",
+      "fk": "departments.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "solicitante_id",
+      "type": "uuid REFERENCES public.profiles(id) ON DELETE SET NULL",
+      "fk": "profiles.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "notificacao_id",
+      "type": "uuid REFERENCES public.notifications(id) ON DELETE SET NULL",
+      "fk": "notifications.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'enviado', 'falhou', 'sem_destino', 'zapp_indisponivel'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "id_externo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT zapp_mensagens_destino_coerente CHECK ( (canal = 'grupo' AND destino ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$') OR (canal = 'contato' AND destino ~ '^[0-9]{8,15}$') OR (canal = 'contato' AND destino ~ '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') OR (status = 'sem_destino' AND destino = '-') )"
+    ],
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
+    "comment": "Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox).",
     "origin": "migration"
    },
    "lucky_wheel_prizes": {
@@ -26534,6 +26726,66 @@
     "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
+    "name": "grupos zapp leitura gestao",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "grupos zapp insercao gestao",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "grupos zapp atualizacao gestao",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "grupos zapp exclusao admin",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "mensagens zapp leitura gestao",
+    "table": "zapp_mensagens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "mensagens zapp leitura propria",
+    "table": "zapp_mensagens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "usuario_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -27880,6 +28132,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql"
+   },
+   {
+    "name": "trg_zapp_grupos_trabalho_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "zapp_grupos_trabalho",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "trg_zapp_mensagens_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "zapp_mensagens",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
    }
   ],
   "functions": {
@@ -38770,6 +39040,30 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
+   },
+   {
+    "name": "zapp_mensagens_notificacao_unica",
+    "table": "zapp_mensagens",
+    "columns": "notificacao_id",
+    "unique": true,
+    "where": "WHERE notificacao_id IS NOT NULL",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "zapp_mensagens_created_at_idx",
+    "table": "zapp_mensagens",
+    "columns": "created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "zapp_mensagens_pendentes_idx",
+    "table": "zapp_mensagens",
+    "columns": "status",
+    "unique": false,
+    "where": "WHERE status <> 'enviado'",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
    }
   ],
   "cron_jobs": [
@@ -39401,6 +39695,8 @@
    "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
    "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
    "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
+   "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
+   "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -39651,7 +39947,9 @@
    "challenge_templates": "enabled",
    "two_factor_sessions": "enabled",
    "power_ups": "enabled",
-   "user_power_ups": "enabled"
+   "user_power_ups": "enabled",
+   "zapp_grupos_trabalho": "enabled",
+   "zapp_mensagens": "enabled"
   },
   "grants": [
    {
@@ -51513,6 +51811,38 @@
    {
     "kind": "grant",
     "privs": "select, insert, update, delete",
+    "object": "zapp_grupos_trabalho",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "zapp_mensagens",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "zapp_grupos_trabalho",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "zapp_mensagens",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
     "roles": "authenticated",
@@ -53045,7 +53375,10 @@
    "column:user_two_factor.last_verified_at": "Último código válido apresentado. Desativar o 2FA exige um código válido nos 5 minutos anteriores.",
    "column:quiz_options.is_correct": "Gabarito. Sem SELECT para anon/authenticated desde 20261268000000: o admin le pela RPC get_quiz_options_admin e o jogador nunca recebe a resposta certa antes de responder.",
    "table:two_factor_sessions": "Sessões de auth que já apresentaram o segundo fator. Escrita só por RPC SECURITY DEFINER; sem policy, logo nenhum cliente lê ou grava direto.",
-   "table:notification_templates": "Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render."
+   "table:notification_templates": "Modelos de notificacao (assunto/corpo com {{variaveis}}). Editaveis pelo admin; lidos por notificationTemplatesService.render.",
+   "table:zapp_grupos_trabalho": "Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2.",
+   "table:zapp_mensagens": "Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox).",
+   "column:zapp_mensagens.status": "enviado = Zapp aceitou; falhou = Zapp recusou; sem_destino = colaborador sem telefone; zapp_indisponivel = API do Zapp fora do ar ou sem secret."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -56427,6 +56760,37 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
+   },
+   {
+    "name": "zapp-mensagens",
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "notifications",
+     "profiles",
+     "user_roles",
+     "zapp_grupos_trabalho",
+     "zapp_mensagens"
+    ],
+    "env": [
+     "CRON_SECRET",
+     "EXTERNAL_SEND_SECRET",
+     "INTERNAL_FUNCTION_SECRET",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "ZAPP_ENVIO_URL",
+     "ZAPP_MENSAGENS_CRON_SECRET"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
    }
   ],
   "api_routes": [
@@ -57839,7 +58203,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 512,
+  "components_count": 513,
   "hooks": [
    {
     "name": "useContacts",
@@ -60567,8 +60931,8 @@
   },
   {
    "module": "src/components",
-   "files": 506,
-   "lines": 89250,
+   "files": 507,
+   "lines": 89852,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -61182,7 +61546,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28293,
+   "lines": 28298,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -61354,8 +61718,8 @@
   },
   {
    "module": "src/services",
-   "files": 113,
-   "lines": 24951,
+   "files": 114,
+   "lines": 25128,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -61528,7 +61892,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "weekly_challenges"
+    "weekly_challenges",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "exports": [
     "achievementsService.ts: Achievement, UserAchievement, achievementsService",
@@ -61753,8 +62119,8 @@
   },
   {
    "module": "src/test",
-   "files": 597,
-   "lines": 74543,
+   "files": 598,
+   "lines": 74760,
    "tables": [
     "enps_responses",
     "kudos",
@@ -61945,8 +62311,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 81,
-   "lines": 10929,
+   "files": 86,
+   "lines": 12467,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -61982,7 +62348,9 @@
     "webauthn_credentials",
     "webhook_delivery_logs",
     "webhook_idempotency",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "exports": [
     "apiMetrics.ts: ChamadaApiRegistrada, endpointDeUrl, registrarChamadaApi, fetchComMetrica",
@@ -61998,6 +62366,7 @@
     "validation.ts: VALIDATION_ERROR_CODES, ValidationErrorCode, ValidationErrorFieldSchema, ValidationErrorSchema, ValidationError, ValidationErrorField",
     "webauthn.ts: ParsedClientData, ParsedAuthenticatorData, AssertionFailure, AssertionCheck, AssertionVerificationInput, bytesToBase64Url",
     "webhookSecurity.ts: computeHmacSha256, verifyHmacSha256, SignatureCheck, verifySignedWebhook, IdempotencyClaim, derivedIdempotencyKey",
+    "zapp-mensagens.ts: JID_GRUPO, CanalZapp, DestinoResolvido, somenteDigitos, normalizarTelefone, resolverDestino",
     "_testkit.ts: jsonRequest, validateWithContract, expectUnifiedValidationError, expectValidationResponse, toResponse",
     "admin-alerts.ts: AdminAlertSchema, AdminAlertsResponseSchema, adminAlertsContract",
     "ai-coach.ts: ChatMessageSchema, CompetencySchema, AvailableTrailSchema, UserContextSchema, AiCoachRequestSchema, AiCoachSuggestionsResponseSchema",
@@ -62023,8 +62392,7 @@
     "webhook-dispatcher.ts: WEBHOOK_CONTRACT_VERSIONS, WebhookContractVersion, WEBHOOK_CURRENT_VERSION, WEBHOOK_V1_SUNSET, WEBHOOK_V1_DEPRECATED_SINCE, WEBHOOK_DEPRECATION_DOC_URL",
     "webhook-health-monitor.ts: WebhookHealthMonitorResponseSchema, webhookHealthMonitorContract",
     "webhook-ping.ts: webhookPingContract",
-    "index.ts: emptyBodyFixtures, fixturesFor, FIXTURE_NAMES",
-    "responses.ts: ResponseFixtures, responsesFor"
+    "zapp-mensagens.ts: ZappMensagensRequestSchema, ZappMensagensEnvioSchema, ZappMensagensDiagnosticoSchema, ZappMensagensPendentesSchema, ZappMensagensGrupoSchema, ZappMensagensResponseSchema"
    ],
    "docs": [
     "apiMetrics_test.ts: Testes do produtor de `api_request_logs`. Rodam no CI pelo workflow deno.yml (job \"Tipos e testes das Edge Functions\"); local: `bun run test:edge`.",
@@ -62036,6 +62404,7 @@
    ],
    "deps": [
     "https:",
+    "jsr:@std",
     "node:fs",
     "node:path",
     "npm:@supabase",
@@ -62067,6 +62436,8 @@
     "supabase/functions/_shared/webauthn.ts",
     "supabase/functions/_shared/webauthn_test.ts",
     "supabase/functions/_shared/webhookSecurity.ts",
+    "supabase/functions/_shared/zapp-mensagens.ts",
+    "supabase/functions/_shared/zapp-mensagens_test.ts",
     "supabase/functions/_shared/contracts/_testkit.ts",
     "supabase/functions/_shared/contracts/admin-alerts.ts",
     "supabase/functions/_shared/contracts/ai-coach.ts",
@@ -62096,6 +62467,7 @@
     "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
     "supabase/functions/_shared/contracts/webhook-ping.ts",
     "supabase/functions/_shared/contracts/webhook-versioning.contract.spec.ts",
+    "supabase/functions/_shared/contracts/zapp-mensagens.ts",
     "supabase/functions/_shared/contracts/_fixtures/index.ts",
     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
     "supabase/functions/_shared/contracts/_fixtures/types.ts",
@@ -62120,16 +62492,13 @@
     "supabase/functions/send-campaign-push/index.ts",
     "supabase/functions/trail-recommendations/index.ts",
     "supabase/functions/trail-recommendations/recomendacoes.contract.spec.ts",
-    "supabase/functions/trail-recommendations/recomendacoes.ts",
-    "supabase/functions/verify-ip/index.ts",
-    "supabase/functions/webhook-dispatcher/index.ts",
-    "supabase/functions/webhook-health-monitor/index.ts"
+    "supabase/functions/trail-recommendations/recomendacoes.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 384,
-   "lines": 52784,
+   "files": 386,
+   "lines": 52988,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -63313,7 +63682,8 @@
     "select": [
      "src/services/notificationsService.ts",
      "supabase/functions/competency-alerts/index.ts",
-     "supabase/functions/security-weekly-digest/index.ts"
+     "supabase/functions/security-weekly-digest/index.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
     ],
     "update": [
      "src/services/notificationsService.ts"
@@ -63539,6 +63909,7 @@
      "src/services/socialFeedService.ts",
      "src/services/successionService.ts",
      "src/services/teamChallengesService.ts",
+     "src/services/zappMensagensService.ts",
      "src/test/rls.test.ts",
      "supabase/functions/admin-alerts/index.ts",
      "supabase/functions/churn-prediction/index.ts",
@@ -63546,7 +63917,8 @@
      "supabase/functions/detect-new-device/index.ts",
      "supabase/functions/passkey-auth/index.ts",
      "supabase/functions/reward-approval-review/index.ts",
-     "supabase/functions/trail-recommendations/index.ts"
+     "supabase/functions/trail-recommendations/index.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
     ],
     "update": [
      "src/hooks/useTourNoServidor.ts",
@@ -64148,7 +64520,8 @@
      "supabase/functions/reward-approval-review/index.ts",
      "supabase/functions/security-weekly-digest/index.ts",
      "supabase/functions/send-campaign-push/index.ts",
-     "supabase/functions/trail-recommendations/index.ts"
+     "supabase/functions/trail-recommendations/index.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
     ],
     "insert": [
      "src/hooks/useAdminUsers.ts",
@@ -64273,6 +64646,33 @@
    "weekly_challenges": {
     "select": [
      "src/services/weeklyChallengesService.ts"
+    ]
+   },
+   "zapp_grupos_trabalho": {
+    "select": [
+     "src/services/zappMensagensService.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "update": [
+     "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "delete": [
+     "supabase/functions/zapp-mensagens/index.ts"
+    ]
+   },
+   "zapp_mensagens": {
+    "select": [
+     "src/services/zappMensagensService.ts",
+     "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "update": [
+     "supabase/functions/zapp-mensagens/index.ts"
     ]
    }
   },
@@ -64878,7 +65278,9 @@
     "created_at",
     "data",
     "id",
+    "message",
     "read",
+    "title",
     "type",
     "user_id"
    ],
@@ -64991,11 +65393,13 @@
     "id",
     "last_access_at",
     "level",
+    "phone",
     "quests_completed",
     "status",
     "streak",
     "tour_completed",
     "updated_at",
+    "user_id",
     "xp"
    ],
    "profiles_public": [
@@ -65401,6 +65805,18 @@
    ],
    "weekly_challenges": [
     "status"
+   ],
+   "zapp_grupos_trabalho": [
+    "ativo",
+    "departamento_id",
+    "group_key",
+    "id",
+    "jid",
+    "nome"
+   ],
+   "zapp_mensagens": [
+    "id",
+    "notificacao_id"
    ]
   },
   "env": {
@@ -65442,7 +65858,8 @@
    ],
    "CRON_SECRET": [
     "supabase/functions/_shared/security.ts",
-    "supabase/functions/security-weekly-digest/index.ts"
+    "supabase/functions/security-weekly-digest/index.ts",
+    "supabase/functions/zapp-mensagens/index.ts"
    ],
    "DB_URL": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -65465,6 +65882,9 @@
    "E2E_SUPABASE_URL": [
     "tests/e2e/_apoio/sessao.ts"
    ],
+   "EXTERNAL_SEND_SECRET": [
+    "supabase/functions/zapp-mensagens/index.ts"
+   ],
    "FIXTURE_GRAPH_EXIT": [
     "scripts/automation.unit.mjs"
    ],
@@ -65479,7 +65899,8 @@
    ],
    "INTERNAL_FUNCTION_SECRET": [
     "supabase/functions/_shared/security.ts",
-    "supabase/functions/security-weekly-digest/index.ts"
+    "supabase/functions/security-weekly-digest/index.ts",
+    "supabase/functions/zapp-mensagens/index.ts"
    ],
    "LIMITE": [
     "scripts/db-audit/consultar-sql.mjs"
@@ -65628,7 +66049,8 @@
     "supabase/functions/verify-ip/index.ts",
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/webhook-health-monitor/index.ts",
-    "supabase/functions/webhook-ping/index.ts"
+    "supabase/functions/webhook-ping/index.ts",
+    "supabase/functions/zapp-mensagens/index.ts"
    ],
    "SUPABASE_SNAPSHOT_PUBLICACAO": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -65657,7 +66079,8 @@
     "supabase/functions/verify-ip/index.ts",
     "supabase/functions/webhook-dispatcher/index.ts",
     "supabase/functions/webhook-health-monitor/index.ts",
-    "supabase/functions/webhook-ping/index.ts"
+    "supabase/functions/webhook-ping/index.ts",
+    "supabase/functions/zapp-mensagens/index.ts"
    ],
    "UPSTASH_REDIS_REST_TOKEN": [
     "supabase/functions/_shared/cache.ts",
@@ -65760,6 +66183,12 @@
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
+   ],
+   "ZAPP_ENVIO_URL": [
+    "supabase/functions/zapp-mensagens/index.ts"
+   ],
+   "ZAPP_MENSAGENS_CRON_SECRET": [
+    "supabase/functions/zapp-mensagens/index.ts"
    ]
   },
   "rpc": {
@@ -66979,7 +67408,12 @@
    "ux_flow_events",
    "webhook_delivery_stats_24h"
   ],
-  "columns_unknown": []
+  "columns_unknown": [
+   {
+    "table": "profiles",
+    "column": "user_id"
+   }
+  ]
  },
  "rules": {
   "validation_schemas": [
@@ -67691,6 +68125,54 @@
     "name": "WebhookHealthMonitorResponseSchema",
     "kind": "object",
     "body": "{ checked: z.number().int().nonnegative(), degraded: z.number().int().nonnegative(), threshold_pct: z.number(), min_sample: z.number(), degraded_subscriptions: z.array( z.object({ id: z.string(), name: z.string(), success_rate_pct: z.number().nullable(), total: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), }) ), requestId: z.string(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+    "name": "ZappMensagensRequestSchema",
+    "kind": "object",
+    "body": "{ acao: z.enum([ \"enviar\", \"diagnosticar\", \"notificar_pendentes\", \"grupo_salvar\", \"grupo_excluir\", ]), canal: z.enum([\"contato\", \"grupo\"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), grupo_id: uuid.optional(), destino: texto(60).optional(), nome: texto(80).optional(), group_key: texto(80).optional(), jid: texto(120).optional(), departamento_id: uuid.optional(), ativo: z.boolean().optional(), observacao: texto(500).nullable().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+    "name": "ZappMensagensEnvioSchema",
+    "kind": "object",
+    "body": "{ status: z.enum([\"enviado\", \"falhou\", \"sem_destino\", \"zapp_indisponivel\"]), mensagemId: uuid.nullable(), destino: z.string().max(120).nullable(), erro: z.string().max(300).nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+    "name": "ZappMensagensDiagnosticoSchema",
+    "kind": "object",
+    "body": "{ ok: z.boolean(), conexao: z.string().max(60), provedor: z.string().max(60).optional(), motivo: z.string().max(200).optional(), colaboradores: z.number().int().nonnegative().optional(), grupos: z.number().int().nonnegative().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+    "name": "ZappMensagensPendentesSchema",
+    "kind": "object",
+    "body": "{ tentadas: z.number().int().nonnegative(), enviadas: z.number().int().nonnegative(), semDestino: z.number().int().nonnegative(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+    "name": "ZappMensagensGrupoSchema",
+    "kind": "object",
+    "body": "{ ok: z.boolean(), id: uuid.nullable(), erro: z.string().max(200).nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+    "name": "ZappMensagensResponseSchema",
+    "kind": "union",
+    "body": "[ ZappMensagensEnvioSchema, ZappMensagensDiagnosticoSchema, ZappMensagensPendentesSchema, ZappMensagensGrupoSchema, ]",
     "refines": [],
     "chain": []
    }
@@ -69370,6 +69852,16 @@
     "values": "healthy | inflated | stagnant | unbalanced"
    },
    {
+    "file": "src/services/zappMensagensService.ts",
+    "name": "CanalZapp",
+    "values": "contato | grupo"
+   },
+   {
+    "file": "src/services/zappMensagensService.ts",
+    "name": "StatusMensagemZapp",
+    "values": "pendente | enviado | falhou | sem_destino | zapp_indisponivel"
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "name": "VALIDATION_ERROR_CODES",
     "values": "\"VALIDATION_ERROR\", \"INVALID_JSON\", \"UNSUPPORTED_VERSION\""
@@ -69378,6 +69870,11 @@
     "file": "supabase/functions/_shared/webauthn.ts",
     "name": "AssertionFailure",
     "values": "payload_malformado | client_data_invalido | tipo_invalido | challenge_invalido | origem_nao_permitida | authenticator_data_invalido | rp_id_invalido | usuario_nao_presente | verificacao_do_usuario_ausente | chave_publica_invalida | assinatura_invalida"
+   },
+   {
+    "file": "supabase/functions/_shared/zapp-mensagens.ts",
+    "name": "CanalZapp",
+    "values": "contato | grupo"
    },
    {
     "file": "supabase/functions/_shared/contracts/common.ts",
@@ -69723,6 +70220,30 @@
    {
     "file": "src/components/admin/IssuedCredentialDialog.tsx",
     "msg": "Não foi possível copiar. Selecione e copie manualmente."
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "msg": "Escolha o colaborador."
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "msg": "Escolha o grupo de trabalho."
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "msg": "Escreva a mensagem antes de enviar."
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "msg": "Nao foi possivel falar com a edge do Zapp."
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "msg": "Nome, chave do Zapp e JID do grupo sao obrigatorios."
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "msg": "O colaborador nao tem telefone nem e-mail cadastrado."
    },
    {
     "file": "src/components/admin/OrganizationSettings.tsx",
@@ -72041,6 +72562,10 @@
     "text": "momento — o banco guarda apenas o hash, então não há como recuperá-lo depois."
    },
    {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "text": "- passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem"
+   },
+   {
     "file": "src/components/admin/OrganizationSettings.tsx",
     "text": "Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra."
    },
@@ -73573,6 +74098,10 @@
     "text": "* Cria ou atualiza a apuração de uma anomalia (somente administradores). */"
    },
    {
+    "file": "src/services/zappMensagensService.ts",
+    "text": "* Mensagens aos colaboradores saem pelo Zapp Web V2 (regra do dono, 14/12/2026)."
+   },
+   {
     "file": "supabase/functions/_shared/blocklist.ts",
     "text": "TypeScript a regra de expiração/permanência."
    },
@@ -73711,6 +74240,10 @@
    {
     "file": "supabase/functions/_shared/webhookSecurity.ts",
     "text": "Indisponibilidade do controle não deve derrubar o webhook: seguimos"
+   },
+   {
+    "file": "supabase/functions/_shared/zapp-mensagens.ts",
+    "text": "segue em texto; corta em 4096 (limite da Evolution) sem quebrar multibyte."
    },
    {
     "file": "supabase/functions/_shared/contracts/ai-coach.ts",
@@ -73927,6 +74460,14 @@
    {
     "file": "supabase/functions/webhook-ping/index.ts",
     "text": "Limite de taxa do endpoint `/functions/webhook-ping` pela regra cadastrada em"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "text": "* Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "text": "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a"
    },
    {
     "file": "supabase/migrations/20251231131217_c2ec197f-c709-4fd4-8202-2738c37dddf7.sql",
@@ -84976,6 +85517,136 @@
     "rule": "obrigatório"
    },
    {
+    "table": "zapp_grupos_trabalho",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "group_key",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "jid",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "departamento_id",
+    "rule": "FK → departments.id ON DELETE SET NULL"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT zapp_grupos_trabalho_nome_unico UNIQUE (nome)"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT zapp_grupos_trabalho_group_key_unico UNIQUE (group_key)"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT zapp_grupos_trabalho_nome_tamanho CHECK (length(btrim(nome)) BETWEEN 2 AND 80)"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT zapp_grupos_trabalho_chave_formato CHECK (group_key ~ '^[a-z0-9][a-z0-9_-]{1,79}$')"
+   },
+   {
+    "table": "zapp_grupos_trabalho",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT zapp_grupos_trabalho_jid_formato CHECK (jid ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$')"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "canal",
+    "rule": "obrigatório; CHECK canal IN ('contato', 'grupo')"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "destino",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "texto",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "grupo_id",
+    "rule": "FK → zapp_grupos_trabalho.id ON DELETE SET NULL"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "usuario_id",
+    "rule": "FK → profiles.id ON DELETE SET NULL"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "departamento_id",
+    "rule": "FK → departments.id ON DELETE SET NULL"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "solicitante_id",
+    "rule": "FK → profiles.id ON DELETE SET NULL"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "notificacao_id",
+    "rule": "FK → notifications.id ON DELETE SET NULL"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "status",
+    "rule": "default 'pendente'; CHECK status IN ('pendente', 'enviado', 'falhou', 'sem_destino', 'zapp_indisponivel')"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "zapp_mensagens",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT zapp_mensagens_destino_coerente CHECK ( (canal = 'grupo' AND destino ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$') OR (canal = 'contato' AND destino ~ '^[0-9]{8,15}$') OR (canal = 'contato' AND destino ~ '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') OR (status = 'sem_destino' AND destino = '-') )"
+   },
+   {
     "table": "lucky_wheel_prizes",
     "column": "amount",
     "rule": "obrigatório"
@@ -85111,6 +85782,11 @@
     "file": "src/components/UndoToast.tsx",
     "name": "TEMPO_DESFAZER_MS",
     "value": "8000"
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "name": "LIMITE_TEXTO",
+    "value": "4096"
    },
    {
     "file": "src/components/admin/UsersManager.tsx",
@@ -86716,6 +87392,16 @@
     "file": "supabase/functions/send-campaign-push/index.ts",
     "name": "MAX_BACKOFF_MS",
     "value": "8000"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "name": "ZAPP_PROJETO",
+    "value": "\"promo_gifts\""
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "name": "LIMITE_NOTIFICACOES",
+    "value": "25"
    }
   ],
   "transition_maps": [
@@ -87520,6 +88206,24 @@
     "file": "src/components/admin/FeedbackCycleManager.tsx",
     "field": "status",
     "value": "draft",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "field": "status",
+    "value": "enviado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "field": "status",
+    "value": "sem_destino",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/MensagensColaboradores.tsx",
+    "field": "status",
+    "value": "enviado",
     "kind": "compara"
    },
    {
@@ -93151,6 +93855,18 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+    "field": "status",
+    "value": "queued",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/admin-alerts/index.ts",
     "field": "type",
     "value": "inactive_users",
@@ -93910,6 +94626,186 @@
     "file": "supabase/functions/webhook-dispatcher/index.ts",
     "field": "status",
     "value": "network_error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "sem_destino",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "sem_destino",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "zapp_indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "zapp_indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "zapp_indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "zapp_indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "duplicate",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "sem_destino",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "enviado",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "sem_destino",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "zapp_indisponivel",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "duplicate",
     "kind": "escreve"
    },
    {
@@ -109119,6 +110015,42 @@
    {
     "file": "src/test/memoryGameService.test.ts",
     "name": "propaga a falha do ranking em vez de mostrar pódio vazio"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "MensagensColaboradores — envio pelo Zapp Web V2"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "envia ao colaborador escolhido e limpa o texto"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "avisa que o colaborador sem telefone nao recebe"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "envia ao grupo de trabalho escolhido"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "cadastra grupo novo sem id"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "nao cadastra grupo sem a chave do Zapp"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "mostra o motivo quando o Zapp recusa o grupo"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "edita o grupo existente reenviando com id"
+   },
+   {
+    "file": "src/test/mensagensColaboradoresZapp.test.tsx",
+    "name": "exclui grupo a partir da lista"
    },
    {
     "file": "src/test/mensagensPtBr.test.ts",
@@ -126731,6 +127663,66 @@
     "src": "supabase/migrations/20261284000000_power_ups_no_servidor.sql"
    },
    {
+    "name": "grupos zapp leitura gestao",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "grupos zapp insercao gestao",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "grupos zapp atualizacao gestao",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "grupos zapp exclusao admin",
+    "table": "zapp_grupos_trabalho",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "mensagens zapp leitura gestao",
+    "table": "zapp_mensagens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "mensagens zapp leitura propria",
+    "table": "zapp_mensagens",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "usuario_id = auth.uid()",
+    "check": "",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
     "name": "Managers can create climate surveys",
     "table": "climate_surveys",
     "cmd": "INSERT",
@@ -128077,6 +129069,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261271000000_badges_de_trilha_e_temporada.sql"
+   },
+   {
+    "name": "trg_zapp_grupos_trabalho_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "zapp_grupos_trabalho",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "name": "trg_zapp_mensagens_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "zapp_mensagens",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
    }
   ],
   "db_functions": {
@@ -136974,6 +137984,26 @@
      "type": "text"
     },
     {
+     "table": "zapp_mensagens",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "-",
+      "^[0-9]{10,25}(-[0-9]{1,25})?@g\\.us$",
+      "^[0-9]{8,15}$",
+      "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "contato",
+      "enviado",
+      "falhou",
+      "grupo",
+      "pendente",
+      "sem_destino",
+      "zapp_indisponivel"
+     ],
+     "default": "pendente",
+     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'enviado', 'falhou', 'sem_destino', 'zapp_indisponivel'))"
+    },
+    {
      "table": "profiles_public",
      "column": "status",
      "enum": "",
@@ -137716,6 +138746,17 @@
       "filtra:src/services/auctionService.ts",
       "filtra:src/services/bossBattleService.ts"
      ],
+     "enviado": [
+      "compara:src/components/admin/MensagensColaboradores.tsx",
+      "compara:supabase/functions/zapp-mensagens/index.ts",
+      "escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts",
+      "escreve:supabase/functions/zapp-mensagens/index.ts"
+     ],
+     "sem_destino": [
+      "compara:src/components/admin/MensagensColaboradores.tsx",
+      "compara:supabase/functions/zapp-mensagens/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index.ts"
+     ],
      "approved": [
       "compara:src/components/admin/PasswordResetApprovalPanel.tsx",
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx"
@@ -137923,7 +138964,8 @@
       "escreve:supabase/functions/ai-course-builder/index.ts",
       "escreve:supabase/functions/push-device-revoked/index.ts",
       "escreve:supabase/functions/push-outbox-dispatcher/index.ts",
-      "escreve:supabase/functions/send-campaign-push/index.ts"
+      "escreve:supabase/functions/send-campaign-push/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ],
      "processing": [
       "compara:src/components/trails/AICourseBuilderDialog.tsx",
@@ -138018,10 +139060,12 @@
       "compara:src/lib/pushOutbox.ts",
       "compara:supabase/functions/push-outbox-dispatcher/index.ts",
       "compara:supabase/functions/send-campaign-push/index.ts",
+      "compara:supabase/functions/zapp-mensagens/index.ts",
       "escreve:src/lib/pushOutbox.ts",
       "escreve:supabase/functions/push-device-revoked/index.ts",
       "escreve:supabase/functions/push-outbox-dispatcher/index.ts",
-      "escreve:supabase/functions/send-campaign-push/index.ts"
+      "escreve:supabase/functions/send-campaign-push/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ],
      "CHANNEL_ERROR": [
       "compara:src/lib/realtimeStatus.ts"
@@ -138101,6 +139145,9 @@
      "error": [
       "escreve:supabase/functions/_shared/sentry.ts"
      ],
+     "queued": [
+      "escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts"
+     ],
      "healthy": [
       "escreve:supabase/functions/error-budget-monitor/index.ts"
      ],
@@ -138113,6 +139160,20 @@
      ],
      "network_error": [
       "escreve:supabase/functions/webhook-dispatcher/index.ts"
+     ],
+     "pendente": [
+      "escreve:supabase/functions/zapp-mensagens/index.ts"
+     ],
+     "falhou": [
+      "escreve:supabase/functions/zapp-mensagens/index.ts"
+     ],
+     "zapp_indisponivel": [
+      "compara:supabase/functions/zapp-mensagens/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index.ts"
+     ],
+     "duplicate": [
+      "compara:supabase/functions/zapp-mensagens/index.ts",
+      "escreve:supabase/functions/zapp-mensagens/index_test.ts"
      ]
     },
     "tipo": {
@@ -141971,6 +143032,31 @@
     "DELETE": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role)"
     ]
+   },
+   "zapp_grupos_trabalho": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
+    ],
+    "INSERT": [
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
+    ],
+    "UPDATE": [
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')"
+    ],
+    "DELETE": [
+     "authenticated: public.has_role(auth.uid(), 'admin')"
+    ]
+   },
+   "zapp_mensagens": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'manager')",
+     "authenticated: usuario_id = auth.uid()"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    }
   },
   "risky": [
@@ -142117,6 +143203,8 @@
    "supabase/functions/webhook-dispatcher/index.ts",
    "supabase/functions/webhook-health-monitor/index.ts",
    "supabase/functions/webhook-ping/index.ts",
+   "supabase/functions/zapp-mensagens/index.ts",
+   "supabase/functions/zapp-mensagens/index_test.ts",
    "supabase/migrations/20251220144518_06856092-4043-44fe-8da4-8f9501335d42.sql",
    "supabase/migrations/20260306000318_cc14b254-e622-48a0-a219-de592646bf75.sql",
    "supabase/migrations/20260520162642_60bbdd93-a248-4b2d-8f18-548974872356.sql",
@@ -142274,7 +143362,8 @@
    "supabase/migrations/20261284000000_power_ups_no_servidor.sql",
    "supabase/migrations/20261286000000_motor_de_penalidades.sql",
    "supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql",
-   "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
+   "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
+   "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -154478,6 +155567,38 @@
    {
     "kind": "grant",
     "privs": "select, insert, update, delete",
+    "object": "zapp_grupos_trabalho",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "zapp_mensagens",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "zapp_grupos_trabalho",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "zapp_mensagens",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
     "object": "public",
     "objkind": "tables",
     "roles": "authenticated",
@@ -154772,6 +155893,10 @@
    [
     "power_ups",
     "is_active"
+   ],
+   [
+    "zapp_grupos_trabalho",
+    "ativo"
    ],
    [
     "lucky_wheel_prizes",
@@ -155642,6 +156767,14 @@
     "created_at"
    ],
    "user_power_ups": [],
+   "zapp_grupos_trabalho": [
+    "created_at",
+    "updated_at"
+   ],
+   "zapp_mensagens": [
+    "created_at",
+    "updated_at"
+   ],
    "lucky_wheel_prizes": [
     "created_at",
     "updated_at"
@@ -156040,6 +157173,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `queued` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `network_error` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/webhook-dispatcher/index.ts"
@@ -156170,6 +157310,11 @@
     "where": [
      "compara:src/pages/LightningQuizPage.tsx"
     ]
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `user_id` usada no código não existe no schema de `profiles`",
+    "where": []
    },
    {
     "kind": "tabela",
@@ -156555,7 +157700,7 @@
    "`wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "241/250 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
+   "241/252 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -160613,7 +161758,7 @@
   },
   "src/components/admin/AdminTabsList.tsx": {
    "path": "src/components/admin/AdminTabsList.tsx",
-   "lines": 47,
+   "lines": 49,
    "exports": [
     "function AdminTabsList"
    ]
@@ -160957,6 +162102,47 @@
    ],
    "percents": [
     "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/components/admin/MensagensColaboradores.tsx": {
+   "path": "src/components/admin/MensagensColaboradores.tsx",
+   "lines": 600,
+   "exports": [
+    "function MensagensColaboradores"
+   ],
+   "errors": [
+    "Escolha o colaborador.",
+    "Escolha o grupo de trabalho.",
+    "Escreva a mensagem antes de enviar.",
+    "Nao foi possivel falar com a edge do Zapp.",
+    "Nome, chave do Zapp e JID do grupo sao obrigatorios.",
+    "O colaborador nao tem telefone nem e-mail cadastrado."
+   ],
+   "params": [
+    {
+     "name": "LIMITE_TEXTO",
+     "value": "4096"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sem_destino",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "- passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem"
    ]
   },
   "src/components/admin/MoodAnalytics.tsx": {
@@ -177367,7 +178553,7 @@
   },
   "src/pages/AdminPanel.tsx": {
    "path": "src/pages/AdminPanel.tsx",
-   "lines": 286,
+   "lines": 291,
    "exports": [
     "function AdminPanel"
    ],
@@ -188109,6 +189295,56 @@
     }
    ]
   },
+  "src/services/zappMensagensService.ts": {
+   "path": "src/services/zappMensagensService.ts",
+   "lines": 177,
+   "exports": [
+    "type CanalZapp",
+    "type StatusMensagemZapp",
+    "interface GrupoTrabalho",
+    "interface MensagemZapp",
+    "interface ResultadoEnvioZapp",
+    "interface DiagnosticoZapp",
+    "interface ResultadoGrupoZapp",
+    "interface ColaboradorComTelefone",
+    "const zappMensagensService"
+   ],
+   "tables": [
+    {
+     "table": "zapp_mensagens",
+     "op": "select"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "display_name",
+     "email",
+     "id",
+     "phone"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CanalZapp",
+     "values": "contato | grupo"
+    },
+    {
+     "name": "StatusMensagemZapp",
+     "values": "pendente | enviado | falhou | sem_destino | zapp_indisponivel"
+    }
+   ],
+   "rule_comments": [
+    "* Mensagens aos colaboradores saem pelo Zapp Web V2 (regra do dono, 14/12/2026)."
+   ]
+  },
   "src/services/behavioralBadges/badges.ts": {
    "path": "src/services/behavioralBadges/badges.ts",
    "lines": 336
@@ -194396,6 +195632,22 @@
     "pede o ranking de todos os baralhos quando não recebe um específico",
     "devolve vazio quando o ranking não traz linhas",
     "propaga a falha do ranking em vez de mostrar pódio vazio"
+   ]
+  },
+  "src/test/mensagensColaboradoresZapp.test.tsx": {
+   "path": "src/test/mensagensColaboradoresZapp.test.tsx",
+   "lines": 217,
+   "is_test": true,
+   "tests": [
+    "MensagensColaboradores — envio pelo Zapp Web V2",
+    "envia ao colaborador escolhido e limpa o texto",
+    "avisa que o colaborador sem telefone nao recebe",
+    "envia ao grupo de trabalho escolhido",
+    "cadastra grupo novo sem id",
+    "nao cadastra grupo sem a chave do Zapp",
+    "mostra o motivo quando o Zapp recusa o grupo",
+    "edita o grupo existente reenviando com id",
+    "exclui grupo a partir da lista"
    ]
   },
   "src/test/mensagensPtBr.test.ts": {
@@ -201015,6 +202267,33 @@
     }
    ]
   },
+  "supabase/functions/_shared/zapp-mensagens.ts": {
+   "path": "supabase/functions/_shared/zapp-mensagens.ts",
+   "lines": 86,
+   "exports": [
+    "const JID_GRUPO",
+    "type CanalZapp",
+    "interface DestinoResolvido",
+    "function somenteDigitos",
+    "function normalizarTelefone",
+    "function resolverDestino",
+    "function textoDaNotificacao"
+   ],
+   "enums": [
+    {
+     "name": "CanalZapp",
+     "values": "contato | grupo"
+    }
+   ],
+   "rule_comments": [
+    "segue em texto; corta em 4096 (limite da Evolution) sem quebrar multibyte."
+   ],
+   "doc": "Regras puras das mensagens aos colaboradores pelo Zapp Web V2. Ficam fora da edge para poderem ser testadas sem rede: o formato do destino decide se a mensagem chega ao colaborador certo (`@g.us` e grupo, digitos e contato), e telefone gravado como o RH digita (\"(11) 91234-5678\", \"+55 11...\") precis …"
+  },
+  "supabase/functions/_shared/zapp-mensagens_test.ts": {
+   "path": "supabase/functions/_shared/zapp-mensagens_test.ts",
+   "lines": 58
+  },
   "supabase/functions/_shared/contracts/_testkit.ts": {
    "path": "supabase/functions/_shared/contracts/_testkit.ts",
    "lines": 62,
@@ -201392,7 +202671,7 @@
   },
   "supabase/functions/_shared/contracts/index.ts": {
    "path": "supabase/functions/_shared/contracts/index.ts",
-   "lines": 83,
+   "lines": 86,
    "exports": [
     "const CONTRACTS",
     "type EdgeFunctionName",
@@ -201834,9 +203113,66 @@
     "envelope para v2 é aditivo: id/occurred_at/metadata só quando informados"
    ]
   },
+  "supabase/functions/_shared/contracts/zapp-mensagens.ts": {
+   "path": "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+   "lines": 77,
+   "exports": [
+    "const ZappMensagensRequestSchema",
+    "const ZappMensagensEnvioSchema",
+    "const ZappMensagensDiagnosticoSchema",
+    "const ZappMensagensPendentesSchema",
+    "const ZappMensagensGrupoSchema",
+    "const ZappMensagensResponseSchema",
+    "const zappMensagensContract"
+   ],
+   "zod": [
+    {
+     "name": "ZappMensagensRequestSchema",
+     "kind": "object",
+     "body": "{ acao: z.enum([ \"enviar\", \"diagnosticar\", \"notificar_pendentes\", \"grupo_salvar\", \"grupo_excluir\", ]), canal: z.enum([\"contato\", \"grupo\"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), grupo_id: uuid.optional(), destino: texto(60).optional(), nome: texto(80).optional(), group_key: texto(80).optional(), jid: texto(120).optional(), departamento_id: uuid.optional(), ativo: z.boolean().optional(), observacao: texto(500).nullable().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ZappMensagensEnvioSchema",
+     "kind": "object",
+     "body": "{ status: z.enum([\"enviado\", \"falhou\", \"sem_destino\", \"zapp_indisponivel\"]), mensagemId: uuid.nullable(), destino: z.string().max(120).nullable(), erro: z.string().max(300).nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ZappMensagensDiagnosticoSchema",
+     "kind": "object",
+     "body": "{ ok: z.boolean(), conexao: z.string().max(60), provedor: z.string().max(60).optional(), motivo: z.string().max(200).optional(), colaboradores: z.number().int().nonnegative().optional(), grupos: z.number().int().nonnegative().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ZappMensagensPendentesSchema",
+     "kind": "object",
+     "body": "{ tentadas: z.number().int().nonnegative(), enviadas: z.number().int().nonnegative(), semDestino: z.number().int().nonnegative(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ZappMensagensGrupoSchema",
+     "kind": "object",
+     "body": "{ ok: z.boolean(), id: uuid.nullable(), erro: z.string().max(200).nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ZappMensagensResponseSchema",
+     "kind": "union",
+     "body": "[ ZappMensagensEnvioSchema, ZappMensagensDiagnosticoSchema, ZappMensagensPendentesSchema, ZappMensagensGrupoSchema, ]",
+     "refines": [],
+     "chain": []
+    }
+   ]
+  },
   "supabase/functions/_shared/contracts/_fixtures/index.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/index.ts",
-   "lines": 355,
+   "lines": 397,
    "exports": [
     "function emptyBodyFixtures",
     "function fixturesFor",
@@ -201900,7 +203236,7 @@
   },
   "supabase/functions/_shared/contracts/_fixtures/responses.ts": {
    "path": "supabase/functions/_shared/contracts/_fixtures/responses.ts",
-   "lines": 272,
+   "lines": 290,
    "exports": [
     "interface ResponseFixtures",
     "function responsesFor"
@@ -201932,6 +203268,16 @@
     {
      "field": "type",
      "value": "public-key",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "queued",
      "kind": "escreve"
     }
    ],
@@ -204047,6 +205393,293 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/zapp-mensagens/index.ts": {
+   "path": "supabase/functions/zapp-mensagens/index.ts",
+   "lines": 836,
+   "exports": [
+    "interface Perfil",
+    "interface Grupo",
+    "interface NotificacaoPendente",
+    "interface LinhaLog",
+    "interface Repositorio",
+    "interface ZappDeps",
+    "interface PedidoEnvio",
+    "interface ResultadoEnvio",
+    "function enviarMensagem",
+    "function notificarPendentes",
+    "function diagnosticar",
+    "interface GrupoParaSalvar",
+    "interface ResultadoGrupo",
+    "function salvarGrupoNoZapp",
+    "function excluirGrupoNoZapp",
+    "function criarRepositorio",
+    "function verificarSecretInterno"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "select"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "select"
+    },
+    {
+     "table": "zapp_mensagens",
+     "op": "insert,select"
+    },
+    {
+     "table": "zapp_mensagens",
+     "op": "update"
+    },
+    {
+     "table": "notifications",
+     "op": "select"
+    },
+    {
+     "table": "zapp_mensagens",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "select,update"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "insert,select"
+    },
+    {
+     "table": "zapp_grupos_trabalho",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "display_name",
+     "email",
+     "id",
+     "phone",
+     "user_id"
+    ],
+    "zapp_grupos_trabalho": [
+     "ativo",
+     "departamento_id",
+     "group_key",
+     "id",
+     "jid",
+     "nome"
+    ],
+    "zapp_mensagens": [
+     "id",
+     "notificacao_id"
+    ],
+    "notifications": [
+     "id",
+     "message",
+     "title",
+     "user_id"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
+    ]
+   },
+   "env": [
+    "CRON_SECRET",
+    "EXTERNAL_SEND_SECRET",
+    "INTERNAL_FUNCTION_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "ZAPP_ENVIO_URL",
+    "ZAPP_MENSAGENS_CRON_SECRET"
+   ],
+   "params": [
+    {
+     "name": "ZAPP_PROJETO",
+     "value": "\"promo_gifts\""
+    },
+    {
+     "name": "LIMITE_NOTIFICACOES",
+     "value": "25"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sem_destino",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sem_destino",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "zapp_indisponivel",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "zapp_indisponivel",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "zapp_indisponivel",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "zapp_indisponivel",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sem_destino",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sem_destino",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "zapp_indisponivel",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato",
+    "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/zapp-mensagens/index_test.ts": {
+   "path": "supabase/functions/zapp-mensagens/index_test.ts",
+   "lines": 418,
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "duplicate",
+     "kind": "escreve"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20241231000000_saved_filters.sql": {
    "path": "supabase/migrations/20241231000000_saved_filters.sql",
    "lines": 108
@@ -206053,6 +207686,15 @@
    "path": "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql",
    "lines": 94
   },
+  "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql": {
+   "path": "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
+   "lines": 143,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql": {
+   "path": "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql",
+   "lines": 61
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -206170,10 +207812,38 @@
   }
  },
  "git": {
-  "sha": "7fbab598a1ccd9c3b254572ef93c8ab36ef50830",
+  "sha": "42daca896adfd8985c314b3ff86f2f4508acf1c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "42daca8",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)",
+    "files": [
+     ".env.example",
+     "scripts/db-audit/migration-pendentes.json",
+     "src/components/admin/AdminTabsList.tsx",
+     "src/components/admin/MensagensColaboradores.tsx",
+     "src/pages/AdminPanel.tsx",
+     "src/services/zappMensagensService.ts",
+     "src/test/adminLazyPorAba129.test.ts",
+     "src/test/barraAbasRolagemA23.test.tsx",
+     "src/test/mensagensColaboradoresZapp.test.tsx",
+     "supabase/config.toml",
+     "supabase/functions/_shared/contracts/_fixtures/index.ts",
+     "supabase/functions/_shared/contracts/_fixtures/responses.ts",
+     "supabase/functions/_shared/contracts/index.ts",
+     "supabase/functions/_shared/contracts/zapp-mensagens.ts",
+     "supabase/functions/_shared/zapp-mensagens.ts",
+     "supabase/functions/_shared/zapp-mensagens_test.ts",
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts",
+     "supabase/migrations/20261292000000_mensagens_zapp_web_v2.sql",
+     "supabase/migrations/20261293000000_cron_zapp_mensagens_pendentes.sql"
+    ]
+   },
    {
     "sha": "7fbab59",
     "date": "2026-12-14",
@@ -206618,17 +208288,6 @@
      "docs/pendencias/_ordem.md",
      "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql"
     ]
-   },
-   {
-    "sha": "e49e4bc",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(docs): auditoria dos 2 stashes + formatCurrency com consumidor real (#871)",
-    "files": [
-     "docs/pendencias/_ordem.md",
-     "src/components/campaigns/CampaignImportErrorsDialog.tsx",
-     "src/lib/exportReports.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -206637,16 +208296,20 @@
     10
    ],
    [
-    "docs/pendencias/_ordem.md",
-    5
-   ],
-   [
     "package.json",
     4
    ],
    [
     "docs/estado/02-componentes.md",
     4
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    4
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
+    3
    ],
    [
     "bun.lock",
@@ -206701,15 +208364,11 @@
     2
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    2
-   ],
-   [
-    "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql",
+    ".env.example",
     1
    ],
    [
-    "supabase/functions/_shared/rateLimitCobertura_test.ts",
+    "src/components/admin/AdminTabsList.tsx",
     1
    ]
   ]

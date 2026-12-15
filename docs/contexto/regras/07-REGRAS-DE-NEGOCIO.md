@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fbab598a1` · branch `main` · 2026-12-15 02:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42daca896a` · branch `main` · 2026-12-15 03:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +252 linhas — lista completa em `context.json` | | | | | | |
+| … +258 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `current_value` | default 0 |
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
-| … +1921 linhas — lista completa em `context.json` | | |
+| … +1947 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -757,6 +757,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | direct_duels_guarda_cliente | BEFORE INSERT OR UPDATE | `direct_duels` | `direct_duels_guarda_cliente` |  |
 | badge_hook_trail_enrollments | AFTER INSERT OR UPDATE OF COMPLETED_AT | `trail_enrollments` | `badge_hook_trail_enrollments` |  |
 | badge_hook_user_seasonal_progress | AFTER INSERT OR UPDATE OF COMPLETED_AT | `user_seasonal_progress` | `badge_hook_user_seasonal_progress` |  |
+| trg_zapp_grupos_trabalho_updated_at | BEFORE UPDATE | `zapp_grupos_trabalho` | `update_updated_at_column` |  |
+| trg_zapp_mensagens_updated_at | BEFORE UPDATE | `zapp_mensagens` | `update_updated_at_column` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1136,6 +1138,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `board_trails` | `status` | `active`, `archived`, `draft` | `draft` |
 | `ux_flow_events` | `phase` | `flow_done`, `flow_error`, `flow_start`, `flow_step` |  |
 | `ux_flow_events` | `step` | **livre (sem enum/CHECK)** |  |
+| `zapp_mensagens` | `status` | `-`, `^[0-9]{10,25}(-[0-9]{1,25})?@g\.us$`, `^[0-9]{8,15}$`, `^[^@\s]+@[^@\s]+\.[^@\s]+$`, `contato`, `enviado`, `falhou`, `grupo`, `pendente`, `sem_destino`, `zapp_indisponivel` | `pendente` |
 | `profiles_public` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1319,10 +1322,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `delivered` | compara | `src/components/shop-admin/PurchaseGovernanceDialog.tsx` |
 | `status` | `dismissed` | compara | `src/contexts/OnboardingTourContext.tsx`<br>`src/lib/progressoDoTour.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/admin/FeedbackCycleManager.tsx`<br>`src/components/admin/SurveyCreator.tsx`<br>`src/components/admin/enps/ENPSSubComponents.tsx`<br>`src/components/auction/AuctionAdminForm.tsx`<br>`src/components/boss/BossBattleAdminDialog.tsx`<br>… +31 |
+| `status` | `duplicate` | compara, escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
+| `status` | `enviado` | compara, escreve | `src/components/admin/MensagensColaboradores.tsx`<br>`supabase/functions/_shared/contracts/_fixtures/responses.ts`<br>`supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `error` | escreve | `supabase/functions/_shared/sentry.ts` |
 | `status` | `expired` | compara, escreve, filtra | `src/lib/bossHistory.ts`<br>`src/services/bossBattleService.ts`<br>`src/services/certificationsService.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
 | `status` | `expiring_soon` | compara | `src/services/certificationsService.ts` |
-| `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +2 |
+| `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +3 |
+| `status` | `falhou` | escreve | `supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `finished` | compara, filtra | `src/pages/TournamentsPage.tsx`<br>`src/services/lightningQuizService.ts`<br>`src/services/memoryGameService.ts` |
 | `status` | `fulfilled` | compara | `src/hooks/useAdminUsers.utils.ts` |
 | `status` | `future` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
@@ -1348,10 +1354,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
+| `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +28 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
+| `status` | `queued` | escreve | `supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | `status` | `ready` | compara | `src/components/tournament/TournamentBracketView.tsx` |
 | `status` | `refunded` | compara | `src/components/auction/AuctionCard.tsx` |
 | `status` | `registration` | compara | `src/pages/TournamentsPage.tsx` |
@@ -1363,8 +1371,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `running` | compara, escreve, filtra | `src/hooks/useBossBattles.ts`<br>`src/hooks/useDepartmentWars.ts`<br>`src/lib/bossAutoHooks.ts`<br>`src/lib/bossExecutiveSummary.ts`<br>`src/pages/BossBattlePage.tsx`<br>… +3 |
 | `status` | `scheduled` | escreve, filtra | `src/services/checkinsService.ts`<br>`src/services/continuousEngagementService.ts` |
 | `status` | `sealed` | compara, escreve | `src/components/cards/PackList.tsx`<br>`src/pages/CardAlbumPage.tsx`<br>`src/services/tradingCardsService.ts` |
+| `status` | `sem_destino` | compara, escreve | `src/components/admin/MensagensColaboradores.tsx`<br>`supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `sem_premio` | compara | `src/hooks/useCelebrations.ts` |
-| `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
+| `status` | `sent` | compara, escreve | `src/lib/pushOutbox.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts`<br>`supabase/functions/zapp-mensagens/index.ts`<br>… +1 |
 | `status` | `settled` | compara | `src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/bossHistory.ts`<br>`src/lib/goalBetExposure.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetHistory.ts`<br>… +3 |
 | `status` | `skipped` | compara, escreve | `src/components/campaigns/CampaignTeamSplitTrail.tsx`<br>`src/lib/pushOutbox.ts` |
 | `status` | `submitted` | escreve, filtra | `src/services/feedbackService.ts`<br>`src/services/highPotentialService.ts` |
@@ -1377,6 +1386,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `warning` | compara | `src/pages/ErrorBudget.tsx` |
 | `status` | `weekend` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
 | `status` | `won` | compara | `src/components/auction/AuctionCard.tsx` |
+| `status` | `zapp_indisponivel` | compara, escreve | `supabase/functions/zapp-mensagens/index.ts` |
 | `tipo` | `carregando` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
 | `tipo` | `collaborative` | escreve | `src/services/teamChallengesService.ts` |
 | `tipo` | `erro` | compara, escreve | `src/components/GlobalSearch.tsx`<br>`src/components/search/SearchResultsList.tsx` |
@@ -1627,8 +1637,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TwoFactorFailure | already_enabled \| invalid_code \| locked \| reauth_required \| not_configured \| unknown | `src/services/twoFactorService.ts` |
 | WagerReviewStatus | investigating \| confirmed \| false_positive | `src/services/wagerIntegrityReviewService.ts` |
 | EconomyHealth | healthy \| inflated \| stagnant \| unbalanced | `src/services/xpBalancingService.ts` |
+| CanalZapp | contato \| grupo | `src/services/zappMensagensService.ts` |
+| StatusMensagemZapp | pendente \| enviado \| falhou \| sem_destino \| zapp_indisponivel | `src/services/zappMensagensService.ts` |
 | VALIDATION_ERROR_CODES | "VALIDATION_ERROR", "INVALID_JSON", "UNSUPPORTED_VERSION" | `supabase/functions/_shared/validation.ts` |
 | AssertionFailure | payload_malformado \| client_data_invalido \| tipo_invalido \| challenge_invalido \| origem_nao_permitida \| authenticator_data_invalido \| rp_id_invalido \| usuario_nao_presente \| verificacao_do_usuario_ausente \| chave_publica_invalida \| assinatura_invalida | `supabase/functions/_shared/webauthn.ts` |
+| CanalZapp | contato \| grupo | `supabase/functions/_shared/zapp-mensagens.ts` |
 | HTTP_METHODS | "GET", "POST" | `supabase/functions/_shared/contracts/common.ts` |
 | WEBHOOK_CONTRACT_VERSIONS | "v1", "v2" | `supabase/functions/_shared/contracts/webhook-dispatcher.ts` |
 | RiskLevel | low \| medium \| high \| critical | `supabase/functions/reward-approval-review/risk.ts` |
@@ -1980,6 +1993,30 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **WebhookHealthMonitorResponseSchema** (`supabase/functions/_shared/contracts/webhook-health-monitor.ts`, z.object):
   ```ts
   { checked: z.number().int().nonnegative(), degraded: z.number().int().nonnegative(), threshold_pct: z.number(), min_sample: z.number(), degraded_subscriptions: z.array( z.object({ id: z.string(), name: z.string(), success_rate_pct: z.number().nullable(), total: z.number().int().nonnegative(), failed: z.number().int().nonnegative(), }) ), requestId: z.string(), }
+  ```
+- **ZappMensagensRequestSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
+  ```ts
+  { acao: z.enum([ "enviar", "diagnosticar", "notificar_pendentes", "grupo_salvar", "grupo_excluir", ]), canal: z.enum(["contato", "grupo"]).optional(), texto: texto(2000).optional(), usuario_id: uuid.optional(), grupo_id: uuid.optional(), destino: texto(60).optional(), nome: texto(80).optional(), group_key: texto(80).optional(), jid: texto(120).optional(), departamento_id: uuid.optional(), ativo: z.boolean().optional(), observacao: texto(500).nullable().optional(), }
+  ```
+- **ZappMensagensEnvioSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
+  ```ts
+  { status: z.enum(["enviado", "falhou", "sem_destino", "zapp_indisponivel"]), mensagemId: uuid.nullable(), destino: z.string().max(120).nullable(), erro: z.string().max(300).nullable(), }
+  ```
+- **ZappMensagensDiagnosticoSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
+  ```ts
+  { ok: z.boolean(), conexao: z.string().max(60), provedor: z.string().max(60).optional(), motivo: z.string().max(200).optional(), colaboradores: z.number().int().nonnegative().optional(), grupos: z.number().int().nonnegative().optional(), }
+  ```
+- **ZappMensagensPendentesSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
+  ```ts
+  { tentadas: z.number().int().nonnegative(), enviadas: z.number().int().nonnegative(), semDestino: z.number().int().nonnegative(), }
+  ```
+- **ZappMensagensGrupoSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.object):
+  ```ts
+  { ok: z.boolean(), id: uuid.nullable(), erro: z.string().max(200).nullable(), }
+  ```
+- **ZappMensagensResponseSchema** (`supabase/functions/_shared/contracts/zapp-mensagens.ts`, z.union):
+  ```ts
+  [ ZappMensagensEnvioSchema, ZappMensagensDiagnosticoSchema, ZappMensagensPendentesSchema, ZappMensagensGrupoSchema, ]
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -3083,6 +3120,7 @@ _nenhum item encontrado_
 | `PADRAO_INICIO` | `"22:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `PADRAO_FIM` | `"08:00"` | `src/components/NotificationQuietHoursCard.tsx` |
 | `TEMPO_DESFAZER_MS` | `8000` | `src/components/UndoToast.tsx` |
+| `LIMITE_TEXTO` | `4096` | `src/components/admin/MensagensColaboradores.tsx` |
 | `ITEMS_PER_PAGE` | `10` | `src/components/admin/UsersManager.tsx` |
 | `LIMITE_POR_LOTE` | `200` | `src/components/admin/UsersManager.tsx` |
 | `MINIMO_PARA_PORCENTAGEM` | `5` | `src/components/admin/telemetry/SatisfacaoPorRotaCard.tsx` |
@@ -3371,8 +3409,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| `DIAS_DE_SILENCIO_NA_MESMA_ROTA` | `30` | `src/services/uxFeedbackService.ts` |
-| … +32 linhas — lista completa em `context.json` | | |
+| … +35 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3769,6 +3806,12 @@ _nenhum item encontrado_
 | Informe o título do template. | `src/components/admin/GoalsManager.tsx` |
 | ; import {   Dialog,   DialogContent,   DialogDescription,   DialogFooter,   DialogHeader,   DialogTitle, } from  | `src/components/admin/IssuedCredentialDialog.tsx` |
 | Não foi possível copiar. Selecione e copie manualmente. | `src/components/admin/IssuedCredentialDialog.tsx` |
+| Escolha o colaborador. | `src/components/admin/MensagensColaboradores.tsx` |
+| Escolha o grupo de trabalho. | `src/components/admin/MensagensColaboradores.tsx` |
+| Escreva a mensagem antes de enviar. | `src/components/admin/MensagensColaboradores.tsx` |
+| Nao foi possivel falar com a edge do Zapp. | `src/components/admin/MensagensColaboradores.tsx` |
+| Nome, chave do Zapp e JID do grupo sao obrigatorios. | `src/components/admin/MensagensColaboradores.tsx` |
+| O colaborador nao tem telefone nem e-mail cadastrado. | `src/components/admin/MensagensColaboradores.tsx` |
 |  className= | `src/components/admin/OrganizationSettings.tsx` |
 | Arquivo maior que 2MB | `src/components/admin/OrganizationSettings.tsx` |
 | Cor primária não atinge contraste WCAG AA (4.5:1) | `src/components/admin/OrganizationSettings.tsx` |
@@ -3981,13 +4024,7 @@ _nenhum item encontrado_
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
 | Erro ao criar avaliação: ${error.message} | `src/hooks/useNineBox.ts` |
-| Não foi possível alterar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| Não foi possível salvar o modelo | `src/hooks/useNotificationTemplates.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useNotifications.ts` |
-| Não foi possível gerar o plano | `src/hooks/useNr1Risk.ts` |
-| Sessão expirada. Entre novamente para continuar. | `src/hooks/useOnboarding.ts` |
-| Tarefa processada com penalidade de -${result.xp_penalty} XP | `src/hooks/usePositions.ts` |
-| … +264 linhas — lista completa em `context.json` | |
+| … +270 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4067,7 +4104,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6083 testes em 609 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6092 testes em 610 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4281,6 +4318,7 @@ _nenhum item encontrado_
 | `src/test/goalBetHistory.test.ts` | 9 | computeGoalBetHistory · retorna vazio sem dados · ignora mercados ainda abertos ou travados · computa acerto, lucro e ROI … |
 | `src/test/i18nMenu165.test.tsx` | 9 | Traducao do menu (etapa 165) · troca para en-US os rotulos de Sidebar, Painel e Loja · es-ES traduz e mantem a mesma quantidade de itens · rota sem chave no dicionario mantem o rotulo do manifesto … |
 | `src/test/luckyDropService.test.ts` | 9 | luckyDropService — abertura no servidor · envia uma chave de operacao e mapeia o premio decidido pelo banco · sinaliza limite diario sem premio · rejeita quando o banco nao confirma a abertura … |
+| `src/test/mensagensColaboradoresZapp.test.tsx` | 9 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · envia ao grupo de trabalho escolhido … |
 | `src/test/notificationQuietHoursCard.test.tsx` | 9 | janela de silencio · comeca desligada, sugerindo 22:00-08:00 · usa o nome legado quiet_hours quando do_not_disturb esta nulo · ligar grava as quatro colunas sem apagar type_preferences … |
 | `src/test/predictionWatchdog.simulation.test.ts` | 9 | predictionWatchdog — regras individuais · ignora rascunhos e estados terminais · respeita a carência antes de acusar falha do cron · cobra a apuração só depois de 24h travado … |
 | `src/test/questBuilderEdicao.test.tsx` | 9 | QuestBuilder em modo edicao · carrega a quest do banco e atualiza o mesmo id ao salvar · id inexistente mostra erro com volta para quests, sem formulario · quest de outro gestor nao abre para edicao, a menos que seja admin … |
@@ -4370,8 +4408,7 @@ _nenhum item encontrado_
 | `src/test/loteUsuarios152.test.tsx` | 6 | Seleção em lote de usuários (etapa 152) · caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro · resumirLote + reenvio só dos falhos (etapa 153) · falha parcial mantém só os ids que falharam selecionados … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
-| `src/test/mobileBottomNavGavetaVoltar.test.tsx` | 6 | MobileBottomNav - Voltar do celular fecha a gaveta Mais · a gaveta e um dialogo modal e o Esc a fecha · abrir a gaveta empilha uma entrada e fechar pelo backdrop a desfaz · tocar um item do menu fecha a gaveta, navega e nao deixa entrada orfa … |
-| … +309 linhas — lista completa em `context.json` | | |
+| … +310 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4455,6 +4492,7 @@ _nenhum item encontrado_
 | * Configuração do geobloqueio. A regra vive no banco (`geo_settings` + | `src/components/admin/GeoBlockingManager.tsx` |
 | 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
+| - passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem | `src/components/admin/MensagensColaboradores.tsx` |
 | Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra. | `src/components/admin/OrganizationSettings.tsx` |
 | Toggle permission | `src/components/admin/RolePermissionsManager.tsx` |
 | Quem tem a sessao aberta num aparelho alheio nao pode desligar | `src/components/auth/TwoFactorSetup.tsx` |
@@ -4731,5 +4769,4 @@ _nenhum item encontrado_
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
 | NAO pode derrubar a transacao que registrou a tarefa/ponto do usuario. | `src/lib/warAutoHooks.ts` |
-| Um quiz nao pode render mais acertos do que perguntas: protege contra | `src/lib/warAutoHooks.ts` |
-| … +200 linhas — lista completa em `context.json` | |
+| … +205 linhas — lista completa em `context.json` | |

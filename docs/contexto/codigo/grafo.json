@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1168,
- "arestas": 5501,
+ "nos": 1175,
+ "arestas": 5524,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 331
+   "importado_por": 332
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 315
+   "importado_por": 316
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 264
+   "importado_por": 265
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 195
+   "importado_por": 196
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 192
+   "importado_por": 193
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -38,15 +38,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 107
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 107
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 102
+   "importado_por": 103
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 70
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/navigation/index.ts",
@@ -66,15 +66,15 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 66
+   "importado_por": 67
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "arquivo": "src/hooks/useProfiles.ts",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "arquivo": "src/components/ConfirmDialog.tsx",
@@ -125,12 +125,12 @@
    "importado_por": 32
   },
   {
-   "arquivo": "src/hooks/useHaptics.ts",
+   "arquivo": "src/hooks/useDepartments.ts",
    "importado_por": 30
   },
   {
-   "arquivo": "src/hooks/useDepartments.ts",
-   "importado_por": 29
+   "arquivo": "src/hooks/useHaptics.ts",
+   "importado_por": 30
   },
   {
    "arquivo": "src/components/navigation/BackLink.tsx",
@@ -149,6 +149,10 @@
    "importado_por": 25
   },
   {
+   "arquivo": "supabase/functions/_shared/contracts/common.ts",
+   "importado_por": 25
+  },
+  {
    "arquivo": "src/components/ui/table.tsx",
    "importado_por": 24
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/services/profilesService.ts",
-   "importado_por": 24
-  },
-  {
-   "arquivo": "supabase/functions/_shared/contracts/common.ts",
    "importado_por": 24
   }
  ],
@@ -228,7 +228,8 @@
   "src/lib/copy.ts",
   "src/lib/pushOutbox.ts",
   "src/lib/warAutoHooks.ts",
-  "src/utils/validators.ts"
+  "src/utils/validators.ts",
+  "supabase/functions/zapp-mensagens/index_test.ts"
  ],
  "modulos_mais_acoplados": [
   {

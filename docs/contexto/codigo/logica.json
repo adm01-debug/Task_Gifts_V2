@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 273,
+ "total": 274,
  "por_camada": {
   "integrations": 3,
   "lib": 151,
   "python": 3,
-  "services": 113,
+  "services": 114,
   "utils": 3
  },
  "arquivos": [
@@ -291,7 +291,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 182,
+   "usado_por": 183,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4120,7 +4120,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
     "components",
     "components/manager",
@@ -9185,6 +9185,43 @@
     "components/admin"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/zappMensagensService.ts",
+   "camada": "services",
+   "exports": [
+    "CanalZapp",
+    "ColaboradorComTelefone",
+    "DiagnosticoZapp",
+    "GrupoTrabalho",
+    "MensagemZapp",
+    "ResultadoEnvioZapp",
+    "ResultadoGrupoZapp",
+    "StatusMensagemZapp",
+    "zappMensagensService"
+   ],
+   "export_default": null,
+   "linhas": 177,
+   "tabelas": [
+    "profiles",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
+   ],
+   "rpcs": [],
+   "edges": [
+    "zapp-mensagens"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

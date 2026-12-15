@@ -6,7 +6,7 @@
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "lazy": 24
+  "lazy": 25
  },
  "urls": [
   {
@@ -1408,7 +1408,9 @@
     "webauthn_challenges",
     "webauthn_credentials",
     "webhook_subscriptions",
-    "weekly_challenges"
+    "weekly_challenges",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -1625,7 +1627,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -1690,7 +1693,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 945
+   "arquivos_puxados": 947
   },
   {
    "protegida": false,
@@ -3108,7 +3111,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -3315,7 +3320,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -3371,7 +3377,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -4730,7 +4736,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -4937,7 +4945,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -4993,7 +5002,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -6352,7 +6361,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -6559,7 +6570,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -6615,7 +6627,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -8261,7 +8273,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -8468,7 +8482,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -8524,7 +8539,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -10571,7 +10586,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -10778,7 +10795,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -10834,7 +10852,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -12193,7 +12211,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -12400,7 +12420,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -12456,7 +12477,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -13815,7 +13836,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -14022,7 +14045,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -14078,7 +14102,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -15437,7 +15461,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -15644,7 +15670,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -15700,7 +15727,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -17098,7 +17125,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -17305,7 +17334,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -17361,7 +17391,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -18720,7 +18750,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -18927,7 +18959,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -18983,7 +19016,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -20929,7 +20962,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -21136,7 +21171,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -21192,7 +21228,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -22551,7 +22587,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -22758,7 +22796,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -22814,7 +22853,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -24173,7 +24212,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -24380,7 +24421,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -24436,7 +24478,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -25795,7 +25837,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -26002,7 +26046,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -26058,7 +26103,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -27417,7 +27462,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -27624,7 +27671,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -27680,7 +27728,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -29039,7 +29087,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -29246,7 +29296,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -29302,7 +29353,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -30661,7 +30712,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -30868,7 +30921,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -30924,7 +30978,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -32283,7 +32337,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -32490,7 +32546,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -32546,7 +32603,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -33905,7 +33962,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -34112,7 +34171,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -34168,7 +34228,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -35527,7 +35587,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -35734,7 +35796,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -35790,7 +35853,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -37149,7 +37212,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -37356,7 +37421,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -37412,7 +37478,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -38771,7 +38837,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -38978,7 +39046,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -39034,7 +39103,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -40503,7 +40572,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -40710,7 +40781,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -40766,7 +40838,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -42212,7 +42284,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -42419,7 +42493,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -42475,7 +42550,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -43873,7 +43948,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -44080,7 +44157,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -44136,7 +44214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -45495,7 +45573,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -45702,7 +45782,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -45758,7 +45839,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -47117,7 +47198,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -47324,7 +47407,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -47380,7 +47464,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -48739,7 +48823,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -48946,7 +49032,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -49002,7 +49089,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -50361,7 +50448,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -50568,7 +50657,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -50624,7 +50714,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -51983,7 +52073,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -52190,7 +52282,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -52246,7 +52339,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -53605,7 +53698,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -53812,7 +53907,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -53868,7 +53964,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -55227,7 +55323,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -55434,7 +55532,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -55490,7 +55589,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -56849,7 +56948,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -57056,7 +57157,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -57112,7 +57214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -58471,7 +58573,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -58678,7 +58782,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -58734,7 +58839,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -60093,7 +60198,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -60300,7 +60407,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -60356,7 +60464,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -61715,7 +61823,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -61922,7 +62032,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -61978,7 +62089,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -63337,7 +63448,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -63544,7 +63657,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -63600,7 +63714,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -64959,7 +65073,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -65166,7 +65282,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -65222,7 +65339,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -66581,7 +66698,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -66788,7 +66907,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -66844,7 +66964,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -68203,7 +68323,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -68410,7 +68532,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -68466,7 +68589,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -69825,7 +69948,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -70032,7 +70157,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -70088,7 +70214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -71447,7 +71573,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -71654,7 +71782,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -71710,7 +71839,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -73069,7 +73198,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -73276,7 +73407,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -73332,7 +73464,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -74691,7 +74823,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -74898,7 +75032,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -74954,7 +75089,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -76313,7 +76448,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -76520,7 +76657,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -76576,7 +76714,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -77935,7 +78073,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -78142,7 +78282,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -78198,7 +78339,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -79557,7 +79698,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -79764,7 +79907,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -79820,7 +79964,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -81179,7 +81323,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -81386,7 +81532,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -81442,7 +81589,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -82801,7 +82948,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -83008,7 +83157,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -83064,7 +83214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -84423,7 +84573,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -84630,7 +84782,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -84686,7 +84839,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -86045,7 +86198,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -86252,7 +86407,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -86308,7 +86464,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -87667,7 +87823,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -87874,7 +88032,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -87930,7 +88089,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -89289,7 +89448,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -89496,7 +89657,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -89552,7 +89714,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -90950,7 +91112,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -91157,7 +91321,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -91213,7 +91378,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -92572,7 +92737,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -92779,7 +92946,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -92835,7 +93003,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -94338,7 +94506,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -94545,7 +94715,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -94601,7 +94772,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -95960,7 +96131,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -96167,7 +96340,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -96223,7 +96397,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -97582,7 +97756,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -97789,7 +97965,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -97845,7 +98022,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -99204,7 +99381,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -99411,7 +99590,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -99467,7 +99647,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": true,
@@ -100826,7 +101006,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -101033,7 +101215,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -101089,7 +101272,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -102448,7 +102631,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -102655,7 +102840,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -102711,7 +102897,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -104070,7 +104256,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -104277,7 +104465,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -104333,7 +104522,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 871
+   "arquivos_puxados": 873
   },
   {
    "protegida": false,
@@ -105693,7 +105882,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -105900,7 +106091,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "canais_realtime": [
     "activity-comments-${activityId}",
@@ -105956,7 +106148,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 877
+   "arquivos_puxados": 879
   },
   {
    "protegida": false,
@@ -106322,6 +106514,7 @@
   "GoalsManager": "src/components/admin/GoalsManager.tsx",
   "IpWhitelistManager": "src/components/admin/IpWhitelistManager.tsx",
   "LeaguesManager": "src/components/admin/LeaguesManager.tsx",
+  "MensagensColaboradores": "src/components/admin/MensagensColaboradores.tsx",
   "MoodAnalytics": "src/components/admin/MoodAnalytics.tsx",
   "NineBoxMatrix": "src/components/admin/NineBoxMatrix.tsx",
   "NotificationTemplatesAdmin": "src/components/admin/NotificationTemplatesAdmin.tsx",

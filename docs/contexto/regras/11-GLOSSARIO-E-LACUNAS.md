@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fbab598a1` · branch `main` · 2026-12-15 02:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `42daca896a` · branch `main` · 2026-12-15 03:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -257,6 +257,8 @@
 | `webhook_idempotency` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `webhook_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `weekly_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
+| `zapp_grupos_trabalho` | Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2. | 9 colunas | migration |
+| `zapp_mensagens` | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). | 15 colunas | migration |
 | `app_role` (enum) | admin, manager, employee |  | banco |
 | `quest_difficulty` (enum) | easy, medium, hard, expert |  | banco |
 | `quest_status` (enum) | draft, active, archived |  | banco |
@@ -305,9 +307,7 @@
 | `BOARD_CHALLENGE_CSV_HEADERS` (TS) | "casa", "pergunta", "tentativas", "acertos", "acerto_pct", "jogadores", "travados", "dificuldade", "alertas", |  | `src/lib/boardStatsExport.ts` |
 | `BoardTileType` (TS) | start \| bonus \| penalty \| challenge \| neutral \| checkpoint \| finish |  | `src/lib/boardTrail.ts` |
 | `ALERT_PHASES` (TS) | "wounded", "enraged", "critical", "defeated" |  | `src/lib/bossAlerts.ts` |
-| `TaskCompletionStatus` (TS) | pending \| on_time \| late \| rejected \| rework |  | `src/lib/bossAutoHooks.ts` |
-| `BossDamageSource` (TS) | task_score \| trail_completion \| attendance \| quiz \| manual |  | `src/lib/bossBattle.ts` |
-| … +146 linhas — lista completa em `context.json` | | | |
+| … +151 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -339,6 +339,7 @@ _nenhum item encontrado_
 | status | valor `Ausente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `Ocupado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `Offline` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
+| status | valor `queued` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | status | valor `network_error` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
 | status | valor `Contabilizando` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/campaigns/CampaignImportDialog.tsx` |
 | status | valor `parsing` para `stage` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/campaigns/CampaignImportDialog.tsx` |
@@ -358,6 +359,7 @@ _nenhum item encontrado_
 | status | valor `erro` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/lucky-drop.tsx` |
 | status | valor `playing` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
 | status | valor `result` para `phase` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/LightningQuizPage.tsx` |
+| coluna | coluna `user_id` usada no código não existe no schema de `profiles` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `contacts` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `dashboard_table` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
@@ -434,7 +436,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 241/250 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 241/252 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

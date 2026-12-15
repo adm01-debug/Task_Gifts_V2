@@ -1058,6 +1058,22 @@
    "src/hooks/useLeagues.ts",
    "src/services/leaguesService.ts"
   ],
+  "src/components/admin/MensagensColaboradores.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useDepartments.ts",
+   "src/services/zappMensagensService.ts"
+  ],
   "src/components/admin/MoodAnalytics.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -5003,6 +5019,7 @@
    "src/components/admin/GoalsManager.tsx",
    "src/components/admin/IpWhitelistManager.tsx",
    "src/components/admin/LeaguesManager.tsx",
+   "src/components/admin/MensagensColaboradores.tsx",
    "src/components/admin/MoodAnalytics.tsx",
    "src/components/admin/NineBoxMatrix.tsx",
    "src/components/admin/NotificationTemplatesAdmin.tsx",
@@ -7065,6 +7082,10 @@
   "src/services/xpBalancingService.ts": [
    "src/services/loggingService.ts"
   ],
+  "src/services/zappMensagensService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/requestId.ts"
+  ],
   "src/stories/accessibility/Accessibility.stories.tsx": [
    "src/components/accessibility/AccessibilitySettings.tsx",
    "src/components/accessibility/SkipLinks.tsx",
@@ -7306,7 +7327,8 @@
    "supabase/functions/_shared/contracts/verify-ip.ts",
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts",
    "supabase/functions/_shared/contracts/webhook-health-monitor.ts",
-   "supabase/functions/_shared/contracts/webhook-ping.ts"
+   "supabase/functions/_shared/contracts/webhook-ping.ts",
+   "supabase/functions/_shared/contracts/zapp-mensagens.ts"
   ],
   "supabase/functions/_shared/contracts/passkey-auth.ts": [
    "supabase/functions/_shared/contracts/common.ts",
@@ -7347,6 +7369,9 @@
    "supabase/functions/_shared/contracts/common.ts",
    "supabase/functions/_shared/contracts/webhook-dispatcher.ts"
   ],
+  "supabase/functions/_shared/contracts/zapp-mensagens.ts": [
+   "supabase/functions/_shared/contracts/common.ts"
+  ],
   "supabase/functions/_shared/geoBlock.ts": [
    "supabase/functions/_shared/blocklist.ts"
   ],
@@ -7371,6 +7396,9 @@
   ],
   "supabase/functions/_shared/webauthn_test.ts": [
    "supabase/functions/_shared/webauthn.ts"
+  ],
+  "supabase/functions/_shared/zapp-mensagens_test.ts": [
+   "supabase/functions/_shared/zapp-mensagens.ts"
   ],
   "supabase/functions/admin-alerts/index.ts": [
    "supabase/functions/_shared/rate-limiter.ts",
@@ -7486,6 +7514,13 @@
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/_shared/validation.ts"
+  ],
+  "supabase/functions/zapp-mensagens/index.ts": [
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/zapp-mensagens.ts"
+  ],
+  "supabase/functions/zapp-mensagens/index_test.ts": [
+   "supabase/functions/zapp-mensagens/index.ts"
   ]
  }
 }

@@ -1896,7 +1896,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/DepartmentMissions.tsx",
     "src/components/DepartmentRankings.tsx",
@@ -1905,6 +1905,7 @@
     "src/components/admin/DepartmentsManager.tsx",
     "src/components/admin/ENPSDashboard.tsx",
     "src/components/admin/ENPSTrendChart.tsx",
+    "src/components/admin/MensagensColaboradores.tsx",
     "src/components/admin/NineBoxMatrix.tsx",
     "src/components/admin/PositionsManager.tsx",
     "src/components/admin/UsersManager.tsx",

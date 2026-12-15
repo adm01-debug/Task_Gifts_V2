@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 384,
+ "migrations": 386,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -1552,6 +1552,20 @@
    "evento": "update",
    "tabela": "weekly_challenges",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_zapp_grupos_trabalho_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "zapp_grupos_trabalho",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_zapp_mensagens_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "zapp_mensagens",
+   "funcao": "update_updated_at_column"
   }
  ],
  "cron_jobs": [
@@ -1781,6 +1795,12 @@
    "nome": "weekly-cleanup-expired-challenges",
    "agenda": "30 3 * * 0",
    "migration": "20260712115320_24a903a0-f49b-4374-b87b-b0775838c874.sql"
+  },
+  {
+   "nome": "zapp-mensagens-pendentes-5min",
+   "agenda": "*/5 * * * *",
+   "migration": "20261293000000_cron_zapp_mensagens_pendentes.sql",
+   "chama_edge": "zapp-mensagens"
   }
  ],
  "buckets": [
@@ -20727,7 +20747,8 @@
    "usada_em_edges": [
     "competency-alerts",
     "dispatch-critical-alert",
-    "security-weekly-digest"
+    "security-weekly-digest",
+    "zapp-mensagens"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -24235,7 +24256,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 27,
+   "usada_no_front": 28,
    "usada_em_edges": [
     "admin-alerts",
     "churn-prediction",
@@ -24243,7 +24264,8 @@
     "detect-new-device",
     "passkey-auth",
     "reward-approval-review",
-    "trail-recommendations"
+    "trail-recommendations",
+    "zapp-mensagens"
    ],
    "triggers": [
     "update_profiles_updated_at"
@@ -32352,7 +32374,8 @@
     "reward-approval-review",
     "security-weekly-digest",
     "send-campaign-push",
-    "trail-recommendations"
+    "trail-recommendations",
+    "zapp-mensagens"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -34470,6 +34493,272 @@
    "usada_em_edges": [],
    "triggers": [
     "update_weekly_challenges_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "zapp_grupos_trabalho": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "departamento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "departments"
+    },
+    "group_key": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "jid": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "observacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "grupos zapp atualizacao gestao",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grupos zapp exclusao admin",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grupos zapp insercao gestao",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "grupos zapp leitura gestao",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "departamento_id->departments"
+   ],
+   "criada_em": "20261292000000_mensagens_zapp_web_v2.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "zapp-mensagens"
+   ],
+   "triggers": [
+    "trg_zapp_grupos_trabalho_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "zapp_mensagens": {
+   "colunas": {
+    "canal": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "departamento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "departments"
+    },
+    "destino": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "destino_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "grupo_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "zapp_grupos_trabalho"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "id_externo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "notificacao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "notifications"
+    },
+    "solicitante_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "texto": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "usuario_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "mensagens zapp leitura gestao",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "mensagens zapp leitura propria",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "zapp_mensagens_created_at_idx",
+     "colunas": "created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "zapp_mensagens_notificacao_unica",
+     "colunas": "notificacao_id",
+     "unico": true
+    },
+    {
+     "nome": "zapp_mensagens_pendentes_idx",
+     "colunas": "status",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "departamento_id->departments",
+    "grupo_id->zapp_grupos_trabalho",
+    "notificacao_id->notifications",
+    "solicitante_id->profiles",
+    "usuario_id->profiles"
+   ],
+   "criada_em": "20261292000000_mensagens_zapp_web_v2.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "zapp-mensagens"
+   ],
+   "triggers": [
+    "trg_zapp_mensagens_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 568,
+ "total": 569,
  "orfaos": 4,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -271,7 +271,7 @@
     "AdminTabsList"
    ],
    "export_default": null,
-   "linhas": 47,
+   "linhas": 49,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -612,6 +612,22 @@
    "hooks_locais": [
     "useFormTelemetry",
     "useLeagues"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+   "exports": [
+    "MensagensColaboradores"
+   ],
+   "export_default": null,
+   "linhas": 600,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useDepartments"
    ],
    "tabelas": [],
    "edges": [],
@@ -6664,7 +6680,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 264,
    "orfao": false
   },
   {
@@ -6701,7 +6717,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 328,
+   "usado_por": 329,
    "orfao": false
   },
   {
@@ -6736,7 +6752,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 315,
+   "usado_por": 316,
    "orfao": false
   },
   {
@@ -6947,7 +6963,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -7030,7 +7046,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 108,
    "orfao": false
   },
   {
@@ -7044,7 +7060,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -7314,7 +7330,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 108,
    "orfao": false
   },
   {
@@ -7375,7 +7391,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 193,
    "orfao": false
   },
   {
@@ -7473,7 +7489,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -7503,7 +7519,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -7541,7 +7557,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -7571,7 +7587,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 67,
    "orfao": false
   },
   {
@@ -8043,7 +8059,7 @@
     "AdminPanel"
    ],
    "export_default": "AdminPanel",
-   "linhas": 286,
+   "linhas": 291,
    "dominio": "pages",
    "hooks_locais": [
     "useContadoresAdmin",

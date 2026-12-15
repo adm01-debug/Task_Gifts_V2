@@ -7,7 +7,7 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (467)",
+   "src/components (468)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
@@ -18,11 +18,11 @@
   ],
   "servicos_logica": [
    "src/lib (151)",
-   "src/services (113)",
+   "src/services (114)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (599)",
+   "co-localizado (*.test) (600)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
@@ -46,9 +46,9 @@
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
- "barrels_index": 16,
+ "barrels_index": 17,
  "extensao_componentes": [
-  ".tsx (568)"
+  ".tsx (569)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)",
    "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)",
    "fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)",
    "fix(rate-limit): montar trilha com IA passa a obedecer a regra do banco (#906)",
-   "fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)",
-   "chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)"
+   "fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

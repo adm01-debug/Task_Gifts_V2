@@ -605,7 +605,8 @@
     "send-campaign-push",
     "trail-recommendations",
     "verify-ip",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -794,7 +795,9 @@
     "webauthn_challenges",
     "webauthn_credentials",
     "webhook_subscriptions",
-    "weekly_challenges"
+    "weekly_challenges",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -1237,13 +1240,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 54,
+   "arquivos": 55,
    "testes": 0,
-   "linhas": 13116,
+   "linhas": 13718,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 53,
+   "componentes": 54,
    "hooks_locais": [
     "useAICoach",
     "useAcceptDuel",
@@ -1816,7 +1819,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -2003,7 +2007,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -5462,7 +5468,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -5649,7 +5656,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -6530,7 +6539,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -6717,7 +6727,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -9012,7 +9024,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -9199,7 +9212,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -12883,7 +12898,8 @@
     "send-campaign-push",
     "trail-recommendations",
     "verify-ip",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -13070,7 +13086,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -13501,7 +13519,7 @@
    "modulo": "pages",
    "arquivos": 92,
    "testes": 0,
-   "linhas": 28106,
+   "linhas": 28111,
    "itens_menu": [
     "Abrir meu PDI",
     "Administrar loja",
@@ -14199,7 +14217,8 @@
     "send-campaign-push",
     "trail-recommendations",
     "verify-ip",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -14391,7 +14410,9 @@
     "webauthn_challenges",
     "webauthn_credentials",
     "webhook_subscriptions",
-    "weekly_challenges"
+    "weekly_challenges",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -14813,9 +14834,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 110,
+   "arquivos": 111,
    "testes": 0,
-   "linhas": 24381,
+   "linhas": 24558,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14840,7 +14861,8 @@
     "push-device-revoked",
     "push-public-key",
     "reward-approval-review",
-    "send-campaign-push"
+    "send-campaign-push",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -15017,7 +15039,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "weekly_challenges"
+    "weekly_challenges",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -15219,7 +15243,8 @@
      "push-device-revoked",
      "push-public-key",
      "reward-approval-review",
-     "send-campaign-push"
+     "send-campaign-push",
+     "zapp-mensagens"
     ],
     "tabelas": [
      "achievements",
@@ -15396,7 +15421,9 @@
      "wager_questions",
      "webauthn_challenges",
      "webauthn_credentials",
-     "weekly_challenges"
+     "weekly_challenges",
+     "zapp_grupos_trabalho",
+     "zapp_mensagens"
     ],
     "rpcs": [
      "accept_campaign_goal",
@@ -16284,7 +16311,8 @@
     "reward-approval-review",
     "send-campaign-push",
     "trail-recommendations",
-    "webhook-ping"
+    "webhook-ping",
+    "zapp-mensagens"
    ],
    "tabelas": [
     "achievements",
@@ -16471,7 +16499,9 @@
     "wager_questions",
     "webauthn_challenges",
     "webauthn_credentials",
-    "webhook_subscriptions"
+    "webhook_subscriptions",
+    "zapp_grupos_trabalho",
+    "zapp_mensagens"
    ],
    "rpcs": [
     "accept_campaign_goal",
@@ -16755,7 +16785,7 @@
   {
    "modulo": "test",
    "arquivos": 0,
-   "testes": 597,
+   "testes": 598,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
