@@ -248,6 +248,8 @@ export async function enviarMensagem(
   }
 
   let chaveGrupo: string | null = null;
+  /** Aviso individual entregue pelo grupo do departamento (sem telefone). */
+  let viaGrupo = false;
 
   if (pedido.canal === "grupo") {
     grupo = pedido.grupoId ? await deps.repo.grupoPorId(pedido.grupoId) : null;
@@ -294,9 +296,30 @@ export async function enviarMensagem(
     const email = perfil.email?.trim().toLowerCase() ?? null;
     if (telefone) {
       destinoFinal = telefone.destino;
-    } else if (email && email.includes("@")) {
-      destinoFinal = email;
     } else {
+      // Sem telefone (medido em producao: todos os colaboradores do projeto
+      // `promo_gifts` estao com `phone_e164: null`) o e-mail nao entrega: o
+      // WhatsApp do Zapp nao fala com e-mail. O canal que existe e' o grupo de
+      // trabalho do departamento - ordem do dono, 14/12/2026.
+      const grupoDoDepto = await deps.repo.grupoDoColaborador(perfil.id);
+      if (grupoDoDepto) {
+        const chave = resolverDestino("grupo", grupoDoDepto.jid);
+        if (chave) {
+          grupo = grupoDoDepto;
+          chaveGrupo = grupoDoDepto.group_key;
+          // O grupo e' um destino comum do WhatsApp: nao precisa do cadastro de
+          // colaborador no Zapp, entao o e-mail deixa de ser obrigatorio.
+          destinoFinal = chave.destino;
+          viaGrupo = true;
+        }
+      }
+    }
+
+    if (!destinoFinal && email && email.includes("@")) {
+      destinoFinal = email;
+    }
+
+    if (!destinoFinal) {
       await deps.repo.registrarMensagem({
         canal: "contato",
         destino: "-",
@@ -307,13 +330,15 @@ export async function enviarMensagem(
         solicitante_id: pedido.solicitanteId ?? null,
         notificacao_id: pedido.notificacaoId ?? null,
         status: "sem_destino",
-        erro: "Colaborador sem telefone nem e-mail cadastrado.",
+        erro:
+          "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.",
       }).catch(() => null);
       return {
         status: "sem_destino",
         mensagemId: null,
         destino: null,
-        erro: "Colaborador sem telefone nem e-mail cadastrado.",
+        erro:
+          "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.",
       };
     }
   }
@@ -349,12 +374,12 @@ export async function enviarMensagem(
     const destino = destinoFinal as string;
     const corpo: Record<string, unknown> = {
       action: "send",
-      audience: pedido.canal === "grupo" ? "group" : "collaborator",
+      audience: pedido.canal === "grupo" || viaGrupo ? "group" : "collaborator",
       text: texto,
       // Idempotencia no Zapp: o mesmo pedido nao vira duas mensagens.
       request_id: mensagemId ?? crypto.randomUUID(),
     };
-    if (pedido.canal === "grupo") {
+    if (pedido.canal === "grupo" || viaGrupo) {
       corpo.group_keys = [chaveGrupo];
     } else {
       corpo.recipients = [destino.includes("@") ? { email: destino } : { phone: destino }];
@@ -423,6 +448,7 @@ export async function enviarMensagem(
       mensagemId,
       destino: destinoFinal,
       erro: null,
+      ...(viaGrupo ? { viaGrupo: true } : {}),
     };
   } catch (erro) {
     const textoErro = erro instanceof Error ? erro.message : "Falha de rede.";
@@ -674,6 +700,33 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         .select("id, nome, group_key, jid, ativo, departamento_id")
         .eq("id", id).maybeSingle();
       return (data as Grupo | null) ?? null;
+    },
+    /**
+     * O departamento do colaborador sai de `team_members` e o grupo de
+     * `zapp_grupos_trabalho`; o opt-out (`colaborador_grupo_suprimento`) e' lido
+     * antes para o colaborador que recusou o aviso coletivo nao receber nada do
+     * grupo. Duas leituras simples em vez de RPC: o stub do teste continua curto.
+     */
+    async grupoDoColaborador(usuarioId) {
+      const { data: suprimido } = await client.from("colaborador_grupo_suprimento")
+        .select("usuario_id").eq("usuario_id", usuarioId).maybeSingle();
+      if (suprimido) return null;
+      const { data: vinculos } = await client.from("team_members")
+        .select("department_id").eq("user_id", usuarioId);
+      const departamentos = ((vinculos ?? []) as { department_id: string | null }[])
+        .map((v) => v.department_id)
+        .filter((id): id is string => Boolean(id));
+      for (const departamento of departamentos) {
+        const { data } = await client.from("zapp_grupos_trabalho")
+          .select("id, nome, group_key, jid, ativo, departamento_id")
+          .eq("departamento_id", departamento)
+          .eq("ativo", true)
+          .order("nome")
+          .limit(1)
+          .maybeSingle();
+        if (data) return data as Grupo;
+      }
+      return null;
     },
     async gruposAtivos() {
       const { data } = await client.from("zapp_grupos_trabalho")
