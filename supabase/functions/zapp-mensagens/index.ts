@@ -45,6 +45,12 @@ const ZAPP_ENVIO_PADRAO =
 /** Projeto do Zapp que representa a Promo Brindes (`parseProject` do Zapp). */
 const ZAPP_PROJETO = "promo_gifts";
 const LIMITE_NOTIFICACOES = 25;
+/**
+ * Janela de avisos que o cron enxerga. Sem ela, as 25 notificacoes mais
+ * recentes ficavam presas em `falhou` e ocupavam todas as rodadas: aviso novo
+ * nunca chegava a ser tentado. Uma semana cobre ferias e feriado.
+ */
+const JANELA_DAS_NOTIFICACOES_HORAS = 24 * 7;
 
 export interface Perfil {
   /** `profiles.id` E' o id do usuario do Supabase Auth (FK para `auth.users`). */
@@ -69,6 +75,7 @@ export interface NotificacaoPendente {
   user_id: string;
   title: string;
   message: string | null;
+  created_at?: string;
 }
 
 export interface LinhaLog {
@@ -99,7 +106,7 @@ export interface Repositorio {
       id_externo?: string | null;
     },
   ) => Promise<void>;
-  notificacoesSemEnvio: (limite: number) => Promise<NotificacaoPendente[]>;
+  notificacoesSemEnvio: (limite: number, horas?: number) => Promise<NotificacaoPendente[]>;
   papeisDoUsuario: (userId: string) => Promise<string[]>;
   salvarGrupo: (grupo: {
     id: string | null;
@@ -693,9 +700,11 @@ export function criarRepositorio(entrada: unknown): Repositorio {
     async atualizarMensagem(id, patch) {
       await client.from("zapp_mensagens").update(patch).eq("id", id);
     },
-    async notificacoesSemEnvio(limite) {
+    async notificacoesSemEnvio(limite, horas = JANELA_DAS_NOTIFICACOES_HORAS) {
+      const desde = new Date(Date.now() - horas * 3600_000).toISOString();
       const { data } = await client.from("notifications")
-        .select("id, user_id, title, message")
+        .select("id, user_id, title, message, created_at")
+        .gte("created_at", desde)
         .order("created_at", { ascending: false })
         .limit(limite * 4);
       const recentes = (data ?? []) as NotificacaoPendente[];
@@ -714,7 +723,18 @@ export function criarRepositorio(entrada: unknown): Repositorio {
           .map((linha): string | null => linha.notificacao_id)
           .filter((valor): valor is string => valor !== null),
       );
-      return recentes.filter((n) => !enviadas.has(n.id)).slice(0, limite);
+      const jaTentadas = new Set<string>(
+        linhas
+          .map((linha): string | null => linha.notificacao_id)
+          .filter((valor): valor is string => valor !== null),
+      );
+      // Aviso que nunca chegou ao Zapp vai na frente: sem isso, 25 avisos
+      // velhos em `falhou` ocupam todas as rodadas e o aviso novo espera a
+      // fila antiga andar.
+      const pendentes = recentes.filter((n) => !enviadas.has(n.id));
+      const novas = pendentes.filter((n) => !jaTentadas.has(n.id));
+      const repetidas = pendentes.filter((n) => jaTentadas.has(n.id));
+      return [...novas, ...repetidas].slice(0, limite);
     },
     async papeisDoUsuario(userId) {
       const { data } = await client.from("user_roles")
