@@ -42,7 +42,8 @@ function stubRepo(opcoes: {
   return {
     perfilPorId: (id) => Promise.resolve(perfis.find((p) => p.id === id) ?? null),
     grupoPorId: (id) => Promise.resolve(grupos.find((g) => g.id === id) ?? null),
-    grupoDoColaborador: () => Promise.resolve(opcoes.grupoDoColaborador ?? null),
+    grupoDoColaborador: () =>
+      Promise.resolve(opcoes.grupoDoColaborador ?? grupos.find((g) => g.ativo) ?? null),
     colaboradorSemContaPorId: (id) =>
       Promise.resolve(semConta.find((c) => c.id === id) ?? null),
     grupoDoDepartamento: () => Promise.resolve(opcoes.grupoDoDepartamento ?? null),
@@ -106,6 +107,18 @@ const perfilSemTelefone: Perfil = {
   display_name: "Bruno",
   phone: null,
   email: null,
+};
+
+const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+
+const semConta: ColaboradorSemConta = {
+  id: "sem-conta-1",
+  nome: "Maria Oliveira",
+  email: "maria.oliveira@promobrindes.com.br",
+  telefone_e164: null,
+  departamento_id: "depto-comercial",
+  opt_out_grupo: false,
+  ativo: true,
 };
 
 const perfilSoEmail: Perfil = {
@@ -267,6 +280,28 @@ Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async ()
   assertEquals(resultado.status, "falhou");
   assertEquals(resultado.erro?.includes("Credencial"), true);
   assertEquals(registro.atualizacoes[0].patch.status, "falhou");
+});
+
+Deno.test("enviarMensagem: 400 do Zapp guarda o motivo da recusa", async () => {
+  // Producao (15/12/2026): 24 avisos ficaram so com "Zapp respondeu 400." e
+  // ninguem sabia qual era a recusa, o que travava a correcao.
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  const resultado = await enviarMensagem(
+    depsCom(
+      repo,
+      () => Promise.resolve(
+        new Response(JSON.stringify({ error: "nenhum destinatario resolvido" }), { status: 400 }),
+      ),
+    ),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.status, "falhou");
+  assertEquals(resultado.erro?.includes("nenhum destinatario resolvido"), true);
+  assertEquals(
+    String(registro.atualizacoes[0].patch.erro).includes("nenhum destinatario resolvido"),
+    true,
+  );
 });
 
 Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error_code", async () => {
@@ -490,8 +525,8 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
     { id: "n-novo", user_id: "perfil-1", title: "c", message: null, created_at: "2026-12-13" },
   ];
   const jaTentadas = [
-    { notificacao_id: "n-velho-1", status: "falhou" },
-    { notificacao_id: "n-velho-2", status: "falhou" },
+    { notificacao_id: "n-velho-1", status: "falhou", created_at: "2026-12-15T00:00:00Z" },
+    { notificacao_id: "n-velho-2", status: "falhou", created_at: "2026-12-14T00:00:00Z" },
   ];
   const consultas = (nome: string) => ({
     select: () => consultas(nome),
@@ -508,6 +543,41 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
   assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-novo", "n-velho-1"]);
 });
 
+Deno.test("notificacoesSemEnvio: falha recente nao volta na rodada seguinte", async () => {
+  // Producao (15/12/2026): o mesmo aviso falhava a cada 5 minutos e enchia a
+  // fila; falha de canal nao melhora em minutos, entao so repete depois de 1h.
+  const agora = Date.now();
+  const notificacoes = [
+    { id: "n-recente", user_id: "perfil-1", title: "a", message: null, created_at: "2026-12-15" },
+    { id: "n-antiga", user_id: "perfil-1", title: "b", message: null, created_at: "2026-12-14" },
+  ];
+  const jaTentadas = [
+    {
+      notificacao_id: "n-recente",
+      status: "falhou",
+      created_at: new Date(agora - 5 * 60_000).toISOString(),
+    },
+    {
+      notificacao_id: "n-antiga",
+      status: "falhou",
+      created_at: new Date(agora - 90 * 60_000).toISOString(),
+    },
+  ];
+  const consultas = (nome: string) => ({
+    select: () => consultas(nome),
+    gte: () => consultas(nome),
+    in: () => Promise.resolve({ data: jaTentadas, error: null }),
+    order: () => consultas(nome),
+    limit: () => Promise.resolve({
+      data: nome === "notifications" ? notificacoes : jaTentadas,
+      error: null,
+    }),
+  });
+  const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
+  const pendentes = await repo.notificacoesSemEnvio(5);
+  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-antiga"]);
+});
+
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
   Deno.env.delete("ZAPP_MENSAGENS_CRON_SECRET");
   Deno.env.delete("INTERNAL_FUNCTION_SECRET");
@@ -518,7 +588,6 @@ Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tud
 });
 
 Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({
     perfis: [perfilSemTelefone],
     grupoDoColaborador: grupoAtivo,

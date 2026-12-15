@@ -3,5 +3,6 @@
   "_quando_adicionar": "Ao abrir PR com CREATE TABLE nova (DDL de producao, regra 8) cujo merge ainda depende de autorizacao do dono. A tabela entra aqui para o CI medir o resto do drift, e sai na mesma PR que aplica a migration.",
   "_formato": "chave = schema.tabela (minusculo, como no catalogo); valor = motivo legivel + referencia da branch/PR",
   "tabelas": {
+    "public.colaboradores_sem_conta": "PR #924: colaborador do DP sem conta no Task Gifts. Sair da lista na PR que aplicar 20261297000000."
   }
 }
