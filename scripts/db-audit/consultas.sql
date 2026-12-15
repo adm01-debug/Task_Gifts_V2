@@ -441,3 +441,17 @@ SELECT
   (SELECT string_agg(column_name, ' ' ORDER BY ordinal_position)
      FROM information_schema.columns
      WHERE table_schema = 'public' AND table_name = 'profiles') AS colunas_de_profiles;
+
+-- nome: respostas_http_recentes
+-- `net._http_response` guarda o corpo devolvido por cada chamada de `net.http_post`. Agrupar por
+-- codigo na ultima hora mostra a diferenca entre "o job rodou" e "o job foi recusado": 401 aqui e'
+-- o job batendo na edge com um segredo que a funcao nao aceita (ou sem o header).
+SELECT status_code,
+  count(*) AS total,
+  min(created) AS primeira,
+  max(created) AS ultima,
+  left(coalesce(max(content::text), ''), 160) AS exemplo_de_corpo
+FROM net._http_response
+WHERE created > now() - interval '1 hour'
+GROUP BY status_code
+ORDER BY status_code;
