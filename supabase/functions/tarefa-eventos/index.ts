@@ -85,7 +85,7 @@ export function autorizaSegredo(req: Request, segredo: string | undefined): bool
   if (enviado.length !== segredo.length) return false;
   let diferente = 0;
   for (let i = 0; i < segredo.length; i++) {
-    diferente |= segredo.charCodeAt(i) ^ segredo[i].charCodeAt(i);
+    diferente |= enviado.charCodeAt(i) ^ segredo.charCodeAt(i);
   }
   return diferente === 0;
 }

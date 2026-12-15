@@ -113,12 +113,16 @@ Deno.test("sessao sem papel de gestor responde 403", async () => {
 });
 
 Deno.test("segredo errado nao autoriza", () => {
-  assertEquals(autorizaSegredo(post({}, { "x-internal-secret": "" }), SEGREDO), false);
-  assertEquals(autorizaSegredo(post({}, {}), SEGREDO), false);
-  assertEquals(autorizaSegredo(post({}, { "x-internal-secret": SEGREDO }), SEGREDO), true);
-  assertEquals(autorizaSegredo(post({}, { "x-internal-secret": "" }), undefined), false);
+  const casos: Array<[Record<string, string>, string | undefined, boolean]> = [
+    [{ "x-internal-secret": "outro" }, SEGREDO, false],
+    [{}, SEGREDO, false],
+    [{ "x-internal-secret": SEGREDO }, SEGREDO, true],
+    [{ "x-internal-secret": "" }, undefined, false],
+  ];
+  for (const [headers, segredo, esperado] of casos) {
+    assertEquals(autorizaSegredo(post({}, headers), segredo), esperado, JSON.stringify({ headers, segredo }));
+  }
 });
-
 Deno.test("statusDaConclusao respeita o resultado declarado", () => {
   assertEquals(statusDaConclusao({ outcome: "rework" }), "rework");
   assertEquals(statusDaConclusao({ outcome: "qualquer" }), "on_time");
