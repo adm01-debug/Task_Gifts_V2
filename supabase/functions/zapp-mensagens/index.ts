@@ -44,6 +44,16 @@ const ZAPP_ENVIO_PADRAO =
   "https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/external-send-message";
 /** Projeto do Zapp que representa a Promo Brindes (`parseProject` do Zapp). */
 const ZAPP_PROJETO = "promo_gifts";
+
+/**
+ * Projeto do Zapp usado no envio. Sai no momento da chamada, nao no import: com
+ * `ZAPP_PROJETO` fixo, um projeto novo no Zapp so era alcancado redeployando a
+ * edge — e a credencial por sistema (`external_project_keys`) esta amarrada ao
+ * slug do projeto, entao slug errado volta 401 mesmo com a chave certa.
+ */
+function projetoConfigurado(): string {
+  return (Deno.env.get("ZAPP_PROJETO") ?? "").trim() || ZAPP_PROJETO;
+}
 const LIMITE_NOTIFICACOES = 25;
 /**
  * Janela de avisos que o cron enxerga. Sem ela, as 25 notificacoes mais
@@ -202,7 +212,7 @@ function chamarEnvio(
   return deps.fetcher(deps.envioUrl, {
     method: "POST",
     headers,
-    body: JSON.stringify({ project: deps.envioProjeto ?? ZAPP_PROJETO, ...corpo }),
+    body: JSON.stringify({ project: deps.envioProjeto ?? projetoConfigurado(), ...corpo }),
   });
 }
 
@@ -550,7 +560,7 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
       ok: true,
       conexao: "conectada",
       provedor: "zapp",
-      projeto: deps.envioProjeto ?? ZAPP_PROJETO,
+      projeto: deps.envioProjeto ?? projetoConfigurado(),
       colaboradores,
       grupos,
       // Sem grupo de trabalho cadastrado nenhum aviso de departamento sai: o
@@ -875,7 +885,7 @@ function depsDoAmbiente(): ZappDeps {
     // Projeto do Task Gifts no Zapp: os grupos e colaboradores ficam sob este
     // slug. Antes o envio mandava "promo" fixo e o Zapp nao conhece esse projeto,
     // entao nenhum destino era resolvido (400 medido em 2026-12-15).
-    envioProjeto: Deno.env.get("ZAPP_PROJETO") ?? ZAPP_PROJETO,
+    envioProjeto: Deno.env.get("ZAPP_PROJETO")?.trim() || ZAPP_PROJETO,
   };
 }
 
