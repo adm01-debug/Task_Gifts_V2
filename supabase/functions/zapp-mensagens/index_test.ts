@@ -376,6 +376,32 @@ Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", as
   assertEquals(enviado.project, "promo_gifts");
 });
 
+Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas credenciais", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  await enviarMensagem(
+    {
+      ...depsCom(repo, (url, init) => {
+        registro.chamadas.push({ url, init });
+        return Promise.resolve(aceito());
+      }, "segredo-externo-de-teste-1234", "service-role-do-zapp"),
+      envioProjeto: "promo_champions",
+    },
+    {
+      canal: "contato",
+      texto: "aviso",
+      usuarioId: perfilComTelefone.id,
+      solicitanteId: null,
+    },
+  );
+  const chamada = registro.chamadas[0];
+  const corpo = JSON.parse(String(chamada.init.body));
+  const headers = chamada.init.headers as Record<string, string>;
+  assertEquals(corpo.project, "promo_champions");
+  assertEquals(headers["Authorization"], "Bearer service-role-do-zapp");
+  assertEquals(headers["x-cron-secret"], "segredo-externo-de-teste-1234");
+});
+
 Deno.test("salvarGrupoNoZapp: grava no Zapp antes de espelhar aqui", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ registro });
