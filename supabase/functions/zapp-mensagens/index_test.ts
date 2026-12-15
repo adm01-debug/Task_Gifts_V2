@@ -1,5 +1,6 @@
 import { assertEquals } from "jsr:@std/assert@1";
 import {
+  criarRepositorio,
   diagnosticar,
   enviarMensagem,
   notificarPendentes,
@@ -441,6 +442,33 @@ Deno.test("verificarSecretInterno: recusa valor errado, vazio ou sem header", ()
     false,
   );
   assertEquals(verificarSecretInterno(new Request("http://x")), false);
+});
+
+Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos em falhou", async () => {
+  // Producao (15/12/2026): 25 avisos em `falhou` ocupavam todas as rodadas do
+  // cron, e o aviso novo nunca chegava a ser tentado.
+  const notificacoes = [
+    { id: "n-velho-1", user_id: "perfil-1", title: "a", message: null, created_at: "2026-12-15" },
+    { id: "n-velho-2", user_id: "perfil-1", title: "b", message: null, created_at: "2026-12-14" },
+    { id: "n-novo", user_id: "perfil-1", title: "c", message: null, created_at: "2026-12-13" },
+  ];
+  const jaTentadas = [
+    { notificacao_id: "n-velho-1", status: "falhou" },
+    { notificacao_id: "n-velho-2", status: "falhou" },
+  ];
+  const consultas = (nome: string) => ({
+    select: () => consultas(nome),
+    gte: () => consultas(nome),
+    in: () => Promise.resolve({ data: jaTentadas, error: null }),
+    order: () => consultas(nome),
+    limit: () => Promise.resolve({
+      data: nome === "notifications" ? notificacoes : jaTentadas,
+      error: null,
+    }),
+  });
+  const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
+  const pendentes = await repo.notificacoesSemEnvio(2);
+  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-novo", "n-velho-1"]);
 });
 
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
