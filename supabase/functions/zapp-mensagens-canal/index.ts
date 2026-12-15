@@ -363,11 +363,22 @@ async function handleRequest(req: Request): Promise<Response> {
   });
   // Identidade do sistema chamador: chave propria por sistema no cadastro do
   // canal. Sem chave cadastrada nao existe caminho: fail closed em 503.
+  // Identidade do sistema chamador. O caminho principal e o cadastro por
+  // sistema (`external_project_keys`, chave propria em `x-cron-secret`); a
+  // chave compartilhada `EXTERNAL_SEND_SECRET` continua valida como legado
+  // enquanto o cadastro nao tiver chave para o projeto. Antes desta correcao a
+  // edge respondia 503 para TODO chamador em producao porque o cadastro nunca
+  // foi aplicado no banco do Zapp (medido em 2026-12-15).
+  let identity = null as SystemIdentity | null;
   const chaves = await loadProjectKeys(supabase);
-  if (chaves.length === 0) {
-    return errorResponse("canal nao configurado: nenhuma chave de sistema cadastrada", 503, req);
+  if (chaves.length > 0) identity = await identifySystem(req, chaves);
+  if (identity === null && authorize(req).ok) {
+    const projetoLegado = asString((raw as Record<string, unknown>).project, 40);
+    if (projetoLegado === null) {
+      return errorResponse("informe o projeto", 400, req);
+    }
+    identity = { project: projetoLegado, legacy: true };
   }
-  const identity = await identifySystem(req, chaves);
   if (identity === null) {
     // Chave ausente ou errada: o log e o unico rastro possivel dessa chamada.
     console.warn("[external-send-message] chave de sistema recusada (401)");
