@@ -386,6 +386,75 @@ const FIXTURES: Record<string, ContractFixtures> = {
     notObject: [{ nome: "string", payload: "enviar", field: "(body)", code: "invalid_type" }],
   },
 
+  "tarefa-eventos": {
+    valid: [
+      {
+        nome: "tarefa criada pelo kit (abre a pontuacao)",
+        payload: {
+          event: "tarefa.criada",
+          system: "promo_tarefas",
+          task_id: "T-1",
+          title: "Relatorio semanal",
+          assignee_email: "ana@promo.com",
+          deadline_at: "2026-12-20T18:00:00Z",
+          xp_reward: 100,
+          coin_reward: 40,
+        },
+      },
+      {
+        nome: "tarefa concluida no prazo",
+        payload: { event: "tarefa.concluida", system: "promo_tarefas", task_id: "T-1", outcome: "on_time" },
+      },
+      { nome: "tarefa reaberta", payload: { event: "tarefa.reaberta", system: "promo_tarefas", task_id: "T-1" } },
+      { nome: "tarefa cancelada", payload: { event: "tarefa.cancelada", system: "promo_tarefas", task_id: "T-2" } },
+      { nome: "aviso de atraso", payload: { event: "tarefa.atrasada", system: "promo_tarefas", task_id: "T-3" } },
+    ],
+    missing: [
+      { nome: "sem evento", payload: { system: "promo_tarefas", task_id: "T-1" }, field: "event", code: "invalid_type" },
+    ],
+    wrongType: [
+      {
+        nome: "evento fora do enum",
+        payload: { event: "tarefa.comentada", system: "promo_tarefas", task_id: "T-1" },
+        field: "event",
+        code: "invalid_enum_value",
+      },
+      {
+        nome: "resultado fora do enum",
+        payload: { event: "tarefa.concluida", system: "s", task_id: "T-1", outcome: "talvez" },
+        field: "outcome",
+        code: "invalid_enum_value",
+      },
+      {
+        nome: "email invalido",
+        payload: { event: "tarefa.criada", system: "s", task_id: "T-1", title: "x", assignee_email: "ana" },
+        field: "assignee_email",
+        code: "invalid_string",
+      },
+      {
+        nome: "campo desconhecido",
+        payload: { event: "tarefa.concluida", system: "s", task_id: "T-1", bitrix_id: 9 },
+        field: "(body)",
+        code: "unrecognized_keys",
+      },
+    ],
+    empty: [
+      {
+        nome: "sistema vazio",
+        payload: { event: "tarefa.concluida", system: "   ", task_id: "T-1" },
+        field: "system",
+        code: "too_small",
+      },
+      {
+        nome: "task_id vazio",
+        payload: { event: "tarefa.concluida", system: "s", task_id: "" },
+        field: "task_id",
+        code: "too_small",
+      },
+    ],
+    notObject: [{ nome: "string", payload: "tarefa.concluida", field: "(body)", code: "invalid_type" }],
+  },
+
   "webhook-dispatcher": webhookDispatchFixtures,  "webhook-ping": webhookDispatchFixtures,
 };
 
