@@ -3,21 +3,25 @@
  *
  * Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato
  * individual ou grupo de trabalho - saem pelo Zapp Web V2. Nao existe caminho
- * alternativo: a API de integracao do Zapp (`integration-messages`,
- * POST /messages/send-text e GET /health) e o unico destino.
+ * alternativo: a porta unica de envio do ecossistema e a edge
+ * `external-send-message` do Zapp (`tnnnlkbymytvtqngbbqh`), autenticada por
+ * `x-cron-secret`. Ela e a dona dos grupos (`external_groups`) e dos
+ * colaboradores (`external_collaborators`) do projeto `promo_gifts`.
  *
- * O front nunca fala com o Zapp: a chave de integracao fica em secret desta
- * edge. A edge resolve o destino (JID do grupo cadastrado, ou telefone do
- * colaborador), registra o pedido em `zapp_mensagens` e devolve o resultado -
- * sem esse registro o "enviou e nao chegou" fica invisivel.
+ * O front nunca fala com o Zapp: o segredo fica em secret desta edge. A edge
+ * resolve o destino (telefone do colaborador, ou `group_key` do grupo), registra
+ * o pedido em `zapp_mensagens` e devolve o resultado - sem esse registro o
+ * "enviou e nao chegou" fica invisivel.
  *
  * Acoes:
  *   enviar              - envio avulso pelo painel (admin/gestor)
- *   diagnosticar        - prova que o Zapp responde (GET /health)
+ *   diagnosticar        - prova credencial e catalogo do Zapp (`action: list`)
+ *   grupo_salvar        - grava o grupo no Zapp (`upsert_group`) e espelha aqui
+ *   grupo_excluir       - desativa o grupo no Zapp e remove o espelho local
  *   notificar_pendentes - varre `notifications` sem envio e avisa por WhatsApp;
  *                         roda por cron com o secret interno
  *
- * Sem `ZAPP_INTEGRATION_API_KEY` a edge responde 503 e registra
+ * Sem `EXTERNAL_SEND_SECRET`/`ZAPP_ENVIO_URL` a edge responde 503 e registra
  * `zapp_indisponivel` - nunca finge sucesso.
  */
 
@@ -34,8 +38,11 @@ import {
   type CanalZapp,
 } from "../_shared/zapp-mensagens.ts";
 
-/** Endpoint publico do Zapp Web V2 (projeto tnnnlkbymytvtqngbbqh). */
-const ZAPP_API_PADRAO = "https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1";
+/** Porta unica de envio do ecossistema (edge `external-send-message` do Zapp). */
+const ZAPP_ENVIO_PADRAO =
+  "https://tnnnlkbymytvtqngbbqh.supabase.co/functions/v1/external-send-message";
+/** Projeto do Zapp que representa a Promo Brindes (`parseProject` do Zapp). */
+const ZAPP_PROJETO = "promo_gifts";
 const LIMITE_NOTIFICACOES = 25;
 
 export interface Perfil {
@@ -43,11 +50,14 @@ export interface Perfil {
   user_id: string;
   display_name: string | null;
   phone: string | null;
+  email: string | null;
 }
 
 export interface Grupo {
   id: string;
   nome: string;
+  /** Chave do grupo no Zapp (`external_groups.group_key`): e o destino real. */
+  group_key: string;
   jid: string;
   ativo: boolean;
   departamento_id: string | null;
@@ -91,13 +101,25 @@ export interface Repositorio {
   ) => Promise<void>;
   notificacoesSemEnvio: (limite: number) => Promise<NotificacaoPendente[]>;
   papeisDoUsuario: (userId: string) => Promise<string[]>;
+  salvarGrupo: (grupo: {
+    id: string | null;
+    nome: string;
+    group_key: string;
+    jid: string;
+    departamento_id: string | null;
+    ativo: boolean;
+    observacao: string | null;
+  }) => Promise<ResultadoGrupo>;
+  excluirGrupo: (id: string) => Promise<void>;
 }
 
 export interface ZappDeps {
   repo: Repositorio;
   fetcher: (url: string, init: RequestInit) => Promise<Response>;
-  zappUrl: string;
-  zappKey: string | null;
+  /** URL completa de `external-send-message` no Zapp. */
+  envioUrl: string;
+  /** `EXTERNAL_SEND_SECRET` do Zapp (header `x-cron-secret`). */
+  envioSecret: string | null;
 }
 
 export interface PedidoEnvio {
@@ -127,26 +149,37 @@ function json(body: unknown, status = 200): Response {
 /** Traduz a resposta do Zapp sem repassar corpo cru (nao vaza destino nem chave). */
 function erroDoZapp(status: number): string {
   if (status === 401) return "Credencial da integracao do Zapp recusada.";
-  if (status === 404) return "Destino sem WhatsApp ou rota do Zapp inexistente.";
-  if (status === 410) return "Mensagem vencida antes da entrega.";
+  if (status === 403) return "Integracao do Zapp sem permissao para este projeto.";
+  if (status === 404) return "Porta de envio do Zapp inexistente.";
   if (status === 429) return "Zapp limitou o envio; tentar novamente em instantes.";
-  if (status === 503) return "Conexao do WhatsApp no Zapp esta desconectada.";
+  if (status === 503) return "Canal do Zapp nao configurado ou WhatsApp desconectado.";
   if (status >= 500) return "Zapp recusou o envio.";
   return `Zapp respondeu ${status}.`;
 }
 
-async function chamarZapp(
+/**
+ * Chama `external-send-message` com o corpo da acao. A porta fala JSON e exige
+ * `x-cron-secret`; nao aceita autorizacao por sessao de usuario.
+ */
+async function chamarEnvio(
   deps: ZappDeps,
-  caminho: string,
-  init: RequestInit,
+  corpo: Record<string, unknown>,
 ): Promise<Response> {
-  return await deps.fetcher(`${deps.zappUrl}${caminho}`, {
-    ...init,
+  return await deps.fetcher(deps.envioUrl, {
+    method: "POST",
     headers: {
       "Content-Type": "application/json",
-      ...(init.headers ?? {}),
+      "x-cron-secret": deps.envioSecret ?? "",
     },
+    body: JSON.stringify({ project: ZAPP_PROJETO, ...corpo }),
   });
+}
+
+/** Status por destinatario devolvido por `external-send-message`. */
+interface ResultadoDestino {
+  ref?: string;
+  status?: string;
+  error_code?: string | null;
 }
 
 /**
@@ -173,6 +206,8 @@ export async function enviarMensagem(
     };
   }
 
+  let chaveGrupo: string | null = null;
+
   if (pedido.canal === "grupo") {
     grupo = pedido.grupoId ? await deps.repo.grupoPorId(pedido.grupoId) : null;
     if (!grupo || !grupo.ativo) {
@@ -184,15 +219,16 @@ export async function enviarMensagem(
       };
     }
     const resolvido = resolverDestino("grupo", grupo.jid);
-    if (!resolvido) {
+    if (!resolvido || !grupo.group_key) {
       return {
         status: "falhou",
         mensagemId: null,
         destino: null,
-        erro: "O JID cadastrado para o grupo nao e valido.",
+        erro: "O endereco cadastrado para o grupo nao e valido.",
       };
     }
     destinoFinal = resolvido.destino;
+    chaveGrupo = grupo.group_key;
     destinoNome = grupo.nome;
   } else {
     perfil = pedido.usuarioId
@@ -211,9 +247,15 @@ export async function enviarMensagem(
       "contato",
       perfil.phone ?? pedido.destinoBruto,
     );
-    if (!telefone) {
-      // Sem telefone o colaborador nao recebe: registrar e mostrar no painel em
-      // vez de falhar em silencio.
+    // Sem telefone o Zapp ainda pode entregar pelo e-mail cadastrado em
+    // `external_collaborators`; so quando nao ha nenhum dos dois o colaborador
+    // fica marcado como sem destino, em vez de falhar em silencio.
+    const email = perfil.email?.trim().toLowerCase() ?? null;
+    if (telefone) {
+      destinoFinal = telefone.destino;
+    } else if (email && email.includes("@")) {
+      destinoFinal = email;
+    } else {
       await deps.repo.registrarMensagem({
         canal: "contato",
         destino: "-",
@@ -224,16 +266,15 @@ export async function enviarMensagem(
         solicitante_id: pedido.solicitanteId ?? null,
         notificacao_id: pedido.notificacaoId ?? null,
         status: "sem_destino",
-        erro: "Colaborador sem telefone valido cadastrado.",
+        erro: "Colaborador sem telefone nem e-mail cadastrado.",
       }).catch(() => null);
       return {
         status: "sem_destino",
         mensagemId: null,
         destino: null,
-        erro: "Colaborador sem telefone valido cadastrado.",
+        erro: "Colaborador sem telefone nem e-mail cadastrado.",
       };
     }
-    destinoFinal = telefone.destino;
   }
 
   const mensagemId = await deps.repo.registrarMensagem({
@@ -248,11 +289,11 @@ export async function enviarMensagem(
     status: "pendente",
   });
 
-  if (!deps.zappKey) {
+  if (!deps.envioSecret) {
     if (mensagemId) {
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "zapp_indisponivel",
-        erro: "ZAPP_INTEGRATION_API_KEY ausente nesta edge.",
+        erro: "EXTERNAL_SEND_SECRET ausente nesta edge.",
       }).catch(() => null);
     }
     return {
@@ -264,11 +305,21 @@ export async function enviarMensagem(
   }
 
   try {
-    const resposta = await chamarZapp(deps, "/messages/send-text", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${deps.zappKey}` },
-      body: JSON.stringify({ number: destinoFinal, text: texto }),
-    });
+    const destino = destinoFinal as string;
+    const corpo: Record<string, unknown> = {
+      action: "send",
+      audience: pedido.canal === "grupo" ? "group" : "collaborator",
+      text: texto,
+      // Idempotencia no Zapp: o mesmo pedido nao vira duas mensagens.
+      request_id: mensagemId ?? crypto.randomUUID(),
+    };
+    if (pedido.canal === "grupo") {
+      corpo.group_keys = [chaveGrupo];
+    } else {
+      corpo.recipients = [destino.includes("@") ? { email: destino } : { phone: destino }];
+    }
+
+    const resposta = await chamarEnvio(deps, corpo);
     if (!resposta.ok) {
       const erro = erroDoZapp(resposta.status);
       if (mensagemId) {
@@ -277,14 +328,35 @@ export async function enviarMensagem(
       }
       return { status: "falhou", mensagemId, destino: destinoFinal, erro };
     }
-    const corpo = await resposta.json().catch(() => ({})) as {
-      message_id?: string;
+
+    const body = await resposta.json().catch(() => ({})) as {
+      results?: ResultadoDestino[];
+      delivered?: number;
     };
+    const linha = Array.isArray(body?.results) ? body.results[0] : undefined;
+    const aceito = linha?.status === "sent" || linha?.status === "duplicate";
+    if (!aceito) {
+      const motivo = linha?.error_code
+        ? `Zapp recusou o envio (${linha.error_code}).`
+        : "Zapp nao entregou a mensagem para este destino.";
+      if (mensagemId) {
+        await deps.repo.atualizarMensagem(mensagemId, {
+          status: "falhou",
+          erro: motivo.slice(0, 300),
+        }).catch(() => null);
+      }
+      return {
+        status: "falhou",
+        mensagemId,
+        destino: destinoFinal,
+        erro: motivo,
+      };
+    }
     if (mensagemId) {
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "enviado",
         erro: null,
-        id_externo: corpo?.message_id ?? null,
+        id_externo: typeof linha?.ref === "string" ? linha.ref : null,
       }).catch(() => null);
     }
     return {
@@ -337,28 +409,20 @@ export async function notificarPendentes(
 }
 
 export async function diagnosticar(deps: ZappDeps): Promise<Response> {
-  if (!deps.zappKey) {
+  if (!deps.envioSecret) {
     return json(
       {
         ok: false,
-        motivo: "ZAPP_INTEGRATION_API_KEY ausente nesta edge.",
+        motivo: "EXTERNAL_SEND_SECRET ausente nesta edge.",
         conexao: "desconhecida",
       },
       200,
     );
   }
   try {
-    const resposta = await chamarZapp(deps, "/health", {
-      method: "GET",
-      headers: { Authorization: `Bearer ${deps.zappKey}` },
-    });
-    if (resposta.status === 401) {
-      return json({
-        ok: false,
-        motivo: erroDoZapp(401),
-        conexao: "desconhecida",
-      });
-    }
+    // `action: list` prova credencial e catalogo na mesma chamada: se o segredo
+    // estiver errado o Zapp devolve 401 antes de responder qualquer destino.
+    const resposta = await chamarEnvio(deps, { action: "list" });
     if (!resposta.ok) {
       return json({
         ok: false,
@@ -367,13 +431,19 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
       });
     }
     const corpo = await resposta.json().catch(() => ({})) as {
-      connection?: string;
-      provider?: string;
+      collaborators?: unknown[];
+      groups?: unknown[];
     };
+    const colaboradores = Array.isArray(corpo?.collaborators)
+      ? corpo.collaborators.length
+      : 0;
+    const grupos = Array.isArray(corpo?.groups) ? corpo.groups.length : 0;
     return json({
       ok: true,
-      conexao: corpo?.connection ?? "desconhecida",
-      provedor: corpo?.provider ?? "evolution",
+      conexao: "conectada",
+      provedor: "zapp",
+      colaboradores,
+      grupos,
     });
   } catch (erro) {
     return json({
@@ -383,6 +453,107 @@ export async function diagnosticar(deps: ZappDeps): Promise<Response> {
         : "Falha de rede.",
       conexao: "desconhecida",
     });
+  }
+}
+
+export interface GrupoParaSalvar {
+  id?: string | null;
+  nome: string;
+  groupKey: string;
+  jid: string;
+  departamentoId?: string | null;
+  ativo?: boolean;
+  observacao?: string | null;
+}
+
+export interface ResultadoGrupo {
+  ok: boolean;
+  id: string | null;
+  erro: string | null;
+}
+
+/**
+ * Grupo de trabalho vive no Zapp (`external_groups`): gravar so aqui deixaria
+ * a tela mostrando um grupo que o envio nao conhece. Grava la primeiro e so
+ * entao espelha aqui, para o painel nunca apontar para um grupo inexistente.
+ */
+export async function salvarGrupoNoZapp(
+  deps: ZappDeps,
+  grupo: GrupoParaSalvar,
+): Promise<ResultadoGrupo> {
+  const nome = grupo.nome.trim();
+  if (nome.length < 2) {
+    return { ok: false, id: null, erro: "Nome do grupo muito curto." };
+  }
+  if (!grupo.groupKey.trim()) {
+    return { ok: false, id: null, erro: "Chave do grupo no Zapp obrigatoria." };
+  }
+  if (!/^[0-9]{10,25}(-[0-9]{1,25})?@g\.us$/.test(grupo.jid.trim())) {
+    return { ok: false, id: null, erro: "O JID do grupo deve terminar em @g.us." };
+  }
+  if (!deps.envioSecret) {
+    return { ok: false, id: null, erro: "Integracao com o Zapp sem credencial." };
+  }
+  try {
+    const resposta = await chamarEnvio(deps, {
+      action: "upsert_group",
+      group_key: grupo.groupKey.trim(),
+      display_name: nome,
+      wa_jid: grupo.jid.trim(),
+      active: grupo.ativo !== false,
+    });
+    if (!resposta.ok) {
+      return { ok: false, id: null, erro: erroDoZapp(resposta.status) };
+    }
+    return await deps.repo.salvarGrupo({
+      id: grupo.id ?? null,
+      nome,
+      group_key: grupo.groupKey.trim(),
+      jid: grupo.jid.trim(),
+      departamento_id: grupo.departamentoId ?? null,
+      ativo: grupo.ativo !== false,
+      observacao: grupo.observacao ?? null,
+    });
+  } catch (erro) {
+    return {
+      ok: false,
+      id: null,
+      erro: erro instanceof Error ? erro.message.slice(0, 200) : "Falha de rede.",
+    };
+  }
+}
+
+/** Desativa no Zapp e remove o espelho: grupo fora do Zapp nao recebe nada. */
+export async function excluirGrupoNoZapp(
+  deps: ZappDeps,
+  grupoId: string,
+): Promise<ResultadoGrupo> {
+  const grupo = await deps.repo.grupoPorId(grupoId);
+  if (!grupo) {
+    return { ok: false, id: null, erro: "Grupo inexistente." };
+  }
+  if (!deps.envioSecret) {
+    return { ok: false, id: null, erro: "Integracao com o Zapp sem credencial." };
+  }
+  try {
+    const resposta = await chamarEnvio(deps, {
+      action: "upsert_group",
+      group_key: grupo.group_key,
+      display_name: grupo.nome,
+      wa_jid: grupo.jid,
+      active: false,
+    });
+    if (!resposta.ok) {
+      return { ok: false, id: null, erro: erroDoZapp(resposta.status) };
+    }
+    await deps.repo.excluirGrupo(grupoId);
+    return { ok: true, id: grupoId, erro: null };
+  } catch (erro) {
+    return {
+      ok: false,
+      id: null,
+      erro: erro instanceof Error ? erro.message.slice(0, 200) : "Falha de rede.",
+    };
   }
 }
 // ---------------------------------------------------------------------------
@@ -404,6 +575,7 @@ interface ConsultaDb extends PromiseLike<ResultadoDb> {
   in: (coluna: string, valores: readonly string[]) => ConsultaDb;
   order: (coluna: string, opcoes?: { ascending?: boolean }) => ConsultaDb;
   limit: (quantidade: number) => ConsultaDb;
+  select: (colunas: string) => ConsultaDb;
   maybeSingle: () => ResultadoDb;
   single: () => ResultadoDb;
 }
@@ -411,7 +583,14 @@ interface ConsultaDb extends PromiseLike<ResultadoDb> {
 interface TabelaDb {
   select: (colunas: string) => ConsultaDb;
   insert: (valores: unknown) => { select: (colunas: string) => ConsultaDb };
-  update: (valores: unknown) => { eq: (coluna: string, valor: unknown) => ConsultaDb };
+  upsert: (
+    valores: unknown,
+    opcoes?: { onConflict?: string },
+  ) => { select: (colunas: string) => ConsultaDb };
+  update: (
+    valores: unknown,
+  ) => { eq: (coluna: string, valor: unknown) => ConsultaDb };
+  delete: () => { eq: (coluna: string, valor: unknown) => PromiseLike<ResultadoDb> };
 }
 
 interface DbClient {
@@ -423,25 +602,25 @@ export function criarRepositorio(entrada: unknown): Repositorio {
   return {
     async perfilPorId(id) {
       const { data } = await client.from("profiles")
-        .select("id, user_id, display_name, phone")
+        .select("id, user_id, display_name, phone, email")
         .eq("id", id).maybeSingle();
       return (data as Perfil | null) ?? null;
     },
     async perfilPorUsuario(userId) {
       const { data } = await client.from("profiles")
-        .select("id, user_id, display_name, phone")
+        .select("id, user_id, display_name, phone, email")
         .eq("user_id", userId).maybeSingle();
       return (data as Perfil | null) ?? null;
     },
     async grupoPorId(id) {
       const { data } = await client.from("zapp_grupos_trabalho")
-        .select("id, nome, jid, ativo, departamento_id")
+        .select("id, nome, group_key, jid, ativo, departamento_id")
         .eq("id", id).maybeSingle();
       return (data as Grupo | null) ?? null;
     },
     async gruposAtivos() {
       const { data } = await client.from("zapp_grupos_trabalho")
-        .select("id, nome, jid, ativo, departamento_id")
+        .select("id, nome, group_key, jid, ativo, departamento_id")
         .eq("ativo", true).order("nome");
       return (data ?? []) as Grupo[];
     },
@@ -482,6 +661,29 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const linhas = (data ?? []) as { role: string }[];
       return linhas.map((linha): string => String(linha.role));
     },
+    async salvarGrupo(grupo) {
+      const campos = {
+        nome: grupo.nome,
+        group_key: grupo.group_key,
+        jid: grupo.jid,
+        departamento_id: grupo.departamento_id,
+        ativo: grupo.ativo,
+        observacao: grupo.observacao,
+        updated_at: new Date().toISOString(),
+      };
+      const { data, error } = grupo.id
+        ? await client.from("zapp_grupos_trabalho").update(campos)
+          .eq("id", grupo.id).select("id").single()
+        : await client.from("zapp_grupos_trabalho").insert(campos)
+          .select("id").single();
+      if (error) {
+        return { ok: false, id: null, erro: "Nao foi possivel gravar o grupo." };
+      }
+      return { ok: true, id: String((data as { id: string }).id), erro: null };
+    },
+    async excluirGrupo(id) {
+      await client.from("zapp_grupos_trabalho").delete().eq("id", id);
+    },
   };
 }
 
@@ -494,8 +696,8 @@ function depsDoAmbiente(): ZappDeps {
   return {
     repo: criarRepositorio(client as unknown),
     fetcher: (url, init) => fetch(url, init),
-    zappUrl: (Deno.env.get("ZAPP_API_URL") ?? ZAPP_API_PADRAO).replace(/\/+$/, ""),
-    zappKey: Deno.env.get("ZAPP_INTEGRATION_API_KEY") ?? null,
+    envioUrl: Deno.env.get("ZAPP_ENVIO_URL") ?? ZAPP_ENVIO_PADRAO,
+    envioSecret: Deno.env.get("EXTERNAL_SEND_SECRET") ?? null,
   };
 }
 
@@ -569,6 +771,33 @@ if (import.meta.main) {
 
       if (acao === "diagnosticar") {
         return await diagnosticar(deps);
+      }
+
+      if (acao === "grupo_salvar" || acao === "grupo_excluir") {
+        // Grupo e destino de mensagem: so a administracao mexe.
+        if (!autorizado) {
+          return json({ erro: "Somente administracao altera grupos." }, 403);
+        }
+        if (acao === "grupo_excluir") {
+          const id = typeof corpo.grupo_id === "string" ? corpo.grupo_id : "";
+          if (!id) return json({ erro: "Informe o grupo." }, 400);
+          const resultado = await excluirGrupoNoZapp(deps, id);
+          return json(resultado, resultado.ok ? 200 : 502);
+        }
+        const resultado = await salvarGrupoNoZapp(deps, {
+          id: typeof corpo.grupo_id === "string" ? corpo.grupo_id : null,
+          nome: String(corpo.nome ?? ""),
+          groupKey: String(corpo.group_key ?? ""),
+          jid: String(corpo.jid ?? ""),
+          departamentoId: typeof corpo.departamento_id === "string"
+            ? corpo.departamento_id
+            : null,
+          ativo: corpo.ativo !== false,
+          observacao: typeof corpo.observacao === "string"
+            ? corpo.observacao
+            : null,
+        });
+        return json(resultado, resultado.ok ? 200 : 400);
       }
 
       if (acao === "enviar") {

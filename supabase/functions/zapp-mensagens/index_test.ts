@@ -1,5 +1,11 @@
 import { assertEquals } from "jsr:@std/assert@1";
-import { diagnosticar, enviarMensagem, notificarPendentes, verificarSecretInterno } from "./index.ts";
+import {
+  diagnosticar,
+  enviarMensagem,
+  notificarPendentes,
+  salvarGrupoNoZapp,
+  verificarSecretInterno,
+} from "./index.ts";
 import type {
   Grupo,
   LinhaLog,
@@ -13,6 +19,7 @@ interface Registro {
   linhas: LinhaLog[];
   atualizacoes: { id: string; patch: Record<string, unknown> }[];
   chamadas: { url: string; init: RequestInit }[];
+  gruposGravados: Record<string, unknown>[];
 }
 
 function stubRepo(opcoes: {
@@ -42,20 +49,35 @@ function stubRepo(opcoes: {
     notificacoesSemEnvio: (limite) =>
       Promise.resolve((opcoes.notificacoes ?? []).slice(0, limite)),
     papeisDoUsuario: () => Promise.resolve([]),
+    salvarGrupo: (grupo) => {
+      opcoes.registro?.gruposGravados.push({ ...grupo });
+      return Promise.resolve({ ok: true, id: grupo.id ?? "grupo-novo", erro: null });
+    },
+    excluirGrupo: () => Promise.resolve(),
   };
 }
+
+const ENVIO_URL = "https://zapp.test/functions/v1/external-send-message";
 
 function depsCom(
   repo: Repositorio,
   fetcher: (url: string, init: RequestInit) => Promise<Response>,
-  zappKey: string | null = "chave-de-teste",
+  envioSecret: string | null = "segredo-externo-de-teste-1234",
 ): ZappDeps {
-  return { repo, fetcher, zappUrl: "https://zapp.test/functions/v1", zappKey };
+  return { repo, fetcher, envioUrl: ENVIO_URL, envioSecret };
+}
+
+function aceito(ref = "ref-1"): Response {
+  return new Response(
+    JSON.stringify({ ok: true, delivered: 1, results: [{ ref, status: "sent" }] }),
+    { status: 200 },
+  );
 }
 
 const grupoAtivo: Grupo = {
   id: "grupo-1",
   nome: "Comercial",
+  group_key: "comercial",
   jid: "5511999999999-1600000000@g.us",
   ativo: true,
   departamento_id: null,
@@ -66,6 +88,7 @@ const perfilComTelefone: Perfil = {
   user_id: "auth-1",
   display_name: "Ana",
   phone: "(11) 91234-5678",
+  email: "ana@promo.test",
 };
 
 const perfilSemTelefone: Perfil = {
@@ -73,6 +96,15 @@ const perfilSemTelefone: Perfil = {
   user_id: "auth-2",
   display_name: "Bruno",
   phone: null,
+  email: null,
+};
+
+const perfilSoEmail: Perfil = {
+  id: "perfil-3",
+  user_id: "auth-3",
+  display_name: "Carla",
+  phone: null,
+  email: "Carla@Promo.Test",
 };
 
 Deno.test("enviarMensagem: grupo inativo nao chama o Zapp", async () => {
@@ -81,7 +113,7 @@ Deno.test("enviarMensagem: grupo inativo nao chama o Zapp", async () => {
   const resultado = await enviarMensagem(
     depsCom(repo, (url) => {
       chamadas.push(url);
-      return Promise.resolve(new Response("{}", { status: 202 }));
+      return Promise.resolve(aceito());
     }),
     { canal: "grupo", texto: "Bom dia", grupoId: "grupo-1" },
   );
@@ -89,63 +121,86 @@ Deno.test("enviarMensagem: grupo inativo nao chama o Zapp", async () => {
   assertEquals(chamadas.length, 0);
 });
 
-Deno.test("enviarMensagem: grupo envia no JID e marca enviado", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+Deno.test("enviarMensagem: grupo vai para a porta unica com group_keys", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ grupos: [grupoAtivo], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
       registro.chamadas.push({ url, init });
-      return Promise.resolve(
-        new Response(JSON.stringify({ message_id: "ZAP1" }), { status: 202 }),
-      );
+      return Promise.resolve(aceito("comercial"));
     }),
     { canal: "grupo", texto: "Bom dia, equipe", grupoId: "grupo-1" },
   );
   assertEquals(resultado.status, "enviado");
   assertEquals(registro.linhas[0].destino, "5511999999999-1600000000@g.us");
-  assertEquals(registro.chamadas[0].url, "https://zapp.test/functions/v1/messages/send-text");
+  assertEquals(registro.chamadas[0].url, ENVIO_URL);
+  const cabecalhos = registro.chamadas[0].init.headers as Record<string, string>;
+  assertEquals(cabecalhos["x-cron-secret"], "segredo-externo-de-teste-1234");
   const corpo = JSON.parse(String(registro.chamadas[0].init.body));
-  assertEquals(corpo.number, "5511999999999-1600000000@g.us");
+  assertEquals(corpo.project, "promo_gifts");
+  assertEquals(corpo.action, "send");
+  assertEquals(corpo.audience, "group");
+  assertEquals(corpo.group_keys, ["comercial"]);
+  assertEquals(corpo.request_id, "msg-1");
   assertEquals(registro.atualizacoes[0].patch.status, "enviado");
-  assertEquals(registro.atualizacoes[0].patch.id_externo, "ZAP1");
+  assertEquals(registro.atualizacoes[0].patch.id_externo, "comercial");
 });
 
-Deno.test("enviarMensagem: colaborador sem telefone vira sem_destino com registro", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+Deno.test("enviarMensagem: colaborador sem telefone nem e-mail vira sem_destino com registro", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilSemTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => {
       registro.chamadas.push({ url: "nao-deveria", init: {} });
-      return Promise.resolve(new Response("{}", { status: 202 }));
+      return Promise.resolve(aceito());
     }),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-2" },
   );
   assertEquals(resultado.status, "sem_destino");
   assertEquals(registro.linhas.length, 1);
+  assertEquals(registro.linhas[0].destino, "-");
   assertEquals(registro.chamadas.length, 0);
 });
 
 Deno.test("enviarMensagem: telefone mascarado do RH vira DDI + DDD + numero", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
       registro.chamadas.push({ url, init });
-      return Promise.resolve(new Response("{}", { status: 202 }));
+      return Promise.resolve(aceito());
     }),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
   );
   assertEquals(resultado.destino, "5511912345678");
   assertEquals(resultado.status, "enviado");
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "collaborator");
+  assertEquals(corpo.recipients, [{ phone: "5511912345678" }]);
 });
 
-Deno.test("enviarMensagem: sem chave do Zapp nao envia e registra zapp_indisponivel", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+Deno.test("enviarMensagem: sem telefone o Zapp entrega pelo e-mail do colaborador", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilSoEmail], registro });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
+  );
+  assertEquals(resultado.status, "enviado");
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.recipients, [{ email: "carla@promo.test" }]);
+});
+
+Deno.test("enviarMensagem: sem secret do Zapp nao envia e registra zapp_indisponivel", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => {
       registro.chamadas.push({ url: "nao-deveria", init: {} });
-      return Promise.resolve(new Response("{}", { status: 202 }));
+      return Promise.resolve(aceito());
     }, null),
     { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
   );
@@ -155,7 +210,7 @@ Deno.test("enviarMensagem: sem chave do Zapp nao envia e registra zapp_indisponi
 });
 
 Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => Promise.resolve(new Response("{}", { status: 401 }))),
@@ -166,12 +221,49 @@ Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async ()
   assertEquals(registro.atualizacoes[0].patch.status, "falhou");
 });
 
+Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error_code", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            ok: false,
+            results: [{ ref: "5511912345678", status: "failed", error_code: "not_on_whatsapp" }],
+          }),
+          { status: 200 },
+        ),
+      )),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.status, "falhou");
+  assertEquals(resultado.erro?.includes("not_on_whatsapp"), true);
+  assertEquals(registro.atualizacoes[0].patch.status, "falhou");
+});
+
+Deno.test("enviarMensagem: reenvio barrado pelo Zapp conta como enviado", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({ ok: true, results: [{ ref: "x", status: "duplicate" }] }),
+          { status: 200 },
+        ),
+      )),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.status, "enviado");
+});
+
 Deno.test("enviarMensagem: texto vazio nao toca no banco nem no Zapp", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(depsCom(repo, () => {
     registro.chamadas.push({ url: "nao-deveria", init: {} });
-    return Promise.resolve(new Response("{}", { status: 202 }));
+    return Promise.resolve(aceito());
   }), { canal: "contato", texto: "   ", usuarioId: "perfil-1" });
   assertEquals(resultado.status, "falhou");
   assertEquals(registro.linhas.length, 0);
@@ -179,7 +271,7 @@ Deno.test("enviarMensagem: texto vazio nao toca no banco nem no Zapp", async () 
 });
 
 Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({
     perfis: [perfilComTelefone, perfilSemTelefone],
     registro,
@@ -191,7 +283,7 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
   const resumo = await notificarPendentes(
     depsCom(repo, (_url, init) => {
       registro.chamadas.push({ url: _url, init });
-      return Promise.resolve(new Response("{}", { status: 202 }));
+      return Promise.resolve(aceito());
     }),
   );
   assertEquals(resumo.tentadas, 2);
@@ -202,30 +294,100 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
   assertEquals(registro.linhas.some((l) => l.notificacao_id === "n-1"), true);
 });
 
-Deno.test("diagnosticar: sem chave responde ok=false sem chamar o Zapp", async () => {
+Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async () => {
   const repo = stubRepo({});
+  let chamou = false;
   const resposta = await diagnosticar(
-    depsCom(repo, () => Promise.resolve(new Response("{}", { status: 200 })), null),
+    depsCom(repo, () => {
+      chamou = true;
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    }, null),
   );
   const corpo = await resposta.json();
   assertEquals(corpo.ok, false);
   assertEquals(corpo.conexao, "desconhecida");
+  assertEquals(chamou, false);
 });
 
-Deno.test("diagnosticar: health connected devolve conexao do Zapp", async () => {
-  const repo = stubRepo({});
+Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ registro });
   const resposta = await diagnosticar(
-    depsCom(repo, () =>
-      Promise.resolve(
-        new Response(JSON.stringify({ connection: "connected", provider: "evolution" }), {
-          status: 200,
-        }),
-      )),
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            project: "promo_gifts",
+            collaborators: [{ email: "a@b.c" }],
+            groups: [{ group_key: "comercial" }, { group_key: "logistica" }],
+          }),
+          { status: 200 },
+        ),
+      );
+    }),
   );
   const corpo = await resposta.json();
   assertEquals(corpo.ok, true);
-  assertEquals(corpo.conexao, "connected");
-  assertEquals(corpo.provedor, "evolution");
+  assertEquals(corpo.conexao, "conectada");
+  assertEquals(corpo.provedor, "zapp");
+  assertEquals(corpo.colaboradores, 1);
+  assertEquals(corpo.grupos, 2);
+  const enviado = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(enviado.action, "list");
+  assertEquals(enviado.project, "promo_gifts");
+});
+
+Deno.test("salvarGrupoNoZapp: grava no Zapp antes de espelhar aqui", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ registro });
+  const resultado = await salvarGrupoNoZapp(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    }),
+    {
+      nome: "Comercial",
+      groupKey: "comercial",
+      jid: "5511999999999-1600000000@g.us",
+      departamentoId: null,
+    },
+  );
+  assertEquals(resultado.ok, true);
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.action, "upsert_group");
+  assertEquals(corpo.group_key, "comercial");
+  assertEquals(corpo.display_name, "Comercial");
+  assertEquals(corpo.wa_jid, "5511999999999-1600000000@g.us");
+  assertEquals(registro.gruposGravados.length, 1);
+  assertEquals(registro.gruposGravados[0].group_key, "comercial");
+});
+
+Deno.test("salvarGrupoNoZapp: JID invalido nao chega ao Zapp", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ registro });
+  const resultado = await salvarGrupoNoZapp(
+    depsCom(repo, () => {
+      registro.chamadas.push({ url: "nao-deveria", init: {} });
+      return Promise.resolve(new Response("{}", { status: 200 }));
+    }),
+    { nome: "Comercial", groupKey: "comercial", jid: "12345" },
+  );
+  assertEquals(resultado.ok, false);
+  assertEquals(registro.chamadas.length, 0);
+  assertEquals(registro.gruposGravados.length, 0);
+});
+
+Deno.test("salvarGrupoNoZapp: Zapp recusou = nada gravado aqui", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ registro });
+  const resultado = await salvarGrupoNoZapp(
+    depsCom(repo, () => Promise.resolve(new Response("{}", { status: 401 }))),
+    { nome: "Comercial", groupKey: "comercial", jid: "5511999999999-1600000000@g.us" },
+  );
+  assertEquals(resultado.ok, false);
+  assertEquals(registro.gruposGravados.length, 0);
 });
 
 // O cron do pg_cron manda `x-internal-secret` com o valor de
