@@ -78,6 +78,16 @@ export interface NotificacaoPendente {
   created_at?: string;
 }
 
+export interface ColaboradorSemConta {
+  id: string;
+  nome: string;
+  email: string;
+  telefone_e164: string | null;
+  departamento_id: string;
+  opt_out_grupo: boolean;
+  ativo: boolean;
+}
+
 export interface LinhaLog {
   canal: CanalZapp;
   destino: string;
@@ -87,6 +97,8 @@ export interface LinhaLog {
   usuario_id: string | null;
   solicitante_id: string | null;
   notificacao_id: string | null;
+  /** Preenchido quando o aviso foi para alguem sem conta no Task Gifts. */
+  colaborador_sem_conta_id?: string | null;
   // sem_destino e gravado de imediato quando o colaborador nao tem telefone.
   status: "pendente" | "sem_destino";
   erro?: string | null;
@@ -101,6 +113,13 @@ export interface Repositorio {
    * opt-out). Sem telefone no perfil e' o unico canal que entrega o aviso.
    */
   grupoDoColaborador: (usuarioId: string) => Promise<Grupo | null>;
+  /**
+   * Colaborador do Departamento Pessoal que ainda nao tem conta no Task Gifts.
+   * O aviso vai ao telefone dele; sem telefone, ao grupo do departamento.
+   */
+  colaboradorSemContaPorId: (id: string) => Promise<ColaboradorSemConta | null>;
+  /** Grupo ativo do departamento, ja fora do opt-out do colaborador sem conta. */
+  grupoDoDepartamento: (departamentoId: string) => Promise<Grupo | null>;
   gruposAtivos: () => Promise<Grupo[]>;
   registrarMensagem: (linha: LinhaLog) => Promise<string | null>;
   atualizarMensagem: (

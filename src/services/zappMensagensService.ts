@@ -92,6 +92,8 @@ export interface ColaboradorDoDepartamento {
   telefone: string | null;
   departamento: string | null;
   grupo: string | null;
+  /** `true` quando o colaborador vem do Departamento Pessoal e ainda nao tem conta. */
+  sem_conta: boolean;
 }
 
 // As tabelas do Zapp nascem nesta PR: o types.ts gerado ainda nao as conhece,

@@ -53,6 +53,8 @@ interface LinhaColaborador {
   phone: string | null;
   departamento: string | null;
   grupo: string | null;
+  /** Colaborador do Departamento Pessoal que ainda nao tem conta aqui. */
+  semConta?: boolean;
 }
 
 const ROTULO_STATUS: Record<StatusMensagemZapp, string> = {
@@ -138,6 +140,7 @@ export function MensagensColaboradores() {
           phone: colaborador.telefone,
           departamento: colaborador.departamento,
           grupo: colaborador.grupo,
+          semConta: colaborador.sem_conta,
         }));
       }
       const simples = await zappMensagensService.listarColaboradores();
@@ -166,6 +169,10 @@ export function MensagensColaboradores() {
       if (!conteudo) throw new Error("Escreva a mensagem antes de enviar.");
       if (aba === "contato") {
         if (!colaboradorId) throw new Error("Escolha o colaborador.");
+        const escolhido = (colaboradores.data ?? []).find((c) => c.id === colaboradorId);
+        if (escolhido?.semConta) {
+          return await zappMensagensService.enviarParaSemConta(colaboradorId, conteudo);
+        }
         return await zappMensagensService.enviarParaColaborador(colaboradorId, conteudo);
       }
       if (!grupoId) throw new Error("Escolha o grupo de trabalho.");

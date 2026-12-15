@@ -151,7 +151,8 @@ RETURNS TABLE (
   email      text,
   telefone   text,
   departamento text,
-  grupo      text
+  grupo      text,
+  sem_conta  boolean
 )
 LANGUAGE sql
 STABLE
@@ -163,7 +164,8 @@ AS $$
          p.email,
          nullif(btrim(p.phone), ''),
          d.name,
-         (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id))
+         (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)),
+         false
     FROM public.profiles p
     LEFT JOIN public.team_members tm ON tm.user_id = p.id
     LEFT JOIN public.departments d ON d.id = tm.department_id
@@ -174,7 +176,8 @@ AS $$
          c.email,
          c.telefone_e164,
          d.name,
-         (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id))
+         (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id)),
+         true
     FROM public.colaboradores_sem_conta c
     JOIN public.departments d ON d.id = c.departamento_id
    WHERE c.ativo
