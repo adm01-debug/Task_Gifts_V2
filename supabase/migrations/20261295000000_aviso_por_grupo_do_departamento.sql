@@ -99,6 +99,7 @@ BEGIN
   IF v_telefone IS NOT NULL THEN
     RETURN QUERY SELECT 1, 'contato'::text, v_telefone, NULL::uuid,
                         'telefone cadastrado no perfil'::text;
+    RETURN;
   END IF;
 
   v_grupo := public.zapp_grupo_do_colaborador(_usuario_id);
