@@ -229,21 +229,18 @@ COMMENT ON COLUMN public.external_tasks.last_evento_id IS
 -- barra toda escrita nova sem quebrar linhas legadas.
 DO $teto$
 BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint
-     WHERE conrelid = 'public.external_tasks'::regclass
-       AND conname = 'external_tasks_reward_teto'
-  ) THEN
+  -- Recria sempre: o CHECK e `NOT VALID` (so vale para escrita nova) e
+  -- precisa acompanhar a definicao atual em reaplicacao.
+  ALTER TABLE public.external_tasks DROP CONSTRAINT IF EXISTS external_tasks_reward_teto;
+  IF true THEN
     ALTER TABLE public.external_tasks
       ADD CONSTRAINT external_tasks_reward_teto CHECK (
         COALESCE(xp_reward, 0) BETWEEN 0 AND 10000
         AND COALESCE(coin_reward, 0) BETWEEN 0 AND 10000
         -- origem `propria` pontua zero: a tabela nao guarda valor que o
         -- receptor pagaria. Vale para escrita direta e para o receptor.
-        -- Origem `propria` pontua zero (regra do dono). Vale para escrita
-        -- direta na tabela e para o receptor.
-        AND (origem_tarefa IS DISTINCT FROM 'propria' OR COALESCE(xp_reward, 0) = 0)
-        AND (origem_tarefa IS DISTINCT FROM 'propria' OR COALESCE(coin_reward, 0) = 0)
+        -- Origem `propria` continua GRAVANDO o valor calculado: quem decide
+        -- nao pagar e `economy_reward_source`, nao o CHECK.
       ) NOT VALID;
   END IF;
 END
