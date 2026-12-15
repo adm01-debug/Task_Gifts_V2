@@ -24,6 +24,7 @@ import {
   useClearAllNotifications,
 } from "@/hooks/useNotifications";
 import { ListaDeNotificacoes } from "@/components/notifications/ListaDeNotificacoes";
+import { AvisoNoGrupoCard } from "@/components/notifications/AvisoNoGrupoCard";
 import { resolveNotificationUrl } from "@/lib/notificationUrl";
 import type { Notification } from "@/services/notificationsService";
 
@@ -96,6 +97,7 @@ const Notifications = () => {
             onNavigate={handleNavigate}
           />
           </div>
+          <AvisoNoGrupoCard />
         </div>
       </PageShell>
     </PageWrapper>

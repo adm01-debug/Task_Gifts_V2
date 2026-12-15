@@ -80,10 +80,25 @@ export interface ColaboradorComTelefone {
   phone: string | null;
 }
 
+/**
+ * Colaborador como a administracao precisa ver na tela de mensagens: com o
+ * departamento e o grupo de trabalho que recebe o aviso quando nao ha telefone.
+ * Vem da RPC `zapp_colaboradores_do_departamento`, que ja aplica o opt-out.
+ */
+export interface ColaboradorDoDepartamento {
+  usuario_id: string;
+  nome: string | null;
+  email: string | null;
+  telefone: string | null;
+  departamento: string | null;
+  grupo: string | null;
+}
+
 // As tabelas do Zapp nascem nesta PR: o types.ts gerado ainda nao as conhece,
 // entao o cliente e tipado frouxo aqui e a conversao segue os tipos acima.
 type ClienteGenerico = {
   from: (tabela: string) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
+  rpc: (funcao: string, args?: Record<string, unknown>) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
 };
 
 const banco = supabase as unknown as ClienteGenerico;
@@ -150,6 +165,50 @@ export const zappMensagensService = {
       .order("display_name");
     if (error) throw error;
     return (data ?? []) as ColaboradorComTelefone[];
+  },
+
+  /**
+   * Lista da tela de mensagens: telefone, departamento e grupo que recebe o
+   * aviso. A RPC respeita o opt-out e so responde para administracao; nesse
+   * caso (sem permissao) a tela cai na lista simples de `profiles`.
+   */
+  async listarColaboradoresDoDepartamento(): Promise<ColaboradorDoDepartamento[] | null> {
+    const { data, error } = await banco.rpc("zapp_colaboradores_do_departamento");
+    if (error) return null;
+    return (data ?? []) as ColaboradorDoDepartamento[];
+  },
+
+  /** O colaborador logado pediu para nao receber o aviso no grupo? */
+  async meuOptOutDoGrupo(): Promise<boolean> {
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data.user) return false;
+    const { data: linha, error: erroLinha } = await banco
+      .from("colaborador_grupo_suprimento")
+      .select("usuario_id")
+      .eq("usuario_id", data.user.id)
+      .maybeSingle();
+    if (erroLinha) throw erroLinha;
+    return Boolean(linha);
+  },
+
+  /** Liga/desliga o aviso no grupo do departamento para o colaborador logado. */
+  async definirOptOutDoGrupo(suprimir: boolean): Promise<void> {
+    const { data, error } = await supabase.auth.getUser();
+    if (error) throw error;
+    if (!data.user) throw new Error("Entre na sua conta para mudar o aviso.");
+    if (suprimir) {
+      const { error: erroInsert } = await banco
+        .from("colaborador_grupo_suprimento")
+        .insert({ usuario_id: data.user.id, motivo: "pedido do colaborador" });
+      // Repetir o pedido nao e' erro: a linha ja existe = ja esta fora.
+      if (erroInsert && erroInsert.code !== "23505") throw erroInsert;
+      return;
+    }
+    const { error: erroDelete } = await banco
+      .from("colaborador_grupo_suprimento")
+      .delete()
+      .eq("usuario_id", data.user.id);
+    if (erroDelete) throw erroDelete;
   },
 
   async enviarParaColaborador(

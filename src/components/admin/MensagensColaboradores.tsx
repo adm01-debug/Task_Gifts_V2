@@ -45,6 +45,16 @@ import {
 
 const LIMITE_TEXTO = 4096;
 
+/** Linha da tela: colaborador com o canal que de fato recebe o aviso dele. */
+interface LinhaColaborador {
+  id: string;
+  display_name: string | null;
+  email: string | null;
+  phone: string | null;
+  departamento: string | null;
+  grupo: string | null;
+}
+
 const ROTULO_STATUS: Record<StatusMensagemZapp, string> = {
   pendente: "Pendente",
   enviado: "Enviado",
@@ -116,7 +126,27 @@ export function MensagensColaboradores() {
   });
   const colaboradores = useQuery({
     queryKey: ["zapp-colaboradores"],
-    queryFn: () => zappMensagensService.listarColaboradores(),
+    queryFn: async (): Promise<LinhaColaborador[]> => {
+      // A RPC ja resolve departamento e grupo de trabalho (e respeita o opt-out);
+      // sem permissao para ela, a tela cai na lista simples de profiles.
+      const comDepartamento = await zappMensagensService.listarColaboradoresDoDepartamento();
+      if (comDepartamento && comDepartamento.length > 0) {
+        return comDepartamento.map((colaborador) => ({
+          id: colaborador.usuario_id,
+          display_name: colaborador.nome,
+          email: colaborador.email,
+          phone: colaborador.telefone,
+          departamento: colaborador.departamento,
+          grupo: colaborador.grupo,
+        }));
+      }
+      const simples = await zappMensagensService.listarColaboradores();
+      return simples.map((colaborador) => ({
+        ...colaborador,
+        departamento: null,
+        grupo: null,
+      }));
+    },
   });
   const diagnostico = useMutation({
     mutationFn: () => zappMensagensService.diagnosticar(),
@@ -298,7 +328,11 @@ export function MensagensColaboradores() {
                     {colaboradoresOrdenados.map((colaborador) => (
                       <SelectItem key={colaborador.id} value={colaborador.id}>
                         {colaborador.display_name ?? colaborador.email ?? colaborador.id}
-                        {colaborador.phone ? ` · ${colaborador.phone}` : " · sem telefone"}
+                        {colaborador.phone
+                          ? ` · ${colaborador.phone}`
+                          : colaborador.grupo
+                            ? ` · grupo ${colaborador.grupo}`
+                            : " · sem telefone"}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -307,9 +341,9 @@ export function MensagensColaboradores() {
               {colaboradorSelecionado && !colaboradorSelecionado.phone && (
                 <p className="flex items-center gap-2 text-sm text-warning-strong">
                   <AlertTriangle className="h-4 w-4" />
-                  Este colaborador não tem telefone cadastrado — o aviso vai para o
-                  grupo de trabalho do departamento dele. Sem grupo ativo, a mensagem
-                  fica registrada como "sem telefone" e não é entregue.
+                  {colaboradorSelecionado.grupo
+                    ? `Este colaborador não tem telefone cadastrado — o aviso vai para o grupo "${colaboradorSelecionado.grupo}", do departamento dele.`
+                    : "Este colaborador não tem telefone e o departamento dele não tem grupo de trabalho ativo (ou ele pediu para não receber no grupo) — a mensagem fica registrada como \"sem destino\" e não é entregue."}
                 </p>
               )}
             </TabsContent>
