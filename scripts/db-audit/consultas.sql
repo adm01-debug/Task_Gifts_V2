@@ -380,3 +380,64 @@ SELECT (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronames
    WHERE n.nspname = 'public' AND p.prokind = 'f'
      AND has_function_privilege('authenticated', p.oid, 'EXECUTE')) AS nomes_authenticated;
 
+-- nome: saude_do_zapp
+-- O aviso ao colaborador so existe de ponta a ponta se as tres pecas estiverem de pe: o job do pg_cron
+-- com execucao recente, a edge respondendo 2xx (net._http_response) e a linha em zapp_mensagens.
+-- `sem_destino` > 0 com telefone vazio em profiles e' a causa mais comum de o colaborador nao receber.
+SELECT
+  (SELECT max(d.start_time) FROM cron.job_run_details d
+    WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')) AS ultima_execucao_do_job,
+  (SELECT count(*) FROM cron.job_run_details d
+    WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')
+      AND d.start_time > now() - interval '1 hour') AS execucoes_ultima_hora,
+  (SELECT count(*) FROM public.zapp_mensagens) AS mensagens,
+  (SELECT string_agg(status || '=' || total, ' ' ORDER BY status) FROM
+    (SELECT status, count(*) AS total FROM public.zapp_mensagens GROUP BY status) s) AS por_status,
+  (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(phone, '')), '') IS NULL) AS perfis_sem_telefone,
+  (SELECT count(*) FROM public.notifications n
+    WHERE NOT EXISTS (SELECT 1 FROM public.zapp_mensagens m WHERE m.notificacao_id = n.id)) AS avisos_sem_mensagem,
+  (SELECT count(*) FROM net._http_response
+    WHERE created > now() - interval '1 hour'
+      AND content::text ILIKE '%zapp_mensagens%') AS respostas_da_api_sem_prova,
+  (SELECT string_agg(DISTINCT status_code::text, ' ') FROM net._http_response
+    WHERE created > now() - interval '1 hour') AS codigos_http_ultima_hora;
+
+-- nome: corridas_do_cron_zapp
+-- `cron.job_run_details.return_message` guarda o id da requisicao criada por `net.http_post`;
+-- casando esse id com `net._http_response.id` sabe-se, por execucao, qual foi o codigo HTTP que a
+-- edge devolveu ao cron. E' o que separa "o job nao rodou" de "o job rodou e tomou 401".
+SELECT d.start_time,
+  d.status AS status_do_job,
+  left(btrim(coalesce(d.return_message, '')), 40) AS retorno_do_job,
+  r.status_code,
+  r.timed_out,
+  left(coalesce(r.error_msg, ''), 120) AS erro_da_requisicao
+FROM cron.job_run_details d
+LEFT JOIN net._http_response r
+  ON r.id = CASE WHEN d.return_message ~ '^[0-9]+$' THEN d.return_message::bigint END
+WHERE d.jobid = (SELECT jobid FROM cron.job WHERE jobname = 'zapp-mensagens-pendentes-5min')
+ORDER BY d.start_time DESC
+LIMIT 10;
+
+-- nome: origem_dos_avisos
+-- `notificarPendentes` so chega a gravar em `zapp_mensagens` quando acha o perfil do destinatario:
+-- aviso cujo `notifications.user_id` nao existe em `profiles.user_id` e' pulado com `continue`, sem
+-- log e sem linha no historico. Esta consulta separa "ausencia de perfil" de "sem telefone/e-mail".
+SELECT
+  (SELECT count(*) FROM public.notifications) AS avisos_total,
+  (SELECT count(*) FROM public.notifications n JOIN public.profiles p ON p.id = n.user_id)
+    AS avisos_com_perfil,
+  (SELECT count(*) FROM public.profiles) AS perfis,
+  (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(email, '')), '') IS NULL)
+    AS perfis_sem_email,
+  (SELECT count(*) FROM public.profiles WHERE nullif(btrim(coalesce(phone, '')), '') IS NOT NULL)
+    AS perfis_com_telefone,
+  (SELECT string_agg(CASE WHEN p.id IS NULL THEN 'sem_perfil' ELSE 'com_perfil' END, ' ' ORDER BY n.created_at DESC)
+     FROM (SELECT id, user_id, created_at FROM public.notifications ORDER BY created_at DESC LIMIT 20) n
+     LEFT JOIN public.profiles p ON p.id = n.user_id) AS ultimos_vinte,
+  -- `profiles.id` E' o id do auth.users; coluna `user_id` nao existe nesta tabela. Qualquer
+  -- `select ... user_id` em `profiles` volta 400 do PostgREST, o que vira "colaborador
+  -- inexistente" em silencio. A lista abaixo e' a fonte da verdade das colunas.
+  (SELECT string_agg(column_name, ' ' ORDER BY ordinal_position)
+     FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'profiles') AS colunas_de_profiles;
