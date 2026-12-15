@@ -52,6 +52,8 @@ export interface ResultadoEnvioZapp {
   mensagemId: string | null;
   destino: string | null;
   erro: string | null;
+  /** `true` quando o aviso individual saiu pelo grupo do departamento. */
+  viaGrupo?: boolean;
 }
 
 export interface DiagnosticoZapp {
