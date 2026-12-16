@@ -4,7 +4,7 @@
 |---|---|
 | nome | push-outbox-dispatcher |
 | status | ACTIVE |
-| versão | 90 |
+| versão | 91 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/push-outbox-dispatcher/index.ts |
 | import_map |  |

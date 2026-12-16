@@ -4,7 +4,7 @@
 |---|---|
 | nome | passkey-auth |
 | status | ACTIVE |
-| versão | 50 |
+| versão | 51 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/passkey-auth/index.ts |
 | import_map |  |

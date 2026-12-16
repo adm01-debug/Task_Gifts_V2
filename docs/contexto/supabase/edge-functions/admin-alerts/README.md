@@ -4,7 +4,7 @@
 |---|---|
 | nome | admin-alerts |
 | status | ACTIVE |
-| versão | 24 |
+| versão | 25 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/admin-alerts/index.ts |
 | import_map |  |

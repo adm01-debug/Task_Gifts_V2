@@ -4,7 +4,7 @@
 |---|---|
 | nome | tarefa-eventos |
 | status | ACTIVE |
-| versão | 13 |
+| versão | 14 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/tarefa-eventos/index.ts |
 | import_map |  |
