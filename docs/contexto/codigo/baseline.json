@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "24ceffb7e6745a2e7e154654c03bc2d7ab8d5646",
+  "commit": "eb60dfd86493fca6ecf00ea7b443ffa563a9f361",
   "branch": "main",
-  "data_commit": "2026-12-16T18:19:50-03:00",
+  "data_commit": "2026-12-16T19:12:16-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb60dfd",
+    "data": "2026-12-16",
+    "assunto": "fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)"
+   },
    {
     "sha": "24ceffb",
     "data": "2026-12-16",
@@ -126,18 +131,13 @@
     "sha": "99a3646",
     "data": "2026-12-15",
     "assunto": "fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)"
-   },
-   {
-    "sha": "960b8a2",
-    "data": "2026-12-15",
-    "assunto": "chore(banco): consultas do erro e dos jobs do Zapp (#912)"
    }
   ],
   "arquivos_mudados_7d": 574,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 104
+    "mudancas": 103
    },
    {
     "pasta": "src/components/admin",
@@ -164,6 +164,10 @@
     "mudancas": 28
    },
    {
+    "pasta": "supabase/functions/zapp-mensagens",
+    "mudancas": 28
+   },
+   {
     "pasta": "src/components/security",
     "mudancas": 27
    },
@@ -177,10 +181,6 @@
    },
    {
     "pasta": "src/components/manager",
-    "mudancas": 26
-   },
-   {
-    "pasta": "supabase/functions/zapp-mensagens",
     "mudancas": 26
    },
    {
@@ -227,11 +227,11 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2399,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325456,
+  "linhas_codigo": 325493,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21912
+   "linhas": 21949
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +482,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1369
+   "linhas": 1381
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -498,7 +498,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 1087
+   "linhas": 1112
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
