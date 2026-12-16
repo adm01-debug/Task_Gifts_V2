@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4010c2cb2ab8d8801f57c7d3e26a1bcd0daeef44",
+  "commit": "a682942dbe200289b817c50bcfc0f27875dad423",
   "branch": "main",
-  "data_commit": "2026-12-16T09:43:38-03:00",
+  "data_commit": "2026-12-16T09:43:43-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a682942",
+    "data": "2026-12-16",
+    "assunto": "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)"
+   },
    {
     "sha": "4010c2c",
     "data": "2026-12-16",
@@ -126,18 +131,13 @@
     "sha": "0f6e408",
     "data": "2026-12-15",
     "assunto": "fix(banco): migration 20261290000000 roda com a constraint ja criada (#908)"
-   },
-   {
-    "sha": "42daca8",
-    "data": "2026-12-14",
-    "assunto": "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)"
    }
   ],
-  "arquivos_mudados_7d": 624,
+  "arquivos_mudados_7d": 625,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 106
+    "mudancas": 105
    },
    {
     "pasta": "src/components/admin",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2396,
+  "arquivos_total": 2397,
   "arquivos_codigo": 1836,
   "linhas_codigo": 325125,
   "rotas": 95,
@@ -321,8 +321,8 @@
   "componentes": 571,
   "hooks": 184,
   "edge_functions": 25,
-  "tabelas": 258,
-  "migrations": 393,
+  "tabelas": 259,
+  "migrations": 394,
   "cron_jobs": 46,
   "testes": 629,
   "workflows": 7,
