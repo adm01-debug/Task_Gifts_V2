@@ -509,19 +509,19 @@ Deno.test("notificarPendentes: usuario que nao existe mais sai da fila", async (
   assertEquals(resumo.enviadas, 1);
 });
 
-Deno.test("notificarPendentes: telefone da notificacao serve quando o perfil nao tem", async () => {
+Deno.test("notificarPendentes: telefone escrito no aviso nao vira destino", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const aviso = {
+    id: "n-1",
+    user_id: "perfil-9",
+    title: "Meta",
+    message: "Aviso.",
+    data: { phone: "+5511900000000" },
+  };
   const repo = stubRepo({
-    perfis: [perfilSemTelefone],
-    colaboradoresSemConta: [],
+    perfis: [{ id: "perfil-9", display_name: "Sem contato", phone: null, email: null }],
     registro,
-    notificacoes: [{
-      id: "n-1",
-      user_id: "perfil-2",
-      title: "Aviso",
-      message: "Do DP.",
-      data: { phone: "+5511988887777" },
-    }],
+    notificacoes: [aviso],
   });
   const resumo = await notificarPendentes(
     depsCom(repo, (url, init) => {
@@ -529,9 +529,8 @@ Deno.test("notificarPendentes: telefone da notificacao serve quando o perfil nao
       return Promise.resolve(aceito());
     }),
   );
-  assertEquals(resumo.semDestino, 0);
-  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
-  assertEquals(corpo.recipients[0].phone, "5511988887777");
+  assertEquals(resumo.enviadas, 0);
+  assertEquals(registro.chamadas.length, 0);
 });
 
 Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async () => {
@@ -905,4 +904,23 @@ Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento
   const grupo = await repo.grupoDoColaborador("perfil-2");
   assertEquals(grupo?.id, grupoAtivo.id);
   assertEquals(grupo?.jid, grupoAtivo.jid);
+});
+
+Deno.test("enviarMensagem: sem registro no banco, nada sai para o WhatsApp", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({
+    perfis: [perfilSoEmail],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+    notificacoes: [{ id: "n-1", user_id: perfilSoEmail.id, title: "Meta", message: "Aviso." }],
+  });
+  repo.registrarMensagem = () => Promise.resolve(null);
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 0);
+  assertEquals(registro.chamadas.length, 0);
 });
