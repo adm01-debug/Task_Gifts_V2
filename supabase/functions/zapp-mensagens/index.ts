@@ -127,6 +127,8 @@ export interface LinhaLog {
   // sem_destino e gravado de imediato quando o colaborador nao tem telefone.
   status: "pendente" | "sem_destino";
   erro?: string | null;
+  /** `false` = parou antes do Zapp; a fila nao repete sozinha. */
+  saiu_do_servidor?: boolean;
 }
 
 /** Operacoes de banco que a edge usa (interface curta: o teste injeta stub). */
