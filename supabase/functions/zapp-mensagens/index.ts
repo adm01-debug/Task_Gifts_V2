@@ -939,7 +939,10 @@ interface ConsultaDb extends PromiseLike<ResultadoDb> {
 
 interface TabelaDb {
   select: (colunas: string) => ConsultaDb;
-  insert: (valores: unknown) => { select: (colunas: string) => ConsultaDb };
+  insert: (valores: unknown) => {
+    select: (colunas: string) => ConsultaDb;
+    then: PromiseLike<ResultadoDb>["then"];
+  };
   upsert: (
     valores: unknown,
     opcoes?: { onConflict?: string },
@@ -1161,7 +1164,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         }
         return;
       }
-      await client.from("zapp_mensagens").insert(
+      const { error } = await client.from("zapp_mensagens").insert(
         ids.map((id) => ({
           canal: "contato",
           destino: "-",
@@ -1171,12 +1174,21 @@ export function criarRepositorio(entrada: unknown): Repositorio {
           usuario_id: null,
           solicitante_id: null,
           notificacao_id: id,
-          status: "falhou",
+          // O CHECK `zapp_mensagens_destino_coerente` so aceita `destino = '-'`
+          // com `sem_destino`: gravar `falhou` aqui fazia o insert ser recusado
+          // em silencio e o aviso orfao voltava em toda rodada, para sempre.
+          status: "sem_destino",
           erro: motivo,
           created_at: agora,
           updated_at: agora,
         })),
       );
+      // O erro do insert nao lancava excecao: um CHECK recusando a linha deixava
+      // o aviso orfao voltando em toda rodada sem nenhum sinal no resumo.
+      if (error) {
+        const detalhe = (error as { message?: string }).message ?? "erro sem mensagem";
+        throw new Error(`Nao foi possivel encerrar o aviso orfao: ${detalhe}`);
+      }
     },
     async papeisDoUsuario(userId) {
       const { data } = await client.from("user_roles")
