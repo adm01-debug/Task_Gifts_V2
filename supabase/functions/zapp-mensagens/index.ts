@@ -101,6 +101,12 @@ export interface NotificacaoPendente {
   title: string;
   message: string | null;
   created_at?: string;
+  /**
+   * `data` que o emissor gravou na notificacao. Pode carregar o destino
+   * (`phone`/`telefone`): aviso para quem nao tem conta aqui so entrega pelo
+   * numero que o emissor conhece.
+   */
+  data?: unknown;
 }
 
 export interface ColaboradorSemConta {
@@ -162,6 +168,8 @@ export interface Repositorio {
     },
   ) => Promise<void>;
   notificacoesSemEnvio: (limite: number, horas?: number) => Promise<NotificacaoPendente[]>;
+  /** Marca como `falhou` os avisos cujo destinatario nao existe mais aqui. */
+  descartarNotificacoes: (ids: string[], motivo: string) => Promise<void>;
   papeisDoUsuario: (userId: string) => Promise<string[]>;
   salvarGrupo: (grupo: {
     id: string | null;
@@ -977,7 +985,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
     async notificacoesSemEnvio(limite, horas = JANELA_DAS_NOTIFICACOES_HORAS) {
       const desde = new Date(Date.now() - horas * 3600_000).toISOString();
       const { data } = await client.from("notifications")
-        .select("id, user_id, title, message, created_at")
+        .select("id, user_id, title, message, created_at, data")
         .gte("created_at", desde)
         .order("created_at", { ascending: false })
         .limit(limite * 4);
@@ -1026,6 +1034,38 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const novas = pendentes.filter((n) => !jaTentadas.has(n.id));
       const repetidas = pendentes.filter((n) => repetivel.has(n.id));
       return [...novas, ...repetidas].slice(0, limite);
+    },
+    async descartarNotificacoes(ids, motivo) {
+      if (ids.length === 0) return;
+      // Aviso cujo destinatario nao existe mais ocupava uma vaga do lote a cada
+      // rodada e nunca saia da fila: `notifications.user_id` nao tem FK, entao
+      // apagar o usuario deixava a notificacao apontando para o vazio.
+      const agora = new Date().toISOString();
+      const { data } = await client.from("zapp_mensagens")
+        .select("id").in("notificacao_id", ids);
+      const existentes = (data ?? []) as { id: string }[];
+      if (existentes.length > 0) {
+        await client.from("zapp_mensagens")
+          .update({ status: "falhou", erro: motivo, updated_at: agora })
+          .in("id", existentes.map((linha) => linha.id));
+        return;
+      }
+      await client.from("zapp_mensagens").insert(
+        ids.map((id) => ({
+          canal: "contato",
+          destino: "-",
+          destino_nome: null,
+          texto: "(destinatario inexistente)",
+          grupo_id: null,
+          usuario_id: null,
+          solicitante_id: null,
+          notificacao_id: id,
+          status: "falhou",
+          erro: motivo,
+          created_at: agora,
+          updated_at: agora,
+        })),
+      );
     },
     async papeisDoUsuario(userId) {
       const { data } = await client.from("user_roles")
