@@ -895,6 +895,31 @@ Deno.test("registrarMensagem: linha reaproveitada guarda o resultado novo e libe
   assertEquals(typeof capturado.created_at, "string");
 });
 
+Deno.test("descartarNotificacoes: aviso orfao e gravado com destino coerente com o status", async () => {
+  // O CHECK `zapp_mensagens_destino_coerente` so aceita `destino = '-'` com
+  // `sem_destino`. Producao (16/12/2026): o aviso do usuario apagado
+  // `6f278788-62be-4349-b3ed-87a920f823d7` voltava em toda rodada porque o
+  // insert usava `falhou` e era recusado sem erro visivel.
+  let inserido: Record<string, unknown> | null = null;
+  const inserir = (linhas: Record<string, unknown>[]) => {
+    inserido = linhas[0] as Record<string, unknown>;
+    return Promise.resolve({ data: null, error: null });
+  };
+  const repo = criarRepositorio({
+    from: () => ({
+      select: () => ({
+        in: () => Promise.resolve({ data: [], error: null }),
+      }),
+      insert: inserir,
+    }),
+  } as never);
+  await repo.descartarNotificacoes(["n-orfa"], "Destinatario inexistente.");
+  const linha = inserido as Record<string, unknown> | null;
+  assertEquals(linha?.destino, "-");
+  assertEquals(linha?.status, "sem_destino");
+  assertEquals(linha?.notificacao_id, "n-orfa");
+});
+
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
   Deno.env.delete("ZAPP_MENSAGENS_CRON_SECRET");
   Deno.env.delete("INTERNAL_FUNCTION_SECRET");
