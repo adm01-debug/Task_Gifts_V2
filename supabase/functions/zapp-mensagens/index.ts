@@ -1066,10 +1066,10 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // mensagens e nao deixavam o aviso novo passar.
       const desdeRepeticao = new Date(Date.now() - INTERVALO_REPETICAO_MINUTOS * 60_000)
         .toISOString();
-      // `sem_destino` e "telefone/e-mail ausente" nao melhoram sozinhos: repetir
-      // depois da hora tentava de novo o mesmo colaborador sem cadastro, batia no
-      // Zapp e virava `falhou` para sempre. Volta a fila quando houver cadastro,
-      // ou quando o envio de fato saiu e o recibo ficou pendente.
+      // `sem_destino` e "telefone/e-mail ausente" nao melhoram sozinhos, e um
+      // `falhou` que nunca chegou a linha `sem_destino` e' o mesmo caso: aviso
+      // antigo sem cadastro voltava a cada hora, batia no Zapp, virava `falhou`
+      // de novo e o mesmo aviso velho ocupava o lote para sempre.
       const soComCadastro = new Set(["sem_destino", "telefone_ausente", "email_ausente"]);
       const repetivel = new Set<string>(
         linhas
@@ -1103,7 +1103,8 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         .order("created_at", { ascending: false });
       // `sem_destino` fica fora: repetir a cada rodada com o mesmo cadastro nao
       // muda nada e so ocupa o lote (o colaborador precisa de telefone ou de um
-      // grupo no departamento). O resto pode ter dado certo naquela mensagem.
+      // grupo no departamento). `falhou` fica: pode ter sido erro transitorio do
+      // canal e o aviso precisa de nova chance depois do intervalo minimo.
       return ((data ?? []) as AvisoJaTentado[]).filter((linha) =>
         linha.notificacao_id !== null && linha.status !== "enviado" &&
         linha.status !== "sem_destino"
