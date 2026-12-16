@@ -363,6 +363,59 @@ desafio expirado **nao** avanca; e `authenticated`/`anon` sem EXECUTE nos tres u
 
 Fica em PR aberta (DDL em producao = regra 8): precisa de autorizacao do dono para aplicar.
 
+### Fechado em 2026-12-17: o premio do desafio nao creditava (#938)
+
+Ao verificar o assunto em producao depois de aplicar a `20261289000000`, o defeito
+estava **um nivel abaixo** do que esta seção descrevia.
+
+Estado medido em producao antes do fix: `user_challenges` com 30 linhas,
+`completed_at` preenchido em **0**, `economy_grants` com `kind = 'challenge'` em **0**.
+Os 10 triggers `trg_desafio_*` existiam e avancavam `current` normalmente — o problema
+era o pagamento.
+
+**Causa raiz:** o trigger chama `add_xp(p_user, 'challenge', ...)` e
+`add_coins(p_user, 'challenge', ...)`. As duas funcoes so aceitam credito em nome de
+terceiro quando `p_kind IN ('kudos','weekly')`; `'challenge'` ficou de fora. Sob trigger
+`auth.uid()` e nulo, entao `add_xp` levantava `add_xp so credita na propria economia` e a
+excecao **abortava o INSERT de origem do usuario** — o desafio nao fechava, o premio nunca
+saia e a propria acao do colaborador falhava. `economy_reward_source` tambem devolvia
+`null` para `'challenge'` (exigia `uc.user_id = auth.uid()`), e o `hint` do `else` nem
+listava o kind. O precedente que funciona e `weekly` (`weekly_challenge_settle` paga
+porque `add_xp` aceita o kind e `economy_reward_source` trata o fato).
+
+Correcao em `supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql`:
+
+- `economy_reward_source`: o caso `'challenge'` resolve o dono por
+  `user_challenges.id` (`p_source_id`) e exige apenas `completed_at is not null`, sem
+  depender de sessao. Demais casos copiados byte a byte do banco.
+- `add_xp` / `add_coins`: `'challenge'` entra na lista de credito em terceiro.
+- `avancar_desafio_do_usuario`: grava `completed_by` (`auth.uid()` quando chamado pelo
+  app, nulo sob trigger) e **isola o credito** em `begin ... exception when others then
+  raise warning` — falha de economia deixa de derrubar a acao do usuario.
+- Nova coluna `user_challenges.completed_by` + tipo em `src/integrations/supabase/types.ts`.
+- ACLs reaplicadas de forma idempotente.
+
+**Verificado em producao**, em transacao revertida, pelo caminho real (dois INSERT em
+`module_progress` com `completed_at`, disparando o trigger):
+
+```
+TRIGGER | current 0->2 completed=t by_nulo=t | xp 0 -> 75 | grants=2
+```
+
+e pela chamada direta: `ret = {"xp": 75, "coins": 30, "completed": true}`. Depois do
+`rollback`: `concluidos=0`, `grants_challenge=0` — producao intacta. A migration foi
+aplicada em producao e registrada em `_internal.migration_log` como
+`20261300400000` / `origem = manual:chat-copilot`.
+
+**Nota de ledger:** a `20261289000000` esta aplicada de fato (os 10 triggers existem) mas
+**nao** aparece em `_internal.migration_log` — os triggers foram criados fora do ledger.
+Corrigido nesta rodada com a insercao da versao.
+
+**Bug menor que fica registrado, nao corrigido:** em
+`src/services/autoChallengesService.ts` (`~l.231`), quando `refresh_weekly_challenges`
+devolve `reason === "already_active"` o service retorna `[]`, o que pode esconder
+desafios vivos numa corrida com o trigger. Janela estreita; fora do escopo deste fix.
+
 ## RPCs de servidor sem chamador: inventario (2026-12-14)
 
 Varredura das **128 funcoes de `public` com EXECUTE restrito a `service_role`**
