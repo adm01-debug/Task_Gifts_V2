@@ -27,7 +27,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 28 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |
 | webhook-health-monitor | webhook-health-monitor | ACTIVE | 81 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts |
 | webhook-ping | webhook-ping | ACTIVE | 21 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
-| zapp-mensagens | zapp-mensagens | ACTIVE | 30 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts |
+| zapp-mensagens | zapp-mensagens | ACTIVE | 31 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts |
 | zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 10 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens-canal/index.ts |
 
 

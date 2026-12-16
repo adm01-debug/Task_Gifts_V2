@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 03:14 UTC
+
+- **edge functions** alterado (1): `zapp-mensagens`
+
 ## 2026-12-16 02:12 UTC
 
 - **edge functions** alterado (1): `zapp-mensagens`
