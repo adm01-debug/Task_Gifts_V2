@@ -299,9 +299,9 @@
         "name": "admin-alerts",
         "slug": "admin-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1785958692086,
@@ -311,9 +311,9 @@
         "name": "ai-coach",
         "slug": "ai-coach",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785958694074,
@@ -347,9 +347,9 @@
         "name": "churn-prediction",
         "slug": "churn-prediction",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1785958697631,
@@ -359,9 +359,9 @@
         "name": "competency-alerts",
         "slug": "competency-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1794660083462,
@@ -371,9 +371,9 @@
         "name": "detect-new-device",
         "slug": "detect-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 31
+        "version": 32
       },
       {
         "created_at": 1795376892642,
@@ -383,9 +383,9 @@
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 123
+        "version": 124
       },
       {
         "created_at": 1795376894026,
@@ -407,9 +407,9 @@
         "name": "generate-quiz-questions",
         "slug": "generate-quiz-questions",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 31
+        "version": 32
       },
       {
         "created_at": 1795514302582,
@@ -503,9 +503,9 @@
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1794660104303,
@@ -515,9 +515,9 @@
         "name": "trail-recommendations",
         "slug": "trail-recommendations",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 34
+        "version": 35
       },
       {
         "created_at": 1794660106179,
@@ -527,9 +527,9 @@
         "name": "verify-ip",
         "slug": "verify-ip",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 29
+        "version": 30
       },
       {
         "created_at": 1794660109565,
@@ -539,9 +539,9 @@
         "name": "webhook-dispatcher",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 30
+        "version": 31
       },
       {
         "created_at": 1795376906295,
@@ -563,9 +563,9 @@
         "name": "webhook-ping",
         "slug": "webhook-ping",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1797303833178,
@@ -575,9 +575,9 @@
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797431294306,
+        "updated_at": 1797453741958,
         "verify_jwt": "[REDACTED]",
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1797355501702,

@@ -4,7 +4,7 @@
 |---|---|
 | nome | dispatch-critical-alert |
 | status | ACTIVE |
-| versão | 123 |
+| versão | 124 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts |
 | import_map |  |

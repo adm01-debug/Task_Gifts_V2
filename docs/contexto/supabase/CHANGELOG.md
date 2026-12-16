@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 21:13 UTC
+
+- **edge functions** alterado (13): `admin-alerts`, `ai-coach`, `churn-prediction`, `competency-alerts`, `detect-new-device`, `dispatch-critical-alert`, `generate-quiz-questions`, `tarefa-eventos`, `trail-recommendations`, `verify-ip`, `webhook-dispatcher`, `webhook-ping`, `zapp-mensagens`
+
 ## 2026-12-16 20:15 UTC
 
 - **colunas** adicionado (1): `public.zapp_mensagens.saiu_do_servidor`
