@@ -440,6 +440,29 @@ Deno.test("notificarPendentes: conta sem telefone no DP cai no grupo do departam
   assertEquals(corpo.audience, "group");
 });
 
+Deno.test("enviarMensagem: perfil so com e-mail cai no grupo do departamento do DP", async () => {
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [{ ...perfilSoEmail, email: semConta.email }],
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
+    grupoDoDepartamento: grupoAtivo,
+    registro: semRegistro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      semRegistro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Ola", usuarioId: perfilSoEmail.id },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(semRegistro.linhas[0].canal, "grupo");
+  assertEquals(semRegistro.linhas[0].grupo_id, grupoAtivo.id);
+  const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+  assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
+});
+
 Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
   const repo = stubRepo({

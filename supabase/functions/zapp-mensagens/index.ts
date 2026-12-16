@@ -405,7 +405,28 @@ export async function enviarMensagem(
       // `promo_gifts` estao com `phone_e164: null`) o e-mail nao entrega: o
       // WhatsApp do Zapp nao fala com e-mail. O canal que existe e' o grupo de
       // trabalho do departamento - ordem do dono, 14/12/2026.
-      const grupoDoDepto = await deps.repo.grupoDoColaborador(perfil.id);
+      //
+      // O cadastro do DP e' quem guarda departamento e telefone: `team_members`
+      // so existe para quem tem conta, entao o perfil sozinho nao alcanca o
+      // grupo do departamento de quem chegou agora.
+      const doDepartamento = email
+        ? await deps.repo.colaboradorSemContaPorEmail(email)
+        : null;
+      const cadastro = doDepartamento && doDepartamento.ativo ? doDepartamento : null;
+      if (cadastro) colaboradorSemContaId = cadastro.id;
+      if (cadastro && !cadastro.opt_out_grupo) {
+        const doCadastro = await deps.repo.grupoDoDepartamento(cadastro.departamento_id);
+        const chaveCadastro = doCadastro
+          ? resolverDestino("grupo", doCadastro.jid)
+          : null;
+        if (doCadastro && chaveCadastro && doCadastro.group_key) {
+          grupo = doCadastro;
+          chaveGrupo = doCadastro.group_key;
+          destinoFinal = chaveCadastro.destino;
+          viaGrupo = true;
+        }
+      }
+      const grupoDoDepto = grupo ? null : await deps.repo.grupoDoColaborador(perfil.id);
       if (grupoDoDepto) {
         const chave = resolverDestino("grupo", grupoDoDepto.jid);
         if (chave) {
