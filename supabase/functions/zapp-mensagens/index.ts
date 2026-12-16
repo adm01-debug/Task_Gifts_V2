@@ -658,10 +658,11 @@ export async function enviarMensagem(
  */
 export async function notificarPendentes(
   deps: ZappDeps,
-): Promise<{ tentadas: number; enviadas: number; semDestino: number }> {
+): Promise<{ tentadas: number; enviadas: number; semDestino: number; emEspera: number }> {
   const pendentes = await deps.repo.notificacoesSemEnvio(LIMITE_NOTIFICACOES);
   let enviadas = 0;
   let semDestino = 0;
+  let emEspera = 0;
   const semPerfil: string[] = [];
   for (const notificacao of pendentes) {
     const perfil = await deps.repo.perfilPorId(notificacao.user_id);
@@ -679,6 +680,10 @@ export async function notificarPendentes(
     });
     if (resultado.status === "enviado") enviadas++;
     if (resultado.status === "sem_destino") semDestino++;
+    // Ja tentado e ainda dentro do intervalo de repeticao: nao saiu, mas
+    // tambem nao e' caso de "sem destino". Contar separado impede o resumo de
+    // dizer "zero sem destino" enquanto nada chega ao colaborador.
+    if (resultado.status === "ja_tentado") emEspera++;
   }
   if (semPerfil.length > 0) {
     await deps.repo.descartarNotificacoes(
@@ -686,7 +691,7 @@ export async function notificarPendentes(
       "Destinatario do aviso nao existe mais: notificacao orfa.",
     ).catch(() => null);
   }
-  return { tentadas: pendentes.length, enviadas, semDestino };
+  return { tentadas: pendentes.length, enviadas, semDestino, emEspera };
 }
 
 export async function diagnosticar(deps: ZappDeps): Promise<Response> {
