@@ -1068,10 +1068,12 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // volta), a proxima rodada do cron entrega - antes, a primeira tentativa
       // virava uma linha e o aviso nunca mais era tentado.
       const { data: jaEnviadas } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, created_at").in("notificacao_id", ids);
+        .select("notificacao_id, status, saiu_do_servidor, created_at")
+        .in("notificacao_id", ids);
       const linhas = (jaEnviadas ?? []) as {
         notificacao_id: string | null;
         status: string;
+        saiu_do_servidor?: boolean | null;
         created_at: string | null;
       }[];
       const enviadas = new Set<string>(
