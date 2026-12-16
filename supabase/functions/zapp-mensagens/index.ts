@@ -127,6 +127,8 @@ export interface LinhaLog {
   // sem_destino e gravado de imediato quando o colaborador nao tem telefone.
   status: "pendente" | "sem_destino";
   erro?: string | null;
+  /** `false` = parou antes do Zapp; a fila nao repete sozinha. */
+  saiu_do_servidor?: boolean;
 }
 
 /** Operacoes de banco que a edge usa (interface curta: o teste injeta stub). */
@@ -156,9 +158,14 @@ export interface Repositorio {
   atualizarMensagem: (
     id: string,
     patch: {
-      status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
+      status: "pendente" | "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
       erro?: string | null;
       id_externo?: string | null;
+      /**
+       * `false` = o envio parou antes de chamar o Zapp. Sem isso, toda `falhou`
+       * parecia recusa do canal e voltava a fila, batendo no Zapp de novo.
+       */
+      saiu_do_servidor?: boolean;
     },
   ) => Promise<void>;
   notificacoesSemEnvio: (limite: number, horas?: number) => Promise<NotificacaoPendente[]>;
@@ -230,6 +237,8 @@ export interface AvisoJaTentado {
   status: string;
   destino_nome: string | null;
   erro: string | null;
+  /** `false` = parou antes do Zapp (cadastro); nao volta sozinho na fila. */
+  saiu_do_servidor?: boolean | null;
   created_at: string | null;
 }
 
@@ -380,6 +389,7 @@ export async function enviarMensagem(
         notificacao_id: pedido.notificacaoId ?? null,
         status: "sem_destino",
         erro: motivo,
+        saiu_do_servidor: false,
       }).catch(() => null);
       return { status: "sem_destino", mensagemId: null, destino: null, erro: motivo };
     }
@@ -495,6 +505,7 @@ export async function enviarMensagem(
         status: "sem_destino",
         erro:
           "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.",
+        saiu_do_servidor: false,
       }).catch(() => null);
       return {
         status: "sem_destino",
@@ -588,7 +599,13 @@ export async function enviarMensagem(
           ? erroDoZapp(cadastro.status)
           : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status}).`;
         if (mensagemId) {
-          await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
+          await deps.repo.atualizarMensagem(mensagemId, {
+            status: "falhou",
+            erro,
+            // O cadastro no Zapp falhou: nenhuma mensagem saiu daqui, entao
+            // repetir a cada hora so repete o mesmo erro.
+            saiu_do_servidor: false,
+          })
             .catch(() => null);
         }
         return { status: "falhou", mensagemId, destino: destinoFinal, erro };
@@ -605,8 +622,11 @@ export async function enviarMensagem(
         detalhe ? ` ${detalhe.replace(/\s+/g, " ").trim().slice(0, 200)}` : ""
       }`.trim();
       if (mensagemId) {
-        await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
-          .catch(() => null);
+        await deps.repo.atualizarMensagem(mensagemId, {
+          status: "falhou",
+          erro,
+          saiu_do_servidor: true,
+        }).catch(() => null);
       }
       return { status: "falhou", mensagemId, destino: destinoFinal, erro };
     }
@@ -625,6 +645,7 @@ export async function enviarMensagem(
         await deps.repo.atualizarMensagem(mensagemId, {
           status: "falhou",
           erro: motivo.slice(0, 300),
+          saiu_do_servidor: true,
         }).catch(() => null);
       }
       return {
@@ -638,6 +659,7 @@ export async function enviarMensagem(
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "enviado",
         erro: null,
+        saiu_do_servidor: true,
         id_externo: typeof linha?.ref === "string" ? linha.ref : null,
       }).catch(() => null);
     }
@@ -1024,6 +1046,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
             texto: linha.texto,
             status: linha.status,
             erro: linha.erro ?? null,
+            saiu_do_servidor: false,
           })
           .eq("notificacao_id", linha.notificacao_id)
           .select("id").maybeSingle();
@@ -1049,10 +1072,12 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // volta), a proxima rodada do cron entrega - antes, a primeira tentativa
       // virava uma linha e o aviso nunca mais era tentado.
       const { data: jaEnviadas } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, created_at").in("notificacao_id", ids);
+        .select("notificacao_id, status, saiu_do_servidor, created_at")
+        .in("notificacao_id", ids);
       const linhas = (jaEnviadas ?? []) as {
         notificacao_id: string | null;
         status: string;
+        saiu_do_servidor?: boolean | null;
         created_at: string | null;
       }[];
       const enviadas = new Set<string>(
@@ -1066,10 +1091,19 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // mensagens e nao deixavam o aviso novo passar.
       const desdeRepeticao = new Date(Date.now() - INTERVALO_REPETICAO_MINUTOS * 60_000)
         .toISOString();
+      // `sem_destino`/telefone-e-mail ausente nao melhoram sozinhos: o mesmo
+      // colaborador sem cadastro voltava a fila a cada hora, batia no Zapp e virava
+      // `falhou` para sempre (producao 15/12/2026: seis avisos em 400 por hora).
+      // `falhou` que nunca saiu do servidor (`saiu_do_servidor: false`) e' o mesmo
+      // caso: so volta quando alguem corrige o cadastro, e a correcao chega como
+      // aviso novo. Repeticao fica para quem de fato saiu e o recibo ficou pendente.
+      const soComCadastro = new Set(["sem_destino", "telefone_ausente", "email_ausente"]);
       const repetivel = new Set<string>(
         linhas
           .filter((linha) =>
             linha.notificacao_id !== null && linha.status !== "enviado" &&
+            !soComCadastro.has(linha.status) &&
+            linha.saiu_do_servidor !== false &&
             (linha.created_at ?? "") <= desdeRepeticao
           )
           .map((linha): string => linha.notificacao_id as string),
@@ -1091,13 +1125,14 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       if (ids.length === 0) return [];
       const desde = new Date(Date.now() - minutos * 60_000).toISOString();
       const { data } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, destino_nome, erro, created_at")
+        .select("notificacao_id, status, destino_nome, erro, saiu_do_servidor, created_at")
         .in("notificacao_id", ids)
         .gt("created_at", desde)
         .order("created_at", { ascending: false });
       // `sem_destino` fica fora: repetir a cada rodada com o mesmo cadastro nao
       // muda nada e so ocupa o lote (o colaborador precisa de telefone ou de um
-      // grupo no departamento). O resto pode ter dado certo naquela mensagem.
+      // grupo no departamento). `falhou` fica: pode ter sido erro transitorio do
+      // canal e o aviso precisa de nova chance depois do intervalo minimo.
       return ((data ?? []) as AvisoJaTentado[]).filter((linha) =>
         linha.notificacao_id !== null && linha.status !== "enviado" &&
         linha.status !== "sem_destino"
