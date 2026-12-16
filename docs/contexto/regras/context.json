@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30362e3318047433f8490a4a1959f852bd86a6d8",
+  "sha": "d0edb4fd856d532e768de4a7b6a6ef869e797760",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-16 01:22 UTC",
+  "generated_at": "2026-12-16 02:12 UTC",
   "files_total": 2407,
   "code_files": 2264,
-  "code_lines": 385751
+  "code_lines": 385870
  },
  "version": "1.3.2",
- "facts_hash": "d0d1024f8dd3e08d",
+ "facts_hash": "a31c9ba92df055fd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -63518,7 +63518,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 21532,
+   "lines": 21651,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -66000,6 +66000,9 @@
      "supabase/functions/zapp-mensagens/index.ts"
     ],
     "update": [
+     "supabase/functions/zapp-mensagens/index.ts"
+    ],
+    "ref": [
      "supabase/functions/zapp-mensagens/index.ts"
     ]
    }
@@ -97390,6 +97393,18 @@
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
     "value": "zapp_indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
     "kind": "escreve"
    },
    {
@@ -209572,7 +209587,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 1218,
+   "lines": 1286,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -209585,6 +209600,7 @@
     "interface ResultadoEnvio",
     "function enviarMensagem",
     "function notificarPendentes",
+    "function telefoneDaNotificacao",
     "function diagnosticar",
     "interface GrupoParaSalvar",
     "interface ResultadoGrupo",
@@ -209651,6 +209667,18 @@
      "op": "select"
     },
     {
+     "table": "zapp_mensagens",
+     "op": "select"
+    },
+    {
+     "table": "zapp_mensagens",
+     "op": "update"
+    },
+    {
+     "table": "zapp_mensagens",
+     "op": "ref"
+    },
+    {
      "table": "user_roles",
      "op": "select"
     },
@@ -209706,6 +209734,7 @@
     ],
     "notifications": [
      "created_at",
+     "data",
      "id",
      "message",
      "title",
@@ -209873,6 +209902,16 @@
     },
     {
      "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "sent",
      "kind": "compara"
     },
@@ -209930,7 +209969,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 858,
+   "lines": 909,
    "errors": [
     "email invalido",
     "nenhum destinatario resolvido"
@@ -213432,10 +213471,27 @@
   }
  },
  "git": {
-  "sha": "30362e3318047433f8490a4a1959f852bd86a6d8",
+  "sha": "d0edb4fd856d532e768de4a7b6a6ef869e797760",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "d0edb4f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)",
+    "files": [
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts"
+    ]
+   },
+   {
+    "sha": "3e6ae68",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)",
+    "files": []
+   },
    {
     "sha": "30362e3",
     "date": "2026-12-15",
@@ -213809,37 +213865,16 @@
      "src/components/ui/sidebar.tsx",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "87fe918",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(estado): varredura dos 17 orfaos com veredito por grupo (#896)",
-    "files": [
-     "docs/estado/02-componentes.md"
-    ]
-   },
-   {
-    "sha": "e34be31",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(auth): aviso de tentativas usa o primeiro degrau real do bloqueio (#895)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "src/lib/authValidations.ts",
-     "src/pages/Auth.tsx",
-     "src/test/regraDeNomeELimiteDeLogin.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    8
+    9
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    8
+    9
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -213910,8 +213945,8 @@
     2
    ],
    [
-    "docs/estado/09-validacao-e-errata.md",
-    2
+    "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+    1
    ]
   ]
  }

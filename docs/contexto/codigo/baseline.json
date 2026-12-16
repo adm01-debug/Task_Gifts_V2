@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30362e3318047433f8490a4a1959f852bd86a6d8",
+  "commit": "d0edb4fd856d532e768de4a7b6a6ef869e797760",
   "branch": "main",
-  "data_commit": "2026-12-15T22:21:42-03:00",
+  "data_commit": "2026-12-15T23:11:29-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0edb4f",
+    "data": "2026-12-15",
+    "assunto": "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)"
+   },
+   {
+    "sha": "3e6ae68",
+    "data": "2026-12-15",
+    "assunto": "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)"
+   },
    {
     "sha": "30362e3",
     "data": "2026-12-15",
@@ -121,19 +131,9 @@
     "sha": "d078a8b",
     "data": "2026-12-14",
     "assunto": "fix(testes): tela de dialogo nao trava mais os testes seguintes do arquivo (#905)"
-   },
-   {
-    "sha": "b5e4dd5",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): sobe o Storybook de 10.6.9 para 11.0.5 em bloco (#903)"
-   },
-   {
-    "sha": "5d058fc",
-    "data": "2026-12-14",
-    "assunto": "chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)"
    }
   ],
-  "arquivos_mudados_7d": 708,
+  "arquivos_mudados_7d": 706,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -250,19 +250,19 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
     "mudancas": 8
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 8
    },
    {
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2394,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 324997,
+  "linhas_codigo": 325116,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21532
+   "linhas": 21651
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -481,16 +481,16 @@
    "linhas": 1970
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 1286
+  },
+  {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1280
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/index.ts",
    "linhas": 1269
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1218
   },
   {
    "arquivo": "scripts/automation.mjs",
@@ -517,12 +517,12 @@
    "linhas": 937
   },
   {
-   "arquivo": "scripts/maintenance/run.mjs",
-   "linhas": 899
+   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+   "linhas": 909
   },
   {
-   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 858
+   "arquivo": "scripts/maintenance/run.mjs",
+   "linhas": 899
   },
   {
    "arquivo": "src/lib/campaignImport.ts",

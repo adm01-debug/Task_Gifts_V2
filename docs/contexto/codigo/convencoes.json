@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)",
+   "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)",
    "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)",
    "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)",
-   "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)",
-   "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)",
-   "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)"
+   "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

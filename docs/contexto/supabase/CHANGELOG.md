@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 02:12 UTC
+
+- **edge functions** alterado (1): `zapp-mensagens`
+
 ## 2026-12-16 01:22 UTC
 
 - **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.zapp_grupo_do_colaborador(_usuario_id uuid)`
