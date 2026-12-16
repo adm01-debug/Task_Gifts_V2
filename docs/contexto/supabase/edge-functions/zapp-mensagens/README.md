@@ -4,7 +4,7 @@
 |---|---|
 | nome | zapp-mensagens |
 | status | ACTIVE |
-| versão | 36 |
+| versão | 37 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts |
 | import_map |  |

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)",
    "fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)",
    "feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)",
    "fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)",
-   "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)",
-   "fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)"
+   "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

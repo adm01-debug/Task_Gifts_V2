@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eab157e3b274839b85ec986c6c229ce80c2b2c95",
+  "commit": "24ceffb7e6745a2e7e154654c03bc2d7ab8d5646",
   "branch": "main",
-  "data_commit": "2026-12-16T17:31:32-03:00",
+  "data_commit": "2026-12-16T18:19:50-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "24ceffb",
+    "data": "2026-12-16",
+    "assunto": "fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)"
+   },
    {
     "sha": "eab157e",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "960b8a2",
     "data": "2026-12-15",
     "assunto": "chore(banco): consultas do erro e dos jobs do Zapp (#912)"
-   },
-   {
-    "sha": "5ea1c63",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)"
    }
   ],
-  "arquivos_mudados_7d": 579,
+  "arquivos_mudados_7d": 574,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -180,15 +180,15 @@
     "mudancas": 26
    },
    {
+    "pasta": "supabase/functions/zapp-mensagens",
+    "mudancas": 26
+   },
+   {
     "pasta": "src/components/engagement",
     "mudancas": 24
    },
    {
     "pasta": "src/components/mobile",
-    "mudancas": 24
-   },
-   {
-    "pasta": "supabase/functions/zapp-mensagens",
     "mudancas": 24
    },
    {
@@ -227,18 +227,14 @@
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/estado/06-integracoes.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 11
    },
    {
@@ -250,12 +246,16 @@
     "mudancas": 10
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 9
+    "arquivo": "package.json",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/estado/01-paginas-e-rotas.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/estado/07-infra-ci-testes.md",
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2399,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325398,
+  "linhas_codigo": 325456,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21854
+   "linhas": 21912
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +482,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1363
+   "linhas": 1369
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -497,12 +497,12 @@
    "linhas": 1188
   },
   {
-   "arquivo": "src/pages/Postmortems.tsx",
-   "linhas": 1079
+   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+   "linhas": 1087
   },
   {
-   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 1035
+   "arquivo": "src/pages/Postmortems.tsx",
+   "linhas": 1079
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
