@@ -815,8 +815,8 @@ Deno.test("enviarMensagem: falhou sem chamar o Zapp grava saiu_do_servidor false
     id: "dp-1",
     nome: "Ana",
     email: "ana@promo.test",
-    telefone_e164: null,
-    departamento_id: null,
+    telefone_e164: "+5511912345678",
+    departamento_id: "depto-sem-grupo",
     opt_out_grupo: true,
     ativo: true,
   };
@@ -831,7 +831,7 @@ Deno.test("enviarMensagem: falhou sem chamar o Zapp grava saiu_do_servidor false
   const resultado = await enviarMensagem(deps, {
     canal: "contato",
     usuarioId: semTelefone.id,
-    destinoBruto: "ana@promo.test",
+    semContaId: cadastroSemTelefone.id,
     texto: "oi",
   } as never);
   assertEquals(resultado.status, "falhou");
