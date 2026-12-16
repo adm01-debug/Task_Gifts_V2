@@ -843,40 +843,6 @@ Deno.test("enviarMensagem: sem destino nenhum nao chega ao Zapp e nao volta na f
   );
 });
 
-Deno.test("enviarMensagem: pedido do colaborador sem conta sai pelo e-mail do cadastro", async () => {
-  // O aviso pelo id do colaborador sem conta batia em "sem destino" quando nao
-  // havia telefone e o departamento nao tinha grupo: o e-mail do cadastro e' o
-  // destino que o Zapp conhece.
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
-  const cadastro: ColaboradorSemConta = {
-    id: "dp-2",
-    nome: "Bia",
-    email: "bia@promo.test",
-    telefone_e164: null,
-    departamento_id: "depto-sem-grupo",
-    opt_out_grupo: true,
-    ativo: true,
-  };
-  const repo = stubRepo({
-    perfis: [],
-    colaboradoresSemConta: [cadastro],
-    grupoDoColaborador: null,
-    registro,
-  });
-  const deps = depsCom(repo, () => Promise.resolve(aceito()));
-  const resultado = await enviarMensagem(deps, {
-    canal: "contato",
-    semContaId: cadastro.id,
-    texto: "oi",
-  } as never);
-  // Antes da correcao o pedido morria em `sem_destino` sem nunca chamar o Zapp:
-  // o e-mail do cadastro nao era aproveitado.
-  assertEquals(resultado.status, "enviado");
-  // upsert_collaborator (cadastro) + send (o id do espelho, sem telefone): dois
-  // pedidos ao Zapp e uma mensagem so.
-  assertEquals(registro.chamadas.length, 2);
-});
-
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
   Deno.env.delete("ZAPP_MENSAGENS_CRON_SECRET");
   Deno.env.delete("INTERNAL_FUNCTION_SECRET");

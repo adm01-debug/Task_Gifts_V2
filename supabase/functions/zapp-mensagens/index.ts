@@ -492,15 +492,6 @@ export async function enviarMensagem(
       destinoFinal = email;
     }
 
-    // Alguem sem conta pediu pelo proprio id: o e-mail do cadastro do DP e' o
-    // destino que o Zapp conhece. Sem isso o pedido morria como "sem destino".
-    if (!destinoFinal && colaboradorSemContaId) {
-      const cadastro = await deps.repo.colaboradorSemContaPorId(colaboradorSemContaId)
-        .catch(() => null);
-      const emailDoCadastro = cadastro?.email?.trim().toLowerCase() ?? null;
-      if (emailDoCadastro && emailDoCadastro.includes("@")) destinoFinal = emailDoCadastro;
-    }
-
     if (!destinoFinal) {
       await deps.repo.registrarMensagem({
         canal: "contato",
