@@ -771,6 +771,62 @@ Deno.test("notificacoesSemEnvio: falha recente nao volta na rodada seguinte", as
   assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-antiga"]);
 });
 
+Deno.test("notificacoesSemEnvio: falha que nem chegou ao Zapp nao volta na fila", async () => {
+  // Producao (15/12/2026): seis avisos velhos em `falhou` com "Zapp respondeu
+  // 400." voltavam a cada hora, batiam no Zapp e falhavam de novo - o cadastro
+  // nunca muda sozinho, e a correcao chega como aviso novo.
+  const agora = Date.now();
+  const notificacoes = [
+    { id: "n-cadastro", user_id: "perfil-1", title: "a", message: null, created_at: "2026-12-15" },
+    { id: "n-rede", user_id: "perfil-1", title: "b", message: null, created_at: "2026-12-14" },
+    { id: "n-historico", user_id: "perfil-1", title: "c", message: null, created_at: "2026-12-13" },
+  ];
+  const velha = new Date(agora - 180 * 60_000).toISOString();
+  const jaTentadas = [
+    { notificacao_id: "n-cadastro", status: "falhou", saiu_do_servidor: false, created_at: velha },
+    { notificacao_id: "n-rede", status: "falhou", saiu_do_servidor: true, created_at: velha },
+    { notificacao_id: "n-historico", status: "falhou", saiu_do_servidor: null, created_at: velha },
+  ];
+  const consultas = (nome: string) => ({
+    select: () => consultas(nome),
+    gte: () => consultas(nome),
+    gt: () => consultas(nome),
+    in: () => Promise.resolve({ data: jaTentadas, error: null }),
+    order: () => consultas(nome),
+    limit: () => Promise.resolve({
+      data: nome === "notifications" ? notificacoes : jaTentadas,
+      error: null,
+    }),
+  });
+  const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
+  const pendentes = await repo.notificacoesSemEnvio(5);
+  // `n-historico` (NULL) continua repetivel: linha antiga nao pode perder a
+  // unica chance de entrega por causa da coluna nova.
+  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-rede", "n-historico"]);
+});
+
+Deno.test("enviarMensagem: falhou sem chamar o Zapp grava saiu_do_servidor false", async () => {
+  // O cadastro do colaborador no Zapp falhou: nenhuma mensagem saiu. Sem a marca,
+  // a fila tratava como recusa do canal e reenviava a cada hora.
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    grupoDoColaborador: null,
+    registro,
+  });
+  const deps = depsCom(repo, () => Promise.resolve(new Response("nada", { status: 500 })));
+  const resultado = await enviarMensagem(deps, {
+    canal: "contato",
+    usuarioId: perfilSemTelefone.id,
+    texto: "oi",
+  } as never);
+  assertEquals(resultado.status, "falhou");
+  const patch = registro.atualizacoes.find((a) => a.patch.status === "falhou")?.patch as
+    | { saiu_do_servidor?: boolean }
+    | undefined;
+  assertEquals(patch?.saiu_do_servidor, false);
+});
+
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
   Deno.env.delete("ZAPP_MENSAGENS_CRON_SECRET");
   Deno.env.delete("INTERNAL_FUNCTION_SECRET");
