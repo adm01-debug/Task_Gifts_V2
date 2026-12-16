@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a33fcee93c` · branch `main` · 2026-12-16 19:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eab157e3b2` · branch `main` · 2026-12-16 20:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4865,4 +4865,4 @@ _nenhum item encontrado_
 | apenas que o payload chegue tipado, íntegro e sem valores impossíveis. | `src/lib/wagerLeaderboard.ts` |
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
-| … +319 linhas — lista completa em `context.json` | |
+| … +321 linhas — lista completa em `context.json` | |

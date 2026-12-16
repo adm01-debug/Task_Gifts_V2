@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a33fcee93cd09243543c1e98849ca3937aa83e35",
+  "sha": "eab157e3b274839b85ec986c6c229ce80c2b2c95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-16 19:35 UTC",
-  "files_total": 2411,
-  "code_files": 2268,
-  "code_lines": 386178
+  "generated_at": "2026-12-16 20:32 UTC",
+  "files_total": 2412,
+  "code_files": 2269,
+  "code_lines": 386309
  },
  "version": "1.3.2",
- "facts_hash": "8abf4106de87d1fd",
+ "facts_hash": "a873e23dfb2c11c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "languages": {
    ".ts": 939,
    ".tsx": 867,
-   ".sql": 426,
+   ".sql": 427,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -20960,6 +20960,13 @@
       "fk": "colaboradores_sem_conta.id ON DELETE SET NULL",
       "generated": "",
       "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+     },
+     {
+      "name": "saiu_do_servidor",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql"
      }
     ],
     "constraints": [
@@ -40542,6 +40549,7 @@
    "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql",
    "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
    "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
+   "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -54690,7 +54698,8 @@
    "column:zapp_mensagens.grupo_id": "Preenchido quando o aviso individual caiu no grupo do departamento.",
    "table:colaboradores_sem_conta": "Colaborador do Departamento Pessoal sem conta no Task Gifts. O aviso individual vai ao telefone; sem telefone ou com opt_out, ao grupo do departamento.",
    "column:zapp_mensagens.colaborador_sem_conta_id": "Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts.",
-   "table:_internal.migration_log": "Quais migrations foram aplicadas fora do fluxo automatico, com data e origem."
+   "table:_internal.migration_log": "Quais migrations foram aplicadas fora do fluxo automatico, com data e origem.",
+   "column:zapp_mensagens.saiu_do_servidor": "true: a requisicao chegou ao Zapp (envio aceito ou recusado por ele). false: parou antes (cadastro/validacao) e nao volta sozinho na fila. NULL: linha anterior a 20261300300000."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63694,7 +63703,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 21748,
+   "lines": 21854,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -63892,8 +63901,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 395,
-   "lines": 54871,
+   "files": 396,
+   "lines": 54896,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -67415,6 +67424,7 @@
     "erro",
     "id",
     "notificacao_id",
+    "saiu_do_servidor",
     "status"
    ]
   },
@@ -76398,6 +76408,14 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "text": "Uma tentativa so e' repetida depois do intervalo minimo: sem isso os"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "text": "canal e o aviso precisa de nova chance depois do intervalo minimo."
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "text": "`n-historico` (NULL) continua repetivel: linha antiga nao pode perder a"
    },
    {
     "file": "supabase/functions/zapp-mensagens/index_test.ts",
@@ -97462,7 +97480,7 @@
    {
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
-    "value": "enviado",
+    "value": "pendente",
     "kind": "escreve"
    },
    {
@@ -97715,6 +97733,24 @@
     "file": "supabase/functions/zapp-mensagens/index_test.ts",
     "field": "status",
     "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index_test.ts",
+    "field": "status",
+    "value": "falhou",
     "kind": "escreve"
    },
    {
@@ -209973,7 +210009,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 1328,
+   "lines": 1363,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -210122,6 +210158,7 @@
      "erro",
      "id",
      "notificacao_id",
+     "saiu_do_servidor",
      "status"
     ],
     "notifications": [
@@ -210173,7 +210210,7 @@
     },
     {
      "field": "status",
-     "value": "enviado",
+     "value": "pendente",
      "kind": "escreve"
     },
     {
@@ -210371,7 +210408,8 @@
     "* Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato",
     "* Intervalo minimo entre duas tentativas do mesmo aviso. Falha do canal",
     "status para mostrar ao administrador - falha de WhatsApp nao pode derrubar a",
-    "Uma tentativa so e' repetida depois do intervalo minimo: sem isso os"
+    "Uma tentativa so e' repetida depois do intervalo minimo: sem isso os",
+    "canal e o aviso precisa de nova chance depois do intervalo minimo."
    ],
    "pagination": [
     "1"
@@ -210380,7 +210418,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 964,
+   "lines": 1035,
    "errors": [
     "email invalido",
     "nenhum destinatario resolvido"
@@ -210425,9 +210463,25 @@
      "field": "status",
      "value": "falhou",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
+    "`n-historico` (NULL) continua repetivel: linha antiga nao pode perder a",
     "Sem `limit`, o PostgREST devolve um array; o stub segue a API real."
    ],
    "uses_service_role": true
@@ -213789,6 +213843,10 @@
    "lines": 54,
    "uses_service_role": true
   },
+  "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql": {
+   "path": "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql",
+   "lines": 25
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -213906,10 +213964,21 @@
   }
  },
  "git": {
-  "sha": "a33fcee93cd09243543c1e98849ca3937aa83e35",
+  "sha": "eab157e3b274839b85ec986c6c229ce80c2b2c95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "eab157e",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)",
+    "files": [
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts",
+     "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql"
+    ]
+   },
    {
     "sha": "a33fcee",
     "date": "2026-12-16",
@@ -214270,25 +214339,16 @@
     "files": [
      "supabase/migrations/20261290000000_check_de_nome_do_perfil.sql"
     ]
-   },
-   {
-    "sha": "ef80b11",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)",
-    "files": [
-     "src/test/setup.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    11
+    12
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    11
+    12
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -214351,15 +214411,15 @@
     2
    ],
    [
+    "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
     1
    ],
    [
     "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql",
     1
    ]
   ]

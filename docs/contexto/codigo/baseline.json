@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a33fcee93cd09243543c1e98849ca3937aa83e35",
+  "commit": "eab157e3b274839b85ec986c6c229ce80c2b2c95",
   "branch": "main",
-  "data_commit": "2026-12-16T16:33:04-03:00",
+  "data_commit": "2026-12-16T17:31:32-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "eab157e",
+    "data": "2026-12-16",
+    "assunto": "fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)"
+   },
    {
     "sha": "a33fcee",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "5ea1c63",
     "data": "2026-12-15",
     "assunto": "fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)"
-   },
-   {
-    "sha": "f83f911",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)"
    }
   ],
-  "arquivos_mudados_7d": 585,
+  "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
-    "mudancas": 22
+    "mudancas": 24
    },
    {
     "pasta": "src/integrations/supabase",
@@ -226,19 +226,19 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/estado/06-integracoes.md",
     "mudancas": 11
    },
    {
     "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 11
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2398,
+  "arquivos_total": 2399,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325292,
+  "linhas_codigo": 325398,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 25,
   "tabelas": 259,
-  "migrations": 395,
+  "migrations": 396,
   "cron_jobs": 46,
   "testes": 629,
   "workflows": 7,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21748
+   "linhas": 21854
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -482,7 +482,7 @@
   },
   {
    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1328
+   "linhas": 1363
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -501,6 +501,10 @@
    "linhas": 1079
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+   "linhas": 1035
+  },
+  {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
    "linhas": 1017
   },
@@ -511,10 +515,6 @@
   {
    "arquivo": "src/i18n/translations.ts",
    "linhas": 977
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
-   "linhas": 964
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",

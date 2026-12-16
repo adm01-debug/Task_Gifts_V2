@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a33fcee93cd09243543c1e98849ca3937aa83e35` (2026-12-16T16:33:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eab157e3b274839b85ec986c6c229ce80c2b2c95` (2026-12-16T17:31:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1804), SQL (426), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1804), SQL (427), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2398 |
+| arquivos_total | 2399 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 325292 |
+| linhas_codigo | 325398 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 184 |
 | edge_functions | 25 |
 | tabelas | 259 |
-| migrations | 395 |
+| migrations | 396 |
 | cron_jobs | 46 |
 | testes | 629 |
 | workflows | 7 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15656 nós · 40792 arestas · 1126 comunidades · grafo do commit `a33fcee9`
+- 15658 nós · 40792 arestas · 1128 comunidades · grafo do commit `eab157e3`
 - comunidades maiores: react (339), Button (320), card.tsx (310), vitest (221), badge.tsx (218), cn (189), @testing-library/react (174), client.ts (167), Skeleton (156), skeleton.tsx (137), react-router-dom (121), lucide-react (113)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -325,10 +325,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (20)
 - scripts/db-audit/migration-pendentes.json (16)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
+- supabase/functions/zapp-mensagens/index.ts (12)
+- supabase/functions/zapp-mensagens/index_test.ts (12)
 - docs/estado/06-integracoes.md (11)
 - package.json (11)
-- supabase/functions/zapp-mensagens/index.ts (11)
-- supabase/functions/zapp-mensagens/index_test.ts (11)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
 - bun.lock (9)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `eab157e` fix(aviso): fila nao repete aviso que nem chegou ao Zapp (#935)
 - 2026-12-16 `a33fcee` feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)
 - 2026-12-16 `c830319` fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)
 - 2026-12-16 `a682942` infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `a286c89` feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)
 - 2026-12-15 `6b6d68f` feat(zapp): aviso sem telefone cai no grupo do departamento (#919)
 - 2026-12-15 `87b3852` fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)
-- 2026-12-15 `f1a6ab6` fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

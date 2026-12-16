@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a33fcee93c` · branch `main` · 2026-12-16 19:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eab157e3b2` · branch `main` · 2026-12-16 20:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -266,7 +266,7 @@
 | `webhook_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `weekly_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `zapp_grupos_trabalho` | Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2. | 9 colunas | migration |
-| `zapp_mensagens` | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). | 16 colunas | migration |
+| `zapp_mensagens` | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). | 17 colunas | migration |
 | `app_role` (enum) | admin, manager, employee |  | banco |
 | `quest_difficulty` (enum) | easy, medium, hard, expert |  | banco |
 | `quest_status` (enum) | draft, active, archived |  | banco |

@@ -1,17 +1,17 @@
 # Graph Report - Task_Gifts_V2  (2026-12-16)
 
 ## Corpus Check
-- 2368 files · ~1,776,785 words
+- 2369 files · ~1,777,683 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: .toml 5, (none) 5, .css 2)
 
 ## Summary
-- 15656 nodes · 40792 edges · 1126 communities (698 shown, 428 thin omitted)
+- 15658 nodes · 40792 edges · 1128 communities (698 shown, 430 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 678 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a33fcee9`
+- Built from commit: `eab157e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -936,6 +936,7 @@
 - public.security_alerts
 - public.profiles
 - public.zapp_mensagens
+- public.zapp_mensagens
 
 ## God Nodes (most connected - your core abstractions)
 1. `vitest` - 612 edges
@@ -964,7 +965,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1126 total, 428 thin omitted)
+## Communities (1128 total, 430 thin omitted)
 
 ### Community 0 - "react"
 Cohesion: 0.02
@@ -3760,8 +3761,8 @@ Nodes (3): public.webhook_idempotency, webhook_idempotency_expires_at_idx, webho
 
 ## Knowledge Gaps
 - **4251 isolated node(s):** `session-start.sh script`, `PATH`, `config`, `preview`, `$schema` (+4246 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6557 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **428 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6559 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **430 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

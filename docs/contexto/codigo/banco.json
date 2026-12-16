@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 395,
+ "migrations": 396,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -35390,6 +35390,13 @@
      "pk": false,
      "default": null,
      "ref": "notifications"
+    },
+    "saiu_do_servidor": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     },
     "solicitante_id": {
      "tipo": "uuid",
