@@ -22,6 +22,7 @@ interface Registro {
   atualizacoes: { id: string; patch: Record<string, unknown> }[];
   chamadas: { url: string; init: RequestInit }[];
   gruposGravados: Record<string, unknown>[];
+  descartes: { ids: string[]; motivo: string }[];
 }
 
 function stubRepo(opcoes: {
@@ -65,6 +66,10 @@ function stubRepo(opcoes: {
     },
     notificacoesSemEnvio: (limite) =>
       Promise.resolve((opcoes.notificacoes ?? []).slice(0, limite)),
+    descartarNotificacoes: (ids, motivo) => {
+      opcoes.registro?.descartes.push({ ids, motivo });
+      return Promise.resolve();
+    },
     papeisDoUsuario: () => Promise.resolve([]),
     salvarGrupo: (grupo) => {
       opcoes.registro?.gruposGravados.push({ ...grupo });
@@ -115,7 +120,7 @@ const perfilSemTelefone: Perfil = {
   email: null,
 };
 
-const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
 
 const semConta: ColaboradorSemConta = {
   id: "sem-conta-1",
@@ -149,7 +154,7 @@ Deno.test("enviarMensagem: grupo inativo nao chama o Zapp", async () => {
 });
 
 Deno.test("enviarMensagem: grupo vai para a porta unica com group_keys", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ grupos: [grupoAtivo], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
@@ -174,7 +179,7 @@ Deno.test("enviarMensagem: grupo vai para a porta unica com group_keys", async (
 });
 
 Deno.test("enviarMensagem: colaborador sem telefone nem e-mail vira sem_destino com registro", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSemTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => {
@@ -190,7 +195,7 @@ Deno.test("enviarMensagem: colaborador sem telefone nem e-mail vira sem_destino 
 });
 
 Deno.test("enviarMensagem: telefone mascarado do RH vira DDI + DDD + numero", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
@@ -207,7 +212,7 @@ Deno.test("enviarMensagem: telefone mascarado do RH vira DDI + DDD + numero", as
 });
 
 Deno.test("enviarMensagem: sem telefone cadastra o e-mail no Zapp antes de enviar", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSoEmail], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
@@ -230,7 +235,7 @@ Deno.test("enviarMensagem: sem telefone cadastra o e-mail no Zapp antes de envia
 });
 
 Deno.test("enviarMensagem: sem segredo o token do Zapp cobre a credencial", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
@@ -246,7 +251,7 @@ Deno.test("enviarMensagem: sem segredo o token do Zapp cobre a credencial", asyn
 });
 
 Deno.test("enviarMensagem: Zapp recusando o cadastro do colaborador vira falhou sem envio", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSoEmail], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, (url, init) => {
@@ -262,7 +267,7 @@ Deno.test("enviarMensagem: Zapp recusando o cadastro do colaborador vira falhou 
 });
 
 Deno.test("enviarMensagem: sem secret do Zapp nao envia e registra zapp_indisponivel", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => {
@@ -277,7 +282,7 @@ Deno.test("enviarMensagem: sem secret do Zapp nao envia e registra zapp_indispon
 });
 
 Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => Promise.resolve(new Response("{}", { status: 401 }))),
@@ -291,7 +296,7 @@ Deno.test("enviarMensagem: 401 do Zapp vira falhou com motivo legivel", async ()
 Deno.test("enviarMensagem: 400 do Zapp guarda o motivo da recusa", async () => {
   // Producao (15/12/2026): 24 avisos ficaram so com "Zapp respondeu 400." e
   // ninguem sabia qual era a recusa, o que travava a correcao.
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(
@@ -311,7 +316,7 @@ Deno.test("enviarMensagem: 400 do Zapp guarda o motivo da recusa", async () => {
 });
 
 Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error_code", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () =>
@@ -332,7 +337,7 @@ Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error
 });
 
 Deno.test("enviarMensagem: reenvio barrado pelo Zapp conta como enviado", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () =>
@@ -348,7 +353,7 @@ Deno.test("enviarMensagem: reenvio barrado pelo Zapp conta como enviado", async 
 });
 
 Deno.test("enviarMensagem: texto vazio nao toca no banco nem no Zapp", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   const resultado = await enviarMensagem(depsCom(repo, () => {
     registro.chamadas.push({ url: "nao-deveria", init: {} });
@@ -360,7 +365,7 @@ Deno.test("enviarMensagem: texto vazio nao toca no banco nem no Zapp", async () 
 });
 
 Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     perfis: [perfilComTelefone, perfilSemTelefone],
     registro,
@@ -384,7 +389,7 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
 });
 
 Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP", async () => {
-  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const perfilDaMaria: Perfil = {
     id: "perfil-3",
     display_name: "Maria (conta)",
@@ -415,7 +420,7 @@ Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP"
 });
 
 Deno.test("notificarPendentes: conta sem telefone no DP cai no grupo do departamento", async () => {
-  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const perfilDaMaria: Perfil = {
     id: "perfil-3",
     display_name: "Maria (conta)",
@@ -443,7 +448,7 @@ Deno.test("notificarPendentes: conta sem telefone no DP cai no grupo do departam
 });
 
 Deno.test("enviarMensagem: perfil so com e-mail cai no grupo do departamento do DP", async () => {
-  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     perfis: [{ ...perfilSoEmail, email: semConta.email }],
     colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
@@ -466,7 +471,7 @@ Deno.test("enviarMensagem: perfil so com e-mail cai no grupo do departamento do 
 });
 
 Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     perfis: [perfilSemTelefone],
     colaboradoresSemConta: [semConta],
@@ -481,6 +486,52 @@ Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino
   );
   assertEquals(resumo.enviadas, 0);
   assertEquals(resumo.semDestino, 1);
+});
+
+Deno.test("notificarPendentes: usuario que nao existe mais sai da fila", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({
+    perfis: [perfilComTelefone],
+    registro,
+    notificacoes: [
+      { id: "n-orfa", user_id: "usuario-apagado", title: "Aviso", message: "Sem perfil." },
+      { id: "n-1", user_id: "perfil-1", title: "Meta", message: "Aviso." },
+    ],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(registro.descartes.length, 1);
+  assertEquals(registro.descartes[0].ids, ["n-orfa"]);
+  assertEquals(resumo.enviadas, 1);
+});
+
+Deno.test("notificarPendentes: telefone da notificacao serve quando o perfil nao tem", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    colaboradoresSemConta: [],
+    registro,
+    notificacoes: [{
+      id: "n-1",
+      user_id: "perfil-2",
+      title: "Aviso",
+      message: "Do DP.",
+      data: { phone: "+5511988887777" },
+    }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.semDestino, 0);
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.recipients[0].phone, "5511988887777");
 });
 
 Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async () => {
@@ -499,7 +550,7 @@ Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async 
 });
 
 Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ registro });
   const resposta = await diagnosticar(
     depsCom(repo, (url, init) => {
@@ -529,7 +580,7 @@ Deno.test("diagnosticar: catalogo do Zapp prova credencial e conta destinos", as
 });
 
 Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas credenciais", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });
   await enviarMensagem(
     {
@@ -555,7 +606,7 @@ Deno.test("chamarEnvio: usa o slug do projeto configurado e manda as duas creden
 });
 
 Deno.test("salvarGrupoNoZapp: grava no Zapp antes de espelhar aqui", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ registro });
   const resultado = await salvarGrupoNoZapp(
     depsCom(repo, (url, init) => {
@@ -580,7 +631,7 @@ Deno.test("salvarGrupoNoZapp: grava no Zapp antes de espelhar aqui", async () =>
 });
 
 Deno.test("salvarGrupoNoZapp: JID invalido nao chega ao Zapp", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ registro });
   const resultado = await salvarGrupoNoZapp(
     depsCom(repo, () => {
@@ -595,7 +646,7 @@ Deno.test("salvarGrupoNoZapp: JID invalido nao chega ao Zapp", async () => {
 });
 
 Deno.test("salvarGrupoNoZapp: Zapp recusou = nada gravado aqui", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ registro });
   const resultado = await salvarGrupoNoZapp(
     depsCom(repo, () => Promise.resolve(new Response("{}", { status: 401 }))),
@@ -720,7 +771,7 @@ Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", a
 });
 
 Deno.test("enviarMensagem: colaborador sem conta recebe no telefone do DP", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     colaboradoresSemConta: [{ ...semConta, telefone_e164: "5511990001003" }],
     grupoDoDepartamento: grupoAtivo,
@@ -742,7 +793,7 @@ Deno.test("enviarMensagem: colaborador sem conta recebe no telefone do DP", asyn
 });
 
 Deno.test("enviarMensagem: colaborador sem conta e sem telefone vai ao grupo do departamento", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
     grupoDoDepartamento: grupoAtivo,
@@ -764,7 +815,7 @@ Deno.test("enviarMensagem: colaborador sem conta e sem telefone vai ao grupo do 
 });
 
 Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo nao recebe nada", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     colaboradoresSemConta: [{ ...semConta, telefone_e164: null, opt_out_grupo: true }],
     grupoDoDepartamento: grupoAtivo,
@@ -784,7 +835,7 @@ Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo nao recebe 
 });
 
 Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
     perfis: [perfilComTelefone],
     grupoDoColaborador: grupoAtivo,
@@ -803,7 +854,7 @@ Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento"
 });
 
 Deno.test("enviarMensagem: sem telefone e sem grupo o aviso continua sem_destino", async () => {
-  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilSemTelefone], grupoDoColaborador: null, registro });
   const resultado = await enviarMensagem(
     depsCom(repo, () => {
