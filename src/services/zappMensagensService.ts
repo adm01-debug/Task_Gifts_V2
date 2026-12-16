@@ -91,6 +91,7 @@ export interface ColaboradorDoDepartamento {
   email: string | null;
   telefone: string | null;
   departamento: string | null;
+  departamento_id: string | null;
   grupo: string | null;
   /** `true` quando o colaborador vem do Departamento Pessoal e ainda nao tem conta. */
   sem_conta: boolean;

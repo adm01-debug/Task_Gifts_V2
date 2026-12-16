@@ -53,6 +53,8 @@ interface LinhaColaborador {
   phone: string | null;
   departamento: string | null;
   grupo: string | null;
+  /** Id do departamento (so vem pela RPC, quando a tela tem permissao). */
+  departamento_id?: string | null;
   /** Colaborador do Departamento Pessoal que ainda nao tem conta aqui. */
   semConta?: boolean;
 }
@@ -139,6 +141,7 @@ export function MensagensColaboradores() {
           email: colaborador.email,
           phone: colaborador.telefone,
           departamento: colaborador.departamento,
+          departamento_id: colaborador.departamento_id ?? null,
           grupo: colaborador.grupo,
           semConta: colaborador.sem_conta,
         }));
@@ -147,6 +150,7 @@ export function MensagensColaboradores() {
       return simples.map((colaborador) => ({
         ...colaborador,
         departamento: null,
+        departamento_id: null,
         grupo: null,
       }));
     },
@@ -247,9 +251,9 @@ export function MensagensColaboradores() {
     [grupos.data],
   );
 
-  // Departamento com grupo ativo e ninguem vinculado nunca recebe aviso: a edge
-  // resolve o grupo pelo departamento do colaborador, e sem colaborador nao ha
-  // como chegar la. Some da tela e o resumo continua dizendo que esta tudo certo.
+  // Departamento com grupo ativo e nenhuma pessoa vinculada nunca recebe aviso:
+  // a edge acha o grupo pelo departamento do colaborador, e sem colaborador nao
+  // ha como chegar la. A tela dizia que estava tudo pronto e o aviso nao saia.
   const departamentosVazios = useMemo(() => {
     const comPessoa = new Set(
       (colaboradores.data ?? [])
@@ -257,18 +261,18 @@ export function MensagensColaboradores() {
         .filter((id): id is string => Boolean(id)),
     );
     const vistos = new Set<string>();
-    return gruposAtivos
-      .filter((grupo) => {
-        if (!grupo.departamento_id || comPessoa.has(grupo.departamento_id)) return false;
-        if (vistos.has(grupo.departamento_id)) return false;
-        vistos.add(grupo.departamento_id);
-        return true;
-      })
-      .map((grupo) => ({
+    const vazios: { departamento: string; grupo: string }[] = [];
+    for (const grupo of gruposAtivos) {
+      if (!grupo.departamento_id || comPessoa.has(grupo.departamento_id)) continue;
+      if (vistos.has(grupo.departamento_id)) continue;
+      vistos.add(grupo.departamento_id);
+      vazios.push({
         departamento: (departamentos ?? []).find((d) => d.id === grupo.departamento_id)?.name
           ?? "Departamento",
         grupo: grupo.nome,
-      }));
+      });
+    }
+    return vazios;
   }, [colaboradores.data, departamentos, gruposAtivos]);
 
   const colaboradorSelecionado = colaboradoresOrdenados.find(
@@ -555,6 +559,30 @@ export function MensagensColaboradores() {
               )}
             </div>
           </div>
+
+          {departamentosVazios.length > 0 && (
+            <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+              <p className="flex items-center gap-2 font-medium text-amber-700 dark:text-amber-400">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                Grupo sem ninguém: o aviso não chega
+              </p>
+              <p className="mt-1 text-muted-foreground">
+                O aviso por grupo procura o grupo do departamento de quem vai
+                receber. Enquanto ninguém estiver vinculado ao departamento, o
+                grupo abaixo fica sem uso.
+              </p>
+              <ul className="mt-2 space-y-1 text-muted-foreground">
+                {departamentosVazios.map((item) => (
+                  <li key={`${item.departamento}-${item.grupo}`}>
+                    <span className="font-medium text-foreground">{item.departamento}</span>
+                    {" — "}
+                    {item.grupo}
+                    {": vincule colaboradores ao departamento para o aviso chegar."}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {(grupos.data ?? []).length === 0 ? (
             <EmptyState
