@@ -247,6 +247,30 @@ export function MensagensColaboradores() {
     [grupos.data],
   );
 
+  // Departamento com grupo ativo e ninguem vinculado nunca recebe aviso: a edge
+  // resolve o grupo pelo departamento do colaborador, e sem colaborador nao ha
+  // como chegar la. Some da tela e o resumo continua dizendo que esta tudo certo.
+  const departamentosVazios = useMemo(() => {
+    const comPessoa = new Set(
+      (colaboradores.data ?? [])
+        .map((colaborador) => colaborador.departamento_id)
+        .filter((id): id is string => Boolean(id)),
+    );
+    const vistos = new Set<string>();
+    return gruposAtivos
+      .filter((grupo) => {
+        if (!grupo.departamento_id || comPessoa.has(grupo.departamento_id)) return false;
+        if (vistos.has(grupo.departamento_id)) return false;
+        vistos.add(grupo.departamento_id);
+        return true;
+      })
+      .map((grupo) => ({
+        departamento: (departamentos ?? []).find((d) => d.id === grupo.departamento_id)?.name
+          ?? "Departamento",
+        grupo: grupo.nome,
+      }));
+  }, [colaboradores.data, departamentos, gruposAtivos]);
+
   const colaboradorSelecionado = colaboradoresOrdenados.find(
     (colaborador) => colaborador.id === colaboradorId,
   );
