@@ -10387,6 +10387,7 @@ export type Database = {
         Row: {
           coin_reward: number
           completed_at: string | null
+          completed_by: string | null
           created_at: string | null
           current: number
           description: string | null
@@ -10405,6 +10406,7 @@ export type Database = {
         Insert: {
           coin_reward?: number
           completed_at?: string | null
+          completed_by?: string | null
           created_at?: string | null
           current?: number
           description?: string | null
@@ -10423,6 +10425,7 @@ export type Database = {
         Update: {
           coin_reward?: number
           completed_at?: string | null
+          completed_by?: string | null
           created_at?: string | null
           current?: number
           description?: string | null
