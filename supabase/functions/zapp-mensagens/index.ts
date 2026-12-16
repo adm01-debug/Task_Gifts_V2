@@ -101,12 +101,6 @@ export interface NotificacaoPendente {
   title: string;
   message: string | null;
   created_at?: string;
-  /**
-   * `data` que o emissor gravou na notificacao. Pode carregar o destino
-   * (`phone`/`telefone`): aviso para quem nao tem conta aqui so entrega pelo
-   * numero que o emissor conhece.
-   */
-  data?: unknown;
 }
 
 export interface ColaboradorSemConta {
@@ -681,9 +675,6 @@ export async function notificarPendentes(
       canal: "contato",
       texto: textoDaNotificacao(notificacao.title, notificacao.message),
       usuarioId: perfil.id,
-      // Sem telefone no perfil, o numero que o emissor gravou na notificacao e'
-      // o unico destino de quem ainda nao tem conta nem cadastro no DP.
-      destinoBruto: telefoneDaNotificacao(notificacao.data),
       notificacaoId: notificacao.id,
     });
     if (resultado.status === "enviado") enviadas++;
@@ -696,17 +687,6 @@ export async function notificarPendentes(
     ).catch(() => null);
   }
   return { tentadas: pendentes.length, enviadas, semDestino };
-}
-
-/** Telefone que o emissor gravou em `notifications.data`, se houver. */
-export function telefoneDaNotificacao(dados: unknown): string | null {
-  if (!dados || typeof dados !== "object") return null;
-  const campos = dados as Record<string, unknown>;
-  for (const chave of ["phone", "telefone", "telefone_e164", "celular"]) {
-    const valor = campos[chave];
-    if (typeof valor === "string" && valor.trim()) return valor.trim();
-  }
-  return null;
 }
 
 export async function diagnosticar(deps: ZappDeps): Promise<Response> {
@@ -1022,7 +1002,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
     async notificacoesSemEnvio(limite, horas = JANELA_DAS_NOTIFICACOES_HORAS) {
       const desde = new Date(Date.now() - horas * 3600_000).toISOString();
       const { data } = await client.from("notifications")
-        .select("id, user_id, title, message, created_at, data")
+        .select("id, user_id, title, message, created_at")
         .gte("created_at", desde)
         .order("created_at", { ascending: false })
         .limit(limite * 4);
