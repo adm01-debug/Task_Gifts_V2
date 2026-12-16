@@ -561,8 +561,8 @@ export function MensagensColaboradores() {
           </div>
 
           {departamentosVazios.length > 0 && (
-            <div className="rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
-              <p className="flex items-center gap-2 font-medium text-amber-700 dark:text-amber-400">
+            <div className="rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">
+              <p className="flex items-center gap-2 font-medium text-warning-strong">
                 <AlertTriangle className="h-4 w-4 shrink-0" />
                 Grupo sem ninguém: o aviso não chega
               </p>
