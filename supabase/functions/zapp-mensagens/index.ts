@@ -1066,10 +1066,16 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // mensagens e nao deixavam o aviso novo passar.
       const desdeRepeticao = new Date(Date.now() - INTERVALO_REPETICAO_MINUTOS * 60_000)
         .toISOString();
+      // `sem_destino` e "telefone/e-mail ausente" nao melhoram sozinhos: repetir
+      // depois da hora tentava de novo o mesmo colaborador sem cadastro, batia no
+      // Zapp e virava `falhou` para sempre. Volta a fila quando houver cadastro,
+      // ou quando o envio de fato saiu e o recibo ficou pendente.
+      const soComCadastro = new Set(["sem_destino", "telefone_ausente", "email_ausente"]);
       const repetivel = new Set<string>(
         linhas
           .filter((linha) =>
             linha.notificacao_id !== null && linha.status !== "enviado" &&
+            !soComCadastro.has(linha.status) &&
             (linha.created_at ?? "") <= desdeRepeticao
           )
           .map((linha): string => linha.notificacao_id as string),
