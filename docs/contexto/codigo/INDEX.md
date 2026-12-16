@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0edb4fd856d532e768de4a7b6a6ef869e797760` (2026-12-15T23:11:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d446e96be079f511415fb2a40e4cf4b80def9bdd` (2026-12-16T08:46:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1804), SQL (422), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1804), SQL (423), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2394 |
+| arquivos_total | 2395 |
 | arquivos_codigo | 1836 |
 | linhas_codigo | 325116 |
 | rotas | 95 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 184 |
 | edge_functions | 25 |
 | tabelas | 258 |
-| migrations | 391 |
+| migrations | 392 |
 | cron_jobs | 46 |
 | testes | 629 |
 | workflows | 7 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15644 nós · 40783 arestas · 1138 comunidades · grafo do commit `d0edb4fd`
+- 15645 nós · 40783 arestas · 1139 comunidades · grafo do commit `d446e96b`
 - comunidades maiores: lucide-react (402), Button (294), cn (277), react (242), Mentoria.tsx (193), @tanstack/react-query (177), ref_node_fs (151), navigation/index.ts (128), react-router-dom (121), client.ts (112), App.tsx (105), useProfiles.ts (102)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `d446e96` infra(cron): declara teto de 60 s nos cinco jobs internos (#929)
 - 2026-12-15 `d0edb4f` fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)
 - 2026-12-15 `3e6ae68` chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)
 - 2026-12-15 `30362e3` feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `2d3dc71` docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)
 - 2026-12-15 `158b352` fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)
 - 2026-12-15 `73cdd5a` chore(banco): consulta do alcance de cada colaborador no Zapp (#914)
-- 2026-12-15 `99a3646` fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

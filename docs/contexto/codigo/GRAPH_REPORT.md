@@ -1,17 +1,17 @@
 # Graph Report - Task_Gifts_V2  (2026-12-16)
 
 ## Corpus Check
-- 2364 files · ~1,775,377 words
+- 2365 files · ~1,775,701 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 16 file(s) not represented in the graph (top: .toml 5, (none) 5, .css 2)
 
 ## Summary
-- 15644 nodes · 40783 edges · 1138 communities (707 shown, 431 thin omitted)
+- 15645 nodes · 40783 edges · 1139 communities (707 shown, 432 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 678 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d0edb4fd`
+- Built from commit: `d446e96b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -978,7 +978,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (1138 total, 431 thin omitted)
+## Communities (1139 total, 432 thin omitted)
 
 ### Community 0 - "lucide-react"
 Cohesion: 0.02
@@ -3810,8 +3810,8 @@ Nodes (3): public.webhook_idempotency, webhook_idempotency_expires_at_idx, webho
 
 ## Knowledge Gaps
 - **4251 isolated node(s):** `session-start.sh script`, `PATH`, `config`, `preview`, `$schema` (+4246 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6549 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **431 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 6550 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **432 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
