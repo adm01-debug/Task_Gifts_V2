@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d446e96be079f511415fb2a40e4cf4b80def9bdd` (2026-12-16T08:46:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `258dc119a87cc25d6f5180b46faf4117b8baa778` (2026-12-16T08:53:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2395 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 325116 |
+| linhas_codigo | 325125 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15645 nós · 40783 arestas · 1139 comunidades · grafo do commit `d446e96b`
-- comunidades maiores: lucide-react (402), Button (294), cn (277), react (242), Mentoria.tsx (193), @tanstack/react-query (177), ref_node_fs (151), navigation/index.ts (128), react-router-dom (121), client.ts (112), App.tsx (105), useProfiles.ts (102)
+- 15644 nós · 40781 arestas · 1140 comunidades · grafo do commit `258dc119`
+- comunidades maiores: lucide-react (371), Button (315), cn (225), react (221), vitest (216), ref_node_fs (185), date-fns (130), MobileDrawer.tsx (126), questsService.ts (114), react-router-dom (111), useAuth (109), mobile/index.ts (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -329,10 +329,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (11)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
+- supabase/functions/zapp-mensagens/index.ts (10)
+- supabase/functions/zapp-mensagens/index_test.ts (10)
 - bun.lock (9)
 - docs/estado/01-paginas-e-rotas.md (9)
-- supabase/functions/zapp-mensagens/index.ts (9)
-- supabase/functions/zapp-mensagens/index_test.ts (9)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `258dc11` fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)
 - 2026-12-16 `d446e96` infra(cron): declara teto de 60 s nos cinco jobs internos (#929)
 - 2026-12-15 `d0edb4f` fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)
 - 2026-12-15 `3e6ae68` chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `1a897a8` chore(deps): bump 37 dependencias em minor/patch (#918)
 - 2026-12-15 `2d3dc71` docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)
 - 2026-12-15 `158b352` fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)
-- 2026-12-15 `73cdd5a` chore(banco): consulta do alcance de cada colaborador no Zapp (#914)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

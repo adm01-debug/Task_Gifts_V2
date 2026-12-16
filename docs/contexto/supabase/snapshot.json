@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "CREATING_PROJECT"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -329,15 +329,15 @@
       },
       {
         "created_at": 1795376887800,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/burn-rate-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "burn-rate-monitor",
         "slug": "burn-rate-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 82
+        "version": 83
       },
       {
         "created_at": 1785958695900,
@@ -377,27 +377,27 @@
       },
       {
         "created_at": 1795376892642,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/dispatch-critical-alert/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dispatch-critical-alert/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "dispatch-critical-alert",
         "slug": "dispatch-critical-alert",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 120
+        "version": 121
       },
       {
         "created_at": 1795376894026,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/error-budget-monitor/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/error-budget-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "error-budget-monitor",
         "slug": "error-budget-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 80
+        "version": 81
       },
       {
         "created_at": 1794660085774,
@@ -413,15 +413,15 @@
       },
       {
         "created_at": 1795514302582,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/passkey-auth/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/passkey-auth/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "passkey-auth",
         "slug": "passkey-auth",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1785958701509,
@@ -437,27 +437,27 @@
       },
       {
         "created_at": 1785958703551,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-outbox-dispatcher/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/push-outbox-dispatcher/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-outbox-dispatcher",
         "slug": "push-outbox-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 89
+        "version": 90
       },
       {
         "created_at": 1785958699480,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/push-public-key/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/push-public-key/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "push-public-key",
         "slug": "push-public-key",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 85
+        "version": 86
       },
       {
         "created_at": 1785958705268,
@@ -473,15 +473,15 @@
       },
       {
         "created_at": 1795373459835,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/security-weekly-digest/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/security-weekly-digest/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "security-weekly-digest",
         "slug": "security-weekly-digest",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 80
+        "version": 81
       },
       {
         "created_at": 1794660101904,
@@ -497,15 +497,15 @@
       },
       {
         "created_at": 1797348444443,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefa-eventos/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefa-eventos",
         "slug": "tarefa-eventos",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1794660104303,
@@ -545,15 +545,15 @@
       },
       {
         "created_at": 1795376906295,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webhook-health-monitor/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "webhook-health-monitor",
         "slug": "webhook-health-monitor",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 81
+        "version": 82
       },
       {
         "created_at": 1795365661833,
@@ -569,27 +569,27 @@
       },
       {
         "created_at": 1797303833178,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens",
         "slug": "zapp-mensagens",
         "status": "ACTIVE",
-        "updated_at": 1797387628709,
+        "updated_at": 1797422051512,
         "verify_jwt": "[REDACTED]",
-        "version": 31
+        "version": 33
       },
       {
         "created_at": 1797355501702,
-        "entrypoint_path": "file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens-canal/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/zapp-mensagens-canal/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "zapp-mensagens-canal",
         "slug": "zapp-mensagens-canal",
         "status": "ACTIVE",
-        "updated_at": 1797378159502,
+        "updated_at": 1797421642836,
         "verify_jwt": "[REDACTED]",
-        "version": 10
+        "version": 11
       }
     ],
     "enabled": true,
@@ -55185,7 +55185,7 @@
           "active": true,
           "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/zapp-mensagens',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{\"acao\":\"notificar_pendentes\"}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n",
           "database": "postgres",
-          "jobid": 72,
+          "jobid": 78,
           "jobname": "zapp-mensagens-pendentes-5min",
           "schedule": "*/5 * * * *",
           "username": "postgres"
@@ -70309,8 +70309,8 @@
         ],
         "definition": null,
         "definition_sha": "595d3a55492271c4",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -70339,8 +70339,8 @@
         ],
         "definition": null,
         "definition_sha": "ef3b5c1880ee4185",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -70399,8 +70399,8 @@
         ],
         "definition": null,
         "definition_sha": "72fb7348287785f6",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "plpgsql",
@@ -70479,8 +70479,8 @@
         ],
         "definition": null,
         "definition_sha": "83e278f2fbe038e1",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -70509,8 +70509,8 @@
         ],
         "definition": null,
         "definition_sha": "d98ed920180b8916",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -71864,7 +71864,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "privileges": "SELECT",
           "schema": "public",
           "table": "colaboradores_sem_conta"
         },
@@ -89561,43 +89561,13 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.zapp_colaboradores_do_departamento()",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.zapp_definir_opt_out_sem_conta(_suprimir boolean)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.zapp_destinos_do_colaborador(_usuario_id uuid)",
         "severity": "INFO"
       },
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.zapp_destinos_do_sem_conta(_colaborador_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.zapp_grupo_do_colaborador(_usuario_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.zapp_grupo_do_departamento(_departamento_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.zapp_meu_opt_out_sem_conta()",
         "severity": "INFO"
       }
     ],
@@ -91608,6 +91578,24 @@
         "statements": 6,
         "statements_sha": "749f7880077a2292",
         "version": "20261296000000"
+      },
+      {
+        "name": "aviso_ao_colaborador_sem_conta",
+        "statements": 31,
+        "statements_sha": "d3cd40cdc5d1d07f",
+        "version": "20261297000000"
+      },
+      {
+        "name": "cron_do_aviso_com_timeout_declarado",
+        "statements": 1,
+        "statements_sha": "a0db71510881b711",
+        "version": "20261298000000"
+      },
+      {
+        "name": "timeout_declarado_dos_jobs_internos",
+        "statements": 1,
+        "statements_sha": "db98f9aa3d195a6e",
+        "version": "20261299000000"
       }
     ],
     "policies": [

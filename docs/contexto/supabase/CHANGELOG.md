@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 11:54 UTC
+
+- **cron jobs** adicionado (1): `78:zapp-mensagens-pendentes-5min`
+- **cron jobs** removido (1): `72:zapp-mensagens-pendentes-5min`
+- **edge functions** alterado (11): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`
+- **functions** alterado (5): `public.zapp_colaboradores_do_departamento()`, `public.zapp_definir_opt_out_sem_conta(_suprimir boolean)`, `public.zapp_destinos_do_sem_conta(_colaborador_id uuid)`, `public.zapp_grupo_do_departamento(_departamento_id uuid)`, `public.zapp_meu_opt_out_sem_conta()`
+- **grants** alterado (1): `public.colaboradores_sem_conta:authenticated`
+- **lints** removido (5): `rpc_anon_executable:public.zapp_colaboradores_do_departamento()`, `rpc_anon_executable:public.zapp_definir_opt_out_sem_conta(_suprimir boolean)`, `rpc_anon_executable:public.zapp_destinos_do_sem_conta(_colaborador_id uuid)`, `rpc_anon_executable:public.zapp_grupo_do_departamento(_departamento_id uuid)`, `rpc_anon_executable:public.zapp_meu_opt_out_sem_conta()`
+- **migrations** adicionado (3): `20261297000000_aviso_ao_colaborador_sem_conta`, `20261298000000_cron_do_aviso_com_timeout_declarado`, `20261299000000_timeout_declarado_dos_jobs_internos`
+
 ## 2026-12-16 11:14 UTC
 
 - **colunas** adicionado (17): `_internal.migration_log.aplicada_em`, `_internal.migration_log.arquivo`, `_internal.migration_log.origem`, `_internal.migration_log.versao`, `public.colaboradores_sem_conta.ativo`, `public.colaboradores_sem_conta.created_at`, `public.colaboradores_sem_conta.departamento_id`, `public.colaboradores_sem_conta.dp_colaborador_id`, `public.colaboradores_sem_conta.email`, `public.colaboradores_sem_conta.id`, `public.colaboradores_sem_conta.nome`, `public.colaboradores_sem_conta.opt_out_grupo`, `public.colaboradores_sem_conta.origem`, `public.colaboradores_sem_conta.telefone_e164`, `public.colaboradores_sem_conta.updated_at`, `public.colaboradores_sem_conta.user_id`, `public.zapp_mensagens.colaborador_sem_conta_id`

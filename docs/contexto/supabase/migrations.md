@@ -393,3 +393,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261294000000 | [receptor_tarefas_do_kit](migrations/20261294000000_receptor_tarefas_do_kit.sql) | 70 |
 | 20261295000000 | [aviso_por_grupo_do_departamento](migrations/20261295000000_aviso_por_grupo_do_departamento.sql) | 0 |
 | 20261296000000 | [opt_out_do_aviso_no_grupo_gravavel](migrations/20261296000000_opt_out_do_aviso_no_grupo_gravavel.sql) | 6 |
+| 20261297000000 | [aviso_ao_colaborador_sem_conta](migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql) | 31 |
+| 20261298000000 | [cron_do_aviso_com_timeout_declarado](migrations/20261298000000_cron_do_aviso_com_timeout_declarado.sql) | 1 |
+| 20261299000000 | [timeout_declarado_dos_jobs_internos](migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql) | 1 |

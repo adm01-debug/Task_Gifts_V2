@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)",
    "infra(cron): declara teto de 60 s nos cinco jobs internos (#929)",
    "fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)",
    "chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)",
-   "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)",
-   "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)"
+   "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

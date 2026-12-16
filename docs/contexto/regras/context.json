@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d446e96be079f511415fb2a40e4cf4b80def9bdd",
+  "sha": "258dc119a87cc25d6f5180b46faf4117b8baa778",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-16 11:46 UTC",
+  "generated_at": "2026-12-16 11:54 UTC",
   "files_total": 2408,
   "code_files": 2265,
-  "code_lines": 385935
+  "code_lines": 385928
  },
  "version": "1.3.2",
- "facts_hash": "59c84675c760aa76",
+ "facts_hash": "ffbe9e81e19aca04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -34845,23 +34845,6 @@
      "zapp_grupos_trabalho"
     ]
    },
-   "zapp_colaboradores_do_departamento": {
-    "args": "",
-    "returns": "TABLE (\n  usuario_id uuid,\n  nome       text,\n  email      text,\n  telefone   text,\n  departamento text,\n  grupo      text,\n  sem_conta  boolean\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT p.id, p.display_name, p.email, nullif(btrim(p.phone), ''), d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)), false FROM public.profiles p LEFT JOIN public.team_members tm ON tm.user_id = p.id LEFT JOIN public.departments d ON d.id = tm.department_id WHERE public.has_role(auth.uid(), 'admin'::public.app_role) UNION ALL SELECT c.id, c.nome, c.email, c.telefone_e164, d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id)), true FROM public.colaboradores_sem_conta c JOIN public.departments d ON d.id = c.departamento_id WHERE c.ativo AND public.has_role(auth.ui …",
-    "raises": [],
-    "tables": [
-     "colaboradores_sem_conta",
-     "departments",
-     "profiles",
-     "team_members",
-     "zapp_grupos_trabalho"
-    ]
-   },
    "colaboradores_sem_conta_touch": {
     "args": "",
     "returns": "trigger",
@@ -34901,6 +34884,23 @@
      "colaboradores_sem_conta",
      "v_grupo_nome",
      "v_linha",
+     "zapp_grupos_trabalho"
+    ]
+   },
+   "zapp_colaboradores_do_departamento": {
+    "args": "",
+    "returns": "TABLE (\n  usuario_id uuid,\n  nome       text,\n  email      text,\n  telefone   text,\n  departamento text,\n  grupo      text,\n  sem_conta  boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.id, p.display_name, p.email, nullif(btrim(p.phone), ''), d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)), false FROM public.profiles p LEFT JOIN public.team_members tm ON tm.user_id = p.id LEFT JOIN public.departments d ON d.id = tm.department_id WHERE public.has_role(auth.uid(), 'admin'::public.app_role) UNION ALL SELECT c.id, c.nome, c.email, c.telefone_e164, d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id)), true FROM public.colaboradores_sem_conta c JOIN public.departments d ON d.id = c.departamento_id WHERE c.ativo AND public.has_role(auth.ui …",
+    "raises": [],
+    "tables": [
+     "colaboradores_sem_conta",
+     "departments",
+     "profiles",
+     "team_members",
      "zapp_grupos_trabalho"
     ]
    },
@@ -52919,6 +52919,62 @@
     "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_grupo_do_departamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_destinos_do_sem_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_colaboradores_do_departamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_meu_opt_out_sem_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_definir_opt_out_sem_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "colaboradores_sem_conta",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_colaboradores_do_departamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -63519,7 +63575,7 @@
   {
    "module": "supabase/functions",
    "files": 117,
-   "lines": 21651,
+   "lines": 21660,
    "tables": [
     "ai_course_jobs",
     "attendance_records",
@@ -63718,7 +63774,7 @@
   {
    "module": "supabase/migrations",
    "files": 392,
-   "lines": 54804,
+   "lines": 54788,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -97322,6 +97378,12 @@
     "file": "supabase/functions/zapp-mensagens/index.ts",
     "field": "status",
     "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/zapp-mensagens/index.ts",
+    "field": "status",
+    "value": "falhou",
     "kind": "escreve"
    },
    {
@@ -138327,23 +138389,6 @@
      "zapp_grupos_trabalho"
     ]
    },
-   "zapp_colaboradores_do_departamento": {
-    "args": "",
-    "returns": "TABLE (\n  usuario_id uuid,\n  nome       text,\n  email      text,\n  telefone   text,\n  departamento text,\n  grupo      text,\n  sem_conta  boolean\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT p.id, p.display_name, p.email, nullif(btrim(p.phone), ''), d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)), false FROM public.profiles p LEFT JOIN public.team_members tm ON tm.user_id = p.id LEFT JOIN public.departments d ON d.id = tm.department_id WHERE public.has_role(auth.uid(), 'admin'::public.app_role) UNION ALL SELECT c.id, c.nome, c.email, c.telefone_e164, d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id)), true FROM public.colaboradores_sem_conta c JOIN public.departments d ON d.id = c.departamento_id WHERE c.ativo AND public.has_role(auth.ui …",
-    "raises": [],
-    "tables": [
-     "colaboradores_sem_conta",
-     "departments",
-     "profiles",
-     "team_members",
-     "zapp_grupos_trabalho"
-    ]
-   },
    "colaboradores_sem_conta_touch": {
     "args": "",
     "returns": "trigger",
@@ -138383,6 +138428,23 @@
      "colaboradores_sem_conta",
      "v_grupo_nome",
      "v_linha",
+     "zapp_grupos_trabalho"
+    ]
+   },
+   "zapp_colaboradores_do_departamento": {
+    "args": "",
+    "returns": "TABLE (\n  usuario_id uuid,\n  nome       text,\n  email      text,\n  telefone   text,\n  departamento text,\n  grupo      text,\n  sem_conta  boolean\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT p.id, p.display_name, p.email, nullif(btrim(p.phone), ''), d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)), false FROM public.profiles p LEFT JOIN public.team_members tm ON tm.user_id = p.id LEFT JOIN public.departments d ON d.id = tm.department_id WHERE public.has_role(auth.uid(), 'admin'::public.app_role) UNION ALL SELECT c.id, c.nome, c.email, c.telefone_e164, d.name, (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id)), true FROM public.colaboradores_sem_conta c JOIN public.departments d ON d.id = c.departamento_id WHERE c.ativo AND public.has_role(auth.ui …",
+    "raises": [],
+    "tables": [
+     "colaboradores_sem_conta",
+     "departments",
+     "profiles",
+     "team_members",
      "zapp_grupos_trabalho"
     ]
    },
@@ -159328,6 +159390,62 @@
     "object": "zapp_definir_opt_out_sem_conta",
     "objkind": "function",
     "roles": "authenticated",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_grupo_do_departamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_destinos_do_sem_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_colaboradores_do_departamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_meu_opt_out_sem_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "zapp_definir_opt_out_sem_conta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "colaboradores_sem_conta",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "zapp_colaboradores_do_departamento",
+    "objkind": "function",
+    "roles": "service_role",
     "src": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
    },
    {
@@ -209588,7 +209706,7 @@
   },
   "supabase/functions/zapp-mensagens/index.ts": {
    "path": "supabase/functions/zapp-mensagens/index.ts",
-   "lines": 1286,
+   "lines": 1277,
    "exports": [
     "interface Perfil",
     "interface Grupo",
@@ -209601,7 +209719,6 @@
     "interface ResultadoEnvio",
     "function enviarMensagem",
     "function notificarPendentes",
-    "function telefoneDaNotificacao",
     "function diagnosticar",
     "interface GrupoParaSalvar",
     "interface ResultadoGrupo",
@@ -209735,7 +209852,6 @@
     ],
     "notifications": [
      "created_at",
-     "data",
      "id",
      "message",
      "title",
@@ -209839,6 +209955,11 @@
     {
      "field": "status",
      "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
      "kind": "escreve"
     },
     {
@@ -209970,7 +210091,7 @@
   },
   "supabase/functions/zapp-mensagens/index_test.ts": {
    "path": "supabase/functions/zapp-mensagens/index_test.ts",
-   "lines": 909,
+   "lines": 927,
    "errors": [
     "email invalido",
     "nenhum destinatario resolvido"
@@ -213348,7 +213469,7 @@
   },
   "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql": {
    "path": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
-   "lines": 271,
+   "lines": 255,
    "uses_service_role": true
   },
   "supabase/migrations/20261298000000_cron_do_aviso_com_timeout_declarado.sql": {
@@ -213476,10 +213597,21 @@
   }
  },
  "git": {
-  "sha": "d446e96be079f511415fb2a40e4cf4b80def9bdd",
+  "sha": "258dc119a87cc25d6f5180b46faf4117b8baa778",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "258dc11",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)",
+    "files": [
+     "supabase/functions/zapp-mensagens/index.ts",
+     "supabase/functions/zapp-mensagens/index_test.ts",
+     "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql"
+    ]
+   },
    {
     "sha": "d446e96",
     "date": "2026-12-16",
@@ -213837,39 +213969,16 @@
     "files": [
      "supabase/migrations/20261291000000_check_de_nome_do_perfil_sem_quebrar_cadastro.sql"
     ]
-   },
-   {
-    "sha": "26198d4",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(lint): troca teto global de warnings por baseline por arquivo (#900)",
-    "files": [
-     "docs/estado/09-validacao-e-errata.md",
-     "eslint-suppressions.json",
-     "eslint.config.js",
-     "package.json",
-     "src/components/attendance/AttendanceCharts.tsx",
-     "src/pages/AdminTelemetria.tsx",
-     "src/pages/Goals.tsx",
-     "src/pages/Runbook.tsx",
-     "src/pages/SocialFeed.tsx",
-     "src/services/goalsService.ts",
-     "src/test/acoesRapidas.test.tsx",
-     "src/test/campaignTeamHealth.simulation.test.ts",
-     "src/test/mobileHeaderEsconde261214.test.tsx",
-     "src/test/powerUpsService.test.ts",
-     "src/test/sucessaoPosicaoInexistente36.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    9
+    10
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    9
+    10
    ],
    [
     "scripts/db-audit/migration-pendentes.json",
@@ -213885,10 +213994,6 @@
    ],
    [
     "supabase/config.toml",
-    4
-   ],
-   [
-    "package.json",
     4
    ],
    [
@@ -213910,6 +214015,14 @@
    [
     "bun.lock",
     3
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+    2
    ],
    [
     "src/test/mensagensColaboradoresZapp.test.tsx",
@@ -213938,10 +214051,6 @@
    [
     "src/test/setup.ts",
     2
-   ],
-   [
-    "supabase/migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql",
-    1
    ]
   ]
  }
