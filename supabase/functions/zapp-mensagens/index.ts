@@ -507,6 +507,17 @@ export async function enviarMensagem(
     status: "pendente",
   });
 
+  // Sem registro nao ha dedupe: o cron veria o aviso como novo e o reenviaria a
+  // cada rodada. Falha de gravacao para aqui, antes de chegar ao WhatsApp.
+  if (!mensagemId) {
+    return {
+      status: "falhou",
+      mensagemId: null,
+      destino: destinoFinal,
+      erro: "O aviso nao foi registrado e por isso nao foi enviado.",
+    };
+  }
+
   if (!temCredencialDeEnvio(deps)) {
     if (mensagemId) {
       await deps.repo.atualizarMensagem(mensagemId, {

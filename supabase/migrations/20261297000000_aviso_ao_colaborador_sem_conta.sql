@@ -1,9 +1,8 @@
 -- Colaborador sem conta no Task Gifts -----------------------------------------
--- Investigacao de 15/12/2026: os usuarios do Task Gifts sao contas de teste e
--- administracao; os 12 colaboradores reais da Promo Brindes vivem no
--- Departamento Pessoal (colaboradores), com departamento e celular
--- preenchidos, e nenhum deles tem perfil aqui. Sem perfil nao existe
--- team_members, e sem team_members o aviso nao acha grupo de departamento.
+-- Quem trabalha na empresa e nao tem perfil aqui nao entra em team_members, e o
+-- aviso nao acha grupo de departamento. A tabela nasce vazia: o dono do dado e o
+-- Departamento Pessoal, e a copia de leitura vem dele. Nenhuma pessoa entra por
+-- migration.
 --
 -- Esta tabela guarda o de-para minimo para o aviso chegar ao grupo certo mesmo
 -- quando ninguem tem conta: quem nao tem conta entra pelo departamento, nao
@@ -144,6 +143,8 @@ COMMENT ON FUNCTION public.zapp_destinos_do_sem_conta(uuid) IS
 GRANT EXECUTE ON FUNCTION public.zapp_destinos_do_sem_conta(uuid) TO authenticated;
 
 -- 4) Lista da tela: soma quem tem conta (profiles) com quem nao tem -----------
+-- O retorno ganha uma coluna: o Postgres nao troca o retorno com OR REPLACE.
+DROP FUNCTION IF EXISTS public.zapp_colaboradores_do_departamento();
 CREATE OR REPLACE FUNCTION public.zapp_colaboradores_do_departamento()
 RETURNS TABLE (
   usuario_id uuid,
@@ -243,28 +244,11 @@ ALTER TABLE public.zapp_mensagens
 COMMENT ON COLUMN public.zapp_mensagens.colaborador_sem_conta_id IS
   'Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts.';
 
--- 7) Carga inicial: colaboradores reais vindos do Departamento Pessoal -------
--- Sem estas linhas a tabela nasce vazia e o aviso continua sem destino: os 12
--- colaboradores da Promo vivem em `colaboradores` do DP, com departamento e
--- celular preenchidos, e nenhum tem conta aqui. O `ON CONFLICT` deixa a carga
--- repetivel e respeita quem ja foi editado a mao (opt-out, telefone).
-INSERT INTO public.colaboradores_sem_conta
-  (dp_colaborador_id, departamento_id, nome, email, telefone_e164)
-SELECT v.dp_colaborador_id::uuid, d.id, v.nome, v.email, v.telefone_e164
-  FROM (VALUES
-    ('11110000-0000-0000-0000-000000000011', 'Camila Pereira Dias',   'camila.dias@promobrindes.com.br',      '+5511990001011', 'Administrativo'),
-    ('11110000-0000-0000-0000-000000000007', 'Carla Souza Ferreira',  'carla.souza@promobrindes.com.br',      '+5511990001007', 'Administrativo'),
-    ('11110000-0000-0000-0000-000000000003', 'Maria Oliveira Lima',   'maria.oliveira@promobrindes.com.br',   '+5511990001003', 'Comercial'),
-    ('11110000-0000-0000-0000-000000000010', 'Felipe Rodrigues',      'felipe.rodrigues@promobrindes.com.br', '+5511990001010', 'Financeiro'),
-    ('11110000-0000-0000-0000-000000000005', 'Juliana Mendes Rocha',  'juliana.mendes@promobrindes.com.br',   '+5511990001005', 'Financeiro'),
-    ('11110000-0000-0000-0000-000000000009', 'Beatriz Silva Cardoso', 'beatriz.cardoso@promobrindes.com.br',  '+5511990001009', 'Marketing'),
-    ('11110000-0000-0000-0000-000000000012', 'Bruno Henrique Alves',  'bruno.alves@promobrindes.com.br',      '+5511990001012', 'Marketing'),
-    ('11110000-0000-0000-0000-000000000008', 'Lucas Ferreira Lima',   'lucas.ferreira@promobrindes.com.br',   '+5511990001008', 'Produção'),
-    ('11110000-0000-0000-0000-000000000004', 'Ricardo Costa Pereira', 'ricardo.costa@promobrindes.com.br',    '+5511990001004', 'Produção'),
-    ('11110000-0000-0000-0000-000000000001', 'Ana Silva Santos',      'ana.silva@promobrindes.com.br',        '+5511990001001', 'Recursos Humanos'),
-    ('11110000-0000-0000-0000-000000000002', 'João Pedro Santos',     'joao.santos@promobrindes.com.br',      '+5511990001002', 'Tecnologia'),
-    ('11110000-0000-0000-0000-000000000006', 'Pedro Almeida Souza',   'pedro.almeida@promobrindes.com.br',    '+5511990001006', 'Tecnologia')
-  ) AS v(dp_colaborador_id, nome, email, telefone_e164, departamento)
-  JOIN public.departments d ON d.name = v.departamento
-ON CONFLICT (dp_colaborador_id) DO NOTHING;
-
+-- Funcoes novas: nada para visitante. O default do schema concede a PUBLIC e anon.
+REVOKE ALL ON FUNCTION public.zapp_grupo_do_departamento(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.zapp_destinos_do_sem_conta(uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.zapp_colaboradores_do_departamento() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.zapp_meu_opt_out_sem_conta() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.zapp_definir_opt_out_sem_conta(boolean) FROM PUBLIC, anon;
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.colaboradores_sem_conta FROM authenticated;
+GRANT EXECUTE ON FUNCTION public.zapp_colaboradores_do_departamento() TO service_role;

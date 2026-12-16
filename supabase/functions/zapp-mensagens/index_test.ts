@@ -855,3 +855,22 @@ Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento
   assertEquals(grupo?.id, grupoAtivo.id);
   assertEquals(grupo?.jid, grupoAtivo.jid);
 });
+
+Deno.test("enviarMensagem: sem registro no banco, nada sai para o WhatsApp", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilSoEmail],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+    notificacoes: [{ id: "n-1", user_id: perfilSoEmail.id, title: "Meta", message: "Aviso." }],
+  });
+  repo.registrarMensagem = () => Promise.resolve(null);
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 0);
+  assertEquals(registro.chamadas.length, 0);
+});
