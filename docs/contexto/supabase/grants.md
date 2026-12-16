@@ -137,6 +137,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaborador_grupo_suprimento | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaborador_vinculo | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.colaborador_vinculo | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.colaboradores_sem_conta | authenticated | DELETE, INSERT, SELECT, UPDATE |
+| public.colaboradores_sem_conta | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencies | anon | SELECT |
 | public.competencies | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.competencies | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -63,6 +63,7 @@
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_suprimido_por_fkey | suprimido_por | SET NULL |
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_usuario_id_fkey | usuario_id | CASCADE |
 | public.colaborador_vinculo | colaborador_vinculo_user_id_fkey | user_id | CASCADE |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_user_id_fkey | user_id | SET NULL |
 | public.external_tasks | external_tasks_assignee_user_id_fkey | assignee_user_id | SET NULL |
 | public.league_history | league_history_user_id_fkey | user_id | CASCADE |
 | public.shop_purchases | shop_purchases_user_id_fkey | user_id | CASCADE |

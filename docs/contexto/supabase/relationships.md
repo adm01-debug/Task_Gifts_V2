@@ -91,6 +91,8 @@
 | public.colaborador_grupo_suprimento | suprimido_por | public.profiles | id | SET NULL | NO ACTION |
 | public.colaborador_grupo_suprimento | usuario_id | public.profiles | id | CASCADE | NO ACTION |
 | public.colaborador_vinculo | user_id | public.profiles | id | CASCADE | NO ACTION |
+| public.colaboradores_sem_conta | departamento_id | public.departments | id | RESTRICT | NO ACTION |
+| public.colaboradores_sem_conta | user_id | public.profiles | id | SET NULL | NO ACTION |
 | public.competencies | department_id | public.departments | id | SET NULL | NO ACTION |
 | public.custom_badges | theme_id | public.gamification_themes | id | CASCADE | NO ACTION |
 | public.custom_quests | department_id | public.departments | id | SET NULL | NO ACTION |
@@ -313,6 +315,7 @@
 | public.webhook_delivery_logs | subscription_id | public.webhook_subscriptions | id | CASCADE | NO ACTION |
 | public.webhook_subscriptions | api_key_id | public.external_api_keys | id | CASCADE | NO ACTION |
 | public.zapp_grupos_trabalho | departamento_id | public.departments | id | SET NULL | NO ACTION |
+| public.zapp_mensagens | colaborador_sem_conta_id | public.colaboradores_sem_conta | id | SET NULL | NO ACTION |
 | public.zapp_mensagens | departamento_id | public.departments | id | SET NULL | NO ACTION |
 | public.zapp_mensagens | grupo_id | public.zapp_grupos_trabalho | id | SET NULL | NO ACTION |
 | public.zapp_mensagens | notificacao_id | public.notifications | id | SET NULL | NO ACTION |

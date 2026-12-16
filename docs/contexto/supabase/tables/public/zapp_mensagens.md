@@ -33,6 +33,7 @@
 | 13 | `id_externo` | `text` | sim |  |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 16 | `colaborador_sem_conta_id` | `uuid` | sim |  |  | Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts. |
 
 
 ## Constraints
@@ -40,6 +41,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | zapp_mensagens_canal_check | CHECK | `CHECK (canal = ANY (ARRAY['contato'::text, 'grupo'::text]))` |  |  | sim |
+| zapp_mensagens_colaborador_sem_conta_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_sem_conta_id) REFERENCES colaboradores_sem_conta(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | zapp_mensagens_departamento_id_fkey | FOREIGN KEY | `FOREIGN KEY (departamento_id) REFERENCES departments(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | zapp_mensagens_destino_coerente | CHECK | `CHECK (canal = 'grupo'::text AND destino ~ '^[0-9]{10,25}(-[0-9]{1,25})?@g\.us$'::text OR canal = 'contato'::text AND destino ~ '^[0-9]{8,15}$'::text OR canal = 'contato'::text AND destino ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'::text OR status = 'sem_destino'::text AND destino = '-'::text)` |  |  | sim |
 | zapp_mensagens_grupo_id_fkey | FOREIGN KEY | `FOREIGN KEY (grupo_id) REFERENCES zapp_grupos_trabalho(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |

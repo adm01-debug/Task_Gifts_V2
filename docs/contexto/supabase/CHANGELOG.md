@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 11:14 UTC
+
+- **colunas** adicionado (17): `_internal.migration_log.aplicada_em`, `_internal.migration_log.arquivo`, `_internal.migration_log.origem`, `_internal.migration_log.versao`, `public.colaboradores_sem_conta.ativo`, `public.colaboradores_sem_conta.created_at`, `public.colaboradores_sem_conta.departamento_id`, `public.colaboradores_sem_conta.dp_colaborador_id`, `public.colaboradores_sem_conta.email`, `public.colaboradores_sem_conta.id`, `public.colaboradores_sem_conta.nome`, `public.colaboradores_sem_conta.opt_out_grupo`, `public.colaboradores_sem_conta.origem`, `public.colaboradores_sem_conta.telefone_e164`, `public.colaboradores_sem_conta.updated_at`, `public.colaboradores_sem_conta.user_id`, `public.zapp_mensagens.colaborador_sem_conta_id`
+- **constraints** adicionado (9): `_internal.migration_log.migration_log_pkey`, `public.colaboradores_sem_conta.colaboradores_sem_conta_departamento_id_fkey`, `public.colaboradores_sem_conta.colaboradores_sem_conta_dp_colaborador_id_key`, `public.colaboradores_sem_conta.colaboradores_sem_conta_email_valido`, `public.colaboradores_sem_conta.colaboradores_sem_conta_nome_tamanho`, `public.colaboradores_sem_conta.colaboradores_sem_conta_pkey`, `public.colaboradores_sem_conta.colaboradores_sem_conta_telefone_e164`, `public.colaboradores_sem_conta.colaboradores_sem_conta_user_id_fkey`, `public.zapp_mensagens.zapp_mensagens_colaborador_sem_conta_id_fkey`
+- **cron jobs** adicionado (1): `72:zapp-mensagens-pendentes-5min`
+- **cron jobs** removido (1): `71:zapp-mensagens-pendentes-5min`
+- **cron jobs** alterado (5): `30:push-outbox-dispatcher`, `31:burn-rate-monitor-5min`, `32:error-budget-monitor-daily`, `33:security-weekly-digest`, `34:webhook-health-monitor-every-15min`
+- **functions** adicionado (5): `public.colaboradores_sem_conta_touch()`, `public.zapp_definir_opt_out_sem_conta(_suprimir boolean)`, `public.zapp_destinos_do_sem_conta(_colaborador_id uuid)`, `public.zapp_grupo_do_departamento(_departamento_id uuid)`, `public.zapp_meu_opt_out_sem_conta()`
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.zapp_colaboradores_do_departamento()`
+- **grants** adicionado (2): `public.colaboradores_sem_conta:authenticated`, `public.colaboradores_sem_conta:service_role`
+- **indexes** adicionado (5): `_internal.migration_log_pkey`, `public.colaboradores_sem_conta_departamento_idx`, `public.colaboradores_sem_conta_dp_colaborador_id_key`, `public.colaboradores_sem_conta_email_idx`, `public.colaboradores_sem_conta_pkey`
+- **lints** adicionado (8): `fk_without_index:public.colaboradores_sem_conta.colaboradores_sem_conta_user_id_fkey`, `fk_without_index:public.zapp_mensagens.zapp_mensagens_colaborador_sem_conta_id_fkey`, `policy_auth_fn_not_wrapped:public.colaboradores_sem_conta.colaboradores_sem_conta_dono`, `policy_auth_fn_not_wrapped:public.colaboradores_sem_conta.colaboradores_sem_conta_gestor`, `rpc_anon_executable:public.zapp_definir_opt_out_sem_conta(_suprimir boolean)`, `rpc_anon_executable:public.zapp_destinos_do_sem_conta(_colaborador_id uuid)`, `rpc_anon_executable:public.zapp_grupo_do_departamento(_departamento_id uuid)`, `rpc_anon_executable:public.zapp_meu_opt_out_sem_conta()`
+- **policies (RLS)** adicionado (2): `public.colaboradores_sem_conta.colaboradores_sem_conta_dono`, `public.colaboradores_sem_conta.colaboradores_sem_conta_gestor`
+- **tabelas** adicionado (2): `_internal.migration_log`, `public.colaboradores_sem_conta`
+- **triggers** adicionado (1): `public.colaboradores_sem_conta.colaboradores_sem_conta_touch`
+
 ## 2026-12-16 03:14 UTC
 
 - **edge functions** alterado (1): `zapp-mensagens`

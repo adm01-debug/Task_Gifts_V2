@@ -5,6 +5,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [_internal.dispatch_config](tables/internal/dispatch_config.md) | table | sim | 0 | 2 | não |  |
+| [_internal.migration_log](tables/internal/migration_log.md) | table | não | 0 | 4 | não |  |
 | [copilot.plan_status](tables/copilot/plan_status.md) | table | não | 0 | 8 | não |  |
 | [public.achievements](tables/public/achievements.md) | table | sim | 2 | 10 | não | Conquistas desbloqueaveis — badges, trofeus e milestones com raridade (common/rare/epic/legendary). |
 | [public.action_plan_items](tables/public/action_plan_items.md) | table | sim | 2 | 22 | não |  |
@@ -67,6 +68,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.climate_surveys](tables/public/climate_surveys.md) | table | sim | 4 | 17 | não |  |
 | [public.colaborador_grupo_suprimento](tables/public/colaborador_grupo_suprimento.md) | table | sim | 4 | 4 | não | Colaborador que nao quer receber o aviso no grupo do departamento (Zapp). |
 | [public.colaborador_vinculo](tables/public/colaborador_vinculo.md) | table | sim | 1 | 5 | não | De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao. |
+| [public.colaboradores_sem_conta](tables/public/colaboradores_sem_conta.md) | table | sim | 2 | 12 | não | Colaborador do Departamento Pessoal sem conta no Task Gifts. O aviso individual vai ao telefone; sem telefone ou com opt_out, ao grupo do departamento. |
 | [public.competencies](tables/public/competencies.md) | table | sim | 2 | 8 | não |  |
 | [public.cron_job_watch_baseline](tables/public/cron_job_watch_baseline.md) | table | sim | 0 | 2 | não | Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado. |
 | [public.custom_badges](tables/public/custom_badges.md) | table | sim | 2 | 15 | não |  |
@@ -259,4 +261,4 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhook_subscriptions](tables/public/webhook_subscriptions.md) | table | sim | 1 | 16 | não |  |
 | [public.weekly_challenges](tables/public/weekly_challenges.md) | table | sim | 4 | 15 | não |  |
 | [public.zapp_grupos_trabalho](tables/public/zapp_grupos_trabalho.md) | table | sim | 4 | 9 | não | Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2. |
-| [public.zapp_mensagens](tables/public/zapp_mensagens.md) | table | sim | 2 | 15 | não | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). |
+| [public.zapp_mensagens](tables/public/zapp_mensagens.md) | table | sim | 2 | 16 | não | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). |

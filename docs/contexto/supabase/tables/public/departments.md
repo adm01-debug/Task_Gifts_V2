@@ -49,6 +49,7 @@
 | public.certifications | certifications_department_id_fkey | department_id | SET NULL |
 | public.climate_pillar_scores | climate_pillar_scores_department_id_fkey | department_id | SET NULL |
 | public.climate_surveys | climate_surveys_department_id_fkey | department_id | SET NULL |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_departamento_id_fkey | departamento_id | RESTRICT |
 | public.competencies | competencies_department_id_fkey | department_id | SET NULL |
 | public.custom_quests | custom_quests_department_id_fkey | department_id | SET NULL |
 | public.department_missions | department_missions_department_id_fkey | department_id | CASCADE |

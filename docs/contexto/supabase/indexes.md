@@ -5,6 +5,7 @@ Uso e tamanho em `stats.md`.
 | tabela | índice | método | colunas | único | válido | predicado |
 |---|---|---|---|---|---|---|
 | _internal.dispatch_config | dispatch_config_pkey | btree | key | sim | sim |  |
+| _internal.migration_log | migration_log_pkey | btree | versao | sim | sim |  |
 | copilot.plan_status | plan_status_pkey | btree | plan, stage | sim | sim |  |
 | public.achievements | achievements_key_key | btree | key | sim | sim |  |
 | public.achievements | achievements_pkey | btree | id | sim | sim |  |
@@ -199,6 +200,10 @@ Uso e tamanho em `stats.md`.
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_pkey | btree | usuario_id | sim | sim |  |
 | public.colaborador_vinculo | colaborador_vinculo_pkey | btree | dp_colaborador_id | sim | sim |  |
 | public.colaborador_vinculo | colaborador_vinculo_user_idx | btree | user_id | não | sim |  |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_departamento_idx | btree | departamento_id | não | sim | `ativo` |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_dp_colaborador_id_key | btree | dp_colaborador_id | sim | sim |  |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_email_idx | btree |  | sim | sim |  |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_pkey | btree | id | sim | sim |  |
 | public.competencies | competencies_pkey | btree | id | sim | sim |  |
 | public.competencies | idx_competencies_dept | btree | department_id | não | sim |  |
 | public.cron_job_watch_baseline | cron_job_watch_baseline_pkey | btree | jobname | sim | sim |  |

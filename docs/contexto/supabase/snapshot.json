@@ -719,6 +719,58 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "versao",
+        "nullable": false,
+        "position": 1,
+        "schema": "_internal",
+        "table": "migration_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivo",
+        "nullable": false,
+        "position": 2,
+        "schema": "_internal",
+        "table": "migration_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aplicada_em",
+        "nullable": false,
+        "position": 3,
+        "schema": "_internal",
+        "table": "migration_log",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "'manual'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 4,
+        "schema": "_internal",
+        "table": "migration_log",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "plan",
         "nullable": false,
         "position": 1,
@@ -9447,6 +9499,162 @@
         "position": 5,
         "schema": "public",
         "table": "colaborador_vinculo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dp_colaborador_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "departamento_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "telefone_e164",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "opt_out_grupo",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "'departamento_pessoal'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
         "type": "timestamp with time zone"
       },
       {
@@ -37203,6 +37411,19 @@
         "schema": "public",
         "table": "zapp_mensagens",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_sem_conta_id",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "uuid"
       }
     ],
     "constraints": [
@@ -37220,6 +37441,23 @@
         "ref_table": null,
         "schema": "_internal",
         "table": "dispatch_config",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "versao"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (versao)",
+        "name": "migration_log_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "_internal",
+        "table": "migration_log",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -41912,6 +42150,129 @@
         "ref_table": "profiles",
         "schema": "public",
         "table": "colaborador_vinculo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "departamento_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (departamento_id) REFERENCES departments(id) ON DELETE RESTRICT",
+        "name": "colaboradores_sem_conta_departamento_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "departments",
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dp_colaborador_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (dp_colaborador_id)",
+        "name": "colaboradores_sem_conta_dp_colaborador_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "email"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (email ~ '^[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+$'::text)",
+        "name": "colaboradores_sem_conta_email_valido",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "nome"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (char_length(btrim(nome)) >= 2 AND char_length(btrim(nome)) <= 80)",
+        "name": "colaboradores_sem_conta_nome_tamanho",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "colaboradores_sem_conta_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "telefone_e164"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (telefone_e164 IS NULL OR telefone_e164 ~ '^\\+[1-9][0-9]{9,14}$'::text)",
+        "name": "colaboradores_sem_conta_telefone_e164",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL",
+        "name": "colaboradores_sem_conta_user_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "profiles",
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
         "type": "FOREIGN KEY",
         "validated": true
       },
@@ -54283,6 +54644,25 @@
       },
       {
         "columns": [
+          "colaborador_sem_conta_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (colaborador_sem_conta_id) REFERENCES colaboradores_sem_conta(id) ON DELETE SET NULL",
+        "name": "zapp_mensagens_colaborador_sem_conta_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "colaboradores_sem_conta",
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "departamento_id"
         ],
         "deferrable": false,
@@ -54686,7 +55066,7 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/push-outbox-dispatcher',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb\n  );\n",
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/push-outbox-dispatcher',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
           "database": "postgres",
           "jobid": 30,
           "jobname": "push-outbox-dispatcher",
@@ -54695,7 +55075,7 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/burn-rate-monitor',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb\n  );\n",
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/burn-rate-monitor',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
           "database": "postgres",
           "jobid": 31,
           "jobname": "burn-rate-monitor-5min",
@@ -54704,7 +55084,7 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/error-budget-monitor',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb\n  );\n",
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/error-budget-monitor',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
           "database": "postgres",
           "jobid": 32,
           "jobname": "error-budget-monitor-daily",
@@ -54713,7 +55093,7 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/security-weekly-digest',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb\n  );\n",
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/security-weekly-digest',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
           "database": "postgres",
           "jobid": 33,
           "jobname": "security-weekly-digest",
@@ -54722,7 +55102,7 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/webhook-health-monitor',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb\n  );\n",
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/webhook-health-monitor',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n",
           "database": "postgres",
           "jobid": 34,
           "jobname": "webhook-health-monitor-every-15min",
@@ -54803,9 +55183,9 @@
         },
         {
           "active": true,
-          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/zapp-mensagens',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{\"acao\":\"notificar_pendentes\"}'::jsonb\n  );\n",
+          "command": "\n  SELECT net.http_post(\n    url := (SELECT value FROM _internal.dispatch_config WHERE key = 'project_url')\n           || '/functions/v1/zapp-mensagens',\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'x-internal-secret', (SELECT value FROM _internal.dispatch_config WHERE key = 'cron_secret')\n    ),\n    body := '{\"acao\":\"notificar_pendentes\"}'::jsonb,\n    timeout_milliseconds := 120000\n  );\n",
           "database": "postgres",
-          "jobid": 71,
+          "jobid": 72,
           "jobname": "zapp-mensagens-pendentes-5min",
           "schedule": "*/5 * * * *",
           "username": "postgres"
@@ -58547,6 +58927,43 @@
         "returns": "colaborador_vinculo",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.colaboradores_sem_conta.colaboradores_sem_conta_touch"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1d66f4d6d1ece368",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "colaboradores_sem_conta_touch",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -63240,7 +63657,8 @@
             "public.unblock_board_players",
             "public.weekly_challenge_settle",
             "public.zapp_colaboradores_do_departamento",
-            "public.zapp_destinos_do_colaborador"
+            "public.zapp_destinos_do_colaborador",
+            "public.zapp_destinos_do_sem_conta"
           ],
           "triggers": [],
           "views": [
@@ -69885,12 +70303,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Colaborador com o departamento e o grupo de trabalho que recebe o aviso dele.",
+        "comment": "Colaborador (com ou sem conta) com o departamento e o grupo de trabalho que recebe o aviso dele.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b9069656eaf5b826",
+        "definition_sha": "595d3a55492271c4",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": true,
         "is_trigger_fn": false,
@@ -69899,11 +70317,41 @@
         "leakproof": false,
         "name": "zapp_colaboradores_do_departamento",
         "owner": "postgres",
-        "returns": "TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, grupo text)",
+        "returns": "TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, grupo text, sem_conta boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "_suprimir boolean",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "ef3b5c1880ee4185",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "zapp_definir_opt_out_sem_conta",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "_usuario_id uuid",
@@ -69928,6 +70376,36 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "zapp_destinos_do_colaborador",
+        "owner": "postgres",
+        "returns": "TABLE(ordem integer, canal text, destino text, grupo_id uuid, motivo text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_colaborador_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Telefone primeiro, grupo do departamento depois, para o colaborador que ainda nao tem conta.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "72fb7348287785f6",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "zapp_destinos_do_sem_conta",
         "owner": "postgres",
         "returns": "TABLE(ordem integer, canal text, destino text, grupo_id uuid, motivo text)",
         "schema": "public",
@@ -69972,6 +70450,74 @@
         "name": "zapp_grupo_do_colaborador",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_departamento_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.zapp_colaboradores_do_departamento",
+            "public.zapp_destinos_do_sem_conta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grupo de trabalho ativo que recebe o aviso de qualquer pessoa do departamento.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "83e278f2fbe038e1",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "zapp_grupo_do_departamento",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "d98ed920180b8916",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "zapp_meu_opt_out_sem_conta",
+        "owner": "postgres",
+        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -71315,6 +71861,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "colaborador_vinculo"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "colaboradores_sem_conta"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "colaboradores_sem_conta"
         },
         {
           "grantee": "anon",
@@ -73930,6 +74488,20 @@
         "predicate": null,
         "schema": "_internal",
         "table": "dispatch_config"
+      },
+      {
+        "columns": [
+          "versao"
+        ],
+        "definition": "CREATE UNIQUE INDEX migration_log_pkey ON _internal.migration_log USING btree (versao)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "migration_log_pkey",
+        "predicate": null,
+        "schema": "_internal",
+        "table": "migration_log"
       },
       {
         "columns": [
@@ -76728,6 +77300,60 @@
         "predicate": null,
         "schema": "public",
         "table": "colaborador_vinculo"
+      },
+      {
+        "columns": [
+          "departamento_id"
+        ],
+        "definition": "CREATE INDEX colaboradores_sem_conta_departamento_idx ON public.colaboradores_sem_conta USING btree (departamento_id) WHERE ativo",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaboradores_sem_conta_departamento_idx",
+        "predicate": "ativo",
+        "schema": "public",
+        "table": "colaboradores_sem_conta"
+      },
+      {
+        "columns": [
+          "dp_colaborador_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX colaboradores_sem_conta_dp_colaborador_id_key ON public.colaboradores_sem_conta USING btree (dp_colaborador_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaboradores_sem_conta_dp_colaborador_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta"
+      },
+      {
+        "columns": [],
+        "definition": "CREATE UNIQUE INDEX colaboradores_sem_conta_email_idx ON public.colaboradores_sem_conta USING btree (lower(email))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaboradores_sem_conta_email_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX colaboradores_sem_conta_pkey ON public.colaboradores_sem_conta USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaboradores_sem_conta_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaboradores_sem_conta"
       },
       {
         "columns": [
@@ -85538,6 +86164,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['user_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.colaboradores_sem_conta.colaboradores_sem_conta_user_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['department_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.department_war_contributions.department_war_contributions_department_id_fkey",
         "severity": "BAIXA"
@@ -85822,6 +86454,12 @@
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['departamento_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.zapp_grupos_trabalho.zapp_grupos_trabalho_departamento_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['colaborador_sem_conta_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.zapp_mensagens.zapp_mensagens_colaborador_sem_conta_id_fkey",
         "severity": "BAIXA"
       },
       {
@@ -86542,6 +87180,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.colaborador_vinculo.colaborador_vinculo_gestor",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.colaboradores_sem_conta.colaboradores_sem_conta_dono",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.colaboradores_sem_conta.colaboradores_sem_conta_gestor",
         "severity": "BAIXA"
       },
       {
@@ -88917,13 +89567,37 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_definir_opt_out_sem_conta(_suprimir boolean)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.zapp_destinos_do_colaborador(_usuario_id uuid)",
         "severity": "INFO"
       },
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_destinos_do_sem_conta(_colaborador_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.zapp_grupo_do_colaborador(_usuario_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_grupo_do_departamento(_departamento_id uuid)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.zapp_meu_opt_out_sem_conta()",
         "severity": "INFO"
       }
     ],
@@ -92530,6 +93204,30 @@
         ],
         "schema": "public",
         "table": "colaborador_vinculo",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "colaboradores_sem_conta_dono",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
+        "using": "((user_id = auth.uid()) OR (lower(email) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text))))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "colaboradores_sem_conta_gestor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "colaboradores_sem_conta",
         "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))",
         "with_check": null
       },
@@ -97973,6 +98671,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "migration_log",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": false,
+        "rls_forced": false,
+        "schema": "_internal"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "plan_status",
         "owner": "postgres",
         "parent": null,
@@ -98889,6 +99602,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "colaborador_vinculo",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Colaborador do Departamento Pessoal sem conta no Task Gifts. O aviso individual vai ao telefone; sem telefone ou com opt_out, ao grupo do departamento.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "colaboradores_sem_conta",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -102200,6 +102928,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "checkins",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER colaboradores_sem_conta_touch BEFORE UPDATE ON colaboradores_sem_conta FOR EACH ROW EXECUTE FUNCTION colaboradores_sem_conta_touch()",
+        "events": "UPDATE",
+        "function": "public.colaboradores_sem_conta_touch",
+        "level": "ROW",
+        "name": "colaboradores_sem_conta_touch",
+        "schema": "public",
+        "status": "enabled",
+        "table": "colaboradores_sem_conta",
         "timing": "BEFORE"
       },
       {

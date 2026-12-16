@@ -138,6 +138,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_dono_insere | INSERT | PERMISSIVE | authenticated |  | `((usuario_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role))` |
 | public.colaborador_grupo_suprimento | colaborador_grupo_suprimento_leitura_gestor | SELECT | PERMISSIVE | authenticated | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.colaborador_vinculo | colaborador_vinculo_gestor | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_dono | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR (lower(email) = lower(COALESCE((auth.jwt() ->> 'email'::text), ''::text))))` |  |
+| public.colaboradores_sem_conta | colaboradores_sem_conta_gestor | SELECT | PERMISSIVE | authenticated | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role))` |  |
 | public.competencies | Admins can manage competencies | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.competencies | Everyone can view competencies | SELECT | PERMISSIVE | public | `true` |  |
 | public.custom_badges | Admins can manage badges | ALL | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
