@@ -54,10 +54,18 @@ const ZAPP_PROJETO = "promo_gifts";
 function projetoConfigurado(): string {
   return (Deno.env.get("ZAPP_PROJETO") ?? "").trim() || ZAPP_PROJETO;
 }
-const LIMITE_NOTIFICACOES = 25;
 /**
- * Janela de avisos que o cron enxerga. Sem ela, as 25 notificacoes mais
- * recentes ficavam presas em `falhou` e ocupavam todas as rodadas: aviso novo
+ * Avisos enviados por rodada do cron. Cada aviso custa ~6,6 s (medido em
+ * producao em 2026-12-16: 7 avisos em 46,7 s), porque toda entrega paga
+ * consultas de perfil e a chamada a porta do Zapp; com 25, uma rodada passava
+ * de 2 min e o `net.http_post` do job estourava o teto de 5 s e matava a
+ * chamada no meio (73 timeouts em 6 h, nenhum aviso entregue). Com 3 a rodada
+ * fecha em ~20 s, dentro do timeout que o agendamento declara.
+ */
+const LIMITE_NOTIFICACOES = 3;
+/**
+ * Janela de avisos que o cron enxerga. Sem ela, os avisos mais recentes
+ * ficavam presos em `falhou` e ocupavam todas as rodadas: aviso novo
  * nunca chegava a ser tentado. Uma semana cobre ferias e feriado.
  */
 const JANELA_DAS_NOTIFICACOES_HORAS = 24 * 7;
@@ -95,6 +103,16 @@ export interface NotificacaoPendente {
   created_at?: string;
 }
 
+export interface ColaboradorSemConta {
+  id: string;
+  nome: string;
+  email: string;
+  telefone_e164: string | null;
+  departamento_id: string;
+  opt_out_grupo: boolean;
+  ativo: boolean;
+}
+
 export interface LinhaLog {
   canal: CanalZapp;
   destino: string;
@@ -104,6 +122,8 @@ export interface LinhaLog {
   usuario_id: string | null;
   solicitante_id: string | null;
   notificacao_id: string | null;
+  /** Preenchido quando o aviso foi para alguem sem conta no Task Gifts. */
+  colaborador_sem_conta_id?: string | null;
   // sem_destino e gravado de imediato quando o colaborador nao tem telefone.
   status: "pendente" | "sem_destino";
   erro?: string | null;
@@ -118,6 +138,19 @@ export interface Repositorio {
    * opt-out). Sem telefone no perfil e' o unico canal que entrega o aviso.
    */
   grupoDoColaborador: (usuarioId: string) => Promise<Grupo | null>;
+  /**
+   * Colaborador do Departamento Pessoal que ainda nao tem conta no Task Gifts.
+   * O aviso vai ao telefone dele; sem telefone, ao grupo do departamento.
+   */
+  colaboradorSemContaPorId: (id: string) => Promise<ColaboradorSemConta | null>;
+  /**
+   * De-para pelo e-mail: o aviso nasce ligado a conta (`notifications.user_id`),
+   * mas a pessoa pode nao ter telefone no perfil e o cadastro do Departamento
+   * Pessoal e' que tem o celular e o departamento.
+   */
+  colaboradorSemContaPorEmail: (email: string) => Promise<ColaboradorSemConta | null>;
+  /** Grupo ativo do departamento, ja fora do opt-out do colaborador sem conta. */
+  grupoDoDepartamento: (departamentoId: string) => Promise<Grupo | null>;
   gruposAtivos: () => Promise<Grupo[]>;
   registrarMensagem: (linha: LinhaLog) => Promise<string | null>;
   atualizarMensagem: (
@@ -167,6 +200,8 @@ export interface PedidoEnvio {
   canal: CanalZapp;
   texto: string;
   usuarioId?: string | null;
+  /** Id em `colaboradores_sem_conta` (quem ainda nao tem conta aqui). */
+  semContaId?: string | null;
   grupoId?: string | null;
   destinoBruto?: string | null;
   solicitanteId?: string | null;
@@ -262,6 +297,10 @@ export async function enviarMensagem(
   let destinoNome: string | null = null;
   let perfil: Perfil | null = null;
   let grupo: Grupo | null = null;
+  /** O `email` normalizado de quem tem conta, para achar o cadastro do DP. */
+  let emailDoPerfil: string | null = null;
+  /** Telefone do cadastro do DP: a porta do Zapp nao aceita telefone avulso. */
+  let telefoneDoDepartamento: string | null = null;
 
   if (!texto) {
     return {
@@ -275,8 +314,60 @@ export async function enviarMensagem(
   let chaveGrupo: string | null = null;
   /** Aviso individual entregue pelo grupo do departamento (sem telefone). */
   let viaGrupo = false;
+  /** Preenchido quando o destino e' alguem sem conta no Task Gifts. */
+  let colaboradorSemContaId: string | null = null;
 
-  if (pedido.canal === "grupo") {
+  if (pedido.semContaId) {
+    // Quem ainda nao tem conta aqui nao aparece em `profiles`: vem da tabela de
+    // colaboradores do Departamento Pessoal. O proprio id identifica a pessoa,
+    // nao existe ambiguidade com perfil.
+    const semConta = await deps.repo.colaboradorSemContaPorId(pedido.semContaId);
+    if (!semConta || !semConta.ativo) {
+      return {
+        status: "falhou",
+        mensagemId: null,
+        destino: null,
+        erro: "Colaborador sem conta inexistente.",
+      };
+    }
+    colaboradorSemContaId = semConta.id;
+    destinoNome = semConta.nome;
+    const telefone = resolverDestino("contato", semConta.telefone_e164);
+    if (telefone) {
+      destinoFinal = telefone.destino;
+    } else if (!semConta.opt_out_grupo) {
+      const grupoDoDepto = await deps.repo.grupoDoDepartamento(semConta.departamento_id);
+      const chave = grupoDoDepto
+        ? resolverDestino("grupo", grupoDoDepto.jid)
+        : null;
+      if (grupoDoDepto && chave && grupoDoDepto.group_key) {
+        grupo = grupoDoDepto;
+        chaveGrupo = grupoDoDepto.group_key;
+        destinoFinal = chave.destino;
+        viaGrupo = true;
+      }
+    }
+
+    if (!destinoFinal) {
+      const motivo = semConta.opt_out_grupo
+        ? "Colaborador sem telefone e pediu para nao receber no grupo do departamento."
+        : "Colaborador sem telefone e departamento sem grupo de trabalho ativo no Zapp.";
+      await deps.repo.registrarMensagem({
+        canal: "contato",
+        destino: "-",
+        destino_nome: destinoNome,
+        texto,
+        grupo_id: null,
+        usuario_id: null,
+        colaborador_sem_conta_id: colaboradorSemContaId,
+        solicitante_id: pedido.solicitanteId ?? null,
+        notificacao_id: pedido.notificacaoId ?? null,
+        status: "sem_destino",
+        erro: motivo,
+      }).catch(() => null);
+      return { status: "sem_destino", mensagemId: null, destino: null, erro: motivo };
+    }
+  } else if (pedido.canal === "grupo") {
     grupo = pedido.grupoId ? await deps.repo.grupoPorId(pedido.grupoId) : null;
     if (!grupo || !grupo.ativo) {
       return {
@@ -319,6 +410,7 @@ export async function enviarMensagem(
     // `external_collaborators`; so quando nao ha nenhum dos dois o colaborador
     // fica marcado como sem destino, em vez de falhar em silencio.
     const email = perfil.email?.trim().toLowerCase() ?? null;
+    emailDoPerfil = email;
     if (telefone) {
       destinoFinal = telefone.destino;
     } else {
@@ -326,7 +418,37 @@ export async function enviarMensagem(
       // `promo_gifts` estao com `phone_e164: null`) o e-mail nao entrega: o
       // WhatsApp do Zapp nao fala com e-mail. O canal que existe e' o grupo de
       // trabalho do departamento - ordem do dono, 14/12/2026.
-      const grupoDoDepto = await deps.repo.grupoDoColaborador(perfil.id);
+      //
+      // O cadastro do DP e' quem guarda departamento e telefone: `team_members`
+      // so existe para quem tem conta, entao o perfil sozinho nao alcanca o
+      // grupo do departamento de quem chegou agora.
+      const doDepartamento = email
+        ? await deps.repo.colaboradorSemContaPorEmail(email)
+        : null;
+      const cadastro = doDepartamento && doDepartamento.ativo ? doDepartamento : null;
+      if (cadastro) colaboradorSemContaId = cadastro.id;
+      // O numero do cadastro do DP e' o mesmo que alimenta o espelho do Zapp;
+      // telefone digitado no perfil nao esta la e volta `telefone_nao_aceito`.
+      const doCadastroTelefone = cadastro
+        ? resolverDestino("contato", cadastro.telefone_e164)
+        : null;
+      if (doCadastroTelefone) {
+        destinoFinal = doCadastroTelefone.destino;
+        telefoneDoDepartamento = doCadastroTelefone.destino;
+      }
+      if (!destinoFinal && cadastro && !cadastro.opt_out_grupo) {
+        const doCadastro = await deps.repo.grupoDoDepartamento(cadastro.departamento_id);
+        const chaveCadastro = doCadastro
+          ? resolverDestino("grupo", doCadastro.jid)
+          : null;
+        if (doCadastro && chaveCadastro && doCadastro.group_key) {
+          grupo = doCadastro;
+          chaveGrupo = doCadastro.group_key;
+          destinoFinal = chaveCadastro.destino;
+          viaGrupo = true;
+        }
+      }
+      const grupoDoDepto = grupo ? null : await deps.repo.grupoDoColaborador(perfil.id);
       if (grupoDoDepto) {
         const chave = resolverDestino("grupo", grupoDoDepto.jid);
         if (chave) {
@@ -379,6 +501,7 @@ export async function enviarMensagem(
     texto,
     grupo_id: grupo?.id ?? null,
     usuario_id: perfil?.id ?? null,
+    colaborador_sem_conta_id: colaboradorSemContaId,
     solicitante_id: pedido.solicitanteId ?? null,
     notificacao_id: pedido.notificacaoId ?? null,
     status: "pendente",
@@ -401,6 +524,13 @@ export async function enviarMensagem(
 
   try {
     const destino = destinoFinal as string;
+    // O espelho do Zapp so conhece quem veio do cadastro do DP: o id dele e' o
+    // destino que entrega sem depender de telefone no perfil.
+    if (!colaboradorSemContaId && emailDoPerfil) {
+      const doEmail = await deps.repo.colaboradorSemContaPorEmail(emailDoPerfil)
+        .catch(() => null);
+      if (doEmail && doEmail.ativo) colaboradorSemContaId = doEmail.id;
+    }
     const corpo: Record<string, unknown> = {
       action: "send",
       audience: pedido.canal === "grupo" || viaGrupo ? "group" : "collaborator",
@@ -410,26 +540,33 @@ export async function enviarMensagem(
     };
     if (pedido.canal === "grupo" || viaGrupo) {
       corpo.group_keys = [chaveGrupo];
+    } else if (colaboradorSemContaId) {
+      // A porta do Zapp e' fechada: so entrega para quem esta no espelho dele.
+      // Telefone avulso volta `telefone_nao_aceito`. O id do colaborador no
+      // espelho (o mesmo id do cadastro do DP) e' o destino que funciona.
+      corpo.recipients = [{ collaborator_id: colaboradorSemContaId }];
+    } else if (telefoneDoDepartamento) {
+      corpo.recipients = [{ phone: telefoneDoDepartamento }];
+    } else if (!destino.includes("@")) {
+      corpo.recipients = [{ phone: destino }];
     } else {
-      corpo.recipients = [destino.includes("@") ? { email: destino } : { phone: destino }];
       // O Zapp precisa conhecer o e-mail antes de entregar; sem isso a resposta e'
       // 400 "nenhum destinatario resolvido" e o colaborador nunca recebe.
-      if (destino.includes("@")) {
-        const cadastro = await garantirColaboradorNoZapp(deps, {
-          email: destino,
-          nome: destinoNome,
-        });
-        if (!cadastro.ok) {
-          const erro = cadastro.status === 401 || cadastro.status === 403
-            ? erroDoZapp(cadastro.status)
-            : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status}).`;
-          if (mensagemId) {
-            await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
-              .catch(() => null);
-          }
-          return { status: "falhou", mensagemId, destino: destinoFinal, erro };
+      const cadastro = await garantirColaboradorNoZapp(deps, {
+        email: destino,
+        nome: destinoNome,
+      });
+      if (!cadastro.ok) {
+        const erro = cadastro.status === 401 || cadastro.status === 403
+          ? erroDoZapp(cadastro.status)
+          : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status}).`;
+        if (mensagemId) {
+          await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
+            .catch(() => null);
         }
+        return { status: "falhou", mensagemId, destino: destinoFinal, erro };
       }
+      corpo.recipients = [{ email: destino }];
     }
 
     const resposta = await chamarEnvio(deps, corpo);
@@ -710,6 +847,7 @@ interface ConsultaDb extends PromiseLike<ResultadoDb> {
   eq: (coluna: string, valor: unknown) => ConsultaDb;
   gte: (coluna: string, valor: unknown) => ConsultaDb;
   in: (coluna: string, valores: readonly string[]) => ConsultaDb;
+  ilike: (coluna: string, padrao: string) => ConsultaDb;
   order: (coluna: string, opcoes?: { ascending?: boolean }) => ConsultaDb;
   limit: (quantidade: number) => ConsultaDb;
   select: (colunas: string) => ConsultaDb;
@@ -778,6 +916,30 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         if (data) return data as Grupo;
       }
       return null;
+    },
+    async colaboradorSemContaPorId(id) {
+      const { data } = await client.from("colaboradores_sem_conta")
+        .select("id, nome, email, telefone_e164, departamento_id, opt_out_grupo, ativo")
+        .eq("id", id).maybeSingle();
+      return (data as ColaboradorSemConta | null) ?? null;
+    },
+    async colaboradorSemContaPorEmail(email) {
+      const alvo = email.trim().toLowerCase();
+      if (!alvo) return null;
+      const { data } = await client.from("colaboradores_sem_conta")
+        .select("id, nome, email, telefone_e164, departamento_id, opt_out_grupo, ativo")
+        .ilike("email", alvo).maybeSingle();
+      return (data as ColaboradorSemConta | null) ?? null;
+    },
+    async grupoDoDepartamento(departamentoId) {
+      const { data } = await client.from("zapp_grupos_trabalho")
+        .select("id, nome, group_key, jid, ativo, departamento_id")
+        .eq("departamento_id", departamentoId)
+        .eq("ativo", true)
+        .order("nome")
+        .limit(1)
+        .maybeSingle();
+      return (data as Grupo | null) ?? null;
     },
     async gruposAtivos() {
       const { data } = await client.from("zapp_grupos_trabalho")
@@ -1024,6 +1186,9 @@ if (import.meta.main) {
           texto: String(corpo.texto ?? ""),
           usuarioId: typeof corpo.usuario_id === "string"
             ? corpo.usuario_id
+            : null,
+          semContaId: typeof corpo.sem_conta_id === "string"
+            ? corpo.sem_conta_id
             : null,
           grupoId: typeof corpo.grupo_id === "string" ? corpo.grupo_id : null,
           destinoBruto: typeof corpo.destino === "string"

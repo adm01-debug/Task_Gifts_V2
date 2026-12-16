@@ -8,6 +8,7 @@ import {
   verificarSecretInterno,
 } from "./index.ts";
 import type {
+  ColaboradorSemConta,
   Grupo,
   LinhaLog,
   NotificacaoPendente,
@@ -27,15 +28,31 @@ function stubRepo(opcoes: {
   perfis?: Perfil[];
   grupos?: Grupo[];
   notificacoes?: NotificacaoPendente[];
+  /** Grupo do departamento do colaborador (sem telefone, e' o destino do aviso). */
+  grupoDoColaborador?: Grupo | null;
+  /** Colaborador do DP que ainda nao tem conta no Task Gifts. */
+  colaboradoresSemConta?: ColaboradorSemConta[];
+  grupoDoDepartamento?: Grupo | null;
   registro?: Registro;
 }): Repositorio {
   const perfis = opcoes.perfis ?? [];
   const grupos = opcoes.grupos ?? [];
+  const semConta = opcoes.colaboradoresSemConta ?? [];
   let contador = 0;
   return {
     perfilPorId: (id) => Promise.resolve(perfis.find((p) => p.id === id) ?? null),
     grupoPorId: (id) => Promise.resolve(grupos.find((g) => g.id === id) ?? null),
-    grupoDoColaborador: () => Promise.resolve(grupos.find((g) => g.ativo) ?? null),
+    grupoDoColaborador: () =>
+      Promise.resolve(opcoes.grupoDoColaborador ?? grupos.find((g) => g.ativo) ?? null),
+    colaboradorSemContaPorId: (id) =>
+      Promise.resolve(semConta.find((c) => c.id === id) ?? null),
+    colaboradorSemContaPorEmail: (email) => {
+      const alvo = email.trim().toLowerCase();
+      return Promise.resolve(
+        semConta.find((c) => c.email.toLowerCase() === alvo) ?? null,
+      );
+    },
+    grupoDoDepartamento: () => Promise.resolve(opcoes.grupoDoDepartamento ?? null),
     gruposAtivos: () => Promise.resolve(grupos.filter((g) => g.ativo)),
     registrarMensagem: (linha) => {
       opcoes.registro?.linhas.push(linha);
@@ -96,6 +113,18 @@ const perfilSemTelefone: Perfil = {
   display_name: "Bruno",
   phone: null,
   email: null,
+};
+
+const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+
+const semConta: ColaboradorSemConta = {
+  id: "sem-conta-1",
+  nome: "Maria Oliveira",
+  email: "maria.oliveira@promobrindes.com.br",
+  telefone_e164: null,
+  departamento_id: "depto-comercial",
+  opt_out_grupo: false,
+  ativo: true,
 };
 
 const perfilSoEmail: Perfil = {
@@ -354,6 +383,106 @@ Deno.test("notificarPendentes: envia com negrito e conta quem ficou sem destino"
   assertEquals(registro.linhas.some((l) => l.notificacao_id === "n-1"), true);
 });
 
+Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP", async () => {
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const perfilDaMaria: Perfil = {
+    id: "perfil-3",
+    display_name: "Maria (conta)",
+    phone: null,
+    email: semConta.email,
+  };
+  const repo = stubRepo({
+    perfis: [perfilDaMaria],
+    colaboradoresSemConta: [{ ...semConta, nome: "Maria do DP", telefone_e164: "+5511990001001" }],
+    registro: semRegistro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-3", title: "Meta", message: "Aviso." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      semRegistro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  // A conta nao tem telefone; quem tem celular e' o cadastro do DP, achado pelo e-mail.
+  assertEquals(resumo.enviadas, 1);
+  assertEquals(semRegistro.linhas[0].canal, "contato");
+  assertEquals(semRegistro.linhas[0].destino, "5511990001001");
+  assertEquals(semRegistro.linhas[0].destino_nome, "Maria (conta)");
+  const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
+  // Destino e' o id do espelho: a porta recusa telefone que nao esta no cadastro
+  // do Zapp (`telefone_nao_aceito`), o que deixava o aviso falhando em serie.
+  assertEquals(corpo.recipients, [{ collaborator_id: semConta.id }]);
+});
+
+Deno.test("notificarPendentes: conta sem telefone no DP cai no grupo do departamento", async () => {
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const perfilDaMaria: Perfil = {
+    id: "perfil-3",
+    display_name: "Maria (conta)",
+    phone: null,
+    email: semConta.email,
+  };
+  const repo = stubRepo({
+    perfis: [perfilDaMaria],
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
+    grupoDoDepartamento: grupoAtivo,
+    registro: semRegistro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-3", title: "Meta", message: "Aviso." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      semRegistro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 1);
+  assertEquals(semRegistro.linhas[0].canal, "grupo");
+  assertEquals(semRegistro.linhas[0].grupo_id, grupoAtivo.id);
+  const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+});
+
+Deno.test("enviarMensagem: perfil so com e-mail cai no grupo do departamento do DP", async () => {
+  const semRegistro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [{ ...perfilSoEmail, email: semConta.email }],
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
+    grupoDoDepartamento: grupoAtivo,
+    registro: semRegistro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      semRegistro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Ola", usuarioId: perfilSoEmail.id },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(semRegistro.linhas[0].canal, "grupo");
+  assertEquals(semRegistro.linhas[0].grupo_id, grupoAtivo.id);
+  const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+  assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
+});
+
+Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    colaboradoresSemConta: [semConta],
+    registro,
+    notificacoes: [{ id: "n-1", user_id: "perfil-2", title: "Aviso", message: "Sem cadastro." }],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.enviadas, 0);
+  assertEquals(resumo.semDestino, 1);
+});
+
 Deno.test("diagnosticar: sem secret responde ok=false sem chamar o Zapp", async () => {
   const repo = stubRepo({});
   let chamou = false;
@@ -562,4 +691,167 @@ Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tud
   Deno.env.delete("SUPABASE_SERVICE_ROLE_KEY");
   const req = new Request("http://x", { headers: { "x-internal-secret": "qualquer" } });
   assertEquals(verificarSecretInterno(req), false);
+});
+
+Deno.test("enviarMensagem: sem telefone o aviso vai ao grupo do departamento", async () => {
+  const repo = stubRepo({
+    perfis: [perfilSemTelefone],
+    grupoDoColaborador: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", usuarioId: "perfil-2" },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, true);
+  assertEquals(resultado.destino, grupoAtivo.jid);
+  assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  // Logar como `contato` com o JID no destino violaria o CHECK
+  // `zapp_mensagens_destino_coerente` e perderia o registro (e o dedupe).
+  assertEquals(registro.linhas[0].canal, "grupo");
+  const corpo = JSON.parse(String(registro.chamadas[0].init.body));
+  assertEquals(corpo.audience, "group");
+  assertEquals(corpo.group_keys, [grupoAtivo.group_key]);
+  assertEquals(corpo.recipients, undefined);
+});
+
+Deno.test("enviarMensagem: colaborador sem conta recebe no telefone do DP", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: "5511990001003" }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", semContaId: semConta.id },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.destino, "5511990001003");
+  assertEquals(resultado.viaGrupo, undefined);
+  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
+  assertEquals(registro.linhas[0].usuario_id, null);
+  assertEquals(registro.linhas[0].canal, "contato");
+});
+
+Deno.test("enviarMensagem: colaborador sem conta e sem telefone vai ao grupo do departamento", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", semContaId: semConta.id },
+  );
+  assertEquals(resultado.status, "enviado");
+  assertEquals(resultado.viaGrupo, true);
+  assertEquals(resultado.destino, grupoAtivo.jid);
+  assertEquals(registro.linhas[0].canal, "grupo");
+  assertEquals(registro.linhas[0].grupo_id, grupoAtivo.id);
+  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
+});
+
+Deno.test("enviarMensagem: colaborador sem conta que recusou o grupo nao recebe nada", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    colaboradoresSemConta: [{ ...semConta, telefone_e164: null, opt_out_grupo: true }],
+    grupoDoDepartamento: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () => {
+      registro.chamadas.push({ url: "", init: {} });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Aviso", semContaId: semConta.id },
+  );
+  assertEquals(resultado.status, "sem_destino");
+  assertEquals(registro.chamadas.length, 0);
+  assertEquals(registro.linhas[0].status, "sem_destino");
+  assertEquals(registro.linhas[0].colaborador_sem_conta_id, semConta.id);
+});
+
+Deno.test("enviarMensagem: telefone continua na frente do grupo do departamento", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({
+    perfis: [perfilComTelefone],
+    grupoDoColaborador: grupoAtivo,
+    registro,
+  });
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.destino, "5511912345678");
+  assertEquals(resultado.viaGrupo, undefined);
+  assertEquals(registro.linhas[0].grupo_id, null);
+});
+
+Deno.test("enviarMensagem: sem telefone e sem grupo o aviso continua sem_destino", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [] };
+  const repo = stubRepo({ perfis: [perfilSemTelefone], grupoDoColaborador: null, registro });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () => {
+      registro.chamadas.push({ url: "nao-deveria", init: {} });
+      return Promise.resolve(aceito());
+    }),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-2" },
+  );
+  assertEquals(resultado.status, "sem_destino");
+  assertEquals(registro.chamadas.length, 0);
+  assertEquals(/grupo de trabalho/.test(String(resultado.erro)), true);
+});
+
+Deno.test("grupoDoColaborador: opt-out do colaborador derruba o grupo do departamento", async () => {
+  const linhas: Record<string, unknown[]> = {
+    colaborador_grupo_suprimento: [{ usuario_id: "perfil-2" }],
+    team_members: [{ department_id: "dep-1" }],
+    zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
+  };
+  const consultas = (tabela: string) => ({
+    select: () => consultas(tabela),
+    eq: () => consultas(tabela),
+    order: () => consultas(tabela),
+    limit: () => consultas(tabela),
+    maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
+  });
+  const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
+  assertEquals(await repo.grupoDoColaborador("perfil-2"), null);
+});
+
+Deno.test("grupoDoColaborador: sem opt-out devolve o grupo ativo do departamento", async () => {
+  const linhas: Record<string, unknown[] | undefined> = {
+    colaborador_grupo_suprimento: undefined,
+    team_members: [{ department_id: "dep-1" }],
+    zapp_grupos_trabalho: [{ ...grupoAtivo, departamento_id: "dep-1" }],
+  };
+  const consultas = (tabela: string) => ({
+    select: () => consultas(tabela),
+    eq: () => consultas(tabela),
+    order: () => consultas(tabela),
+    limit: () => consultas(tabela),
+    maybeSingle: () => Promise.resolve({ data: linhas[tabela]?.length ? linhas[tabela][0] : null, error: null }),
+    // Sem `limit`, o PostgREST devolve um array; o stub segue a API real.
+    then: (resolver: (valor: unknown) => unknown) =>
+      Promise.resolve({ data: linhas[tabela] ?? [], error: null }).then(resolver),
+  });
+  const repo = criarRepositorio({ from: (tabela: string) => consultas(tabela) } as never);
+  const grupo = await repo.grupoDoColaborador("perfil-2");
+  assertEquals(grupo?.id, grupoAtivo.id);
+  assertEquals(grupo?.jid, grupoAtivo.jid);
 });
