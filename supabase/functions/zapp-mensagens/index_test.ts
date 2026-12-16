@@ -869,7 +869,11 @@ Deno.test("enviarMensagem: pedido do colaborador sem conta sai pelo e-mail do ca
     semContaId: cadastro.id,
     texto: "oi",
   } as never);
+  // Antes da correcao o pedido morria em `sem_destino` sem nunca chamar o Zapp:
+  // o e-mail do cadastro nao era aproveitado.
   assertEquals(resultado.status, "enviado");
+  // upsert_collaborator (cadastro) + send (o id do espelho, sem telefone): dois
+  // pedidos ao Zapp e uma mensagem so.
   assertEquals(registro.chamadas.length, 2);
 });
 

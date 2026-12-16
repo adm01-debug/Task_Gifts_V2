@@ -389,6 +389,7 @@ export async function enviarMensagem(
         notificacao_id: pedido.notificacaoId ?? null,
         status: "sem_destino",
         erro: motivo,
+        saiu_do_servidor: false,
       }).catch(() => null);
       return { status: "sem_destino", mensagemId: null, destino: null, erro: motivo };
     }
@@ -513,6 +514,7 @@ export async function enviarMensagem(
         status: "sem_destino",
         erro:
           "Colaborador sem telefone, sem e-mail e sem grupo de trabalho no departamento.",
+        saiu_do_servidor: false,
       }).catch(() => null);
       return {
         status: "sem_destino",
