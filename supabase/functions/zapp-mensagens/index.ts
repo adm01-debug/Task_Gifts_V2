@@ -1161,7 +1161,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         }
         return;
       }
-      await client.from("zapp_mensagens").insert(
+      const { error } = await client.from("zapp_mensagens").insert(
         ids.map((id) => ({
           canal: "contato",
           destino: "-",
@@ -1171,7 +1171,10 @@ export function criarRepositorio(entrada: unknown): Repositorio {
           usuario_id: null,
           solicitante_id: null,
           notificacao_id: id,
-          status: "falhou",
+          // O CHECK `zapp_mensagens_destino_coerente` so aceita `destino = '-'`
+          // com `sem_destino`: gravar `falhou` aqui fazia o insert ser recusado
+          // em silencio e o aviso orfao voltava em toda rodada, para sempre.
+          status: "sem_destino",
           erro: motivo,
           created_at: agora,
           updated_at: agora,
