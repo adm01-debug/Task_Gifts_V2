@@ -156,9 +156,14 @@ export interface Repositorio {
   atualizarMensagem: (
     id: string,
     patch: {
-      status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
+      status: "pendente" | "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
       erro?: string | null;
       id_externo?: string | null;
+      /**
+       * `false` = o envio parou antes de chamar o Zapp. Sem isso, toda `falhou`
+       * parecia recusa do canal e voltava a fila, batendo no Zapp de novo.
+       */
+      saiu_do_servidor?: boolean;
     },
   ) => Promise<void>;
   notificacoesSemEnvio: (limite: number, horas?: number) => Promise<NotificacaoPendente[]>;
@@ -625,8 +630,8 @@ export async function enviarMensagem(
         await deps.repo.atualizarMensagem(mensagemId, {
           status: "falhou",
           erro: motivo.slice(0, 300),
-        }).catch(() => null);
-      }
+          saiu_do_servidor: true,
+    }).catch(() => null);
       return {
         status: "falhou",
         mensagemId,
@@ -638,6 +643,7 @@ export async function enviarMensagem(
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "enviado",
         erro: null,
+            saiu_do_servidor: true,
         id_externo: typeof linha?.ref === "string" ? linha.ref : null,
       }).catch(() => null);
     }
