@@ -37424,6 +37424,19 @@
         "schema": "public",
         "table": "zapp_mensagens",
         "type": "uuid"
+      },
+      {
+        "comment": "true: a requisicao chegou ao Zapp (envio aceito ou recusado por ele). false: parou antes (cadastro/validacao) e nao volta sozinho na fila. NULL: linha anterior a 20261300300000.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "saiu_do_servidor",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "zapp_mensagens",
+        "type": "boolean"
       }
     ],
     "constraints": [

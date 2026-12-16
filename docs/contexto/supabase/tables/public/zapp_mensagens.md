@@ -34,6 +34,7 @@
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 16 | `colaborador_sem_conta_id` | `uuid` | sim |  |  | Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts. |
+| 17 | `saiu_do_servidor` | `boolean` | sim |  |  | true: a requisicao chegou ao Zapp (envio aceito ou recusado por ele). false: parou antes (cadastro/validacao) e nao volta sozinho na fila. NULL: linha anterior a 20261300300000. |
 
 
 ## Constraints

@@ -261,4 +261,4 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.webhook_subscriptions](tables/public/webhook_subscriptions.md) | table | sim | 1 | 16 | não |  |
 | [public.weekly_challenges](tables/public/weekly_challenges.md) | table | sim | 4 | 15 | não |  |
 | [public.zapp_grupos_trabalho](tables/public/zapp_grupos_trabalho.md) | table | sim | 4 | 9 | não | Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2. |
-| [public.zapp_mensagens](tables/public/zapp_mensagens.md) | table | sim | 2 | 16 | não | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). |
+| [public.zapp_mensagens](tables/public/zapp_mensagens.md) | table | sim | 2 | 17 | não | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). |
