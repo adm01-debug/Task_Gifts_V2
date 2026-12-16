@@ -235,6 +235,8 @@ export interface AvisoJaTentado {
   status: string;
   destino_nome: string | null;
   erro: string | null;
+  /** `false` = parou antes do Zapp (cadastro); nao volta sozinho na fila. */
+  saiu_do_servidor?: boolean | null;
   created_at: string | null;
 }
 
@@ -593,7 +595,13 @@ export async function enviarMensagem(
           ? erroDoZapp(cadastro.status)
           : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status}).`;
         if (mensagemId) {
-          await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
+          await deps.repo.atualizarMensagem(mensagemId, {
+            status: "falhou",
+            erro,
+            // O cadastro no Zapp falhou: nenhuma mensagem saiu daqui, entao
+            // repetir a cada hora so repete o mesmo erro.
+            saiu_do_servidor: false,
+          })
             .catch(() => null);
         }
         return { status: "falhou", mensagemId, destino: destinoFinal, erro };
@@ -610,8 +618,11 @@ export async function enviarMensagem(
         detalhe ? ` ${detalhe.replace(/\s+/g, " ").trim().slice(0, 200)}` : ""
       }`.trim();
       if (mensagemId) {
-        await deps.repo.atualizarMensagem(mensagemId, { status: "falhou", erro })
-          .catch(() => null);
+        await deps.repo.atualizarMensagem(mensagemId, {
+          status: "falhou",
+          erro,
+          saiu_do_servidor: true,
+        }).catch(() => null);
       }
       return { status: "falhou", mensagemId, destino: destinoFinal, erro };
     }
@@ -631,7 +642,8 @@ export async function enviarMensagem(
           status: "falhou",
           erro: motivo.slice(0, 300),
           saiu_do_servidor: true,
-    }).catch(() => null);
+        }).catch(() => null);
+      }
       return {
         status: "falhou",
         mensagemId,
@@ -643,7 +655,7 @@ export async function enviarMensagem(
       await deps.repo.atualizarMensagem(mensagemId, {
         status: "enviado",
         erro: null,
-            saiu_do_servidor: true,
+        saiu_do_servidor: true,
         id_externo: typeof linha?.ref === "string" ? linha.ref : null,
       }).catch(() => null);
     }
@@ -1030,6 +1042,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
             texto: linha.texto,
             status: linha.status,
             erro: linha.erro ?? null,
+            saiu_do_servidor: false,
           })
           .eq("notificacao_id", linha.notificacao_id)
           .select("id").maybeSingle();
@@ -1072,16 +1085,19 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // mensagens e nao deixavam o aviso novo passar.
       const desdeRepeticao = new Date(Date.now() - INTERVALO_REPETICAO_MINUTOS * 60_000)
         .toISOString();
-      // `sem_destino` e "telefone/e-mail ausente" nao melhoram sozinhos, e um
-      // `falhou` que nunca chegou a linha `sem_destino` e' o mesmo caso: aviso
-      // antigo sem cadastro voltava a cada hora, batia no Zapp, virava `falhou`
-      // de novo e o mesmo aviso velho ocupava o lote para sempre.
+      // `sem_destino`/telefone-e-mail ausente nao melhoram sozinhos: o mesmo
+      // colaborador sem cadastro voltava a fila a cada hora, batia no Zapp e virava
+      // `falhou` para sempre (producao 15/12/2026: seis avisos em 400 por hora).
+      // `falhou` que nunca saiu do servidor (`saiu_do_servidor: false`) e' o mesmo
+      // caso: so volta quando alguem corrige o cadastro, e a correcao chega como
+      // aviso novo. Repeticao fica para quem de fato saiu e o recibo ficou pendente.
       const soComCadastro = new Set(["sem_destino", "telefone_ausente", "email_ausente"]);
       const repetivel = new Set<string>(
         linhas
           .filter((linha) =>
             linha.notificacao_id !== null && linha.status !== "enviado" &&
             !soComCadastro.has(linha.status) &&
+            linha.saiu_do_servidor !== false &&
             (linha.created_at ?? "") <= desdeRepeticao
           )
           .map((linha): string => linha.notificacao_id as string),
@@ -1103,7 +1119,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       if (ids.length === 0) return [];
       const desde = new Date(Date.now() - minutos * 60_000).toISOString();
       const { data } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, destino_nome, erro, created_at")
+        .select("notificacao_id, status, destino_nome, erro, saiu_do_servidor, created_at")
         .in("notificacao_id", ids)
         .gt("created_at", desde)
         .order("created_at", { ascending: false });
