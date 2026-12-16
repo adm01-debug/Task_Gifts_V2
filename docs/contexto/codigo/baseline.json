@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "258dc119a87cc25d6f5180b46faf4117b8baa778",
+  "commit": "4010c2cb2ab8d8801f57c7d3e26a1bcd0daeef44",
   "branch": "main",
-  "data_commit": "2026-12-16T08:53:33-03:00",
+  "data_commit": "2026-12-16T09:43:38-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "4010c2c",
+    "data": "2026-12-16",
+    "assunto": "fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)"
+   },
+   {
+    "sha": "c36344a",
+    "data": "2026-12-16",
+    "assunto": "chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)"
+   },
    {
     "sha": "258dc11",
     "data": "2026-12-16",
@@ -121,27 +131,17 @@
     "sha": "42daca8",
     "data": "2026-12-14",
     "assunto": "feat(mensagens): avisos aos colaboradores saem pelo Zapp Web V2 (#904)"
-   },
-   {
-    "sha": "7fbab59",
-    "data": "2026-12-14",
-    "assunto": "feat(perfil): limite de 2 a 50 caracteres no nome passa a existir no banco (#898)"
-   },
-   {
-    "sha": "ef80b11",
-    "data": "2026-12-14",
-    "assunto": "fix(testes): reseta pointer-events no inicio de cada teste, nao so no fim (#907)"
    }
   ],
-  "arquivos_mudados_7d": 623,
+  "arquivos_mudados_7d": 624,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 108
+    "mudancas": 106
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 100
+    "mudancas": 97
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -164,10 +164,6 @@
     "mudancas": 28
    },
    {
-    "pasta": "src/components/manager",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/security",
     "mudancas": 27
    },
@@ -177,6 +173,10 @@
    },
    {
     "pasta": "docs/estado/09-validacao-e-errata.md",
+    "mudancas": 26
+   },
+   {
+    "pasta": "src/components/manager",
     "mudancas": 26
    },
    {
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
@@ -263,10 +263,6 @@
    },
    {
     "arquivo": "src/App.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 7
    },
    {
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "scripts/db-audit/consultas.sql",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 6
    },
    {
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2395,
+  "arquivos_total": 2396,
   "arquivos_codigo": 1836,
   "linhas_codigo": 325125,
   "rotas": 95,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 25,
   "tabelas": 258,
-  "migrations": 392,
+  "migrations": 393,
   "cron_jobs": 46,
   "testes": 629,
   "workflows": 7,

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 12:51 UTC
+
+- **migrations** adicionado (1): `20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon`
+
 ## 2026-12-16 12:17 UTC
 
 - **functions** alterado (2): `public.zapp_destinos_do_colaborador(_usuario_id uuid)`, `public.zapp_grupo_do_colaborador(_usuario_id uuid)`

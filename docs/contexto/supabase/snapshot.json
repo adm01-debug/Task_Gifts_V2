@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -91584,6 +91584,12 @@
         "statements": 1,
         "statements_sha": "db98f9aa3d195a6e",
         "version": "20261299000000"
+      },
+      {
+        "name": "funcoes_antigas_do_aviso_fechadas_para_anon",
+        "statements": 2,
+        "statements_sha": "5013cbfac3e52470",
+        "version": "20261300000000"
       }
     ],
     "policies": [
