@@ -5,7 +5,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | slug | nome | status | versão | verify_jwt | entrypoint |
 |---|---|---|---|---|---|
 | admin-alerts | admin-alerts | ACTIVE | 27 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/admin-alerts/index.ts |
-| ai-coach | ai-coach | ACTIVE | 36 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts |
+| ai-coach | ai-coach | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-coach/index.ts |
 | ai-course-builder | ai-course-builder | ACTIVE | 34 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/ai-course-builder/index.ts |
 | burn-rate-monitor | burn-rate-monitor | ACTIVE | 85 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/burn-rate-monitor/index.ts |
 | churn-prediction | churn-prediction | ACTIVE | 31 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/churn-prediction/index.ts |
@@ -27,7 +27,7 @@ URL base: `https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/<slug>`. Metada
 | webhook-dispatcher | webhook-dispatcher | ACTIVE | 31 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-dispatcher/index.ts |
 | webhook-health-monitor | webhook-health-monitor | ACTIVE | 84 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-health-monitor/index.ts |
 | webhook-ping | webhook-ping | ACTIVE | 24 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/webhook-ping/index.ts |
-| zapp-mensagens | zapp-mensagens | ACTIVE | 37 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts |
+| zapp-mensagens | zapp-mensagens | ACTIVE | 38 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens/index.ts |
 | zapp-mensagens-canal | zapp-mensagens-canal | ACTIVE | 13 | [REDACTED] | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/zapp-mensagens-canal/index.ts |
 
 
