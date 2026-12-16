@@ -162,6 +162,8 @@ export interface Repositorio {
     },
   ) => Promise<void>;
   notificacoesSemEnvio: (limite: number, horas?: number) => Promise<NotificacaoPendente[]>;
+  /** Tentativas do mesmo aviso ainda dentro do intervalo de repeticao. */
+  tentativasRecentes: (ids: string[], minutos: number) => Promise<AvisoJaTentado[]>;
   /** Marca como `falhou` os avisos cujo destinatario nao existe mais aqui. */
   descartarNotificacoes: (ids: string[], motivo: string) => Promise<void>;
   papeisDoUsuario: (userId: string) => Promise<string[]>;
@@ -211,12 +213,24 @@ export interface PedidoEnvio {
 }
 
 export interface ResultadoEnvio {
-  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel";
+  status: "enviado" | "falhou" | "sem_destino" | "zapp_indisponivel" | "ja_tentado";
   mensagemId: string | null;
   destino: string | null;
   erro: string | null;
   /** `true` quando o aviso individual saiu pelo grupo do departamento. */
   viaGrupo?: boolean;
+}
+
+/**
+ * Aviso do mesmo destinatario ja tentado ha menos de uma hora.
+ * Repetir a cada rodada gastava o lote de tres e nada novo passava.
+ */
+export interface AvisoJaTentado {
+  notificacao_id: string;
+  status: string;
+  destino_nome: string | null;
+  erro: string | null;
+  created_at: string | null;
 }
 
 function json(body: unknown, status = 200): Response {
@@ -658,12 +672,28 @@ export async function enviarMensagem(
  */
 export async function notificarPendentes(
   deps: ZappDeps,
-): Promise<{ tentadas: number; enviadas: number; semDestino: number }> {
+): Promise<{ tentadas: number; enviadas: number; semDestino: number; emEspera: number }> {
   const pendentes = await deps.repo.notificacoesSemEnvio(LIMITE_NOTIFICACOES);
+  // Aviso ja tentado ha menos de uma hora sai do lote antes de ocupar vaga: o
+  // cron de 5 min pegava sempre os mesmos tres, nada saia e nada contava como
+  // sem destino.
+  const recentes = await deps.repo
+    .tentativasRecentes(
+      pendentes.map((notificacao) => notificacao.id),
+      INTERVALO_REPETICAO_MINUTOS,
+    )
+    .catch(() => [] as AvisoJaTentado[]);
+  const emEsperaPorAviso = new Map(recentes.map((linha) => [linha.notificacao_id, linha]));
   let enviadas = 0;
   let semDestino = 0;
+  let emEspera = 0;
   const semPerfil: string[] = [];
   for (const notificacao of pendentes) {
+    const espera = emEsperaPorAviso.get(notificacao.id);
+    if (espera) {
+      emEspera++;
+      continue;
+    }
     const perfil = await deps.repo.perfilPorId(notificacao.user_id);
     // Aviso para usuario que nao existe mais nunca teria destino e ocuparia uma
     // vaga do lote em toda rodada: encerra a linha de uma vez.
@@ -679,6 +709,10 @@ export async function notificarPendentes(
     });
     if (resultado.status === "enviado") enviadas++;
     if (resultado.status === "sem_destino") semDestino++;
+    // Ja tentado e ainda dentro do intervalo de repeticao: nao saiu, mas
+    // tambem nao e' caso de "sem destino". Contar separado impede o resumo de
+    // dizer "zero sem destino" enquanto nada chega ao colaborador.
+    if (resultado.status === "ja_tentado") emEspera++;
   }
   if (semPerfil.length > 0) {
     await deps.repo.descartarNotificacoes(
@@ -686,7 +720,7 @@ export async function notificarPendentes(
       "Destinatario do aviso nao existe mais: notificacao orfa.",
     ).catch(() => null);
   }
-  return { tentadas: pendentes.length, enviadas, semDestino };
+  return { tentadas: pendentes.length, enviadas, semDestino, emEspera };
 }
 
 export async function diagnosticar(deps: ZappDeps): Promise<Response> {
@@ -871,6 +905,7 @@ interface ResultadoDb {
 interface ConsultaDb extends PromiseLike<ResultadoDb> {
   eq: (coluna: string, valor: unknown) => ConsultaDb;
   gte: (coluna: string, valor: unknown) => ConsultaDb;
+  gt: (coluna: string, valor: unknown) => ConsultaDb;
   in: (coluna: string, valores: readonly string[]) => ConsultaDb;
   ilike: (coluna: string, padrao: string) => ConsultaDb;
   order: (coluna: string, opcoes?: { ascending?: boolean }) => ConsultaDb;
@@ -1003,7 +1038,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const desde = new Date(Date.now() - horas * 3600_000).toISOString();
       const { data } = await client.from("notifications")
         .select("id, user_id, title, message, created_at")
-        .gte("created_at", desde)
+        .gt("created_at", desde)
         .order("created_at", { ascending: false })
         .limit(limite * 4);
       const recentes = (data ?? []) as NotificacaoPendente[];
@@ -1051,6 +1086,22 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const novas = pendentes.filter((n) => !jaTentadas.has(n.id));
       const repetidas = pendentes.filter((n) => repetivel.has(n.id));
       return [...novas, ...repetidas].slice(0, limite);
+    },
+    async tentativasRecentes(ids, minutos) {
+      if (ids.length === 0) return [];
+      const desde = new Date(Date.now() - minutos * 60_000).toISOString();
+      const { data } = await client.from("zapp_mensagens")
+        .select("notificacao_id, status, destino_nome, erro, created_at")
+        .in("notificacao_id", ids)
+        .gt("created_at", desde)
+        .order("created_at", { ascending: false });
+      // `sem_destino` fica fora: repetir a cada rodada com o mesmo cadastro nao
+      // muda nada e so ocupa o lote (o colaborador precisa de telefone ou de um
+      // grupo no departamento). O resto pode ter dado certo naquela mensagem.
+      return ((data ?? []) as AvisoJaTentado[]).filter((linha) =>
+        linha.notificacao_id !== null && linha.status !== "enviado" &&
+        linha.status !== "sem_destino"
+      );
     },
     async descartarNotificacoes(ids, motivo) {
       if (ids.length === 0) return;
