@@ -232,7 +232,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_avatar_items](tables/public/user_avatar_items.md) | table | sim | 2 | 4 | não |  |
 | [public.user_cards](tables/public/user_cards.md) | table | sim | 2 | 7 | não |  |
 | [public.user_certifications](tables/public/user_certifications.md) | table | sim | 4 | 14 | não |  |
-| [public.user_challenges](tables/public/user_challenges.md) | table | sim | 1 | 16 | não |  |
+| [public.user_challenges](tables/public/user_challenges.md) | table | sim | 1 | 17 | não |  |
 | [public.user_combos](tables/public/user_combos.md) | table | sim | 4 | 10 | não |  |
 | [public.user_competency_assessments](tables/public/user_competency_assessments.md) | table | sim | 2 | 11 | não |  |
 | [public.user_demographic_values](tables/public/user_demographic_values.md) | table | sim | 2 | 9 | não |  |

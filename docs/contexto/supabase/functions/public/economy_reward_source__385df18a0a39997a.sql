@@ -6,10 +6,6 @@ CREATE OR REPLACE FUNCTION public.economy_reward_source(p_kind text, p_source_id
 AS $function$
 begin
   if p_kind = 'external_task' then
-    -- `p_source_id` e o id da linha em external_tasks. O dono do credito e o
-    -- assignee_user_id (ou o user_id legado) e o valor pago fica na PROPRIA
-    -- linha (xp_reward/coin_reward), gravado pelo receptor antes de creditar.
-    -- So conta como fato consumado com `completed_at` preenchido.
     return query
       select 'external_task'::text,
              coalesce(et.assignee_user_id, et.user_id),
@@ -19,12 +15,8 @@ begin
        where et.id::text = p_source_id
          and et.completed_at is not null
          and et.status in ('done', 'on_time', 'late')
-         -- Origem `propria` nao pontua (regra do dono) e a linha tem de vir do
-         -- receptor, com o vinculo do evento: sem isso o valor foi digitado
-         -- por fora e nao e fato do kit.
          and coalesce(et.origem_tarefa, 'propria') <> 'propria'
          and et.tarefa_dono_id is not null
-         -- Teto do valor: escrita direta na tabela nao fabrica economia.
          and coalesce(et.xp_reward, 0) between 0 and 10000
          and coalesce(et.coin_reward, 0) between 0 and 10000;
   elsif p_kind = 'achiev' then
@@ -72,11 +64,15 @@ begin
        where wc.id::text = p_source_id
          and wc.winner_id is not null;
   elsif p_kind = 'challenge' then
+    -- O dono do credito e o dono da linha do desafio concluido. Antes exigia
+    -- `uc.user_id = auth.uid()`, o que nunca vale quando o avanco vem de
+    -- trigger (ex.: conclusao de aula); o premio entao nunca saia.
     return query
-      select 'challenge'::text, uc.user_id, uc.xp_reward, uc.coin_reward
+      select 'challenge'::text, uc.user_id,
+             greatest(coalesce(uc.xp_reward, 0), 0),
+             greatest(coalesce(uc.coin_reward, 0), 0)
         from public.user_challenges uc
        where uc.id::text = p_source_id
-         and uc.user_id = auth.uid()
          and uc.completed_at is not null;
   elsif p_kind = 'duel' then
     return query
@@ -86,11 +82,6 @@ begin
          and d.status = 'completed'
          and d.winner_id is not null;
   elsif p_kind = 'celebration' then
-    -- Resgate da celebracao do dia. O valor e recalculado aqui, nunca lido de
-    -- celebrations.xp_reward: essa coluna e digitada pelo CelebrationManager e
-    -- o proprio dono do perfil pode inserir a celebracao pelo client. O tempo de
-    -- casa tem teto de 20 anos porque birth_date/hire_date sao editaveis pelo
-    -- usuario em updateProfileDates.
     RETURN QUERY
       SELECT 'celebration'::text,
              c.user_id,
@@ -155,7 +146,6 @@ begin
          and mp.user_id = auth.uid()
          and mp.completed_at is not null;
   elsif p_kind = 'trail_finish' then
-    -- Fato: a matricula ficou concluida (o percentual e calculado no servidor).
     return query
       select 'trail_finish'::text, te.user_id, lt.xp_reward, lt.coin_reward
         from public.trail_enrollments te
@@ -164,8 +154,6 @@ begin
          and te.user_id = auth.uid()
          and te.completed_at is not null;
   ELSIF p_kind = 'mentoring_part' THEN
-    -- Fato: o proprio lado (mentor ou mentorado) concluiu a sua parte da missao.
-    -- `p_source_id` carrega o papel: '<progress_id>:mentor' ou '<progress_id>:apprentice'.
     RETURN QUERY
       SELECT 'mentoring_part'::text,
              CASE WHEN split_part(p_source_id, ':', 2) = 'mentor' THEN mp.mentor_id ELSE mp.apprentice_id END,
@@ -181,6 +169,6 @@ begin
              END;
   else
     raise exception 'evento de economia desconhecido: %', p_kind
-      using hint = 'use external_task, achiev, seasonal, quest, mission, celebration, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
+      using hint = 'use external_task, achiev, seasonal, quest, mission, challenge, celebration, checkin, kudos, duel, onboard, trail, trail_finish, mentoring ou mentoring_part';
   end if;
 end $function$

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb60dfd864` · branch `main` · 2026-12-16 22:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8327b5191f` · branch `main` · 2026-12-16 23:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -949,11 +949,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `review_purchase` | Somente pedidos pendentes podem ser aprovados | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Pedido de risco elevado exige um segundo aprovador distinto | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
 | `review_purchase` | Somente pedidos aprovados podem ser entregues | `supabase/migrations/20261228290000_paridade_de_triggers_e_retextos_funcionais.sql` |
-| `add_coins` | add_coins so credita na propria economia | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `complete_quest_assignment` | atribuicao de quest nao encontrada | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `claim_seasonal_reward` | progresso do desafio nao encontrado | `supabase/migrations/20261230000000_economia_valor_no_servidor.sql` |
 | `attendance_check_out` | sessao obrigatoria | `supabase/migrations/20261232050000_ponto_decidido_no_servidor.sql` |
-| `add_xp` | add_xp so credita na propria economia | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | nao autenticado | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | destinatario invalido | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
 | `give_kudos` | mensagem muito curta | `supabase/migrations/20261232060000_combo_e_kudos_tudo_no_servidor.sql` |
@@ -1065,6 +1063,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `economy_credit` | credito invalido: % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `economy_credit` | perfil nao encontrado | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `tarefa_pontuacao_salvar` | somente admin ou manager altera a pontuacao de tarefas | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
+| `colaborador_vinculo_salvar` | somente admin ou manager vincula colaborador | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
+| `colaborador_vinculo_salvar` | nenhum perfil com o e-mail % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | … +8 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições

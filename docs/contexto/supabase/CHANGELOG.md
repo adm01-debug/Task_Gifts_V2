@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 23:41 UTC
+
+- **colunas** adicionado (1): `public.user_challenges.completed_by`
+- **functions** alterado (7): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.advance_challenge(p_type text, p_increment integer)`, `public.avancar_desafio_do_usuario(p_user uuid, p_type text, p_increment integer)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.economy_reward_source(p_kind text, p_source_id text)`, `public.onboarding_step_rewards()`
+
 ## 2026-12-16 23:14 UTC
 
 - **edge functions** alterado (2): `ai-coach`, `zapp-mensagens`

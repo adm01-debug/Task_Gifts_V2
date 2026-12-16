@@ -33578,6 +33578,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "completed_by",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "user_challenges",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -56218,9 +56231,13 @@
             {
               "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -56239,7 +56256,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5094dda60a2f5c1d",
+        "definition_sha": "ea936cbc5823948a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56324,9 +56341,13 @@
             {
               "file": "supabase/migrations/20261289000000_desafios_semanais_avancam_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.advance_challenge",
@@ -56347,7 +56368,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "56efc91ea58362cb",
+        "definition_sha": "546c3a8d13d68c3d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56477,7 +56498,7 @@
         ],
         "definition": null,
         "definition_sha": "5eb4e3aa477b6d01",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -57141,7 +57162,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b3d799f0c36ec4f9",
+        "definition_sha": "f10e4aabcc37905a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59561,9 +59582,13 @@
             {
               "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.add_coins",
@@ -59658,7 +59683,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7ad8d8643d40200e",
+        "definition_sha": "ca6b0c18c6c0b9e1",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -65246,9 +65271,13 @@
             {
               "file": "supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.claim_onboarding_step_reward",

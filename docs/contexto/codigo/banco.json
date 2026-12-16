@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 396,
+ "migrations": 397,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -31801,6 +31801,13 @@
      "default": null,
      "ref": null
     },
+    "completed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamp with time zone",
      "nn": false,
@@ -31923,6 +31930,7 @@
    "colunas_types": {
     "coin_reward": "number",
     "completed_at": "string | null",
+    "completed_by": "string | null",
     "created_at": "string | null",
     "current": "number",
     "description": "string | null",

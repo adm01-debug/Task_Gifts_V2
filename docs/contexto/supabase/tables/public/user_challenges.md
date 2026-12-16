@@ -32,6 +32,7 @@
 | 14 | `completed_at` | `timestamp with time zone` | sim |  |  |  |
 | 15 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 16 | `updated_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 17 | `completed_by` | `uuid` | sim |  |  | Quem fechou o desafio. Nulo quando o fechamento veio de trigger (conclusao de aula, checkin, kudos) sem sessao ativa. |
 
 
 ## Constraints

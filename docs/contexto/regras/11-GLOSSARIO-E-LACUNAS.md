@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eb60dfd864` · branch `main` · 2026-12-16 22:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8327b5191f` · branch `main` · 2026-12-16 23:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -236,7 +236,7 @@
 | `user_avatar_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `user_cards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_certifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `user_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `user_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `user_combos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `user_competency_assessments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `user_demographic_values` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |

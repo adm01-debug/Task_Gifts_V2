@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb60dfd86493fca6ecf00ea7b443ffa563a9f361",
+  "commit": "8327b5191fece603e56d90c3f695339140dab865",
   "branch": "main",
-  "data_commit": "2026-12-16T19:12:16-03:00",
+  "data_commit": "2026-12-16T20:29:01-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "8327b51",
+    "data": "2026-12-16",
+    "assunto": "fix(economia): premio do desafio semanal volta a creditar (#938)"
+   },
    {
     "sha": "eb60dfd",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "73cdd5a",
     "data": "2026-12-15",
     "assunto": "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)"
-   },
-   {
-    "sha": "99a3646",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)"
    }
   ],
-  "arquivos_mudados_7d": 574,
+  "arquivos_mudados_7d": 575,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 21
+    "mudancas": 22
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "scripts/db-audit/migration-pendentes.json",
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2399,
+  "arquivos_total": 2400,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325493,
+  "linhas_codigo": 325496,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 25,
   "tabelas": 259,
-  "migrations": 396,
+  "migrations": 397,
   "cron_jobs": 46,
   "testes": 629,
   "workflows": 7,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13798
+   "linhas": 13801
   },
   "src/lib": {
    "arquivos": 151,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13742
+   "linhas": 13745
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
