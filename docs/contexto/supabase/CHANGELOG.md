@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 19:35 UTC
+
+- **functions** alterado (4): `public.has_role(_user_id uuid, _role app_role)`, `public.zapp_colaboradores_do_departamento()`, `public.zapp_grupo_do_colaborador(_usuario_id uuid)`, `public.zapp_grupo_do_departamento(_departamento_id uuid)`
+
 ## 2026-12-16 19:09 UTC
 
 - **config: storage_config** alterado (1): `storage_config`

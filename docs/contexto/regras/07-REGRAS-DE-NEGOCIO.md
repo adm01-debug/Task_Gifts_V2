@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c830319616` · branch `main` · 2026-12-16 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a33fcee93c` · branch `main` · 2026-12-16 19:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4196,7 +4196,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6103 testes em 612 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6104 testes em 612 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4372,6 +4372,7 @@ _nenhum item encontrado_
 | `src/test/bossAlerts.simulation.test.ts` | 11 | bossAlerts — travessia de fases · emite o alerta correto em cada limiar · emite apenas a fase mais grave quando várias são cruzadas de uma vez · não alerta quando o HP sobe ou não muda … |
 | `src/test/experimentoAB24.test.tsx` | 11 | sorteio do experimento (A24) · o mesmo sujeito cai sempre na mesma variante · chaves diferentes sorteiam de forma independente · divide a base perto de meio a meio … |
 | `src/test/ipWhitelistService.test.ts` | 11 | ipWhitelistService · lista vazia quando nenhum IP foi liberado · registra quem liberou o IP · erro ao liberar propaga … |
+| `src/test/mensagensColaboradoresZapp.test.tsx` | 11 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |
 | `src/test/predictiveFeedback.test.ts` | 11 | predictiveFeedbackService — pure logic · returns a bounded score between 0 and 100 · classifies critical when inactive for a week or more · classifies critical for very low score regardless of inactivity … |
 | `src/test/pushOutboxHealth.simulation.test.ts` | 11 | pushOutboxHealth — invariantes · fila saudável recebe score 100 e severidade ok · fila vazia sem histórico não acusa despachante parado · backlog crítico rebaixa severidade e score … |
 | `src/test/quizStatsService.test.ts` | 11 | quizStatsService · não grava resposta sem sessão · grava pela RPC que decide o acerto no servidor, sem mandar is_correct · grava o tempo como zero quando não informado e a opção como nula … |
@@ -4391,7 +4392,6 @@ _nenhum item encontrado_
 | `src/test/lightningQuiz.simulation.test.ts` | 10 | Verdadeiro/Falso Relâmpago — motor de recompensa · cobre exaustivamente as 121 combinações de acertos x sequência · é monotônico: mais acertos nunca reduzem a recompensa · não paga nada em rodada zerada e respeita o teto na rodada perfeita … |
 | `src/test/luckyWheelComparisonAlerts.simulation.test.ts` | 10 | decideComparisonAlerts · não alerta em séries estáveis (200 sementes) · alerta regressão de custo quando o custo por giro dobra · alerta estouro de orçamento mesmo sem significância … |
 | `src/test/memoryGameService.test.ts` | 10 | memoryGameService · lista baralhos ativos e devolve vazio quando não há nenhum · propaga a falha ao listar baralhos · inicia a partida pela RPC do baralho … |
-| `src/test/mensagensColaboradoresZapp.test.tsx` | 10 | MensagensColaboradores — envio pelo Zapp Web V2 · envia ao colaborador escolhido e limpa o texto · avisa que o colaborador sem telefone nao recebe · diz para qual grupo vai o aviso do colaborador sem telefone … |
 | `src/test/notificationTemplatesLigados.test.ts` | 10 | aplicarVariaveis · troca as variaveis e mantem a desconhecida para o admin ver o que faltou · aceita numero e tolera espacos dentro das chaves · textoDoModelo … |
 | `src/test/playerResume.simulation.test.ts` | 10 | retomada do player — simulação · isola a chave por usuário e módulo (400 combinações) · rejeita payloads hostis ou malformados · descarta sessões expiradas e relógios adiantados (300 cenários) … |
 | `src/test/powerUpsService.test.ts` | 10 | powerUpService.getCatalog · so lista os ativos, em ordem, e converte o multiplicador para numero · erro de leitura vira excecao com log · powerUpService.getActive … |
@@ -4588,6 +4588,7 @@ _nenhum item encontrado_
 | * Configuração do geobloqueio. A regra vive no banco (`geo_settings` + | `src/components/admin/GeoBlockingManager.tsx` |
 | 6 s e a exclusao so vai ao banco quando o prazo termina ou ao sair da tela. | `src/components/admin/GoalsManager.tsx` |
 | momento — o banco guarda apenas o hash, então não há como recuperá-lo depois. | `src/components/admin/IssuedCredentialDialog.tsx` |
+| * Id do departamento (so vem pela RPC, quando a tela tem permissao). */ | `src/components/admin/MensagensColaboradores.tsx` |
 | - passa por aqui (regra do dono, 14/12/2026). O historico nao e enfeite: sem | `src/components/admin/MensagensColaboradores.tsx` |
 | sem permissao para ela, a tela cai na lista simples de profiles. | `src/components/admin/MensagensColaboradores.tsx` |
 | Limiar WCAG AA num só lugar: o helper de utils é a fonte da regra. | `src/components/admin/OrganizationSettings.tsx` |
@@ -4864,5 +4865,4 @@ _nenhum item encontrado_
 | apenas que o payload chegue tipado, íntegro e sem valores impossíveis. | `src/lib/wagerLeaderboard.ts` |
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
-| Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
-| … +318 linhas — lista completa em `context.json` | |
+| … +319 linhas — lista completa em `context.json` | |

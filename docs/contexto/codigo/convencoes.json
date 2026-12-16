@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)",
    "fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)",
    "infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)",
    "fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)",
-   "chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)",
-   "fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)"
+   "chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,5 +1,5 @@
 CREATE OR REPLACE FUNCTION public.zapp_colaboradores_do_departamento()
- RETURNS TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, grupo text, sem_conta boolean)
+ RETURNS TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, departamento_id uuid, grupo text, sem_conta boolean)
  LANGUAGE sql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
@@ -9,6 +9,7 @@ AS $function$
          p.email,
          nullif(btrim(p.phone), ''),
          d.name,
+         tm.department_id,
          (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_colaborador(p.id)),
          false
     FROM public.profiles p
@@ -21,6 +22,7 @@ AS $function$
          c.email,
          c.telefone_e164,
          d.name,
+         c.departamento_id,
          (SELECT g.nome FROM public.zapp_grupos_trabalho g WHERE g.id = public.zapp_grupo_do_departamento(c.departamento_id)),
          true
     FROM public.colaboradores_sem_conta c

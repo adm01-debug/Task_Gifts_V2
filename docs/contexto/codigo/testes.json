@@ -2852,11 +2852,11 @@
   {
    "arquivo": "src/test/mensagensColaboradoresZapp.test.tsx",
    "tipo": "unit",
-   "linhas": 239,
+   "linhas": 265,
    "testa": [
     "src/components/admin/MensagensColaboradores.tsx"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/test/mensagensPtBr.test.ts",

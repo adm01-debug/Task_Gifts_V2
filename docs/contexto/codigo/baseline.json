@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c830319616b594207e3e76827d387e34c1c415e4",
+  "commit": "a33fcee93cd09243543c1e98849ca3937aa83e35",
   "branch": "main",
-  "data_commit": "2026-12-16T11:20:14-03:00",
+  "data_commit": "2026-12-16T16:33:04-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "a33fcee",
+    "data": "2026-12-16",
+    "assunto": "feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)"
+   },
    {
     "sha": "c830319",
     "data": "2026-12-16",
@@ -126,22 +131,17 @@
     "sha": "f83f911",
     "data": "2026-12-15",
     "assunto": "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)"
-   },
-   {
-    "sha": "06ff277",
-    "data": "2026-12-15",
-    "assunto": "chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)"
    }
   ],
-  "arquivos_mudados_7d": 619,
+  "arquivos_mudados_7d": 585,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 105
+    "mudancas": 104
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 97
+    "mudancas": 98
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -180,11 +180,11 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/mobile",
-    "mudancas": 25
+    "pasta": "src/components/engagement",
+    "mudancas": 24
    },
    {
-    "pasta": "src/components/engagement",
+    "pasta": "src/components/mobile",
     "mudancas": 24
    },
    {
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/lib/routes.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/AdminPanel.tsx",
     "mudancas": 6
    }
   ],
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2397,
+  "arquivos_total": 2398,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325213,
+  "linhas_codigo": 325292,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -322,7 +322,7 @@
   "hooks": 184,
   "edge_functions": 25,
   "tabelas": 259,
-  "migrations": 394,
+  "migrations": 395,
   "cron_jobs": 46,
   "testes": 629,
   "workflows": 7,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 90239
+   "linhas": 90291
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 115,
-   "linhas": 25283
+   "linhas": 25284
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 600,
-   "linhas": 74942
+   "linhas": 74968
   },
   "src/types": {
    "arquivos": 2,
@@ -541,6 +541,10 @@
    "linhas": 735
   },
   {
+   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
+   "linhas": 705
+  },
+  {
    "arquivo": "src/hooks/useSoundEffects.tsx",
    "linhas": 705
   },
@@ -551,10 +555,6 @@
   {
    "arquivo": "supabase/functions/zapp-mensagens-canal/hmac-validation.ts",
    "linhas": 659
-  },
-  {
-   "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-   "linhas": 653
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",

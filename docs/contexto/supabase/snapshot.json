@@ -63571,7 +63571,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 167,
+          "code_total_files": 168,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -70303,12 +70303,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Colaborador (com ou sem conta) com o departamento e o grupo de trabalho que recebe o aviso dele.",
+        "comment": "Colaborador (com ou sem conta) com o departamento (nome e id) e o grupo de trabalho que recebe o aviso dele.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "595d3a55492271c4",
+        "definition_sha": "d3faa8befebd50bc",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70317,7 +70317,7 @@
         "leakproof": false,
         "name": "zapp_colaboradores_do_departamento",
         "owner": "postgres",
-        "returns": "TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, grupo text, sem_conta boolean)",
+        "returns": "TABLE(usuario_id uuid, nome text, email text, telefone text, departamento text, departamento_id uuid, grupo text, sem_conta boolean)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -70424,9 +70424,13 @@
             {
               "file": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.zapp_colaboradores_do_departamento",
@@ -70462,9 +70466,13 @@
             {
               "file": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.zapp_colaboradores_do_departamento",
