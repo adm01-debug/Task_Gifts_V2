@@ -8,6 +8,7 @@ import {
   verificarSecretInterno,
 } from "./index.ts";
 import type {
+  AvisoJaTentado,
   ColaboradorSemConta,
   Grupo,
   LinhaLog,
@@ -34,6 +35,8 @@ function stubRepo(opcoes: {
   /** Colaborador do DP que ainda nao tem conta no Task Gifts. */
   colaboradoresSemConta?: ColaboradorSemConta[];
   grupoDoDepartamento?: Grupo | null;
+  /** Tentativas do mesmo aviso ainda dentro do intervalo de repeticao. */
+  tentativasRecentes?: AvisoJaTentado[];
   registro?: Registro;
 }): Repositorio {
   const perfis = opcoes.perfis ?? [];
@@ -66,6 +69,7 @@ function stubRepo(opcoes: {
     },
     notificacoesSemEnvio: (limite) =>
       Promise.resolve((opcoes.notificacoes ?? []).slice(0, limite)),
+    tentativasRecentes: () => Promise.resolve(opcoes.tentativasRecentes ?? []),
     descartarNotificacoes: (ids, motivo) => {
       opcoes.registro?.descartes.push({ ids, motivo });
       return Promise.resolve();
@@ -488,6 +492,37 @@ Deno.test("notificarPendentes: conta fora do cadastro do DP continua sem destino
   assertEquals(resumo.semDestino, 1);
 });
 
+Deno.test("notificarPendentes: aviso ja tentado nao ocupa a vaga do lote", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({
+    perfis: [perfilComTelefone],
+    registro,
+    tentativasRecentes: [{
+      notificacao_id: "n-espera",
+      status: "pendente",
+      destino_nome: "Comercial",
+      erro: "Erro 400 do Zapp",
+      created_at: new Date().toISOString(),
+    }],
+    notificacoes: [
+      { id: "n-espera", user_id: "perfil-1", title: "Aviso", message: "Ja tentado." },
+      { id: "n-1", user_id: "perfil-1", title: "Meta", message: "Aviso novo." },
+    ],
+  });
+  const resumo = await notificarPendentes(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      return Promise.resolve(aceito());
+    }),
+  );
+  assertEquals(resumo.tentadas, 2);
+  assertEquals(resumo.emEspera, 1);
+  assertEquals(resumo.enviadas, 1);
+  assertEquals(resumo.semDestino, 0);
+  assertEquals(registro.chamadas.length, 1);
+  assertEquals(JSON.parse(String(registro.chamadas[0].init.body)).text, "*Meta*\n\nAviso novo.");
+});
+
 Deno.test("notificarPendentes: usuario que nao existe mais sai da fila", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({
@@ -687,6 +722,7 @@ Deno.test("notificacoesSemEnvio: aviso nunca tentado passa na frente dos velhos 
   const consultas = (nome: string) => ({
     select: () => consultas(nome),
     gte: () => consultas(nome),
+    gt: () => consultas(nome),
     in: () => Promise.resolve({ data: jaTentadas, error: null }),
     order: () => consultas(nome),
     limit: () => Promise.resolve({
@@ -722,6 +758,7 @@ Deno.test("notificacoesSemEnvio: falha recente nao volta na rodada seguinte", as
   const consultas = (nome: string) => ({
     select: () => consultas(nome),
     gte: () => consultas(nome),
+    gt: () => consultas(nome),
     in: () => Promise.resolve({ data: jaTentadas, error: null }),
     order: () => consultas(nome),
     limit: () => Promise.resolve({
