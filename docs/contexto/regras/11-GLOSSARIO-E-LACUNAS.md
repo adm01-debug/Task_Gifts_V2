@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a682942dbe` · branch `main` · 2026-12-16 12:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c830319616` · branch `main` · 2026-12-16 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -341,6 +341,7 @@ _nenhum item encontrado_
 | status | valor `Offline` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/stories/user/AvatarAndProfile.stories.tsx` |
 | status | valor `queued` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/contracts/_fixtures/responses.ts` |
 | status | valor `network_error` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook-dispatcher/index.ts` |
+| status | valor `ja_tentado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/zapp-mensagens/index.ts` |
 | status | valor `unblock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/zapp-mensagens-canal/evolution-go-routes.ts` |
 | status | valor `sending` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/zapp-mensagens-canal/index.ts`<br>`escreve:supabase/functions/zapp-mensagens-canal/index.ts` |
 | status | valor `Contabilizando` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/campaigns/CampaignImportDialog.tsx` |

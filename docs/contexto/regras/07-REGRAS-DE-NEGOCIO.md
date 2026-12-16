@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a682942dbe` · branch `main` · 2026-12-16 12:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c830319616` · branch `main` · 2026-12-16 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1348,6 +1348,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `invalidated` | compara, escreve | `supabase/functions/push-device-revoked/index.ts`<br>`supabase/functions/push-outbox-dispatcher/index.ts`<br>`supabase/functions/send-campaign-push/index.ts` |
 | `status` | `investigating` | escreve | `src/services/wagerIntegrityReviewService.ts` |
 | `status` | `ja_creditado` | compara | `src/hooks/useCelebrations.ts` |
+| `status` | `ja_tentado` | compara | `supabase/functions/zapp-mensagens/index.ts` |
 | `status` | `late` | compara, escreve | `src/components/AttendanceCalendar.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/services/positionsService.ts` |
 | `status` | `locked` | compara | `src/components/trails/TrailCard.tsx`<br>`src/lib/predictionAdmin.ts`<br>`src/stories/gamification/Quests.stories.tsx` |
 | `status` | `network_error` | escreve | `supabase/functions/webhook-dispatcher/index.ts` |
@@ -1360,7 +1361,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `online` | escreve | `src/stories/data-display/StatsAndTables.stories.tsx` |
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
-| `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts` |
+| `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +28 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
