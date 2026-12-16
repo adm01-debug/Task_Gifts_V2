@@ -806,18 +806,32 @@ Deno.test("notificacoesSemEnvio: falha que nem chegou ao Zapp nao volta na fila"
 });
 
 Deno.test("enviarMensagem: falhou sem chamar o Zapp grava saiu_do_servidor false", async () => {
-  // O cadastro do colaborador no Zapp falhou: nenhuma mensagem saiu. Sem a marca,
-  // a fila tratava como recusa do canal e reenviava a cada hora.
+  // O e-mail do colaborador precisa existir no Zapp: sem isso ele responde 400 e
+  // a mensagem nunca sai. Antes, a linha ficava `falhou` igual a uma recusa do
+  // canal e a fila reenviava a cada hora, sempre com o mesmo 400.
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const semTelefone: Perfil = { id: "perfil-sem-telefone", display_name: "Ana", phone: null, email: "" };
+  const cadastroSemTelefone: ColaboradorSemConta = {
+    id: "dp-1",
+    nome: "Ana",
+    email: "ana@promo.test",
+    telefone_e164: null,
+    departamento_id: null,
+    opt_out_grupo: true,
+    ativo: true,
+  };
   const repo = stubRepo({
-    perfis: [perfilSemTelefone],
+    perfis: [semTelefone],
+    colaboradoresSemConta: [cadastroSemTelefone],
     grupoDoColaborador: null,
     registro,
   });
+  // O Zapp recusa o cadastro (HTTP 500): nenhuma mensagem sai do servidor.
   const deps = depsCom(repo, () => Promise.resolve(new Response("nada", { status: 500 })));
   const resultado = await enviarMensagem(deps, {
     canal: "contato",
-    usuarioId: perfilSemTelefone.id,
+    usuarioId: semTelefone.id,
+    destinoBruto: "ana@promo.test",
     texto: "oi",
   } as never);
   assertEquals(resultado.status, "falhou");
