@@ -298,6 +298,8 @@ export async function enviarMensagem(
   let destinoNome: string | null = null;
   let perfil: Perfil | null = null;
   let grupo: Grupo | null = null;
+  /** O `email` local de quem tem conta, reaproveitado pelo de-para do DP. */
+  let emailDoPerfil: string | null = null;
 
   if (!texto) {
     return {
@@ -321,6 +323,7 @@ export async function enviarMensagem(
   let semContaDoDepartamento: ColaboradorSemConta | null = null;
   /** Telefone do cadastro do DP: a porta do Zapp nao aceita telefone avulso. */
   let telefoneDoDepartamento: string | null = null;
+  void semContaDoDepartamento;
 
   if (pedido.semContaId) {
     // Quem ainda nao tem conta aqui nao aparece em `profiles`: vem da tabela de
@@ -415,6 +418,7 @@ export async function enviarMensagem(
     // `external_collaborators`; so quando nao ha nenhum dos dois o colaborador
     // fica marcado como sem destino, em vez de falhar em silencio.
     const email = perfil.email?.trim().toLowerCase() ?? null;
+    emailDoPerfil = email;
     if (telefone) {
       destinoFinal = telefone.destino;
     } else {
@@ -530,6 +534,13 @@ export async function enviarMensagem(
 
   try {
     const destino = destinoFinal as string;
+    // O espelho do Zapp so conhece quem veio do cadastro do DP: o id dele e' o
+    // destino que entrega sem depender de telefone no perfil.
+    if (!colaboradorSemContaId && emailDoPerfil) {
+      const doEmail = await deps.repo.colaboradorSemContaPorEmail(emailDoPerfil)
+        .catch(() => null);
+      if (doEmail && doEmail.ativo) colaboradorSemContaId = doEmail.id;
+    }
     const corpo: Record<string, unknown> = {
       action: "send",
       audience: pedido.canal === "grupo" || viaGrupo ? "group" : "collaborator",
@@ -541,6 +552,10 @@ export async function enviarMensagem(
       corpo.group_keys = [chaveGrupo];
     } else if (colaboradorSemContaId) {
       corpo.recipients = [{ collaborator_id: colaboradorSemContaId }];
+    } else if (telefoneDoDepartamento) {
+      // Telefone veio do cadastro do DP, que e' quem alimenta o espelho do
+      // Zapp: numero avulso (perfil sem cadastro) volta 	elefone_nao_aceito.
+      corpo.recipients = [{ phone: telefoneDoDepartamento }];
     } else if (!destino.includes("@")) {
       corpo.recipients = [{ phone: destino }];
     } else {
