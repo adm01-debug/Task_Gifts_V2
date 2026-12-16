@@ -782,9 +782,18 @@ Deno.test("notificacoesSemEnvio: falha que nem chegou ao Zapp nao volta na fila"
     { id: "n-historico", user_id: "perfil-1", title: "c", message: null, created_at: "2026-12-13" },
   ];
   const velha = new Date(agora - 180 * 60_000).toISOString();
+  const recente = new Date(agora - 10 * 60_000).toISOString();
   const jaTentadas = [
     { notificacao_id: "n-cadastro", status: "falhou", saiu_do_servidor: false, created_at: velha },
-    { notificacao_id: "n-rede", status: "falhou", saiu_do_servidor: true, created_at: velha },
+    // Criado ha 3 h, mas tentado de novo ha 10 min: a repeticao conta da ultima
+    // tentativa, senao o intervalo minimo de uma hora seria furado.
+    {
+      notificacao_id: "n-rede",
+      status: "falhou",
+      saiu_do_servidor: true,
+      created_at: velha,
+      updated_at: recente,
+    },
     { notificacao_id: "n-historico", status: "falhou", saiu_do_servidor: null, created_at: velha },
   ];
   const consultas = (nome: string) => ({
@@ -801,8 +810,9 @@ Deno.test("notificacoesSemEnvio: falha que nem chegou ao Zapp nao volta na fila"
   const repo = criarRepositorio({ from: (nome: string) => consultas(nome) } as never);
   const pendentes = await repo.notificacoesSemEnvio(5);
   // `n-historico` (NULL) continua repetivel: linha antiga nao pode perder a
-  // unica chance de entrega por causa da coluna nova.
-  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-rede", "n-historico"]);
+  // unica chance de entrega por causa da coluna nova. `n-rede` sai porque a
+  // ultima tentativa foi ha 10 min (`updated_at`), nao ha 3 h (`created_at`).
+  assertEquals(pendentes.map((n: NotificacaoPendente) => n.id), ["n-historico"]);
 });
 
 Deno.test("enviarMensagem: sem destino nenhum nao chega ao Zapp e nao volta na fila", async () => {
@@ -874,6 +884,9 @@ Deno.test("registrarMensagem: linha reaproveitada guarda o resultado novo e libe
     destino: "+5511999999999",
     destino_nome: "Ana",
     texto: "oi",
+    usuario_id: "perfil-1",
+    grupo_id: null,
+    solicitante_id: null,
     status: "pendente",
     notificacao_id: "n-1",
   });
