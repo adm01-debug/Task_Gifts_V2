@@ -1039,6 +1039,11 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         // resultado do novo envio: o id volta igual, entao o `request_id` do
         // Zapp tambem e' o mesmo e ele nao entrega duas vezes.
         if (!linha.notificacao_id) return null;
+        // A linha reaproveitada guarda o resultado da tentativa nova, nao o da
+        // anterior: sem zerar a marca, um aviso que falhou sem chegar ao Zapp
+        // (`saiu_do_servidor: false`) ficava travado para sempre. `created_at`
+        // vira "ultima tentativa": e' ele que libera a repeticao, e sem isso a
+        // segunda chance de um erro transitorio do canal nunca chegava.
         const { data: existente } = await client.from("zapp_mensagens")
           .update({
             destino: linha.destino,
@@ -1046,7 +1051,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
             texto: linha.texto,
             status: linha.status,
             erro: linha.erro ?? null,
-            saiu_do_servidor: false,
+            saiu_do_servidor: linha.saiu_do_servidor ?? null,            created_at: new Date().toISOString(),
           })
           .eq("notificacao_id", linha.notificacao_id)
           .select("id").maybeSingle();
@@ -1072,7 +1077,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // volta), a proxima rodada do cron entrega - antes, a primeira tentativa
       // virava uma linha e o aviso nunca mais era tentado.
       const { data: jaEnviadas } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, saiu_do_servidor, created_at")
+        .select("notificacao_id, status, saiu_do_servidor, created_at, updated_at")
         .in("notificacao_id", ids);
       const linhas = (jaEnviadas ?? []) as {
         notificacao_id: string | null;
