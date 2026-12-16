@@ -236,4 +236,29 @@ describe("MensagensColaboradores — envio pelo Zapp Web V2", () => {
 
     await waitFor(() => expect(espiao.excluirGrupo).toHaveBeenCalledWith("g1"));
   });
+  it("avisa quando o departamento tem grupo mas ninguém vinculado", async () => {
+    espiao.listarColaboradoresDoDepartamento.mockResolvedValue([
+      {
+        usuario_id: "u1",
+        nome: "Ana",
+        email: "ana@promo.com",
+        telefone: null,
+        departamento: "Comercial",
+        departamento_id: "dep-1",
+        grupo: "Comercial",
+        sem_conta: false,
+      },
+    ]);
+    espiao.listarGrupos.mockResolvedValue([
+      GRUPO,
+      { ...GRUPO, id: "g-rh", nome: "RH - Avisos", departamento_id: "dep-rh" },
+    ]);
+
+    render(provedor(<MensagensColaboradores />));
+
+    const titulo = await screen.findByText("Grupo sem ninguém: o aviso não chega");
+    const bloco = titulo.closest("div");
+    expect(bloco?.textContent).toContain("RH - Avisos");
+    expect(bloco?.textContent).not.toContain("Comercial —");
+  });
 });
