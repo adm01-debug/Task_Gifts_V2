@@ -35,7 +35,7 @@ Gerado automaticamente a cada 10 min pelo workflow `contexto` (job `banco`). **N
 | edge functions | 25 |
 | webhooks | 0 |
 | lints ALTA | 6 |
-| lints total | 602 |
+| lints total | 600 |
 
 ## Estado das fontes do mapa de referências
 

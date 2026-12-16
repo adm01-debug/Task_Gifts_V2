@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-16 12:17 UTC
+
+- **functions** alterado (2): `public.zapp_destinos_do_colaborador(_usuario_id uuid)`, `public.zapp_grupo_do_colaborador(_usuario_id uuid)`
+- **lints** removido (2): `rpc_anon_executable:public.zapp_destinos_do_colaborador(_usuario_id uuid)`, `rpc_anon_executable:public.zapp_grupo_do_colaborador(_usuario_id uuid)`
+
 ## 2026-12-16 11:54 UTC
 
 - **cron jobs** adicionado (1): `78:zapp-mensagens-pendentes-5min`
