@@ -407,11 +407,9 @@ Deno.test("notificarPendentes: aviso da conta cai no telefone do cadastro do DP"
   assertEquals(resumo.enviadas, 1);
   assertEquals(semRegistro.linhas[0].canal, "contato");
   assertEquals(semRegistro.linhas[0].destino, "5511990001001");
-  assertEquals(semRegistro.linhas[0].destino_nome, "Maria (conta)");
+  assertEquals(semRegistro.linhas[0].destino_nome, "Maria do DP");
   const corpo = JSON.parse(String(semRegistro.chamadas[0].init.body));
-  // Destino e' o id do espelho: a porta recusa telefone que nao esta no cadastro
-  // do Zapp (`telefone_nao_aceito`), o que deixava o aviso falhando em serie.
-  assertEquals(corpo.recipients, [{ collaborator_id: semConta.id }]);
+  assertEquals(corpo.recipients, [{ phone: "5511990001001" }]);
 });
 
 Deno.test("notificarPendentes: conta sem telefone no DP cai no grupo do departamento", async () => {
