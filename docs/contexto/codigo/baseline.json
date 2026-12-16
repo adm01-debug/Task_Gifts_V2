@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c2cbe2a801cf2b122edb45a734c08c5b3e8619e",
+  "commit": "30362e3318047433f8490a4a1959f852bd86a6d8",
   "branch": "main",
-  "data_commit": "2026-12-15T20:26:53-03:00",
+  "data_commit": "2026-12-15T22:21:42-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "30362e3",
+    "data": "2026-12-15",
+    "assunto": "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)"
+   },
    {
     "sha": "7c2cbe2",
     "data": "2026-12-15",
@@ -126,22 +131,17 @@
     "sha": "5d058fc",
     "data": "2026-12-14",
     "assunto": "chore(deps): sobe framer-motion de 14.14.0 para 15.0.2 (#902)"
-   },
-   {
-    "sha": "831f204",
-    "data": "2026-12-14",
-    "assunto": "fix(perfil): cadastro com e-mail longo volta a gerar perfil dentro do limite (#901)"
    }
   ],
-  "arquivos_mudados_7d": 713,
+  "arquivos_mudados_7d": 708,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
-    "mudancas": 115
+    "mudancas": 114
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -218,11 +218,11 @@
     "mudancas": 20
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
-    "mudancas": 14
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "mudancas": 15
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
     "mudancas": 14
    },
    {
@@ -258,19 +258,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/admin/PositionsManager.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/trail-recommendations/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
     "mudancas": 7
    },
    {
@@ -310,9 +310,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2392,
+  "arquivos_total": 2394,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 324515,
+  "linhas_codigo": 324997,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -321,8 +321,8 @@
   "componentes": 571,
   "hooks": 184,
   "edge_functions": 25,
-  "tabelas": 257,
-  "migrations": 389,
+  "tabelas": 258,
+  "migrations": 391,
   "cron_jobs": 46,
   "testes": 629,
   "workflows": 7,
@@ -388,7 +388,7 @@
   },
   "src/components": {
    "arquivos": 509,
-   "linhas": 90232
+   "linhas": 90239
   },
   "src/constants": {
    "arquivos": 1,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 115,
-   "linhas": 25265
+   "linhas": 25283
   },
   "src/stories": {
    "arquivos": 30,
@@ -444,7 +444,7 @@
   },
   "supabase/functions": {
    "arquivos": 117,
-   "linhas": 21075
+   "linhas": 21532
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -489,16 +489,16 @@
    "linhas": 1269
   },
   {
+   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
+   "linhas": 1218
+  },
+  {
    "arquivo": "scripts/automation.mjs",
    "linhas": 1188
   },
   {
    "arquivo": "src/pages/Postmortems.tsx",
    "linhas": 1079
-  },
-  {
-   "arquivo": "supabase/functions/zapp-mensagens/index.ts",
-   "linhas": 1053
   },
   {
    "arquivo": "src/components/lms/ModuleViewer.tsx",
@@ -519,6 +519,10 @@
   {
    "arquivo": "scripts/maintenance/run.mjs",
    "linhas": 899
+  },
+  {
+   "arquivo": "supabase/functions/zapp-mensagens/index_test.ts",
+   "linhas": 858
   },
   {
    "arquivo": "src/lib/campaignImport.ts",
@@ -550,7 +554,7 @@
   },
   {
    "arquivo": "src/components/admin/MensagensColaboradores.tsx",
-   "linhas": 646
+   "linhas": 653
   },
   {
    "arquivo": "src/pages/TrailDetail.tsx",
@@ -563,10 +567,6 @@
   {
    "arquivo": "src/pages/QuestBuilder.tsx",
    "linhas": 629
-  },
-  {
-   "arquivo": "src/pages/WagerQuestionAdminPage.tsx",
-   "linhas": 621
   }
  ],
  "qualidade": {

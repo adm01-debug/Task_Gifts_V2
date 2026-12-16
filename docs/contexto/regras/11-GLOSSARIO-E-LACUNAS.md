@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c2cbe2a80` · branch `main` · 2026-12-15 23:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30362e3318` · branch `main` · 2026-12-16 01:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -69,6 +69,7 @@
 | `climate_surveys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `colaborador_grupo_suprimento` | Colaborador que nao quer receber o aviso no grupo do departamento (Zapp). | 4 colunas | migration |
 | `colaborador_vinculo` | De-para entre o colaborador do Departamento Pessoal (ids.dp_colaborador_id) e o perfil daqui. Sem ele o evento de tarefa chega sem dono da pontuacao. | 5 colunas | migration |
+| `colaboradores_sem_conta` | Colaborador do Departamento Pessoal sem conta no Task Gifts. O aviso individual vai ao telefone; sem telefone ou com opt_out, ao grupo do departamento. | 12 colunas | migration |
 | `competencies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `cron_job_watch_baseline` | Primeira vez que o vigia dos jobs viu cada job. Job sem linha aqui nunca foi observado, entao nao e' tratado como parado. | 2 colunas | migration |
 | `custom_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
@@ -264,7 +265,7 @@
 | `webhook_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `weekly_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `zapp_grupos_trabalho` | Grupos de WhatsApp de trabalho da Promo Brindes (JID ...@g.us) enderecados pelo Zapp Web V2. | 9 colunas | migration |
-| `zapp_mensagens` | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). | 15 colunas | migration |
+| `zapp_mensagens` | Pedido e resposta de cada mensagem enviada ao colaborador pelo Zapp Web V2 (log/outbox). | 16 colunas | migration |
 | `app_role` (enum) | admin, manager, employee |  | banco |
 | `quest_difficulty` (enum) | easy, medium, hard, expert |  | banco |
 | `quest_status` (enum) | draft, active, archived |  | banco |
@@ -306,8 +307,7 @@
 | `IssueLevel` (TS) | error \| warning |  | `src/lib/auctionAdmin.ts` |
 | `AdminAction` (TS) | publish \| close \| cancel |  | `src/lib/auctionAdmin.ts` |
 | `AuctionNotificationOutcome` (TS) | won \| refunded \| stock_unavailable |  | `src/lib/auctionAdmin.ts` |
-| `BidRejection` (TS) | invalid_amount \| below_minimum \| insufficient_coins |  | `src/lib/auctionEngine.ts` |
-| … +167 linhas — lista completa em `context.json` | | | |
+| … +168 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -454,7 +454,7 @@ _nenhum item encontrado_
 - `wager_integrity_review_events.new_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ux_flow_events.step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `profiles_public.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 243/258 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
+- 243/259 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `profiles`, `user_roles`, `departments`, `team_members`, `custom_quests`, `quest_steps`, `quest_assignments`, `notifications`, `kudos_badges`, `kudos`, `audit_logs` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

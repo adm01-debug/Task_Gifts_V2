@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 389,
+ "migrations": 391,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -267,6 +267,7 @@
   "close_expired_auctions",
   "close_expired_sales_campaigns",
   "colaborador_vinculo_salvar",
+  "colaboradores_sem_conta_touch",
   "coleta_telemetria_de_queries",
   "complete_external_task",
   "complete_onboarding_step",
@@ -541,8 +542,12 @@
   "weekly_challenge_start",
   "weekly_challenges_settle_vencidos",
   "zapp_colaboradores_do_departamento",
+  "zapp_definir_opt_out_sem_conta",
   "zapp_destinos_do_colaborador",
-  "zapp_grupo_do_colaborador"
+  "zapp_destinos_do_sem_conta",
+  "zapp_grupo_do_colaborador",
+  "zapp_grupo_do_departamento",
+  "zapp_meu_opt_out_sem_conta"
  ],
  "triggers": [
   {
@@ -789,6 +794,13 @@
    "evento": "update",
    "tabela": "checkins",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "colaboradores_sem_conta_touch",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "colaboradores_sem_conta",
+   "funcao": "colaboradores_sem_conta_touch"
   },
   {
    "nome": "update_custom_quests_updated_at",
@@ -10012,6 +10024,135 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "colaboradores_sem_conta": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "departamento_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "departments"
+    },
+    "dp_colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "opt_out_grupo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'departamento_pessoal'",
+     "ref": null
+    },
+    "telefone_e164": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "profiles"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "colaboradores_sem_conta_dono",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "colaboradores_sem_conta_gestor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "colaboradores_sem_conta_departamento_idx",
+     "colunas": "departamento_id",
+     "unico": false
+    },
+    {
+     "nome": "colaboradores_sem_conta_email_idx",
+     "colunas": "lower(email",
+     "unico": true
+    }
+   ],
+   "fks": [
+    "departamento_id->departments",
+    "user_id->profiles"
+   ],
+   "criada_em": "20261297000000_aviso_ao_colaborador_sem_conta.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "zapp-mensagens"
+   ],
+   "triggers": [
+    "colaboradores_sem_conta_touch"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -35125,6 +35266,13 @@
      "default": null,
      "ref": null
     },
+    "colaborador_sem_conta_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "colaboradores_sem_conta"
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -35262,6 +35410,7 @@
     }
    ],
    "fks": [
+    "colaborador_sem_conta_id->colaboradores_sem_conta",
     "departamento_id->departments",
     "grupo_id->zapp_grupos_trabalho",
     "notificacao_id->notifications",

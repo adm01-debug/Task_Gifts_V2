@@ -624,7 +624,7 @@
     "MensagensColaboradores"
    ],
    "export_default": null,
-   "linhas": 646,
+   "linhas": 653,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDepartments"

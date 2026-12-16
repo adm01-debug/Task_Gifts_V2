@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)",
    "fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)",
    "feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)",
    "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)",
-   "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)",
-   "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)"
+   "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

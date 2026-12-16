@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c2cbe2a801cf2b122edb45a734c08c5b3e8619e` (2026-12-15T20:26:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `30362e3318047433f8490a4a1959f852bd86a6d8` (2026-12-15T22:21:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1804), SQL (420), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1804), SQL (422), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2392 |
+| arquivos_total | 2394 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 324515 |
+| linhas_codigo | 324997 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,8 +45,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 571 |
 | hooks | 184 |
 | edge_functions | 25 |
-| tabelas | 257 |
-| migrations | 389 |
+| tabelas | 258 |
+| migrations | 391 |
 | cron_jobs | 46 |
 | testes | 629 |
 | workflows | 7 |
@@ -231,7 +231,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `webhook-dispatcher` — tabelas: webhook_delivery_logs, webhook_subscriptions; chamada por 0 arquivo(s) do front
 - `webhook-health-monitor` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `webhook-ping` — tabelas: webhook_subscriptions; chamada por 2 arquivo(s) do front
-- `zapp-mensagens` (verify_jwt=false) — tabelas: colaborador_grupo_suprimento, notifications, profiles, team_members, user_roles, zapp_grupos_trabalho, zapp_mensagens; chamada por 1 arquivo(s) do front, por SQL/cron
+- `zapp-mensagens` (verify_jwt=false) — tabelas: colaborador_grupo_suprimento, colaboradores_sem_conta, notifications, profiles, team_members, user_roles, zapp_grupos_trabalho, zapp_mensagens; chamada por 1 arquivo(s) do front, por SQL/cron
 - `zapp-mensagens-canal` (verify_jwt=false) — tabelas: avatars, contacts, external_channel_routing, external_collaborators, external_groups, external_message_log, external_project_keys, external_projects, message_reactions, messages, profiles, whatsapp_connections, whatsapp_groups; chamada por 0 arquivo(s) do front
 
 ## Cron jobs (pg_cron / vercel)
@@ -312,8 +312,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15623 nós · 40756 arestas · 1124 comunidades · grafo do commit `7c2cbe2a`
-- comunidades maiores: Button (344), card.tsx (267), badge.tsx (251), empty-state.tsx (214), vitest (208), react (206), @testing-library/react (202), cn (176), useAuth (134), mobile/index.ts (131), client.ts (131), @tanstack/react-query (122)
+- 15643 nós · 40781 arestas · 1139 comunidades · grafo do commit `30362e33`
+- comunidades maiores: lucide-react (371), Button (315), cn (225), react (221), vitest (216), ref_node_fs (185), date-fns (130), MobileDrawer.tsx (126), questsService.ts (114), react-router-dom (111), useAuth (109), mobile/index.ts (105)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -323,8 +323,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_ordem.md (32)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (20)
+- scripts/db-audit/migration-pendentes.json (15)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
-- scripts/db-audit/migration-pendentes.json (14)
 - docs/estado/06-integracoes.md (11)
 - package.json (11)
 - docs/estado/05-edge-functions.md (10)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `30362e3` feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)
 - 2026-12-15 `7c2cbe2` fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)
 - 2026-12-15 `a286c89` feat(zapp): colaborador pode sair do aviso no grupo do departamento (#923)
 - 2026-12-15 `6b6d68f` feat(zapp): aviso sem telefone cai no grupo do departamento (#919)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `99a3646` fix(zapp): envio aceita o token da porta e cadastra o colaborador (#913)
 - 2026-12-15 `960b8a2` chore(banco): consultas do erro e dos jobs do Zapp (#912)
 - 2026-12-15 `5ea1c63` fix(zapp): cron do aviso passa pelo gateway com o segredo interno (#911)
-- 2026-12-15 `f83f911` fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

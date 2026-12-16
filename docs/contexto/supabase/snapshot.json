@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -63154,7 +63154,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 166,
+          "code_total_files": 167,
           "cron": [],
           "db": [
             "public._require_admin",
@@ -69942,9 +69942,13 @@
             {
               "file": "supabase/migrations/20261295000000_aviso_por_grupo_do_departamento.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261297000000_aviso_ao_colaborador_sem_conta.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.zapp_colaboradores_do_departamento",

@@ -9234,7 +9234,7 @@
     "zappMensagensService"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 258,
    "tabelas": [
     "colaborador_grupo_suprimento",
     "profiles",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c2cbe2a80` · branch `main` · 2026-12-15 23:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `30362e3318` · branch `main` · 2026-12-16 01:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `nine_box_evaluations` | Managers can view their team evaluations | SELECT | public | permissive | `(EXISTS ( SELECT 1 FROM (team_members tm1 JOIN team_members tm2 ON ((tm1.department_id = tm2.department_id))) WHERE ((tm1.user_id = auth.uid()) AND (tm1.is_manager = true) AND (tm2.user_id = nine_box_evaluations.user_id))))` |  |
 | `nine_box_evaluations` | Users can view their own evaluations | SELECT | public | permissive | `(auth.uid() = user_id)` |  |
 | `notification_preferences` | Users can manage own notification preferences | ALL | public | permissive | `(auth.uid() = user_id)` | `(auth.uid() = user_id)` |
-| … +264 linhas — lista completa em `context.json` | | | | | | |
+| … +266 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_seasonal_progress` | `claimed` | default false |
 | `user_seasonal_progress` | `created_at` | default now() |
 | `user_seasonal_progress` | `updated_at` | default now() |
-| … +1975 linhas — lista completa em `context.json` | | |
+| … +1990 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -759,6 +759,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | badge_hook_user_seasonal_progress | AFTER INSERT OR UPDATE OF COMPLETED_AT | `user_seasonal_progress` | `badge_hook_user_seasonal_progress` |  |
 | trg_zapp_grupos_trabalho_updated_at | BEFORE UPDATE | `zapp_grupos_trabalho` | `update_updated_at_column` |  |
 | trg_zapp_mensagens_updated_at | BEFORE UPDATE | `zapp_mensagens` | `update_updated_at_column` |  |
+| colaboradores_sem_conta_touch | BEFORE UPDATE | `colaboradores_sem_conta` | `colaboradores_sem_conta_touch` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1064,7 +1065,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `economy_credit` | credito invalido: % | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `economy_credit` | perfil nao encontrado | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
 | `tarefa_pontuacao_salvar` | somente admin ou manager altera a pontuacao de tarefas | `supabase/migrations/20261294000000_receptor_tarefas_do_kit.sql` |
-| … +5 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4863,4 +4864,4 @@ _nenhum item encontrado_
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
 | Retorna 0 quando o valor nao pode virar uma contribuicao valida — o chamador | `src/lib/warAutoHooks.ts` |
-| … +317 linhas — lista completa em `context.json` | |
+| … +318 linhas — lista completa em `context.json` | |
