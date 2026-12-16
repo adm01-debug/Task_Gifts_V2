@@ -242,3 +242,29 @@ ALTER TABLE public.zapp_mensagens
 
 COMMENT ON COLUMN public.zapp_mensagens.colaborador_sem_conta_id IS
   'Preenchido quando o aviso foi para alguem que ainda nao tem conta no Task Gifts.';
+
+-- 7) Carga inicial: colaboradores reais vindos do Departamento Pessoal -------
+-- Sem estas linhas a tabela nasce vazia e o aviso continua sem destino: os 12
+-- colaboradores da Promo vivem em `colaboradores` do DP, com departamento e
+-- celular preenchidos, e nenhum tem conta aqui. O `ON CONFLICT` deixa a carga
+-- repetivel e respeita quem ja foi editado a mao (opt-out, telefone).
+INSERT INTO public.colaboradores_sem_conta
+  (dp_colaborador_id, departamento_id, nome, email, telefone_e164)
+SELECT v.dp_colaborador_id::uuid, d.id, v.nome, v.email, v.telefone_e164
+  FROM (VALUES
+    ('11110000-0000-0000-0000-000000000011', 'Camila Pereira Dias',   'camila.dias@promobrindes.com.br',      '+5511990001011', 'Administrativo'),
+    ('11110000-0000-0000-0000-000000000007', 'Carla Souza Ferreira',  'carla.souza@promobrindes.com.br',      '+5511990001007', 'Administrativo'),
+    ('11110000-0000-0000-0000-000000000003', 'Maria Oliveira Lima',   'maria.oliveira@promobrindes.com.br',   '+5511990001003', 'Comercial'),
+    ('11110000-0000-0000-0000-000000000010', 'Felipe Rodrigues',      'felipe.rodrigues@promobrindes.com.br', '+5511990001010', 'Financeiro'),
+    ('11110000-0000-0000-0000-000000000005', 'Juliana Mendes Rocha',  'juliana.mendes@promobrindes.com.br',   '+5511990001005', 'Financeiro'),
+    ('11110000-0000-0000-0000-000000000009', 'Beatriz Silva Cardoso', 'beatriz.cardoso@promobrindes.com.br',  '+5511990001009', 'Marketing'),
+    ('11110000-0000-0000-0000-000000000012', 'Bruno Henrique Alves',  'bruno.alves@promobrindes.com.br',      '+5511990001012', 'Marketing'),
+    ('11110000-0000-0000-0000-000000000008', 'Lucas Ferreira Lima',   'lucas.ferreira@promobrindes.com.br',   '+5511990001008', 'Produção'),
+    ('11110000-0000-0000-0000-000000000004', 'Ricardo Costa Pereira', 'ricardo.costa@promobrindes.com.br',    '+5511990001004', 'Produção'),
+    ('11110000-0000-0000-0000-000000000001', 'Ana Silva Santos',      'ana.silva@promobrindes.com.br',        '+5511990001001', 'Recursos Humanos'),
+    ('11110000-0000-0000-0000-000000000002', 'João Pedro Santos',     'joao.santos@promobrindes.com.br',      '+5511990001002', 'Tecnologia'),
+    ('11110000-0000-0000-0000-000000000006', 'Pedro Almeida Souza',   'pedro.almeida@promobrindes.com.br',    '+5511990001006', 'Tecnologia')
+  ) AS v(dp_colaborador_id, nome, email, telefone_e164, departamento)
+  JOIN public.departments d ON d.name = v.departamento
+ON CONFLICT (dp_colaborador_id) DO NOTHING;
+
