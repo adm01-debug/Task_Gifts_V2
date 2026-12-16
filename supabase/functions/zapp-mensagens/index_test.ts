@@ -843,6 +843,45 @@ Deno.test("enviarMensagem: sem destino nenhum nao chega ao Zapp e nao volta na f
   );
 });
 
+Deno.test("registrarMensagem: linha reaproveitada guarda o resultado novo e libera a repeticao", async () => {
+  // Aviso que falhou sem chegar ao Zapp fica com `saiu_do_servidor: false`. A
+  // tentativa seguinte reaproveita a mesma linha (indice unico por aviso) e
+  // precisa apagar a marca: senao o aviso nunca mais e' tentado, nem quando o
+  // canal volta. `created_at` tambem e' renovado, porque e' ele que libera a
+  // repeticao depois do intervalo minimo.
+  const capturado: Record<string, unknown> = {};
+  const repo = criarRepositorio({
+    from: () => ({
+      insert: () => ({
+        select: () => ({
+          single: () => Promise.resolve({ data: null, error: { code: "23505" } }),
+        }),
+      }),
+      update: (patch: Record<string, unknown>) => {
+        Object.assign(capturado, patch);
+        return {
+          eq: () => ({
+            select: () => ({
+              maybeSingle: () => Promise.resolve({ data: { id: "m-1" }, error: null }),
+            }),
+          }),
+        };
+      },
+    }),
+  } as never);
+  const id = await repo.registrarMensagem({
+    canal: "contato",
+    destino: "+5511999999999",
+    destino_nome: "Ana",
+    texto: "oi",
+    status: "pendente",
+    notificacao_id: "n-1",
+  });
+  assertEquals(id, "m-1");
+  assertEquals(capturado.saiu_do_servidor, null);
+  assertEquals(typeof capturado.created_at, "string");
+});
+
 Deno.test("verificarSecretInterno: sem secret configurado no ambiente recusa tudo", () => {
   Deno.env.delete("ZAPP_MENSAGENS_CRON_SECRET");
   Deno.env.delete("INTERNAL_FUNCTION_SECRET");

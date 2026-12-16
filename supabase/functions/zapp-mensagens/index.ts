@@ -1084,6 +1084,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
         status: string;
         saiu_do_servidor?: boolean | null;
         created_at: string | null;
+        updated_at?: string | null;
       }[];
       const enviadas = new Set<string>(
         linhas
@@ -1109,7 +1110,7 @@ export function criarRepositorio(entrada: unknown): Repositorio {
             linha.notificacao_id !== null && linha.status !== "enviado" &&
             !soComCadastro.has(linha.status) &&
             linha.saiu_do_servidor !== false &&
-            (linha.created_at ?? "") <= desdeRepeticao
+            ((linha.updated_at ?? linha.created_at) ?? "") <= desdeRepeticao
           )
           .map((linha): string => linha.notificacao_id as string),
       );
@@ -1130,9 +1131,9 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       if (ids.length === 0) return [];
       const desde = new Date(Date.now() - minutos * 60_000).toISOString();
       const { data } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, destino_nome, erro, saiu_do_servidor, created_at")
+        .select("notificacao_id, status, destino_nome, erro, saiu_do_servidor, created_at, updated_at")
         .in("notificacao_id", ids)
-        .gt("created_at", desde)
+        .gt("updated_at", desde)
         .order("created_at", { ascending: false });
       // `sem_destino` fica fora: repetir a cada rodada com o mesmo cadastro nao
       // muda nada e so ocupa o lote (o colaborador precisa de telefone ou de um
