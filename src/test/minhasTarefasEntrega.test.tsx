@@ -28,6 +28,11 @@ vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => ({ user: { id: "u1" } }),
 }));
 
+vi.mock("@/hooks/useExternalTasks", () => ({
+  useMinhasTarefasExternas: () => ({ data: [], isLoading: false, isError: false, refetch: vi.fn() }),
+  useConcluirTarefaExterna: () => ({ mutate: vi.fn(), isPending: false }),
+}));
+
 vi.mock("@/hooks/usePositions", () => ({
   useMyTaskScores: () => ({ data: tarefas.lista, isLoading: false, isError: false, refetch: vi.fn() }),
   useCompleteTaskScore: () => ({ mutate: entregar, isPending: false }),
