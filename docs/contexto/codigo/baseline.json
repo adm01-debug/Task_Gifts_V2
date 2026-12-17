@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "82ac75f47f46b34535a4db29363b8bef32ddf309",
+  "commit": "b938b848043d5ae345895f1f814b063a818ae35a",
   "branch": "main",
-  "data_commit": "2026-12-16T20:53:05-03:00",
+  "data_commit": "2026-12-16T21:37:46-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b938b84",
+    "data": "2026-12-16",
+    "assunto": "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)"
+   },
    {
     "sha": "82ac75f",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "2d3dc71",
     "data": "2026-12-15",
     "assunto": "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)"
-   },
-   {
-    "sha": "158b352",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)"
    }
   ],
   "arquivos_mudados_7d": 575,
@@ -312,7 +312,7 @@
  "contagens": {
   "arquivos_total": 2400,
   "arquivos_codigo": 1836,
-  "linhas_codigo": 325496,
+  "linhas_codigo": 325533,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/services": {
    "arquivos": 115,
-   "linhas": 25284
+   "linhas": 25297
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 600,
-   "linhas": 74968
+   "linhas": 74992
   },
   "src/types": {
    "arquivos": 2,

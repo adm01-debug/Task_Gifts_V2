@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `82ac75f47f` · branch `main` · 2026-12-17 00:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b938b84804` · branch `main` · 2026-12-17 00:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4196,7 +4196,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6104 testes em 612 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6105 testes em 612 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4246,9 +4246,9 @@ _nenhum item encontrado_
 | `src/test/boardTrailService.test.ts` | 28 | boardTrailService — leitura · listTrails só traz trilhas ativas, ordenadas por título · listTrails devolve [] com data null · listTrails registra e propaga o erro … |
 | `src/test/departmentWarAdminService.test.ts` | 28 | departmentWarAdminService.departmentOptions · mapeia departamentos em ordem alfabética com efetivo zerado · lista vazia vira array vazio · conta o efetivo pela regra do servidor: vinculo aberto, cargo com area e perfil confirmado … |
 | `src/test/onboardingService.test.ts` | 28 | catálogo de passos · tem 11 passos com id único · todo passo tem título, descrição, ícone e recompensas positivas · as rotas informadas começam com barra … |
+| `src/test/autoChallengesService.test.ts` | 27 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/leaguesService.test.ts` | 27 | leaguesService · getAllLeagues ordena por tier · getAllLeagues devolve [] com data null · getMyLeague sem usuário logado devolve null … |
 | `src/test/trailsService.test.ts` | 27 | trailsService · lista só trilhas publicadas e devolve lista vazia quando não há linhas · devolve null quando a trilha não existe em vez de estourar · junta módulos na trilha e devolve lista vazia se a trilha não tiver módulos … |
-| `src/test/autoChallengesService.test.ts` | 26 | autoChallengesService.generateWeeklyChallenges · gera uma escolha de cada dificuldade disponível · sem desafios difíceis gera só easy + medium · lista vazia não quebra … |
 | `src/test/predictiveFeedbackService.test.ts` | 26 | computeEngagementScore · sinal máximo vale 100 · sinal zerado vale 0 · pondera cada sinal conforme os pesos documentados … |
 | `src/test/bossReport.edgecases.test.ts` | 25 | buildBossReport — fronteiras da janela · inclui os extremos exatos e exclui 1 ms fora · janela 0 traz todo o histórico, inclusive o futuro registrado · normaliza dias inválidos (NaN, negativo, fracionário) … |
 | `src/test/bossWinRateGoalService.test.ts` | 25 | bossWinRateGoalService — leitura · converte a meta de porcentagem para fração · aceita meta em texto vindo do banco · prende valores fora da faixa … |

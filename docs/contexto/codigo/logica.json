@@ -5720,7 +5720,7 @@
     "autoChallengesService"
    ],
    "export_default": null,
-   "linhas": 284,
+   "linhas": 297,
    "tabelas": [
     "user_challenges"
    ],

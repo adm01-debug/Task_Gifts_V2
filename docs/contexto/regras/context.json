@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "82ac75f47f46b34535a4db29363b8bef32ddf309",
+  "sha": "b938b848043d5ae345895f1f814b063a818ae35a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 00:32 UTC",
+  "generated_at": "2026-12-17 00:51 UTC",
   "files_total": 2413,
   "code_files": 2270,
-  "code_lines": 386748
+  "code_lines": 386785
  },
  "version": "1.3.2",
- "facts_hash": "09d2b00f7c3f5cfc",
+ "facts_hash": "aad2edbec637c6be",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -63150,7 +63150,7 @@
   {
    "module": "src/services",
    "files": 115,
-   "lines": 25284,
+   "lines": 25297,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63554,7 +63554,7 @@
   {
    "module": "src/test",
    "files": 600,
-   "lines": 74968,
+   "lines": 74992,
    "tables": [
     "enps_responses",
     "kudos",
@@ -102678,6 +102678,10 @@
    {
     "file": "src/test/autoChallengesService.test.ts",
     "name": "sem desafios ativos: pede ao banco o sorteio da semana"
+   },
+   {
+    "file": "src/test/autoChallengesService.test.ts",
+    "name": "already_active: relê o banco em vez de devolver lista vazia"
    },
    {
     "file": "src/test/autoChallengesService.test.ts",
@@ -186228,12 +186232,16 @@
   },
   "src/services/autoChallengesService.ts": {
    "path": "src/services/autoChallengesService.ts",
-   "lines": 284,
+   "lines": 297,
    "exports": [
     "interface AutoChallenge",
     "const autoChallengesService"
    ],
    "tables": [
+    {
+     "table": "user_challenges",
+     "op": "select"
+    },
     {
      "table": "user_challenges",
      "op": "select"
@@ -195403,7 +195411,7 @@
   },
   "src/test/autoChallengesService.test.ts": {
    "path": "src/test/autoChallengesService.test.ts",
-   "lines": 314,
+   "lines": 338,
    "is_test": true,
    "tests": [
     "autoChallengesService.generateWeeklyChallenges",
@@ -195417,6 +195425,7 @@
     "devolve os desafios ativos e vigentes do banco",
     "erro de leitura registra no log e devolve vazio",
     "sem desafios ativos: pede ao banco o sorteio da semana",
+    "already_active: relê o banco em vez de devolver lista vazia",
     "banco sem a RPC cai no fallback em memória",
     "autoChallengesService.updateChallengeProgress",
     "incrementa o progresso parcial sem concluir",
@@ -214075,10 +214084,20 @@
   }
  },
  "git": {
-  "sha": "82ac75f47f46b34535a4db29363b8bef32ddf309",
+  "sha": "b938b848043d5ae345895f1f814b063a818ae35a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b938b84",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)",
+    "files": [
+     "src/services/autoChallengesService.ts",
+     "src/test/autoChallengesService.test.ts"
+    ]
+   },
    {
     "sha": "82ac75f",
     "date": "2026-12-16",
@@ -214423,27 +214442,16 @@
      "scripts/db-audit/consultas.sql",
      "supabase/config.toml"
     ]
-   },
-   {
-    "sha": "f83f911",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(zapp): aviso ao colaborador acha o perfil e pode ser reenviado (#910)",
-    "files": [
-     "scripts/db-audit/consultas.sql",
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    13
+    12
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    13
+    12
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
@@ -214458,11 +214466,11 @@
     5
    ],
    [
-    "scripts/db-audit/consultas.sql",
-    4
+    "supabase/config.toml",
+    3
    ],
    [
-    "supabase/config.toml",
+    "scripts/db-audit/consultas.sql",
     3
    ],
    [
@@ -214490,6 +214498,14 @@
     2
    ],
    [
+    "src/services/autoChallengesService.ts",
+    1
+   ],
+   [
+    "src/test/autoChallengesService.test.ts",
+    1
+   ],
+   [
     "docs/pendencias/_ordem.md",
     1
    ],
@@ -214507,14 +214523,6 @@
    ],
    [
     "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql",
     1
    ]
   ]

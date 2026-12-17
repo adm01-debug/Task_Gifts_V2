@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `82ac75f47f46b34535a4db29363b8bef32ddf309` (2026-12-16T20:53:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b938b848043d5ae345895f1f814b063a818ae35a` (2026-12-16T21:37:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2400 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 325496 |
+| linhas_codigo | 325533 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15666 nós · 40798 arestas · 1139 comunidades · grafo do commit `82ac75f4`
+- 15666 nós · 40798 arestas · 1139 comunidades · grafo do commit `b938b848`
 - comunidades maiores: lucide-react (387), button.tsx (317), badge.tsx (267), vitest (203), react (197), Mentoria.tsx (147), @testing-library/react (130), AdminPanel.tsx (114), NotificationCenter.tsx (112), react-router-dom (109), contracts/index.ts (107), App.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `b938b84` fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)
 - 2026-12-16 `82ac75f` docs(desafios): registra a causa real do premio que nao creditava (#939)
 - 2026-12-16 `8327b51` fix(economia): premio do desafio semanal volta a creditar (#938)
 - 2026-12-16 `eb60dfd` fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `d446e96` infra(cron): declara teto de 60 s nos cinco jobs internos (#929)
 - 2026-12-15 `d0edb4f` fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)
 - 2026-12-15 `3e6ae68` chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)
-- 2026-12-15 `30362e3` feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

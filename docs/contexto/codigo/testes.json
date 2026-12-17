@@ -591,11 +591,11 @@
   {
    "arquivo": "src/test/autoChallengesService.test.ts",
    "tipo": "unit",
-   "linhas": 314,
+   "linhas": 338,
    "testa": [
     "src/services/autoChallengesService.ts"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "src/test/avatarService.test.ts",
