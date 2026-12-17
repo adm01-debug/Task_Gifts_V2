@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1209,
- "arestas": 5589,
+ "nos": 1213,
+ "arestas": 5601,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 333
+   "importado_por": 334
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 318
+   "importado_por": 319
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 265
+   "importado_por": 266
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -22,11 +22,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 197
+   "importado_por": 198
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 195
+   "importado_por": 196
   },
   {
    "arquivo": "src/hooks/useAuth.tsx",
@@ -243,13 +243,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 12,
-   "importado_por": 50
+   "depende_de": 13,
+   "importado_por": 51
   },
   {
    "modulo": "components/ui",
    "depende_de": 4,
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "modulo": "pages",
@@ -264,7 +264,7 @@
   {
    "modulo": "services",
    "depende_de": 4,
-   "importado_por": 41
+   "importado_por": 42
   },
   {
    "modulo": "components",

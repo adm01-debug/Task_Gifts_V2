@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b0085588f403208214d1c61c486af1d24e07f6ac",
+  "commit": "9b6409c5b7b92b42df31eacc5dce5874c1c2fed8",
   "branch": "main",
-  "data_commit": "2026-12-17T00:26:41-03:00",
+  "data_commit": "2026-12-17T01:43:13-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "9b6409c",
+    "data": "2026-12-17",
+    "assunto": "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)"
+   },
    {
     "sha": "b008558",
     "data": "2026-12-17",
@@ -126,14 +131,9 @@
     "sha": "87b3852",
     "data": "2026-12-15",
     "assunto": "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)"
-   },
-   {
-    "sha": "f1a6ab6",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)"
    }
   ],
-  "arquivos_mudados_7d": 576,
+  "arquivos_mudados_7d": 587,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/integrations/supabase",
-    "mudancas": 22
+    "mudancas": 23
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "supabase/functions/zapp-mensagens/index.ts",
@@ -310,23 +310,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2401,
-  "arquivos_codigo": 1836,
-  "linhas_codigo": 325740,
+  "arquivos_total": 2412,
+  "arquivos_codigo": 1841,
+  "linhas_codigo": 326054,
   "rotas": 95,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 30,
-  "modulos": 75,
-  "componentes": 571,
-  "hooks": 184,
+  "modulos": 76,
+  "componentes": 572,
+  "hooks": 186,
   "edge_functions": 25,
   "tabelas": 259,
-  "migrations": 397,
+  "migrations": 399,
   "cron_jobs": 46,
-  "testes": 629,
+  "testes": 630,
   "workflows": 7,
-  "scripts": 51,
+  "scripts": 55,
   "docs_md": 82
  },
  "por_pasta": {
@@ -387,8 +387,8 @@
    "linhas": 469
   },
   "src/components": {
-   "arquivos": 509,
-   "linhas": 90291
+   "arquivos": 510,
+   "linhas": 90350
   },
   "src/constants": {
    "arquivos": 1,
@@ -399,8 +399,8 @@
    "linhas": 901
   },
   "src/hooks": {
-   "arquivos": 160,
-   "linhas": 18180
+   "arquivos": 162,
+   "linhas": 18265
   },
   "src/i18n": {
    "arquivos": 2,
@@ -408,7 +408,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13801
+   "linhas": 13817
   },
   "src/lib": {
    "arquivos": 151,
@@ -420,11 +420,11 @@
   },
   "src/pages": {
    "arquivos": 93,
-   "linhas": 28305
+   "linhas": 28309
   },
   "src/services": {
-   "arquivos": 115,
-   "linhas": 25297
+   "arquivos": 117,
+   "linhas": 25442
   },
   "src/stories": {
    "arquivos": 30,
@@ -432,7 +432,7 @@
   },
   "src/test": {
    "arquivos": 600,
-   "linhas": 74992
+   "linhas": 74997
   },
   "src/types": {
    "arquivos": 2,
@@ -470,7 +470,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13745
+   "linhas": 13761
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -696,9 +696,13 @@
    "scripts/db-tests/auditoria-lucky-wheel.sql",
    "scripts/db-tests/esquema-auditoria-ator.sql",
    "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
+   "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
+   "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
+   "scripts/db-tests/funcoes-antigas-do-kit.sql",
+   "scripts/db-tests/guarda-do-add-coins.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/ponto-no-servidor.sql"
   ],

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 51,
+ "total": 55,
  "scripts": [
   {
    "arquivo": "scripts/automation.mjs",
@@ -246,6 +246,24 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
+   "descricao": null,
+   "linhas": 58,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/esquema-kit-legado.sql",
+   "descricao": null,
+   "linhas": 18,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
    "arquivo": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
    "descricao": null,
    "linhas": 74,
@@ -334,6 +352,24 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/db-tests/funcoes-antigas-do-kit.sql",
+   "descricao": null,
+   "linhas": 26,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/db-tests/guarda-do-add-coins.sql",
+   "descricao": null,
+   "linhas": 68,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/db-tests/leitura-de-dados-de-usuario.sql",

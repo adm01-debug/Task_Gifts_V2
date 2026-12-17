@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0085588f4` · branch `main` · 2026-12-17 04:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b6409c5b7` · branch `main` · 2026-12-17 05:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1362,7 +1362,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `open` | compara, escreve | `src/components/prediction/PredictionAdminRow.tsx`<br>`src/components/prediction/PredictionMarketCard.tsx`<br>`src/lib/goalBetCountdown.ts`<br>`src/lib/goalBetFilter.ts`<br>`src/lib/goalBetStakePreview.ts`<br>… +4 |
 | `status` | `opened` | compara | `src/components/cards/PackList.tsx` |
 | `status` | `pendente` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +28 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/PasswordResetApprovalPanel.tsx`<br>`src/components/admin/positions/TaskExecutionTab.tsx`<br>`src/components/cards/TradeInbox.tsx`<br>`src/components/duels/DuelCard.tsx`<br>`src/components/engagement/plans/ActionPlanItemList.tsx`<br>… +30 |
 | `status` | `processing` | compara, escreve, filtra | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`supabase/functions/_shared/webhookSecurity.ts`<br>`supabase/functions/ai-course-builder/index.ts` |
 | `status` | `published` | compara, filtra | `src/pages/Postmortems.tsx`<br>`src/services/adminContadoresService.ts`<br>`src/services/trailsService.ts`<br>`supabase/functions/trail-recommendations/index.ts` |
 | `status` | `punctual` | compara | `src/components/AttendanceCalendar.tsx` |
@@ -4116,7 +4116,7 @@ _nenhum item encontrado_
 | Erro ao remover liga | `src/hooks/useLeagues.ts` |
 | Erro ao registrar humor | `src/hooks/useMoodTracker.ts` |
 | Erro ao atualizar: ${error.message} | `src/hooks/useNineBox.ts` |
-| … +289 linhas — lista completa em `context.json` | |
+| … +290 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -4196,7 +4196,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 | `manager` | `supabase/migrations/20261287000000_penalidade_manual_pelo_gestor.sql` |
 
-## K. Testes como especificação (6105 testes em 612 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6110 testes em 613 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4500,7 +4500,7 @@ _nenhum item encontrado_
 | `src/test/loteUsuarios152.test.tsx` | 6 | Seleção em lote de usuários (etapa 152) · caixa do cabeçalho fica indeterminada e o atalho seleciona o filtro inteiro · resumirLote + reenvio só dos falhos (etapa 153) · falha parcial mantém só os ids que falharam selecionados … |
 | `src/test/manifestPwa.test.ts` | 6 | ícones do manifest PWA · pwa-192x192.png é PNG, tem 192x192 de verdade e não pesa como um 1024 · pwa-512x512.png é PNG de verdade (era JPEG renomeado) e tem 512x512 · existe um ícone maskable próprio, não o mesmo arquivo do  … |
 | `src/test/mapaRotasPapel.test.tsx` | 6 | Manifesto de rotas como fonte unica de papel (etapa 48) · as rotas protegidas por papel declaram minRole no manifesto · rotaLiberadaPara respeita admin > manager > colaborador · o menu lateral nunca mostra item que o colaborador nao pode abrir … |
-| … +312 linhas — lista completa em `context.json` | | |
+| … +313 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4537,6 +4537,7 @@ _nenhum item encontrado_
 | `notify` | `src/hooks/useWarLeadership.ts` |
 | `publish(` | `src/services/auctionService.ts` |
 | `publish(` | `src/services/bossBattleService.ts` |
+| `invoke(` | `src/services/externalTaskService.ts` |
 | `notifyAchievement` | `src/services/notificationsService.ts` |
 | `notifyCompetencyGap` | `src/services/notificationsService.ts` |
 | `notifyDevelopmentTip` | `src/services/notificationsService.ts` |
@@ -4560,6 +4561,7 @@ _nenhum item encontrado_
 | `notify_admins_of_monthly_report` | `supabase/migrations/20260712222801_f2380764-d126-47be-b005-692d6449061f.sql` |
 | `notify_admins_of_monthly_report` | `supabase/migrations/20261228190000_revoga_execute_publico_anon_funcoes.sql` |
 | `notify` | `supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql` |
+| `notify` | `supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql` |
 
 ## N. Regras citadas em comentários do código
 
@@ -4865,4 +4867,4 @@ _nenhum item encontrado_
 | apenas que o payload chegue tipado, íntegro e sem valores impossíveis. | `src/lib/wagerLeaderboard.ts` |
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
-| … +325 linhas — lista completa em `context.json` | |
+| … +326 linhas — lista completa em `context.json` | |

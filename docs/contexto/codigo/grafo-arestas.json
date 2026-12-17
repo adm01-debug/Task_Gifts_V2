@@ -3614,6 +3614,13 @@
    "src/components/ui/scroll-area.tsx",
    "src/services/successionService.ts"
   ],
+  "src/components/tasks/TarefasDoKit.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useExternalTasks.ts",
+   "src/services/externalTaskService.ts"
+  ],
   "src/components/theme/ThemeInjector.tsx": [
    "src/hooks/useOrganization.ts",
    "src/lib/routes.ts",
@@ -4266,6 +4273,15 @@
   ],
   "src/hooks/useExperiment.ts": [
    "src/lib/trackEventos.ts"
+  ],
+  "src/hooks/useExternalTasks.ts": [
+   "src/lib/errorMessages.ts",
+   "src/services/externalTaskService.ts"
+  ],
+  "src/hooks/useExternalTasksBloco.tsx": [
+   "src/components/tasks/TarefasDoKit.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useExternalTasks.ts"
   ],
   "src/hooks/useFeedback.ts": [
    "src/contexts/SoundSettingsContext.tsx"
@@ -5896,6 +5912,7 @@
    "src/components/ui/empty-state.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAuth.tsx",
+   "src/hooks/useExternalTasksBloco.tsx",
    "src/hooks/usePositions.ts",
    "src/services/positionsService.ts"
   ],
@@ -6758,6 +6775,9 @@
   "src/services/executiveService.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/loggingService.ts"
+  ],
+  "src/services/externalTaskService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/feedbackService.ts": [
    "src/integrations/supabase/client.ts",

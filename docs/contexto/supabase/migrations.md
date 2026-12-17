@@ -397,3 +397,9 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261298000000 | [cron_do_aviso_com_timeout_declarado](migrations/20261298000000_cron_do_aviso_com_timeout_declarado.sql) | 1 |
 | 20261299000000 | [timeout_declarado_dos_jobs_internos](migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql) | 1 |
 | 20261300000000 | [funcoes_antigas_do_aviso_fechadas_para_anon](migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql) | 2 |
+| 20261300100000 | [](migrations/20261300100000.sql) | 0 |
+| 20261300200000 | [](migrations/20261300200000.sql) | 0 |
+| 20261300300000 | [](migrations/20261300300000.sql) | 0 |
+| 20261300400000 | [](migrations/20261300400000.sql) | 0 |
+| 20261300500000 | [](migrations/20261300500000.sql) | 0 |
+| 20261300600000 | [](migrations/20261300600000.sql) | 0 |

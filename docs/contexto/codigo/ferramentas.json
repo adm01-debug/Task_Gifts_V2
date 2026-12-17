@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1804)",
-   "SQL (428)",
+   "TypeScript (1809)",
+   "SQL (434)",
    "Markdown (82)",
    "JavaScript (28)",
    "JSON (18)",
@@ -1115,6 +1115,7 @@
    "is_country_allowed",
    "is_ip_blocked",
    "is_ip_whitelisted",
+   "minhas_tarefas_externas",
    "rbac_set_role_permissions",
    "rbac_set_user_roles",
    "user_has_passkeys"

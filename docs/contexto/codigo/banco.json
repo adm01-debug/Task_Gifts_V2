@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 397,
+ "migrations": 399,
  "seeds": [
   "supabase/seed.sql"
  ],
@@ -36206,6 +36206,11 @@
   },
   {
    "nome": "mark_mentorship_mission_part",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "minhas_tarefas_externas",
    "definida": true,
    "usada_em": 1
   },

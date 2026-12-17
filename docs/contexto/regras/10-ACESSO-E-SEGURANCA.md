@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b0085588f4` · branch `main` · 2026-12-17 04:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b6409c5b7` · branch `main` · 2026-12-17 05:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -279,15 +279,18 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 214 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 219 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
 - `scripts/db-tests/esquema-campanha-e-mentoria.sql`
 - `scripts/db-tests/esquema-forjas-criticas.sql`
+- `scripts/db-tests/esquema-guarda-de-economia-e-kit.sql`
+- `scripts/db-tests/esquema-kit-legado.sql`
 - `scripts/db-tests/esquema-privilegios.sql`
 - `scripts/db-tests/esquema-segunda-leva.sql`
 - `scripts/db-tests/forjas-criticas.sql`
+- `scripts/db-tests/funcoes-antigas-do-kit.sql`
 - `scripts/db-tests/privilegios-minimos.sql`
 - `scripts/db-tests/segunda-leva.sql`
 - `scripts/regras_negocio/generate.py`
@@ -428,10 +431,7 @@
 - `supabase/migrations/20260728180133_93c53b2d-f159-4f4c-8fad-deb269e6a600.sql`
 - `supabase/migrations/20260728180730_1d09218b-0f91-4b02-9127-2009c4de7589.sql`
 - `supabase/migrations/20260728180820_c545a26e-bdfe-4f9e-9720-5faeddf7bf87.sql`
-- `supabase/migrations/20260728183016_7700507e-bccb-4244-9fa4-6c9e79440974.sql`
-- `supabase/migrations/20260728183324_769cbcc5-0748-41f8-9c78-dc908102506d.sql`
-- `supabase/migrations/20260728184740_564ebe94-d47a-4232-be62-27ad31f48a94.sql`
-- … +64 (lista completa em `context.json`)
+- … +69 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -828,7 +828,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | usage, select | `ux_events_id_seq` |
 | grant | authenticated, anon | select | `profiles_public`, `profiles_public`, `user_avatar_items` |
 | grant | authenticated, service_role | all | `demographic_attributes`, `geo_access_logs`, `geo_blocking_rules`, `notification_preferences`, `permission_groups`, `user_demographic_values`, `user_permission_groups` |
-| grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +105 |
+| grant | authenticated, service_role | execute | `public`, `_require_admin`, `get_webhook_delivery_stats_24h`, `get_webhook_delivery_stats_1h`, `get_webhook_delivery_logs`, `rotate_webhook_secret`, `promote_webhook_secret`, `cancel_webhook_secret_rotation`, `bulk_rotate_webhook_secrets`, `get_webhook_executive_metrics_7d`, `check_webhook_sla_and_alert`, `get_error_budget_30d`, `get_burn_rate`, `generate_executive_monthly_report`, `get_burn_rate` … +106 |
 | grant | service_role | all | `runbook_executions`, `sla_targets`, `postmortems`, `postmortem_actions`, `executive_monthly_reports`, `ai_course_jobs`, `organizations`, `org_members`, `org_theme_history`, `sales_campaigns`, `campaign_participants`, `campaign_progress_events`, `push_subscriptions`, `push_notification_logs`, `engagement_factors` … +87 |
 | grant | service_role | execute | `cleanup_old_security_logs`, `approve_password_reset`, `reject_password_reset`, `auto_block_ip`, `cleanup_old_security_logs`, `cleanup_old_security_logs`, `cleanup_expired_idempotency_keys`, `cleanup_expired_challenges`, `update_certification_statuses`, `log_ip_access`, `log_geo_access`, `validate_api_key`, `process_external_task`, `complete_external_task`, `apply_task_penalty` … +68 |
 | grant | service_role | select | `webhook_delivery_stats_24h`, `webhook_delivery_stats_24h`, `cron_job_watch_baseline`, `_internal.migration_log` |
@@ -868,11 +868,12 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | select | `quiz_options` |
 | revoke | public | all | `quiz_registrar_resposta`, `_grant_badge_internal`, `quiz_registrar_score` |
 | revoke | public, anon | all | `unblock_board_players`, `list_stuck_board_players`, `unblock_board_players`, `unblock_board_players`, `unblock_board_players` |
-| revoke | public, anon | execute | `refresh_weekly_challenges`, `advance_challenge` |
+| revoke | public, anon | execute | `refresh_weekly_challenges`, `advance_challenge`, `add_coins` |
 | revoke | public, anon, authenticated | all | `direct_duels_guarda_cliente` |
 | revoke | public, anon, authenticated | delete | `direct_duels` |
-| revoke | public, anon, authenticated | execute | `apply_task_penalty`, `reset_weekly_challenges`, `advance_challenge`, `avancar_desafio_do_usuario`, `advance_challenge`, `reset_weekly_challenges`, `tg_desafio_semanal`, `tg_desafio_feedback`, `avancar_desafio_do_usuario` |
+| revoke | public, anon, authenticated | execute | `apply_task_penalty`, `reset_weekly_challenges`, `advance_challenge`, `avancar_desafio_do_usuario`, `advance_challenge`, `reset_weekly_challenges`, `tg_desafio_semanal`, `tg_desafio_feedback`, `avancar_desafio_do_usuario`, `complete_external_task`, `process_external_task` |
 | revoke | public, anon, authenticated | insert, update, delete | `profiles_public` |
+| revoke | service_role | execute | `complete_external_task`, `process_external_task` |
 
 ## Riscos de acesso detectados
 

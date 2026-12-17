@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 629,
+ "total": 630,
  "por_tipo": {
   "contrato": 4,
   "e2e": 4,
   "pytest": 2,
-  "unit": 617
+  "unit": 618
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 602
+   "arquivos": 603
   },
   {
    "padrao": "outro",
@@ -185,6 +185,15 @@
    "testa": [
     "src/lib/authValidations.ts",
     "src/pages/Auth.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/services/externalTaskService.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/services/externalTaskService.ts"
    ],
    "casos": 4
   },
@@ -2918,7 +2927,7 @@
   {
    "arquivo": "src/test/minhasTarefasEntrega.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 97,
    "testa": [
     "src/pages/MinhasTarefas.tsx"
    ],
@@ -6263,6 +6272,7 @@
   "src/services/engagementReportsService.ts": 3,
   "src/services/enpsService.ts": 2,
   "src/services/executiveService.ts": 1,
+  "src/services/externalTaskService.ts": 1,
   "src/services/feedbackService.ts": 3,
   "src/services/flowService.ts": 1,
   "src/services/goalsService.ts": 1,
@@ -6467,6 +6477,8 @@
    "src/hooks/useEngagementReports.ts",
    "src/hooks/useENPS.ts",
    "src/hooks/useExecutiveMetrics.ts",
+   "src/hooks/useExternalTasks.ts",
+   "src/hooks/useExternalTasksBloco.tsx",
    "src/hooks/useFeedback360.ts",
    "src/hooks/useFirstTimeIndicator.ts",
    "src/hooks/useFlow.ts",

@@ -7,29 +7,29 @@
    "src/components (2)"
   ],
   "componentes": [
-   "src/components (470)",
+   "src/components (471)",
    "src/pages (92)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (158)",
+   "src/hooks (160)",
    "src/components (20)",
    "src/contexts (6)"
   ],
   "servicos_logica": [
    "src/lib (151)",
-   "src/services (115)",
+   "src/services (116)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (*.test) (602)",
+   "co-localizado (*.test) (603)",
    "outro (14)",
    "co-localizado (__tests__) (6)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/db-tests (28)",
+   "scripts/db-tests (32)",
    "scripts/ci (7)",
    "scripts/db-audit (4)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 20,
  "extensao_componentes": [
-  ".tsx (571)"
+  ".tsx (572)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)",
    "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)",
    "fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)",
    "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)",
-   "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)",
-   "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)"
+   "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

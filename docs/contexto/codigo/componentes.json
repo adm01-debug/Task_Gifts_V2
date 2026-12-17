@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 571,
+ "total": 572,
  "orfaos": 4,
  "nomes_duplicados": {
   "LevelUpCelebration": [
@@ -6410,6 +6410,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/tasks/TarefasDoKit.tsx",
+   "exports": [
+    "CartaoDoKit"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/tasks",
+   "hooks_locais": [
+    "useConcluirTarefaExterna"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/TeamCertificationsPanel.tsx",
    "exports": [
     "TeamCertificationsPanel"
@@ -6708,7 +6724,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 264,
+   "usado_por": 265,
    "orfao": false
   },
   {
@@ -6745,7 +6761,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 330,
+   "usado_por": 331,
    "orfao": false
   },
   {
@@ -6780,7 +6796,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 318,
+   "usado_por": 319,
    "orfao": false
   },
   {
@@ -7419,7 +7435,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 195,
+   "usado_por": 196,
    "orfao": false
   },
   {
@@ -9092,11 +9108,12 @@
     "MinhasTarefas"
    ],
    "export_default": "MinhasTarefas",
-   "linhas": 227,
+   "linhas": 231,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
     "useCompleteTaskScore",
+    "useMinhasTarefasDoKit",
     "useMyTaskScores",
     "useTaskPenalties",
     "useUserTaskStats"

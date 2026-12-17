@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b0085588f403208214d1c61c486af1d24e07f6ac",
+  "sha": "9b6409c5b7b92b42df31eacc5dce5874c1c2fed8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 04:39 UTC",
-  "files_total": 2414,
-  "code_files": 2270,
-  "code_lines": 386992
+  "generated_at": "2026-12-17 05:01 UTC",
+  "files_total": 2425,
+  "code_files": 2281,
+  "code_lines": 387569
  },
  "version": "1.3.2",
- "facts_hash": "d1faa10af59efbe8",
+ "facts_hash": "261221ece740e25e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -203,9 +203,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 939,
-   ".tsx": 867,
-   ".sql": 428,
+   ".ts": 942,
+   ".tsx": 869,
+   ".sql": 434,
    ".mjs": 28,
    ".py": 5,
    ".js": 3
@@ -33330,10 +33330,10 @@
     "args": "p_user_id uuid, p_kind text, p_source_id text",
     "returns": "table(id uuid, coins integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin IF auth.uid() IS DISTINCT FROM p_user_id AND p_kind NOT IN ('kudos', 'weekly', 'challenge') THEN RAISE EXCEPTION 'add_coins so credita na propria economia'; END IF; RETURN QUERY SELECT c.id, c.coins FROM public.economy_credit(p_user_id, p_kind, p_source_id, 'coins') c; end;",
+    "body": "begin IF auth.uid() IS DISTINCT FROM p_user_id AND p_kind NOT IN ('kudos', 'weekly', 'challenge') THEN RAISE EXCEPTION 'add_coins so credita na propria economia' USING HINT = 'use o evento de kudos para o remetente creditar terceiro'; END IF; RETURN QUERY SELECT c.id, c.coins FROM public.economy_credit(p_user_id, p_kind, p_source_id, 'coins') c; end;",
     "raises": [
      "add_coins so credita na propria economia"
     ],
@@ -40558,6 +40558,8 @@
    "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
    "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql",
    "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+   "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
+   "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
    "supabase/seed.sql",
    "supabase/tests/climate/assertions.sql",
    "supabase/tests/climate/stubs.sql",
@@ -53141,6 +53143,54 @@
     "src": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "add_coins",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_coins",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_external_task",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_external_task",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_external_task",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_external_task",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -54688,7 +54738,7 @@
    {
     "function": "add_coins",
     "msg": "add_coins so credita na propria economia",
-    "src": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql"
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
    }
   ],
   "seed": [],
@@ -56329,16 +56379,19 @@
      "user_positions",
      "user_roles"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "tarefa-eventos"
+    ],
     "rpc_transitive": [
      "apply_task_penalty",
      "complete_task_score",
      "deal_boss_damage",
      "get_boss_battle_leaderboard",
+     "minhas_tarefas_externas",
      "registrar_meu_acesso",
      "settle_boss_battle"
     ],
-    "deps_count": 92
+    "deps_count": 96
    },
    {
     "path": "",
@@ -59634,7 +59687,7 @@
     "file": ".github/workflows/contexto.yml"
    }
   ],
-  "components_count": 515,
+  "components_count": 516,
   "hooks": [
    {
     "name": "useContacts",
@@ -60687,6 +60740,18 @@
    {
     "name": "useExperiment",
     "file": "src/hooks/useExperiment.ts"
+   },
+   {
+    "name": "useMinhasTarefasExternas",
+    "file": "src/hooks/useExternalTasks.ts"
+   },
+   {
+    "name": "useConcluirTarefaExterna",
+    "file": "src/hooks/useExternalTasks.ts"
+   },
+   {
+    "name": "useMinhasTarefasDoKit",
+    "file": "src/hooks/useExternalTasksBloco.tsx"
    },
    {
     "name": "useSoundFeedback",
@@ -62180,8 +62245,8 @@
   },
   {
    "module": "scripts",
-   "files": 61,
-   "lines": 20837,
+   "files": 65,
+   "lines": 21007,
    "tables": [
     "a",
     "contacts",
@@ -62296,6 +62361,8 @@
     "scripts/db-tests/esquema-auditoria-lucky-wheel.sql",
     "scripts/db-tests/esquema-campanha-e-mentoria.sql",
     "scripts/db-tests/esquema-forjas-criticas.sql",
+    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
+    "scripts/db-tests/esquema-kit-legado.sql",
     "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/esquema-liga-xp.sql",
     "scripts/db-tests/esquema-liga.sql",
@@ -62306,6 +62373,8 @@
     "scripts/db-tests/esquema-privilegios.sql",
     "scripts/db-tests/esquema-segunda-leva.sql",
     "scripts/db-tests/forjas-criticas.sql",
+    "scripts/db-tests/funcoes-antigas-do-kit.sql",
+    "scripts/db-tests/guarda-do-add-coins.sql",
     "scripts/db-tests/leitura-de-dados-de-usuario.sql",
     "scripts/db-tests/liga-fechamento.sql",
     "scripts/db-tests/liga-xp-no-servidor.sql",
@@ -62362,8 +62431,8 @@
   },
   {
    "module": "src/components",
-   "files": 509,
-   "lines": 90291,
+   "files": 510,
+   "lines": 90350,
    "tables": [
     "attendance_records",
     "audit_logs",
@@ -62602,8 +62671,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 160,
-   "lines": 18180,
+   "files": 162,
+   "lines": 18265,
    "tables": [
     "level_configs",
     "new_device_alerts",
@@ -62672,6 +62741,7 @@
     "@testing-library/react",
     "date-fns",
     "fuse.js",
+    "lucide-react",
     "react",
     "react-dom",
     "react-router-dom",
@@ -62742,6 +62812,8 @@
     "src/hooks/useEngagementReports.ts",
     "src/hooks/useExecutiveMetrics.ts",
     "src/hooks/useExperiment.ts",
+    "src/hooks/useExternalTasks.ts",
+    "src/hooks/useExternalTasksBloco.tsx",
     "src/hooks/useFeedback.ts",
     "src/hooks/useFeedback360.ts",
     "src/hooks/useFirstTimeIndicator.ts",
@@ -62764,9 +62836,7 @@
     "src/hooks/useLeagues.ts",
     "src/hooks/useLightningQuiz.ts",
     "src/hooks/useListenToRankChanges.ts",
-    "src/hooks/useLoginLockout.ts",
-    "src/hooks/useLuckyDrop.ts",
-    "src/hooks/useLuckyWheel.ts"
+    "src/hooks/useLoginLockout.ts"
    ]
   },
   {
@@ -62792,7 +62862,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13801,
+   "lines": 13817,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -62977,7 +63047,7 @@
   {
    "module": "src/pages",
    "files": 93,
-   "lines": 28305,
+   "lines": 28309,
    "tables": [
     "campaign_participants",
     "executive_monthly_reports",
@@ -63149,8 +63219,8 @@
   },
   {
    "module": "src/services",
-   "files": 115,
-   "lines": 25297,
+   "files": 117,
+   "lines": 25442,
    "tables": [
     "achievements",
     "action_plan_items",
@@ -63378,7 +63448,8 @@
    "deps": [
     "@sentry/react",
     "date-fns",
-    "sonner"
+    "sonner",
+    "vitest"
    ],
    "imports_modules": [
     "src/hooks",
@@ -63428,6 +63499,8 @@
     "src/services/engagementReportsService.ts",
     "src/services/enpsService.ts",
     "src/services/executiveService.ts",
+    "src/services/externalTaskService.test.ts",
+    "src/services/externalTaskService.ts",
     "src/services/feedbackService.ts",
     "src/services/flowService.ts",
     "src/services/geoBlockingService.ts",
@@ -63463,9 +63536,7 @@
     "src/services/predictiveFeedbackService.ts",
     "src/services/profilesService.ts",
     "src/services/pulseSurveysService.ts",
-    "src/services/purchaseGovernanceService.ts",
-    "src/services/pushHistoryService.ts",
-    "src/services/pushSubscriptionService.ts"
+    "src/services/purchaseGovernanceService.ts"
    ]
   },
   {
@@ -63554,7 +63625,7 @@
   {
    "module": "src/test",
    "files": 600,
-   "lines": 74992,
+   "lines": 74997,
    "tables": [
     "enps_responses",
     "kudos",
@@ -63944,8 +64015,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 397,
-   "lines": 55237,
+   "files": 399,
+   "lines": 55330,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68343,6 +68414,9 @@
    "mark_mentorship_mission_part": [
     "src/services/mentorshipService.ts"
    ],
+   "minhas_tarefas_externas": [
+    "src/services/externalTaskService.ts"
+   ],
    "my_active_power_up": [
     "src/services/powerUpService.ts"
    ],
@@ -68632,6 +68706,9 @@
    ],
    "send-email": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "tarefa-eventos": [
+    "src/services/externalTaskService.ts"
    ],
    "tools-edge": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -73643,6 +73720,10 @@
     "msg": "Pesquisa não encontrada."
    },
    {
+    "file": "src/services/externalTaskService.ts",
+    "msg": "Esta tarefa não veio do kit de tarefas e não pode ser entregue por aqui."
+   },
+   {
     "file": "src/services/feedbackService.ts",
     "msg": "Sessão expirada. Entre novamente para continuar."
    },
@@ -75841,6 +75922,10 @@
    {
     "file": "src/services/engagementDiagnosticsService.ts",
     "text": "O banco já aplica o mínimo de respondentes por período."
+   },
+   {
+    "file": "src/services/externalTaskService.ts",
+    "text": "regra e da pontuacao); este servico so' le a lista e dispara a conclusao, e"
    },
    {
     "file": "src/services/feedbackService.ts",
@@ -92633,6 +92718,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/tasks/TarefasDoKit.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/tournament/TournamentBracketView.tsx",
     "field": "status",
     "value": "ready",
@@ -93075,6 +93166,18 @@
     "field": "status",
     "value": "running",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useExternalTasksBloco.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useExternalTasksBloco.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useFeedback.ts",
@@ -101191,6 +101294,26 @@
    {
     "file": "src/pages/__tests__/Auth.test.tsx",
     "name": "abrir a aba Cadastro e enviar usa o signUp do hook"
+   },
+   {
+    "file": "src/services/externalTaskService.test.ts",
+    "name": "externalTaskService"
+   },
+   {
+    "file": "src/services/externalTaskService.test.ts",
+    "name": "lê a lista pela RPC do proprio usuario"
+   },
+   {
+    "file": "src/services/externalTaskService.test.ts",
+    "name": "entrega pelo evento do dono da tarefa, nao pelo complete_external_task"
+   },
+   {
+    "file": "src/services/externalTaskService.test.ts",
+    "name": "recusa entregar tarefa sem dono no kit"
+   },
+   {
+    "file": "src/services/externalTaskService.test.ts",
+    "name": "transforma recusa do servidor em erro com o motivo"
    },
    {
     "file": "src/test/a11yHumorETabs.test.ts",
@@ -125569,6 +125692,10 @@
     "call": "publish("
    },
    {
+    "file": "src/services/externalTaskService.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/services/notificationsService.ts",
     "call": "notifyAchievement"
    },
@@ -125658,6 +125785,10 @@
    },
    {
     "file": "supabase/migrations/20261245010000_fatos_da_economia_no_servidor.sql",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
     "call": "notify"
    }
   ],
@@ -137147,10 +137278,10 @@
     "args": "p_user_id uuid, p_kind text, p_source_id text",
     "returns": "table(id uuid, coins integer)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin IF auth.uid() IS DISTINCT FROM p_user_id AND p_kind NOT IN ('kudos', 'weekly', 'challenge') THEN RAISE EXCEPTION 'add_coins so credita na propria economia'; END IF; RETURN QUERY SELECT c.id, c.coins FROM public.economy_credit(p_user_id, p_kind, p_source_id, 'coins') c; end;",
+    "body": "begin IF auth.uid() IS DISTINCT FROM p_user_id AND p_kind NOT IN ('kudos', 'weekly', 'challenge') THEN RAISE EXCEPTION 'add_coins so credita na propria economia' USING HINT = 'use o evento de kudos para o remetente creditar terceiro'; END IF; RETURN QUERY SELECT c.id, c.coins FROM public.economy_credit(p_user_id, p_kind, p_source_id, 'coins') c; end;",
     "raises": [
      "add_coins so credita na propria economia"
     ],
@@ -140662,7 +140793,7 @@
    {
     "function": "add_coins",
     "msg": "add_coins so credita na propria economia",
-    "src": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql"
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
    }
   ],
   "db_generated": [
@@ -142510,7 +142641,9 @@
       "compara:src/components/navigation/TopLoadingBar.tsx",
       "compara:src/components/shop-admin/PurchaseGovernanceDialog.tsx",
       "compara:src/components/shop-admin/PurchasesManager.tsx",
+      "compara:src/components/tasks/TarefasDoKit.tsx",
       "compara:src/components/trails/AICourseBuilderDialog.tsx",
+      "compara:src/hooks/useExternalTasksBloco.tsx",
       "compara:src/hooks/useShop.ts",
       "compara:src/lib/pushOutbox.ts",
       "compara:src/pages/CardAlbumPage.tsx",
@@ -147003,9 +147136,12 @@
    "scripts/ai-context/gerar.unit.mjs",
    "scripts/db-tests/esquema-campanha-e-mentoria.sql",
    "scripts/db-tests/esquema-forjas-criticas.sql",
+   "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
+   "scripts/db-tests/esquema-kit-legado.sql",
    "scripts/db-tests/esquema-privilegios.sql",
    "scripts/db-tests/esquema-segunda-leva.sql",
    "scripts/db-tests/forjas-criticas.sql",
+   "scripts/db-tests/funcoes-antigas-do-kit.sql",
    "scripts/db-tests/privilegios-minimos.sql",
    "scripts/db-tests/segunda-leva.sql",
    "scripts/regras_negocio/generate.py",
@@ -147212,7 +147348,9 @@
    "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql",
    "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
    "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
-   "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql"
+   "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+   "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
+   "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
   ],
   "security_definer_fns": [
    "_climate_recompute_pillar_scores",
@@ -159892,6 +160030,54 @@
     "src": "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "add_coins",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_coins",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261300500000_guarda_do_add_coins.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_external_task",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "complete_external_task",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_external_task",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "process_external_task",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+   },
+   {
     "kind": "grant",
     "privs": "select, insert, update, delete",
     "object": "public",
@@ -163110,6 +163296,16 @@
    "lines": 197,
    "uses_service_role": true
   },
+  "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql": {
+   "path": "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
+   "lines": 58,
+   "uses_service_role": true
+  },
+  "scripts/db-tests/esquema-kit-legado.sql": {
+   "path": "scripts/db-tests/esquema-kit-legado.sql",
+   "lines": 18,
+   "uses_service_role": true
+  },
   "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql": {
    "path": "scripts/db-tests/esquema-leitura-de-dados-de-usuario.sql",
    "lines": 74
@@ -163167,6 +163363,15 @@
     "starts_at = now() - interval '2 days', ends_at = now() - interval '1 day'"
    ],
    "uses_service_role": true
+  },
+  "scripts/db-tests/funcoes-antigas-do-kit.sql": {
+   "path": "scripts/db-tests/funcoes-antigas-do-kit.sql",
+   "lines": 26,
+   "uses_service_role": true
+  },
+  "scripts/db-tests/guarda-do-add-coins.sql": {
+   "path": "scripts/db-tests/guarda-do-add-coins.sql",
+   "lines": 68
   },
   "scripts/db-tests/leitura-de-dados-de-usuario.sql": {
    "path": "scripts/db-tests/leitura-de-dados-de-usuario.sql",
@@ -171949,6 +172154,20 @@
     "function SuccessionPlanDetails"
    ]
   },
+  "src/components/tasks/TarefasDoKit.tsx": {
+   "path": "src/components/tasks/TarefasDoKit.tsx",
+   "lines": 59,
+   "exports": [
+    "function CartaoDoKit"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/theme/ThemeInjector.tsx": {
    "path": "src/components/theme/ThemeInjector.tsx",
    "lines": 41,
@@ -174674,6 +174893,40 @@
     }
    ]
   },
+  "src/hooks/useExternalTasks.ts": {
+   "path": "src/hooks/useExternalTasks.ts",
+   "lines": 33,
+   "exports": [
+    "function useMinhasTarefasExternas",
+    "function useConcluirTarefaExterna"
+   ],
+   "hooks": [
+    "useMinhasTarefasExternas",
+    "useConcluirTarefaExterna"
+   ]
+  },
+  "src/hooks/useExternalTasksBloco.tsx": {
+   "path": "src/hooks/useExternalTasksBloco.tsx",
+   "lines": 52,
+   "exports": [
+    "function useMinhasTarefasDoKit"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useMinhasTarefasDoKit"
+   ]
+  },
   "src/hooks/useFeedback.ts": {
    "path": "src/hooks/useFeedback.ts",
    "lines": 86,
@@ -177040,7 +177293,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13745,
+   "lines": 13761,
    "exports": [
     "type Json",
     "type Database",
@@ -184373,7 +184626,7 @@
   },
   "src/pages/MinhasTarefas.tsx": {
    "path": "src/pages/MinhasTarefas.tsx",
-   "lines": 227,
+   "lines": 231,
    "exports": [
     "function MinhasTarefas"
    ],
@@ -188575,6 +188828,45 @@
     "get_department_metrics",
     "get_executive_metrics",
     "get_monthly_trends"
+   ]
+  },
+  "src/services/externalTaskService.test.ts": {
+   "path": "src/services/externalTaskService.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "externalTaskService",
+    "lê a lista pela RPC do proprio usuario",
+    "entrega pelo evento do dono da tarefa, nao pelo complete_external_task",
+    "recusa entregar tarefa sem dono no kit",
+    "transforma recusa do servidor em erro com o motivo"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "src/services/externalTaskService.ts": {
+   "path": "src/services/externalTaskService.ts",
+   "lines": 73,
+   "exports": [
+    "interface ExternalTask",
+    "interface ConclusaoExterna",
+    "const externalTaskService"
+   ],
+   "rpc": [
+    "minhas_tarefas_externas"
+   ],
+   "invokes": [
+    "tarefa-eventos"
+   ],
+   "errors": [
+    "Esta tarefa não veio do kit de tarefas e não pode ser entregue por aqui."
+   ],
+   "rule_comments": [
+    "regra e da pontuacao); este servico so' le a lista e dispara a conclusao, e"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/services/feedbackService.ts": {
@@ -200313,7 +200605,7 @@
   },
   "src/test/minhasTarefasEntrega.test.tsx": {
    "path": "src/test/minhasTarefasEntrega.test.tsx",
-   "lines": 92,
+   "lines": 97,
    "is_test": true,
    "tests": [
     "Minhas tarefas — entrega pelo colaborador",
@@ -214054,6 +214346,19 @@
    "lines": 341,
    "uses_service_role": true
   },
+  "supabase/migrations/20261300500000_guarda_do_add_coins.sql": {
+   "path": "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
+   "lines": 51,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql": {
+   "path": "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql",
+   "lines": 42,
+   "side_effects": [
+    "notify"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/climate/assertions.sql": {
    "path": "supabase/tests/climate/assertions.sql",
    "lines": 404,
@@ -214171,10 +214476,32 @@
   }
  },
  "git": {
-  "sha": "b0085588f403208214d1c61c486af1d24e07f6ac",
+  "sha": "9b6409c5b7b92b42df31eacc5dce5874c1c2fed8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "9b6409c",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)",
+    "files": [
+     "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
+     "scripts/db-tests/esquema-kit-legado.sql",
+     "scripts/db-tests/funcoes-antigas-do-kit.sql",
+     "scripts/db-tests/guarda-do-add-coins.sql",
+     "src/components/tasks/TarefasDoKit.tsx",
+     "src/hooks/useExternalTasks.ts",
+     "src/hooks/useExternalTasksBloco.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/MinhasTarefas.tsx",
+     "src/services/externalTaskService.test.ts",
+     "src/services/externalTaskService.ts",
+     "src/test/minhasTarefasEntrega.test.tsx",
+     "supabase/migrations/20261300500000_guarda_do_add_coins.sql",
+     "supabase/migrations/20261300600000_funcoes_antigas_do_kit_fechadas.sql"
+    ]
+   },
    {
     "sha": "b008558",
     "date": "2026-12-17",
@@ -214523,26 +214850,16 @@
     "files": [
      "docs/zapp-aviso-colaboradores.md"
     ]
-   },
-   {
-    "sha": "158b352",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)",
-    "files": [
-     "supabase/functions/zapp-mensagens/index.ts",
-     "supabase/functions/zapp-mensagens/index_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/functions/zapp-mensagens/index.ts",
-    14
+    13
    ],
    [
     "supabase/functions/zapp-mensagens/index_test.ts",
-    14
+    13
    ],
    [
     "src/components/admin/MensagensColaboradores.tsx",
@@ -214562,7 +214879,7 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
+    3
    ],
    [
     "src/test/mensagensColaboradoresZapp.test.tsx",
@@ -214589,31 +214906,31 @@
     2
    ],
    [
-    "docs/pendencias/registro-sondas-20261217.json",
+    "scripts/db-tests/esquema-guarda-de-economia-e-kit.sql",
     1
    ],
    [
-    "src/services/autoChallengesService.ts",
+    "scripts/db-tests/esquema-kit-legado.sql",
     1
    ],
    [
-    "src/test/autoChallengesService.test.ts",
+    "scripts/db-tests/funcoes-antigas-do-kit.sql",
     1
    ],
    [
-    "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
+    "scripts/db-tests/guarda-do-add-coins.sql",
     1
    ],
    [
-    "supabase/migrations/20261300300000_motivo_da_falha_do_envio.sql",
+    "src/components/tasks/TarefasDoKit.tsx",
     1
    ],
    [
-    "supabase/migrations/20261300200000_departamento_do_colaborador_na_tela_do_aviso.sql",
+    "src/hooks/useExternalTasks.ts",
     1
    ],
    [
-    "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
+    "src/hooks/useExternalTasksBloco.tsx",
     1
    ]
   ]

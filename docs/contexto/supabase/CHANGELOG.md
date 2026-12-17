@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 04:59 UTC
+
+- **edge functions** alterado (11): `burn-rate-monitor`, `dispatch-critical-alert`, `error-budget-monitor`, `passkey-auth`, `push-outbox-dispatcher`, `push-public-key`, `security-weekly-digest`, `tarefa-eventos`, `webhook-health-monitor`, `zapp-mensagens`, `zapp-mensagens-canal`
+- **functions** alterado (6): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.add_xp(p_user_id uuid, p_kind text, p_source_id text, p_bonus integer)`, `public.complete_external_task(p_external_system text, p_external_id text, p_status text, p_metadata jsonb)`, `public.economy_credit(p_user_id uuid, p_kind text, p_source_id text, p_credit text, p_bonus integer)`, `public.minhas_tarefas_externas()`, `public.process_external_task(p_external_task_id uuid)`
+- **migrations** adicionado (6): `20261300100000_`, `20261300200000_`, `20261300300000_`, `20261300400000_`, `20261300500000_`, `20261300600000_`
+
 ## 2026-12-17 04:25 UTC
 
 - **functions** alterado (3): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.complete_external_task(p_external_system text, p_external_id text, p_status text, p_metadata jsonb)`, `public.process_external_task(p_external_task_id uuid)`

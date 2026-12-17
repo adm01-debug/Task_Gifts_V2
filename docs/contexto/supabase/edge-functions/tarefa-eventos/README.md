@@ -4,9 +4,9 @@
 |---|---|
 | nome | tarefa-eventos |
 | status | ACTIVE |
-| versão | 16 |
+| versão | 17 |
 | verify_jwt | não |
-| entrypoint | file:///home/runner/work/Task_Gifts_V2/Task_Gifts_V2/supabase/functions/tarefa-eventos/index.ts |
+| entrypoint | file:///app/supabase/functions/tarefa-eventos/index.ts |
 | import_map |  |
 | URL | https://eidsaqymojyuhprobfpn.supabase.co/functions/v1/tarefa-eventos |
 | fonte no repo | `supabase/functions/tarefa-eventos/` |

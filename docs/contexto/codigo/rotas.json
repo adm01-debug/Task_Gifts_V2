@@ -169,6 +169,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -359,6 +360,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -780,6 +783,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -953,6 +957,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -1543,6 +1549,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_lucky_drop",
@@ -1632,6 +1639,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -1699,7 +1707,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 950
+   "arquivos_puxados": 954
   },
   {
    "protegida": false,
@@ -1912,6 +1920,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -2099,6 +2108,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -2504,6 +2515,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -2674,6 +2686,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -3248,6 +3262,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -3331,6 +3346,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -3389,7 +3405,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -3543,6 +3559,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -3730,6 +3747,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -4135,6 +4154,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -4305,6 +4325,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -4879,6 +4901,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -4962,6 +4985,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -5020,7 +5044,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -5174,6 +5198,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -5361,6 +5386,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -5766,6 +5793,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -5936,6 +5964,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -6510,6 +6540,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -6593,6 +6624,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -6651,7 +6683,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -7092,6 +7124,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -7279,6 +7312,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -7684,6 +7719,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -7854,6 +7890,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -8428,6 +8466,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -8511,6 +8550,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -8569,7 +8609,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -9411,6 +9451,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -9598,6 +9639,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -10003,6 +10046,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -10173,6 +10217,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -10747,6 +10793,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -10830,6 +10877,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -10888,7 +10936,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -11042,6 +11090,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -11229,6 +11278,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -11634,6 +11685,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -11804,6 +11856,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -12378,6 +12432,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -12461,6 +12516,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -12519,7 +12575,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -12673,6 +12729,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -12860,6 +12917,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -13265,6 +13324,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -13435,6 +13495,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -14009,6 +14071,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -14092,6 +14155,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -14150,7 +14214,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -14304,6 +14368,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -14491,6 +14556,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -14896,6 +14963,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -15066,6 +15134,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -15640,6 +15710,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -15723,6 +15794,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -15781,7 +15853,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -15974,6 +16046,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -16161,6 +16234,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -16566,6 +16641,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -16736,6 +16812,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -17310,6 +17388,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -17393,6 +17472,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -17451,7 +17531,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -17605,6 +17685,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -17792,6 +17873,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -18197,6 +18280,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -18367,6 +18451,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -18941,6 +19027,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -19024,6 +19111,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -19082,7 +19170,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -19823,6 +19911,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -20010,6 +20099,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -20415,6 +20506,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -20585,6 +20677,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -21159,6 +21253,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -21242,6 +21337,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -21300,7 +21396,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -21454,6 +21550,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -21641,6 +21738,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -22046,6 +22145,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -22216,6 +22316,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -22790,6 +22892,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -22873,6 +22976,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -22931,7 +23035,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -23085,6 +23189,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -23272,6 +23377,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -23677,6 +23784,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -23847,6 +23955,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -24421,6 +24531,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -24504,6 +24615,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -24562,7 +24674,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -24716,6 +24828,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -24903,6 +25016,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -25308,6 +25423,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -25478,6 +25594,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -26052,6 +26170,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -26135,6 +26254,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -26193,7 +26313,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -26347,6 +26467,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -26534,6 +26655,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -26939,6 +27062,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -27109,6 +27233,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -27683,6 +27809,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -27766,6 +27893,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -27824,7 +27952,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -27978,6 +28106,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -28165,6 +28294,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -28570,6 +28701,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -28740,6 +28872,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -29314,6 +29448,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -29397,6 +29532,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -29455,7 +29591,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -29609,6 +29745,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -29796,6 +29933,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -30201,6 +30340,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -30371,6 +30511,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -30945,6 +31087,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -31028,6 +31171,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -31086,7 +31230,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -31240,6 +31384,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -31427,6 +31572,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -31832,6 +31979,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -32002,6 +32150,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -32576,6 +32726,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -32659,6 +32810,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -32717,7 +32869,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -32871,6 +33023,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -33058,6 +33211,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -33463,6 +33618,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -33633,6 +33789,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -34207,6 +34365,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -34290,6 +34449,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -34348,7 +34508,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -34502,6 +34662,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -34689,6 +34850,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -35094,6 +35257,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -35264,6 +35428,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -35838,6 +36004,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -35921,6 +36088,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -35979,7 +36147,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -36133,6 +36301,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -36320,6 +36489,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -36725,6 +36896,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -36895,6 +37067,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -37469,6 +37643,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -37552,6 +37727,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -37610,7 +37786,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -37764,6 +37940,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -37951,6 +38128,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -38356,6 +38535,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -38526,6 +38706,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -39100,6 +39282,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -39183,6 +39366,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -39241,7 +39425,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -39505,6 +39689,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -39692,6 +39877,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -40097,6 +40284,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -40267,6 +40455,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -40841,6 +41031,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -40924,6 +41115,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -40982,7 +41174,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -41223,6 +41415,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -41410,6 +41603,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -41815,6 +42010,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -41985,6 +42181,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -42559,6 +42757,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -42642,6 +42841,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -42700,7 +42900,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -42893,6 +43093,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -43080,6 +43281,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -43485,6 +43688,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -43655,6 +43859,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -44229,6 +44435,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -44312,6 +44519,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -44370,7 +44578,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -44524,6 +44732,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -44711,6 +44920,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -45116,6 +45327,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -45286,6 +45498,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -45860,6 +46074,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -45943,6 +46158,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -46001,7 +46217,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -46155,6 +46371,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -46342,6 +46559,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -46747,6 +46966,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -46917,6 +47137,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -47491,6 +47713,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -47574,6 +47797,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -47632,7 +47856,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -47786,6 +48010,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -47973,6 +48198,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -48378,6 +48605,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -48548,6 +48776,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -49122,6 +49352,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -49205,6 +49436,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -49263,7 +49495,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -49417,6 +49649,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -49604,6 +49837,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -50009,6 +50244,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -50179,6 +50415,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -50753,6 +50991,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -50836,6 +51075,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -50894,7 +51134,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -51048,6 +51288,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -51235,6 +51476,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -51640,6 +51883,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -51810,6 +52054,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -52384,6 +52630,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -52467,6 +52714,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -52525,7 +52773,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -52679,6 +52927,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -52866,6 +53115,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -53271,6 +53522,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -53441,6 +53693,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -54015,6 +54269,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -54098,6 +54353,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -54156,7 +54412,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -54310,6 +54566,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -54497,6 +54754,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -54902,6 +55161,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -55072,6 +55332,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -55646,6 +55908,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -55729,6 +55992,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -55787,7 +56051,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -55941,6 +56205,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -56128,6 +56393,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -56533,6 +56800,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -56703,6 +56971,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -57277,6 +57547,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -57360,6 +57631,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -57418,7 +57690,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -57572,6 +57844,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -57759,6 +58032,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -58164,6 +58439,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -58334,6 +58610,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -58908,6 +59186,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -58991,6 +59270,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -59049,7 +59329,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -59203,6 +59483,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -59390,6 +59671,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -59795,6 +60078,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -59965,6 +60249,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -60539,6 +60825,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -60622,6 +60909,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -60680,7 +60968,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -60834,6 +61122,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -61021,6 +61310,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -61426,6 +61717,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -61596,6 +61888,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -62170,6 +62464,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -62253,6 +62548,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -62311,7 +62607,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -62465,6 +62761,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -62652,6 +62949,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -63057,6 +63356,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -63227,6 +63527,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -63801,6 +64103,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -63884,6 +64187,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -63942,7 +64246,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -64096,6 +64400,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -64283,6 +64588,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -64688,6 +64995,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -64858,6 +65166,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -65432,6 +65742,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -65515,6 +65826,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -65573,7 +65885,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -65727,6 +66039,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -65914,6 +66227,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -66319,6 +66634,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -66489,6 +66805,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -67063,6 +67381,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -67146,6 +67465,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -67204,7 +67524,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -67358,6 +67678,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -67545,6 +67866,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -67950,6 +68273,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -68120,6 +68444,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -68694,6 +69020,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -68777,6 +69104,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -68835,7 +69163,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -68989,6 +69317,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -69176,6 +69505,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -69581,6 +69912,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -69751,6 +70083,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -70325,6 +70659,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -70408,6 +70743,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -70466,7 +70802,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -70620,6 +70956,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -70807,6 +71144,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -71212,6 +71551,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -71382,6 +71722,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -71956,6 +72298,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -72039,6 +72382,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -72097,7 +72441,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -72251,6 +72595,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -72438,6 +72783,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -72843,6 +73190,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -73013,6 +73361,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -73587,6 +73937,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -73670,6 +74021,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -73728,7 +74080,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -73882,6 +74234,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -74069,6 +74422,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -74474,6 +74829,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -74644,6 +75000,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -75218,6 +75576,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -75301,6 +75660,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -75359,7 +75719,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -75513,6 +75873,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -75700,6 +76061,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -76105,6 +76468,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -76275,6 +76639,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -76849,6 +77215,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -76932,6 +77299,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -76990,7 +77358,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -77144,6 +77512,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -77331,6 +77700,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -77736,6 +78107,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -77906,6 +78278,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -78480,6 +78854,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -78563,6 +78938,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -78621,7 +78997,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -78775,6 +79151,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -78962,6 +79339,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -79367,6 +79746,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -79537,6 +79917,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -80111,6 +80493,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -80194,6 +80577,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -80252,7 +80636,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -80406,6 +80790,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -80593,6 +80978,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -80998,6 +81385,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -81168,6 +81556,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -81742,6 +82132,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -81825,6 +82216,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -81883,7 +82275,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -82037,6 +82429,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -82224,6 +82617,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -82629,6 +83024,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -82799,6 +83195,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -83373,6 +83771,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -83456,6 +83855,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -83514,7 +83914,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -83668,6 +84068,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -83855,6 +84256,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -84260,6 +84663,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -84430,6 +84834,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -85004,6 +85410,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -85087,6 +85494,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -85145,7 +85553,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -85299,6 +85707,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -85486,6 +85895,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -85891,6 +86302,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -86061,6 +86473,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -86635,6 +87049,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -86718,6 +87133,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -86776,7 +87192,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -86930,6 +87346,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -87117,6 +87534,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -87522,6 +87941,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -87692,6 +88112,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -88266,6 +88688,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -88349,6 +88772,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -88407,7 +88831,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -88561,6 +88985,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -88748,6 +89173,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -89153,6 +89580,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -89323,6 +89751,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -89897,6 +90327,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -89980,6 +90411,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -90038,7 +90470,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -90231,6 +90663,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -90418,6 +90851,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -90823,6 +91258,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -90993,6 +91429,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -91567,6 +92005,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -91650,6 +92089,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -91708,7 +92148,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -91862,6 +92302,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -92049,6 +92490,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -92454,6 +92897,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -92624,6 +93068,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -93198,6 +93644,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -93281,6 +93728,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -93339,7 +93787,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -93637,6 +94085,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -93824,6 +94273,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -94229,6 +94680,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -94399,6 +94851,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -94973,6 +95427,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -95056,6 +95511,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -95114,7 +95570,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -95268,6 +95724,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -95455,6 +95912,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -95860,6 +96319,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -96030,6 +96490,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -96604,6 +97066,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -96687,6 +97150,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -96745,7 +97209,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -96899,6 +97363,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -97086,6 +97551,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -97491,6 +97958,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -97661,6 +98129,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -98235,6 +98705,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -98318,6 +98789,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -98376,7 +98848,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -98530,6 +99002,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -98717,6 +99190,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -99122,6 +99597,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -99292,6 +99768,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -99866,6 +100344,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -99949,6 +100428,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -100007,7 +100487,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": true,
@@ -100161,6 +100641,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -100348,6 +100829,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -100753,6 +101236,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -100923,6 +101407,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -101497,6 +101983,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -101580,6 +102067,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -101638,7 +102126,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -101792,6 +102280,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -101979,6 +102468,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -102384,6 +102875,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -102554,6 +103046,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -103128,6 +103622,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -103211,6 +103706,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -103269,7 +103765,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -103423,6 +103919,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContext",
@@ -103610,6 +104107,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -104015,6 +104514,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -104185,6 +104685,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -104759,6 +105261,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -104842,6 +105345,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -104900,7 +105404,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 876
+   "arquivos_puxados": 880
   },
   {
    "protegida": false,
@@ -105054,6 +105558,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useContentShortcuts",
@@ -105242,6 +105747,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -105647,6 +106154,7 @@
     "useCompleteQuest",
     "useCompleteTaskScore",
     "useCompletionTrend",
+    "useConcluirTarefaExterna",
     "useConfirm",
     "useContadoresAdmin",
     "useCreateAuction",
@@ -105817,6 +106325,8 @@
     "useMemoryPairs",
     "useMentorshipCandidates",
     "useMentorshipMissions",
+    "useMinhasTarefasDoKit",
+    "useMinhasTarefasExternas",
     "useMinimoVisivel",
     "useMissionsForAdmin",
     "useModuleProgress",
@@ -106391,6 +106901,7 @@
     "log_ip_access",
     "log_runbook_step",
     "mark_mentorship_mission_part",
+    "minhas_tarefas_externas",
     "my_active_power_up",
     "open_card_pack",
     "open_mission_progress",
@@ -106474,6 +106985,7 @@
     "push-public-key",
     "reward-approval-review",
     "send-campaign-push",
+    "tarefa-eventos",
     "trail-recommendations",
     "webhook-ping",
     "zapp-mensagens"
@@ -106532,7 +107044,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 882
+   "arquivos_puxados": 886
   },
   {
    "protegida": false,
