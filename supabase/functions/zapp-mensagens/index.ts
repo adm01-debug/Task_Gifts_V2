@@ -1,4 +1,4 @@
-/**
+﻿/**
  * zapp-mensagens - toda mensagem para colaborador da Promo Brindes sai daqui.
  *
  * Regra de negocio (dono, 14/12/2026): mensagens aos colaboradores - contato
@@ -48,7 +48,7 @@ const ZAPP_PROJETO = "promo_gifts";
 /**
  * Projeto do Zapp usado no envio. Sai no momento da chamada, nao no import: com
  * `ZAPP_PROJETO` fixo, um projeto novo no Zapp so era alcancado redeployando a
- * edge — e a credencial por sistema (`external_project_keys`) esta amarrada ao
+ * edge â€” e a credencial por sistema (`external_project_keys`) esta amarrada ao
  * slug do projeto, entao slug errado volta 401 mesmo com a chave certa.
  */
 function projetoConfigurado(): string {
@@ -76,6 +76,19 @@ const JANELA_DAS_NOTIFICACOES_HORAS = 24 * 7;
  * erro se repetia sem o administrador conseguir corrigir a causa.
  */
 const INTERVALO_REPETICAO_MINUTOS = 60;
+/**
+ * Depois de quantas tentativas que sairam do servidor o aviso para de voltar.
+ * Sem isso, o mesmo `falhou` reaparecia a cada hora pelo resto da janela: tres
+ * avisos antigos de `ti@promobrindes.com.br` (30/11 a 08/12) ocupavam o lote
+ * inteiro a cada rodada e nenhum aviso novo passava.
+ */
+const TENTATIVAS_ANTES_DE_ESGOTAR = 3;
+/**
+ * Quantos avisos em `falhou` o mesmo destinatario pode acumular antes do
+ * excedente ser encerrado sem nova tentativa. Tres cobrem o que ele perdeu e
+ * nao deixam um destinatario quebrado monopolizar a fila.
+ */
+const AVISOS_POR_DESTINATARIO = 3;
 
 export interface Perfil {
   /** `profiles.id` E' o id do usuario do Supabase Auth (FK para `auth.users`). */
@@ -1125,12 +1138,13 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       // volta), a proxima rodada do cron entrega - antes, a primeira tentativa
       // virava uma linha e o aviso nunca mais era tentado.
       const { data: jaEnviadas } = await client.from("zapp_mensagens")
-        .select("notificacao_id, status, saiu_do_servidor, created_at, updated_at")
+        .select("notificacao_id, status, saiu_do_servidor, destino, created_at, updated_at")
         .in("notificacao_id", ids);
       const linhas = (jaEnviadas ?? []) as {
         notificacao_id: string | null;
         status: string;
         saiu_do_servidor?: boolean | null;
+        destino?: string | null;
         created_at: string | null;
         updated_at?: string | null;
       }[];
@@ -1173,7 +1187,27 @@ export function criarRepositorio(entrada: unknown): Repositorio {
       const pendentes = recentes.filter((n) => !enviadas.has(n.id));
       const novas = pendentes.filter((n) => !jaTentadas.has(n.id));
       const repetidas = pendentes.filter((n) => repetivel.has(n.id));
-      return [...novas, ...repetidas].slice(0, limite);
+      // Destinatario quebrado nao ocupa o lote para sempre: tres avisos com o
+      // mesmo `destino` em `falhou` e o que ele precisa saber; do quarto em
+      // diante nao ha cadastro novo que justifique (a tabela e' append-only por
+      // `notificacao_id`, entao cada aviso tem no maximo uma linha).
+      const porDestino = new Map<string, number>();
+      for (const linha of linhas) {
+        const chave = linha.notificacao_id === null ? null : (linha.destino ?? "").trim().toLowerCase();
+        if (!chave || linha.status === "enviado") continue;
+        porDestino.set(chave, (porDestino.get(chave) ?? 0) + 1);
+      }
+      const excedentes = new Set<string>();
+      for (const linha of linhas) {
+        if (linha.notificacao_id === null || linha.status !== "falhou" || linha.saiu_do_servidor === false) continue;
+        const chave = (linha.destino ?? "").trim().toLowerCase();
+        if (!chave) continue;
+        const contagem = porDestino.get(chave) ?? 0;
+        porDestino.set(chave, contagem - 1);
+        if (contagem > AVISOS_POR_DESTINATARIO) excedentes.add(linha.notificacao_id);
+      }
+      const cabe = (notificacao: NotificacaoPendente) => !excedentes.has(notificacao.id);
+      return [...novas.filter(cabe), ...repetidas.filter(cabe)].slice(0, limite);
     },
     async tentativasRecentes(ids, minutos) {
       if (ids.length === 0) return [];
@@ -1298,8 +1332,8 @@ function statusHttp(resultado: ResultadoEnvio): number {
 /**
  * O cron envia `x-internal-secret` = `_internal.dispatch_config.cron_secret`
  * (20261224110000_cron_internal_jobs_drift.sql). `guardInternalRequest` de
- * `_shared/security.ts` NAO aceita essa chave — ele so valida service role /
- * INTERNAL_FUNCTION_SECRET / CRON_SECRET — entao o job levaria 401.
+ * `_shared/security.ts` NAO aceita essa chave â€” ele so valida service role /
+ * INTERNAL_FUNCTION_SECRET / CRON_SECRET â€” entao o job levaria 401.
  * Comparacao em tempo constante, percorrendo todos os segredos aceitos.
  */
 export function verificarSecretInterno(req: Request): boolean {

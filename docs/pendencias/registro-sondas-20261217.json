@@ -1,0 +1,10 @@
+{
+    "removidas_em":  "2026-12-17",
+    "registros":  [
+                      "probe motivo 941 | destino=5511990001001 | nome=Ana Silva Santos | canal=contato | criado=2026-12-17 01:04:03.677599+00 | erro=Zapp respondeu 400. {\"ok\":false,\"request_id\":\"7074aadc-1891-4be3-8df3-14673d56b933\",\"project\":\"promo_gifts\",\"audience\":\"collaborator\",\"delivered\":0,\"failed\":1,\"duplicate\":0,\"results\":[{\"ref\":\"b3fc82c4-94cb-4a9b-b593-85ff\n",
+                      "probe motivo 942 | destino=5511990001009 | nome=Beatriz Silva Cardoso | canal=contato | criado=2026-12-17 01:14:55.298339+00 | erro=Zapp respondeu 400. {\"ok\":false,\"request_id\":\"b9fa7273-a623-46be-8c76-7f01edd9216d\",\"project\":\"promo_gifts\",\"audience\":\"collaborator\",\"delivered\":0,\"failed\":1,\"duplicate\":0,\"results\":[{\"ref\":\"387b312d-c0a0-4606-870f-f98a\n",
+                      "piloto Financeiro | destino=120363040012621461@g.us | nome=Piloto - Financeiro (teste) | canal=grupo | criado=2026-12-17 01:19:57.136805+00 | erro=Zapp respondeu 400. {\"ok\":false,\"request_id\":\"837eba73-5a52-4717-9b6a-ceee9714d145\",\"project\":\"promo_gifts\",\"audience\":\"group\",\"delivered\":0,\"failed\":1,\"duplicate\":0,\"results\":[{\"ref\":\"piloto-financeiro\",\"status\":\"failed\n"
+                  ],
+    "proposito":  "Sondas manuais de teste (probe motivo 941, probe motivo 942, piloto Financeiro) registradas enquanto se investigava o motivo das recusas do Zapp. Preservadas aqui antes da remocao em 2026-12-17, conforme a regra de zero perda. Nenhuma esta ligada a public.notifications (medido: 0 vinculos), entao nao entram na conta do aviso de pendentes.",
+    "origem":  "public.zapp_mensagens"
+}
