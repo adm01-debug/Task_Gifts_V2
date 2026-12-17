@@ -303,6 +303,43 @@ arquivos porque essas linhas ja foram resolvidas de forma posterior.
 `docs/contexto/**` (indice/grafo gerados por ferramenta). Regenera a qualquer momento a partir da
 `main`; nunca deve ser mergeado.
 
+**Conferencia byte a byte das branches que sobraram (2026-12-17).** `git branch -r --no-merged origin/main`
+devolve tres nomes fora de `origin-arquivo/**` e `prchk/*`, e todos estao resolvidos:
+
+- `origin/dependabot/bun/dependencies-6157b3661d` — **integral na `main`**. O `git diff` parece grande
+  porque compara com o commit em que a branch nasceu, mas `git hash-object` de `package.json` e `bun.lock`
+  na branch e na `main` devolve o **mesmo blob** (`f9156003…` e `7809b659…`). Os 37 bumps entraram pela
+  PR #918 (`1a897a8e chore(deps): bump 37 dependencias em minor/patch`).
+- `origin/copilot/chore-arquivo-trabalho-parcial-261214-1953` — e material de auditoria, nao feature: tudo
+  dentro de `_arquivo-agentes/2026-12-15/task-zappmsg/`. Dos 7 arquivos arquivados, `_shared/zapp-mensagens.ts`
+  e `_shared/zapp-mensagens_test.ts` sao **identicos** aos da `main`; `MensagensColaboradores.tsx`,
+  `zappMensagensService.ts`, `index.ts` e `index_test.ts` sao versoes anteriores, e **nenhuma funcao ou
+  constante deles falta na `main`** (comparacao de nomes): as diferencas sao a evolucao posterior
+  (#937, #941, #942, #943, mais os blocos de e-mail e grupo do departamento).
+- `origin/contexto` — 1122 arquivos, 1121 deles `docs/contexto/**` + `README.md` gerados; o unico outro
+  arquivo, `vercel.json`, e um **stub de 1 linha** (`{}`), nao a configuracao de producao da `main`.
+
+## Varredura de orfaos por importador, refeita com grep de nome (2026-12-17)
+
+As varreduras anteriores procuravam o caminho (`@/components/X`) e por isso davam falso orfao quando o
+modulo era reexportado por um `index.ts` de pasta. Refiz pelo **nome do modulo**, com segunda passada no
+identificador exportado:
+
+| Tipo | Arquivos | Sem referencia |
+| --- | --- | --- |
+| `src/services/**` | 115 nomes | 0 (os 3 "orfaos" eram `behavioralBadges/{index,badges,types}`, reexportados por `behavioralBadgesService.ts` e usados por `useBehavioralBadges` -> `BehavioralBadgesWidget` -> `pages/Achievements.tsx:192`) |
+| `src/hooks/**` | 158 nomes | 0 (`use-mobile` importado em `App.tsx:25`; `useAdminUsers.utils` em `useAdminUsers.ts:3`) |
+| `src/components/**` | 482 nomes | 0 |
+| `src/pages/**` | 92 nomes | 0 (`SalesCampaigns` carregada por string em `App.tsx:139`; rota `/campanhas` em `App.tsx:352`) |
+
+**Nenhum componente, hook, servico ou pagina ficou escrito e nao ligado.**
+## Sondas de teste removidas de `zapp_mensagens` (2026-12-17)
+
+Tres registros criados durante a investigacao do motivo das recusas do Zapp (`probe motivo 941`,
+`probe motivo 942`, `piloto Financeiro (teste)` em grupo `.g.us`) inflavam a contagem de `falhou` do aviso.
+Medido antes de apagar: **nenhum** tinha `notificacao_id`, entao nao alimentavam a fila do aviso. O conteudo
+foi preservado em [`registro-sondas-20261217.json`](./registro-sondas-20261217.json) antes do `delete`.
+
 ## `src/utils/formatters.ts`: importador real criado (2026-12-16)
 
 O arquivo existia na `main` com 0 importadores. Nao e trabalho de agente perdido — e um utilitario
