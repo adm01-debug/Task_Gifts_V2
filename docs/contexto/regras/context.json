@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "8327b5191fece603e56d90c3f695339140dab865",
+  "sha": "82ac75f47f46b34535a4db29363b8bef32ddf309",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-16 23:39 UTC",
+  "generated_at": "2026-12-17 00:32 UTC",
   "files_total": 2413,
   "code_files": 2270,
   "code_lines": 386748
@@ -214075,10 +214075,19 @@
   }
  },
  "git": {
-  "sha": "8327b5191fece603e56d90c3f695339140dab865",
+  "sha": "82ac75f47f46b34535a4db29363b8bef32ddf309",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "82ac75f",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(desafios): registra a causa real do premio que nao creditava (#939)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "8327b51",
     "date": "2026-12-16",
@@ -214425,15 +214434,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "06ff277",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(ci): tabelas do Zapp aplicadas saem da lista de pendentes (#909)",
-    "files": [
-     "scripts/db-audit/migration-pendentes.json"
-    ]
    }
   ],
   "hot_files": [
@@ -214446,15 +214446,15 @@
     13
    ],
    [
-    "scripts/db-audit/migration-pendentes.json",
-    6
-   ],
-   [
     "src/components/admin/MensagensColaboradores.tsx",
     5
    ],
    [
     "src/services/zappMensagensService.ts",
+    5
+   ],
+   [
+    "scripts/db-audit/migration-pendentes.json",
     5
    ],
    [
@@ -214490,6 +214490,10 @@
     2
    ],
    [
+    "docs/pendencias/_ordem.md",
+    1
+   ],
+   [
     "supabase/migrations/20261300400000_premio_do_desafio_credita_pelo_evento.sql",
     1
    ],
@@ -214511,10 +214515,6 @@
    ],
    [
     "supabase/migrations/20261299000000_timeout_declarado_dos_jobs_internos.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261298000000_cron_do_aviso_com_timeout_declarado.sql",
     1
    ]
   ]

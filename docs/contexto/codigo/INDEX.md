@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8327b5191fece603e56d90c3f695339140dab865` (2026-12-16T20:29:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `82ac75f47f46b34535a4db29363b8bef32ddf309` (2026-12-16T20:53:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -312,15 +312,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15665 nós · 40797 arestas · 1148 comunidades · grafo do commit `8327b519`
-- comunidades maiores: lucide-react (363), button.tsx (274), vitest (227), CardContent (227), client.ts (165), Mentoria.tsx (155), AdminPanel.tsx (136), react (135), cn (123), App.tsx (112), contracts/index.ts (109), @testing-library/react (108)
+- 15666 nós · 40798 arestas · 1139 comunidades · grafo do commit `82ac75f4`
+- comunidades maiores: lucide-react (387), button.tsx (317), badge.tsx (267), vitest (203), react (197), Mentoria.tsx (147), @testing-library/react (130), AdminPanel.tsx (114), NotificationCenter.tsx (112), react-router-dom (109), contracts/index.ts (107), App.tsx (106)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (66)
 - docs/estado/03-hooks-services-lib.md (50)
-- docs/pendencias/_ordem.md (32)
+- docs/pendencias/_ordem.md (33)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (21)
 - scripts/db-audit/migration-pendentes.json (16)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `82ac75f` docs(desafios): registra a causa real do premio que nao creditava (#939)
 - 2026-12-16 `8327b51` fix(economia): premio do desafio semanal volta a creditar (#938)
 - 2026-12-16 `eb60dfd` fix(aviso): aviso sem destinatario para de voltar em toda rodada (#937)
 - 2026-12-16 `24ceffb` fix(aviso): linha reaproveitada nao trava o aviso para sempre (#936)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `d0edb4f` fix(aviso): tira da fila o usuario apagado e usa o telefone da notificacao (#928)
 - 2026-12-15 `3e6ae68` chore(ci): lista de pendentes reflete as tabelas que ja existem no banco (#927)
 - 2026-12-15 `30362e3` feat(zapp): aviso chega ao colaborador do DP sem conta, cron deixa de morrer em 5 s (#924)
-- 2026-12-15 `7c2cbe2` fix(zapp): entrega do aviso deixa de ficar presa em falha e de usar slug congelado (#925)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

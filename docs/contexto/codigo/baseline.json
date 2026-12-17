@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8327b5191fece603e56d90c3f695339140dab865",
+  "commit": "82ac75f47f46b34535a4db29363b8bef32ddf309",
   "branch": "main",
-  "data_commit": "2026-12-16T20:29:01-03:00",
+  "data_commit": "2026-12-16T20:53:05-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "82ac75f",
+    "data": "2026-12-16",
+    "assunto": "docs(desafios): registra a causa real do premio que nao creditava (#939)"
+   },
    {
     "sha": "8327b51",
     "data": "2026-12-16",
@@ -126,11 +131,6 @@
     "sha": "158b352",
     "data": "2026-12-15",
     "assunto": "fix(zapp): cron enxerga 7 dias e tenta primeiro o aviso nunca tentado (#915)"
-   },
-   {
-    "sha": "73cdd5a",
-    "data": "2026-12-15",
-    "assunto": "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)"
    }
   ],
   "arquivos_mudados_7d": 575,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 98
+    "mudancas": 97
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/test/unit-legado",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/admin/PositionsManager.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/lib/routeChunks.ts",
     "mudancas": 6
    },
    {
     "arquivo": "src/lib/routes.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/AdminPanel.tsx",
     "mudancas": 6
    }
   ],
