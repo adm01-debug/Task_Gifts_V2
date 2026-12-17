@@ -330,10 +330,15 @@ function motivoDoZapp(corpo: string): string | null {
   const linhas = Array.isArray(dados.results) ? dados.results : [];
   for (const linha of linhas) {
     if (!linha || typeof linha !== "object") continue;
-    const codigo = (linha as Record<string, unknown>).error_code;
-    if (typeof codigo === "string" && codigo.trim()) return codigo.trim().slice(0, 160);
+    const item = linha as Record<string, unknown>;
+    for (const chave of ["error_code", "error", "message", "detail"]) {
+      const valor = item[chave];
+      if (typeof valor === "string" && valor.trim()) return valor.trim().slice(0, 160);
+    }
   }
-  return null;
+  // Resposta longa sem nenhuma chave conhecida: uma frase curta ainda aponta o
+  // caminho, e o registro nao guarda o JSON inteiro cortado no meio.
+  return corpo.replace(/\s+/g, " ").trim().slice(0, 160);
 }
 
 /** Status por destinatario devolvido por `external-send-message`. */
