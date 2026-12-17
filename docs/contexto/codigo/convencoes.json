@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)",
    "feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)",
    "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)",
    "fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)",
-   "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)",
-   "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)"
+   "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

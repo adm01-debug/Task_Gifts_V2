@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b6409c5b7b92b42df31eacc5dce5874c1c2fed8` (2026-12-17T01:43:13-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `07e1ec20d7fd3e1bd731b6a9b0195465e6a7d049` (2026-12-17T02:00:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -306,27 +306,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: consume_rate_limit, get_instance_token, resolve_network_policy
 - componentes_orfaos: 4 — ex.: src/components/ui/daily-challenges.tsx, src/components/ui/micro-quest-card.tsx, src/components/ui/toast.tsx
 - componentes_com_nome_duplicado: 4 — ex.: LevelUpCelebration, SkeletonList, StatCard
-- scripts_orfaos: 12 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
+- scripts_orfaos: 10 — ex.: scripts/db-tests/auditoria-lucky-wheel.sql, scripts/db-tests/esquema-auditoria-ator.sql, scripts/db-tests/esquema-auditoria-lucky-wheel.sql
 - env_usadas_nao_declaradas: 4 — ex.: DEV, MODE, NODE_ENV
 - ciclos_de_import: 5
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15708 nós · 40874 arestas · 1136 comunidades · grafo do commit `9b6409c5`
-- comunidades maiores: react (389), lucide-react (328), @testing-library/react (225), vitest (209), cn (200), badge.tsx (183), skeleton.tsx (180), useRBAC (178), framer-motion (166), react-router-dom (147), @tanstack/react-query (147), Shop.tsx (145)
+- 15709 nós · 40875 arestas · 1165 comunidades · grafo do commit `07e1ec20`
+- comunidades maiores: button.tsx (344), card.tsx (287), react (285), cn (256), badge.tsx (236), vitest (202), client.ts (195), useAuth (155), Profile.tsx (130), Mentoria.tsx (124), AccessibilityProvider.tsx (110), NotificationCenter.tsx (108)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), showErrorToast() (src/lib/errorMessages.ts), useDepartments() (src/hooks/useDepartments.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (66)
 - docs/estado/03-hooks-services-lib.md (50)
-- docs/pendencias/_ordem.md (35)
+- docs/pendencias/_ordem.md (36)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (22)
 - supabase/functions/zapp-mensagens/index.ts (17)
 - supabase/functions/zapp-mensagens/index_test.ts (17)
-- scripts/db-audit/migration-pendentes.json (15)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
+- scripts/db-audit/migration-pendentes.json (14)
 - docs/estado/06-integracoes.md (11)
 - docs/estado/05-edge-functions.md (10)
 - docs/estado/08-migrations.md (10)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `07e1ec2` docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)
 - 2026-12-17 `9b6409c` feat(minhas-tarefas): tarefas do kit promo-tarefas na tela, com entrega (#945)
 - 2026-12-17 `b008558` chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)
 - 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `a33fcee` feat(aviso): tela denuncia grupo de trabalho sem ninguem no departamento (#934)
 - 2026-12-16 `c830319` fix(aviso): cron nao repesca o mesmo aviso a cada cinco minutos (#933)
 - 2026-12-16 `a682942` infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)
-- 2026-12-16 `4010c2c` fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

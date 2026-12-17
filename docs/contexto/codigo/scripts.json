@@ -360,7 +360,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/guarda-do-add-coins.sql",
@@ -369,7 +369,7 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "scripts/db-tests/leitura-de-dados-de-usuario.sql",

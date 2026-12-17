@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9b6409c5b7b92b42df31eacc5dce5874c1c2fed8",
+  "sha": "07e1ec20d7fd3e1bd731b6a9b0195465e6a7d049",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 05:01 UTC",
+  "generated_at": "2026-12-17 05:27 UTC",
   "files_total": 2425,
   "code_files": 2281,
   "code_lines": 387569
@@ -214476,10 +214476,19 @@
   }
  },
  "git": {
-  "sha": "9b6409c5b7b92b42df31eacc5dce5874c1c2fed8",
+  "sha": "07e1ec20d7fd3e1bd731b6a9b0195465e6a7d049",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "07e1ec2",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)",
+    "files": [
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "9b6409c",
     "date": "2026-12-17",
@@ -214841,15 +214850,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "2d3dc71",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "docs(zapp): registra o caminho do aviso aos colaboradores e o bloqueio de telefone (#916)",
-    "files": [
-     "docs/zapp-aviso-colaboradores.md"
-    ]
    }
   ],
   "hot_files": [
@@ -214862,6 +214862,10 @@
     13
    ],
    [
+    "docs/pendencias/_ordem.md",
+    5
+   ],
+   [
     "src/components/admin/MensagensColaboradores.tsx",
     5
    ],
@@ -214872,10 +214876,6 @@
    [
     "scripts/db-audit/migration-pendentes.json",
     5
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    4
    ],
    [
     "src/integrations/supabase/types.ts",

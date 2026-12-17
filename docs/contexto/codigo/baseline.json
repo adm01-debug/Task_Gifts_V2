@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b6409c5b7b92b42df31eacc5dce5874c1c2fed8",
+  "commit": "07e1ec20d7fd3e1bd731b6a9b0195465e6a7d049",
   "branch": "main",
-  "data_commit": "2026-12-17T01:43:13-03:00",
+  "data_commit": "2026-12-17T02:00:03-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "07e1ec2",
+    "data": "2026-12-17",
+    "assunto": "docs(pendencias): registra a regra de pontuacao duplicada e o fechamento das funcoes antigas do kit (#946)"
+   },
    {
     "sha": "9b6409c",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "6b6d68f",
     "data": "2026-12-15",
     "assunto": "feat(zapp): aviso sem telefone cai no grupo do departamento (#919)"
-   },
-   {
-    "sha": "87b3852",
-    "data": "2026-12-15",
-    "assunto": "fix(zapp): envia pelo projeto e pela credencial que o Zapp aceita (#922)"
    }
   ],
   "arquivos_mudados_7d": 587,
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -226,11 +226,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "scripts/db-audit/migration-pendentes.json",
-    "mudancas": 15
+    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "mudancas": 14
    },
    {
-    "arquivo": "docs/pendencias/06-orfaos-frontend-etapa-164.md",
+    "arquivo": "scripts/db-audit/migration-pendentes.json",
     "mudancas": 14
    },
    {
@@ -701,8 +701,6 @@
    "scripts/db-tests/esquema-liga-xp.sql",
    "scripts/db-tests/esquema-liga.sql",
    "scripts/db-tests/esquema-ponto-no-servidor.sql",
-   "scripts/db-tests/funcoes-antigas-do-kit.sql",
-   "scripts/db-tests/guarda-do-add-coins.sql",
    "scripts/db-tests/liga-xp-no-servidor.sql",
    "scripts/db-tests/ponto-no-servidor.sql"
   ],
