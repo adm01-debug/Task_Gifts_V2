@@ -961,7 +961,7 @@
    "nome": "zapp-mensagens",
    "entrada": "supabase/functions/zapp-mensagens/index.ts",
    "arquivos": 2,
-   "linhas": 2608,
+   "linhas": 2700,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

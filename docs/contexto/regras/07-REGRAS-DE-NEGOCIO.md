@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `11807d96f4` · branch `main` · 2026-12-17 02:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9024e9f3dd` · branch `main` · 2026-12-17 02:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1334,7 +1334,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `expired` | compara, escreve, filtra | `src/lib/bossHistory.ts`<br>`src/services/bossBattleService.ts`<br>`src/services/certificationsService.ts`<br>`supabase/migrations/20251213164818_77e12a61-a727-4556-b33b-03828d080ab1.sql` |
 | `status` | `expiring_soon` | compara | `src/services/certificationsService.ts` |
 | `status` | `failed` | compara, escreve | `src/components/trails/AICourseBuilderDialog.tsx`<br>`src/lib/pushOutbox.ts`<br>`src/services/campaignImportService.ts`<br>`supabase/functions/ai-course-builder/index.ts`<br>`supabase/functions/push-device-revoked/index.ts`<br>… +5 |
-| `status` | `falhou` | escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
+| `status` | `falhou` | compara, escreve | `supabase/functions/zapp-mensagens/index.ts`<br>`supabase/functions/zapp-mensagens/index_test.ts` |
 | `status` | `finished` | compara, filtra | `src/pages/TournamentsPage.tsx`<br>`src/services/lightningQuizService.ts`<br>`src/services/memoryGameService.ts` |
 | `status` | `fulfilled` | compara | `src/hooks/useAdminUsers.utils.ts` |
 | `status` | `future` | compara, escreve | `src/components/AttendanceCalendar.tsx` |
@@ -3495,7 +3495,7 @@ _nenhum item encontrado_
 | `MINIMO_PARA_KPI` | `5` | `src/services/saudeDaNavegacaoService.ts` |
 | `LIMITE_DO_COMENTARIO` | `280` | `src/services/uxFeedbackService.ts` |
 | `DIAS_DE_ESPERA_ENTRE_PROMPTS` | `14` | `src/services/uxFeedbackService.ts` |
-| … +70 linhas — lista completa em `context.json` | | |
+| … +72 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -4865,4 +4865,4 @@ _nenhum item encontrado_
 | apenas que o payload chegue tipado, íntegro e sem valores impossíveis. | `src/lib/wagerLeaderboard.ts` |
 | * Prêmio líquido máximo de uma pergunta para N participantes. | `src/lib/wagerMonthlyExposure.ts` |
 | * Premissa central: o arquivo gerado aqui DEVE ser reimportável por | `src/lib/wagerScheduleExport.ts` |
-| … +324 linhas — lista completa em `context.json` | |
+| … +325 linhas — lista completa em `context.json` | |

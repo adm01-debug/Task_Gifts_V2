@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `11807d96f4e62fdcf4722f040b8425f7fe003a86` (2026-12-16T22:42:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9024e9f3dd3a3bf53097b3f118b304ddb1544769` (2026-12-16T23:10:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2400 |
 | arquivos_codigo | 1836 |
-| linhas_codigo | 325648 |
+| linhas_codigo | 325740 |
 | rotas | 95 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -312,7 +312,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15670 nós · 40805 arestas · 1149 comunidades · grafo do commit `11807d96`
+- 15670 nós · 40805 arestas · 1149 comunidades · grafo do commit `9024e9f3`
 - comunidades maiores: lucide-react (457), react (360), vitest (260), cn (241), Mentoria.tsx (224), useAuth.tsx (188), ref_node_fs (144), toast (138), react-router-dom (134), Shop.tsx (118), contracts/index.ts (117), ManagerDashboard.tsx (111)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -323,9 +323,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_ordem.md (34)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (21)
-- scripts/db-audit/migration-pendentes.json (16)
-- supabase/functions/zapp-mensagens/index.ts (16)
-- supabase/functions/zapp-mensagens/index_test.ts (16)
+- supabase/functions/zapp-mensagens/index.ts (17)
+- supabase/functions/zapp-mensagens/index_test.ts (17)
+- scripts/db-audit/migration-pendentes.json (15)
 - docs/pendencias/06-orfaos-frontend-etapa-164.md (14)
 - docs/estado/06-integracoes.md (11)
 - docs/estado/05-edge-functions.md (10)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
 - 2026-12-16 `11807d9` fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)
 - 2026-12-16 `c645cde` fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)
 - 2026-12-16 `b938b84` fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `4010c2c` fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)
 - 2026-12-16 `c36344a` chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)
 - 2026-12-16 `258dc11` fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)
-- 2026-12-16 `d446e96` infra(cron): declara teto de 60 s nos cinco jobs internos (#929)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
