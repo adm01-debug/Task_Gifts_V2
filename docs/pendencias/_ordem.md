@@ -694,3 +694,38 @@ Testes de banco em Postgres descartavel: `guarda-do-add-coins.sql` (5 cenarios) 
 Ledger: as migrations `20261300100000` a `20261300400000` existiam em producao mas nao
 estavam declaradas; foram inseridas em `schema_migrations` (399) e
 `_internal.migration_log` (17).
+
+## Auditoria das branches restantes (2026-12-27)
+
+Depois do merge da #946, das 4 branches fora da `main` sobraram duas `origin` vivas. Todas
+foram medidas contra `07e1ec20` com `git cherry`, `diff` de arquivo e conferencia em producao.
+
+| Branch | Commits fora da main | Veredito |
+|---|---|---|
+| `computador_local` | 0 (ja em `b0085588`) | incorporada |
+| `dependabot/bun/dependencies-6157b3661d` | 1, `git cherry` vazio | incorporada pelo grupo de dependencias |
+| `copilot/chore-arquivo-trabalho-parcial-261214-1953` | 2, so `_arquivo-agentes/2026-12-15/task-zappmsg/` | arquivo morto cujo **conteudo vivo esta na main** |
+| `contexto` | 57, todas `chore(contexto): ... [skip ci]` | regerada pelo bot; **mantida** |
+
+O caso que importava era o `_arquivo-agentes/2026-12-15/task-zappmsg` (1930 linhas de outro
+agente: tela de envio de mensagens aos colaboradores pelo Zapp). Conferencia item por item:
+
+- `_shared/zapp-mensagens.ts`: **identico** byte a byte a `supabase/functions/_shared/zapp-mensagens.ts`.
+- `MensagensColaboradores.tsx` (511 linhas arquivadas) e `zappMensagensService.ts` (151):
+  **anteriores** ao que esta na main. A main tem mais, nao menos: novos imports
+  (`Clock`/`Pencil`/`XCircle`/`EmptyState`/`Spinner`), `group_key` no tipo de grupo,
+  `viaGrupo` no resultado do envio e `projeto`/`colaboradores` no diagnostico. As linhas exclusivas do
+  arquivo sao constantes de cor e o fluxo antigo de salvar grupo por `jid`, substituido por `group_key`.
+- `20261292000000_mensagens_zapp_web_v2.sql`: 134 linhas arquivadas vs **142** na main; as diferencas
+  sao comentarios e a constraint `zapp_grupos_trabalho_nome_unico`, trocada por versao mais nova.
+- `tracked.diff` (`AdminTabsList.tsx`, `AdminPanel.tsx`, `config.toml`): todos presentes na main —
+  aba `mensagens` em `AdminTabsList.tsx:32`, `lazy` + `TabsContent value="mensagens"` em
+  `AdminPanel.tsx:77` e `:281`, `[functions.zapp-mensagens]` em `config.toml:33`.
+- Producao: `zapp_mensagens` (RLS on, 2 policies) e `zapp_grupos_trabalho` (RLS on, 4 policies) existem.
+
+Conteudo preservado nas tags `arquivo/20261227/*` enviadas ao GitHub antes de apagar:
+`computador_local` (b0085588), `copilot-chore-arquivo-trabalho-parcial-261214-1953` (43a43f3e),
+`dependabot-bun-dependencies-6157b3661d` (1ae47f28), `contexto` (9f8b92e9, mantida tambem como branch)
+e `correcao-teste-945` (804a6410).
+
+`contexto` **nao foi apagada**: e regerada pelo bot a cada push e apagar nao preserva nada.
