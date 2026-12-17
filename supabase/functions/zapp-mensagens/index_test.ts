@@ -360,6 +360,35 @@ Deno.test("enviarMensagem: 400 do Zapp guarda o motivo da recusa", async () => {
   );
 });
 
+Deno.test("enviarMensagem: recusa por destinatario guarda o error_code de results", async () => {
+  // Medido em 2026-12-17: envio por telefone voltou 400 com o motivo dentro de
+  // `results[0].error_code`; o registro guardava o JSON cru cortado em 200
+  // caracteres e a causa ficava ilegivel.
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({ perfis: [perfilComTelefone], registro });
+  const resultado = await enviarMensagem(
+    depsCom(
+      repo,
+      () => Promise.resolve(
+        new Response(
+          JSON.stringify({
+            ok: false,
+            project: "promo_gifts",
+            delivered: 0,
+            failed: 1,
+            results: [{ ref: "abc", status: "failed", error_code: "telefone_nao_aceito" }],
+          }),
+          { status: 400 },
+        ),
+      ),
+    ),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-1" },
+  );
+  assertEquals(resultado.status, "falhou");
+  assertEquals(resultado.erro?.includes("telefone_nao_aceito"), true);
+  assertEquals(String(registro.atualizacoes[0].patch.erro).includes("telefone_nao_aceito"), true);
+});
+
 Deno.test("enviarMensagem: destinatario recusado pelo Zapp vira falhou com error_code", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });

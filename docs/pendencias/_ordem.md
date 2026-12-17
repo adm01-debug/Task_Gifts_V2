@@ -456,6 +456,29 @@ como o desenho da #922 ja documenta — o token aceito e o `ZAPP_ENVIO_TOKEN`).
 lado do Zapp ou permissao do projeto `promo_gifts` — depende do motivo que a #941
 passar a registrar.
 
+### O motivo da recusa agora sai de `results[0].error_code` (#942)
+
+Prova ao vivo depois da #941 em producao: o envio individual para um colaborador
+sem conta (`sem_conta_id`, telefone `5511990001001`) voltou
+
+```
+status:  falhou            saiu_do_servidor: true
+erro:    Zapp respondeu 400. {"ok":false,"request_id":"...","project":"promo_gifts",
+         "audience":"collaborator","delivered":0,"failed":1,"duplicate":0,
+         "results":[{"ref":"b3fc82c4-94cb-4a9b-b593-85ff
+```
+
+Duas coisas ficaram claras: o Zapp **responde** a recusa por destinatario com
+`{ ok: false, results: [{ status: "failed", error_code }] }` — sem nenhuma chave de
+topo (`error`, `message`...) — e o registro guardava o JSON cru **cortado em 200
+caracteres**, exatamente no meio do `results`. O `error_code` que explica a recusa
+nunca chegava a tabela.
+
+Correcao: `motivoDoZapp` tambem le `results[].error_code`, e o erro passa a ser
+`Zapp respondeu 400. telefone_nao_aceito` (frase curta) em vez do corpo cru. O
+registro dessa prova (`7074aadc-1891-4be3-8df3-14673d56b933`) fica como historico
+do diagnostico.
+
 ## RPCs de servidor sem chamador: inventario (2026-12-14)
 
 Varredura das **128 funcoes de `public` com EXECUTE restrito a `service_role`**
