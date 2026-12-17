@@ -34,7 +34,7 @@
           "connected_cluster": 0,
           "db_connected": false,
           "healthy": true,
-          "node": "realtime@2600:1f1c:c90:ad01:410:ed7:987c:3e53",
+          "node": "realtime@2600:1f1c:c90:ad00:4403:d50b:4e44:4c45",
           "region": "us-west-1",
           "replication_connected": false
         },
@@ -1082,7 +1082,7 @@
           "usename": "authenticator"
         },
         {
-          "n": 1,
+          "n": 2,
           "state": "idle",
           "usename": "pgbouncer"
         },
@@ -1100,6 +1100,11 @@
           "n": 1,
           "state": null,
           "usename": "supabase_admin"
+        },
+        {
+          "n": 1,
+          "state": "idle",
+          "usename": "supabase_storage_admin"
         }
       ],
       "database_bytes": 55389331,
@@ -1153,20 +1158,20 @@
           "total_ms": 435991
         },
         {
-          "calls": 612,
-          "mean_ms": 690.23,
+          "calls": 613,
+          "mean_ms": 689.16,
           "query": "SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE",
           "role": "postgres",
-          "rows": 58273,
-          "total_ms": 422423
+          "rows": 58384,
+          "total_ms": 422453
         },
         {
-          "calls": 620,
-          "mean_ms": 612.34,
+          "calls": 621,
+          "mean_ms": 612.26,
           "query": "SELECT cp.table_schema AS schema, cp.table_name AS \"table\", cp.column_name AS \"column\", cp.grantee, string_agg(cp.privilege_type, $1 ORDER BY cp.privilege_type) AS privileges FROM information_schema.column_privileges cp ",
           "role": "postgres",
-          "rows": 13571,
-          "total_ms": 379648
+          "rows": 13609,
+          "total_ms": 380212
         },
         {
           "calls": 30672,
@@ -1185,12 +1190,12 @@
           "total_ms": 284923
         },
         {
-          "calls": 632,
-          "mean_ms": 415,
+          "calls": 633,
+          "mean_ms": 414.45,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS \"default\", NULLIF(",
           "role": "postgres",
-          "rows": 1701458,
-          "total_ms": 262281
+          "rows": 1704286,
+          "total_ms": 262347
         },
         {
           "calls": 3199,
@@ -1217,12 +1222,12 @@
           "total_ms": 204259
         },
         {
-          "calls": 632,
-          "mean_ms": 317.01,
+          "calls": 633,
+          "mean_ms": 316.73,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "postgres",
-          "rows": 5688,
-          "total_ms": 200350
+          "rows": 5697,
+          "total_ms": 200487
         },
         {
           "calls": 334,
@@ -6180,7 +6185,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_push_outbox_pending",
-        "scans": 8969,
+        "scans": 8970,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -6189,7 +6194,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_push_outbox_status",
-        "scans": 59148,
+        "scans": 59149,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -6216,7 +6221,7 @@
         "is_primary": true,
         "is_unique": true,
         "name": "push_outbox_pkey",
-        "scans": 302860,
+        "scans": 302870,
         "schema": "public",
         "table": "push_outbox"
       },
@@ -8506,13 +8511,13 @@
         "dead_rows": 12,
         "est_rows": 158,
         "heap_bytes": 122880,
-        "idx_scan": 371315,
+        "idx_scan": 371327,
         "index_bytes": 114688,
         "last_autoanalyze": "2026-12-13T11:10:56.881687+00:00",
         "last_autovacuum": "2026-12-13T11:10:56.835030+00:00",
         "name": "push_outbox",
         "schema": "public",
-        "seq_scan": 69271,
+        "seq_scan": 69273,
         "total_bytes": 278528
       },
       {
@@ -8551,7 +8556,7 @@
         "last_autovacuum": "2026-12-16T20:25:15.793502+00:00",
         "name": "zapp_mensagens",
         "schema": "public",
-        "seq_scan": 611,
+        "seq_scan": 612,
         "total_bytes": 163840
       },
       {
