@@ -189,8 +189,7 @@ export const autoChallengesService = {
        .select("*")
        .eq("user_id", userId)
        .eq("is_active", true)
-       .gte("expires_at", new Date().toISOString());
- 
+       .gte("expires_at", new Date().toISOString()); 
      if (error) {
        logger.apiError("Error fetching challenges", error, "autoChallengesService");
        return [];
@@ -208,7 +207,21 @@ export const autoChallengesService = {
      if (!erroRpc) {
        const resultado = viaRpc as { success: boolean; reason?: string; challenges?: AutoChallenge[] } | null;
        if (resultado?.success && resultado.challenges) return resultado.challenges;
-       if (resultado?.reason === "already_active") return [];
+       // `already_active` e `already_drawn_this_week` significam que o sorteio NAO
+       // criou nada porque ja existia desafio vivo - inclusive os que um gatilho
+       // acabou de criar entre a leitura acima e a RPC. Devolver lista vazia aqui
+       // escondia desafios vivos numa corrida; reler o banco e' a resposta certa
+       // nos dois casos.
+       if (resultado?.success) {
+         const { data: vivos } = await supabase
+           .from("user_challenges")
+           .select("*")
+           .eq("user_id", userId)
+           .eq("is_active", true)
+           .gte("expires_at", new Date().toISOString());
+
+         if (vivos && vivos.length > 0) return vivos as AutoChallenge[];
+       }
      } else {
        logger.apiError("Error creating new challenges", erroRpc, "autoChallengesService");
      }
