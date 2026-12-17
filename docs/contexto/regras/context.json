@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "9024e9f3dd3a3bf53097b3f118b304ddb1544769",
+  "sha": "b0085588f403208214d1c61c486af1d24e07f6ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
-  "generated_at": "2026-12-17 02:34 UTC",
-  "files_total": 2413,
+  "generated_at": "2026-12-17 04:39 UTC",
+  "files_total": 2414,
   "code_files": 2270,
   "code_lines": 386992
  },
@@ -214171,10 +214171,20 @@
   }
  },
  "git": {
-  "sha": "9024e9f3dd3a3bf53097b3f118b304ddb1544769",
+  "sha": "b0085588f403208214d1c61c486af1d24e07f6ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "commits": [
+   {
+    "sha": "b008558",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)",
+    "files": [
+     "docs/pendencias/_ordem.md",
+     "docs/pendencias/registro-sondas-20261217.json"
+    ]
+   },
    {
     "sha": "9024e9f",
     "date": "2026-12-16",
@@ -214523,15 +214533,6 @@
      "supabase/functions/zapp-mensagens/index.ts",
      "supabase/functions/zapp-mensagens/index_test.ts"
     ]
-   },
-   {
-    "sha": "73cdd5a",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(banco): consulta do alcance de cada colaborador no Zapp (#914)",
-    "files": [
-     "scripts/db-audit/consultas.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -214557,7 +214558,7 @@
    ],
    [
     "docs/pendencias/_ordem.md",
-    3
+    4
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -214588,6 +214589,10 @@
     2
    ],
    [
+    "docs/pendencias/registro-sondas-20261217.json",
+    1
+   ],
+   [
     "src/services/autoChallengesService.ts",
     1
    ],
@@ -214609,10 +214614,6 @@
    ],
    [
     "supabase/migrations/20261300100000_ledger_das_aplicacoes_manuais.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261300000000_funcoes_antigas_do_aviso_fechadas_para_anon.sql",
     1
    ]
   ]

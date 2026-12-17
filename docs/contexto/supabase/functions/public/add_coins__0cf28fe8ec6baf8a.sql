@@ -7,7 +7,8 @@ AS $function$
 begin
   IF auth.uid() IS DISTINCT FROM p_user_id
      AND p_kind NOT IN ('kudos', 'weekly', 'challenge') THEN
-    RAISE EXCEPTION 'add_coins so credita na propria economia';
+    RAISE EXCEPTION 'add_coins so credita na propria economia'
+      USING HINT = 'use o evento de kudos para o remetente creditar terceiro';
   END IF;
 
   RETURN QUERY

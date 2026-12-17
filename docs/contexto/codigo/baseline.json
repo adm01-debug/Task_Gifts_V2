@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9024e9f3dd3a3bf53097b3f118b304ddb1544769",
+  "commit": "b0085588f403208214d1c61c486af1d24e07f6ac",
   "branch": "main",
-  "data_commit": "2026-12-16T23:10:21-03:00",
+  "data_commit": "2026-12-17T00:26:41-03:00",
   "remote": "https://github.com/adm01-debug/Task_Gifts_V2",
   "ultimos_commits": [
+   {
+    "sha": "b008558",
+    "data": "2026-12-17",
+    "assunto": "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)"
+   },
    {
     "sha": "9024e9f",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "f1a6ab6",
     "data": "2026-12-15",
     "assunto": "fix(zapp): porta de envio dentro do projeto para o aviso nao depender da linha de base do Zapp (#920)"
-   },
-   {
-    "sha": "65c3041",
-    "data": "2026-12-15",
-    "assunto": "chore(ci): remove da lista de pendentes as tabelas ja aplicadas (#921)"
    }
   ],
-  "arquivos_mudados_7d": 575,
+  "arquivos_mudados_7d": 576,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/pendencias/_ordem.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "supabase/functions/zapp-mensagens",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/estado/09-validacao-e-errata.md",
@@ -310,7 +310,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2400,
+  "arquivos_total": 2401,
   "arquivos_codigo": 1836,
   "linhas_codigo": 325740,
   "rotas": 95,

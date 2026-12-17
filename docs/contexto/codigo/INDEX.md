@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9024e9f3dd3a3bf53097b3f118b304ddb1544769` (2026-12-16T23:10:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0085588f403208214d1c61c486af1d24e07f6ac` (2026-12-17T00:26:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1804), SQL (428), Markdown (82), JavaScript (28), JSON (17), YAML (9), Shell (6), Python (5)
+- linguagens: TypeScript (1804), SQL (428), Markdown (82), JavaScript (28), JSON (18), YAML (9), Shell (6), Python (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2400 |
+| arquivos_total | 2401 |
 | arquivos_codigo | 1836 |
 | linhas_codigo | 325740 |
 | rotas | 95 |
@@ -312,15 +312,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15670 nós · 40805 arestas · 1149 comunidades · grafo do commit `9024e9f3`
-- comunidades maiores: lucide-react (457), react (360), vitest (260), cn (241), Mentoria.tsx (224), useAuth.tsx (188), ref_node_fs (144), toast (138), react-router-dom (134), Shop.tsx (118), contracts/index.ts (117), ManagerDashboard.tsx (111)
+- 15672 nós · 40811 arestas · 1115 comunidades · grafo do commit `b0085588`
+- comunidades maiores: lucide-react (380), select.tsx (249), vitest (247), Button (237), @testing-library/react (204), react-router-dom (175), empty-state.tsx (174), client.ts (165), react (150), trackEventos.ts (148), @tanstack/react-query (134), useAuth (129)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useAuth() (src/hooks/useAuth.tsx), useRBAC() (src/hooks/useRBAC.ts), formatNumber() (src/lib/format.ts), useIsMobile() (src/hooks/use-mobile.tsx), q() (scripts/supabase_snapshot/snapshot.py), useDepartments() (src/hooks/useDepartments.ts), showErrorToast() (src/lib/errorMessages.ts), toast (src/components/ui/sonner.tsx), useProfiles() (src/hooks/useProfiles.ts), useSEO() (src/hooks/useSEO.ts), useFormTelemetry() (src/hooks/useFormTelemetry.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/estado/02-componentes.md (66)
 - docs/estado/03-hooks-services-lib.md (50)
-- docs/pendencias/_ordem.md (34)
+- docs/pendencias/_ordem.md (35)
 - docs/estado/09-validacao-e-errata.md (26)
 - src/integrations/supabase/types.ts (21)
 - supabase/functions/zapp-mensagens/index.ts (17)
@@ -407,6 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `b008558` chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)
 - 2026-12-16 `9024e9f` fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)
 - 2026-12-16 `11807d9` fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)
 - 2026-12-16 `c645cde` fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)
@@ -421,7 +422,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-16 `a682942` infra(banco): ledger das migrations aplicadas a mao vira objeto declarado (#932)
 - 2026-12-16 `4010c2c` fix(banco): fecha para anon as duas funcoes do aviso que nasceram abertas (#931)
 - 2026-12-16 `c36344a` chore(ci): lista de pendentes reflete colaboradores_sem_conta ja no banco (#930)
-- 2026-12-16 `258dc11` fix(zapp): aviso sem registro não é enviado e migration nasce sem pessoas (#926)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

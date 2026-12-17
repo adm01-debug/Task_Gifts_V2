@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 04:25 UTC
+
+- **functions** alterado (3): `public.add_coins(p_user_id uuid, p_kind text, p_source_id text)`, `public.complete_external_task(p_external_system text, p_external_id text, p_status text, p_metadata jsonb)`, `public.process_external_task(p_external_task_id uuid)`
+
 ## 2026-12-17 02:34 UTC
 
 - **edge functions** alterado (1): `zapp-mensagens`

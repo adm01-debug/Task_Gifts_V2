@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(pendencias): auditoria das branches restantes e limpeza das sondas de teste (#944)",
    "fix(aviso): destinatario quebrado para de ocupar o lote do cron (#943)",
    "fix(aviso): motivo da recusa do Zapp sai de results[].error_code (#942)",
    "fix(aviso): recusa do Zapp no cadastro guarda o motivo, nao so o HTTP (#941)",
-   "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)",
-   "docs(desafios): registra a causa real do premio que nao creditava (#939)"
+   "fix(desafios): tela nao fica vazia quando ja existe desafio vivo (#940)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

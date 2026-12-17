@@ -56256,7 +56256,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ea936cbc5823948a",
+        "definition_sha": "018390bec489187a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59053,13 +59053,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Codigo morto da primeira versao do kit promo-tarefas. Pagava profiles.xp/coins direto, sem ledger e sem trava de reentrega. Sem grant desde 20261299000000; a entrega viva vai pelo evento tarefa-eventos -> aplicar_evento_tarefa.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "91c4c4fcc791b004",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -65589,13 +65589,13 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Codigo morto da primeira versao do kit promo-tarefas. Criava linha duplicada em task_scores para a mesma tarefa. Sem grant desde 20261299000000; use o evento tarefa-eventos.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "0bf9c7e150aca39a",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
