@@ -661,3 +661,36 @@ As 16 branches `claude/*` sem PR aberta foram medidas contra a main `8b974c99` p
 reverse-apply do patch e leitura de arquivo: **15 eram copia do que ja esta na main** e 1
 (`chore-2fa-pendencia-declarada`) era declaracao de pendencia vencida. Conteudo preservado em tags
 `arquivo/261215/*` antes de apagar as 16. Tabela completa em `11-auditoria-branches-remotas.md`.
+
+## Regra de pontuacao duplicada e funcoes antigas do kit (2026-12-27)
+
+Auditoria de todas as SECURITY DEFINER que escrevem em `profiles` achou **duas regras de
+pontuacao** vivas para o mesmo trabalho. A boa e a nova; a antiga era forjavel.
+
+- `add_coins(uuid, text, text)` era executavel por `authenticated` e creditava em
+  **qualquer** `p_user_id`. Ou seja: um usuario logado aumentava as moedas de qualquer outro,
+  e o teto diario do `economy_grants` era contornavel porque o credito nao passava pelo
+  ledger. Todas as `RPC` que ja fazem o certo (`economy_credit`, `spend_coins`,
+  `increment_user_xp_coins`, `settle_auction`, `settle_tournament_rewards`) sao
+  `service_role`-only. A guarda aplicada em `20261300500000_guarda_do_add_coins.sql` e a
+  mesma da `add_xp` (`20261300400000`, l.219-255): so credita quando
+  `auth.uid() = p_user_id`, com excecao dos kinds `kudos`/`weekly`/`challenge` (que sao
+  creditos sociais e de ranking). Grants mantidos, porque o front chama legalmente com o proprio
+  `user.id` (`useProfiles.ts:122`, `useAutoChallenges.ts:38`, `missionsService.ts:247`).
+- `complete_external_task` e `process_external_task` eram a **segunda** regra do kit
+  `promo-tarefas`: faziam `UPDATE profiles SET xp = ..., coins = ...` direto, sem ledger,
+  sem trava de reentrega (chamar duas vezes creditava duas vezes) e `process_external_task`
+  inseria linha duplicada em `task_scores`. A regra que vale e
+  `aplicar_evento_tarefa` + `minhas_tarefas_externas` + `economy_credit`, que ja esta na
+  main e na tela. As duas antigas ficaram **sem grant para ninguem** (`20261300600000`) e com
+  `COMMENT` explicando que sao codigo morto. **Nada foi apagado.**
+
+Verificado em producao depois de aplicar: `add_coins` com guarda = sim, grants
+`authenticated, postgres, service_role`; `complete_external_task` e `process_external_task`
+executaveis por `service_role` = false; `add_xp` e `aplicar_evento_tarefa` seguem `true`.
+Testes de banco em Postgres descartavel: `guarda-do-add-coins.sql` (5 cenarios) e
+`funcoes-antigas-do-kit.sql`, ambos verdes.
+
+Ledger: as migrations `20261300100000` a `20261300400000` existiam em producao mas nao
+estavam declaradas; foram inseridas em `schema_migrations` (399) e
+`_internal.migration_log` (17).
