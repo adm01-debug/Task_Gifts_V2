@@ -416,6 +416,46 @@ Corrigido nesta rodada com a insercao da versao.
 devolve `reason === "already_active"` o service retorna `[]`, o que pode esconder
 desafios vivos numa corrida com o trigger. Janela estreita; fora do escopo deste fix.
 
+**Fechado na #940 (2026-12-17):** o service passou a reler `user_challenges`
+(`is_active` + `expires_at >= agora`) sempre que a RPC responde com sucesso e nao traz
+`challenges`, o que cobre as duas respostas sem lista (`already_active` e
+`already_drawn_this_week`). O teste novo **falha no `main`** e passa com a correcao;
+a suite completa tem os mesmos 6 arquivos / 17 testes falhando antes e depois
+(Sentry e `movimentoReduzido`, todos com `fetch failed` de rede).
+
+### O canal do Zapp: o aviso individual por e-mail nunca entrega (#941)
+
+Medido em producao em 2026-12-17 (`notifications` dos ultimos 7 dias: 12 avisos):
+4 sairam por **grupo** (`120363040012621461@g.us`), 1 ficou `sem_destino` (aviso
+orfao) e **6 ficaram em `falhou`** — todos com o mesmo destino: e-mail
+(`adm01@promobrindes.com.br`, `jogador1..4@torneio.local`,
+`e2e.happypath@taskgifts.internal`).
+
+Reproduzido ao vivo, com envio real para usuario existente:
+
+```
+destino: adm01@promobrindes.com.br
+status:  falhou            saiu_do_servidor: false
+erro:    Zapp nao cadastrou o colaborador (HTTP 400).
+```
+
+O `external-send-message` recusa o `upsert_collaborator` com **400**, e o codigo
+descartava o corpo da recusa — o motivo real nao ficava registrado em lugar nenhum.
+A #941 passa a gravar `HTTP <status>: <motivo>`; sem o motivo nao havia como corrigir
+o cadastro que trava o aviso.
+
+**O que ja esta saudavel (nao e bloqueio):** grupo entrega (envio de teste ao
+`Grupo Teste Zapp` voltou `enviado`, `destino=120363040012621461@g.us`); os 12
+colaboradores de `colaboradores_sem_conta` estao ativos, **todos com telefone e
+departamento**; o cron `zapp-mensagens-pendentes-5min` roda a cada 5 min com
+`timeout_milliseconds = 120000` proprio; a porta do Zapp esta autenticada
+(chamada direta a `external-send-message` com o `cron_secret` do banco volta 401,
+como o desenho da #922 ja documenta — o token aceito e o `ZAPP_ENVIO_TOKEN`).
+
+**Nao verificado:** se o 400 do `upsert_collaborator` e cadastro incompleto do
+lado do Zapp ou permissao do projeto `promo_gifts` — depende do motivo que a #941
+passar a registrar.
+
 ## RPCs de servidor sem chamador: inventario (2026-12-14)
 
 Varredura das **128 funcoes de `public` com EXECUTE restrito a `service_role`**

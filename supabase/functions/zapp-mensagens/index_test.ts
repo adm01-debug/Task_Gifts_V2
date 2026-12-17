@@ -238,6 +238,47 @@ Deno.test("enviarMensagem: sem telefone cadastra o e-mail no Zapp antes de envia
   assertEquals(corpo.recipients, [{ email: "carla@promo.test" }]);
 });
 
+Deno.test("enviarMensagem: recusa do Zapp no cadastro guarda o motivo", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({ perfis: [perfilSoEmail], registro });
+  let chamada = 0;
+  const resultado = await enviarMensagem(
+    depsCom(repo, (url, init) => {
+      registro.chamadas.push({ url, init });
+      chamada++;
+      // Primeira chamada e' o `upsert_collaborator`: recusado com motivo.
+      return Promise.resolve(
+        chamada === 1
+          ? new Response(
+            JSON.stringify({ error: "email pertence a outro projeto" }),
+            { status: 400 },
+          )
+          : aceito(),
+      );
+    }),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
+  );
+  assertEquals(resultado.status, "falhou");
+  // So o numero do HTTP nao dizia qual dos varios 400 do Zapp aconteceu.
+  assertEquals(
+    resultado.erro,
+    "Zapp nao cadastrou o colaborador (HTTP 400): email pertence a outro projeto.",
+  );
+  assertEquals(registro.atualizacoes[0].patch.saiu_do_servidor, false);
+  assertEquals(registro.chamadas.length, 1);
+});
+
+Deno.test("enviarMensagem: recusa sem corpo do Zapp continua dizendo so o HTTP", async () => {
+  const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
+  const repo = stubRepo({ perfis: [perfilSoEmail], registro });
+  const resultado = await enviarMensagem(
+    depsCom(repo, () => Promise.resolve(new Response("", { status: 400 }))),
+    { canal: "contato", texto: "Oi", usuarioId: "perfil-3" },
+  );
+  assertEquals(resultado.status, "falhou");
+  assertEquals(resultado.erro, "Zapp nao cadastrou o colaborador (HTTP 400).");
+});
+
 Deno.test("enviarMensagem: sem segredo o token do Zapp cobre a credencial", async () => {
   const registro: Registro = { linhas: [], atualizacoes: [], chamadas: [], gruposGravados: [], descartes: [] };
   const repo = stubRepo({ perfis: [perfilComTelefone], registro });

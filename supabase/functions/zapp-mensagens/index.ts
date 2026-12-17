@@ -292,13 +292,38 @@ function chamarEnvio(
 async function garantirColaboradorNoZapp(
   deps: ZappDeps,
   colaborador: { email: string; nome: string | null },
-): Promise<{ ok: boolean; status: number }> {
+): Promise<{ ok: boolean; status: number; motivo: string | null }> {
   const resposta = await chamarEnvio(deps, {
     action: "upsert_collaborator",
     email: colaborador.email,
     full_name: colaborador.nome,
   });
-  return { ok: resposta.ok, status: resposta.status };
+  if (resposta.ok) return { ok: true, status: resposta.status, motivo: null };
+  // O Zapp diz por que recusou (e-mail de outro projeto, cadastro incompleto,
+  // projeto sem permissao). Gravar so o numero do HTTP deixava "HTTP 400" para
+  // diagnosticar, e a causa real ficava invisivel na tabela.
+  const detalhe = await resposta.text().catch(() => "");
+  return { ok: false, status: resposta.status, motivo: motivoDoZapp(detalhe) };
+}
+
+/**
+ * Reduz a resposta do Zapp a uma frase curta para `zapp_mensagens.erro`. A porta
+ * responde `{ "error": "..." }` (recusa) ou `{ "ok": false, "message": "..." }`;
+ * qualquer outra forma fica sem motivo, e o erro volta a ser so o HTTP.
+ */
+function motivoDoZapp(corpo: string): string | null {
+  if (!corpo.trim()) return null;
+  let dados: Record<string, unknown>;
+  try {
+    dados = JSON.parse(corpo) as Record<string, unknown>;
+  } catch {
+    return corpo.trim().slice(0, 160);
+  }
+  for (const chave of ["error", "message", "motivo", "detail", "error_message"]) {
+    const valor = dados[chave];
+    if (typeof valor === "string" && valor.trim()) return valor.trim().slice(0, 160);
+  }
+  return null;
 }
 
 /** Status por destinatario devolvido por `external-send-message`. */
@@ -597,7 +622,9 @@ export async function enviarMensagem(
       if (!cadastro.ok) {
         const erro = cadastro.status === 401 || cadastro.status === 403
           ? erroDoZapp(cadastro.status)
-          : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status}).`;
+          : `Zapp nao cadastrou o colaborador (HTTP ${cadastro.status})${
+            cadastro.motivo ? `: ${cadastro.motivo}` : ""
+          }.`;
         if (mensagemId) {
           await deps.repo.atualizarMensagem(mensagemId, {
             status: "falhou",
